@@ -1,15 +1,15 @@
 [
   {
     "id": "http-released-destination",
-    "title": "1. Получить настроенный outbound destination",
+    "title": "1. Настройка исходящего подключения",
     "questions": [
       "HTTP-13",
       "HTTP-14",
       "HTTP-10",
       "BTP-06"
     ],
-    "intro": "Адрес сервера и учётные данные задаются в communication management, а не в исходном коде ABAP.",
-    "context": "Фрагмент настройки destination. Внешний метод объявляет CX_HTTP_DEST_PROVIDER_ERROR: ошибка конфигурации передаётся вызывающему коду до открытия HTTP-клиента. Учебные ID нужно заменить реальными настроенными объектами.",
+    "intro": "Сначала проверьте, как определяется система, к которой обратится клиент.",
+    "context": "У внешнего метода объявлено исключение CX_HTTP_DEST_PROVIDER_ERROR. Если настройка неверна, вызывающий код узнает об этом до создания HTTP-клиента. Подставьте идентификаторы своего проекта.",
     "language": "ABAP",
     "code": "CONSTANTS co_scenario TYPE c LENGTH 30\n  VALUE 'Z_ORDER_API'.\nCONSTANTS co_service TYPE c LENGTH 40\n  VALUE 'Z_ORDER_API_REST'.\nCONSTANTS co_system TYPE c LENGTH 60\n  VALUE 'ORDER_PROVIDER'.\n\nDATA(destination) =\n  cl_http_destination_provider=>create_by_comm_arrangement(\n    comm_scenario  = co_scenario\n    service_id     = co_service\n    comm_system_id = co_system ).",
     "highlights": [
@@ -22,8 +22,8 @@
           5,
           6
         ],
-        "label": "ID настроенных объектов",
-        "explanation": "Создайте и опубликуйте собственный communication scenario с HTTP outbound service. Администратор создаёт communication system и arrangement, задаёт адрес и способ аутентификации."
+        "label": "Объекты конфигурации",
+        "explanation": "Создайте и опубликуйте сценарий взаимодействия (communication scenario) с исходящим HTTP-сервисом. Администратор настраивает систему, соглашение о взаимодействии, адрес и способ аутентификации."
       },
       {
         "lines": [
@@ -33,12 +33,12 @@
           11,
           12
         ],
-        "label": "Выбрать нужное соединение",
-        "explanation": "Собственный scenario, outbound service и communication system определяют нужный arrangement. Пароля в коде нет."
+        "label": "Выбор подключения",
+        "explanation": "Сценарий, исходящий сервис и система указывают на нужное соглашение. Пароль в коде не хранится."
       }
     ],
-    "outcome": "destination — ссылка IF_HTTP_DESTINATION. Передайте её одному из следующих примеров запросов.",
-    "caveat": "Этот API работает с разработанными вами сценариями, а не с произвольными стандартными сценариями SAP. В новых поддерживаемых версиях SAP рекомендует communication targets; здесь показан документированный вариант через arrangement. Далее предполагается пустой префикс пути в destination: код задаёт полный путь приложения. Проверьте released status и сигнатуры в своей редакции SAP. Активация и сетевые вызовы в SAP не выполнялись.",
+    "outcome": "В destination находится ссылка типа IF_HTTP_DESTINATION. Передайте её клиенту в следующем примере.",
+    "caveat": "Способ предназначен для собственных сценариев. В новых версиях проверьте поддержку целевых объектов подключения (communication targets). В следующих примерах префикс пути пуст. Уточните доступность API и сигнатуры в своей системе. Сетевые вызовы в SAP не выполнялись.",
     "references": [
       {
         "title": "SAP: outbound HTTP, destinations и методы клиента",
@@ -52,12 +52,12 @@
   },
   {
     "id": "http-released-get",
-    "title": "2. GET: прочитать ответ, проверить и закрыть соединение",
+    "title": "2. GET и проверка ответа",
     "questions": [
       "HTTP-13"
     ],
-    "intro": "Полученный ответ ещё нужно проверить по HTTP status. Ошибка соединения — другой результат.",
-    "context": "Фрагмент тела метода: destination получен в примере 1. Учебный API возвращает заказ 4711 в JSON со статусом 200. /api/orders/4711 — пример пути, а не стандартный endpoint SAP. Внешний адаптер возвращает собранные результаты вызывающему коду.",
+    "intro": "Прочитайте заказ и закройте клиент даже при исключении.",
+    "context": "В destination передано подключение из первого примера. Учебный API возвращает заказ 4711 в JSON со статусом 200. Замените путь на адрес ресурса своего сервиса.",
     "language": "ABAP",
     "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
     "highlights": [
@@ -69,8 +69,8 @@
           16,
           17
         ],
-        "label": "Подготовить чтение",
-        "explanation": "Создаём released HTTP-клиент, задаём путь ресурса и запрашиваем JSON."
+        "label": "Подготовка",
+        "explanation": "Создайте HTTP-клиент для настроенного подключения. Задайте путь заказа и запросите JSON."
       },
       {
         "lines": [
@@ -82,8 +82,8 @@
           23,
           24
         ],
-        "label": "Разделить ответ и исключение",
-        "explanation": "Сохраняем доступные status и body. Исключения клиента и обработки сообщения сохраняем отдельно: полученные 404 и 500 сами по себе не являются ошибкой соединения. Сохраняем точный ETag для следующего изменения, если сервер его вернул."
+        "label": "Ответ и исключения",
+        "explanation": "Сохраните статус и тело ответа. Коды 404 и 500 означают, что ответ пришёл. Сбой соединения обрабатывайте отдельно. Если получен ETag, сохраните его без изменений."
       },
       {
         "lines": [
@@ -96,12 +96,12 @@
           33,
           34
         ],
-        "label": "Закрыть в обоих случаях",
-        "explanation": "Закрываем соединение после успеха и после ошибки. Ошибка закрытия хранится отдельно: она не должна скрывать исходную ошибку или менять уже известный результат сервера."
+        "label": "Закрытие",
+        "explanation": "Закройте созданный клиент и при успехе, и при ошибке. Запишите сбой закрытия отдельно, чтобы не потерять исходную причину."
       }
     ],
     "outcome": "read_succeeded устанавливается только при HTTP 200 и отсутствии исключения. Прежде чем использовать заказ, вызывающий код ещё проверяет Content-Type и содержимое ответа.",
-    "caveat": "Переменные результата показывают границу учебного адаптера, а не предлагают молча игнорировать ошибки: верните их вызывающему коду или преобразуйте в результат приложения; в журнал пишите только безопасные диагностические данные. Ошибку закрытия сообщайте отдельно. Тайм-аут относится к execute и не отменяет ограничения прокси и сервера. Автоматические повторы и запуск в SAP не показаны.",
+    "caveat": "Передайте результат и ошибки вызывающему коду. Уберите секреты из журналов. Тайм-аут execute действует вместе с ограничениями прокси и сервера. Пример не выполнялся в SAP.",
     "references": [
       {
         "title": "SAP: outbound HTTP, destinations и методы клиента",
@@ -115,12 +115,12 @@
   },
   {
     "id": "http-released-patch",
-    "title": "3. PATCH: CSRF token, ETag и проверенный результат",
+    "title": "3. PATCH с токеном CSRF и проверкой версии",
     "questions": [
       "HTTP-14"
     ],
-    "intro": "CSRF защищает запрос в контексте сессии, а If-Match — версию изменяемых данных. Это разные проверки.",
-    "context": "Фрагмент тела метода: destination получен в примере 1. etag — непустая строка, точно скопированная из предыдущего GET заказа 4711. Учебный API поддерживает JSON Merge Patch, получение SAP-style CSRF token через HEAD этого ресурса, cookies и статусы 200/204 для завершённого изменения.",
+    "intro": "Измените примечание к заказу, сохранив защиту от перезаписи чужой версии.",
+    "context": "Используйте подключение из первого примера и точный ETag из GET. Этот учебный сервис поддерживает JSON Merge Patch, получение токена CSRF через HEAD, сеансовые cookie и ответы 200 или 204 при успехе.",
     "language": "ABAP",
     "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_if_match TYPE string VALUE 'If-Match'.\nCONSTANTS co_content_type TYPE string VALUE 'Content-Type'.\nCONSTANTS co_patch_type TYPE string VALUE 'application/merge-patch+json'.\nCONSTANTS co_patch TYPE string VALUE '{\"note\":\"Deliver on Friday\"}'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    client->accept_cookies( i_allow = abap_true ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    client->set_csrf_token( ).\n    request->set_header_field( i_name = co_if_match i_value = etag ).\n    request->set_header_field(\n      i_name = co_content_type i_value = co_patch_type ).\n    request->set_text( co_patch ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>patch i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    response_text = response->get_text( ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(change_confirmed) = xsdbool(\n  failure IS NOT BOUND AND ( status_code = 200 OR status_code = 204 ) ).",
     "highlights": [
@@ -131,8 +131,8 @@
           18,
           19
         ],
-        "label": "Подготовить сессию CSRF",
-        "explanation": "Cookies сохраняются в том же клиенте. SET_CSRF_TOKEN отправляет HEAD и сохраняет token; сервер должен поддерживать такой обмен. Тело изменения задаём после этого."
+        "label": "Подготовка сеанса",
+        "explanation": "Сохраняйте cookie в том же клиенте. SET_CSRF_TOKEN отправит HEAD и сохранит токен. Подготовьте тело PATCH после этого вызова."
       },
       {
         "lines": [
@@ -141,8 +141,8 @@
           22,
           23
         ],
-        "label": "Проверить версию и описать изменение",
-        "explanation": "Передаём настоящий ETag в If-Match. Этот API меняет только note: такое поведение задаёт формат JSON Merge Patch."
+        "label": "Желаемое изменение",
+        "explanation": "В If-Match передайте полученный ETag. Правила JSON Merge Patch в этом примере позволяют изменить только note, оставив остальные поля прежними."
       },
       {
         "lines": [
@@ -153,8 +153,8 @@
           28,
           29
         ],
-        "label": "Проверить результат сервера",
-        "explanation": "200/204 подтверждают операцию этого API. 412 означает устаревшую версию: прочитайте данные заново и разрешите конфликт. При тайм-ауте результат изменения неизвестен."
+        "label": "Проверка результата",
+        "explanation": "200 или 204 подтверждают операцию. При 412 перечитайте заказ и разрешите конфликт. После тайм-аута уточните, сохранились ли данные."
       },
       {
         "lines": [
@@ -167,12 +167,12 @@
           38,
           39
         ],
-        "label": "Закрыть, сохранив исходную ошибку",
-        "explanation": "Закрываем клиент при успехе и при исключении. Внешний адаптер получает status, body, исходную ошибку и отдельную ошибку закрытия."
+        "label": "Закрытие",
+        "explanation": "Закройте клиент и передайте вызывающему коду статус, тело и исходную ошибку. Ошибку закрытия сообщите отдельно."
       }
     ],
-    "outcome": "change_confirmed устанавливается только для статусов завершённого изменения, предусмотренных API. Пустое тело ответа 204 не нужно разбирать как JSON.",
-    "caveat": "Это не универсальное тело запроса OData: используйте формат и имена полей реального сервиса. OData допускает weak ETag по своим правилам конкурентных изменений; передавайте значение точно. Не подменяйте его If-Match *, чтобы скрыть конфликт. Если сервер иначе получает CSRF token, используйте поддерживаемую им процедуру. SET_CSRF_TOKEN делает дополнительный запрос; его ограничения соединения настраиваются отдельно. Ошибка закрытия или локальный ROLLBACK не отменяют изменение на сервере. PATCH автоматически не повторяется.",
+    "outcome": "Флаг change_confirmed учитывает только успешные статусы по контракту. При 204 разбирать JSON не нужно.",
+    "caveat": "Сверьте с вашим API формат PATCH, имена полей и порядок получения токена. В OData встречаются слабые ETag. Передавайте их точно. Для дополнительного запроса SET_CSRF_TOKEN действуют свои ограничения. Локальный откат или сбой закрытия не отменяют удалённую запись.",
     "references": [
       {
         "title": "SAP: outbound HTTP, destinations и методы клиента",

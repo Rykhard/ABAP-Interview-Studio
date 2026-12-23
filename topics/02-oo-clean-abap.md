@@ -1,6 +1,6 @@
 # OO design and Clean ABAP
 
-Explain object orientation through responsibilities, replaceable dependencies, and observable behavior. Memorized definitions become useful when you can name a concrete tradeoff. The examples are hypothetical design exercises, not claims about personal project experience; project naming conventions are separate from the SAP language.
+Explain which object owns each decision and how a test can replace its dependencies. Use the examples to compare design choices. In an interview, describe your own experience and separate team conventions from ABAP language rules.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Explain object orientation through responsibilities, replaceable dependencies, a
 
 **Level:** Core
 
-**Short answer:** Abstraction gives callers a simple operation, such as send, without showing every technical step. Encapsulation keeps an object in a valid state by controlling access to its data. Inheritance lets a subclass specialize a base class while keeping its promises. Polymorphism lets the same call use different implementations, such as an email sender or a test sender.
+**Short answer:** A send method abstracts delivery. Encapsulation keeps address checks inside the sender. Inheritance lets an email sender specialize a base sender. Polymorphism lets the same send call deliver an email or record a message in a test, depending on the object.
 
-**Reasoning and example:** An approval coordinator needs to notify a user. It calls send through a notification interface and supplies a message. The production implementation sends email, while a test implementation records the message for an assertion. The coordinator does not need to know which concrete class it received.
+**Reasoning and example:** An approval service calls send through a notification interface. In production the user gets an email. In a unit test the sender stores the recipient and text, so the test can check both without sending a real message.
 
-The sender protects its own valid setup, such as a required destination, rather than exposing every attribute for arbitrary changes. If inheritance is used, a subclass must still behave as a valid sender. These ideas work together: callers see a small useful operation, implementation details stay inside the sender, and a new delivery method can be added without rewriting the approval decision.
+Both senders can implement the interface directly. They only need a shared base class if they also share behavior that each subclass can safely reuse.
 
-**Avoid this mistake:** Encapsulation means protecting valid behavior and state, not merely generating getters and setters for every attribute.
+**Avoid this mistake:** A setter for every field can let callers bypass a rule. Expose operations that keep the object valid.
 
 **Read and verify this answer:**
 
@@ -37,13 +37,13 @@ The service depends on a repository contract. Production and test implementation
 
 **Level:** Core
 
-**Short answer:** An ABAP interface describes what an implementing class provides. It can contain methods, types, constants, attributes and events, not just method names. I use a small interface when callers need one clear capability and different implementations can provide it. This also lets a test supply a controlled replacement. Specialized interfaces, such as BAdI interfaces, can have additional rules.
+**Short answer:** An ABAP interface can declare methods, types, constants, attributes and events. I use it when callers need one capability that different classes can provide. The contract should specify what happens on failure too.
 
-**Reasoning and example:** A checkout needs a price, so its price-provider interface can define how to request one and what happens when no price is available. One class reads local data; another calls an external service. The checkout uses the same operation, while the implementations keep their technical work private.
+**Reasoning and example:** A checkout asks a price provider for a quote. One class reads a local table, another calls a remote service, and a test double returns a known price. The checkout uses the same method for all three.
 
-The contract must include behavior as well as types. Returning an empty price on network failure is different from reporting that no price exists. I avoid putting unrelated operations into the interface simply because one concrete class already has them. A narrow interface makes both the caller and its test double easier to understand, and it reduces the effect of future changes.
+A missing price and a network outage need distinct outcomes. I keep the interface small enough to express that difference clearly. Specialized interfaces such as BAdI interfaces may have extra restrictions.
 
-**Avoid this mistake:** An interface is not an abstract class, and a collection of similarly named methods alone does not establish a meaningful common contract.
+**Avoid this mistake:** Two implementations can have identical signatures yet disagree about whether a missing price is an error.
 
 **Read and verify this answer:**
 
@@ -66,13 +66,13 @@ The service depends on a repository contract. Production and test implementation
 
 **Level:** Core
 
-**Short answer:** An abstract class cannot be created directly, but it may contain working shared code. It does not have to contain an abstract method. An abstract method leaves implementation to a subclass before that subclass can be concrete. FINAL on a class prevents subclasses. FINAL on a method prevents further redefinition of that method.
+**Short answer:** An ABSTRACT class cannot be instantiated directly, even if it has no abstract methods. An ABSTRACT method needs an implementation before a subclass can be concrete. A FINAL class blocks inheritance. A FINAL method blocks further redefinition.
 
-**Reasoning and example:** A document-processing base class could provide common logging while leaving a processing step abstract. A concrete subclass implements that step and can then be instantiated if no abstract methods remain. This is useful only when the shared process and the allowed variation are deliberate parts of the design.
+**Reasoning and example:** An abstract document processor can implement logging and leave process_document abstract. An invoice processor implements that step with REDEFINITION. Making the implementation FINAL prevents a further subclass from changing that step.
 
-For a service that should not be specialized through inheritance, FINAL makes that limit explicit. It can still implement interfaces and receive other objects as dependencies. I follow ABAP rules rather than copying assumptions from another language: redefining an inherited method preserves its interface, and ABAP does not solve this with same-name methods that have different parameter lists.
+A FINAL class can still implement interfaces and receive dependencies through its constructor. This keeps the class replaceable through an interface even when inheritance is closed.
 
-**Avoid this mistake:** Do not import another language's virtual keyword or method-overloading rules into ABAP; use ABAP's actual redefinition and signature rules.
+**Avoid this mistake:** REDEFINITION keeps the inherited signature. ABAP does not support overloading a method by changing its parameter list.
 
 **Read and verify this answer:**
 
@@ -82,13 +82,13 @@ For a service that should not be specialized through inheritance, FINAL makes th
 
 **Level:** Core
 
-**Short answer:** Upcasting uses a general reference type for an object, such as its superclass or interface. Downcasting asks to use a more specific type. Neither creates a new object. A downcast fails if the actual object does not support the requested type, so I check it or handle CX_SY_MOVE_CAST_ERROR. Frequent downcasts can mean the caller needs a better interface.
+**Short answer:** An upcast exposes an object through a superclass or interface. A downcast requests a more specific type and can fail with CX_SY_MOVE_CAST_ERROR. Both references still point to the same object.
 
-**Reasoning and example:** A payment-interface reference can point to a card-payment object. Through that reference, I can use operations declared by the interface. If I really need a card-specific operation, a valid downcast exposes it, but the reference still points to the same object with the same state.
+**Reasoning and example:** A payment reference can point to a card payment or a bank transfer. Before calling a card-only method, I check IS INSTANCE OF or handle the failed cast. A transfer cannot acquire card behavior just because I cast its reference.
 
-If the reference actually points to a bank-transfer implementation, casting it to the card class cannot turn it into a card. The cast fails. I test that path when a cast is necessary. More often, if ordinary payment processing keeps checking concrete classes, I move the shared capability into a suitable interface so callers can work without knowing every implementation.
+If every caller needs the same type check, I look for a common operation that belongs in the interface.
 
-**Avoid this mistake:** Casting a reference changes the accessible static view, not the object's dynamic type or stored data.
+**Avoid this mistake:** The reference's static type controls which methods are visible. The object's dynamic type determines which redefined implementation runs.
 
 **Read and verify this answer:**
 
@@ -98,13 +98,13 @@ If the reference actually points to a bank-transfer implementation, casting it t
 
 **Level:** Core
 
-**Short answer:** An instance method works with a particular object and its data. A static method belongs to the class and has no current object of its own. The instance constructor prepares a newly created object. The class constructor prepares class-level state when the runtime first needs the class in that internal session. I keep that hidden initialization small and predictable.
+**Short answer:** An instance method has a current object, while a static method has no implicit instance. CONSTRUCTOR initializes each new object. CLASS_CONSTRUCTOR runs once per internal session when the class first needs initialization.
 
-**Reasoning and example:** Two approval-service objects can each hold a different repository reference. Their instance methods use their own repository. A static helper, by contrast, cannot assume that either object is its current instance. Class-level data can be shared by those instances within the internal session, so changing it may affect both.
+**Reasoning and example:** Two approval services can receive different repositories in their constructors. Each can access its own repository through me. A static method would need an explicit reference to use one of those objects. Both objects share the same CLASS-DATA in the internal session.
 
-I use the instance constructor to receive required dependencies and establish a usable object. I avoid loading large datasets or calling remote systems unexpectedly from a class constructor. Also, declaring CLASS-METHODS does not itself prevent object creation. Creation visibility or an abstract class controls that, and class data is not automatically one shared value across the whole SAP system.
+I keep the class constructor predictable. A large data load or remote call there can surprise the first caller and make a test depend on initialization order.
 
-**Avoid this mistake:** ABAP does not make a class uninstantiable simply because it has static methods, and class data is not automatically shared system-wide.
+**Avoid this mistake:** CLASS-METHODS alone does not restrict object creation. Check ABSTRACT and the class's CREATE visibility.
 
 **Read and verify this answer:**
 
@@ -114,13 +114,13 @@ I use the instance constructor to receive required dependencies and establish a 
 
 **Level:** Core
 
-**Short answer:** I prefer composition when one object needs help from another: the service has a repository or a formatter. Those helpers can change independently. Inheritance fits a real specialization where the subclass keeps the base class promises. I do not build a class hierarchy just to reuse a few methods. Composition often makes testing and replacing a dependency simpler.
+**Short answer:** I prefer composition when an object delegates work to a replaceable helper, such as a formatter. I use inheritance when a subclass genuinely specializes the base type and can honor every promise its callers rely on.
 
-**Reasoning and example:** A report service reads data, checks access and formats output. It can receive a repository, an authorization policy and a formatter as separate helpers. A test replaces the repository while using the real calculation. A new output format does not require a new version of the entire report hierarchy.
+**Reasoning and example:** A report receives a repository, an access policy and a formatter. A test can replace just the repository. To support a new output format, I supply a different formatter and leave the calculation and access checks unchanged.
 
-A large base report class may instead force every subclass to inherit database, output and security decisions it does not need. That makes a small change affect unrelated reports. I use inheritance when a shared process and its extension steps are genuinely stable. The practical test is whether a subclass can be used wherever the base type is expected without surprising its caller.
+A shared base report works when the processing steps are stable and each subclass can safely follow them. I check whether a caller could use any subclass without adding special cases.
 
-**Avoid this mistake:** Code reuse alone is weak justification for inheritance; a subclass that violates caller expectations is not a sound substitute.
+**Avoid this mistake:** Shared code alone is a weak reason to introduce inheritance. Check whether each subclass can safely replace the base type.
 
 **Read and verify this answer:**
 
@@ -131,13 +131,11 @@ A large base report class may instead force every subclass to inherit database, 
 
 **Level:** Core
 
-**Short answer:** Dependency inversion means business code depends on the capability it needs, usually an interface, rather than one technical implementation. Dependency injection means someone else supplies that implementation, often through the constructor. The first is a design rule; the second is a way to connect objects. Together they make dependencies visible and easier to replace in tests.
+**Short answer:** Dependency inversion is a design principle. Business rules and technical implementations rely on a shared abstraction. Dependency injection is how an object receives a dependency from outside, often through the constructor. Either can be used without the other.
 
-**Reasoning and example:** An approval service needs to read a request. It accepts a repository interface in its constructor instead of creating a database repository inside approve. Production setup supplies the real repository; a unit test supplies a fake that returns a known request. The approval rule itself runs unchanged in both cases.
+**Reasoning and example:** An approval service accepts a repository interface in its constructor. Production code supplies a database repository. A test supplies one that returns a known request or simulates a read failure. The approval logic runs unchanged in both cases.
 
-Passing an object is not enough if the service ignores it and creates another dependency internally. Also, injecting a large concrete database class can still leave business code dependent on database details. I keep the required operations small and meaningful, and test both successful reads and failures through that interface. This reveals what the service really relies on.
-
-**Avoid this mistake:** Injecting a concrete class everywhere may aid construction while still leaving the business layer tightly coupled to infrastructure.
+**Avoid this mistake:** Passing a concrete database class into a constructor is injection. The service can still depend directly on database details.
 
 **Read and verify this answer:**
 
@@ -160,13 +158,13 @@ The service depends on a repository contract. Production and test implementation
 
 **Level:** Advanced
 
-**Short answer:** I use SOLID to keep changes understandable. A class should have a clear job, and new variations should not require editing every caller. Replacements should keep the same promises, interfaces should contain what their callers need, and business rules should depend on useful abstractions. I add structure for a real need. More classes do not automatically mean better design.
+**Short answer:** I start with a change that is hard to make or test. I separate responsibilities, isolate likely variations, keep implementations interchangeable and give callers small interfaces. Business rules depend on those interfaces. Each extra layer should solve a specific problem.
 
-**Reasoning and example:** A tax calculation mixed with database reads and printing is difficult to test. Separating the calculation lets me give it known values and check the result without a printer or live database. A narrow rate-provider interface may help if rates can come from different places or the source can fail.
+**Reasoning and example:** Tax calculation is mixed with reading rates and printing invoices. I separate the calculation so I can test it with known values. If rates come from several sources, each provider implements the same small interface with the same rules for missing rates.
 
-That does not mean every five-line helper needs its own interface and factory. I ask which change or test becomes easier because of each extra layer. Single responsibility does not mean exactly one method per class. Open/closed also does not forbid fixing existing code; it encourages a design where expected variations can be added without repeatedly disrupting stable business logic.
+This applies single responsibility to the calculation and open/closed to new providers. Substitution requires consistent behavior. Interface segregation keeps printing out of the rate contract, and dependency inversion keeps the calculation independent of how rates are read.
 
-**Avoid this mistake:** Single responsibility does not mean one method per class, and open/closed does not mean existing code must never be changed.
+**Avoid this mistake:** A class can have several methods serving one responsibility. The open/closed principle still allows existing code to change when requirements change.
 
 **Read and verify this answer:**
 
@@ -176,15 +174,15 @@ That does not mean every five-line helper needs its own interface and factory. I
 
 **Level:** Advanced
 
-**Short answer:** A Factory creates the right object for the caller. Strategy is the object that contains one version of a rule. For example, a Factory chooses a domestic or export price calculator; both expose the same calculate method. Use a Factory when choosing or setting up objects is repeated or complicated. For one simple class, NEW at the entry point may be enough.
+**Short answer:** A factory selects and creates an object. A strategy implements one version of a rule. I use a factory when several callers would repeat the same setup, then pass the chosen strategy to the service that uses it.
 
-**Reasoning and example:** Imagine three reports need prices for domestic and export orders. Without a Factory, every report repeats the same IF and knows both concrete class names. Move that choice into a create_calculator method returning the calculator interface. A report then asks the returned object to calculate; it does not need to know which class was created. An unknown country must give a clear error, not silently choose a price rule.
+**Reasoning and example:** Three reports price domestic and export orders. A factory returns the appropriate calculator through a common interface. Each report calls calculate. If the country is unsupported, the factory reports an error instead of silently choosing a price rule.
 
-Strategy separates the calculations. Factory separates object creation. The Factory can return a new object each time; it does not imply Singleton. Inject the resulting interface into the business service so a unit test can supply a fake calculator.
+A static method with CASE can be a simple factory. Factory Method lets subclasses choose the product. Abstract Factory supplies a family of related objects, such as a serializer and sender for one provider.
 
-A static method with CASE is commonly called a simple Factory. The formal Factory Method pattern lets subclasses decide which product to create. Abstract Factory creates related families, such as a serializer and sender for the same provider. Choose the simplest variant that solves the actual problem.
+A factory can create a fresh object on every call. For one fixed implementation, NEW at the entry point may be enough.
 
-**Avoid this mistake:** Do not call every method that returns an object Factory Method without distinguishing a simple factory from the formal pattern.
+**Avoid this mistake:** Returning an object alone does not make a method the Factory Method pattern. Explain who chooses which concrete object to create.
 
 **Read and verify this answer:**
 
@@ -195,13 +193,11 @@ A static method with CASE is commonly called a simple Factory. The formal Factor
 
 **Level:** Advanced
 
-**Short answer:** A Facade gives a complicated subsystem a small, easy-to-use interface. Instead of making every caller run prepare, check and submit, expose one submit_request operation. An Adapter solves a different problem: it converts one interface or data format into another. You can use both. Neither pattern changes the transaction rules of the code it calls.
+**Short answer:** A Facade gives callers one simple operation for a complex subsystem. An Adapter makes an existing component usable through the interface the caller expects. They can work together, and the original transaction rules still apply.
 
-**Reasoning and example:** Suppose a delivery preview needs three services: read the order, calculate package sizes, and estimate delivery cost. A Facade offers preview_delivery(order_id). It coordinates those services and returns one result. The UI no longer repeats the sequence, and changing the packaging service affects fewer callers. This is useful when several screens or jobs use the same multi-step operation.
+**Reasoning and example:** A screen calls preview_delivery once. The facade reads the order, calculates package sizes and asks for a price. An adapter converts that request into the carrier API's format and maps the response back.
 
-If an old carrier API expects technical structures, an Adapter maps your request to those structures. The Facade coordinates the overall task; the Adapter translates one dependency. Keep the dependencies behind interfaces so tests can verify the sequence and stop on a failed check without contacting a carrier.
-
-For a posting Facade, explicitly document who owns COMMIT and what can be rolled back. A Facade is not a new LUW. Do not use it just to rename one trivial method, or hide unreleased SAP dependencies and claim they are now released.
+In a test I replace the carrier and check that a failed packaging step stops the price request. If the facade also posts documents, I document who commits and which changes can be rolled back. Adding a facade does not create a new LUW.
 
 **Avoid this mistake:** Wrapping an unreleased SAP object does not by itself make that underlying dependency released, cloud compliant, or clean-core Level A.
 
@@ -240,13 +236,11 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 **Level:** Advanced
 
-**Short answer:** Singleton lets callers reuse one object instead of creating a new one each time. In ABAP, a typical implementation uses CREATE PRIVATE, a static reference, and get_instance. The first call creates the object; later calls return the same reference. That instance belongs to an internal session, not the whole SAP system. Use it only when sharing that lifetime is intentional.
+**Short answer:** A typical ABAP Singleton shares one object within an internal session. CREATE PRIVATE restricts construction. A static get_instance method creates the object on first use and returns the saved reference thereafter. I use it only when that shared lifetime is useful.
 
-**Reasoning and example:** Imagine a report repeatedly needs the same read-only configuration. A Singleton can read it once and reuse the same cache during that internal session. Calling get_instance twice returns the same object. A different user or internal session can have another instance, so this is not a system-wide lock or shared cache.
+**Reasoning and example:** A report repeatedly reads the same configuration. A Singleton can cache it for that internal session. Another session has its own instance, even for the same user. I specify when the cache expires and how a test can start with clean state.
 
-Do not store the current order, current approver, or other request-specific data in a long-lived Singleton. The next operation can see stale values; one test can affect another test. Define refresh and invalidation rules for configuration too. CREATE PRIVATE only prevents arbitrary construction: the class must also retain and reuse its instance.
-
-If shared lifetime is not needed, create an ordinary service and pass it into the caller through an interface. That is easier to replace in tests. Singleton answers how many instances to reuse; Factory answers how to create an object; Facade answers how to simplify a subsystem.
+A current order or approver belongs to one operation. Putting it in a long-lived object risks exposing stale values to the next operation. If sharing is unnecessary, I pass an ordinary service through an interface.
 
 **Avoid this mistake:** A singleton does not synchronize business updates across sessions, work processes, application servers, or users.
 
@@ -259,11 +253,11 @@ If shared lifetime is not needed, create an ordinary service and pass it into th
 
 **Level:** Advanced
 
-**Short answer:** An ABAP OO event calls registered handlers in the current runtime context. It is useful for local notifications, such as a UI interaction. A durable business event must survive failures and support delivery after the business change is saved. That needs a supported event or integration mechanism. RAISE EVENT alone does not provide persistence, retry or reliable external delivery.
+**Short answer:** RAISE EVENT invokes registered ABAP OO handlers synchronously in the current session. A durable business event must survive a session ending or a delivery failure. It needs a mechanism that coordinates publication with a successful save and supports recovery.
 
-**Reasoning and example:** An ALV can raise a local event when the user selects a row. A controller registered with SET HANDLER reacts and updates the display. If that session ends, the local event is not a saved message waiting for another system. This is appropriate for an immediate screen interaction.
+**Reasoning and example:** When a user double-clicks an ALV row, a controller registered with SET HANDLER can open the selected order immediately. Once the session ends, that event cannot be replayed as a stored message.
 
-Starting an external approval workflow after a document is saved is a different requirement. The design must coordinate save and publication, identify duplicates, monitor failed delivery and support retries. Otherwise the workflow could start for a document that later fails to save, or never start after a temporary outage. Similar event terminology does not make the two delivery mechanisms interchangeable.
+An external approval workflow should start only for a saved order. I check how the system records the event, retries failed deliveries and recognizes duplicates so a retry cannot start a second approval.
 
 **Avoid this mistake:** RAISE EVENT by itself does not persist a message or guarantee workflow creation after a commit.
 
@@ -288,13 +282,13 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Core
 
-**Short answer:** I first find out what the method promises to its callers and who owns its save. Then I make small changes: clearer names, less duplication and separate calculation from database or remote calls. I protect risky behavior with focused tests before larger changes. The goal is easier understanding without changing the business result accidentally.
+**Short answer:** I first identify what callers expect, including errors and transaction ownership. I capture that behavior in tests, then isolate one responsibility at a time. A calculation with clear inputs and outputs is often a safe first change.
 
-**Reasoning and example:** A long posting method calculates a discount, reads configuration and saves a document. I first extract the discount calculation if its inputs and result can be made clear. I leave commit, authorization and locking behavior in place until I understand their callers and tests. That gives reviewers a small change they can verify.
+**Reasoning and example:** A posting method reads settings, calculates a discount and saves the document. I test discount thresholds and rejected inputs, extract the calculation and compare results. I leave the commit, authorization checks and locks in place while I verify their callers.
 
-Next I use tests around important amounts, rejection paths and existing edge cases before moving more code. Merely converting every loop into an expression can obscure the actual change. Team naming also helps consistency: this project uses lt_ for tables, ls_ for structures and co_ for constants. Those are project conventions, not special ABAP syntax or universal Clean ABAP requirements.
+I review naming separately from behavior. Prefixes such as lt_ for tables, ls_ for structures and co_ for constants are team conventions, not ABAP syntax requirements.
 
-**Avoid this mistake:** A broad stylistic rewrite without behavior evidence can introduce regressions and make review harder, even if the result looks more modern.
+**Avoid this mistake:** Mixing a large formatting change with a change to posting rules makes a regression harder to spot.
 
 **Read and verify this answer:**
 
@@ -304,13 +298,13 @@ Next I use tests around important amounts, rejection paths and existing edge cas
 
 **Level:** Core
 
-**Short answer:** I keep the business rule real and make outside dependencies replaceable. Tests supply known data, time or service responses and check the result a caller can observe. I cover normal cases, limits and failures. Coverage can reveal untested code, but it cannot prove the assertions are useful. Real database, authorization and service behavior still need integration checks.
+**Short answer:** I run the real business rule with replaceable dependencies for data, time or external calls. ABAP Unit should check observable results, errors and required side effects for normal cases, boundaries and failures. I verify real integrations separately.
 
-**Reasoning and example:** An approval rule sends amounts above a limit to a manager. I test below, exactly at and above that limit, plus the case where no manager is available. A repository double supplies the request, and the test checks the real decision and reported error. The expected result comes from the rule, not from repeating the implementation in the test.
+**Reasoning and example:** An approval rule sends amounts strictly above a limit of 100 to a manager. I test 99, 100 and 101. Only 101 should trigger escalation. If the repository fails, the request must not be approved by default.
 
-I also simulate a read failure so it cannot become an accidental approval. Separate tests in the target environment verify the actual repository and security behavior. A unit test with fake persistence is valuable, but it cannot prove a real service call, save or role assignment works correctly.
+A repository double supplies the data. A separate integration test checks the actual database, permissions and save. Coverage can show missed statements, but high coverage alone cannot tell me whether the expected results were right.
 
-**Avoid this mistake:** A test that only asserts that a method returned, or mirrors its implementation step by step, provides weak evidence.
+**Avoid this mistake:** A test that only checks for normal return can pass with the wrong result. Assert the expected outcome independently.
 
 **Read and verify this answer:**
 
@@ -346,13 +340,13 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Core
 
-**Short answer:** The Model holds application data and relevant behavior. The View displays information and accepts user input. The Controller handles interactions and coordinates what happens next. MVC separates these jobs so changes are easier to manage. It does not require one fixed call sequence, and it does not move backend business rules into the browser.
+**Short answer:** The model provides data and state. The view displays that data and captures input. The controller handles user actions and coordinates changes. In a client-server app, the backend must still enforce business rules and permissions.
 
-**Reasoning and example:** In a SAPUI5 application, a view binds a list to a model. When a user presses Submit, the controller gathers the intended action and calls the backend. The backend checks the business rules and permissions, then returns success or an error. The model and bindings help the screen reflect the result.
+**Reasoning and example:** In SAPUI5 a view binds an order list to a model. When the user presses Submit, the controller requests the action. The service checks permissions and the order state. Once the model contains the new status, data binding updates the screen.
 
-A disabled Submit button is useful feedback, but it cannot be the only enforcement of the rule. Someone can call the service directly. I keep required validation in the backend and use the UI for a clear experience. This division also helps testing: a controller interaction test and a backend business-rule test prove different parts of the application.
+I test the controller's response to a rejection and separately call the service with a user who lacks permission. The service should reject that call even if the screen would have disabled the button.
 
-**Avoid this mistake:** MVC does not mean copying all backend business logic into the UI controller or assuming the view must always be manually rebuilt.
+**Avoid this mistake:** Keep business rules on the server. In UI5, data binding can update the view without rebuilding it by hand.
 
 **Read and verify this answer:**
 
@@ -362,11 +356,11 @@ A disabled Submit button is useful feedback, but it cannot be the only enforceme
 
 **Level:** Core
 
-**Short answer:** Ask what problem you have. Need the right object created? Use a Factory. Need one deliberately shared instance? Consider Singleton. Need one easy entry point to several services? Use a Facade. These patterns can work together, but none is required just because the application uses ABAP Objects.
+**Short answer:** A Factory decides which object to create. A Singleton controls how many instances are shared in a given scope. A Facade simplifies a sequence of calls. I choose the pattern that solves the actual creation, lifetime or coordination problem.
 
-**Reasoning and example:** For a delivery preview, a Factory can choose a carrier calculator. A Facade can then read the order, calculate package sizes and ask that calculator for a price. A read-only configuration cache might be shared within the internal session, but that is a separate lifetime decision.
+**Reasoning and example:** A delivery facade reads an order, calculates packaging and requests a quote. A factory chooses the carrier calculator. A singleton could cache read-only settings within the internal session if refresh rules are clear.
 
-Start with ordinary classes. Add a Factory when creation logic repeats, a Facade when callers repeat a multi-step sequence, and Singleton only when one shared instance has a clear benefit and safe lifetime. In an interview, explain the problem and trade-off before naming the pattern. A report with one fixed calculation may need none of them.
+The three decisions are independent. If the report has one fixed calculation and no shared state, ordinary object creation may be enough.
 
 **Avoid this mistake:** A Factory does not require Singleton, and a Facade does not automatically add COMMIT, retries, authorization or transactional safety.
 
@@ -379,18 +373,19 @@ Start with ordinary classes. Add a Factory when creation logic repeats, a Facade
 
 **Level:** Core
 
-**Short answer:** constructor prepares each new object, so two successful NEW calls run it twice. class_constructor prepares the class once in an internal session, before its first relevant use. If the first use is creating an object, class initialization happens before instance initialization. Use constructor for each object’s required data and dependencies. Keep class_constructor small: its work happens implicitly.
+**Short answer:** For two successful NEW calls on the same class, CONSTRUCTOR runs twice. CLASS_CONSTRUCTOR runs once per internal session. If the class is first used by NEW, the static constructor runs first. If already initialized, only the two instance constructors run.
 
-**Reasoning and example:** Create an order helper for order 7, then another for order 9. Each CONSTRUCTOR receives its own ID through IMPORTING and stores it in that object. If this is the first class use, the order is CLASS_CONSTRUCTOR → CONSTRUCTOR for 7 → CONSTRUCTOR for 9. The example shows a class counter of 1 and an object counter of 2. CLASS_CONSTRUCTOR has no parameters and does not repeat after COMMIT. Once means one internal session, not the whole SAP system.
+**Reasoning and example:** Create a helper for order 7, then one for order 9. On first use, CLASS_CONSTRUCTOR runs, followed by CONSTRUCTOR for 7 and CONSTRUCTOR for 9. Each object gets its own ID through IMPORTING. A COMMIT in between does not reset the class.
 
-Calling a static method or accessing a static attribute can initialize the class before any object is created. Merely referring to a type or a constant does not trigger class_constructor. It has no parameters and is called by the runtime, not explicitly by application code.
+Accessing a static attribute or calling a static method can trigger initialization earlier. Referring to a type or constant alone does not. The runtime calls CLASS_CONSTRUCTOR without parameters.
 
-With inheritance, static constructors initialize the hierarchy from the superclass down. An explicitly implemented subclass constructor calls super->constructor( ) before using the new object’s instance components, passing any required parent parameters. The subclass constructor is not a redefinition. If it is not declared, the inherited constructor interface and implicit parent initialization rules apply. Do not hide remote calls or a large data load in this automatic startup path.
+In an inheritance hierarchy, static constructors run from superclass to subclass. An explicit subclass constructor calls super->constructor( ) with required parameters before accessing its own instance components. Without its own constructor, the subclass uses the inherited constructor interface and implicit parent initialization.
 
-**Avoid this mistake:** Once per internal session does not mean once per SAP system, once per user forever, or once per SAP LUW. A static constructor is not a substitute for passing request-specific data to an object.
+**Avoid this mistake:** Each internal session can initialize the class independently. Pass order-specific data to the instance constructor.
 
 **Read and verify this answer:**
 
+- [SAP: CLASS_CONSTRUCTOR](https://help.sap.com/docs/abap-cloud/abap-keyword/class-methods-class-constructor?locale=en-US&state=PRODUCTION&version=latest) - Check when class initialization runs and how superclass initialization affects it.
 - [SAP: instance and static constructors](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - See constructors and inheritance. The example uses local classes and makes no assumptions about how an HTTP framework manages sessions.
 - [SAP Learning: encapsulation and initialization](https://learning.sap.com/courses/basic-abap-programming/using-encapsulation-to-ensure-consistency_e3780ce0-2ba3-4d03-a09f-15ac109b0c03) - Practice the difference between initializing each object and initializing shared class state.
 

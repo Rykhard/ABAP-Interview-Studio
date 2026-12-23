@@ -4,9 +4,9 @@
     "questions": [
       "ODATA-01"
     ],
-    "title": "V2: строки в d.results",
-    "intro": "Два заказа на экране, 42 во всём наборе.",
-    "context": "Учебная пара HTTP request/response. Адрес вымышленный; metadata определяет Orders с ключом ID типа Edm.Int32. Запрос и ответ показаны вместе для сравнения.",
+    "title": "Общее число заказов в OData V2",
+    "intro": "Найдите две записи и общее количество в ответе V2.",
+    "context": "Пример запроса и ответа HTTP. В учебной модели у набора Orders ключ ID типа Edm.Int32.",
     "language": "HTTP",
     "code": "GET /v2/Orders?$top=2&$orderby=ID&$inlinecount=allpages HTTP/1.1\nHost: api.example.test\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json\nDataServiceVersion: 2.0\n\n{\n  \"d\": {\n    \"__count\": \"42\",\n    \"results\": [\n      { \"ID\": 7 },\n      { \"ID\": 9 }\n    ]\n  }\n}",
     "highlights": [
@@ -15,7 +15,7 @@
           1
         ],
         "label": "Запрос количества",
-        "explanation": "V2: $inlinecount=allpages. V4: $count=true. $top=2 ограничивает страницу, но не общее количество."
+        "explanation": "$inlinecount=allpages запрашивает число всех совпадений, а $top=2 ограничивает размер страницы."
       },
       {
         "lines": [
@@ -24,12 +24,12 @@
           13,
           14
         ],
-        "label": "Прочитать ответ",
-        "explanation": "V2: __count — строка, записи — в d.results. V4: @odata.count — число в этом примере, записи — в value. Поэтому V2-клиенту нужен другой разбор ответа."
+        "label": "Чтение ответа",
+        "explanation": "Записи находятся в d.results. Общее число передано строкой в d.__count."
       }
     ],
-    "outcome": "Пользователь видит те же два заказа; меняется контракт между клиентом и сервисом.",
-    "caveat": "Это не замер скорости и не готовый SAP endpoint. Другие metadata-поля не показаны. Для V4 в примере не включён IEEE754Compatible=true; при таком режиме count передаётся строкой. Server-driven paging может добавить next link.",
+    "outcome": "В списке два заказа. Сравните с расположением этих же записей в V4.",
+    "caveat": "Адрес учебный. Метаданные сокращены. При разбиении на страницы сервер может вернуть ссылку на продолжение.",
     "references": [
       {
         "title": "OData V2: JSON format",
@@ -46,9 +46,9 @@
     "questions": [
       "ODATA-01"
     ],
-    "title": "V4: тот же список в другом формате",
-    "intro": "Два заказа на экране, 42 во всём наборе.",
-    "context": "Учебная пара HTTP request/response. Адрес вымышленный; metadata определяет Orders с ключом ID типа Edm.Int32. Запрос и ответ показаны вместе для сравнения.",
+    "title": "Общее число заказов в OData V4",
+    "intro": "Сравните ответ V4 с теми же данными в V2.",
+    "context": "Пример запроса и ответа HTTP. У набора Orders ключ ID типа Edm.Int32.",
     "language": "HTTP",
     "code": "GET /v4/Orders?$top=2&$orderby=ID&$count=true HTTP/1.1\nHost: api.example.test\nAccept: application/json;odata.metadata=minimal\n\nHTTP/1.1 200 OK\nContent-Type: application/json;odata.metadata=minimal\nOData-Version: 4.0\n\n{\n  \"@odata.context\": \"https://api.example.test/v4/$metadata#Orders\",\n  \"@odata.count\": 42,\n  \"value\": [\n    { \"ID\": 7 },\n    { \"ID\": 9 }\n  ]\n}",
     "highlights": [
@@ -57,7 +57,7 @@
           1
         ],
         "label": "Запрос количества",
-        "explanation": "V2: $inlinecount=allpages. V4: $count=true. $top=2 ограничивает страницу, но не общее количество."
+        "explanation": "Для количества используется $count=true. Ограничение $top=2 относится к странице."
       },
       {
         "lines": [
@@ -66,12 +66,12 @@
           13,
           14
         ],
-        "label": "Прочитать ответ",
-        "explanation": "V2: __count — строка, записи — в d.results. V4: @odata.count — число в этом примере, записи — в value. Поэтому V2-клиенту нужен другой разбор ответа."
+        "label": "Чтение ответа",
+        "explanation": "Записи находятся в value, а @odata.count в данном примере содержит число. В V2 клиент искал бы d.results и d.__count."
       }
     ],
-    "outcome": "Пользователь видит те же два заказа; меняется контракт между клиентом и сервисом.",
-    "caveat": "Это не замер скорости и не готовый SAP endpoint. Другие metadata-поля не показаны. Для V4 в примере не включён IEEE754Compatible=true; при таком режиме count передаётся строкой. Server-driven paging может добавить next link.",
+    "outcome": "Пользователь видит те же два заказа. Для V4 клиенту нужен другой разбор ответа.",
+    "caveat": "При IEEE754Compatible=true значение счётчика передаётся строкой. Сервер также может вернуть ссылку на следующую страницу. Эти примеры не сравнивают скорость протоколов.",
     "references": [
       {
         "title": "OData V2: JSON format",

@@ -1,6 +1,6 @@
 # Testing security and delivery
 
-Strong candidates explain how they know a solution works. Distinguish isolated unit tests, database or CDS tests, BO integration tests and real UI or service tests. State precisely which environment and behavior each result covers.
+Explain what each test proves. A unit test can isolate one rule. Other checks cover SQL or CDS logic, interactions with a business object, and the actual service or UI. Name the environment and observed result for each run.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Strong candidates explain how they know a solution works. Distinguish isolated u
 
 **Level:** Core
 
-**Short answer:** A useful test checks a real rule with known inputs and a clear expected result. It should behave the same each time and not depend on another test or shared production data. I cover errors and limits as well as success. A test that only creates an object or reaches a line of code says little about whether the business behavior is correct.
+**Short answer:** A useful ABAP Unit test checks one observable rule with known inputs and an explicit expected result. I isolate external dependencies and give each test fresh data. I include boundaries and failures so the test can catch a realistic regression.
 
-**Reasoning and example:** For a date-range validator, I prepare a valid range, equal start and end dates, and an end date before the start. The expected result follows the actual business rule: equal dates might be allowed or rejected, so I make that decision explicit. The test name describes the rule that would be broken.
+**Reasoning and example:** A booking may start and end on the same day. I test a normal range, two equal dates and an end date before the start. Only the last case should fail, and the assertion should check the reason for rejection.
 
-I keep the validator real and control any outside dependency, such as the current date. A failing assertion should explain which result was wrong. High coverage is useful for finding untested areas, but a test can execute every line without checking the right outcome. I therefore review the cases and assertions, not only the percentage. Fresh mutable fixtures belong in setup; do not rely on another test having run first.
+If the rule depends on today's date, I supply a fixed date. I create mutable test data in setup so a test can run alone or in any order. The test name describes the expected behavior.
 
-**Avoid this mistake:** High statement coverage alone does not prove that assertions or business cases are meaningful.
+**Avoid this mistake:** A test can execute every statement and still miss an incorrect total. Check the expected result and boundary cases.
 
 **Read and verify this answer:**
 
@@ -37,11 +37,11 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Core
 
-**Short answer:** Dependency injection means giving an object the helpers it needs instead of letting it create all of them internally. A test can supply a fake repository, clock or service client. Production supplies the real one through the same interface. This makes failures and timing predictable in tests. I keep the behavior I am testing real, rather than mocking it away.
+**Short answer:** Dependency injection lets the caller supply a repository, clock or service client. A test can control timeouts, data and timing through the same interface used in production. The real business rule still runs, so I can check how it responds.
 
-**Reasoning and example:** A retry policy may retry an idempotent remote lookup once. In a unit test, I supply a client that returns a timeout on its first call and customer C20 on its second. A controlled clock or delay seam avoids waiting real minutes. The test checks the actual policy: which failures it retries, how many attempts it allows and what result it returns.
+**Reasoning and example:** A lookup may retry once after a timeout. The test client times out on the first call and returns customer C20 on the second. I check the returned customer, two calls and one delay. An injected timer records the delay without making the test wait.
 
-Another case returns a business rejection that should not be retried. A third returns two timeouts: the policy must stop after two calls, request only one delay and return the final failure. If I replaced the retry policy itself with a mock, I would only prove my mock setup. The interface should describe the few operations the policy needs; copying a huge client interface makes both the design and test unnecessarily complicated.
+A business rejection should stop immediately. Two timeouts should produce a final failure after two calls. A narrow client interface lets the test describe these outcomes without implementing unrelated operations.
 
 **Avoid this mistake:** Mocking everything, including the object being tested, removes the behavior the test should verify.
 
@@ -66,16 +66,17 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Advanced
 
-**Short answer:** I test the real RAP business object with controlled data, using suitable EML tests where supported. I check successful changes, rejected changes, messages and what is saved. I also cover authorization and conflicting edits at the appropriate test level. Service and UI tests cover different behavior. Available RAP test frameworks depend on the target release.
+**Short answer:** I use EML to exercise the real RAP business object with isolated dependencies. I check FAILED, REPORTED and the buffered state, then test save separately and read back the persisted values. I cover rejected changes, permissions and concurrent updates at the appropriate level.
 
-**Reasoning and example:** For a Submit action, I create a request in the required initial state and call the real behavior. I check the resulting state and the FAILED and REPORTED responses. I verify persistence only after the intended save, because a change in the transaction buffer is not yet a committed database record.
+**Reasoning and example:** Submit changes a request to Submitted in the buffer, but a save validation can still reject it. I test both outcomes with controlled persistence. On success I read the final key and state in a fresh transaction. On rejection I verify that no unintended change remains.
 
-A second test submits an invalid request and checks that it is rejected without an unintended saved change. Separate tests cover the service protocol and real user permissions. A mocked Fiori success screen or a double replacing the BO cannot prove the implementation works. I state which dependencies were controlled and which real integration paths were actually executed.
+I clear the RAP buffer between tests and reset test data separately. ROLLBACK ENTITIES cannot undo a completed commit. I verify service behavior and actual user permissions separately because IN LOCAL MODE bypasses authorization checks.
 
-**Avoid this mistake:** A mock Fiori success or a doubled BO does not establish that the real RAP implementation works.
+**Avoid this mistake:** A simulated Fiori response or a BO double can hide a failing RAP save. Run an integration test against the real implementation.
 
 **Read and verify this answer:**
 
+- [SAP: RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-rap/common-response-parameters) - Compare the roles of FAILED, REPORTED and MAPPED for each operation.
 - [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
 
 <details>
@@ -95,16 +96,23 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Advanced
 
-**Short answer:** SQL and CDS test doubles replace supported database dependencies with test-controlled data. That lets a test run with known rows instead of changing production-like tables. I use the framework suited to the component and configure its dependencies carefully. I also clean up the test environment. These tests do not prove real database performance, network behavior or the complete authorization setup.
+**Short answer:** I use the ABAP SQL Test Double Framework for ABAP code that executes SQL. To test a CDS entity's joins or calculations, I use the CDS Test Double Framework. Both supply controlled rows while the logic under test still runs.
 
-**Reasoning and example:** For a CDS total, I load a small fixture with two currencies, an order without a matching text and one record that could match several joined rows. Then I check the expected totals and ensure no extra rows appear. This exposes model errors more clearly than testing against whatever data happens to be in a shared system.
+**Reasoning and example:** For a CDS total, I supply records in two currencies, an order without a text and an item with several matching rows. I check totals and row counts. This catches accidental row multiplication and missing records.
 
-The setup must cover the dependencies the tested component actually reads. An incorrect double configuration can test a different situation from production. After each test, the environment must be reset or destroyed appropriately. I still use real-system checks for the execution plan, deployed access control and integration behavior; a passing double-based test is not a HANA benchmark. A common lifecycle is to create the double environment once in class_setup, clear and load fixture data in setup, and destroy it in class_teardown. Use the actual framework contract; RISK LEVEL HARMLESS does not create the isolation.
+I create the environment in class_setup, clear doubles and load rows in setup, then destroy it in class_teardown. RISK LEVEL HARMLESS alone does not isolate database access.
 
-**Avoid this mistake:** Passing a double-based test is not a HANA execution-plan benchmark.
+If ABAP SQL reads a table already doubled for CDS, I check that both reads use the same double. With a single CDS environment created via create, I call enable_double_redirection where supported. With create_for_multiple_cds this happens automatically. A separate SQL double can cover a different table.
+
+The CDS test framework disables access control on the entity under test by default. To test DCL, I enable it and provide authorization data. Replacing a CDS dependency with an SQL double bypasses its DCL. I check deployed permissions and performance separately.
+
+**Avoid this mistake:** A test with doubles checks logic on controlled data. Measure the HANA execution plan and runtime on representative data separately.
 
 **Read and verify this answer:**
 
+- [SAP: RAP test classes and SQL redirection](https://help.sap.com/docs/ABAP_PLATFORM_2021/fc4c71aa50014fd1b43721701471913d/4338feeef5c444e3be05f5e672e1a954.html?locale=en-US&state=PRODUCTION&version=202110.002) - See how direct SQL and CDS can read the same test table. Check the creation method and target release.
+- [SAP: ABAP SQL Test Double Framework](https://help.sap.com/docs/ABAP_Cloud/bbcee501b99848bdadecd4e290db3ae4/abap-sql-test-double-framework?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Access control on a CDS dependency replaced by an SQL double is disabled.
+- [SAP: Testing access control on a CDS entity](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - The CDS testing environment can enable access control and supply authorization data for a test.
 - [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
 
 <details>
@@ -124,16 +132,17 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Core
 
-**Short answer:** ATC runs the static checks configured for the system and check variant. It can find code problems and check supported API or enhancement usage. A pass means those checks found no blocking issue; it does not prove every business case works. Unit tests, security tests and deployment checks are still needed. I record exemptions and the target release used for the checks.
+**Short answer:** The ATC check variant determines which checks run. It can include static analysis, API restrictions and even ABAP Unit tests. I verify the scope, target release and exemptions. Passing ATC still leaves business scenarios, deployed permissions and integration to check.
 
-**Reasoning and example:** A new RAP service may pass syntax and activation but still return the wrong total. It may also pass unit tests while using an API forbidden by the target rules. ATC and runtime tests answer different questions, so I keep their results separate in the handoff instead of summarizing everything as tested.
+**Reasoning and example:** A RAP service can return an incorrect total even when ATC reports no findings. A test with known amounts can catch that. Conversely, the calculation can be correct while an API check flags a dependency that is forbidden on the target system.
 
-I record the ATC variant and review any exemptions, including their reason and owner. If the target release changes, I recheck which rules and API classifications apply. An empty finding list is useful evidence, but it is not proof of complete Clean Core compliance, correct authorization for every user or a successful end-to-end business process.
+I record the variant, objects checked, tests actually executed and the reason and owner of each exemption. A release change can alter both the available checks and API classifications.
 
 **Avoid this mistake:** Do not say that an ATC pass proves an application is error-free or fully Clean Core compliant.
 
 **Read and verify this answer:**
 
+- [SAP: ABAP Test Cockpit and ABAP Unit](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/ensuring-quality-of-abap-code?locale=en-US&version=sap_btp) - Check whether the chosen ATC variant includes ABAP Unit and which tests it runs.
 - [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
 
 <details>
@@ -153,13 +162,13 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Core
 
-**Short answer:** I test what a user may do and what they must be prevented from doing. That includes direct API reads and actions, not only visible buttons. I check realistic roles, company or organizational limits, bulk requests and sensitive fields. Login, CDS access control and operation authorization are separate checks. Error messages must also avoid revealing data the user may not see.
+**Short answer:** I test allowed and denied reads and actions with representative roles, including direct API calls and mixed bulk requests. I check authentication, CDS access control and RAP operation authorization separately. I also verify that errors cannot expose restricted fields.
 
-**Reasoning and example:** A user assigned to company A should see A records and be unable to read B records by editing a URL. I also try an action using a known B record key, because hiding B in a list does not prove that the action is protected. A mixed bulk request should behave according to the documented authorization rules.
+**Reasoning and example:** A user may access company A only. In an authorized test environment I check that A records are visible, B records cannot be read by key and an action on a B record is denied. A mixed request must follow the documented rules and leave B unchanged.
 
-I test with restricted users as well as an administrator. The UI may hide fields or disable buttons for convenience, but a client can still call the backend directly. I inspect error details too: a rejection must not return another company's sensitive data. These checks make the actual security boundary visible.
+I compare results for restricted and administrative roles. I inspect the response body and verify stored values after a rejected operation.
 
-**Avoid this mistake:** Feature control, UI.hidden and disabled buttons are not sufficient security boundaries.
+**Avoid this mistake:** Feature control, @UI.hidden and disabled buttons can guide the user. Protect the operation with a server-side authorization check.
 
 **Read and verify this answer:**
 
@@ -195,11 +204,11 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Advanced
 
-**Short answer:** I use separate consumers to reproduce conflicting changes. One saves first, then the other tries to save an older version. I check the expected ETag and lock behavior. I also trigger a failure and inspect whether unintended partial data remains. Remote calls need separate retry and recovery tests, because rolling back the local database cannot undo every external effect.
+**Short answer:** I use two independent clients to test stale versions and lock conflicts. I inspect both the error and the saved record. To test rollback, I fail one step of an atomic change and verify that no partial result remains.
 
-**Reasoning and example:** Two clients read the same document version. Client A changes and saves it. Client B then sends a change with its older ETag, and the service should reject it where that concurrency check applies. I inspect both the response and stored document, rather than assume an error message guarantees the state stayed correct.
+**Reasoning and example:** Two clients read one version of an order. A saves a change. B sends the old ETag in If-Match. With ETag enforcement, the service should reject B's change and preserve A's values. I test lock conflicts separately with overlapping edits.
 
-For rollback, I fail a child operation inside the intended atomic group and check the related records. A separate scenario makes a remote call time out after the remote system may have acted. That case needs reconciliation or safe retry logic; a local rollback alone cannot tell me whether the remote work happened.
+For rollback I trigger an item failure and check both header and items. If an external system may already have posted a document before a timeout, I reconcile its state before retrying. Local rollback cannot undo a remote commit.
 
 **Avoid this mistake:** Sequential happy-path tests cannot establish concurrency safety.
 
@@ -250,13 +259,13 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Core
 
-**Short answer:** A useful handoff says what must be moved, configured and checked in the target system. I include object dependencies, roles, service setup and required communication settings. I record the source revision, target version, checks actually run and checks still pending. I also explain recovery if deployment fails. A successful transport import is only one part of making the application usable.
+**Short answer:** I list the source revision, target release, transport order, dependencies and required configuration. I assign owners for roles, services and connections. I distinguish completed checks from pending ones and include a recovery plan with clear conditions for using it.
 
-**Reasoning and example:** For a RAP service, I check that the data model, behavior, DCL, metadata and service dependencies arrive together. If a UI is involved, its deployment and roles must also be ready. A missing authorization or endpoint setup can leave a technically imported application unusable. I list these steps with an owner and expected result.
+**Reasoning and example:** For a RAP application I include the data model, behavior, DCL, metadata, service definition and binding. I list UI delivery, target publication and roles separately. A missing role can leave an imported application unusable.
 
-After import, the team should open the real endpoint with a representative user and run the agreed business flow. Local publication in the development system does not prove publication or configuration elsewhere. The handoff identifies the tested revision and a recovery approach, so support can tell what changed and what to do if the rollout is incomplete.
+After import, a representative user should open the actual endpoint and complete an agreed business flow. I record which state to verify and what to do if a step fails.
 
-**Avoid this mistake:** Local binding publication or a successful source copy is not proof of cross-system deployment.
+**Avoid this mistake:** A published binding in development tells you little about the target system. Verify that the imported service is active and accessible there.
 
 **Read and verify this answer:**
 
@@ -279,11 +288,11 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Advanced
 
-**Short answer:** I collect the exact symptom, affected users, time, inputs and deployed revision. Then I use authorized logs, dumps and traces to narrow down the cause. I reproduce safely and test a focused fix against the failing case. I separate code problems from configuration and data problems. Until evidence confirms the cause, I describe my explanation as a hypothesis.
+**Short answer:** I capture the symptom, time, affected users, inputs and deployed version. Authorized logs, dumps and traces help separate code defects from data or configuration problems. I reproduce the issue safely, then test the fix against the failure and the ordinary success path.
 
-**Reasoning and example:** A user reports occasional duplicate documents. I compare request identifiers, retries, timeouts and commit points to see whether the same operation was executed twice. A UI delay might hide the symptom without fixing a retry after a network failure. I avoid exposing sensitive payloads while collecting enough evidence to follow the request.
+**Reasoning and example:** A user sees occasional duplicate documents. I compare request IDs, timeout logs and commit times. If the first request committed before its response timed out, retrying it may have created a second document. I collect only the evidence needed to follow that sequence.
 
-Once the sequence is understood, I add a regression case that reproduces it and verify the expected outcome after the change. I also check the ordinary success path and any duplicate-recovery behavior. The rollout record should distinguish confirmed findings from open questions, so the next person does not treat an attractive but untested explanation as the root cause.
+I reproduce the retry in a test and verify that it returns the first result without posting again. I record confirmed causes separately from remaining hypotheses.
 
 **Avoid this mistake:** A plausible explanation without evidence should not be presented as a confirmed root cause.
 
@@ -308,11 +317,11 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Core
 
-**Short answer:** I say exactly what I checked and what I did not run. Prepared test cases are not passing test results. I name the source revision, environment and observed outcome for actual runs. If I only reviewed local files, I say that clearly and list the SAP checks still needed. This makes the handoff useful and avoids giving false confidence.
+**Short answer:** I mark each case as prepared, executed or pending. For a run I name the revision, environment and observed outcome. For a pending check I explain what remains, where to run it and what result would count as success.
 
-**Reasoning and example:** An honest handoff might say: I reviewed revision [revision] and prepared EML cases for valid submission, missing data and rejected authorization. I have not run them in SAP yet. Activation, ABAP Unit and ATC must still be executed in [target system]. The placeholders must be replaced with the real revision and environment.
+**Reasoning and example:** A sample handoff could say, "I prepared EML tests for valid submission, missing data and denied access. The code review is complete. Activation, ABAP Unit and ATC are still pending in the target system." Add the actual revision and environment when you use it.
 
-If local JSON or frontend checks passed, I list those as their own results. They can prove file structure or browser behavior, but they cannot prove SAP activation or a real RAP save. I include the exact next action and expected result so another developer can finish validation without guessing which evidence is still missing.
+Record local file or browser checks separately. A screen with simulated responses can validate the user interaction while leaving the real RAP save untested.
 
 **Avoid this mistake:** Never claim a passing SAP syntax check, measured coverage or successful activation without an actual run.
 

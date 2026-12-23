@@ -1,6 +1,6 @@
-# IDoc, ALE, AIF, and interface operations
+# IDoc, ALE, AIF and interface operations
 
-Follow an integration message from business intent through routing, validation, posting, and recovery. IDoc is a structured message and processing technology; AIF supplies interface processing and operational capabilities for configured scenarios rather than replacing the transport. Classic transaction examples apply only where available; AIF capabilities, installed content, and usage rights depend on the product and contract.
+Trace a message from routing to validation, posting and recovery. Confirm which tools, AIF content and usage rights are available for the product and release in use.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Follow an integration message from business intent through routing, validation, 
 
 **Level:** Core
 
-**Short answer:** An IDoc has control data, business data in segments and a processing-status history. The message type says what business message it represents. The basic type defines the standard structure, and an extension adds supported customer segments. Sender and receiver must agree on these parts; adding a segment definition does not automatically fill or process its values.
+**Short answer:** An IDoc has a control record, data records containing segments, and a status history. The message type describes the business purpose. The basic type defines the standard structure. An extension adds supported custom segments.
 
-**Reasoning and example:** An order message needs an extra customer reference. I check whether a supported IDoc extension is appropriate, then arrange for the sender to fill the new segment and the receiver to understand it. Middleware mappings may need an update too. Declaring the extension in configuration alone does not transfer the business value into the target order.
+**Reasoning and example:** For an order message, ORDERS describes the business message and ORDERS05 is one possible basic type. A customer reference may require a segment in an agreed extension.
 
-When diagnosing the message, the control record helps identify routing and structure, data records hold the actual values, and status records show processing progress. The technical IDoc number identifies that message. It is not automatically the number of the order created by the receiver, so I keep the business reference for correlation.
+Check that the sender populates the new segment, middleware preserves it and the receiver maps it. Use the control record to verify the partners and structure version.
 
-**Avoid this mistake:** Message type and basic type have different jobs. An IDoc number is also not automatically the target business document number.
+**Avoid this mistake:** The technical IDoc number identifies a message in a system. Retain the business reference to locate the resulting order.
 
 **Read and verify this answer:**
 
@@ -37,13 +37,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** The ALE distribution model describes configured distribution relationships. A partner profile says how a partner's messages are handled. A port defines the technical communication mechanism, and an inbound process code selects processing logic. I check these settings together. A valid payload cannot post correctly if it reaches the wrong partner rule or processor.
+**Short answer:** The ALE distribution model describes who exchanges which messages. A partner profile defines handling for a partner and message. A port specifies the technical channel. An inbound process code selects the receiving logic.
 
-**Reasoning and example:** An inbound order IDoc arrives, but the receiver cannot select the expected processing. I inspect the partner and message settings, then the assigned process code and application implementation. In a classic landscape, WE20 shows partner profiles and WE21 shows ports; BD64 is relevant where an ALE distribution model controls the scenario.
+**Reasoning and example:** An order reaches the receiver but never enters the expected application logic. Match the sender and message type to the inbound partner profile, then verify the process code and implementation.
 
-Not every interface uses the same model-driven routing. A logical or business partner identifies a participant, while a port and an RFC destination serve different technical roles. A successful connection test only proves part of the path. It does not prove that the right partner-profile entry matches or that the inbound processor can post this business data.
+Where available, inspect the distribution model in BD64, partner profile in WE20 and port in WE21. A port may refer to an RFC destination. Some interfaces determine receivers outside the distribution model.
 
-**Avoid this mistake:** A successful connection test proves neither correct partner-profile matching nor that the selected inbound process can post the payload.
+**Avoid this mistake:** A successful connection test leaves routing, partner selection and application processing unverified.
 
 **Read and verify this answer:**
 
@@ -66,13 +66,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** Outbound processing creates an IDoc from a business trigger, chooses a receiver and sends it through the configured channel. Inbound processing receives it and passes it to the appropriate application logic. Each stage records progress. Receiving the message is not the same as posting its business document, especially when processing waits for a background run.
+**Short answer:** The sender creates an IDoc from a business trigger, determines a receiver and dispatches the message. The receiver records the inbound IDoc, selects the processing logic and attempts to post an application document. Track each stage separately.
 
-**Reasoning and example:** A sales process produces an outbound order message. Depending on the scenario, the trigger may be application output, change pointers or an application API. The sender creates the IDoc and dispatches it. The receiver can store the incoming IDoc immediately but postpone application processing until a scheduled job runs.
+**Reasoning and example:** A sales order triggers an outbound message. The receiving system stores it, then a background run posts the order. The interval between receipt and posting is normal for deferred processing.
 
-I therefore track creation, dispatch, receipt and posting as separate milestones. If the sender says it dispatched the message, I still inspect the receiver's status and linked document. Immediate, collected and background settings affect timing. Sender and receiver may also use different technical IDs, so I correlate them using message context and business references rather than assume the numbers match.
+Depending on configuration, application output, change pointers or an API can trigger creation. Compare message history and business references across systems because technical numbers can differ.
 
-**Avoid this mistake:** Creation, dispatch, receipt, and business posting are separate milestones; success at one does not establish success at all later stages.
+**Avoid this mistake:** Confirm posting by checking the receiver’s application document. Sender dispatch alone is insufficient.
 
 **Read and verify this answer:**
 
@@ -95,13 +95,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** I read the status together with direction, history and its detailed message. Common inbound statuses are 51 for a posting error, 53 for a posted application document and 64 for pending application processing. Outbound 03 means the data reached the port. It does not prove that the receiving system created the business document.
+**Short answer:** Outbound 03 means handoff to the port. Inbound 64 means ready for application processing, 51 indicates a posting error and 53 indicates successful application posting. Read the history, message and document link together.
 
-**Reasoning and example:** An outbound IDoc shows 03, while the customer says no order exists. That is possible: the sender has handed data to the port, but later transport or receiver processing may have failed. I follow the message into the receiver and inspect its status and application messages. Outbound 30 commonly means it is still ready for dispatch.
+**Reasoning and example:** The sender shows 03, but the customer has no order. Check transport and the receiver’s status. With 51, read the application error. With 64, check how the pending IDocs are scheduled.
 
-For an inbound 51, I read the error instead of guessing from the number alone. For 53, I verify the linked application document and any later business steps the requirement includes. Even a successful posting status does not prove that every downstream approval or delivery process has completed.
+With 53, verify the linked document and any required later steps such as approval or delivery. Interpret any additional status using its direction and the actual process.
 
-**Avoid this mistake:** Read status by direction and meaning, not by whether its number looks low. Outbound success does not prove receiver posting.
+**Avoid this mistake:** Status numbers are codes, not a progress scale. Outbound success does not confirm inbound posting.
 
 **Read and verify this answer:**
 
@@ -124,13 +124,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** I locate the message using sender, receiver, message type, business key and time. Then I inspect control data, segments and status history. This tells me whether generation, routing, transport or application posting failed. I follow the evidence to the relevant monitor rather than repeatedly checking connectivity for every kind of error.
+**Short answer:** Search by sender, receiver, message type, business reference and time. Inspect the control record, segments and status history. Locate the failure in creation, routing, transport or posting before choosing a monitor.
 
-**Reasoning and example:** The sender shows dispatch, but no matching IDoc appears on the receiver. I first verify the search criteria, including partner and time range. If the message is genuinely missing, I inspect the technical channel, middleware or relevant RFC queue. That is different from a receiver that already has the IDoc in application-error status 51.
+**Reasoning and example:** If the sender shows dispatch but the receiver has no IDoc, check partner and time filters first. Then follow the configured channel and any middleware message ID.
 
-For status 51, I read the business error and check mappings, master data and permissions. WE02 or WE05 can help with classic IDoc inspection, while communication and application monitors show failures outside that record. Repeated destination tests will not repair an invalid material number that the application is correctly rejecting.
+In classic systems use WE02 or WE05 for the IDoc, SM58 for tRFC or SMQ1 and SMQ2 for the corresponding qRFC queues. For status 51 inspect the application error, master data, mapping and permissions.
 
-**Avoid this mistake:** Repeatedly testing a destination will not fix an application validation error, and an empty IDoc search may simply use the wrong partner or time range.
+**Avoid this mistake:** Repeated connection tests cannot correct an invalid material number rejected by application logic.
 
 **Read and verify this answer:**
 
@@ -154,13 +154,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Advanced
 
-**Short answer:** I correct the cause and check whether the business document already exists before reprocessing. Then I use the supported restart path for that message and status. After retry, I verify both the IDoc and the business result. Duplicate prevention needs a stable business reference or documented application rule, not blind trust in a technical message number.
+**Short answer:** Fix the cause, then look for an existing document using the external business reference. Restart only the affected message through the supported path for its status. Verify the final IDoc status and business document.
 
-**Reasoning and example:** An IDoc failed during order processing, but the outcome is unclear after a timeout. I search for the expected order using the external business reference before trying again. If it already exists, recovery must follow the documented process rather than create another order. Where appropriate and authorized, BD87 can reprocess the original IDoc.
+**Reasoning and example:** A timeout leaves an order’s outcome unknown. Look up the external order number first. If the order exists, reconcile it. If it is missing, use the authorized restart path, such as BD87 for eligible classic cases.
 
-Creating a test copy or sending a new message gives it a new technical identity. That can bypass duplicate checks that only remember the old IDoc number. I preserve the original history and correlation, then inspect the final status and linked document. Manually making a status look successful does not fix the failed business step.
+Preserve the status history and record what was corrected. A new copy receives another IDoc number and may bypass duplicate checks that use only the old number.
 
-**Avoid this mistake:** Changing a status to look successful, or creating another IDoc blindly, does not repair the original error and may duplicate its business effect.
+**Avoid this mistake:** Manually forcing a success status hides the symptom and leaves the failed business step unresolved.
 
 **Read and verify this answer:**
 
@@ -183,16 +183,17 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** AIF helps teams process, monitor and recover interface messages with useful business context. Depending on configuration, it can provide mappings, checks and actions. It does not replace the underlying transport or automatically cover every interface. I verify the target product's supported features and usage rights before proposing a custom AIF solution.
+**Short answer:** SAP Application Interface Framework (AIF) lets teams process, monitor and recover configured interface messages using business keys. It can provide mappings, checks and actions. Message delivery still relies on the underlying integration technology.
 
-**Reasoning and example:** A business operator needs to find failed messages by order number rather than decode a technical queue entry. A configured AIF interface can expose that business key, explain a mapping error and provide an authorized recovery path. The message may still travel through an underlying technology such as IDoc; AIF adds processing and operating support around the configured scenario.
+**Reasoning and example:** An operator finds a failed message by order number, sees a missing code mapping, corrects the cause and restarts the permitted step.
 
-Before designing custom interfaces, I confirm the current product scope and the customer's entitlement. SAP distinguishes full custom-interface use from limited runtime rights included in particular products. Seeing an AIF screen does not prove unrestricted custom-development rights or identical features in every cloud and on-premise edition.
+Check the product version, installed content and usage rights. Limited runtime rights for delivered interfaces may differ from the rights required for custom interfaces.
 
-**Avoid this mistake:** AIF does not replace the transport. Its presence does not prove unrestricted custom-use rights or the same features in every product.
+**Avoid this mistake:** Seeing an AIF monitor does not mean every interface is covered or that custom development is licensed.
 
 **Read and verify this answer:**
 
+- [SAP Application Interface Framework](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/1eb1380f367449b1a8bb08cec1dd7bc9.html?version=202310.002) - Confirm interface engines, mappings and processing features for your release.
 - [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
 - [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html) - Check the interface configuration and the actual business result, not just its technical message status.
 
@@ -213,13 +214,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Advanced
 
-**Short answer:** Structure mapping changes the shape of a message. Value mapping translates codes, such as an external company code into an internal one. Checks validate data, and actions perform the configured work. I keep these responsibilities clear and check the actual interface sequence. Passing AIF checks does not remove the target application's own validation or transaction rules.
+**Short answer:** Structure mapping places data in target fields. Value mapping converts codes. Checks validate data. Actions run configured processing such as posting a document. The actual sequence depends on the interface engine and configuration.
 
-**Reasoning and example:** A partner sends company code EXT01, but SAP expects 1000. Value mapping translates the code, while structure mapping puts it into the field expected by the target. A check can reject a missing or invalid mapping before the posting action calls the application. The operator should see which source value needs attention and who owns that mapping.
+**Reasoning and example:** A supplier sends company code EXT01. Map it to 1000, place the value in the target company code field and validate it before posting. Report unmapped codes with enough detail to correct them.
 
-I verify the configured engine and processing order rather than assume every AIF interface follows the same steps. The posting action still needs application authorization, duplicate protection and correct commit handling. Adding arbitrary commits can leave partially completed processing that cannot be recovered as intended. Changes to mapping rules also need version-aware testing.
+Inspect the configured sequence. The application still controls its business validations and transaction boundaries. Test mapping changes with both current and pending messages.
 
-**Avoid this mistake:** The target application still validates its business data. Extra commits inside an action can make recovery inconsistent.
+**Avoid this mistake:** An extra COMMIT inside an action can leave a partial result that a later restart repeats.
 
 **Read and verify this answer:**
 
@@ -243,16 +244,17 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Advanced
 
-**Short answer:** I make messages searchable by useful business keys and send alerts to the people responsible for them. Viewing a payload, editing it and restarting processing need separate permissions. The monitor should explain the failure without exposing unnecessary sensitive data. Recipient assignment helps route work, but it does not replace authorization checks.
+**Short answer:** Index meaningful business keys and route alerts to responsible recipients. Give separate permissions for viewing data, editing fields and restarting messages. Limit sensitive information in logs and monitor views.
 
-**Reasoning and example:** A finance operator needs to investigate a failed cost-center mapping. The monitor should show the source value, affected business reference and mapping error. That does not mean the operator should see every other interface or be able to change invoice amounts. I test view, edit, restart and cancel permissions separately.
+**Reasoning and example:** A finance operator investigating a cost center mapping needs the source code, document reference and error. The operator may have no reason to see unrelated payment details or change the amount.
 
-In classic AIF, permissions can be scoped by namespace, interface, version and activity, with relevant field restrictions also considered. Tools such as /AIF/IFMON and /AIF/ERR apply where installed; cloud products use their supported apps and roles. I test access with real restricted identities, because a helpful screen layout alone does not enforce the allowed data scope.
+In classic AIF, check namespace, interface, version, activity and field restrictions. Where available, review /AIF/IFMON and /AIF/ERR. Verify each role with a restricted test user.
 
-**Avoid this mistake:** Being a monitor recipient does not grant permission to every payload. Viewing and changing sensitive data need explicit access checks.
+**Avoid this mistake:** Alert routing tells people about a failure. It does not replace authorization for the affected data or operation.
 
 **Read and verify this answer:**
 
+- [SAP AIF business users](https://help.sap.com/docs/ABAP_PLATFORM_NEW/621bb4e3951b4a8ca633ca7ed1c0aba2/81a480552efc662de10000000a441470.html?locale=en-US&state=PRODUCTION&version=202110.latest) - Check the configured recipients and business user responsibilities.
 - [SAP AIF error-handling authorization](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/15191356b594612de10000000a441470.html) - Check the interface configuration and the actual business result, not just its technical message status.
 
 <details>
@@ -272,13 +274,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Advanced
 
-**Short answer:** Before restarting, I check which processing engine owns the message and which steps already succeeded. I also check what the restart will repeat and which fields an operator may change. The correction and retry must preserve the audit trail. AIF restart behavior varies by interface; it does not undo a business document that was already committed.
+**Short answer:** Find which engine controls the message, which steps committed and what a restart will repeat. Check whether a document already exists. Allow only authorized corrections, preserve the change history and verify the outcome.
 
-**Reasoning and example:** An AIF monitor shows an error for an interface that uses IDoc processing underneath. Another interface may instead run AIF-controlled actions. Their restart behavior can differ, so I inspect the configuration and supported recovery procedure before choosing a button. I avoid starting retries simultaneously in AIF and in the underlying technical monitor.
+**Reasoning and example:** An AIF screen shows a timeout. If an IDoc processor owns the operation, its restart path may differ from an AIF action. Look up the order before resubmitting.
 
-If the error followed a timeout, I first check for an existing target document. An authorized operator can then correct permitted fields or retry the appropriate failed step. Afterward, I verify the business result and message status. Resubmission is neither a general rollback nor automatically a request to create a completely new business transaction.
+Record the original value, authorized change and reason. Verify the final message status and linked application document. Resolve any partial success before starting another operation.
 
-**Avoid this mistake:** Resubmission cannot undo an earlier commit. Check what it actually repeats before treating it as a new request.
+**Avoid this mistake:** Resubmission does not reverse a committed document. Replaying a successful step can duplicate it.
 
 **Read and verify this answer:**
 
@@ -301,13 +303,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** OData provides HTTP-based queries and business operations. IDoc provides structured messages for established application-integration scenarios. AIF adds processing, monitoring and recovery around supported interfaces. They can work together because they solve different needs. I choose the available business contract and delivery behavior first, then decide how operators will monitor it.
+**Short answer:** OData supports HTTP queries and operations. IDoc carries structured business messages between applications. AIF adds monitoring, processing and recovery to supported interfaces. Choose the business API and delivery model first, then the operational tools.
 
-**Reasoning and example:** A Fiori app needs to read the current status of one request, so a supported OData service can fit. An established partner already sends order messages through an IDoc scenario with asynchronous processing. Replacing that working contract just because OData sounds newer may add cost without improving the business process.
+**Reasoning and example:** A Fiori app reads the current order status through OData. A partner sends orders through an existing IDoc interface. AIF can help operators find and recover failed messages for that configured interface.
 
-AIF may help operators investigate and recover those messages if the interface is configured for it. It is not a third wire protocol competing with HTTP or IDoc transport. OData also supports system integration, not only UI screens, and IDocs need not wait for batch-only dispatch. The required response timing and supported application interface drive the choice.
+Check supported operations, expected response time, ordering, retries and available monitoring. OData also works between systems. IDoc dispatch can be immediate or deferred.
 
-**Avoid this mistake:** AIF is not a third wire protocol, OData is not limited to UI use, and IDoc is not restricted to batch-only dispatch.
+**Avoid this mistake:** AIF can work alongside IDoc. Treating them as mutually exclusive transport protocols hides their different roles.
 
 **Read and verify this answer:**
 
@@ -330,13 +332,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Advanced
 
-**Short answer:** I test the complete path from incoming message to the business document. That includes permissions, data checks, duplicate handling and recovery after failures. I also test who may view, edit or restart messages. Final checks compare business counts and amounts, because a green monitor or transport acknowledgment alone does not prove the right result.
+**Short answer:** Test the complete path from incoming message to recorded document. Verify data, permissions, duplicates and recovery. Check who can view, edit or restart messages. Reconcile document counts, amounts and currencies at the receiver.
 
-**Reasoning and example:** A controlled test sends an order, loses the response and retries it. I verify that recovery finds or safely reuses the first result instead of creating another order. Other tests cover missing mappings, invalid segments, unavailable receivers and messages whose processing depends on order. The actual target document is part of the evidence.
+**Reasoning and example:** In a test system, simulate a lost order confirmation and repeat delivery under the original reference. Verify that only one order exists with the expected items and amounts.
 
-I also log in as an operator who may inspect errors but must not edit amounts or resubmit a restricted interface. Those attempts should be denied. Results should identify the business key, interface version and execution time. A mocked transport can reproduce errors but cannot prove the real receiver's persistence, authorization or duplicate protection.
+Include missing mappings, invalid master data and unavailable receivers. Confirm that a read-only operator cannot edit amounts or restart restricted messages. Record sanitized evidence, business key, interface version and time.
 
-**Avoid this mistake:** A mock transport or successful technical acknowledgment does not verify the real receiver's persistence, authorization, duplicate handling, or operational recovery.
+**Avoid this mistake:** Simulated transport can reproduce a failure. Verify persistence, authorization and duplicate handling with the actual test receiver as well.
 
 **Read and verify this answer:**
 
@@ -363,3 +365,5 @@ Follow the message to the business outcome. The AIF band represents supported co
 - [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html)
 - [SAP AIF error-handling authorization](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/15191356b594612de10000000a441470.html)
 - [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html)
+- [SAP Application Interface Framework](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/1eb1380f367449b1a8bb08cec1dd7bc9.html?version=202310.002)
+- [SAP AIF business users](https://help.sap.com/docs/ABAP_PLATFORM_NEW/621bb4e3951b4a8ca633ca7ed1c0aba2/81a480552efc662de10000000a441470.html?locale=en-US&state=PRODUCTION&version=202110.latest)

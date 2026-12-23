@@ -5,12 +5,18 @@ interview answer. Its learning levels and recommended paths describe the first.
 Interview follow-ups, strong-answer signals and evidence prompts support the
 second. Do not collapse both into a single label such as Senior.
 
+The home screen lists topics. Each section starts with a short answer a reader
+can scan before opening an example. Question-only and complete-answer views,
+reading paths, code walkthroughs and quizzes are optional. The SAP architect
+topic uses cross-system decisions, explicit constraints and verifiable outcomes.
+The SAP Fiori topic connects UI behavior to metadata, SAPUI5 and backend access.
+
 ## Sources of truth
 
 - `content/*.json`: English questions, short answers, details, pitfalls and sources.
 - `locales/ru/`: intentional Russian localization; preserve ABAP/SAP identifiers.
 - `curriculum/learning.json`: learning levels, optional prerequisite links and
-  the recommended paths for the ten user-facing topics.
+  one optional reading path for each topic.
 - `scripts/study_topics.py`: topic and subtopic membership.
 - `examples/`, `lessons/`, `quiz/` and `visuals/`: the authored supporting material.
 

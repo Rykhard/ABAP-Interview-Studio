@@ -1,4 +1,5 @@
 """Publication regressions: excluded files, escaped links and repeatable output."""
+import base64
 import hashlib
 import json
 import sys
@@ -7,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from publication import local_target, package_site, publication_files
+from publication import local_target, package_site, publication_files, static_headers
 
 
 class PublicationTests(unittest.TestCase):
@@ -32,6 +33,27 @@ class PublicationTests(unittest.TestCase):
         path.write_text('<svg/>', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Non-public'):
             publication_files(self.root)
+
+    def test_synthetic_credentials_block_packaging_without_echoing_content(self):
+        private_markers = [
+            'ghp_' + 'f' * 36,
+            'JOB_RATE_SECRET=' + 'example' * 4,
+            '"CLOUDFLARE_API_TOKEN": "' + 'fake' * 10 + '"',
+            '-----BEGIN ' + 'PRIVATE KEY-----',
+        ]
+        for marker in private_markers:
+            with self.subTest(kind=marker[:3]):
+                (self.root / 'README.md').write_text(marker, encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'credential.*README.md') as failure:
+                    package_site(self.root)
+                self.assertNotIn(marker, str(failure.exception))
+                self.assertFalse((self.root / 'dist').exists())
+
+    def test_secret_binding_names_and_instructions_are_safe(self):
+        (self.root / 'README.md').write_text(
+            'Configure JOB_RATE_SECRET in Pages. Use env.JOB_RATE_SECRET in the function.',
+            encoding='utf-8')
+        package_site(self.root)
 
     def test_encoded_link_cannot_escape(self):
         with self.assertRaisesRegex(ValueError, 'escapes'):
@@ -62,6 +84,33 @@ class PublicationTests(unittest.TestCase):
             data = (self.root / 'dist' / item['path']).read_bytes()
             self.assertEqual(item['sha256'], hashlib.sha256(data).hexdigest())
             self.assertEqual(item['bytes'], len(data))
+
+    def test_hashes_cover_local_scripts_and_styles_only(self):
+        source = (Path(__file__).resolve().parents[1] / '_headers').read_bytes()
+        (self.root / '_headers').write_bytes(source)
+        (self.root / 'START_HERE.html').write_bytes(
+            b'<script>first\r\nline</script><script type="application/json">{}</script>'
+            b'<style>h1{color:navy}</style><script>next()</script>')
+        (self.root / '404.html').write_bytes(b'<style>p{margin:0}</style>')
+        headers = static_headers(publication_files(self.root)).decode()
+        policy = next(line for line in headers.splitlines() if 'Content-Security-Policy:' in line)
+        rules = {rule.split()[0]: rule.split()[1:] for rule in policy.split(':', 1)[1].split(';')}
+
+        def digest(data):
+            return "'sha256-" + base64.b64encode(hashlib.sha256(data).digest()).decode() + "'"
+
+        self.assertCountEqual(rules['script-src'], [digest(b'first\nline'), digest(b'next()')])
+        self.assertCountEqual(rules['style-src'], [digest(b'h1{color:navy}'), digest(b'p{margin:0}')])
+        for rule in ('default-src', 'object-src', 'base-uri', 'frame-ancestors', 'script-src-attr', 'form-action'):
+            self.assertEqual(rules[rule], ["'none'"])
+        self.assertEqual(rules['connect-src'], ["'self'"])
+        self.assertNotIn('__', policy)
+        self.assertNotIn('unsafe-eval', policy)
+
+    def test_unexpected_executable_script_fails_the_build(self):
+        (self.root / 'START_HERE.html').write_text('<script src="https://example.org/a.js"></script>', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Unexpected script'):
+            package_site(self.root)
 
 
 if __name__ == '__main__':

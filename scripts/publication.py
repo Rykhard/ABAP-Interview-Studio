@@ -1,11 +1,14 @@
 """Package the portable app using an explicit, validated publication boundary."""
+import base64
 import hashlib
 import json
 import re
 import shutil
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.parse import unquote
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from public_safety import reject_credentials
 
 PUBLIC_DIRECTORIES = {
     'assets': {'.svg', '.png', '.ico'},
@@ -13,6 +16,50 @@ PUBLIC_DIRECTORIES = {
     'pdf': {'.pdf'}, 'flashcards': {'.tsv', '.png'},
     'study': {'.md'}, 'topics': {'.md'}, 'review': {'.md'}, 'docs': {'.md'},
 }
+
+
+class InlineAssets(HTMLParser):
+    """Hash only the portable document's executable blocks and style sheets."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.hashes = {'script': set(), 'style': set()}
+        self.block = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.hashes:
+            return
+        if tag == 'script' and dict(attrs).get('type') == 'application/json':
+            return
+        if attrs:
+            raise ValueError(f'Unexpected {tag} attributes in the static build')
+        self.block = tag
+
+    def handle_data(self, text):
+        if self.block:
+            digest = hashlib.sha256(text.encode('utf-8')).digest()
+            self.hashes[self.block].add("'sha256-" + base64.b64encode(digest).decode('ascii') + "'")
+
+    def handle_endtag(self, tag):
+        if tag == self.block:
+            self.block = None
+
+
+def static_headers(files):
+    """Read with universal newlines to match browser HTML parsing on every OS."""
+    template = files['_headers'].read_text(encoding='utf-8')
+    assets = InlineAssets()
+    for name in ('index.html', '404.html'):
+        assets.feed(files[name].read_text(encoding='utf-8'))
+    assets.close()
+    for tag, hashes in assets.hashes.items():
+        marker = f'__{tag.upper()}_HASHES__'
+        if marker in template and not hashes:
+            raise ValueError(f'Missing inline {tag} in the static build')
+        template = template.replace(marker, ' '.join(sorted(hashes)))
+    if any(len(line) > 2000 for line in template.splitlines()):
+        raise ValueError('Static header exceeds the Pages line limit')
+    return template.encode('utf-8')
 
 
 def publication_files(root):
@@ -75,7 +122,9 @@ def package_site(root):
     if output.resolve() != output:
         raise ValueError('dist must be a real directory inside the repository')
     files = publication_files(root)
+    reject_credentials(files)
     validate_links(root, files)
+    headers = static_headers(files)
     existing = {p.relative_to(output).as_posix() for p in output.rglob('*') if p.is_file()}
     unexpected = existing - set(files) - {'deployment-manifest.json'}
     if unexpected:
@@ -92,7 +141,10 @@ def package_site(root):
     for name, source in sorted(files.items()):
         destination = output / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, destination)
+        if name == '_headers':
+            destination.write_bytes(headers)
+        else:
+            shutil.copyfile(source, destination)
         data = destination.read_bytes()
         manifest.append({'path': name, 'bytes': len(data),
                          'sha256': hashlib.sha256(data).hexdigest()})

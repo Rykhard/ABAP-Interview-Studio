@@ -1,6 +1,6 @@
 # RAP service design and advanced behavior
 
-Use this segment for deeper follow-up questions. Connect each feature to a concrete requirement and explain its limits. Release-specific BDL syntax and UI behavior must be checked against the employer's ABAP and SAPUI5 versions.
+Work through stale edits, permissions, actions, query providers and service delivery. Check release-dependent behavior in the target ABAP and SAPUI5 versions.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Use this segment for deeper follow-up questions. Connect each feature to a concr
 
 **Level:** Core
 
-**Short answer:** A lock stops conflicting processing while it is held. An ETag lets a write request check whether the data has changed since the client read it. They solve different problems and are often needed together. RAP declares the relevant lock and version handling in behavior. Draft scenarios also need total-ETag handling for relevant changes to active data.
+**Short answer:** A pessimistic lock prevents conflicting changes while it is held. An entity ETag detects a stale update when the client sends If-Match. The root total ETag helps detect changes to active data when a draft resumes after its exclusive lock expires.
 
-**Reasoning and example:** Ana and Ben read order 4704 at quantity 2 with ETag V1. Ana saves quantity 3, producing ETag V2. Ben tries to save quantity 4 with his older V1. The If-Match check rejects that stale update, leaving quantity 3 intact. Ben must refresh and decide whether quantity 4 is still the change he wants. The ETag did not reserve the order while he was reading it.
+**Reasoning and example:** Ana and Ben both read order 4704 at version V1. Ana saves a new quantity and the version becomes V2. Ben submits his change with If-Match V1. The service rejects the stale write, so he must reread the order.
 
-A pessimistic lock addresses conflicting processing during the period it is held. Draft editing and changes to active data require the matching draft lock and total-ETag design. Test stale updates and draft resume behavior separately. A lock is temporary coordination; an ETag is a version check, and neither is an audit log.
+Test a stale entity update separately from draft Resume. After the draft lock expires, change an active child and check that the root total ETag reflects that change.
 
-**Avoid this mistake:** Locking and logging are different concepts; an ETag is not a log and does not reserve the object.
+**Avoid this mistake:** An ETag detects a version conflict. It never reserves the record or records a change history.
 
 **Read and verify this answer:**
 
@@ -63,17 +63,15 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Advanced
 
-**Short answer:** Global authorization asks: may this user perform Update in general? Instance authorization asks: may this user update this particular record? Here, instance means a business-object record, not an ABAP class instance. DCL controls which rows a read returns. A precheck can reject incoming values before they enter the transactional buffer.
+**Short answer:** Global authorization checks the operation for the user. Instance authorization checks it against the existing record. A precheck can reject incoming values before they enter the buffer. CDS access control (DCL) filters reads.
 
-**Reasoning and example:** A user may change projects in Company Code 1000, but not 2000. The global check permits Update as an operation. The instance check permits project A in 1000 and rejects project B in 2000. A global pass is not permission to change every project.
+**Reasoning and example:** A user may edit projects in company code 1000 only. Instance authorization allows an edit to a project in 1000. A precheck must also consider a proposed move to 2000 if that move is forbidden.
 
-The BDEF can declare authorization master ( global, instance ). get_global_authorizations receives requested_authorizations without record keys. get_instance_authorizations also receives keys and returns decisions identified by %tky. AUTHORITY-CHECK with BUKRS DUMMY ignores that field; the instance check instead supplies the existing project's CompanyCode.
+For authorization master ( global, instance ), get_global_authorizations receives requested_authorizations. get_instance_authorizations also receives keys and returns decisions by %tky. In AUTHORITY-CHECK, BUKRS DUMMY skips that field. Use the actual company code when the check depends on it.
 
-Instance authorization checks existing data, not the new values submitted by the current request. For Create, or an Update that changes CompanyCode, check the proposed value in a precheck when that boundary needs protection. Otherwise, being allowed to edit a project in 1000 could be mistaken for permission to move it to 2000. CDS DCL remains responsible for read filtering.
+Test creation and updates with forbidden values through the service. Separately test an authorized user editing a closed project. Feature control can disable that operation for business reasons.
 
-Feature control has another job: availability under business rules. A closed project may be uneditable even for an authorized user. Test both an unauthorized user on an editable project and an authorized user on a closed project through the service, not only through disabled buttons.
-
-**Avoid this mistake:** Global authorization, instance authorization, DCL, prechecks and feature control solve different problems. A global pass or disabled button does not secure every record or incoming value.
+**Avoid this mistake:** A disabled button cannot protect a direct service call from an unauthorized user.
 
 **Read and verify this answer:**
 
@@ -110,17 +108,18 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Advanced
 
-**Short answer:** Where the behavior syntax supports it, authorization: none exempts that action from its RAP authorization checks. It does not make the whole service anonymous. Service authentication and checks inside called APIs can still apply. Use this only when the action's security design justifies the exemption. Do not add it simply to make an authorization error disappear.
+**Short answer:** Where supported, authorization: none exempts this action from RAP operation authorization. The service can still require authentication, and a called API may enforce its own permissions. Verify that every intended service user may perform this action.
 
-**Reasoning and example:** Consider an action whose result is intentionally available to every authenticated user of that service and needs no object-specific permission. Its design may justify an explicit RAP authorization exemption. Document what data it reads or changes and why access at the service boundary is enough for that action.
+**Reasoning and example:** A service lets every signed-in user preview a calculation on their own input. That might justify an exemption. Approving a purchase order would require a separate permission decision.
 
-If the action calls another API, that API may still check its own permissions and reject the call. Conversely, exempting a sensitive approval action can remove a necessary protection even when login is still required. Test with a user who can access the service but should not perform privileged work. Verify the exact syntax and supported action contract on the target release.
+Test as someone who can access the service but cannot approve an order. For static actions, check the global authorization requirement and the exact behavior syntax on the target release.
 
-**Avoid this mistake:** Do not propose it as a universal fix for authorization errors or expose a sensitive action by accident.
+**Avoid this mistake:** Do not remove the authorization check just to make a failing request succeed.
 
 **Read and verify this answer:**
 
 - [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP RAP action authorization](https://help.sap.com/docs/abap-cloud/abap-keyword/ABENBDL_ACTION_NONFACTORY.html) - Check the supported authorization options for instance and static actions.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -135,17 +134,15 @@ Treat identity, business permission and contextual availability as separate chec
 
 </details>
 
-## ADV-04 Instance static and factory actions?
+## ADV-04 How do instance, static and factory actions differ in RAP?
 
 **Level:** Core
 
-**Short answer:** An instance action works on an existing identified object, such as approving one request. A static action does not need an existing instance as its input target. A factory action creates instances and returns the required creation mapping. Choose the type that matches the business operation. Their input, result, and identity rules are different.
+**Short answer:** Instance and static describe how an action is called. An instance action needs an existing record. A static action does not. A factory action creates instances and returns their identities in MAPPED. It can be instance-bound or static.
 
-**Reasoning and example:** Approve needs a request to approve, so it is an instance action. A calculation preview may be a static action when it uses supplied input without needing an existing request. CopyRequest may be a factory action because its purpose is to create a new request and tell the caller which object was created.
+**Reasoning and example:** Approve acts on an existing request. CopyRequest is an instance factory action if it creates a copy from that request. CreateFromTemplate can be a static factory action if its parameters are enough to create the new request.
 
-Check the generated handler signature and return the result and mappings that the chosen action type requires. Returning $self from an ordinary instance action does not turn it into a factory action. Likewise, static describes how the RAP action is used; it is not permission to ignore the RAP transaction or treat the handler like an unrelated static utility method.
-
-**Avoid this mistake:** Static does not mean a static ABAP method that can ignore RAP identity and response contracts.
+**Avoid this mistake:** Returning $self from an ordinary action does not make it a factory action. Follow the generated handler signature.
 
 **Read and verify this answer:**
 
@@ -168,15 +165,13 @@ Read each card as a separate design question; this is not an execution sequence.
 
 **Level:** Advanced
 
-**Short answer:** An action's behavior definition describes its input and result. A CDS abstract entity can define a structured input such as a comment and date. The generated handler receives that input and must return the declared result and response information. Result cardinality and instance binding matter. A UI can offer a parameter dialog only where the consumer supports it.
+**Short answer:** The behavior definition declares the action's parameters, result type and cardinality. A CDS abstract entity can describe structured input. The handler processes each requested key and fills the declared result for successful calls, reporting failures and messages separately.
 
-**Reasoning and example:** Suppose Submit accepts an approval comment. Define that parameter shape, declare it on the action, and use the generated handler signature to read it. The abstract entity describes the input fields; it does not itself contain or implement the action. The handler still carries out the business step under RAP's rules.
+**Reasoning and example:** Submit accepts an approval comment and returns result [1] $self. For each successful source instance, identify that instance in the result and put the returned entity data in %param. Updating the status alone will not populate the result.
 
-A different action, CalculatePreview, may return estimated totals without saving a new object. Its result type and cardinality should describe that outcome clearly. Test missing or invalid parameters and inspect what the caller actually receives. Do not assume that defining parameters guarantees the same input dialog in every client; metadata and consumer support determine the user experience.
+Test missing or invalid parameters and a mixed set of keys. A parameter dialog depends on the client and metadata. A returned result does not prove that the later save succeeded.
 
-A handler can receive several requested keys. Process all of them, collect failures and messages, and build the declared result for the successful requests. For an instance action returning [1] $self, the result identifies each successful source instance and places its returned entity data in %param. Updating a row and filling result are separate responsibilities; neither proves that the later save succeeded.
-
-**Avoid this mistake:** Parameters are not defined by putting an action inside an abstract entity.
+**Avoid this mistake:** The abstract entity defines the input shape. The action belongs in the BDEF.
 
 **Read and verify this answer:**
 
@@ -199,17 +194,18 @@ Read each card as a separate design question; this is not an execution sequence.
 
 **Level:** Advanced
 
-**Short answer:** Augmentation changes or adds supported input at a RAP projection boundary before the underlying business object handles it. It helps adapt a particular consumer's input. Additional save performs extra persistence-related work in a suitable managed save scenario. These mechanisms run for different reasons. Neither is a general hook for arbitrary work before every save.
+**Short answer:** Augmentation adds fields or related operations to a projection request before the base object processes it. It must leave the caller's supplied fields intact. Additional save runs during managed persistence and can write extra data in the same transaction.
 
-**Reasoning and example:** A specialized projection may accept input that needs to be translated into fields understood by the shared business object. A supported augmentation can make that translation so the underlying behavior receives the right changes. Check the projection's supported modifying operations and keep the core business rules in the appropriate underlying implementation.
+**Reasoning and example:** A create request from a sales app omits the channel. Augmentation can supply a default channel for that projection. Recording the saved change in an audit table is a separate task for additional save.
 
-Writing an audit record alongside the managed object's persisted changes is a different concern. It may require an additional-save design that follows the transaction rules. Putting it into augmentation just because that code runs during a modification confuses input handling with saving. Similarly, a virtual display field does not become persistent simply because an augmentation exists; design its supported data flow explicitly.
+With MODIFY AUGMENTING ENTITIES, set %control only for added fields. Never flag the same field of the same instance in both the original and the augmenting request. Keep shared business rules in the underlying object.
 
-**Avoid this mistake:** Augmentation is not a generic before-save hook for copying every virtual element into a table.
+**Avoid this mistake:** Augmentation does not automatically persist a virtual UI field.
 
 **Read and verify this answer:**
 
 - [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - Check the %control restrictions on augmenting an input field.
 
 <details>
 <summary>Visual: Augmentation versus additional save</summary>
@@ -228,13 +224,13 @@ Locate the input transformation and persistence supplement on the same conceptua
 
 **Level:** Advanced
 
-**Short answer:** Side-effect metadata tells a supported UI what to read again after a change or action. For example, changing quantity may require refreshing the total and available actions. The backend must still calculate the correct values. Side effects only coordinate refreshes. Support depends on the backend release, service metadata, and SAPUI5 consumer.
+**Short answer:** Side effects describe what a supported client should refresh or trigger after a field change or an action. They can request fresh values, messages or permissions. The backend still implements the calculation or check.
 
-**Reasoning and example:** The user changes an item's quantity from 2 to 3 at a unit price of 15 EUR. A backend determination changes the draft total from 30 EUR to 45 EUR, but the screen may still show 30 EUR until it reads that value again. Suitable side-effect metadata tells the UI that the quantity change affects the total and, where supported, related messages or permissions.
+**Reasoning and example:** At 15 EUR per item, a quantity change from 2 to 3 should change the draft total from 30 to 45 EUR. A determination calculates 45. A side effect tells the UI to reread the total.
 
-Check the actual network requests and displayed result after both field edits and actions, including draft processing. If the backend total is wrong, adding a refresh cannot fix the calculation. If the backend is correct but the UI stays stale, inspect the metadata and client support. A non-UI API caller does not automatically perform these extra reads just because the metadata exists.
+Check the response first. If it contains 30, investigate the calculation. If it contains 45 but the UI shows 30, inspect the metadata, follow-up reads and the SAPUI5 binding. Where supported, a side effect can also request a determine action.
 
-**Avoid this mistake:** A side-effect declaration does not implement the calculation or force all non-UI consumers to issue extra reads.
+**Avoid this mistake:** Other API clients may never issue the follow-up reads described in the metadata.
 
 **Read and verify this answer:**
 
@@ -253,17 +249,17 @@ Use the observed backend value to choose the next debugging branch.
 
 </details>
 
-## ADV-08 State messages versus transition messages?
+## ADV-08 How do state messages differ from transition messages?
 
 **Level:** Advanced
 
-**Short answer:** A state message describes a problem in an object's current data, such as a missing required date. In supported draft scenarios it can remain until the state is checked again. A transition message describes the current operation or request. Attach messages to the correct instance, field, and state area. Clear old state messages when they no longer apply.
+**Short answer:** A state message belongs to an instance's current data. In draft it can persist across requests. A transition message belongs to a particular operation. When you revalidate, invalidate the old state area and report only errors that still apply.
 
-**Reasoning and example:** A user saves a draft without a delivery date. A state message can keep the date marked as invalid while the user continues editing. When the date is corrected and the relevant check runs again, handle the state area properly so the old error disappears. Otherwise the screen can show an error for data that is now valid.
+**Reasoning and example:** A draft lacks a delivery date. Report the problem on that field with %state_area. After correction, return the same instance and area without %msg to invalidate the old message. A one-time submission confirmation is a transition message.
 
-A one-time message such as Submission completed belongs to the operation, not to a permanent invalid state. Test repeat edits, correction of errors, and a fresh request to avoid stale messages. Also remember that a message and rejection are different jobs: putting an error in REPORTED does not by itself guarantee that RAP rejects the save.
+Bind messages to the right %tky, field and path. Test correction, repeat validation and a fresh draft read to make sure old errors disappear.
 
-**Avoid this mistake:** Every error should not be stored as a persistent state message, and REPORTED alone does not block saving.
+**Avoid this mistake:** For a rejecting validation, return the instance in FAILED as well as a message in REPORTED.
 
 **Read and verify this answer:**
 
@@ -295,17 +291,17 @@ Follow the same child through an error and correction instead of treating a mess
 
 </details>
 
-## ADV-09 Service definition versus binding and UI versus Web API?
+## ADV-09 How do a service definition and a binding differ? When do you choose UI or Web API?
 
 **Level:** Core
 
-**Short answer:** A service definition chooses which entities and names are exposed. A service binding chooses the protocol and service type, such as OData V4 UI or Web API. UI services support relevant UI behavior; Web APIs serve programmatic consumers. Creating these objects is only part of delivery. Authorization, publication, communication setup, and deployment must also be handled.
+**Short answer:** The service definition selects the entities and their exposed names. The binding selects the protocol and service type. Use a UI binding for a Fiori elements app and a Web API binding for programmatic integration. Publication and access setup are separate steps.
 
-**Reasoning and example:** Start with the caller: is it a Fiori elements app or an external integration? Expose the needed entities, choose a suitable binding, then inspect the generated metadata and exercise the actual operations. A service that reads correctly in an ADT preview has not yet proved that the production consumer can authenticate or call it.
+**Reasoning and example:** An order list needs UI metadata for Fiori elements. A partner system needs a stable order API. Check the relevant OData binding, $metadata and operations separately for each consumer.
 
-Follow the target environment's deployment and communication setup, and test permissions with the intended user or communication identity. Confirm that transported objects and the real endpoint behave as expected. A CDS modeling annotation such as VDM.viewType: #COMPOSITE does not create or activate a binding. Model classification and service delivery are separate responsibilities.
+An ADT preview only tests the development endpoint. Verify deployment, communication setup, authentication and permissions with the actual consumer in the target system.
 
-**Avoid this mistake:** VDM.viewType: #COMPOSITE neither creates nor activates a service binding.
+**Avoid this mistake:** @VDM.viewType: #COMPOSITE classifies the model. It neither creates nor activates a binding.
 
 **Read and verify this answer:**
 
@@ -328,13 +324,13 @@ Read from the client down to storage, then explain what each artifact contribute
 
 **Level:** Advanced
 
-**Short answer:** A custom query provider must answer what the caller actually asked for. That includes supported filters, sorting, paging, selected fields, and count, while enforcing permissions. A count request and a data request can arrive independently. Count the authorized, filtered result before paging. Treat zero rows requested differently from PAGE_SIZE_UNLIMITED, and use a stable sort order.
+**Short answer:** A custom query provider enforces access rules and handles filters, selected fields, sorting, paging and counts. Count authorized, filtered rows before paging. Handle count-only requests independently. Use a unique tie-breaker for stable ordering and distinguish a zero page size from PAGE_SIZE_UNLIMITED.
 
-**Reasoning and example:** Lea asks for open orders in organization A, sorted by CreatedAt, skipping one and taking two. Of 12 source orders, four match both her permission and filter: 101, 104, 108 and 110. Use OrderID to break equal CreatedAt values. The page contains 104 and 108, while the total count remains 4. Keep that ordering stable so rows do not move unpredictably between pages. If a remote source is involved, map errors and account for its paging and consistency limits.
+**Reasoning and example:** Of 12 orders, four pass permissions and filters. In CreatedAt and OrderID order they are 101, 104, 108 and 110. Skipping one and taking two returns 104 and 108. The total is still 4.
 
-Test a count-only request separately; it must not depend on entering a branch that fetches data. Also test an empty page and a page size of zero. Zero means no rows, not an unrestricted read. Compare it explicitly with IF_RAP_QUERY_PAGING=>PAGE_SIZE_UNLIMITED. Handle unsupported options deliberately instead of silently returning a plausible but incorrect list.
+In IF_RAP_QUERY_PROVIDER, check data and count requests independently. A page size of 0 requests no rows. Compare explicitly with IF_RAP_QUERY_PAGING=>PAGE_SIZE_UNLIMITED. With a remote source, also handle its paging limits and errors.
 
-**Avoid this mistake:** Returning any internal table is not a correct implementation of IF_RAP_QUERY_PROVIDER.
+**Avoid this mistake:** If a filter is unsupported, report it explicitly. Silently ignoring it gives a plausible but incorrect list.
 
 **Read and verify this answer:**
 
@@ -359,13 +355,13 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 **Level:** Advanced
 
-**Short answer:** ABAP Objects events use handlers within ABAP execution. RAP business events describe business occurrences using RAP's event rules. Local and remote consumption have their own supported lifecycle. Sending events outside the system also needs configured infrastructure and a publication design tied to the transaction. Consumers should be prepared for retries and duplicate delivery rather than assuming exactly one arrival.
+**Short answer:** ABAP Objects events notify registered handlers in the ABAP session. RAP business events describe a business change and follow the RAP transaction lifecycle. Consumers can be local or remote. Remote delivery needs configured infrastructure and a plan for retries.
 
-**Reasoning and example:** A request is submitted successfully, and another system needs to start follow-up work. Publish the business event through the supported transactional mechanism so the external process does not act on a change that later rolls back. A local callback during processing is not proof that the business change has been durably saved.
+**Reasoning and example:** A submitted request should create one approval task. Use transactional event publication so a rollback cannot trigger the task. If delivery repeats, the consumer recognizes the same submission and avoids a second task.
 
-At the consumer, use the event's business identity and a suitable duplicate-handling design. If the same submission event is delivered again after a retry, it should not create a second approval task. Verify the supported ordering and delivery behavior instead of assuming it. Locally consumed RAP events also should not all be described as ordinary synchronous SET HANDLER callbacks.
+Choose an identifier that distinguishes a repeated delivery from a genuinely new submission. Verify the guarantees for ordering and delivery on your specific channel.
 
-**Avoid this mistake:** Do not collapse every locally consumed RAP event into synchronous SET HANDLER semantics or promise universal ordering.
+**Avoid this mistake:** Do not assume every local RAP event runs like a synchronous SET HANDLER callback or that each remote event arrives exactly once.
 
 **Read and verify this answer:**
 
@@ -388,13 +384,13 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Advanced
 
-**Short answer:** First check what the business object officially allows you to extend on your system's release. Then use those supported extension points to add the field or behavior. Follow the change through storage, CDS, projection, service, and any UI metadata. Check permissions and saving too. Being able to see or edit an object's source does not mean SAP supports extending it.
+**Short answer:** Verify the extension points released for this object in the target version. For a stored field, trace it through persistence, CDS, behavior, projection, service and UI metadata. Test permissions and compatibility with existing consumers.
 
-**Reasoning and example:** Suppose the business wants an Approval Reference field on an existing request. Check the object's extension documentation first: can you add a stored field, expose it through the service, and add any needed rule? If one part is unsupported, adding only a CDS field will not deliver a working feature.
+**Reasoning and example:** A request needs an Approval Reference field. Check that the object supports a stored extension field, service exposure and any required validation. Enter a value, save, reopen and read it back through the service.
 
-After implementing the supported changes, enter a value, save the request, and reopen it. Confirm the value is stored and returned by the service. Test invalid values, restricted users, and the normal process without the new field. Existing consumers must keep working. Extension support depends on the particular business object and release, so do not copy assumptions from a different RAP example.
+Test invalid input, a restricted user and an older consumer that omits the new field.
 
-**Avoid this mistake:** Being able to create a CDS extension does not prove every BO behavior or API contract is extensible.
+**Avoid this mistake:** Permission to extend a CDS entity does not guarantee that its behavior or service supports the same extension.
 
 **Read and verify this answer:**
 
@@ -404,19 +400,20 @@ After implementing the supported changes, enter a value, save the request, and r
 
 **Level:** Advanced
 
-**Short answer:** Static restrictions are declared in the behavior definition, such as a readonly field. Dynamic feature controls decide availability from current context, such as making approved requests uneditable. They describe business availability, not who has permission. Check the controls supported for the operation and release. For one operation, choose global or instance feature control; do not declare both.
+**Short answer:** Static field rules such as readonly are fixed in the behavior definition. Dynamic feature control evaluates availability at runtime. Choose global or instance control per operation and check user permissions separately.
 
-**Reasoning and example:** A generated UUID should not be freely edited by the caller, so a static readonly declaration fits. The request description may be editable while the request is open but readonly after approval, which needs a state-dependent rule. Use the applicable generated feature-control handler to express the supported restriction.
+**Reasoning and example:** A generated UUID is always read-only. An order description is editable while the order is open. Use instance feature control to make it read-only after approval.
 
-Now test an API call as well as the screen. Permission checks must still prevent an unauthorized user from changing an otherwise editable request. Also validate the business data: mandatory field metadata is not a complete substitute for backend consistency rules. Keeping static restrictions, dynamic availability, authorization, and validation separate makes it easier to explain why a request was rejected.
+With readonly:update alone, an external EML CREATE can supply CustomerID, but an external UPDATE cannot change it. SAP Fiori also treats this field as noneditable during creation. For required input during creation only, combine mandatory:create with readonly:update.
 
-Compare static field controls: readonly prevents consumer writes; readonly:update permits supplying the field on create but prevents later consumer updates; mandatory declares a required input for supporting consumers. Do not rely on a UI required marker alone to reject invalid persistence: implement the necessary backend validation. Dynamic features may make an operation unavailable for the current business state; authorization independently decides whether the caller is allowed.
+Test an empty value, a valid create and a later change through both channels. In a draft, check whether the field is locked after the first value. Validate business rules on the server.
 
-**Avoid this mistake:** A dynamic UI state does not prove security, and mandatory metadata does not replace all backend business validations.
+**Avoid this mistake:** An accepted EML CREATE says nothing about whether the Fiori screen lets a user enter the same value.
 
 **Read and verify this answer:**
 
 - [SAP feature control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP on static and instance feature control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) - Compare external EML requests with Fiori input for readonly:update alone and with mandatory:create.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -435,39 +432,41 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Advanced
 
-**Short answer:** A RAP function returns data or a calculation without changing the business object. Use it to preview an order total, for example. It runs in a FOR READ handler and returns the value in result. It must not update the buffer, save data or trigger a business side effect. Use an action when the operation should change business state.
+**Short answer:** A RAP function reads or calculates a result in a FOR READ handler. It must leave the buffer unchanged and cannot trigger business side effects. Choose an action when the caller wants a state change, such as approving an order.
 
-**Reasoning and example:** Suppose an order has Quantity 3 and UnitPrice 10. A PreviewTotal function reads the current values through EML and returns Amount 30. The caller sees the calculation, but the order is not changed or saved. If the user changes Quantity to 4 in the same transaction, a new preview can return 40. Read the transactional state rather than assuming the database already contains that edit.
+**Reasoning and example:** PreviewTotal reads a quantity of 3 and a unit price of 10 through EML and returns 30. After a pending quantity change to 4, the next call returns 40 without saving the order.
 
-A normal instance function receives the selected instance keys. Its result links each input %tky to the calculated %param. Return a result for each successful input and a FAILED response for a rejected one. A static function is the variant that does not require an existing instance; it uses request correlation such as %cid. Static does not mean background processing.
+For an instance function, associate the returned %param with the input %tky. For rejected inputs, map the identifier, cause and function marker in FAILED. Include a related error in REPORTED unless the cause is not_found. A static function needs no existing instance and uses request correlation such as %cid.
 
-Declare the function in the BDEF and expose it with use function in the projection when the service needs it. Read-only does not mean public: configure and test the applicable authorization and feature controls. A function must not send an approval email, call a remote posting operation or create new state messages. Check result types, cardinalities, binding and client support on the target release. This RAP function is not an ABAP function module.
+Declare the function in the BDEF and expose it with use function where needed. Check result cardinality, permissions, feature control, binding and client support. A function cannot post a document, send an approval email or create state messages.
 
-**Avoid this mistake:** Do not implement a preview by changing the BO and then trying to undo it. A function returns a result; a determination changes derived BO data, and an action can perform a business change.
+**Avoid this mistake:** A preview must be read-only. Changing the object and trying to undo the change violates that contract.
 
 **Read and verify this answer:**
 
 - [SAP: RAP function definition](https://help.sap.com/docs/abap-cloud/abap-rap/function-definition) - Read-only behavior, instance versus static, authorization and result support.
 - [SAP: FOR READ handler method](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method) - FOR FUNCTION input, result and FAILED/REPORTED response contracts.
+- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html) - Check visibility for action defaults and map failed function inputs and their messages correctly.
 
 ## ADV-15 How does a default function suggest values for RAP action parameters?
 
 **Level:** Advanced
 
-**Short answer:** A default values function proposes initial input for an action dialog. It does not execute the action. For example, opening ApplyDiscount can suggest 10 percent for a large order and 5 percent for a small one. The user can edit the suggestion. When the action is finally called, validate the submitted value again.
+**Short answer:** A default values function proposes initial action parameters to a supported client. It runs before the action and leaves the object unchanged. The caller can edit or skip the defaults, so the action must validate the submitted values and permissions.
 
-**Reasoning and example:** Attach a default function to the action declaration, for example GetDefaultsForApplyDiscount. Its name follows the GetDefaultsFor convention. RAP derives its input and result types from the operation; generate the handler in ADT rather than inventing a separate parameter contract. For an instance action, preserve each input %tky and fill the suggested parameter fields in %param. If a projection exposes the action, expose the default function there too.
+**Reasoning and example:** For an order of 1,200 EUR, GetDefaultsForApplyDiscount suggests 10%. For 200 EUR it suggests 5%. If the user submits 80%, ApplyDiscount must check the actual limit and reject an excessive discount.
 
-Example: order A totals 1200 EUR and order B totals 200 EUR. A simple teaching rule suggests DiscountPercent 10 for A and 5 for B. The default function reads both orders and returns those suggestions; it does not change either order. A user then enters 80 instead of 10. The action must check its allowed discount range and permissions and reject 80 if the rule forbids it.
+Attach the function to the action in the BDEF. Generate the derived signature in ADT. For each instance, preserve %tky and return the suggested fields in %param. Expose the default function with its action in the projection.
 
-The supporting UI requests the default values before execution. A direct API caller can supply different input or skip the default request, so defaults are not an enforcement mechanism. A default can also become outdated before the action runs. Test multiple selected instances, missing keys, a cancelled dialog and invalid submitted values. Check backend release, OData binding and Fiori elements support rather than assuming every client opens the same dialog.
+For action parameter defaults with authority-like-read, use a regular EML READ so order visibility is checked. An inaccessible order must yield no suggestion. Test denied and missing orders, multiple selections, cancellation and clients that skip the defaults. Check release, binding and Fiori elements support.
 
-**Avoid this mistake:** Do not confuse an input suggestion with a saved field value, determination or validation. Opening or cancelling the dialog must not perform the action.
+**Avoid this mistake:** Opening or cancelling the dialog must never execute the action.
 
 **Read and verify this answer:**
 
 - [SAP: defaulting input parameters for operations](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations) - Default function declaration and handler. Check availability in the target release.
 - [SAP sample: default values functions for Fiori elements](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/blob/main/01_general_features.md#default-values-function) - Shows BDEF, projection exposure and filling %param.
+- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html) - Check visibility for action defaults and map failed function inputs and their messages correctly.
 
 ## Official references
 

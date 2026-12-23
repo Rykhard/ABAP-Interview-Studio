@@ -2,27 +2,27 @@
   {
     "id": "QUIZ-OODEEP-01",
     "questionId": "OODEEP-01",
-    "prompt": "Two implementations of reserve share a signature. One buffers a reservation; the other commits it immediately. The caller expects to reserve two items atomically. What is the main issue?",
+    "prompt": "Two reserve methods share a signature. One buffers each reservation. The other commits immediately. A caller needs to reserve two items together or neither. What prevents a safe substitution?",
     "options": [
       {
         "id": "a",
-        "text": "The return type must be different for each implementation.",
-        "explanation": "The problem is when saving happens, not the ID type. An immediate commit can leave the first item saved if the second fails."
+        "text": "The implementations need different return types.",
+        "explanation": "A different ID type would not change when the first reservation is saved."
       },
       {
         "id": "b",
-        "text": "The implementations disagree about transaction behavior in the contract.",
-        "explanation": "The caller needs both reservations to succeed or fail together. An implementation that commits its own item breaks that expectation."
+        "text": "They disagree on who commits the transaction.",
+        "explanation": "If the first call commits and the second fails, a rollback cannot undo the first reservation. Both implementations must respect the caller's transaction."
       },
       {
         "id": "c",
-        "text": "An interface call always buffers data, so the second implementation cannot commit.",
-        "explanation": "Calling through an ABAP interface does not itself control commits. Each implementation must follow the agreed save rules."
+        "text": "The interface automatically buffers both calls.",
+        "explanation": "An ABAP interface defines operations. The implementations still control what they do with pending changes."
       },
       {
         "id": "d",
-        "text": "The problem is resolved by returning a reservation ID earlier.",
-        "explanation": "Returning the ID sooner does not undo an early commit. The implementation must preserve the required save behavior."
+        "text": "The reservation ID is returned too late.",
+        "explanation": "An earlier ID would identify the saved item, but it would not make the two changes atomic."
       }
     ],
     "correctOption": "b"
@@ -30,27 +30,27 @@
   {
     "id": "QUIZ-OODEEP-02",
     "questionId": "OODEEP-02",
-    "prompt": "A quote interface accepts every positive quantity. A new implementation rejects quantity 1 and accepts only 10 or more. What best describes the change?",
+    "prompt": "A price quote accepts any positive quantity. A replacement provider now requires at least 10 units. Does it honor the original contract?",
     "options": [
       {
         "id": "a",
-        "text": "Compatible, because both methods have identical parameter types.",
-        "explanation": "The types match, but valid inputs have changed. Existing callers are still entitled to ask for one unit."
+        "text": "Yes, the parameter types still match.",
+        "explanation": "One unit is still a valid request under the contract. The type alone cannot protect that behavior."
       },
       {
         "id": "b",
-        "text": "Compatible, because callers can inspect the concrete class first.",
-        "explanation": "Callers should not have to inspect concrete classes to use the promised interface. This would move the broken promise into every caller."
+        "text": "Yes, callers can check which class they received.",
+        "explanation": "A class check would force every caller to handle a restriction that the interface never imposed."
       },
       {
         "id": "c",
-        "text": "Incompatible with the stated contract because it narrows valid inputs.",
-        "explanation": "The new provider rejects quantities that the shared rules explicitly allow. It cannot safely replace the existing provider for those callers."
+        "text": "No, it rejects some previously valid requests.",
+        "explanation": "A caller asking for one unit would break. A substitute cannot strengthen the quantity requirement promised to callers."
       },
       {
         "id": "d",
-        "text": "Incompatible only if the implementation uses inheritance.",
-        "explanation": "The same obligation applies to a class implementing the interface directly. Inheritance is not required for this compatibility problem."
+        "text": "No, but only if the class inherits from the original.",
+        "explanation": "Any implementation of the same interface owes callers the same input rules, regardless of its superclass."
       }
     ],
     "correctOption": "c"
@@ -58,27 +58,27 @@
   {
     "id": "QUIZ-OODEEP-03",
     "questionId": "OODEEP-03",
-    "prompt": "An exporter and notifier share cancel behavior, have unrelated lifecycles, and one already inherits a framework class. What is the strongest starting design?",
+    "prompt": "An exporter and a notification service both support cancellation. Their lifecycles differ and one already extends a framework class. How can callers cancel either service in the same way?",
     "options": [
       {
         "id": "a",
-        "text": "A narrow cancellation interface with shared policy composed as needed.",
-        "explanation": "A small cancellation interface describes the shared operation. Each service can use a validation helper without joining an unrelated class hierarchy."
+        "text": "Define a cancellation interface and delegate shared checks to a helper.",
+        "explanation": "The interface exposes one operation. Each service can reuse the checks while keeping its own lifecycle and superclass."
       },
       {
         "id": "b",
-        "text": "A common abstract superclass primarily to reuse a validation helper.",
-        "explanation": "The services do not share a suitable base process here. A common superclass also conflicts with the existing framework superclass."
+        "text": "Add a second abstract superclass to share the validation code.",
+        "explanation": "An ABAP class has only one direct superclass. One service already needs its framework superclass."
       },
       {
         "id": "c",
-        "text": "A concrete-class switch in each caller invoking unrelated methods.",
-        "explanation": "Every caller would need to know the concrete classes. A common cancellation interface keeps that implementation knowledge out of callers."
+        "text": "Have each caller select a method by concrete service class.",
+        "explanation": "Every caller would need updating when another service joins. A common interface keeps that choice in the implementation."
       },
       {
         "id": "d",
-        "text": "A single static class that stores both objects' mutable state.",
-        "explanation": "Combining unrelated mutable data creates new lifetime and state problems. It does not give callers a clear shared cancellation operation."
+        "text": "Store the state of both services in one static helper class.",
+        "explanation": "That would couple unrelated lifecycles. Shared storage alone gives callers no common cancellation operation."
       }
     ],
     "correctOption": "a"
@@ -86,27 +86,27 @@
   {
     "id": "QUIZ-OODEEP-04",
     "questionId": "OODEEP-04",
-    "prompt": "A subclass redefines an inherited format method but wants an additional mandatory parameter. Which approach respects ABAP method rules?",
+    "prompt": "A subclass needs an extra mandatory input for a new formatting mode. How can it keep the inherited format method usable through a base reference?",
     "options": [
       {
         "id": "a",
-        "text": "Add the parameter in REDEFINITION; base callers receive an initial value.",
-        "explanation": "REDEFINITION must keep the inherited method interface. It cannot add this mandatory parameter."
+        "text": "Add the parameter to format in REDEFINITION.",
+        "explanation": "A redefinition keeps the inherited signature. It cannot require an additional argument."
       },
       {
         "id": "b",
-        "text": "Declare another format method with the same name and a different signature.",
-        "explanation": "ABAP does not provide this ordinary same-name method overloading. A different signature needs a different supported design."
+        "text": "Overload format with a different signature in the subclass.",
+        "explanation": "ABAP does not select between same-name methods by parameter list. Give the new operation another name."
       },
       {
         "id": "c",
-        "text": "Change the inherited method to static only in the subclass.",
-        "explanation": "A static method cannot replace the inherited instance method in this way. That does not solve the extra-input requirement."
+        "text": "Replace the instance method with a static format method.",
+        "explanation": "The inherited instance method cannot be redefined as a static method."
       },
       {
         "id": "d",
-        "text": "Keep the inherited contract and add a distinct operation if needed.",
-        "explanation": "The original operation remains usable by base-type callers. A separately named operation can explicitly require the new input."
+        "text": "Keep format and add a separate method for the new mode.",
+        "explanation": "Base callers keep the original contract. The new method can require the additional input explicitly."
       }
     ],
     "correctOption": "d"
@@ -114,27 +114,27 @@
   {
     "id": "QUIZ-OODEEP-05",
     "questionId": "OODEEP-05",
-    "prompt": "Class A grants friendship to final class B. A has subclass A_CHILD. Which access follows automatically?",
+    "prompt": "Class A declares FINAL class B as a friend. A_CHILD extends A and adds a private field. What access follows from that declaration alone?",
     "options": [
       {
         "id": "a",
-        "text": "A can access B's private components.",
-        "explanation": "The grant goes from A to B only. B would have to grant A access separately for the reverse direction."
+        "text": "A and B can read each other's private fields.",
+        "explanation": "Friendship is one-way. B would have to grant A access separately."
       },
       {
         "id": "b",
-        "text": "B can access A's private components, but not A_CHILD's newly private components.",
-        "explanation": "B receives access to A's private components. That does not automatically grant access to new private components declared by A_CHILD."
+        "text": "B can read A's private fields but not the new field in A_CHILD.",
+        "explanation": "A can grant access to components it declares. The new private field belongs to A_CHILD, which made no such grant."
       },
       {
         "id": "c",
-        "text": "Every ordinary caller of B can access A's private components.",
-        "explanation": "Calling B does not make the caller a friend of A. Friendship is not passed to ordinary callers."
+        "text": "Callers of B can also read A's private fields.",
+        "explanation": "An ordinary call to B does not make the caller a friend of A."
       },
       {
         "id": "d",
-        "text": "A_CHILD must grant B the same friendship to preserve inheritance.",
-        "explanation": "A_CHILD does not have to make B its friend. The grant made by A does not impose that new grant on its subclass."
+        "text": "B can read private fields introduced by any subclass of A.",
+        "explanation": "The grant covers A's fields. A subclass would need to grant separate access to its own private fields."
       }
     ],
     "correctOption": "b"
@@ -142,27 +142,27 @@
   {
     "id": "QUIZ-OODEEP-06",
     "questionId": "OODEEP-06",
-    "prompt": "References first and second point to the same object. CLEAR first is executed; second remains valid. Which conclusion is correct?",
+    "prompt": "Two ordinary object references, first and second, point to the same instance. What does CLEAR first do?",
     "options": [
       {
         "id": "a",
-        "text": "The object is destroyed, so second becomes a dangling reference.",
-        "explanation": "The second reference still reaches the object. Clearing first does not destroy an object that remains reachable this way."
+        "text": "It destroys the object and invalidates second.",
+        "explanation": "The object is still reachable through second. Clearing first cannot destroy it while that reference remains."
       },
       {
         "id": "b",
-        "text": "The object's close method must execute automatically.",
-        "explanation": "CLEAR does not call an application close method. Timely resource release needs an explicit owner and release path."
+        "text": "It calls the object's close method.",
+        "explanation": "CLEAR has no implicit call to close. The resource owner must arrange timely cleanup."
       },
       {
         "id": "c",
-        "text": "Only first is reset; the object is still accessible through second.",
-        "explanation": "Only the first reference variable becomes initial. The second still points to the same object and can use it."
+        "text": "It resets first and leaves second pointing to the object.",
+        "explanation": "Only the first reference variable becomes initial. The second still reaches the same instance."
       },
       {
         "id": "d",
-        "text": "All instance attributes are reinitialized because one reference was cleared.",
-        "explanation": "Clearing a reference variable does not reset the object's attributes. The second reference still sees the existing object state."
+        "text": "It resets the instance attributes to their initial values.",
+        "explanation": "Clearing a reference leaves the object's state unchanged. You can inspect that state through second."
       }
     ],
     "correctOption": "c"
@@ -170,27 +170,27 @@
   {
     "id": "QUIZ-OODEEP-07",
     "questionId": "OODEEP-07",
-    "prompt": "An approval service requires a repository but currently allows construction without one. Which change best establishes a usable object?",
+    "prompt": "An approval service cannot work without a repository. How can it guarantee that every newly created instance has one?",
     "options": [
       {
         "id": "a",
-        "text": "Require and validate the repository during controlled construction.",
-        "explanation": "Creation can reject a missing or invalid repository immediately. A successfully created service is then ready for its documented operations."
+        "text": "Require a repository and check its reference during creation.",
+        "explanation": "A constructor or factory can reject an unbound reference before handing the service to its caller."
       },
       {
         "id": "b",
-        "text": "Keep an initial repository and check only after the first posting.",
-        "explanation": "This postpones detection until business work has already begun. Required setup should be checked before posting can happen."
+        "text": "Check for a repository when the first approval starts.",
+        "explanation": "A caller can still obtain an unusable object and discover the problem only when work begins."
       },
       {
         "id": "c",
-        "text": "Move the repository to public CLASS-DATA for callers to assign later.",
-        "explanation": "Public class-level data lets callers change shared setup at any time. It makes valid construction and test isolation harder to guarantee."
+        "text": "Publish a CLASS-DATA field for callers to set later.",
+        "explanation": "Shared data can be missing or replaced at any time. It does not ensure a valid dependency for each object."
       },
       {
         "id": "d",
-        "text": "Catch any later dereference failure and return approval success.",
-        "explanation": "A missing repository is not successful approval. Catching the resulting error and reporting success hides the defect."
+        "text": "Document that callers must use a setter after creation.",
+        "explanation": "The caller can forget the extra step. Requiring the dependency at creation closes that gap."
       }
     ],
     "correctOption": "a"
@@ -198,27 +198,27 @@
   {
     "id": "QUIZ-OODEEP-08",
     "questionId": "OODEEP-08",
-    "prompt": "Test B passes alone but fails after test A changes a mutable class cache. B creates a new service instance. What is the most likely isolation problem?",
+    "prompt": "Test B passes alone but fails after test A changes a cache held in CLASS-DATA. B creates a new service instance. Why can A still affect B?",
     "options": [
       {
         "id": "a",
-        "text": "An instance constructor cannot be called during ABAP Unit.",
-        "explanation": "Tests may create ordinary objects. The issue is that class-level cache data survives the previous test."
+        "text": "ABAP Unit skips instance constructors.",
+        "explanation": "Creating an object still runs the instance constructor. Check what it reads from the shared cache."
       },
       {
         "id": "b",
-        "text": "Each NEW necessarily creates a second internal session.",
-        "explanation": "NEW creates an object, not a fresh internal session. It does not isolate the existing class cache."
+        "text": "NEW copies all instance fields from the previous service.",
+        "explanation": "NEW creates a fresh instance. Previous instance fields are not automatically copied."
       },
       {
         "id": "c",
-        "text": "The class cache must be shared globally with all application servers.",
-        "explanation": "CLASS-DATA is not automatically synchronized across application servers. Shared state within the relevant session is enough to cause this failure."
+        "text": "CLASS-DATA is synchronized across application servers.",
+        "explanation": "An ordinary class attribute is local to an internal session. No server-wide synchronization is needed for this failure."
       },
       {
         "id": "d",
-        "text": "The new instance still sees class-level state left by the earlier test.",
-        "explanation": "The new object still uses the same class-level attributes in that session. NEW does not reset the cache left by test A."
+        "text": "Both instances use the same class cache in this session.",
+        "explanation": "NEW leaves CLASS-DATA intact. Isolate the cache per test or reset it explicitly when appropriate."
       }
     ],
     "correctOption": "d"
@@ -226,27 +226,27 @@
   {
     "id": "QUIZ-OODEEP-09",
     "questionId": "OODEEP-09",
-    "prompt": "A price lookup returns an empty result for both missing price and database connection failure. What is the best correction?",
+    "prompt": "A price service returns an empty result for both a missing price and a failed database connection. How can it distinguish these outcomes without tying callers to a database API?",
     "options": [
       {
         "id": "a",
-        "text": "Use CX_ROOT handling everywhere and retain the same empty result.",
-        "explanation": "Catching more exceptions still leaves callers unable to tell missing data from a failed read. The outcomes need different meanings."
+        "text": "Catch CX_ROOT and keep returning an empty result.",
+        "explanation": "Catching more exceptions still leaves callers unable to tell whether the read succeeded."
       },
       {
         "id": "b",
-        "text": "Distinguish absence from failure and preserve the technical cause when translating.",
-        "explanation": "The caller can handle no price differently from could not read the price. Keeping the original exception also supports diagnosis."
+        "text": "Report absence separately and wrap read failures with their cause.",
+        "explanation": "A service exception can signal a failed read and retain the original exception in PREVIOUS. A missing price remains a distinct business outcome."
       },
       {
         "id": "c",
-        "text": "Return price zero for connection failure to keep processing predictable.",
-        "explanation": "Zero can be a valid price. Returning it for a connection failure can accidentally make an item free."
+        "text": "Return zero only when the connection fails.",
+        "explanation": "Zero can be a valid price. A connection error could make an item appear free."
       },
       {
         "id": "d",
-        "text": "Expose the raw technical exception as the only contract for every client.",
-        "explanation": "The service can provide a meaningful service-level error and keep the original cause. Every client does not have to depend on raw database exceptions."
+        "text": "Require callers to handle the original database exception.",
+        "explanation": "Callers would have to know database-specific errors. A service exception can preserve the cause while hiding storage details."
       }
     ],
     "correctOption": "b"
@@ -254,27 +254,27 @@
   {
     "id": "QUIZ-OODEEP-10",
     "questionId": "OODEEP-10",
-    "prompt": "A cart enforces positive quantities in add_item but exposes a writable reference to its actual item table. Which redesign best protects that invariant?",
+    "prompt": "A cart checks positive quantities in add_item but returns a writable reference to its item table. How can it stop callers bypassing the check?",
     "options": [
       {
         "id": "a",
-        "text": "Keep the reference private but return it through a getter.",
-        "explanation": "The getter still hands out writable access to the real table. Private attribute visibility does not prevent changes through that reference."
+        "text": "Make the reference private and expose it through a getter.",
+        "explanation": "The getter still exposes the actual table. Callers can change quantities without calling add_item."
       },
       {
         "id": "b",
-        "text": "Rename the getter read_items and document callers as trusted.",
-        "explanation": "Renaming the method does not remove the ability to insert a negative quantity. The rule can still be bypassed."
+        "text": "Rename the getter read_items and document read-only use.",
+        "explanation": "A name or comment cannot prevent a write through a mutable reference."
       },
       {
         "id": "c",
-        "text": "Return suitable value data and route mutations through validated cart operations.",
-        "explanation": "A suitable value return avoids direct access to the internal table. Changes go through cart methods that check quantities; nested references still need care."
+        "text": "Return a value snapshot and validate changes in cart methods.",
+        "explanation": "Callers edit a separate value. Keep writable nested references out of that snapshot so changes must go through the cart."
       },
       {
         "id": "d",
-        "text": "Copy only the reference into a new local variable before returning it.",
-        "explanation": "The copied reference still points to the same table. A new reference variable does not create an independent table."
+        "text": "Copy the reference to a local variable before returning it.",
+        "explanation": "Both references still point to the same table. Copying a reference leaves the target shared."
       }
     ],
     "correctOption": "c"
@@ -282,27 +282,27 @@
   {
     "id": "QUIZ-OODEEP-11",
     "questionId": "OODEEP-11",
-    "prompt": "An existing provider cannot simulate prices. The common interface is being extended with simulate. What best avoids dishonest success?",
+    "prompt": "Some pricing providers cannot run a simulation. How should a new simulate operation let callers distinguish unsupported providers from a successful empty result?",
     "options": [
       {
         "id": "a",
-        "text": "Model simulation as an explicit optional capability with defined unsupported handling.",
-        "explanation": "Clients that need simulation can request a provider that supports it. Unsupported providers can be reported clearly instead of pretending success."
+        "text": "Offer a separate simulation interface and report missing support.",
+        "explanation": "A dedicated interface lets callers check support before the call. A successful empty result then has a clear meaning."
       },
       {
         "id": "b",
-        "text": "Return an empty successful simulation from providers that cannot support it.",
-        "explanation": "An empty success claims that simulation worked when it did not. The caller cannot make a reliable decision from that result."
+        "text": "Return an empty result when the provider lacks simulation.",
+        "explanation": "An unsupported operation would look exactly like a successful run with no results."
       },
       {
         "id": "c",
-        "text": "Add simulate without checking any existing implementation.",
-        "explanation": "Existing implementers are affected by the new method. Their implementation and activation must be checked before rollout."
+        "text": "Add a mandatory method and leave older classes unchanged.",
+        "explanation": "Existing classes must satisfy the extended interface. Check implementation and activation before rollout."
       },
       {
         "id": "d",
-        "text": "Make callers catch every exception and interpret it as simulation success.",
-        "explanation": "An exception may mean unsupported operation or a real failure. Treating either as success hides the result the caller needs."
+        "text": "Use DEFAULT IGNORE and treat a normal return as success.",
+        "explanation": "A class without an implementation can return normally without running a simulation. The caller still cannot tell why the result is empty."
       }
     ],
     "correctOption": "a"
@@ -310,27 +310,27 @@
   {
     "id": "QUIZ-OODEEP-12",
     "questionId": "OODEEP-12",
-    "prompt": "A test intends to verify a discount threshold but replaces calculate_discount itself with a configured result. What should change?",
+    "prompt": "A test for the discount threshold replaces calculate_discount itself with a fixed result. How can it detect an incorrect threshold?",
     "options": [
       {
         "id": "a",
-        "text": "Add more assertions against the configured result.",
-        "explanation": "More checks of the same configured value still do not execute the real discount rule. A broken threshold could continue to pass."
+        "text": "Add assertions for the configured result.",
+        "explanation": "The test still never runs the rule. A wrong threshold would go unnoticed."
       },
       {
         "id": "b",
-        "text": "Run the same mocked test in a different order.",
-        "explanation": "Changing test order cannot restore the calculation that was replaced. The actual rule must run in its own test."
+        "text": "Change the order of the tests using the same double.",
+        "explanation": "Reordering tests can expose shared state. It cannot test a calculation that never runs."
       },
       {
         "id": "c",
-        "text": "Mock the caller too so both sides agree on the expected value.",
-        "explanation": "Replacing the caller too removes even more real behavior. Agreement between mocks does not prove the discount calculation."
+        "text": "Replace the caller with another double returning the same value.",
+        "explanation": "Matching values from two doubles only confirm that their setups agree."
       },
       {
         "id": "d",
-        "text": "Keep calculate_discount real and control its external dependencies.",
-        "explanation": "The real calculation receives controlled inputs and produces the result. The test can then fail when the threshold rule is wrong."
+        "text": "Run calculate_discount and control its external inputs.",
+        "explanation": "Test values below, at and above the threshold. Compare the real calculation with independently expected results."
       }
     ],
     "correctOption": "d"

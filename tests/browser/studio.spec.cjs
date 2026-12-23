@@ -8,7 +8,7 @@ for (const locale of ['en', 'ru']) for (const width of [390, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({width, height: 950});
     await page.goto(`/?lang=${locale}`);
-    await expect(page.locator('.topic-card')).toHaveCount(10);
+    await expect(page.locator('.topic-card')).toHaveCount(require('../../curriculum/learning.json').paths.length);
     // Instrumentation confirms diagrams are not parsed on the catalog screen.
     expect(await page.evaluate(() => studioDataCache.has('diagram-data'))).toBe(false);
     await page.locator('.topic-card[data-open=rap]').click();

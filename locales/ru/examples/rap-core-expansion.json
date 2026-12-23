@@ -7,10 +7,10 @@
     "startFor": [
       "RAP-18"
     ],
-    "title": "Объявить managed CRUD contract",
-    "intro": "Во всех трёх вариантах CRUD используется одна небольшая модель.",
+    "title": "Объявить операции с заказом в managed RAP",
+    "intro": "Одна и та же модель используется в примерах создания, изменения и удаления заказа.",
     "language": "BDEF",
-    "context": "Base BDEF существующего non-draft root CDS ZI_Order над zorder. OrderUUID — ключ RAW(16), Comment — символьное бизнес-поле; столбцы persistence — order_uuid и order_comment. Реализуйте сгенерированный global authorization handler и требования strict mode своей версии.",
+    "context": "Базовое определение поведения (BDEF) для корневой сущности ZI_Order над таблицей zorder. Черновики отключены. Ключ OrderUUID имеет тип RAW(16), поле Comment содержит текст. Реализуйте глобальную проверку полномочий и выполните требования строгого режима для своего релиза.",
     "code": "managed implementation in class zbp_i_order unique;\nstrict ( 2 );\ndefine behavior for ZI_Order alias Order\npersistent table zorder\nlock master\nauthorization master ( global )\n{\n  create;\n  update;\n  delete;\n  field ( numbering : managed, readonly ) OrderUUID;\n  mapping for zorder\n  {\n    OrderUUID = order_uuid;\n    Comment = order_comment;\n  }\n}",
     "highlights": [
       {
@@ -21,8 +21,8 @@
           9,
           10
         ],
-        "label": "Использовать CRUD framework",
-        "explanation": "Здесь объявлены операции; managed RAP предоставляет их реализацию buffer и persistence."
+        "label": "Использовать стандартное поведение RAP",
+        "explanation": "Здесь объявлены create, update и delete. Буфер и запись в таблицу берёт на себя managed RAP."
       },
       {
         "lines": [
@@ -30,15 +30,15 @@
           14,
           15
         ],
-        "label": "Сохранить идентичность и mapping",
-        "explanation": "RAP создаёт OrderUUID; Comment связан с order_comment. EML-варианты используют именно эти имена."
+        "label": "Сопоставить ключ и комментарий",
+        "explanation": "RAP генерирует OrderUUID. В таблице ему соответствует order_uuid, а полю Comment — order_comment. В EML используйте имена сущности."
       }
     ],
-    "outcome": "Контракт BO поддерживает create, update и delete; вызывающему всё ещё нужны права и успешная транзакция.",
-    "caveat": "Учебный контракт, не полный активированный проект: нужны table, CDS, behavior pool, реализация authorization и при необходимости service/projection.",
+    "outcome": "Объект поддерживает создание, изменение и удаление заказа. Нужны полномочия и успешное завершение транзакции.",
+    "caveat": "Для работы примера понадобятся таблица, сущность CDS, пул поведения и проверки прав. Для публикации добавьте проекцию и сервис.",
     "references": [
       {
-        "title": "SAP Learning: business objects and behavior",
+        "title": "SAP Learning о бизнес-объектах и поведении",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior"
       }
     ]
@@ -50,11 +50,11 @@
     ],
     "language": "ABAP",
     "code": "MODIFY ENTITIES OF zi_order\n  ENTITY Order\n  CREATE FIELDS ( Comment )\n  WITH VALUE #( ( %cid = 'new-order' Comment = 'Draft' ) )\n  MAPPED DATA(ls_mapped)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\nout->write( ls_reported ).\nIF ls_failed IS NOT INITIAL.\n  out->write( ls_failed ).\n  ROLLBACK ENTITIES.\n  RETURN.\nENDIF.\nCOMMIT ENTITIES RESPONSE OF zi_order\n  FAILED DATA(ls_save_failed)\n  REPORTED DATA(ls_save_reported).\nDATA(save_status) = sy-subrc.\nout->write( ls_save_reported ).\nIF save_status <> 0.\n  out->write( ls_save_failed ).\n  ROLLBACK ENTITIES.\n  RETURN.\nENDIF.\nout->write( ls_mapped-order ).",
-    "title": "Создать заказ и проверить save",
-    "intro": "Две проверки ответа отличают принятый запрос от завершённой транзакции.",
-    "context": "Учебный внешний метод IF_OO_ADT_CLASSRUN~main; out — его объект вывода. Существующий non-draft managed ZI_Order имеет alias Order, генерируемый RAW(16) OrderUUID, изменяемый Comment и операции create/update/delete. Права выданы. Программа владеет отдельной пустой LUW. Литералы — входные данные примера.",
-    "outcome": "Окончательный вывод идентичности из MAPPED выполняется только при успешном save.",
-    "caveat": "Нужны реальные CDS/table/BDEF и проверки прав. Вывод служит диагностике примера. COMMIT/ROLLBACK нельзя переносить в behavior handler.",
+    "title": "Создать заказ и проверить сохранение",
+    "intro": "Сначала проверьте, принят ли запрос в буфер, затем — удалось ли сохранить заказ.",
+    "context": "Фрагмент внешнего метода IF_OO_ADT_CLASSRUN~main. Объект out служит для вывода. В managed RAP у ZI_Order с псевдонимом Order нет черновиков. OrderUUID типа RAW(16) генерируется автоматически, Comment доступен для ввода. Программа имеет права на создание и управляет отдельной транзакцией.",
+    "outcome": "Программа выводит ключ заказа из MAPPED только после успешного сохранения.",
+    "caveat": "Для запуска нужны таблица, CDS, BDEF и реализованные проверки прав. Вывод предназначен для диагностики. Не переносите COMMIT и ROLLBACK в обработчик поведения.",
     "highlights": [
       {
         "lines": [
@@ -63,7 +63,7 @@
           4
         ],
         "label": "Запросить создание",
-        "explanation": "Comment передан; managed numbering создаёт технический ключ."
+        "explanation": "Передайте Comment. Технический ключ сгенерирует RAP. Значение Draft здесь просто текст комментария."
       },
       {
         "lines": [
@@ -74,8 +74,8 @@
           11,
           12
         ],
-        "label": "Проверить interaction",
-        "explanation": "FAILED указывает отклонённые операции; REPORTED содержит сообщения, не обязательно ошибки."
+        "label": "Проверить приём запроса",
+        "explanation": "FAILED указывает отклонённые операции. В REPORTED могут быть и предупреждения. При отказе программа откатывает транзакцию и завершает работу."
       },
       {
         "lines": [
@@ -85,13 +85,13 @@
           17,
           19
         ],
-        "label": "Отдельно проверить save",
-        "explanation": "Save может завершиться ошибкой после успешного MODIFY. Сразу сохраните sy-subrc и ответ FAILED/REPORTED."
+        "label": "Отдельно проверить сохранение",
+        "explanation": "Даже после успешного MODIFY возможен отказ. Сразу сохраните sy-subrc и разберите ответы FAILED и REPORTED от COMMIT ENTITIES."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
       }
     ]
@@ -103,11 +103,11 @@
     ],
     "language": "ABAP",
     "code": "MODIFY ENTITIES OF zi_order\n  ENTITY Order UPDATE FIELDS ( Comment )\n  WITH VALUE #( ( OrderUUID = order_uuid Comment = 'Ready' ) )\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\nout->write( ls_reported ).\nIF ls_failed IS NOT INITIAL.\n  out->write( ls_failed ).\n  ROLLBACK ENTITIES.\n  RETURN.\nENDIF.\nREAD ENTITIES OF zi_order\n  ENTITY Order FIELDS ( Comment )\n  WITH VALUE #( ( OrderUUID = order_uuid ) )\n  RESULT DATA(lt_orders)\n  FAILED DATA(ls_read_failed)\n  REPORTED DATA(ls_read_reported).\nout->write( lt_orders ).\nout->write( ls_read_failed ).\nout->write( ls_read_reported ).",
-    "title": "Прочитать значение до save",
-    "intro": "Чтение выполняется после update в той же транзакции.",
-    "context": "Фрагмент внешнего class-run для той же non-draft модели Order. order_uuid — переданный существующий ключ RAW(16). Вызывающий владеет LUW. Ready — данные примера.",
-    "outcome": "После принятого update чтение может вернуть Ready, хотя сохранённое значение ещё прежнее.",
-    "caveat": "Фрагмент намеренно заканчивается до save. При ошибке чтения вызывающий решает выполнить rollback; иначе применяет отдельный шаблон COMMIT ENTITIES с проверкой. Для удаления используется ENTITY Order DELETE с ключом и те же проверки interaction/save.",
+    "title": "Прочитать новое значение до сохранения",
+    "intro": "В одной транзакции программа меняет комментарий и сразу читает заказ.",
+    "context": "Фрагмент программы, запускаемой из ADT для модели Order без черновиков. В order_uuid передан ключ существующего заказа типа RAW(16). Вызывающая программа управляет транзакцией. Ready — новый текст комментария.",
+    "outcome": "После принятого обновления EML видит значение Ready ещё до записи в базу.",
+    "caveat": "Пример заканчивается до сохранения. При ошибке чтения предусмотрите откат. При успехе отдельно проверьте COMMIT ENTITIES. Для удаления передайте ключ в ENTITY Order DELETE и также проверьте операцию и сохранение.",
     "highlights": [
       {
         "lines": [
@@ -116,7 +116,7 @@
           3
         ],
         "label": "Изменить одно поле",
-        "explanation": "FIELDS отмечает Comment как переданный. Остальные поля не изменяются."
+        "explanation": "В списке FIELDS указан только Comment. Остальные поля не входят в обновление."
       },
       {
         "lines": [
@@ -125,8 +125,8 @@
           14,
           15
         ],
-        "label": "Прочитать состояние транзакции",
-        "explanation": "EML может вернуть незавершённое Ready; запрос к базе не заменяет чтение buffer."
+        "label": "Прочитать из буфера",
+        "explanation": "READ ENTITIES уже может вернуть Ready, пока в базе ещё хранится прежний текст."
       },
       {
         "lines": [
@@ -135,13 +135,13 @@
           19,
           20
         ],
-        "label": "Сохранить ошибки чтения",
-        "explanation": "До продолжения нужно обработать отсутствующие результаты и сообщения."
+        "label": "Разобрать результат чтения",
+        "explanation": "До следующего шага проверьте, вернулся ли заказ, и разберите FAILED и REPORTED."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
       }
     ]
@@ -153,19 +153,19 @@
     ],
     "language": "BDEF",
     "code": "define behavior for ZI_Order alias Order\npersistent table zorder\nlock master\nauthorization master ( global )\n{\n  create; update; delete;\n  association _Items { create; }\n}\ndefine behavior for ZI_OrderItem alias Item\npersistent table zorder_item\nlock dependent by _Order\nauthorization dependent by _Order\n{\n  update; delete;\n  association _Order;\n}",
-    "title": "Root управляет жизненным циклом позиций",
-    "intro": "Создавайте дочернюю позицию через её заказ.",
-    "context": "Выбранные блоки одного managed base BDEF. CDS ZI_Order включает ZI_OrderItem через composition _Items; у позиции есть association-to-parent _Order. Заголовок, требования strict mode, numbering, поля/mapping и реализация authorization опущены.",
-    "outcome": "Позиция использует границу блокировки и authorization корня; обычные composition children удаляются вместе с root.",
-    "caveat": "Это не полный BDEF для активации. Создание нового родителя и позиций через %cid/%cid_ref описано в RAP-10. Здесь не рассматриваются новые возможности cross-BO associations.",
+    "title": "Связать жизненный цикл позиций с заказом",
+    "intro": "Создавайте каждую позицию через заказ, которому она принадлежит.",
+    "context": "Два фрагмента базового BDEF для managed RAP. В CDS заказ ZI_Order включает позиции ZI_OrderItem через композицию _Items. Обратная связь _Order ведёт к родителю. Здесь опущены заголовок, строгий режим, нумерация, описание полей и реализация проверки прав.",
+    "outcome": "Позиции зависят от блокировки и прав корня. В этой модели удаление заказа удаляет и его позиции.",
+    "caveat": "В RAP-10 показано, как создать заказ вместе с позициями через %cid и %cid_ref. Здесь рассматривается композиция внутри одного бизнес-объекта.",
     "highlights": [
       {
         "lines": [
           6,
           7
         ],
-        "label": "Создавать через владельца",
-        "explanation": "Create корня создаёт заказы; create на _Items — их позиции."
+        "label": "Создать позицию через заказ",
+        "explanation": "Операция create у корневой сущности создаёт заказ. Операция create у связи _Items добавляет позиции."
       },
       {
         "lines": [
@@ -174,13 +174,13 @@
           14,
           15
         ],
-        "label": "Зависеть от родителя",
-        "explanation": "Позиции имеют update/delete и используют родителя для lock и authorization."
+        "label": "Использовать блокировку и права заказа",
+        "explanation": "Позиции можно изменять и удалять. Для блокировки и проверки полномочий RAP обращается к заказу по _Order."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects"
       }
     ]
@@ -192,11 +192,11 @@
     ],
     "language": "BDEF",
     "code": "projection;\nstrict ( 2 );\ndefine behavior for ZC_Order alias Order\n{\n  use create;\n  use update;\n  use delete;\n  use action Submit;\n}",
-    "title": "Открыть операции, нужные приложению",
-    "intro": "Projection выбирает существующие возможности, а не реализует Submit.",
-    "context": "Non-draft behavior projection существующего ZC_Order над ZI_Order. Base behavior уже объявляет create/update/delete и Submit с реализованным handler. Сервис открывает ZC_Order.",
-    "outcome": "Projection переиспользует четыре объявленные возможности для этого потребителя.",
-    "caveat": "Проверьте metadata активного binding и требования версии. Переиспользование не обходит права и dynamic availability и не добавляет недостающие UI annotations.",
+    "title": "Открыть только нужные приложению операции",
+    "intro": "Проекция выбирает операции, уже реализованные в базовом поведении.",
+    "context": "Проекция поведения ZC_Order над ZI_Order без черновиков. В базовом поведении объявлены create, update, delete и действие Submit с готовым обработчиком. В сервис включена ZC_Order.",
+    "outcome": "Через проекцию можно создавать, изменять и удалять заказы, а также вызывать Submit.",
+    "caveat": "Сверьте метаданные активной привязки и требования релиза. Отдельно настройте полномочия, доступность по состоянию и аннотации интерфейса.",
     "highlights": [
       {
         "lines": [
@@ -205,20 +205,20 @@
           6,
           7
         ],
-        "label": "Выбрать контракт потребителя",
-        "explanation": "Поддержка в base не открывает автоматически пропущенные здесь операции."
+        "label": "Выбрать доступные операции",
+        "explanation": "Поддержка операции в базовом объекте сама по себе не открывает её через эту проекцию."
       },
       {
         "lines": [
           8
         ],
-        "label": "Переиспользовать action",
-        "explanation": "Если Submit открыт, но отключён, дальше проверяйте доступность и права."
+        "label": "Включить действие Submit",
+        "explanation": "Строка use action Submit открывает существующее действие. Если оно видно, но недоступно, проверьте состояние заказа и права пользователя."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior"
       }
     ]
@@ -230,40 +230,40 @@
     ],
     "language": "ABAP",
     "code": "READ ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order BY \\_Items\n  ALL FIELDS WITH CORRESPONDING #( keys )\n  RESULT DATA(lt_items)\n  LINK DATA(lt_links)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).",
-    "title": "Прочитать позиции и связи с родителями",
-    "intro": "Две выходные таблицы отвечают на разные вопросы.",
-    "context": "Внутри реализации этого BO keys содержит сгенерированные транзакционные идентичности Order. У ZI_Order есть alias Order и composition _Items к Item. Окружающая операция должна передать разрешённые её контрактом ошибки и сообщения.",
-    "outcome": "lt_items содержит поля позиций; lt_links связывает исходный и целевой %tky, например A → A1 и B → B1.",
-    "caveat": "Local mode применяется внутри этого BO, а не для обхода прав внешнего вызывающего. Отсутствие позиций само по себе не доказывает ошибку чтения родителя.",
+    "title": "Прочитать позиции и связать их с заказами",
+    "intro": "Одна таблица возвращает поля позиций, другая показывает, какому заказу принадлежит каждая позиция.",
+    "context": "Код выполняется внутри бизнес-объекта ZI_Order с псевдонимом Order. В keys переданы транзакционные ключи заказов. Композиция _Items ведёт к Item. Обработайте ошибки и сообщения по контракту внешней операции.",
+    "outcome": "В lt_items находятся поля позиций, а lt_links связывает %tky заказа с %tky позиции. Например, A связан с A1, а B — с B1.",
+    "caveat": "IN LOCAL MODE предназначен для внутренней логики своего объекта. Учтите, какие проверки он пропускает, и обеспечьте права на внешнюю операцию.",
     "highlights": [
       {
         "lines": [
           2,
           3
         ],
-        "label": "Следовать ассоциации",
-        "explanation": "На входе идентичности заказов, а не ключи позиций."
+        "label": "Перейти по связи _Items",
+        "explanation": "На вход подаются ключи заказов. Ключи позиций заранее знать не нужно."
       },
       {
         "lines": [
           4,
           5
         ],
-        "label": "Разделить данные и связи",
-        "explanation": "RESULT возвращает данные позиций; LINK сохраняет связи исходных и целевых экземпляров."
+        "label": "Получить данные и связи",
+        "explanation": "RESULT возвращает позиции, а LINK — пары ключей исходного заказа и найденной позиции."
       },
       {
         "lines": [
           6,
           7
         ],
-        "label": "Проверить ответ",
-        "explanation": "Отличайте ошибку исходного чтения от заказа без позиций."
+        "label": "Отличить пустой заказ от ошибки",
+        "explanation": "Если позиций нет, посмотрите FAILED и REPORTED. Возможно, не удалось прочитать сам заказ."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects"
       }
     ]
@@ -275,19 +275,19 @@
     ],
     "language": "ABAP",
     "code": "DATA lt_updates TYPE TABLE FOR UPDATE zi_order.\nDATA lt_orders TYPE TABLE FOR READ RESULT zi_order.\nlt_updates = VALUE #( (\n  %tky = ls_order-%tky\n  Comment = ''\n  %control-Comment = if_abap_behv=>mk-on ) ).\nMODIFY ENTITIES OF zi_order\n  ENTITY Order UPDATE FROM lt_updates\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).",
-    "title": "Намеренно очистить поле",
-    "intro": "Пустое значение с включённым control flag означает реальное изменение.",
-    "context": "Фрагмент внешнего EML. ls_order — ранее прочитанный Order с сохранённым %tky; Comment доступен для изменения. lt_orders показывает derived type результата чтения, а не вход update. Обработку ответа и save/rollback выполняет вызывающий.",
-    "outcome": "Запрашивается очистка Comment. Если выключить его control flag, поле не изменится.",
-    "caveat": "До продолжения обработайте FAILED/REPORTED и отдельно проверьте save. Это не полная транзакция.",
+    "title": "Явно очистить комментарий",
+    "intro": "Для очистки нужно передать пустое значение и отметить поле для изменения.",
+    "context": "Фрагмент внешнего вызова EML. В ls_order хранится ранее прочитанный заказ с полным %tky. Поле Comment можно менять. Таблица lt_orders показывает тип результата чтения. За обработку ответа, сохранение и откат отвечает вызывающая программа.",
+    "outcome": "Запрошена очистка Comment. При выключенном флаге это поле не изменилось бы.",
+    "caveat": "До продолжения разберите FAILED и REPORTED. Затем отдельно проверьте результат сохранения. В примере показана только часть транзакции.",
     "highlights": [
       {
         "lines": [
           1,
           2
         ],
-        "label": "Выбирать тип по операции",
-        "explanation": "У входа update и результата read разные derived contracts."
+        "label": "Выбрать тип для каждой операции",
+        "explanation": "Для входных данных UPDATE и для результата READ RAP выводит разные типы."
       },
       {
         "lines": [
@@ -295,13 +295,13 @@
           5,
           6
         ],
-        "label": "Сохранить идентичность и намерение",
-        "explanation": "%tky указывает нужный active/draft экземпляр. mk-on означает намеренно переданный пустой Comment."
+        "label": "Указать экземпляр и намерение",
+        "explanation": "Ключ %tky сохраняет признак черновика, если он предусмотрен. Флаг mk-on сообщает, что пустой Comment передан намеренно."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
       }
     ]
@@ -313,32 +313,36 @@
     ],
     "language": "BDEF",
     "code": "field ( readonly ) OrderUUID;\nfield ( readonly : update ) CustomerID;\nfield ( mandatory ) DeliveryDate;",
-    "title": "Три статические настройки с разным смыслом",
-    "intro": "Не считайте каждую настройку поля одной и той же validation.",
-    "context": "Выбранные объявления полей в существующем base Order BDEF с OrderUUID, CustomerID и DeliveryDate. Numbering ключа и бизнес-validations определены отдельно.",
-    "outcome": "OrderUUID не записывается потребителем; CustomerID можно передать при create; DeliveryDate объявлена обязательной.",
-    "caveat": "Для отсутствующей или недопустимой даты нужна backend validation. Static controls не заменяют authorization и динамическую доступность по бизнес-состоянию.",
+    "title": "Различить три статических правила ввода",
+    "intro": "Сравните, какие значения разрешено передавать через EML и вводить в SAP Fiori.",
+    "context": "Объявления полей OrderUUID, CustomerID и DeliveryDate в базовом определении поведения заказа. Нумерация ключа и проверки бизнес-правил заданы отдельно.",
+    "outcome": "В показанном варианте CustomerID можно передать при создании через EML. В Fiori пользователь не сможет ввести его вручную.",
+    "caveat": "Для обязательного ввода CustomerID в Fiori только при создании укажите вместе mandatory:create и readonly:update. В черновике проверьте блокировку после первого ввода. Полномочия и бизнес-правила проверяйте отдельно.",
     "highlights": [
       {
         "lines": [
           1,
           2
         ],
-        "label": "Сравнить запреты записи",
-        "explanation": "readonly отличается от readonly:update: второй вариант разрешает ввод при create."
+        "label": "Сравнить readonly и readonly:update",
+        "explanation": "Клиент не задаёт OrderUUID. Внешний EML CREATE может передать CustomerID, но UPDATE уже не может его изменить. При одном readonly:update поле недоступно для ввода в Fiori даже при создании."
       },
       {
         "lines": [
           3
         ],
-        "label": "Проверять согласованность",
-        "explanation": "Подсказка об обязательном поле не должна быть единственной защитой от некорректных сохранённых данных."
+        "label": "Проверить дату поставки",
+        "explanation": "Признак mandatory отмечает обязательное поле. На сервере проверьте наличие даты и допустимый диапазон."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps"
+      },
+      {
+        "title": "SAP об ограничениях ввода в EML и Fiori",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control"
       }
     ]
   },
@@ -349,32 +353,32 @@
     ],
     "language": "BDEF",
     "code": "validation ValidateDate on save\n  { create; field DeliveryDate; }\ndetermine action CheckDate\n{\n  validation ValidateDate;\n}",
-    "title": "Переиспользовать validation по запросу",
-    "intro": "Determine action ссылается на правило, а не реализует его второй раз.",
-    "context": "Выбранные объявления в managed Order BDEF с DeliveryDate. Handler ValidateDate реализован и возвращает FAILED и REPORTED для некорректных экземпляров.",
-    "outcome": "Поддерживаемый потребитель может запросить проверку ValidateDate через CheckDate.",
-    "caveat": "Условия запуска и оптимизации сохраняются. Это не COMMIT; из списка нельзя выводить порядок выполнения. Projection и настройка потребителя выполняются отдельно.",
+    "title": "Запросить повторную проверку даты",
+    "intro": "Действие CheckDate вызывает существующее правило ValidateDate.",
+    "context": "Объявления в BDEF управляемого заказа с полем DeliveryDate. Для ValidateDate реализован обработчик. При недопустимой дате он заполняет FAILED и REPORTED.",
+    "outcome": "Клиент с поддержкой этой операции может запросить проверку ValidateDate через CheckDate.",
+    "caveat": "Вызов не фиксирует транзакцию. По-прежнему действуют условия запуска и оптимизации RAP. Порядок перечисления не задаёт очерёдность выполнения. Отдельно настройте проекцию и клиент.",
     "highlights": [
       {
         "lines": [
           1,
           2
         ],
-        "label": "Задать trigger правила",
-        "explanation": "Create или переданное изменение DeliveryDate участвует в trigger этой validation."
+        "label": "Указать условия запуска",
+        "explanation": "Проверка связана с созданием заказа и изменением DeliveryDate."
       },
       {
         "lines": [
           3,
           5
         ],
-        "label": "Запросить существующую проверку",
-        "explanation": "CheckDate объединяет validation, а не создаёт вторую реализацию обычной action."
+        "label": "Вызвать существующую проверку",
+        "explanation": "CheckDate объединяет проверки через determine action. Для ValidateDate не требуется второй обработчик."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect"
       }
     ]
@@ -384,10 +388,10 @@
     "questions": [
       "ADV-05"
     ],
-    "title": "Обработать каждый экземпляр action",
-    "intro": "Изменить принятые экземпляры, сообщить об ошибках и вернуть только успешные результаты.",
+    "title": "Обработать все выбранные заказы",
+    "intro": "Обновите допустимые заказы, верните причины отказов и включите в результат только успешные изменения.",
     "language": "ABAP",
-    "context": "Тело простой instance action SetComment parameter ZI_CommentInput result [1] $self в BO ZI_Order с одной сущностью. Abstract input содержит Comment; BDEF alias — Order. Доступны сгенерированные параметры keys, result, failed и reported. Action разрешает заменить Comment для каждого запрошенного ключа с проверенными правами; предполагаются разные экземпляры.",
+    "context": "Пример действия SetComment для экземпляров объекта ZI_Order с одной сущностью и псевдонимом Order. Параметр ZI_CommentInput содержит Comment. Результат объявлен как [1] $self. Доступны keys, result, failed и reported. Предполагаются разные ключи заказов и проверенное право менять комментарии.",
     "code": "MODIFY ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order UPDATE FIELDS ( Comment )\n  WITH VALUE #( FOR ls_key IN keys\n    ( %tky = ls_key-%tky Comment = ls_key-%param-Comment ) )\n  FAILED DATA(ls_update_failed)\n  REPORTED DATA(ls_update_reported).\nfailed-order = VALUE #( FOR ls_failure IN ls_update_failed-order\n  ( %tky = ls_failure-%tky\n    %fail-cause = ls_failure-%fail-cause\n    %action-SetComment = if_abap_behv=>mk-on ) ).\nAPPEND LINES OF ls_update_reported-order TO reported-order.\nDATA(lt_successful_keys) = keys.\nLOOP AT ls_update_failed-order INTO DATA(ls_update_failure).\n  DELETE lt_successful_keys WHERE %tky = ls_update_failure-%tky.\nENDLOOP.\nREAD ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order ALL FIELDS\n  WITH CORRESPONDING #( lt_successful_keys )\n  RESULT DATA(lt_orders)\n  FAILED DATA(ls_read_failed)\n  REPORTED DATA(ls_read_reported).\nLOOP AT ls_read_failed-order INTO DATA(ls_read_failure).\n  APPEND VALUE #( %tky = ls_read_failure-%tky\n    %fail-cause = ls_read_failure-%fail-cause\n    %action-SetComment = if_abap_behv=>mk-on ) TO failed-order.\nENDLOOP.\nAPPEND LINES OF ls_read_reported-order TO reported-order.\nresult = VALUE #( FOR ls_order IN lt_orders\n  ( %tky = ls_order-%tky %param = ls_order ) ).",
     "highlights": [
       {
@@ -397,8 +401,8 @@
           3,
           4
         ],
-        "label": "Прочитать каждый параметр",
-        "explanation": "Handler формирует update для каждого ключа, а не только keys[1]."
+        "label": "Прочитать параметры всех заказов",
+        "explanation": "Для каждого ключа из keys обработчик формирует своё обновление. Одной строки keys[1] недостаточно."
       },
       {
         "lines": [
@@ -409,8 +413,8 @@
           13,
           14
         ],
-        "label": "Исключить отклонённые экземпляры",
-        "explanation": "Ошибки update становятся ошибками action; отклонённые ключи не читаются для result."
+        "label": "Исключить отклонённые заказы",
+        "explanation": "Ошибки UPDATE связываются с действием SetComment. Ключи с ошибками исключаются из последующего чтения."
       },
       {
         "lines": [
@@ -422,15 +426,15 @@
           28,
           29
         ],
-        "label": "Вернуть объявленный результат",
-        "explanation": "Ошибки чтения и сообщения сохраняются. Каждый успешный заказ передаёт идентичность и данные $self в %param."
+        "label": "Вернуть результат по контракту",
+        "explanation": "Обработчик сохраняет ошибки чтения и сообщения. Для каждого успешного заказа он возвращает ключ %tky и данные $self в %param."
       }
     ],
-    "outcome": "Запрос для нескольких строк получает отдельные результаты и сведения об ошибках.",
-    "caveat": "Учебный handler простой action, не процесс согласования. IN LOCAL MODE действует внутри BO и обходит определённые access controls; он не заменяет собственные бизнес-предусловия action. Успешный результат action ещё не означает завершённый save.",
+    "outcome": "При выборе нескольких заказов клиент получит результаты и отказы по отдельным экземплярам.",
+    "caveat": "IN LOCAL MODE пропускает часть проверок внутри объекта. Само действие должно проверять права и бизнес-условия. Возвращённый результат ещё не подтверждает сохранение.",
     "references": [
       {
-        "title": "SAP Learning: actions and messages",
+        "title": "SAP Learning о действиях и сообщениях",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages"
       }
     ]

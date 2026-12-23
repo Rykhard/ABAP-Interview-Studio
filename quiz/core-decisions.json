@@ -2,27 +2,27 @@
   {
     "id": "QUIZ-ABAP-01",
     "questionId": "ABAP-01",
-    "prompt": "You repeatedly read a large internal table using the complete unique business key and never need index access. Which default choice best fits that access pattern?",
+    "prompt": "A large internal table is read repeatedly by its full unique key. You never need row numbers. Which table type fits best?",
     "options": [
       {
         "id": "a",
-        "text": "A standard table with an empty key",
-        "explanation": "Without a suitable key, these repeated business-key reads can scan the table each time."
+        "text": "A standard table with an empty key and no secondary keys",
+        "explanation": "With no suitable index, each business-key lookup may scan the table."
       },
       {
         "id": "b",
         "text": "A hashed table with that unique key",
-        "explanation": "A hashed table is designed for lookup by its complete unique key. I still consider memory use and the cost of changes."
+        "explanation": "Lookup by the complete unique hash key avoids a linear scan. Allow for memory use and key maintenance."
       },
       {
         "id": "c",
-        "text": "A sorted table accessed only by table index",
-        "explanation": "A row number does not identify the business record you are looking for, and positions can change."
+        "text": "A sorted table read only by row number",
+        "explanation": "A row number can change. It cannot identify a business record as reliably as its key."
       },
       {
         "id": "d",
-        "text": "A standard table sorted before every lookup",
-        "explanation": "Sorting before every read repeats expensive work. A suitable maintained key avoids that repeated sorting."
+        "text": "A standard table sorted before each lookup",
+        "explanation": "Repeated sorting adds unnecessary work to every lookup."
       }
     ],
     "correctOption": "b"
@@ -30,27 +30,27 @@
   {
     "id": "QUIZ-ABAP-03",
     "questionId": "ABAP-03",
-    "prompt": "BINARY SEARCH is used on a standard table sorted by Customer then Date. The read specifies only Date. What must be corrected?",
+    "prompt": "A standard table is sorted by Customer, then Date. READ TABLE uses BINARY SEARCH on Date alone. What must change?",
     "options": [
       {
         "id": "a",
-        "text": "Nothing, because either sort field is sufficient",
-        "explanation": "Sorting by Customer then Date groups dates within each customer, not across the whole table. Searching only by Date does not match that order."
+        "text": "Nothing. Either sort field works alone.",
+        "explanation": "Dates are ordered within each customer. They may go backwards at the next customer."
       },
       {
         "id": "b",
-        "text": "Convert Date to a string before the read",
-        "explanation": "Changing Date to a string does not sort the table by Date."
+        "text": "Convert Date to a string before reading",
+        "explanation": "Changing the type leaves the order of the rows unchanged."
       },
       {
         "id": "c",
-        "text": "Use an access path ordered for the actual search key",
-        "explanation": "The sort must start with the fields used for this binary search, in the right order. A suitable sorted table key can provide that access."
+        "text": "Use an ascending order starting with Date or a matching sorted key",
+        "explanation": "For binary search the search fields must form the leading part of the ascending sort in the same order."
       },
       {
         "id": "d",
-        "text": "Set sy-subrc to zero after a failed search",
-        "explanation": "Changing sy-subrc cannot find a row that the invalid search skipped."
+        "text": "Set sy-subrc to zero after a failed read",
+        "explanation": "Changing the return code cannot retrieve a row the invalid search missed."
       }
     ],
     "correctOption": "c"
@@ -58,27 +58,27 @@
   {
     "id": "QUIZ-ABAP-06",
     "questionId": "ABAP-06",
-    "prompt": "A classic DDIC domain names a value table. What may you conclude about automatic input validation?",
+    "prompt": "A classic DDIC domain specifies a value table. What does that mean for automatic input checks?",
     "options": [
       {
         "id": "a",
-        "text": "That alone does not create the required check-table relationship",
-        "explanation": "The value table can suggest a check table, but you still need the appropriate field relationship and a consumer that uses it."
+        "text": "It suggests a check table when a foreign key is defined",
+        "explanation": "Define the field relationship explicitly. A consumer such as a configured Dynpro can then use it for input checks."
       },
       {
         "id": "b",
-        "text": "Every database insert is rejected when the value is absent",
-        "explanation": "Naming a domain value table does not make the database reject every invalid insert."
+        "text": "Every insert with a missing value fails",
+        "explanation": "A domain value table alone cannot enforce every database insert."
       },
       {
         "id": "c",
-        "text": "The value table is identical to a search help",
-        "explanation": "A search help suggests values to the user. That is different from defining and enforcing a validation relationship."
+        "text": "It is equivalent to a search help",
+        "explanation": "Search helps offer values for selection. A value table suggests a foreign key target."
       },
       {
         "id": "d",
-        "text": "The domain now has a database foreign-key constraint",
-        "explanation": "An ABAP Dictionary definition alone does not prove that a physical database foreign-key constraint exists."
+        "text": "A physical database foreign key now exists",
+        "explanation": "Setting a value table on the domain creates no such database constraint."
       }
     ],
     "correctOption": "a"
@@ -86,27 +86,27 @@
   {
     "id": "QUIZ-ABAP-08",
     "questionId": "ABAP-08",
-    "prompt": "A classic external transaction owner issues COMMIT WORK AND WAIT. What is a defensible conclusion?",
+    "prompt": "A classic ABAP program calls COMMIT WORK AND WAIT after registering update tasks. Which statement is correct?",
     "options": [
       {
         "id": "a",
-        "text": "Every remote workflow and asynchronous consumer has completed",
-        "explanation": "Remote workflows and other asynchronous work may still be running after this statement finishes."
+        "text": "Every remote workflow and asynchronous consumer has finished",
+        "explanation": "Remote processing can continue after this statement returns."
       },
       {
         "id": "b",
-        "text": "A later rollback can undo the previous commit",
-        "explanation": "A later local rollback cannot undo work that was already committed."
+        "text": "A later rollback can undo the commit",
+        "explanation": "A later local rollback cannot undo already committed work."
       },
       {
         "id": "c",
-        "text": "Every update failure becomes a class-based exception",
-        "explanation": "Update failures follow the documented return and error handling; they do not all turn into class-based exceptions."
+        "text": "Every update failure raises a class-based exception",
+        "explanation": "The synchronous update outcome is available in sy-subrc. A failure need not raise a class-based exception."
       },
       {
         "id": "d",
-        "text": "It waits for the relevant synchronous update completion, not all downstream work",
-        "explanation": "It waits for the relevant high-priority update completion. Check that result separately from later remote or asynchronous processing."
+        "text": "The statement waits for high-priority V1 update modules",
+        "explanation": "Check sy-subrc after the V1 update. V2 and other downstream processing can still be pending."
       }
     ],
     "correctOption": "d"
@@ -114,27 +114,27 @@
   {
     "id": "QUIZ-ABAP-09",
     "questionId": "ABAP-09",
-    "prompt": "Why might an SAP business lock still be needed when the database already locks changed rows?",
+    "prompt": "Why use an SAP enqueue lock if the database already locks changed rows?",
     "options": [
       {
         "id": "a",
-        "text": "It makes any remote call share the local database transaction",
-        "explanation": "Locking a local business object does not combine its transaction with a remote system's transaction."
+        "text": "It brings every remote call into the local database transaction",
+        "explanation": "Locking an object cannot merge independent transactions in different systems."
       },
       {
         "id": "b",
-        "text": "It protects a business object across the relevant application work steps",
-        "explanation": "A business lock can protect a logical object across application steps, beyond one short database transaction."
+        "text": "It can protect a logical object across application steps",
+        "explanation": "An SAP lock can span several short database transactions when participating applications respect the lock protocol."
       },
       {
         "id": "c",
-        "text": "It permanently prevents all other users from reading the table",
-        "explanation": "An SAP business lock is not a permanent ban on all table reads. Its effect depends on the lock mode and participating application checks."
+        "text": "It permanently stops every other user reading the table",
+        "explanation": "The effect depends on lock mode, ownership and the cooperating application code."
       },
       {
         "id": "d",
-        "text": "It replaces all authorization checks on the locked object",
-        "explanation": "A lock coordinates competing changes; authorization decides whether the user may change the object at all."
+        "text": "It replaces authorization checks",
+        "explanation": "The lock coordinates concurrent changes. Authorization decides who may make a change."
       }
     ],
     "correctOption": "b"
@@ -142,27 +142,27 @@
   {
     "id": "QUIZ-ABAP-10",
     "questionId": "ABAP-10",
-    "prompt": "A service adapter translates a dependency exception into a domain exception. What should it preserve?",
+    "prompt": "An adapter converts a library exception into a business exception. What should it preserve?",
     "options": [
       {
         "id": "a",
-        "text": "Only a generic success flag for the caller",
-        "explanation": "Reporting success hides the failure and lets the caller continue on a false assumption."
+        "text": "A generic success flag",
+        "explanation": "A success flag hides the failure and lets the caller proceed on a false assumption."
       },
       {
         "id": "b",
-        "text": "The dependency implementation type in every public signature",
-        "explanation": "The public error can describe the business failure without forcing every caller to depend on the internal library's exception type."
+        "text": "The library exception type in every public signature",
+        "explanation": "Leaking the library type couples every caller to an implementation detail."
       },
       {
         "id": "c",
-        "text": "A clear business error with the original exception kept as previous",
-        "explanation": "The caller gets an error it understands, while the previous exception keeps the original cause available for diagnosis."
+        "text": "A clear business error and the original exception as previous",
+        "explanation": "The caller can handle the business error. The previous exception preserves the cause for diagnosis."
       },
       {
         "id": "d",
-        "text": "The original stack by catching and doing nothing",
-        "explanation": "Catching the error and doing nothing hides the failed operation instead of explaining it to the caller."
+        "text": "An empty CATCH block to preserve the original stack",
+        "explanation": "Swallowing the exception hides the failed operation from the caller."
       }
     ],
     "correctOption": "c"
@@ -170,27 +170,27 @@
   {
     "id": "QUIZ-OO-02",
     "questionId": "OO-02",
-    "prompt": "Two unrelated classes should be substitutable as payment providers without sharing implementation. Which contract fits best?",
+    "prompt": "Two unrelated classes must work interchangeably as payment providers without sharing code. Which contract fits best?",
     "options": [
       {
         "id": "a",
-        "text": "A common interface with the required behavior",
-        "explanation": "Both providers can implement the same required methods without inheriting code from one another."
+        "text": "A shared interface defining the required behavior",
+        "explanation": "Both providers can implement the same contract with independent code. Callers depend on the interface."
       },
       {
         "id": "b",
-        "text": "A shared public static variable for the current provider",
-        "explanation": "A shared variable can choose a provider, but it does not define what methods and behavior that provider must offer."
+        "text": "A public static variable selecting the current provider",
+        "explanation": "A shared variable can store a choice. It cannot define the behavior required of each provider."
       },
       {
         "id": "c",
-        "text": "A superclass copied separately into both classes",
-        "explanation": "Copying code does not give callers a single shared type through which they can use either provider."
+        "text": "A separate copy of the same superclass for each provider",
+        "explanation": "Copied code does not give callers a single shared type."
       },
       {
         "id": "d",
-        "text": "An inheritance chain in which one provider subclasses the other",
-        "explanation": "One payment provider is not necessarily a special kind of the other. A common interface avoids inventing that relationship."
+        "text": "Make one provider a subclass of the other",
+        "explanation": "One provider need not be a special case of the other. Inheritance would impose that relationship."
       }
     ],
     "correctOption": "a"
@@ -198,27 +198,27 @@
   {
     "id": "QUIZ-OO-04",
     "questionId": "OO-04",
-    "prompt": "A base reference may contain different subclasses. How should a caller use a subclass-specific capability?",
+    "prompt": "A base reference can point to different subclasses. How can the caller safely access a subclass-specific method?",
     "options": [
       {
         "id": "a",
-        "text": "Downcast unconditionally because all references have the same size",
-        "explanation": "A reference can point to the wrong kind of object for the cast. Its storage size does not make that cast valid."
+        "text": "Always downcast because all references take the same space",
+        "explanation": "A cast depends on the object's runtime type. Reference size is irrelevant."
       },
       {
         "id": "b",
-        "text": "Change the declared reference name to the subclass name",
-        "explanation": "Renaming a variable does not change the object it refers to or the methods its declared type exposes."
+        "text": "Rename the variable after the subclass",
+        "explanation": "A new name changes neither the reference type nor the object."
       },
       {
         "id": "c",
-        "text": "Call the subclass method through any base reference",
-        "explanation": "The base type only exposes its own accessible methods, even when the actual object has more methods."
+        "text": "Call the method directly through any base reference",
+        "explanation": "A statically checked call can use only methods visible on the declared type."
       },
       {
         "id": "d",
-        "text": "Prefer the needed interface, or check and handle a justified downcast",
-        "explanation": "Use an interface that exposes the capability when possible. If a downcast is justified, check its validity or handle a failed cast."
+        "text": "Use a suitable interface or guard a necessary downcast",
+        "explanation": "Expose the capability through an interface where possible. If a cast is necessary, check IS INSTANCE OF or handle a failed cast."
       }
     ],
     "correctOption": "d"
@@ -226,27 +226,27 @@
   {
     "id": "QUIZ-OO-05",
     "questionId": "OO-05",
-    "prompt": "A helper stores the current request user in CLASS-DATA. Why is that a risky request-context design?",
+    "prompt": "A helper stores the current request's user in CLASS-DATA. Why is that risky?",
     "options": [
       {
         "id": "a",
-        "text": "CLASS-DATA is necessarily shared globally by every SAP server",
-        "explanation": "CLASS-DATA is not one shared value across every SAP server. Its actual session and runtime scope still matters."
+        "text": "Every SAP server shares the same static value",
+        "explanation": "CLASS-DATA belongs to an internal session. It is not a global store shared across servers."
       },
       {
         "id": "b",
-        "text": "Static state can outlive the intended call and couple consumers or tests",
-        "explanation": "A later call or test may see a value left by an earlier one. Passing the request context explicitly makes ownership clearer."
+        "text": "The value may outlive the call and affect later calls or tests",
+        "explanation": "A later call in the same internal session can see stale data. Pass request context explicitly."
       },
       {
         "id": "c",
-        "text": "An instance constructor resets every static member automatically",
-        "explanation": "Creating another instance does not automatically reset all CLASS-DATA values."
+        "text": "Creating an instance resets all static attributes",
+        "explanation": "Instance creation does not automatically clear CLASS-DATA."
       },
       {
         "id": "d",
-        "text": "Static methods are never callable in ABAP Objects",
-        "explanation": "ABAP supports static methods. The problem here is who owns the stored user value and how long it remains valid."
+        "text": "ABAP Objects forbids static methods",
+        "explanation": "ABAP supports static methods. The risk comes from the lifetime of the stored value."
       }
     ],
     "correctOption": "b"
@@ -254,27 +254,27 @@
   {
     "id": "QUIZ-OO-06",
     "questionId": "OO-06",
-    "prompt": "A service needs interchangeable tax calculations, but no stable is-a hierarchy exists. What is the stronger design?",
+    "prompt": "A service needs interchangeable tax calculations. The implementations share no natural inheritance hierarchy. Which design fits?",
     "options": [
       {
         "id": "a",
-        "text": "Deep inheritance so each country overrides unrelated methods",
-        "explanation": "A deep hierarchy forces unrelated variations into inheritance and can make changes affect classes that should be independent."
+        "text": "Build a deep hierarchy with unrelated overrides",
+        "explanation": "Changing one rule can affect subclasses whose calculations should remain independent."
       },
       {
         "id": "b",
-        "text": "A CASE statement duplicated in every consumer",
-        "explanation": "Every caller would need updating when a calculation rule changes, making it easy for their behavior to diverge."
+        "text": "Duplicate a CASE statement in every caller",
+        "explanation": "Each rule change would require updates in every copy. The calculations could diverge."
       },
       {
         "id": "c",
-        "text": "Give the service a tax-calculation object through an interface",
-        "explanation": "The service calls a tax-policy interface, so a different implementation or test double can supply the calculation without changing the service."
+        "text": "Pass a calculation object through a common interface",
+        "explanation": "The service can call any implementation of the interface, including a test double, without changing its own code."
       },
       {
         "id": "d",
-        "text": "A single global country variable read by all calculations",
-        "explanation": "A hidden global value can make the same call behave differently depending on earlier code or tests."
+        "text": "Store the country in a global variable read by every calculation",
+        "explanation": "A previous call may leave a different country behind and change the next calculation unexpectedly."
       }
     ],
     "correctOption": "c"
@@ -282,27 +282,27 @@
   {
     "id": "QUIZ-OO-07",
     "questionId": "OO-07",
-    "prompt": "A class accepts an interface dependency in its constructor but constructs a concrete implementation again inside each method. Is the test seam effective?",
+    "prompt": "A constructor accepts an interface reference. Each method creates its own implementation instead. Can a test control those calls through the constructor?",
     "options": [
       {
         "id": "a",
-        "text": "No; the methods bypass the supplied dependency",
-        "explanation": "The methods ignore the object the test supplied and create another one. They must use the supplied dependency for the test to control it."
+        "text": "No. The methods ignore the supplied dependency.",
+        "explanation": "Store the supplied object and use it in the methods that need the dependency."
       },
       {
         "id": "b",
-        "text": "Yes; a constructor parameter always proves dependency inversion",
-        "explanation": "Accepting a constructor parameter helps only if the implementation actually uses it for the required work."
+        "text": "Yes. Accepting an interface is sufficient.",
+        "explanation": "The constructor parameter helps only if the methods actually call the supplied object."
       },
       {
         "id": "c",
-        "text": "Yes; concrete dependencies are replaced automatically by ABAP Unit",
-        "explanation": "ABAP Unit does not automatically replace every object created inside the production code."
+        "text": "Yes. ABAP Unit replaces every concrete dependency automatically.",
+        "explanation": "ABAP Unit does not intercept every object creation inside production code."
       },
       {
         "id": "d",
-        "text": "No; constructor injection is forbidden in ABAP",
-        "explanation": "Constructor injection is supported. The defect is ignoring the injected object, not accepting it in the constructor."
+        "text": "No. ABAP forbids constructor injection.",
+        "explanation": "Constructor injection is supported. The implementation must actually use the dependency."
       }
     ],
     "correctOption": "a"
@@ -310,27 +310,27 @@
   {
     "id": "QUIZ-OO-14",
     "questionId": "OO-14",
-    "prompt": "A unit test replaces the class being tested with a double and asserts its configured return value. What has it established?",
+    "prompt": "A unit test replaces the class under test with a double and verifies its configured return value. What does it prove?",
     "options": [
       {
         "id": "a",
-        "text": "The production implementation follows the business rule",
-        "explanation": "The test never ran the production code, so it cannot prove that code follows the rule."
+        "text": "The real class follows the business rule",
+        "explanation": "The real implementation never ran, so the rule remains untested."
       },
       {
         "id": "b",
-        "text": "The database persistence and authorization are correct",
-        "explanation": "A configured fake response does not check actual database writes or permissions."
+        "text": "Database writes and permissions are correct",
+        "explanation": "A canned response cannot verify actual writes or authorizations."
       },
       {
         "id": "c",
-        "text": "The test covers every collaborator interaction",
-        "explanation": "Returning a predefined value does not show that the real class called its dependencies correctly."
+        "text": "The class called every dependency correctly",
+        "explanation": "The test observes no interactions between the real class and its dependencies."
       },
       {
         "id": "d",
-        "text": "Only that the double returns the configured result",
-        "explanation": "The test only confirms the fake's setup. Run the real class and replace selected outside dependencies instead."
+        "text": "Only that the double returns its configured value",
+        "explanation": "Run the real class. Replace selected external dependencies so the business logic still executes."
       }
     ],
     "correctOption": "d"
@@ -338,27 +338,27 @@
   {
     "id": "QUIZ-SQL-02",
     "questionId": "SQL-02",
-    "prompt": "The driver table is empty before a classic FOR ALL ENTRIES selection. What must the code consider?",
+    "prompt": "The driver table for FOR ALL ENTRIES is empty. What should the program do before the SELECT?",
     "options": [
       {
         "id": "a",
-        "text": "The database always returns zero rows automatically",
-        "explanation": "An empty driver does not automatically produce an empty result; it can make the selection much broader."
+        "text": "Rely on an automatic empty result",
+        "explanation": "An empty driver can broaden the selection to every eligible row."
       },
       {
         "id": "b",
-        "text": "Guard the empty-driver case according to the business requirement",
-        "explanation": "An empty driver makes FOR ALL ENTRIES ignore the entire explicit WHERE condition. Normal implicit client handling still applies, so handle the empty case before selecting."
+        "text": "Handle the empty input according to the business rule",
+        "explanation": "An empty driver makes FOR ALL ENTRIES ignore the entire explicit WHERE. Normal implicit client handling still applies."
       },
       {
         "id": "c",
-        "text": "Add DISTINCT to guarantee an empty result",
-        "explanation": "DISTINCT removes duplicates from results; it does not restore the ignored filter or force an empty result."
+        "text": "Add DISTINCT to guarantee no rows",
+        "explanation": "DISTINCT removes duplicates. It cannot restore an ignored filter or force an empty result."
       },
       {
         "id": "d",
-        "text": "The statement cannot compile with an internal-table operand",
-        "explanation": "An internal table is a supported driver for FOR ALL ENTRIES. Its empty state is the problem to handle."
+        "text": "Remove the internal table because it cannot be used here",
+        "explanation": "FOR ALL ENTRIES accepts an internal table. The program must handle the case where it is empty."
       }
     ],
     "correctOption": "b"
@@ -366,27 +366,27 @@
   {
     "id": "QUIZ-SQL-04",
     "questionId": "SQL-04",
-    "prompt": "A LEFT OUTER JOIN is followed by WHERE right.status = active. Orders with no matching right row disappear. Why?",
+    "prompt": "After a LEFT OUTER JOIN, WHERE restricts the right-side status to active. Why do orders with no matching row disappear?",
     "options": [
       {
         "id": "a",
-        "text": "All left joins automatically behave as inner joins on HANA",
-        "explanation": "HANA still follows the left-join rules. The later WHERE condition removes the unmatched rows."
+        "text": "HANA always treats LEFT JOIN as INNER JOIN",
+        "explanation": "LEFT JOIN retains unmatched rows before the WHERE filter is applied."
       },
       {
         "id": "b",
-        "text": "The SELECT list omitted the right-side key",
-        "explanation": "Choosing fewer output fields does not explain why this WHERE condition rejects the row."
+        "text": "The output omits the right-side key",
+        "explanation": "Selecting fewer columns cannot make the status condition true for an unmatched row."
       },
       {
         "id": "c",
-        "text": "The WHERE condition rejects the null-extended unmatched rows",
-        "explanation": "An unmatched row has null values on the right, so right.status = active does not pass. Put the condition where it preserves the intended unmatched rows and test that case."
+        "text": "WHERE filters out rows where the right-side status is NULL",
+        "explanation": "NULL cannot satisfy the equality check. Put the active-status condition in ON if every order must remain."
       },
       {
         "id": "d",
         "text": "DISTINCT always removes unmatched orders",
-        "explanation": "DISTINCT removes duplicate results; it is not the cause of this status filter removing unmatched orders."
+        "explanation": "DISTINCT removes duplicate results. The status filter is what excludes unmatched orders here."
       }
     ],
     "correctOption": "c"
@@ -394,27 +394,27 @@
   {
     "id": "QUIZ-SQL-08",
     "questionId": "SQL-08",
-    "prompt": "SELECT SINGLE uses a non-unique predicate and the caller expects the latest record. Which correction is sound?",
+    "prompt": "SELECT SINGLE can match several records, but the caller expects the latest one. What should change?",
     "options": [
       {
         "id": "a",
-        "text": "Use a selection with an explicit supported ordering and row limit",
-        "explanation": "Define what latest means, sort by it and request one row. Add a tie-breaker if several records can have the same timestamp."
+        "text": "Order by recency and limit the result to one row",
+        "explanation": "Sort by the timestamp with ORDER BY ... DESCENDING and request UP TO 1 ROWS. Add a unique tie-breaker for identical timestamps."
       },
       {
         "id": "b",
-        "text": "Keep SELECT SINGLE because the database returns the newest row first",
-        "explanation": "SELECT SINGLE with a non-unique condition does not promise to return the newest matching record."
+        "text": "Keep SELECT SINGLE because the newest row comes first",
+        "explanation": "With several matches, SELECT SINGLE makes no promise about the newest record."
       },
       {
         "id": "c",
         "text": "Add more fields to the SELECT list",
-        "explanation": "Adding output fields does not change which matching record is considered latest."
+        "explanation": "Additional output fields do not define what counts as latest."
       },
       {
         "id": "d",
-        "text": "Run the same query twice and use the second row",
-        "explanation": "Running the same unordered query again still gives no reliable rule for selecting the newest record."
+        "text": "Run the same query twice and take the second result",
+        "explanation": "Repeating an unordered query still leaves the choice of row unspecified."
       }
     ],
     "correctOption": "a"
@@ -422,27 +422,27 @@
   {
     "id": "QUIZ-SQL-14",
     "questionId": "SQL-14",
-    "prompt": "A CDS expression can efficiently implement a simple projection. Should it be moved to AMDP just because HANA is available?",
+    "prompt": "A simple CDS projection already performs well on HANA. Is that a reason to move it to AMDP?",
     "options": [
       {
         "id": "a",
-        "text": "Yes, SQLScript is always faster for any query",
-        "explanation": "SQLScript is not automatically faster. Runtime depends on the actual data, query and execution plan."
+        "text": "Yes. SQLScript is always faster.",
+        "explanation": "Performance depends on the query, data and execution plan. Measure the actual workload."
       },
       {
         "id": "b",
-        "text": "Yes, AMDP removes client and authorization concerns",
-        "explanation": "AMDP still needs correct client handling and authorization design; it does not remove those requirements."
+        "text": "Yes. AMDP removes client and authorization concerns.",
+        "explanation": "AMDP still requires correct client handling and access control."
       },
       {
         "id": "c",
-        "text": "No, AMDP can never execute database procedures",
-        "explanation": "AMDP can implement database procedures. That does not mean it is needed for this simple task."
+        "text": "No. AMDP cannot implement database procedures.",
+        "explanation": "ABAP Managed Database Procedures are specifically intended for implementing database procedures."
       },
       {
         "id": "d",
-        "text": "Keep the simpler suitable model unless measured needs justify AMDP",
-        "explanation": "The existing CDS solution already fits the requirement. Use AMDP when a supported capability or measured need justifies the extra complexity."
+        "text": "Keep CDS unless a capability gap or measurements justify AMDP.",
+        "explanation": "CDS already meets the requirement. Introduce AMDP when a concrete need justifies the extra complexity."
       }
     ],
     "correctOption": "d"
@@ -450,27 +450,27 @@
   {
     "id": "QUIZ-HTTP-04",
     "questionId": "HTTP-04",
-    "prompt": "A create request times out after the server may have committed. What is the safest default recovery design?",
+    "prompt": "A POST times out after the server may have created a document. How should the client recover?",
     "options": [
       {
         "id": "a",
-        "text": "Repeat POST with a new business identity until one response arrives",
-        "explanation": "The first request may already have created the document. Giving each retry a new identity can create more copies."
+        "text": "Repeat POST with a new identifier each time",
+        "explanation": "A new identifier can make each retry look like a new document request."
       },
       {
         "id": "b",
-        "text": "Find the original result or retry using the API's supported idempotency key",
-        "explanation": "Look up the original result, or retry with the API's supported same-request identifier. A timeout does not tell you whether the server saved the change."
+        "text": "Look up the original result or reuse the API's supported idempotency key",
+        "explanation": "A timeout leaves the outcome unknown. Use the original reference or the API's documented retry contract."
       },
       {
         "id": "c",
-        "text": "Assume the network timeout rolled back the server transaction",
-        "explanation": "The response may have been lost after the server committed. A network error does not roll that change back."
+        "text": "Assume the timeout rolled back the server transaction",
+        "explanation": "The reply can be lost after the server commits. A network timeout cannot undo that commit."
       },
       {
         "id": "d",
-        "text": "Switch the create operation to GET",
-        "explanation": "GET is for read-oriented requests, not a way to hide a creation behind a different method."
+        "text": "Switch document creation to GET",
+        "explanation": "GET can retrieve an existing result. It should not create a new document."
       }
     ],
     "correctOption": "b"
@@ -478,27 +478,27 @@
   {
     "id": "QUIZ-HTTP-07",
     "questionId": "HTTP-07",
-    "prompt": "A JSON payload contains an identifier as the string \"0004711\" and a decimal amount. Which mapping approach is safest?",
+    "prompt": "A JSON payload contains the identifier \"0004711\" and a decimal amount. Which mapping is safest?",
     "options": [
       {
         "id": "a",
-        "text": "Convert every quoted numeric-looking value into an integer",
-        "explanation": "Turning 0004711 into an integer removes its leading zeros and can change the identifier."
+        "text": "Convert all numeric-looking strings to integers",
+        "explanation": "Converting \"0004711\" to 4711 drops the leading zeros and can change the identifier."
       },
       {
         "id": "b",
-        "text": "Treat missing, null and empty as identical for every update",
-        "explanation": "An omitted field may mean keep the value, while null may mean clear it. Follow the API's rules for each case."
+        "text": "Treat missing, null and empty values as identical",
+        "explanation": "An omitted property may mean keep the current value. An explicit null may mean clear it. Check the API contract."
       },
       {
         "id": "c",
-        "text": "Preserve contract-defined types, leading zeros and decimal precision",
-        "explanation": "Keep the identifier as the agreed string and preserve the amount's precision. Also distinguish a missing property from an explicit request to clear it."
+        "text": "Preserve the specified string type and decimal precision",
+        "explanation": "Keep the leading zeros and the agreed amount precision. Follow the contract for missing and empty properties."
       },
       {
         "id": "d",
-        "text": "Use floating point for every monetary value",
-        "explanation": "Binary floating point can introduce rounding that is unsuitable for an exact monetary amount. Use the representation required by the API."
+        "text": "Use binary floating point for all monetary values",
+        "explanation": "Binary floating point can introduce rounding errors. Use the exact representation required by the API."
       }
     ],
     "correctOption": "c"
@@ -506,27 +506,27 @@
   {
     "id": "QUIZ-RFC-05",
     "questionId": "RFC-05",
-    "prompt": "An RFC call posts remotely, then the local caller executes ROLLBACK WORK. What should the caller assume?",
+    "prompt": "A synchronous RFC call posts in another system. The caller then issues ROLLBACK WORK locally. What can it assume?",
     "options": [
       {
         "id": "a",
-        "text": "The remote transaction has its own outcome and needs reconciliation",
-        "explanation": "If the receiver already committed, the local rollback does not undo it. Find the remote result and follow the supported recovery procedure."
+        "text": "The remote transaction needs a separate outcome check",
+        "explanation": "A local rollback cannot undo a posting already committed remotely. Locate the document and use the supported recovery procedure."
       },
       {
         "id": "b",
-        "text": "All remote effects are automatically rolled back by the caller",
-        "explanation": "The caller and receiver have not been shown to share one all-or-nothing transaction."
+        "text": "The local rollback reverses all remote effects",
+        "explanation": "The caller cannot roll back independent work already committed by the receiver."
       },
       {
         "id": "c",
-        "text": "RFC transport makes both systems one database LUW",
-        "explanation": "RFC performs a remote call; it does not automatically make both systems one database transaction."
+        "text": "RFC puts both systems in a single database LUW",
+        "explanation": "A remote call alone does not give both systems a shared database transaction."
       },
       {
         "id": "d",
-        "text": "A BAPI name guarantees local and remote atomicity",
-        "explanation": "A BAPI name alone says nothing about shared rollback. Check that API's documented transaction behavior and the remote context."
+        "text": "A BAPI name guarantees one atomic transaction across systems",
+        "explanation": "Check the BAPI transaction contract and the receiver's actual commit. The name alone says nothing about shared rollback."
       }
     ],
     "correctOption": "a"
@@ -534,27 +534,27 @@
   {
     "id": "QUIZ-INTF-06",
     "questionId": "INTF-06",
-    "prompt": "An inbound message is in error, but a matching business document may already exist. What comes before replay?",
+    "prompt": "An inbound message shows an error, but its business document may already exist. What comes before replay?",
     "options": [
       {
         "id": "a",
         "text": "Delete the status history so the message looks new",
-        "explanation": "Deleting the history removes evidence of earlier work and can make duplicate posting harder to detect."
+        "explanation": "The history can reveal how far the first attempt got. Deleting it makes duplicate detection harder."
       },
       {
         "id": "b",
-        "text": "Resubmit immediately with a different correlation key",
-        "explanation": "A new reference may make an old request look new and bypass duplicate detection."
+        "text": "Send it again immediately with a new correlation key",
+        "explanation": "A new reference can bypass duplicate detection and turn a retry into a second posting."
       },
       {
         "id": "c",
-        "text": "Treat technical error status as proof that nothing was posted",
-        "explanation": "The business document may already exist even though a later technical step failed. Check the actual result first."
+        "text": "Treat an error status as proof that no posting occurred",
+        "explanation": "The posting may have succeeded before a later technical step failed."
       },
       {
         "id": "d",
-        "text": "Check what was posted and which supported restart process to use",
-        "explanation": "Find the target document using the original reference, fix the cause and use the supported restart path. This avoids repeating an already completed posting."
+        "text": "Check the document and choose the supported restart procedure",
+        "explanation": "Find the document by its original reference, fix the cause and restart only unfinished work."
       }
     ],
     "correctOption": "d"

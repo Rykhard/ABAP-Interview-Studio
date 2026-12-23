@@ -2,27 +2,27 @@
   {
     "id": "QUIZ-CORE-RAP-18",
     "questionId": "RAP-18",
-    "prompt": "MODIFY accepts a new order, but a save validation rejects it. What should the external transaction owner report?",
+    "prompt": "MODIFY ENTITIES accepts a new order. A validation rejects it during COMMIT ENTITIES. What should the EML caller do?",
     "options": [
       {
         "id": "a",
-        "text": "The order is saved because MODIFY succeeded",
-        "explanation": "MODIFY accepted a buffered change; it did not establish persistence."
+        "text": "Report success based on MODIFY ENTITIES",
+        "explanation": "The order was accepted into the transaction buffer. The save still had to succeed."
       },
       {
         "id": "b",
-        "text": "Save failed; retain its messages and handle the pending transaction",
-        "explanation": "The separate save response decides whether persistence completed."
+        "text": "Report the failed save, keep the messages and resolve the pending transaction",
+        "explanation": "After an early validation failure, the caller can correct the data and retry, or use ROLLBACK ENTITIES."
       },
       {
         "id": "c",
-        "text": "Retry with COMMIT WORK inside the validation",
-        "explanation": "A validation must not take over RAP transaction control."
+        "text": "Run COMMIT WORK inside the validation",
+        "explanation": "The transaction owner controls the save. COMMIT WORK is forbidden inside the validation."
       },
       {
         "id": "d",
-        "text": "The order can be reported as saved because MAPPED contains its UUID",
-        "explanation": "A generated identity correlates the request with an instance; it does not confirm that save completed."
+        "text": "Report success because MAPPED contains the UUID",
+        "explanation": "MAPPED links the request to an instance. A key can exist before saving."
       }
     ],
     "correctOption": "b"
@@ -30,27 +30,27 @@
   {
     "id": "QUIZ-CORE-RAP-19",
     "questionId": "RAP-19",
-    "prompt": "An order has composition items and an ordinary association to Customer. What follows from deleting the root in the basic managed model?",
+    "prompt": "A managed RAP order owns items by composition and references a customer by association. What happens when the order is successfully deleted?",
     "options": [
       {
         "id": "a",
-        "text": "Items follow the order lifecycle; Customer remains independently owned",
-        "explanation": "A composition models owned children, not every associated record."
+        "text": "Delete the items and keep the customer",
+        "explanation": "The managed runtime deletes composition children with their parent. The customer is independent."
       },
       {
         "id": "b",
-        "text": "Customer must be deleted too",
-        "explanation": "An ordinary customer association does not transfer ownership."
+        "text": "Delete the customer as well",
+        "explanation": "The association links the customer to the order without making it part of the order."
       },
       {
         "id": "c",
-        "text": "Items must always be deleted by handwritten SQL",
-        "explanation": "Managed composition handling supplies the standard child lifecycle."
+        "text": "Delete items manually with SQL first",
+        "explanation": "Standard managed behavior handles the composition. Direct SQL would bypass that behavior."
       },
       {
         "id": "d",
-        "text": "Deleting the root only removes the association links, leaving its composition items unchanged",
-        "explanation": "In the basic managed composition model, owned children follow the root deletion lifecycle; this is not merely unlinking independent records."
+        "text": "Remove the links and keep the items",
+        "explanation": "The items belong to the order. Deleting the root also removes its composition children."
       }
     ],
     "correctOption": "a"
@@ -58,27 +58,27 @@
   {
     "id": "QUIZ-CORE-RAP-20",
     "questionId": "RAP-20",
-    "prompt": "Submit exists in base behavior, but is absent from the app service metadata. What is the first useful check?",
+    "prompt": "Submit exists in the base behavior but is missing from the app service's $metadata. What should you check first?",
     "options": [
       {
         "id": "a",
-        "text": "Whether the correct projection reuses Submit and is exposed by that service",
-        "explanation": "Follow the capability through the actual projection and endpoint."
+        "text": "Check that the service exposes the projection that includes Submit",
+        "explanation": "Look for use action Submit in the behavior projection and verify the service definition and endpoint."
       },
       {
         "id": "b",
-        "text": "Whether adding the action to @UI.lineItem exposes it in the service",
-        "explanation": "UI annotations can present an exposed action but do not add a missing operation to the behavior projection."
+        "text": "Add Submit to @UI.lineItem",
+        "explanation": "A UI annotation can display an exposed action. It cannot add an operation missing from the service."
       },
       {
         "id": "c",
-        "text": "Whether global authorization should always return allowed",
-        "explanation": "Authorization controls permission to an exposed operation; it does not create a missing service capability."
+        "text": "Allow Submit for every user",
+        "explanation": "Authorization determines who can execute an exposed operation. It cannot expose a missing one."
       },
       {
         "id": "d",
-        "text": "Whether recreating the service binding alone adds every base action to the projection",
-        "explanation": "A new binding does not substitute for explicitly reusing the intended base capability in the relevant behavior projection."
+        "text": "Recreate the service binding to include all base actions",
+        "explanation": "A new binding still uses the operations exposed through the projection."
       }
     ],
     "correctOption": "a"
@@ -86,27 +86,27 @@
   {
     "id": "QUIZ-CORE-RAP-22",
     "questionId": "RAP-22",
-    "prompt": "Comment contains Rush. An update supplies an empty Comment with its %control flag off. What is the intended meaning?",
+    "prompt": "Comment currently contains Rush. An EML UPDATE FROM supplies an empty Comment with its %control flag off. What does the caller request?",
     "options": [
       {
         "id": "a",
         "text": "Clear Comment",
-        "explanation": "A supplied empty value needs its active control flag to request clearing."
+        "explanation": "Clearing requires both an initial value and an active change flag."
       },
       {
         "id": "b",
-        "text": "Leave Comment out of this update",
-        "explanation": "The flag says this field was not supplied for modification."
+        "text": "Leave Comment out of the update",
+        "explanation": "An inactive %control flag omits this field from the request. The stored value remains Rush."
       },
       {
         "id": "c",
-        "text": "Reject the update because every initial value is invalid",
-        "explanation": "An initial value is not automatically invalid. Business validation decides validity; %control specifies whether the field participates in the update."
+        "text": "Reject the update because initial values are invalid",
+        "explanation": "Whether an empty comment is valid depends on the business rules. This request does not change it."
       },
       {
         "id": "d",
-        "text": "An empty value always overrides the flag and clears the field",
-        "explanation": "The control flag distinguishes an omitted field from a deliberately supplied initial value."
+        "text": "Clear Comment because an empty value overrides %control",
+        "explanation": "The flag distinguishes an omitted field from a deliberate request to clear it."
       }
     ],
     "correctOption": "b"

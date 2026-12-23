@@ -1,6 +1,6 @@
 # RICEFW, enhancements, and workflow
 
-Use this segment to connect classic delivery skills with current S/4HANA extension choices. Explain the business contract, operational recovery, and edition constraints before naming a transaction or framework. Classic SAP GUI transactions below are diagnostic examples for environments where they exist, not public-cloud instructions.
+Start with the business outcome, recovery after a failure and the available extension options in your edition of S/4HANA. The SAP GUI transactions illustrate classic diagnostics in systems that support them. Public cloud systems can require different tools.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,11 +8,11 @@ Use this segment to connect classic delivery skills with current S/4HANA extensi
 
 **Level:** Core
 
-**Short answer:** RICEFW groups work into Reports, Interfaces, Conversions, Enhancements, Forms and Workflows. I still need a clear business result before estimating any of them. I ask what data is involved, who uses it and what happens on failure. I also check the target system, supported options and who will operate the solution.
+**Short answer:** RICEFW stands for Reports, Interfaces, Conversions, Enhancements, Forms and Workflows. To estimate one deliverable, I define the business result, data volume, users, target system and failure handling. I also agree on acceptance criteria and who will support it.
 
-**Reasoning and example:** A request says 'build one supplier conversion.' That sounds small, but it hides several jobs: cleaning source data, mapping fields, checking mandatory values, loading through a supported interface and proving the right suppliers were created. I clarify duplicate rules and expected volume before giving an estimate.
+**Reasoning and example:** A supplier migration includes cleaning data, mapping fields, checking required values and loading through a supported interface. Before estimating I ask how to identify duplicates and whether a standard migration object already covers the fields.
 
-I also define acceptance checks, such as matching supplier counts and recording every rejected row. The cutover plan needs an owner and a safe restart procedure. If standard migration functionality already meets these needs, custom code may be unnecessary. The RICEFW label helps organize delivery; it does not select the technology or tell us the true effort.
+At cutover I reconcile source and target supplier counts, record rejected rows and agree who can restart a failed load safely.
 
 **Avoid this mistake:** RICEFW is a delivery classification, not a requirement to build custom code when standard functionality already fits.
 
@@ -24,11 +24,11 @@ I also define acceptance checks, such as matching supplier counts and recording 
 
 **Level:** Core
 
-**Short answer:** I choose the supported business interface that fits the task and target system. A one-time migration may suit migration tooling; ongoing integration may suit an API or IDoc. BDC can be a classic-system fallback, but screen changes make it fragile. I check required fields, volume and recovery instead of choosing by name alone.
+**Short answer:** For a one-time migration I check delivered migration objects first. For ongoing integration I compare supported APIs and IDoc scenarios by fields, throughput and recovery. I reserve BDC for suitable classic systems because it depends on screen flow.
 
-**Reasoning and example:** For a one-time supplier migration, I first check the delivered migration objects and supported fields. If they cover the requirement, building a permanent custom interface may add needless maintenance. For a continuing partner feed, I compare the available APIs or IDoc scenarios and how they report and recover from individual errors.
+**Reasoning and example:** A supplier load needs every mandatory field and a report of rejected rows. If the migration tool provides both, a permanent interface adds little. For a daily supplier feed, I check whether the sender needs an immediate result or can handle asynchronous status updates.
 
-BDC drives screens, so its suitability depends on the screen flow and configuration. It is not a general ABAP Cloud option. A BAPI may also lack a required field or be unavailable for direct cloud development. I verify release status and Clean Core classification individually; the word BAPI does not automatically mean Level B or suitability for mass loading.
+A screen or configuration change can break a BDC recording. In ABAP Cloud I check the released APIs available in that environment. An existing BAPI may lack fields, lack release for cloud use or be unsuitable for mass loads.
 
 **Avoid this mistake:** Check each BAPI's classification and supported use. Its name alone proves neither Clean Core Level B nor suitability for mass loading.
 
@@ -41,11 +41,11 @@ BDC drives screens, so its suitability depends on the screen flow and configurat
 
 **Level:** Core
 
-**Short answer:** A BAdI is an object-oriented extension interface. Classic customer exits can add function, screen or menu behavior through enhancement projects. User exit often means an older application-specific routine. I check the actual extension's timing and allowed use. A BAdI is only suitable if it supports the needed change in the target release.
+**Short answer:** A BAdI provides an object-oriented extension through an interface. Classic customer exits extend functions, screens or menus through enhancement projects. A user exit often means an older application-specific routine. I check when the hook runs and what it may change.
 
-**Reasoning and example:** Suppose an order must reject an invalid reference before saving. I look for a supported extension that runs early enough and can report that error. An extension that runs only after posting would not solve the requirement, even if its name sounds relevant. For a BAdI, I also inspect whether filters or multiple implementations are supported by its definition.
+**Reasoning and example:** An order with an invalid reference must be rejected before save. I look for a supported extension that can report an error at that point. A hook that runs only after posting is too late. For a BAdI I check its filters and whether it permits multiple implementations.
 
-In classic systems, SMOD describes customer-enhancement components and CMOD manages their projects. Some SD routines named USEREXIT use another older mechanism. These names are not interchangeable. A released BAdI is a good choice when it fits, but being a BAdI alone does not prove ABAP Cloud availability or eliminate upgrade testing.
+In classic systems SMOD lists the supplied customer enhancements, and CMOD manages implementation projects. Some SD routines named USEREXIT follow an older convention. For ABAP Cloud I check the release contract of the specific BAdI.
 
 **Avoid this mistake:** CMOD/SMOD exits and routines named USEREXIT are not the same mechanism. Filters and multiple implementations depend on the BAdI definition.
 
@@ -57,11 +57,11 @@ In classic systems, SMOD describes customer-enhancement components and CMOD mana
 
 **Level:** Core
 
-**Short answer:** Explicit enhancement options are places deliberately marked for extensions. Implicit options exist at predefined positions without a marker there. An enhancement point adds code; an enhancement section can replace the defined section's implementation. These are extension mechanisms. Explicit enhancement does not automatically mean editing SAP's original source directly.
+**Short answer:** Explicit options are marked in the source. Implicit options exist at predefined positions, such as a procedure boundary. An ENHANCEMENT-POINT lets an implementation add code. An ENHANCEMENT-SECTION allows it to replace a defined block.
 
-**Reasoning and example:** A standard program contains an explicit enhancement point after a calculation. A customer implementation can add permitted logic at that point. An implicit option may instead be available at a predefined location, such as a procedure boundary, without a dedicated enhancement marker in that location. I inspect the actual option and surrounding behavior before using either.
+**Reasoning and example:** A report provides an explicit point after calculating a total. A customer implementation can add a check there. If I replace an entire section instead, I must verify which standard calculations and validations the replacement takes over.
 
-An enhancement spot organizes explicit options; an enhancement implementation contains the customer logic. Replacing an enhancement section deserves extra care because it can remove standard processing the application needs. These classic mechanisms are also different from released ABAP Cloud extension contracts. I check target support instead of assuming every available editor option is an approved extension.
+An enhancement spot groups explicit options. The enhancement implementation holds the added code. I check the permitted extension mechanism for the target release, especially in ABAP Cloud.
 
 **Avoid this mistake:** Explicit enhancement does not simply mean modifying SAP source. Source modification is a separate technique.
 
@@ -73,13 +73,13 @@ An enhancement spot organizes explicit options; an enhancement implementation co
 
 **Level:** Advanced
 
-**Short answer:** I define what the message means, who may send it and how success or failure is reported. Synchronous calls fit immediate answers; asynchronous processing can let systems work at different times. Both need clear duplicate and recovery rules. I choose the protocol after understanding these needs, including what to do when the outcome is unknown.
+**Short answer:** I define who may send each message, what counts as success and how to identify a repeated request. I choose synchronous delivery for an immediate answer or asynchronous processing for independent schedules. Both need a recovery path when the outcome is unknown.
 
-**Reasoning and example:** An interface posts an invoice, but the sender times out before receiving the result. The receiver may already have saved it. I use a stable request reference and a documented way to query or reuse the original result before retrying. Otherwise, a temporary network problem can become a duplicate invoice.
+**Reasoning and example:** An invoice posting times out. The receiver may already have saved it. I look up the original request by its stable ID and reuse the result if it exists. If a retry is needed, the receiver must recognize the same ID.
 
-A temporary outage may justify delayed retries. An invalid company code needs correction instead of repeated automatic posting attempts. I record correlation information so support can follow the same request through both systems. Whether the interface uses OData, SOAP or IDoc, a transport acknowledgment or accepted message is not proof that the business document was posted.
+A temporary outage may justify a delayed retry. An invalid company code needs correction. I record a correlation ID in both systems so support can trace the request through OData, SOAP or IDoc processing.
 
-**Avoid this mistake:** A delivered or accepted message does not prove that the receiver posted the business document.
+**Avoid this mistake:** An accepted message can still fail during posting. Check the receiving system for the document and its status.
 
 **Read and verify this answer:**
 
@@ -102,13 +102,13 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Level:** Core
 
-**Short answer:** I find the IDoc for the business request and read its control data, segments and status history. The detailed error usually shows whether the problem is routing, mapping, master data, permissions or posting logic. I fix that cause before retrying. I also check for an existing business document so recovery does not post it twice.
+**Short answer:** I locate the IDoc in WE02 or WE05 and inspect its control record, segments and status history. I check whether it reached application processing and whether a document already exists. After correcting the cause, I reprocess where supported and verify the business result.
 
-**Reasoning and example:** A supplier-order IDoc has an application error because a material is unknown. In a classic system, WE02 or WE05 can show the IDoc and its messages. I inspect the incoming material value and its mapping, then correct the master data or mapping through the approved process. Changing a destination would not fix that particular error.
+**Reasoning and example:** An inbound order IDoc fails because the material is unknown. I compare the incoming material number with the mapping and master data. After correction, I can use BD87 if the status and permissions allow it, then check the resulting order.
 
-If the IDoc never reached application processing, partner profiles, ports, process codes or communication logs may be the right next check. Where appropriate and authorized, BD87 supports reprocessing. After retry, I inspect the linked business result. Repeated retries or a manual status change can hide the original problem and may create duplicate effects.
+If processing never reached the application, I inspect partner profiles, ports, process codes and communication logs before changing the mapping.
 
-**Avoid this mistake:** Changing a status or repeatedly reprocessing without checking business effects can hide the cause or create duplicates.
+**Avoid this mistake:** Before trying again, check whether a document already exists. Changing the status by hand can hide the cause or lead to duplicate posting.
 
 **Read and verify this answer:**
 
@@ -131,13 +131,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Advanced
 
-**Short answer:** I separate cleaning and checking the data from loading it. Every source record needs a stable identity, a visible result and a safe restart rule. I use supported business interfaces and reconcile business totals after loading. Trial runs reveal bad data and realistic runtime. The cutover plan must also say who stops, restarts or repairs the load.
+**Short answer:** I validate source data before loading it through a supported interface. Each record gets a stable ID, an outcome and a restart rule. I run trial loads, reconcile business totals and agree who can pause, repair or resume the migration.
 
-**Reasoning and example:** A document migration loads 10,000 source records. Matching that count is not enough: some documents may have wrong currencies, values or relationships. I reconcile counts and amounts by company and currency, and keep rejected records separate from accepted records whose follow-up work is still pending. Trial loads help discover these problems before cutover.
+**Reasoning and example:** After migrating 10,000 documents I compare counts and amounts by company and currency. I check relationships and distinguish rejected records from accepted ones awaiting further processing. Matching the total count alone would miss a currency error.
 
-If one package fails, the rerun must skip or safely identify documents already posted. Stable source references help link the source to the actual business results. I also plan load order, data freezes and recovery ownership. Direct table updates may bypass application rules, so a technically completed write is not evidence of a correct migration.
+If one package fails, I use the source IDs to find already posted documents before retrying. Trial runs confirm load order and timing. The cutover plan defines a data freeze and who owns recovery.
 
-**Avoid this mistake:** A completed load can still contain wrong totals, relationships or business states. Check those results separately.
+**Avoid this mistake:** Direct database updates can bypass application checks and leave documents in an invalid business state.
 
 **Read and verify this answer:**
 
@@ -147,13 +147,13 @@ If one package fails, the rerun must skip or safely identify documents already p
 
 **Level:** Core
 
-**Short answer:** I start with the output framework supported by the business application. Existing systems may use SAPscript or Smart Forms; other scenarios use Adobe-based forms with the required rendering setup. S/4HANA does not use one universal output solution for everything. I check document needs, languages and delivery channels before choosing or replacing a form technology.
+**Short answer:** I check which output framework the application supports. Existing forms may use SAPscript or Smart Forms. For Adobe forms I verify the rendering setup. The choice also depends on required layouts, languages, print and email channels, and the cost of replacing existing forms.
 
-**Reasoning and example:** An invoice PDF looks correct in one test, but that proves only part of the output process. I separately check how the application decides to generate it, how data reaches the form, how the layout renders and how the result reaches the customer. Email routing or spool processing can fail even when the PDF itself is fine.
+**Reasoning and example:** An invoice PDF looks correct, but the customer receives nothing. I check what triggers output, how data reaches the form and whether the email or print queue processed it. Rebuilding the layout would leave a routing error untouched.
 
-My test set includes long item lists, page breaks, totals, several languages, fonts, attachments and reprints. I also verify the application's actual output framework before proposing a BRF+ or Adobe change. An Adobe output form need not be interactive, and not every S/4HANA application follows the same framework or migration path.
+I test long item lists, page breaks, totals, fonts, languages, attachments and reprints. Before recommending BRF+ or Adobe, I check the output options for the actual S/4HANA application and edition.
 
-**Avoid this mistake:** All S/4HANA output is not automatically BRF+ plus Adobe, and an output form need not be an interactive form.
+**Avoid this mistake:** Output options differ across S/4HANA applications. Adobe forms can also be used for ordinary non-interactive output.
 
 **Read and verify this answer:**
 
@@ -163,13 +163,13 @@ My test set includes long item lists, page breaks, totals, several languages, fo
 
 **Level:** Core
 
-**Short answer:** Classic SAP Business Workflow models processes in the ABAP system. Flexible Workflow offers configurable approval scenarios using SAP workflow concepts. SAP Build Process Automation runs on BTP and supports automation across systems. I first check the delivered business scenario, then choose the option that fits its approval rules, integrations and operating needs.
+**Short answer:** Classic SAP Business Workflow models processes in ABAP. Flexible Workflow builds on it and lets users configure predefined scenarios, conditions and approval steps. SAP Build Process Automation runs on SAP BTP and can coordinate work across applications.
 
-**Reasoning and example:** For purchase approval, I first inspect the supported Flexible Workflow scenario and its available start conditions, steps and extensions. It may already cover the business requirement without a custom process. A cross-system approval involving several applications may instead need a BTP-based solution, depending on available connectors and requirements.
+**Reasoning and example:** For a purchase order, I first check the delivered Flexible Workflow scenario, start conditions and approver rules. If the process spans several applications, I also check SAP Build Process Automation connectors and operating requirements.
 
-These options are not automatic substitutes for each other. Flexible Workflow builds on SAP workflow concepts, and its features vary by business scenario. A custom RAP Submit action also does not create a complete approval process by itself. We still need process creation, approver selection, decisions, callbacks, permissions and a way to handle failures.
+A custom RAP Submit action can initiate a request. The workflow still needs a process instance, recipients, decisions, callbacks, authorization and recovery.
 
-**Avoid this mistake:** Flexible Workflow uses SAP workflow concepts, and available features depend on the business scenario.
+**Avoid this mistake:** Flexible Workflow builds on SAP workflow concepts. Available steps and conditions depend on the business scenario.
 
 **Read and verify this answer:**
 
@@ -180,11 +180,11 @@ These options are not automatic substitutes for each other. Flexible Workflow bu
 
 **Level:** Core
 
-**Short answer:** A workflow container holds the process data. Bindings pass that data between workflow components. A task defines work; a work item is one running instance of that task. Agent determination finds the person who should do it. The process also needs a clear response when nobody can act or a decision cannot be completed.
+**Short answer:** The container stores process data. Bindings pass values between workflow components. A task defines the work, and a work item represents a specific execution of it. Agent determination identifies who can receive a dialog work item.
 
-**Reasoning and example:** A request for 5,000 EUR starts an approval workflow. The container might carry the request ID and the information needed to choose an approver. Bindings pass the relevant values to the approval task. The created work item is the actual item the selected approver handles; the task is its reusable definition.
+**Reasoning and example:** A request for EUR 5,000 starts approval. The workflow container holds its ID and amount. A binding supplies those values to the approval task. The manager receives a work item for that particular request.
 
-I avoid copying every field if that would leave the workflow using stale business data. I also test the case where no valid approver is found and define an error or fallback route. An email notification is only a notification, not the work item itself. Being selected as an agent does not remove the need for business authorization.
+I check which values should be captured at submission and which must be reread before a decision. If no eligible approver is found, the workflow needs a fallback or a visible error.
 
 **Avoid this mistake:** A notification email is not the work item itself, and being selected as an agent does not replace business authorization checks.
 
@@ -196,16 +196,17 @@ I avoid copying every field if that would leave the workflow using stale busines
 
 **Level:** Advanced
 
-**Short answer:** Submit should check the request and change its state through RAP's transaction rules. The external approval process should start in a way coordinated with a successful save. I use the supported event or integration mechanism for that release. Stable identifiers and duplicate handling stop retries from starting several workflows for the same submission.
+**Short answer:** Submit validates the request and changes its state in the RAP transaction. I use a supported event or integration mechanism so external approval starts only for a successful save. A stable submission ID lets the receiver recognize retries.
 
-**Reasoning and example:** A request moves from Created to Submitted. Only after that change is successfully committed should the integration create its external approval process using the supported mechanism. If save fails, we must not leave an approval waiting for a request that never became submitted. If delivery is repeated, the receiver should find the existing process rather than create another.
+**Reasoning and example:** A request moves from Created to Submitted. If saving fails, no external process should remain. If the same event arrives twice, the receiver finds the existing process by submission ID and avoids creating a second approval.
 
-I link the request version and workflow instance so an authorized callback can later update the correct state. Draft activation is a separate RAP operation unless the application explicitly coordinates it with submission. I verify the target's event capabilities instead of assuming one universal implementation. Calling a workflow endpoint before save completes is not a reliable substitute.
+In managed RAP, a supported design can raise a business event in save_modified during additional save. Raising the event and delivering it externally are separate steps. I check the release and event setup. I also link the workflow to the request version and verify callback permissions. Draft activation and submission remain separate unless the application coordinates them.
 
-**Avoid this mistake:** Calling an external workflow endpoint before save succeeds can start approval for a document that never committed.
+**Avoid this mistake:** A premature call to the workflow service can leave an approval running even after the document save fails.
 
 **Read and verify this answer:**
 
+- [SAP: RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event) - Check the RAP save phase in which the provider raises an event. Delivery to a subscriber is a separate step.
 - [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
 
 <details>
@@ -251,13 +252,13 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Advanced
 
-**Short answer:** I assume events and callbacks can arrive more than once. The receiver checks a stable event or process identifier before repeating work. An approval also checks the current request version, state and caller permissions. An old decision must not approve a changed or withdrawn request. Repeated successful callbacks should have a stable, safe result.
+**Short answer:** I identify each submission and decision with stable IDs. Before applying a decision I verify authorization, workflow instance, request version and current state. I record the accepted decision together with the state change so a retry can safely return the previous result.
 
-**Reasoning and example:** A manager receives approval for version one of a request. Before the manager answers, the requester withdraws it or changes a material detail. When the old approval arrives, the callback compares the stored workflow link and request version with the current record. It rejects or handles the stale decision according to the business rule instead of approving the new data.
+**Reasoning and example:** A manager approves version 1 after the requester has submitted version 2. I compare the callback with the current version and reject the stale decision. If version 1 was already approved and the same callback is retried, I avoid applying it twice.
 
-A retry of a decision already applied should return a safe result without applying the effect twice. I retain an audit trail and test deadline escalation racing with the original approver. A queue or HTTP success response alone does not provide exactly-once business behavior; the application must enforce the intended transitions.
+I test concurrent callbacks and a deadline escalation racing with the original approval. A lock or conditional update can keep two callers from changing the same state at once. I retain a decision history for diagnosis.
 
-**Avoid this mistake:** A queue or HTTP success response does not automatically prevent duplicate business effects.
+**Avoid this mistake:** A queue or a successful HTTP response alone cannot prevent a second approval. Check the business operation ID on each retry.
 
 **Read and verify this answer:**
 
@@ -293,11 +294,11 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Advanced
 
-**Short answer:** I find the step where progress stopped: the business save, event delivery, start condition, workflow creation, approver selection or callback. Then I inspect the data and logs for that step. Classic and cloud systems provide different administration tools. I do not assume a missing inbox item means the workflow never started.
+**Short answer:** I trace the request from save through event delivery, start conditions, workflow creation and agent determination to the callback. A missing inbox item can mean that the workflow exists but has no recipient. I check the log at the first missing step.
 
-**Reasoning and example:** A request is submitted but nobody sees an approval. First, I confirm that submission actually committed. Then I check whether an event was sent and whether the start conditions selected the intended workflow. If a workflow exists, I inspect its context and agent determination. An existing work item with no recipient needs a different fix from a missing start event.
+**Reasoning and example:** An order shows Submitted, but no manager sees an approval. I verify the saved state and find the workflow instance. If a work item exists, I check its recipients. If no instance exists, I check event delivery and start conditions.
 
-In classic systems, SWEL can show recorded events when tracing is enabled, and SWI1 can help inspect work items and logs. Cloud scenarios use their supported monitors. No SWEL entry proves little if tracing was off. A session breakpoint may also miss background processing that runs under another user.
+In classic systems SWEL shows events recorded while tracing was enabled, and SWI1 helps inspect work items and workflow logs. In cloud environments I use the supported monitors for the scenario.
 
 **Avoid this mistake:** An absent trace entry proves little if tracing was disabled, and a session breakpoint may not catch background processing under another user.
 
@@ -322,13 +323,13 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Advanced
 
-**Short answer:** I test the full business result, including failures and recovery. For workflow, that means approvals, missing approvers, substitutions, deadlines, duplicate callbacks and stale decisions. For an enhancement, I check when it runs and what it does to the surrounding transaction. Unit tests help, but real integration tests must prove actual delivery, permissions and saved state.
+**Short answer:** I follow a request through a real save, delivery, authorized decision and final state. I test rejection, missing approvers, substitutes, deadlines and retries. For an enhancement I verify when it runs and whether its effects follow the surrounding transaction.
 
-**Reasoning and example:** A request is submitted, then changed before the manager answers. My test sends the old approval and checks that it cannot silently approve the new request version. I inspect the current business state and audit history, not just the inbox message. Other cases cover a missing approver and a failed callback that is safely retried.
+**Reasoning and example:** A request changes before the manager replies. I submit the old decision and check that the new version remains unapproved. I inspect the stored state and decision history, then retry a failed callback and check that the effect occurs once.
 
-For an enhancement, I test a normal save and a rejected save to check its timing and transaction effects. A mock endpoint is useful for checking request contents and simulated errors. It does not prove the real system's identity setup, event delivery or callback behavior. I record which checks used real integration and which used doubles.
+For an enhancement, I compare a successful save with a rejected save. A simulated endpoint can verify request contents and error handling. I record separate evidence for real permissions, event delivery and callbacks.
 
-**Avoid this mistake:** A unit-test pass or inbox screenshot does not prove real permissions, saved data or successful process completion.
+**Avoid this mistake:** An inbox screenshot confirms what a user saw. Check the actual permissions, saved state and process outcome separately.
 
 **Read and verify this answer:**
 
@@ -351,11 +352,11 @@ Separate the local transaction from event delivery and the later workflow callba
 
 **Level:** Advanced
 
-**Short answer:** I check the simplification information and custom-code findings for the target S/4HANA release. Important areas can include MATDOC, ACDOCA, Business Partner and changed output or transactions. I trace how the existing application uses the affected objects. Replacing a table name mechanically is not enough; the business meaning and supported access may have changed.
+**Short answer:** I check the simplification items and custom-code findings for the target release. Changes can affect inventory (MATDOC), finance (ACDOCA), Business Partner, output and transactions. I trace each affected read or write and verify its business meaning and supported replacement.
 
-**Reasoning and example:** A report reads inventory data directly from old tables. Before changing it, I list its reads, writes and called transactions and check the target release's recommended access. I compare the old report's intended result with the new data model, then test totals, filters and runtime using representative business cases.
+**Reasoning and example:** An inventory report reads old stock tables. I list its reads, writes and called transactions, then check recommended access for the target release. I compare totals, filters and runtime on representative materials and plants.
 
-The same care applies to finance and Business Partner changes. Business Partner integration does not mean every customer and supplier table simply disappeared. Compatibility mechanisms and migration prerequisites vary. I use release-specific findings and functional tests to decide the change, rather than assume that replacing a reference with MATDOC or ACDOCA preserves the original behavior.
+I also check Business Partner integration prerequisites and compatibility mechanisms. Some customer and supplier data structures may still exist even though the supported business process has changed.
 
 **Avoid this mistake:** Replacing a legacy table name with MATDOC or ACDOCA mechanically is not a migration strategy.
 

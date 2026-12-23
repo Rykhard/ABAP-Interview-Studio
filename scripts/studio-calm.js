@@ -35,7 +35,7 @@ function applyReading(saveChoice=false){
  if(saveChoice)saveOptional('abap-studio-reading-v1',JSON.stringify(readingPreference));
 }
 function rememberQuestion(id){lastQuestion=id;saveOptional('abap-studio-last-question-v1',id);}
-function questionActions(q){return `<div class="question-toolbar"><button data-save-question="${q.id}" aria-pressed="${savedQuestions.has(q.id)}" aria-label="${savedQuestions.has(q.id)?'Unsave':'Save'} question ${q.id}">${savedQuestions.has(q.id)?'Saved':'Save'}</button></div>`;}
+function questionActions(q){return `<div class="question-toolbar"><button data-save-question="${q.id}" title="${savedQuestions.has(q.id)?'Unsave':'Save'}" aria-pressed="${savedQuestions.has(q.id)}" aria-label="${savedQuestions.has(q.id)?'Unsave':'Save'} question ${q.id}">${icon("saved")}<span>${savedQuestions.has(q.id)?'Saved':'Save'}</span></button></div>`;}
 let questionReturn=null;
 function captureQuestionReturn(){
  if(restoringRoute||mode!=='learn'||document.querySelector('main.single-question'))return;
@@ -55,7 +55,7 @@ function returnToQuestions(q){
 function openSavedQuestions(){learningCollection=null;activeLearningPath='';lessonLibrary=false;storeFilters();mode='learn';savedOnly=true;libraryList=true;questionFromSearch=false;prefs.learn={search:'',topic:'',section:'',scope:'all',selection:'all'};document.querySelector('aside').classList.remove('nav-open');$('menuToggle').setAttribute('aria-expanded','false');restoreFilters();render();routeSelection();focusDestination();}
 function focusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
- return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="q-${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span>${questionActions(q)}</div><h3 tabindex="-1">${esc(q.question)}</h3>${questionReferences(q)}${learningContext(q)}${answer(q)}${learningCheckpoint(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
+ return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="q-${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span>${questionActions(q)}</div><h3 tabindex="-1">${esc(q.question)}</h3>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
 }
 function bindFocusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
@@ -79,7 +79,7 @@ function syncCalmView(){
  bindLearningControls();
 }
 const appBar=document.querySelector('.app-bar');
-const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML='Reading <span id="focusIndicator">· Focus</span>';
+const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label','Reading preferences');optionsButton.title='Reading preferences';optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML='<span class="type-icon" aria-hidden="true">Aa</span><span class="reading-title">Reading</span> <span id="focusIndicator">· Focus</span>';
 appBar.insertBefore(optionsButton,$('backToTop'));
 const themeSwitch=document.createElement('button');themeSwitch.id='themeSwitch';themeSwitch.className='theme-switch';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label','Dark theme');themeSwitch.setAttribute('aria-checked','false');
 themeSwitch.innerHTML='<span class="theme-thumb" aria-hidden="true"></span><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.7 8.7 0 1 0 20.5 13Z"/></svg>';
@@ -93,8 +93,14 @@ $('focusReading').onchange=()=>{readingPreference.focus=$('focusReading').checke
 $('systemTheme').onchange=()=>applyTheme($('systemTheme').checked?'system':document.documentElement.dataset.theme,true,true);
 document.querySelectorAll('[data-reading-layout]').forEach(button=>button.onclick=()=>{readingPreference.layout=button.dataset.readingLayout;studyViewChoices.clear();saveOptional('abap-studio-study-views-v1','{}');applyReading(true);render();});
 $('view').addEventListener('click',event=>{
+ const code=event.target.closest('[data-review-code]');
+ if(code){
+  const id=code.dataset.reviewCode;
+  if(examplesByQuestion.has(id)){studyViewChoices.set(id,'developer');activeLearningPath='';openQuestion(id);}
+  return;
+ }
  const saveButton=event.target.closest('[data-save-question]');
- if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?'Unsave':'Save')+' question '+id);saveButton.textContent=savedQuestions.has(id)?'Saved':'Save';playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();$('savedQuestionsNav').onclick=openSavedQuestions;$('guidedLessonsNav').onclick=openLessonLibrary;if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
+ if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?'Unsave':'Save')+' question '+id);saveButton.title=savedQuestions.has(id)?'Unsave':'Save';saveButton.querySelector('span:last-child').textContent=savedQuestions.has(id)?'Saved':'Save';playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();$('savedQuestionsNav').onclick=openSavedQuestions;$('guidedLessonsNav').onclick=openLessonLibrary;if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
  const practiceButton=event.target.closest('[data-practice-question]');
  if(practiceButton){const q=byId.get(practiceButton.dataset.practiceQuestion);storeFilters();prefs.train={search:q.id,topic:q.topic,section:q.section,scope:'all',selection:'all'};mode='train';savedOnly=false;activeSession=null;restoreFilters();beginPractice([q.id],'recall');}
 });

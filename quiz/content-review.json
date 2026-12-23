@@ -2,168 +2,168 @@
   {
     "id": "QUIZ-REVIEW-OO-17",
     "questionId": "OO-17",
-    "prompt": "A program creates two objects of the same class in one internal session. Where should each object receive its own customer ID?",
+    "prompt": "Two objects of the same class need different customer IDs in one internal session. Where should each ID be passed?",
     "correctOption": "a",
     "options": [
       {
         "id": "a",
-        "text": "In constructor, using an instance parameter.",
-        "explanation": "constructor initializes each newly created instance. Different objects can receive different IDs."
+        "text": "Pass it to the instance constructor.",
+        "explanation": "The constructor receives the values for each new object independently."
       },
       {
         "id": "b",
-        "text": "In class_constructor, which runs for each NEW.",
-        "explanation": "class_constructor performs class initialization once in the internal session, not once per object."
+        "text": "Use class_constructor for each NEW.",
+        "explanation": "The runtime initializes the class once per internal session."
       },
       {
         "id": "c",
-        "text": "In a shared CLASS-DATA customer field.",
-        "explanation": "A static field would share the value between the objects rather than hold their individual identity."
+        "text": "Keep the current customer in CLASS-DATA.",
+        "explanation": "Both instances would see the same static field."
       },
       {
         "id": "d",
-        "text": "By explicitly calling class_constructor with the ID.",
-        "explanation": "The runtime invokes class_constructor; it is not an ordinary parameterized initialization method."
+        "text": "Explicitly call class_constructor with the ID.",
+        "explanation": "The runtime calls the class constructor automatically. It takes no customer parameter."
       }
     ]
   },
   {
     "id": "QUIZ-REVIEW-SQL-15",
     "questionId": "SQL-15",
-    "prompt": "A CDS query needs a tabular result calculated with SQLScript. Which AMDP variant can implement that CDS data source?",
+    "prompt": "A CDS query needs rows calculated in SQLScript. What can implement this data source?",
     "correctOption": "a",
     "options": [
       {
         "id": "a",
-        "text": "A CDS table function implemented by an AMDP database function.",
-        "explanation": "The declared CDS table function provides the tabular query contract; its AMDP method implements that database function."
+        "text": "A CDS table function backed by an AMDP database function.",
+        "explanation": "CDS declares the result columns and the AMDP method implements the database function."
       },
       {
         "id": "b",
-        "text": "Any ABAP instance method that returns an internal table.",
-        "explanation": "Returning a table from ABAP does not make a method a CDS query source."
+        "text": "An ABAP method returning an internal table.",
+        "explanation": "A regular ABAP method cannot be used directly as a source in CDS FROM."
       },
       {
         "id": "c",
-        "text": "An AMDP procedure called directly from the CDS FROM clause.",
-        "explanation": "A procedure call and a CDS table-function source have different contracts."
+        "text": "An AMDP procedure in the CDS FROM clause.",
+        "explanation": "A database procedure call has a different interface from a table function."
       },
       {
         "id": "d",
-        "text": "A RAP action that commits its result.",
-        "explanation": "An action is a business operation, not the database-function implementation of a CDS source."
+        "text": "A RAP action returning multiple instances.",
+        "explanation": "A service operation cannot implement a database function for CDS."
       }
     ]
   },
   {
     "id": "QUIZ-REVIEW-ADV-14",
     "questionId": "ADV-14",
-    "prompt": "The app must show an estimated discount without changing the order. Which RAP operation fits?",
+    "prompt": "A client needs a discount estimate without changing the order. Which RAP operation fits?",
     "correctOption": "a",
     "options": [
       {
         "id": "a",
         "text": "A read-only function that returns the estimate.",
-        "explanation": "A function can read or calculate a result without changing BO state. The later operation that applies a discount must validate it."
+        "explanation": "The function can calculate a result for an authorized order. Applying it remains a separate operation."
       },
       {
         "id": "b",
-        "text": "A function that updates the order and rolls back afterward.",
-        "explanation": "A function is not a temporary write transaction. Rollback does not make a modifying implementation read-only."
+        "text": "A function that writes, then rolls back.",
+        "explanation": "Undoing a write still violates the read-only contract."
       },
       {
         "id": "c",
-        "text": "A determination triggered solely by opening the preview.",
-        "explanation": "Determinations are tied to their modeled triggers. Opening a preview is not a general determination trigger."
+        "text": "A determination triggered by opening the preview.",
+        "explanation": "Determinations need a modeled trigger. Opening a preview alone supplies none."
       },
       {
         "id": "d",
-        "text": "An action with an internal COMMIT WORK.",
-        "explanation": "A provider cannot take over RAP commit ownership, and saving is unnecessary for a read-only estimate."
+        "text": "An action that runs COMMIT WORK.",
+        "explanation": "A RAP handler cannot take over the commit. The estimate needs no save."
       }
     ]
   },
   {
     "id": "QUIZ-REVIEW-ADV-15",
     "questionId": "ADV-15",
-    "prompt": "An action dialog suggests a discount of 5%. The user changes it to 90%. What must happen when the action executes?",
+    "prompt": "The dialog suggests a 5% discount. The user submits 90%. What must the action do?",
     "correctOption": "a",
     "options": [
       {
         "id": "a",
-        "text": "Validate the submitted 90% against the business rules.",
-        "explanation": "A default values function only suggests input. The consumer can change or omit it, so the action validates actual input."
+        "text": "Check the submitted 90% against the business rules.",
+        "explanation": "Defaults are suggestions. Validate the actual request even when the dialog prefilled a value."
       },
       {
         "id": "b",
-        "text": "Trust it because the default function ran earlier.",
-        "explanation": "Calculating a suggestion is not validation of the later request."
+        "text": "Trust the earlier default calculation.",
+        "explanation": "The suggestion was calculated before the client changed the value."
       },
       {
         "id": "c",
-        "text": "Assume the suggested 5% was already saved.",
-        "explanation": "Returning defaults does not apply the action or persist the proposed business change."
+        "text": "Assume the earlier 5% was already saved.",
+        "explanation": "Providing a default leaves the order unchanged."
       },
       {
         "id": "d",
-        "text": "Skip validation when the UI supplied the value.",
-        "explanation": "UI input is still external input; direct service calls must follow the same business rules."
+        "text": "Skip checks for calls from Fiori.",
+        "explanation": "All clients must pass the same server-side rules."
       }
     ]
   },
   {
     "id": "QUIZ-REVIEW-HTTP-13",
     "questionId": "HTTP-13",
-    "prompt": "An outbound HTTP call returns a response object with status 404. Has the requested business read succeeded?",
+    "prompt": "An outbound GET returns a response object with HTTP 404. Did the client read the order?",
     "correctOption": "a",
     "options": [
       {
         "id": "a",
-        "text": "No. Inspect the status and handle the missing resource before parsing the expected success payload.",
-        "explanation": "A response object means an HTTP response arrived. The status and service contract determine how to interpret its body."
+        "text": "No. Handle the 404 before processing order fields.",
+        "explanation": "The server returned a response but did not supply the requested order. Check the service’s error contract."
       },
       {
         "id": "b",
-        "text": "Yes. A response object always means a successful read.",
-        "explanation": "Error responses also have response objects and may contain a different payload shape."
+        "text": "Yes, because a response object exists.",
+        "explanation": "The HTTP client also returns response objects for error statuses."
       },
       {
         "id": "c",
-        "text": "Yes, if the body happens to be valid JSON.",
-        "explanation": "JSON syntax does not establish business success. An error message can also be JSON."
+        "text": "Yes, if the body contains valid JSON.",
+        "explanation": "A service can return an error document as JSON."
       },
       {
         "id": "d",
-        "text": "Retry forever without checking the destination or path.",
-        "explanation": "An incorrect resource path is not repaired by endless retries. Diagnose the service-specific failure."
+        "text": "Retry immediately until an order arrives.",
+        "explanation": "First check the target, resource key and permissions. Retries alone cannot fix a wrong path."
       }
     ]
   },
   {
     "id": "QUIZ-REVIEW-HTTP-14",
     "questionId": "HTTP-14",
-    "prompt": "A PATCH with If-Match receives HTTP 412. What is the useful next step?",
+    "prompt": "A PATCH with If-Match returns 412 after another user saves. What next?",
     "correctOption": "a",
     "options": [
       {
         "id": "a",
-        "text": "Read the current state and resolve the version conflict before deciding whether to retry.",
-        "explanation": "The precondition failed. Blindly overwriting the newer state would defeat optimistic concurrency."
+        "text": "Reload the order and resolve the conflicting change.",
+        "explanation": "Compare the latest values with the intended change. Retry with a current ETag only after resolving the conflict."
       },
       {
         "id": "b",
-        "text": "Replace the ETag with * and always overwrite.",
-        "explanation": "A wildcard can discard the intended version check. It is not a general conflict-resolution policy."
+        "text": "Always replace the ETag with *.",
+        "explanation": "A wildcard gives up the check against the version the user edited."
       },
       {
         "id": "c",
-        "text": "Keep sending the unchanged stale request.",
-        "explanation": "Repeating the same invalid precondition does not resolve the conflict."
+        "text": "Send the same request again unchanged.",
+        "explanation": "The old ETag still refers to a stale version."
       },
       {
         "id": "d",
-        "text": "Call local COMMIT WORK to force the remote update.",
-        "explanation": "A local commit cannot override a remote HTTP precondition or complete its transaction."
+        "text": "Run COMMIT WORK in the caller.",
+        "explanation": "The caller’s local commit cannot change the remote precondition."
       }
     ]
   }

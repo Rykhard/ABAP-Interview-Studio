@@ -318,6 +318,134 @@ ENDCLASS.
 - [SAP: ABAP Unit fixtures and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/14_ABAP_Unit_Tests.md)
 - [SAP: Test attributes](https://help.sap.com/saphelp_gbt10/helpdata/EN/49/25667929ac16b7e10000000a42189d/content.htm?no_cache=true)
 
+## Show order fields in two places
+
+Follow Supplier from the filter bar to the order detail section.
+
+Questions: [FIORI-03](https://abap-interview-studio.pages.dev/#q-FIORI-03)
+
+**Where this belongs:** A metadata extension for a custom RAP projection with @Metadata.allowExtensions: true. The projection exposes all three elements through a UI service.
+
+```sql
+@Metadata.layer: #CORE
+annotate entity ZC_PurchaseOrder with
+{
+  @UI.facet: [{
+    id: 'General', type: #IDENTIFICATION_REFERENCE,
+    label: 'General Information', position: 10
+  }]
+  @UI.lineItem: [{ position: 10 }]
+  PurchaseOrder;
+
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 10 }]
+  Supplier;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 20 }]
+  Status;
+}
+```
+
+**Read it step by step:**
+
+1. **Create a detail section** (lines 4, 5, 6, 7): The facet references the unqualified identification fields. Its position orders sections on the object page.
+2. **Follow Supplier** (lines 11, 12, 13, 14): The same field has three jobs. It is a filter, the second list column and the first identification field.
+3. **Place the status** (lines 16, 17, 18): Status is the third list column and the second field in the General Information section.
+
+**What happens:** A buyer can filter by supplier, see the order and status in the list and read the supplier and status together on the order page.
+
+**Scope:** Check the effective annotations and saved variants. UI annotations control presentation. They cannot grant access to data.
+
+**Primary references:**
+
+- [CDS annotations for metadata-driven UIs](https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud)
+
+## Connect the view to the right model
+
+The service has a name, while its model is the default.
+
+Questions: [FIORI-08](https://abap-interview-studio.pages.dev/#q-FIORI-08)
+
+**Where this belongs:** Two sections of manifest.json for an OData V4 app on SAPUI5 1.110 or newer. Route the example URI to your service.
+
+```json
+{
+  "sap.app": {
+    "dataSources": {
+      "orders": {
+        "uri": "/odata/v4/orders/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "models": {
+      "": { "dataSource": "orders" },
+      "ui": { "type": "sap.ui.model.json.JSONModel" }
+    }
+  }
+}
+```
+
+**Read it step by step:**
+
+1. **Define the service** (lines 3, 4, 5, 6, 7): The data source orders points at the service root and declares OData V4.
+2. **Connect the default model** (lines 11, 12, 13): The empty key names the default model. Its dataSource value refers to orders above.
+3. **Keep local state separate** (lines 14): The named ui model holds view state such as busy. Its properties do not become order fields.
+
+**What happens:** An unprefixed binding can read orders. A binding prefixed with ui> reads the separate local model.
+
+**Scope:** This excerpt omits component metadata, routing and service configuration. The app still has to initialize the local busy property.
+
+**Primary references:**
+
+- [SAPUI5 application descriptor](https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/74038a52dcd7404e82b38be6d5fb1458.html)
+- [SAPUI5 models](https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html)
+- [SAPUI5 1.110 model changes](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/71a855cfc8ad43b2b19f03bcce65bef4.html?locale=en-US&state=PRODUCTION&version=1.149)
+
+## Read a different order in each row
+
+Follow four bindings across three models in one XML view.
+
+Questions: [FIORI-09](https://abap-interview-studio.pages.dev/#q-FIORI-09)
+
+**Where this belongs:** The default model exposes Orders and OrderID. The local ui model has a Boolean busy property. The i18n resource model supplies the column heading.
+
+```xml
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+  <Table items="{/Orders}" busy="{ui>/busy}">
+    <columns>
+      <Column><Text text="{i18n>orderId}" /></Column>
+    </columns>
+    <items>
+      <ColumnListItem>
+        <cells>
+          <Text text="{OrderID}" />
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
+</mvc:View>
+```
+
+**Read it step by step:**
+
+1. **Bind a collection** (lines 2): The leading slash in /Orders starts at the default model root. The items aggregation creates a row context for each order.
+2. **Read the current order** (lines 7, 8, 9): OrderID has no leading slash. Each text control resolves it from its own row context.
+3. **Use named models** (lines 2, 4): The table reads busy from ui. The column heading comes from i18n. Neither binding uses the order row.
+
+**What happens:** With orders 4711 and 4712, each row displays its own ID. Changing ui>/busy changes the state of the whole table.
+
+**Scope:** Names are case-sensitive. Check the actual property name and the model attached to the control before debugging the server.
+
+**Primary references:**
+
+- [List binding in SAPUI5](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html)
+- [SAPUI5 models](https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html)
+
 ## One key, one order
 
 Choose a table that matches the lookup you need.
@@ -2640,7 +2768,7 @@ A temporary request label links the child to its parent before the caller knows 
 
 Questions: [RAP-10](https://abap-interview-studio.pages.dev/#q-RAP-10), [SRAP-07](https://abap-interview-studio.pages.dev/#q-SRAP-07), [RAP-07](https://abap-interview-studio.pages.dev/#q-RAP-07)
 
-**Where this belongs:** External consumer of non-draft managed BO ZI_Order with alias Order and create-enabled composition _Items. Both order and item have managed UUID keys; only Comment and Quantity are required business fields in this small model.
+**Where this belongs:** External consumer of non-draft managed BO ZI_Order with alias Order and create-enabled composition _Items. Both order and item have managed UUID keys; the sample supplies Comment and Quantity and allows an empty comment.
 
 ```abap
 CONSTANTS co_order_cid TYPE abp_behv_cid VALUE 'O1'.
@@ -3611,13 +3739,13 @@ MODIFY ENTITIES OF zi_order
 
 - [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
 
-## Three static controls, three different meanings
+## Compare three static field rules
 
-Do not treat every field annotation as the same validation rule.
+Which fields can the caller supply through EML, and which can the user edit in SAP Fiori?
 
 Questions: [ADV-13](https://abap-interview-studio.pages.dev/#q-ADV-13)
 
-**Where this belongs:** Selected field declarations inside an existing base Order BDEF with OrderUUID, CustomerID and DeliveryDate. Key numbering and business validations are declared elsewhere.
+**Where this belongs:** Selected declarations from an Order base BDEF containing OrderUUID, CustomerID and DeliveryDate. Key numbering and business validations are defined separately.
 
 ```abap
 field ( readonly ) OrderUUID;
@@ -3627,16 +3755,17 @@ field ( mandatory ) DeliveryDate;
 
 **Read it step by step:**
 
-1. **Compare write restrictions** (lines 1, 2): readonly differs from readonly:update: the latter still allows create input.
-2. **Validate business consistency** (lines 3): A required-field hint alone must not be the only safeguard against invalid persisted data.
+1. **Compare readonly with readonly:update** (lines 1, 2): The caller cannot set OrderUUID. An external EML CREATE can supply CustomerID, but an external UPDATE cannot change it. With readonly:update alone, Fiori also disables input during creation.
+2. **Validate the delivery date** (lines 3): Here mandatory marks required input. Check for a missing or invalid date on the server.
 
-**What happens:** OrderUUID is not consumer-written; CustomerID can be supplied on create; DeliveryDate is declared required.
+**What happens:** With these declarations CustomerID can be supplied on EML CREATE. A Fiori user cannot enter it manually.
 
-**Scope:** The application still needs backend validation for required or invalid dates. Static controls do not replace authorization or dynamic business availability.
+**Scope:** For required Fiori input on creation only, combine mandatory:create with readonly:update on CustomerID. In a draft, check that the field locks after the first value. Check business rules and permissions separately.
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps)
+- [SAP Learning on RAP implementation](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps)
+- [SAP on field control in EML and Fiori](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control)
 
 ## Reuse one validation on request
 
@@ -3748,25 +3877,25 @@ function PreviewTotal
 
 - [SAP: function definition](https://help.sap.com/docs/abap-cloud/abap-rap/function-definition)
 
-## Return 30 without changing the order
+## Preview a total of 30 without changing the order
 
-Read Quantity 3 and UnitPrice 10 from the current transaction, then return their product.
+Read quantity 3 and unit price 10 in the current transaction and return the product.
 
 Questions: [ADV-14](https://abap-interview-studio.pages.dev/#q-ADV-14)
 
-**Where this belongs:** Handler method for function PreviewTotal result [1] ZA_OrderPreview in custom BO ZI_Order, alias Order. ADT generates METHODS PreviewTotal FOR READ IMPORTING keys FOR FUNCTION Order~PreviewTotal RESULT result. Quantity and UnitPrice are decimal fields, CurrencyCode is CUKY, and ZA_OrderPreview contains Amount DEC(15,2) and CurrencyCode CUKY. The public function authorization is configured separately.
+**Where this belongs:** Excerpt from the PreviewTotal handler for ZI_Order, alias Order. ADT generates a FOR READ method with keys and result. Quantity and UnitPrice are decimal fields. ZA_OrderPreview has Amount DEC(15,2) and CurrencyCode CUKY. Configure authorization for calling the function separately.
 
 ```abap
 METHOD PreviewTotal.
-  READ ENTITIES OF zi_order IN LOCAL MODE
+  READ ENTITIES OF zi_order
     ENTITY Order
     FIELDS ( Quantity UnitPrice CurrencyCode )
     WITH CORRESPONDING #( keys )
     RESULT DATA(lt_orders)
     FAILED DATA(ls_failed)
     REPORTED DATA(ls_reported).
-  failed = CORRESPONDING #( DEEP ls_failed ).
-  reported = CORRESPONDING #( DEEP ls_reported ).
+  " Mapping input IDs, causes and the function marker to FAILED is omitted.
+  " Supply a related error in REPORTED for each cause except not_found.
   result = VALUE #( FOR ls_order IN lt_orders
     ( %tky = ls_order-%tky
       %param-Amount = ls_order-Quantity * ls_order-UnitPrice
@@ -3776,18 +3905,19 @@ ENDMETHOD.
 
 **Read it step by step:**
 
-1. **Read the pending values** (lines 2, 4, 5, 6): EML reads this BO transaction, including unsaved changes. Local mode is used inside its own implementation, not as an external authorization bypass.
-2. **Keep failed inputs visible** (lines 7, 8, 9, 10): Forward the read failures and messages. A key that produced no row must not silently be presented as a successful preview.
-3. **Return a calculation, not an update** (lines 11, 12, 13, 14): %tky links each result to its order. Amount becomes 30 for Quantity 3 and UnitPrice 10. No MODIFY, INSERT or COMMIT occurs.
+1. **Read only visible orders** (lines 2, 4, 5, 6): A regular READ ENTITIES applies configured read access and includes buffered changes. A denied order must produce no preview.
+2. **Map read errors to the function** (lines 7, 8, 9, 10): Mapping is omitted here. In FAILED identify the original input, the cause and the PreviewTotal function marker. For each cause except not_found return a related error in REPORTED.
+3. **Return one calculation per order** (lines 11, 12, 13, 14): %tky links the result to the order. %param carries amount 30 and its currency. No update or commit occurs.
 
-**What happens:** The caller receives Amount 30 with its currency. The order buffer and database remain unchanged.
+**What happens:** For an accessible order the caller receives 30 and the currency code. The buffer and database remain unchanged.
 
-**Scope:** Teaching handler body with stated custom types, not an activated application. Production amounts need agreed decimal ranges and currency rounding. Test multiple keys, denied execution and missing instances. A read-only implementation must not trigger remote business changes.
+**Scope:** Complete the outer function failure mapping before use. Copying a nested READ response alone is insufficient. Test several keys, a missing order and denied access. Define amount precision and currency rounding for production.
 
 **Primary references:**
 
-- [SAP: FOR READ handler contract](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method)
-- [SAP: function definition and controls](https://help.sap.com/docs/abap-cloud/abap-rap/function-definition)
+- [SAP on the FOR READ handler contract](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method)
+- [SAP on function definitions and access controls](https://help.sap.com/docs/abap-cloud/abap-rap/function-definition)
+- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html)
 
 ## Connect a default function to an action
 
@@ -3818,27 +3948,27 @@ action ApplyDiscount parameter ZA_Discount
 - [SAP: defaulting input parameters](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations)
 - [SAP sample: default function projection exposure](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/blob/main/01_general_features.md#default-values-function)
 
-## Suggest 10 or 5 percent without applying it
+## Suggest a 10 or 5 percent discount
 
-The suggestion depends on the selected order, so a function is more useful here than one fixed default.
+Use the selected order's total to suggest a discount without applying it.
 
 Questions: [ADV-15](https://abap-interview-studio.pages.dev/#q-ADV-15)
 
-**Where this belongs:** Body of the ADT-generated handler for GetDefaultsForApplyDiscount in custom ZI_Order, alias Order. The instance action uses ZA_Discount with DiscountPercent INT1. The generated method is FOR READ IMPORTING keys FOR FUNCTION Order~GetDefaultsForApplyDiscount RESULT result. All teaching orders use EUR and Total is decimal; 1000 EUR is an illustrative threshold, not a SAP pricing rule.
+**Where this belongs:** Excerpt from the GetDefaultsForApplyDiscount handler in ZI_Order, alias Order. The generated FOR READ method imports keys and returns result. ZA_Discount has DiscountPercent INT1. All sample orders use EUR and Total is decimal. The threshold of 1000 EUR is illustrative.
 
 ```abap
 METHOD GetDefaultsForApplyDiscount.
   CONSTANTS co_large_order TYPE decfloat34 VALUE 1000.
   CONSTANTS co_large_discount TYPE i VALUE 10.
   CONSTANTS co_small_discount TYPE i VALUE 5.
-  READ ENTITIES OF zi_order IN LOCAL MODE
+  READ ENTITIES OF zi_order
     ENTITY Order
     FIELDS ( Total ) WITH CORRESPONDING #( keys )
     RESULT DATA(lt_orders)
     FAILED DATA(ls_failed)
     REPORTED DATA(ls_reported).
-  failed = CORRESPONDING #( DEEP ls_failed ).
-  reported = CORRESPONDING #( DEEP ls_reported ).
+  " Mapping input IDs, causes and the function marker to FAILED is omitted.
+  " Supply a related error in REPORTED for each cause except not_found.
   result = VALUE #( FOR ls_order IN lt_orders
     ( %tky = ls_order-%tky
       %param-DiscountPercent = COND #(
@@ -3849,18 +3979,19 @@ ENDMETHOD.
 
 **Read it step by step:**
 
-1. **Read the inputs for the suggestion** (lines 2, 3, 4, 5, 7, 8): Use each selected order's current total. Orders of 1200 EUR and 200 EUR qualify for different suggestions.
-2. **Forward read failures** (lines 9, 10, 11, 12): Keep missing or failed instances identifiable instead of returning a made-up percentage for every input key.
-3. **Fill the dialog values only** (lines 13, 14, 15, 16, 17): %param contains 10 for the large order and 5 for the small one. No discount is applied until the actual action executes and validates its own input.
+1. **Check order visibility first** (lines 2, 3, 4, 5, 7, 8): Action parameter defaults follow the authority-like-read rule. Regular EML READ applies configured read access. An inaccessible order must yield no suggestion even if its key is known.
+2. **Map read failures to the function** (lines 9, 10, 11, 12): Mapping is omitted here. In FAILED identify the original input, the cause and the GetDefaultsForApplyDiscount function marker. For every cause except not_found return a related error in REPORTED.
+3. **Fill only the dialog values** (lines 13, 14, 15, 16, 17): For 1200 EUR, %param returns 10. For 200 EUR it returns 5. Cancelling the dialog changes nothing.
 
-**What happens:** The consumer receives one suggestion per successfully read order. Cancelling the dialog changes no business data.
+**What happens:** The caller receives one suggestion per successfully read order. ApplyDiscount must still check permissions and validate the submitted percentage.
 
-**Scope:** An illustrative rule, not a complete pricing implementation. Handle currencies, rounding and policy changes in a real app. The action must recheck permission and input; default values can be edited, skipped or become outdated. Verify multi-selection behavior in the actual client.
+**Scope:** Complete the outer function failure mapping before use. Simply copying READ responses is insufficient. Test allowed and denied orders together, cancellation and a direct action call without defaults. Real pricing must account for currency and rounding.
 
 **Primary references:**
 
-- [SAP: default values function implementation](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations)
-- [SAP: FOR READ handler](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method)
+- [SAP on implementing default values functions](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations)
+- [SAP on the FOR READ handler](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method)
+- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html)
 
 ## Keep detail rows or return groups
 

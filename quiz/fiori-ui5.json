@@ -1,0 +1,142 @@
+[
+  {
+    "id": "QUIZ-FIORI-02",
+    "questionId": "FIORI-02",
+    "prompt": "A buyer needs a filterable list, order details and one approval action. What would you try first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build a custom control for each field.",
+        "explanation": "Standard fields and bindings already cover the basic interactions."
+      },
+      {
+        "id": "b",
+        "text": "Check the List Report and Object Page against the service annotations and action.",
+        "explanation": "This tests the standard page fit and reveals any gaps before introducing custom code."
+      },
+      {
+        "id": "c",
+        "text": "Find the generated button ID and attach a handler to it.",
+        "explanation": "Generated IDs are internal. Use supported actions or an extension point."
+      },
+      {
+        "id": "d",
+        "text": "Create a new target mapping for each order.",
+        "explanation": "The mapping selects an application. The order key supplies the record context."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-FIORI-04",
+    "questionId": "FIORI-04",
+    "prompt": "An app opens from the app finder and shows the right orders. Its tile is missing from one launchpad page. Where do you start?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change the service URL.",
+        "explanation": "A working app already reads the expected data from its service."
+      },
+      {
+        "id": "b",
+        "text": "Add a new authorization for order data.",
+        "explanation": "The user can read the orders. A missing tile points first to how the page is arranged."
+      },
+      {
+        "id": "c",
+        "text": "Check the assigned space, page content and personalization.",
+        "explanation": "The page controls placement. The app can remain available through a catalog even if no tile appears here."
+      },
+      {
+        "id": "d",
+        "text": "Add @UI.lineItem to the order ID.",
+        "explanation": "That annotation affects an application table, not a launchpad page."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-FIORI-07",
+    "questionId": "FIORI-07",
+    "prompt": "After an edit the draft service returns a total of 30. The page still shows 20. What is the next useful check?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inspect the side effect, follow-up read and binding for the total.",
+        "explanation": "The server has the new draft value. Trace how the client receives and displays it."
+      },
+      {
+        "id": "b",
+        "text": "Commit from the determination.",
+        "explanation": "The RAP framework owns the transaction. An extra commit does not fix a stale binding."
+      },
+      {
+        "id": "c",
+        "text": "Change the semantic object of the tile.",
+        "explanation": "Intent resolution has already opened the application."
+      },
+      {
+        "id": "d",
+        "text": "Calculate the total again in every controller.",
+        "explanation": "This duplicates a business rule without explaining why the current value is missing."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-FIORI-09",
+    "questionId": "FIORI-09",
+    "prompt": "A table binds items to {/Orders}. Which text binding reads OrderID from each row of the default model?",
+    "options": [
+      {
+        "id": "a",
+        "text": "{/OrderID}",
+        "explanation": "This starts at the model root, outside the row context."
+      },
+      {
+        "id": "b",
+        "text": "{ui>/OrderID}",
+        "explanation": "This reads the root of the named ui model."
+      },
+      {
+        "id": "c",
+        "text": "{/Orders}",
+        "explanation": "This path points to the collection. A text control needs a property value."
+      },
+      {
+        "id": "d",
+        "text": "{OrderID}",
+        "explanation": "The relative path resolves against the current row. Different orders can show different IDs."
+      }
+    ],
+    "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-FIORI-10",
+    "questionId": "FIORI-10",
+    "prompt": "submitBatch resolves, but the service rejects one edit during validation. How should the screen respond?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Show success for the whole order.",
+        "explanation": "The outer batch completed, but that does not confirm the rejected edit."
+      },
+      {
+        "id": "b",
+        "text": "Discard all pending edits immediately.",
+        "explanation": "The user would lose the value needed to correct the error."
+      },
+      {
+        "id": "c",
+        "text": "Show the validation message and preserve the edit for correction.",
+        "explanation": "Handle the operation result and check pending changes before declaring the save successful."
+      },
+      {
+        "id": "d",
+        "text": "Resend the same batch until it succeeds.",
+        "explanation": "A business validation error requires a correction. Blind retries may repeat other work."
+      }
+    ],
+    "correctOption": "c"
+  }
+]

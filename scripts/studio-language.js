@@ -28,7 +28,7 @@ if(languageSnapshot?.version===1&&languageSnapshot.path===location.pathname&&lan
    state=s.state||state;ratings=s.ratings||ratings;quizProgress=validatedQuizProgress(s.quizProgress);
    savedQuestions.clear();s.bookmarks.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
    questionReturn=s.questionReturn;questionFromSearch=!!s.questionFromSearch;searchQuery=s.searchQuery||'';searchLimit=s.searchLimit||20;
-   answerDefault=s.answerDefault==='answers'?'answers':'questions';answerOverrides.clear();s.answerOverrides.forEach(([key,value])=>answerOverrides.set(key,value));
+   answerDefault=Object.hasOwn(answerViews,s.answerDefault)?s.answerDefault:'summary';answerOverrides.clear();s.answerOverrides.forEach(([key,value])=>answerOverrides.set(key,value));
    for(const [name,map] of Object.entries({answerWindows,lessonPositions,lessonChoices,studyViewChoices,exampleChoices,codeSteps,guidedPositions,visualChoices})){map.clear();(s.maps[name]||[]).forEach(([key,value])=>map.set(key,value));}
    restoreFilters();$('sessionLength').value=s.sessionLength;
    if(activeSession&&activeSession.source!=='collection')activeSession.title=activeSession.source==='job'?(studioLocale==='ru'?'Подготовка к вакансии':'Job preparation'):practiceContext();render();

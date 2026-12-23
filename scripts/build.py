@@ -27,10 +27,10 @@ from visual_foundations_deep import build_foundations_deep_visuals
 from visual_patterns import build_pattern_visuals
 from visual_delivery_hana import build_delivery_hana_visuals
 from visual_save_sequence import build_save_sequence_visuals
-from study_catalog import ordered_modules, is_cloud, catalog
+from study_catalog import anki_front, ordered_modules, is_cloud, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = '13 October 2026'
+DATE = '23 December 2026'
 INK = colors.HexColor('#122b3e')
 MUTED = colors.HexColor('#536b7c')
 TEAL = colors.HexColor('#126554')
@@ -98,7 +98,7 @@ def senior_back(q):
 with (ROOT/'flashcards'/'ABAP_Interview_Anki.tsv').open('w',encoding='utf-8',newline='') as f:
     writer=csv.writer(f,delimiter='\t',lineterminator='\n')
     for q in questions:
-        front=html.escape(q['id']+' | '+q['question'])
+        front=html.escape(anki_front(q))
         back='<b>Short answer</b><br>'+anki_paragraphs(q['answer'])+'<br><br><b>Reasoning and example</b><br>'+anki_paragraphs(q['detail'])+'<br><br><b>Avoid this mistake</b><br>'+html.escape(q['pitfall'])
         writer.writerow([front,back+senior_back(q)+reference_back(q),'ABAP_Interview '+q['module'].replace('-','_')+' '+q['level']])
 
@@ -246,7 +246,7 @@ for v in visual_items:shutil.copy2(ROOT/'visuals'/(v['id']+'.png'),media_dir/(v[
 with (ROOT/'flashcards'/'ABAP_Interview_Illustrated_Anki.tsv').open('w',encoding='utf-8',newline='') as f:
     writer=csv.writer(f,delimiter='\t',lineterminator='\n')
     for q in questions:
-        front=html.escape(q['id']+' | '+q['question'])
+        front=html.escape(anki_front(q))
         back='<b>Short answer</b><br>'+anki_paragraphs(q['answer'])+'<br><br><b>Reasoning and example</b><br>'+anki_paragraphs(q['detail'])+'<br><br><b>Avoid</b><br>'+html.escape(q['pitfall'])
         for v in related_visuals(q):
             back+='<hr><b>'+html.escape(v['title'])+'</b><br><img src="'+v['id']+'.png"><br>'+html.escape(v['caption'])+'<br><b>Explain it:</b> '+html.escape(v['recall'])+'<br><b>Limit:</b> '+html.escape(v['limit'])
@@ -266,7 +266,7 @@ for m in modules:
         group.extend(p(part.strip()) for part in re.split(r'\n\s*\n',q['detail']) if part.strip())
         group.append(rich('<b>Avoid this mistake</b> '+escape(clean(q['pitfall'])),'Trap'))
         if q['level']=='Senior':
-            group.extend([rich('<b>Interviewer probes</b> '+escape(clean(' / '.join(q['followups']))),'SmallStudy'),rich('<b>Strong answer criteria</b> '+escape(clean('; '.join(q['signals']))),'SmallStudy'),rich('<b>Verification evidence</b> '+escape(clean(q['evidence'])),'SmallStudy')])
+            group.extend([rich('<b>Interviewer probes</b> '+escape(clean(' / '.join(q['followups']))),'SmallStudy'),rich('<b>Strong answer criteria</b> '+escape(clean(' '.join(item.rstrip('. ') + '.' for item in q['signals']))),'SmallStudy'),rich('<b>Verification evidence</b> '+escape(clean(q['evidence'])),'SmallStudy')])
         if q.get('references'):
             group.append(p('Read and verify this answer','LabelStudy'))
             for ref in q['references']:
@@ -364,7 +364,7 @@ sources=[];seen=set()
 for m in modules:
     for s in m['sources']+[ref for q in m['questions'] for ref in q.get('references',[])]:
         if s['url'] not in seen:sources.append(s);seen.add(s['url'])
-register='# Official source register\n\nMaintained on 13 October 2026. See the dated review reports for the scope of each content pass. Use the target product and version in SAP Help before applying exact syntax or API classifications. References include primary SAP, SAP samples, standards documentation and publisher engineering guidance such as AWS, OWASP and OpenTelemetry. Older SAP library pages are retained only for stable classic concepts; they do not establish cloud availability. SAP Notes mentioned in the material may require a customer login and were not treated as publicly inspected full text.\n\n'
+register='# Official source register\n\nMaintained on 23 December 2026. See the dated review reports for the scope of each content pass. Use the target product and version in SAP Help before applying exact syntax or API classifications. References include primary SAP, SAP samples, standards documentation and publisher engineering guidance such as AWS, OWASP and OpenTelemetry. Older SAP library pages are retained only for stable classic concepts; they do not establish cloud availability. SAP Notes mentioned in the material may require a customer login and were not treated as publicly inspected full text.\n\n'
 register+=''.join(f'- [{s["title"]}]({s["url"]})\n' for s in sources)
 (ROOT/'review'/'Sources.md').write_text(register,encoding='utf-8')
 

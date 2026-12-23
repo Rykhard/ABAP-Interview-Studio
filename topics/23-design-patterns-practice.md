@@ -1,6 +1,6 @@
 # Practical ABAP design patterns and trade-offs
 
-Use patterns to explain a concrete design decision, not to recite a catalog. These original senior scenarios build on OO-09 through OO-12 and distinguish pattern mechanics from RAP transaction, API-release and security contracts. SAP's pattern examples are exploratory demonstrations, not production templates. Verify syntax and dependencies on the target release. Recommendations below are contextual analysis, not claims that SAP mandates a particular application architecture.
+Use each pattern to solve a specific problem and explain the tradeoff. These scenarios build on OO-09 through OO-12. Verify RAP transaction rules, access checks, API release status and syntax in the target system before using an example.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Use patterns to explain a concrete design decision, not to recite a catalog. The
 
 **Level:** Senior
 
-**Short answer:** I would use Strategy for country-specific approval rules. The coordinator keeps the workflow, and the selected strategy returns the rule decision. Template Method fits a shared sequence where subclasses intentionally fill in a few fixed steps. Here the rule can vary without changing the coordinator class. I would only choose inheritance if the shared sequence and permitted overrides are clear requirements.
+**Short answer:** I choose Strategy when each country supplies a different approval rule and the workflow stays the same. The coordinator asks the selected strategy for a decision. Template Method fits a shared algorithm whose base class delegates specific steps to subclasses.
 
-**Reasoning and example:** The application receives an order for 8,000 EUR and supplies the appropriate country rule. In this example, the DE rule requires a manager above 5,000 EUR, while the FR rule uses 10,000 EUR. The same amount therefore requires a manager for DE but not for FR. Each rule receives the required order data and returns a decision, such as the required approver. It should not secretly commit, send email or change global data. The coordinator stays responsible for applying the decision and continuing the workflow.
+**Reasoning and example:** Suppose the DE rule needs a manager above EUR 5,000 and the FR rule above EUR 10,000. For EUR 8,000 the DE strategy requests a manager and the FR strategy does not. These thresholds are illustrative.
 
-I test that coordinator with several rules and verify the same success and failure expectations. If countries later need different process sequences, I review the workflow itself instead of adding increasingly powerful subclass hooks. Strategy works best when the changing part is a replaceable rule. Template Method works when a stable base algorithm deliberately controls which steps subclasses may customize.
+I test each rule at its threshold and run both through the same coordinator. The coordinator applies the decision and controls the transaction. If the countries need different sequences of steps, I revisit the workflow itself.
 
-**Avoid this mistake:** Choosing inheritance solely to share code, or allowing a rule implementation to take over transaction ownership.
+**Avoid this mistake:** A rule that commits, sends mail or modifies global state can affect the workflow before the coordinator accepts its decision.
 
 **Interviewer follow-ups:**
 
@@ -27,7 +27,7 @@ I test that coordinator with several rules and verify the same success and failu
 - Explains why composition or inheritance fits this case
 - Keeps rules replaceable and separately testable
 
-**Verification evidence:** Run identical coordinator contract tests with two country rules and a test double; assert decision and side-effect boundaries.
+**Verification evidence:** Run the same workflow with two country rules and a test double. Check the decision and verify that no rule commits the transaction.
 
 **Read and verify this answer:**
 
@@ -51,13 +51,13 @@ The same 700 EUR request receives different policy decisions through the same St
 
 **Level:** Senior
 
-**Short answer:** A simple factory may be enough for a small fixed set of providers. Abstract Factory helps when several objects must belong to a compatible family, such as a serializer and sender for one provider. Factory Method means a creation operation that subclasses can override. I choose the smallest design that prevents incompatible combinations. Returning an object from a static method does not automatically make it Factory Method.
+**Short answer:** A static factory can return a validated pair for a small, fixed provider list. Abstract Factory helps when each provider supplies a family of compatible objects that evolve together. Factory Method delegates the choice of product to subclasses.
 
-**Reasoning and example:** Provider A expects one message format and endpoint behavior; provider B expects another. If the caller independently chooses a serializer and sender, it could combine A format with B sender. A factory that returns a validated pair can prevent that mistake without a large hierarchy when only a few combinations exist.
+**Reasoning and example:** Provider A expects its own message format. If the caller independently selects a serializer and sender, it may send A's format through B's client. A single factory operation can return the two compatible objects together.
 
-If each provider supplies several related products that evolve together, a provider-factory interface may make the family clearer. I test that every configured provider returns compatible objects and that unknown configuration fails explicitly. Silently choosing a default can send a business document to the wrong destination. The purpose is safe construction, not using the largest possible pattern.
+As the provider family grows, I can introduce one factory interface with a creation method for each product. I test every supported configuration and require an explicit error for unknown providers.
 
-**Avoid this mistake:** Confusing a static creation helper with inheritance-based Factory Method or introducing an Abstract Factory for one trivial object.
+**Avoid this mistake:** A silent fallback may send a document to the wrong provider. A static creation method alone does not implement the Factory Method pattern.
 
 **Interviewer follow-ups:**
 
@@ -70,7 +70,7 @@ If each provider supplies several related products that evolve together, a provi
 - Names which related objects must be compatible
 - Checks unknown configuration and future changes
 
-**Verification evidence:** Test each supported provider family and an unknown provider; verify no serializer/sender cross-pairing can be constructed.
+**Verification evidence:** Test every provider and an unknown provider. Check that the factory never pairs a serializer from one provider with a sender from another.
 
 **Read and verify this answer:**
 
@@ -94,13 +94,13 @@ The family boundary prevents an A serializer from being combined accidentally wi
 
 **Level:** Senior
 
-**Short answer:** An Adapter can translate the application request and errors into the legacy API format. A Facade can offer one posting operation over prepare, check and post. Both may be useful, but they must preserve failures, authorization and commit rules. I inspect the actual underlying calls. Neither wrapper makes an unreleased API available to ABAP Cloud or removes an internal commit.
+**Short answer:** I can use both. The Adapter maps the request to legacy parameters and translates results and errors back. The Facade coordinates prepare, check and post as one operation. I verify the underlying API's release, permissions and commit behavior before exposing it.
 
-**Reasoning and example:** The application sends a simple posting request. An adapter maps it into the required function-module structures and converts responses into meaningful results. A facade coordinates prepare, check and post, and stops before posting when the check fails. I test mapping separately from that sequence so errors are easy to locate.
+**Reasoning and example:** The adapter maps an explicit zero amount to the right function-module field. The facade calls prepare and check. If check rejects the document, the facade returns the rejection and never calls post. I test the mapping and sequence separately.
 
-Important cases include an explicit zero amount, a warning that must be handled according to the API rules and a remote timeout with an unknown outcome. A timeout is not always proof that nothing was posted. The caller needs enough information to reconcile rather than repeat the operation blindly. The wrapper must expose those facts instead of making the API look safer than it is.
+A warning may require action. A timeout after post leaves the outcome uncertain, so the caller needs a way to reconcile the document before retrying.
 
-**Avoid this mistake:** Treating any wrapper as both a supported API and a transaction adapter without inspecting its dependencies.
+**Avoid this mistake:** A wrapper cannot remove a hidden commit or change the release status of the underlying API.
 
 **Interviewer follow-ups:**
 
@@ -113,7 +113,7 @@ Important cases include an explicit zero amount, a warning that must be handled 
 - Preserves commit rules and API release restrictions
 - Tests important values and error mapping
 
-**Verification evidence:** Trace all three steps with injected failures and inspect dependency release state; assert no hidden commit or swallowed business rejection.
+**Verification evidence:** Check that the API is released for your use. Simulate a failure at each step and verify that no step commits early or hides a business rejection.
 
 **Read and verify this answer:**
 
@@ -137,13 +137,13 @@ Mapping, orchestration and added behavior are different responsibilities. The lo
 
 **Level:** Senior
 
-**Short answer:** Decorators can add logging or timing around the same service interface. Their order matters. Retrying needs extra care because repeating a request can repeat a business effect. I only retry when the operation rules make that safe, and I distinguish a rejection from an unknown remote outcome. I also decide whether logs and timing describe each attempt or the complete operation.
+**Short answer:** Decorators can share one service interface, but their order determines whether logging and timing cover each attempt or the whole operation. I retry only when repeat execution is safe. A timeout may leave the remote outcome unknown.
 
-**Reasoning and example:** Put logging outside retry and it can record one logical call with several attempts inside it. Put logging inside retry and it can record every attempt. Either can be useful, but the records should share an identifier so support can understand what happened instead of counting attempts as separate business requests.
+**Reasoning and example:** A service makes three attempts. A logging decorator outside the retry loop records one request. Inside the loop it records three attempts. A common request ID links them so support can distinguish attempts from separate operations.
 
-I test exceptions and return values through the full decorator chain. Logs must avoid sensitive payloads. A diagnostic logging failure should not silently turn a successful business call into failure unless a required audit rule deliberately demands that. Automatic retries on every POST are unsafe: after a timeout, the remote system may already have applied the first request.
+I test errors and results through the whole chain. Logs should omit sensitive data. I distinguish optional diagnostics from mandatory audit records and define what a logging failure means for each.
 
-**Avoid this mistake:** Adding automatic retries to every POST or assuming decorator order cannot change observable behavior.
+**Avoid this mistake:** An automatic retry after a timed-out POST can create a second document if the receiver already processed the first call.
 
 **Interviewer follow-ups:**
 
@@ -156,7 +156,7 @@ I test exceptions and return values through the full decorator chain. Logs must 
 - Explains how wrapper order changes observation
 - Does not assume retry automatically prevents duplicate effects
 
-**Verification evidence:** Test wrapper orders, a transient read failure, uncertain write completion and logging failure; inspect returned outcome and number of remote effects.
+**Verification evidence:** Change the wrapper order. Simulate a temporary read failure, a lost response after a write and a logging failure. Check the returned result and count the writes.
 
 **Read and verify this answer:**
 
@@ -180,13 +180,13 @@ Mapping, orchestration and added behavior are different responsibilities. The lo
 
 **Level:** Senior
 
-**Short answer:** I would use an ordered Chain of Responsibility when the first matching handler should choose the route. Each handler must distinguish handled, not applicable and failed. I define what happens when no rule matches and test the configured order. A technical failure must not quietly fall through to another approver. If all validations must run, I use a different execute-all process.
+**Short answer:** I order handlers by priority and stop at the first successful match. A handler can select a route, decline to handle the request or report a failure. Only a decline advances to the next handler. I also define what happens if none match.
 
-**Reasoning and example:** A high-value rule, a regional rule and a fallback can all potentially apply to one request. If the high-value rule must win, it appears before the general fallback. The selected handler returns an approver decision, while the transaction coordinator applies it. The rule should not secretly save data during selection.
+**Reasoning and example:** A high-value order qualifies for both a senior approver and a regional approver. I put the high-value rule first. If that lookup fails, the request must stop before reaching the regional fallback. The coordinator records the selected rule and applies its decision.
 
-Tests include overlapping matches, no match and a failure while a rule reads required information. I record which rule selected the approver so support can explain the route. Treating a failed lookup as not applicable can accidentally send the request to a less restrictive fallback. First-match routing is useful, but it does not mean every validation in the chain has run.
+I test overlapping matches, no match, a handler error and a change of priority. I check the chosen route and which handlers actually ran.
 
-**Avoid this mistake:** Treating an exception as 'not applicable', or confusing first-match routing with execute-all validation.
+**Avoid this mistake:** If every validation must run, use an explicit validation sequence. A first-match chain skips later handlers by design.
 
 **Interviewer follow-ups:**
 
@@ -199,7 +199,7 @@ Tests include overlapping matches, no match and a failure while a rule reads req
 - Separates first-match routing from running all validations
 - Explains the selected route and controls data changes
 
-**Verification evidence:** Test overlapping rules, no match, handler failure and reordered configuration; assert exactly which handlers execute and which route is chosen.
+**Verification evidence:** Test overlapping rules, no match, a handler error and a change of priority. Check which handlers ran and which route was selected.
 
 **Read and verify this answer:**
 
@@ -222,13 +222,13 @@ The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The
 
 **Level:** Senior
 
-**Short answer:** The requirement changed from a local notification to reliable work in another system. An ABAP OO event can notify registered listeners in the current execution context. It does not save a message or guarantee delivery after commit. An external workflow needs a supported publication mechanism plus retry and recovery rules. I separate display updates from the saved business transition that should start the workflow.
+**Short answer:** The ALV refresh is a local notification. Starting an external workflow requires reliable delivery tied to a successful business save. I use a supported publication mechanism with retries and duplicate detection, because SET HANDLER alone does not persist events.
 
-**Reasoning and example:** An ALV listener reacts to a local event and refreshes the screen. It can also be accidentally registered twice or left registered when obsolete, so I manage its lifetime and test error handling. None of that registration creates a durable subscription that survives the runtime context.
+**Reasoning and example:** An ALV listener refreshes the screen immediately. If a local handler also starts a remote approval and the order later fails to save, the approver receives a task for an uncommitted order. I test that failure and delayed delivery after an outage.
 
-For an external workflow, I need to know that the document change was saved and that publication can recover after an outage. The receiving side must identify repeated or delayed messages and avoid creating duplicate workflows. A local handler that directly calls the external system can run before a later save failure or lose delivery on an error. Observer alone does not solve those business guarantees.
+I also manage local handler lifetimes. Repeating the same SET HANDLER registration for the same event can return sy-subrc = 4 because it already exists. Separate listener instances can each receive the event. Neither arrangement makes delivery durable.
 
-**Avoid this mistake:** Assuming SET HANDLER creates a durable subscription or that Observer guarantees exactly-once business effects.
+**Avoid this mistake:** The receiver should recognize an already processed submission so a repeated event cannot start a second workflow.
 
 **Interviewer follow-ups:**
 
@@ -245,6 +245,7 @@ For an external workflow, I need to know that the document change was saved and 
 
 **Read and verify this answer:**
 
+- [SAP: SET HANDLER](https://help.sap.com/docs/abap-cloud/abap-keyword/set-handler?locale=en-US&state=PRODUCTION&version=latest) - Check sy-subrc when the same handler is already registered for an event.
 - [SAP Observer pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524082.html) - Describes ABAP event-based observation; it does not claim durable messaging.
 - [SAP RAP business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Supports the separate RAP business-event mechanism and its lifecycle.
 
@@ -265,13 +266,13 @@ A registered local handler can update an ALV, while an external process needs tr
 
 **Level:** Senior
 
-**Short answer:** No. Command packages an action and its inputs; it does not automatically make repeats safe or provide undo. I define a stable operation ID, storage, authorization and repeated-execution rules separately. An undo operation only works when the business has a valid reverse action. A posted document may require a compensating document rather than deletion or a simple rollback.
+**Short answer:** No. Command encapsulates the operation and its inputs. Safe retries require a stable operation ID, recorded outcome and duplicate handling. Undo needs a valid business reversal. A posted document may require a separate compensating document.
 
-**Reasoning and example:** A Submit command stored only as an object in memory disappears when its runtime context ends. For a reliable queue, I store a suitable versioned data record and use it to reconstruct an allowed executor. A saved object reference is not a durable message format. At execution time, I check the required business state and authorization.
+**Reasoning and example:** A Submit command posts a document, but the reply is lost. A retry with the same ID and input should find the existing result. The same ID with conflicting data should trigger the documented conflict rule.
 
-I also test a repeated operation ID with the same payload and with a conflicting payload. The first may return the existing result; the second may need rejection, according to the defined rules. If submission already posted a document, local rollback cannot erase that completed effect. Recovery may need a separate, audited reversal operation.
+For a durable queue I store a versioned data record and reconstruct an allowed command at execution time. I recheck state and permissions. If a document is already committed, I use the supported reversal process and record the reason.
 
-**Avoid this mistake:** Assuming execute can safely run twice or that every business command has an exact inverse.
+**Avoid this mistake:** An object reference in ABAP memory cannot serve as a persistent queue record across sessions.
 
 **Interviewer follow-ups:**
 
@@ -284,7 +285,7 @@ I also test a repeated operation ID with the same payload and with a conflicting
 - Defines a saved operation ID and repeat-call behavior
 - Uses a business reversal where simple undo is impossible
 
-**Verification evidence:** Simulate duplicate execution, conflicting payload reuse, lost response and executor upgrade; assert one effective transition and traceable recovery.
+**Verification evidence:** Retry after a lost response, reuse an ID with different data and run an older command after an upgrade. Check that one request causes only one business change.
 
 **Read and verify this answer:**
 
@@ -308,13 +309,13 @@ The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The
 
 **Level:** Senior
 
-**Short answer:** A testable interface can still hide an incorrect implementation. Direct table reads can miss changes waiting in the RAP transaction buffer. I first define whether the repository should read saved data or the current transaction state. For BO logic that needs current changes, I use suitable EML access. I do not write managed tables directly and bypass the RAP behavior checks.
+**Short answer:** A direct SELECT can miss unsaved changes in RAP's transactional buffer. I specify whether callers need the last persisted data or current transaction state. For current BO state I use EML where permitted and leave managed persistence to RAP.
 
-**Reasoning and example:** An operation changes an item, and a validation then reads it through a repository before save. If the repository selects the database table, it can return the old value even though the current RAP transaction already contains the new one. Newly created or deleted instances make the difference even more obvious.
+**Reasoning and example:** An item quantity changes from 2 to 5. Before save, a validation reading the database directly can still see 2. A read of the current BO state through EML should see 5. I test this through the actual behavior implementation.
 
-A reporting read of persisted data may legitimately use a different approach. I give those needs distinct names or responsibilities so callers understand which state they receive. Tests should cover update-then-read, create-then-read and delete-then-read before save using the real BO path. A convenient fake returning expected rows will not reveal a production implementation that reads the wrong state, and a second home-made buffer adds more consistency problems.
+I also check unsaved creates and deletes, rollback and successful save. A report that explicitly needs persisted state can use a separate read path. I name the two operations clearly so callers know which state each returns.
 
-**Avoid this mistake:** Equating a mockable interface with correct behavior or recreating RAP's transactional buffer in a second general-purpose cache.
+**Avoid this mistake:** A fake repository that always returns 5 would hide the stale read. A second cache can introduce another inconsistent copy.
 
 **Interviewer follow-ups:**
 
@@ -331,6 +332,7 @@ A reporting read of persisted data may legitimately use a different approach. I 
 
 **Read and verify this answer:**
 
+- [SAP: Consuming RAP business objects with EML](https://help.sap.com/docs/abap-cloud/abap-keywords/abap-eml-consuming-rap-bos) - Compare the current transaction state with rows read directly from the database.
 - [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
 - [SAP RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Defines transaction rules; Repository is a scenario abstraction, not a claim that SAP requires this pattern.
 
@@ -351,13 +353,13 @@ A direct persistence read returns 100 while the transaction already sees 120. Th
 
 **Level:** Senior
 
-**Short answer:** I would remove the current approver from long-lived shared mutable state. I would pass the relevant context explicitly and use an operation-scoped service, or a cache with clear keys and refresh rules. An ABAP singleton normally belongs to an internal session, not the whole system. Its lifetime can still span several operations or tests. Forcing test order does not fix that design.
+**Short answer:** An ABAP Singleton can outlive several requests or tests in one internal session. I pass the approval context explicitly and scope the decision to one operation. If caching is justified, I define the complete key, expiry and invalidation rules.
 
-**Reasoning and example:** One test asks for an approver for company A and populates the singleton. A later test for company B reuses the cached value and gets the wrong approver. Similar trouble can occur when a job processes several contexts. The cache stored current approver without saying current for which request or policy.
+**Reasoning and example:** The first test caches the approver for company A. The second asks for company B but receives A's approver. The same error can affect a background job processing several companies in one session.
 
-I make that context explicit in the operation and, if caching is needed, include every relevant distinction in its key and invalidation rules. Tests get controlled service instances. A reset method may temporarily isolate legacy tests, but production must still have the correct lifetime. Clearing a cache between tests cannot repair an application that mixes request-specific decisions during normal use.
+I give each test a controlled provider and check that switching company or policy version produces the right decision. I also run both requests in one session to catch an incorrect production cache key.
 
-**Avoid this mistake:** Claiming singleton means one system-wide instance or solving hidden state solely by forcing test order.
+**Avoid this mistake:** A forced test order or a reset between tests can hide a cache lifetime bug that still affects production.
 
 **Interviewer follow-ups:**
 
@@ -370,7 +372,7 @@ I make that context explicit in the operation and, if caching is needed, include
 - Passes request-specific context explicitly
 - Separates isolated tests from a correct production cache
 
-**Verification evidence:** Run tests in multiple orders and reuse one session across different users or contexts; assert no stale decisions and deterministic dependency replacement.
+**Verification evidence:** Run tests in several orders. Simulate two user contexts in one session and ensure each decision uses the correct context.
 
 **Read and verify this answer:**
 
@@ -394,13 +396,13 @@ A registered local handler can update an ALV, while an external process needs tr
 
 **Level:** Senior
 
-**Short answer:** I would build the service near the application entry point and pass its required interface-typed helpers through the constructor. Business methods then use those supplied helpers instead of finding them globally. A small factory can assemble them if setup is complex. This makes tests predictable without requiring a dependency-injection framework. Framework-created classes may need a supported seam or a delegated service instead.
+**Short answer:** I move object creation to the application entry point and pass required dependencies through the service constructor as interfaces. A small factory can assemble them. If a framework owns the constructor, I delegate business logic to a service I can construct myself.
 
-**Reasoning and example:** An approval method currently calls a global factory to obtain a repository and posting client every time. A unit test cannot easily control what it receives and may accidentally reach a live dependency. I move that construction into application setup and give the service the two objects explicitly.
+**Reasoning and example:** An approval method looks up a repository and posting client in a global factory on every call. I supply both objects when building the approval service. A unit test gives it known requests and a client that cannot post externally.
 
-The test supplies a known repository and a client that cannot post externally, then exercises the real approval decision. A separate integration check verifies production wiring. If RAP or another framework controls construction, I do not invent unsupported constructor parameters; I use a suitable delegated application service or supported test seam. Replacing the factory with another global lookup would still hide the same dependencies.
+I verify production assembly separately. In a RAP handler I respect framework construction rules and use delegation or a supported test seam. Moving the same global lookup into a service locator would leave the dependencies hidden.
 
-**Avoid this mistake:** Replacing one hidden global singleton with a service locator and calling the result fully decoupled.
+**Avoid this mistake:** A Service Locator can still hide required dependencies if business methods perform their own global lookups.
 
 **Interviewer follow-ups:**
 
@@ -450,13 +452,13 @@ A direct persistence read returns 100 while the transaction already sees 120. Th
 
 **Level:** Senior
 
-**Short answer:** I would ask what concrete problem each pattern solves. One stable calculation may need only a clearly named method and good tests. An external service may deserve an interface because it can fail or needs replacement in tests. I add Strategy or factories when real variations make them useful. The aim is understandable change, not a high count of classes.
+**Short answer:** I ask which change or test each abstraction would simplify. A stable calculation may need only a clearly named method with boundary tests. I add a separate interface for an external dependency or a Strategy when real rules start to vary.
 
-**Reasoning and example:** A small report calculates a tax base with one supported rule. A method with explicit inputs, an explicit result and boundary tests can be easy to read and maintain. Adding Strategy, Abstract Factory and Repository around that pure calculation may introduce many files without removing any actual difficulty.
+**Reasoning and example:** A report computes a tax base using one rule and values already in memory. I can test it with plain inputs and expected totals. A repository adds little when there is no data access to separate.
 
-If the rate comes from a remote service, that dependency is a real reason for a seam: tests need controlled values and failures. If a second tax rule arrives later, extracting a Strategy can then make sense. I leave a clear reason for that future change. I neither reject patterns automatically nor apply them as decoration; each added layer should make a named responsibility easier to understand or test.
+If tax rates later come from a remote provider, an interface lets tests supply rates and failures. A second calculation rule could justify Strategy. Abstract Factory becomes relevant when I need several compatible components per provider.
 
-**Avoid this mistake:** Equating more classes with greater maintainability or rejecting all patterns because the current implementation is short.
+**Avoid this mistake:** Measure the benefit by which changes and tests become simpler, regardless of the number of classes.
 
 **Interviewer follow-ups:**
 
@@ -469,7 +471,7 @@ If the rate comes from a remote service, that dependency is a real reason for a 
 - Keeps the design simple while making outside calls testable
 - Names a concrete future change that would justify another layer
 
-**Verification evidence:** Compare change scope and tests for the current design and proposed abstraction; retain only boundaries with a demonstrated maintenance or testing benefit.
+**Verification evidence:** Compare the edits and tests needed for the same change with and without the extra interface. Keep it if the benefit is clear.
 
 **Read and verify this answer:**
 
@@ -506,13 +508,13 @@ A direct persistence read returns 100 while the transaction already sees 120. Th
 
 **Level:** Senior
 
-**Short answer:** I map supported configuration values to known approval strategies and pass the selected strategy to the coordinator. Missing or unknown configuration should fail clearly, not default to approval. Each rule returns the same kind of result. I test selection separately from calculation. Dynamic class creation still needs approved class choices and allowed dependencies; it cannot bypass ABAP Cloud restrictions.
+**Short answer:** I map approved country and policy values to known strategies. Missing or unknown configuration stops approval with a clear error. I test factory selection separately from rule behavior, then run shared contract tests for every strategy. I record which policy produced the decision.
 
-**Reasoning and example:** Configuration selects a country rule and, when needed, a policy version. A factory validates that choice and creates the corresponding strategy. Tests check every supported mapping and an unknown value. Separate tests verify each rule, while common cases check that all strategies keep the same result and failure promises.
+**Reasoning and example:** A request starts under policy version 1. Before the manager replies, version 2 takes effect. I define whether pending requests keep version 1 or must be reevaluated. The decision history should explain which version applied.
 
-For a long-running approval, I decide whether it keeps the policy version from submission or deliberately uses the current policy. Otherwise a configuration change could alter the rule halfway through without an explanation. When audit requires it, I record which policy produced the decision. Arbitrary class names from untrusted input and a fallback that approves after configuration failure are both unsafe shortcuts.
+I test each configuration, an unsupported country and an ordinary rejection by a valid rule. Dynamic class creation still requires allowed dependencies and release checks in ABAP Cloud.
 
-**Avoid this mistake:** Allowing arbitrary class names from untrusted input or implementing a 'default approve' path when configuration lookup fails.
+**Avoid this mistake:** Map country codes to approved implementations. Never approve a request by default when strategy selection fails.
 
 **Interviewer follow-ups:**
 

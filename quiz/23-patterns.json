@@ -2,27 +2,27 @@
   {
     "id": "QUIZ-PAT-01",
     "questionId": "PAT-01",
-    "prompt": "Country approval calculations must be replaceable while the coordinator's class remains unchanged. Which design best matches this requirement?",
+    "prompt": "One approval coordinator instance must apply different country rules at runtime. How can you replace the calculation without changing the coordinator class?",
     "options": [
       {
         "id": "a",
-        "text": "Inject an approval Strategy selected for the current country.",
-        "explanation": "The coordinator calls the same approval interface. Supplying another country rule changes the calculation without changing the coordinator class."
+        "text": "Pass in a Strategy selected for the current country.",
+        "explanation": "The coordinator calls one interface. Supplying another Strategy changes the calculation while the workflow stays the same."
       },
       {
         "id": "b",
-        "text": "Subclass the coordinator for every country and UI channel.",
-        "explanation": "This ties country rules and UI choices to the same hierarchy. Separate combinations can require many subclasses even though the calculation is independently replaceable."
+        "text": "Subclass the coordinator for each country and UI channel.",
+        "explanation": "This couples the country rule to the presentation channel. Each new combination can require another subclass."
       },
       {
         "id": "c",
-        "text": "Put the current country in a mutable singleton coordinator.",
-        "explanation": "A mutable current country can leak between calls and tests. It does not provide a clear way to supply and test a different calculation."
+        "text": "Keep the current country in a mutable singleton.",
+        "explanation": "A shared country value can leak between requests. It also leaves the calculation inside the coordinator."
       },
       {
         "id": "d",
-        "text": "Use Template Method because any reused algorithm requires inheritance.",
-        "explanation": "Template Method can fit a fixed process with subclass steps. This requirement can be met by supplying a rule object, without subclassing the coordinator."
+        "text": "Override a Template Method step in each country subclass.",
+        "explanation": "Template Method changes a step through inheritance. Here the same coordinator instance needs to accept different rules."
       }
     ],
     "correctOption": "a"
@@ -30,27 +30,27 @@
   {
     "id": "QUIZ-PAT-02",
     "questionId": "PAT-02",
-    "prompt": "Two providers each require a compatible serializer and sender. Which design directly expresses that family constraint?",
+    "prompt": "Each provider needs its own compatible pair of serializer and sender. How should the client obtain both components together?",
     "options": [
       {
         "id": "a",
-        "text": "Add an unrelated static creation method to each component.",
-        "explanation": "Two independent creation methods can still return mismatched products. Nothing here ensures the serializer and sender belong to the same provider."
+        "text": "Call two independent static creation methods.",
+        "explanation": "Separate choices can mix a serializer from one provider with a sender from another."
       },
       {
         "id": "b",
-        "text": "Provide a provider-specific Abstract Factory for related components.",
-        "explanation": "The factory supplies the related products for one provider. Callers can obtain a compatible family without choosing each concrete class themselves."
+        "text": "Use an Abstract Factory for the selected provider.",
+        "explanation": "One factory supplies both members of the family. The client chooses the provider once."
       },
       {
         "id": "c",
-        "text": "Let each sender dynamically cast any serializer at runtime.",
-        "explanation": "The wrong combination is detected late, when a sender inspects the serializer. Construction should prevent or clearly reject that combination earlier."
+        "text": "Let the sender cast the serializer during transmission.",
+        "explanation": "A cast detects a mismatch only after the pair has been built. It cannot prevent the invalid combination."
       },
       {
         "id": "d",
-        "text": "Subclass a single serializer and call that Abstract Factory.",
-        "explanation": "One serializer subclass is only one product. It does not define how to create a compatible serializer-and-sender family."
+        "text": "Create a serializer subclass for each provider.",
+        "explanation": "A serializer subclass handles one product. It does not choose a compatible sender."
       }
     ],
     "correctOption": "b"
@@ -58,27 +58,27 @@
   {
     "id": "QUIZ-PAT-03",
     "questionId": "PAT-03",
-    "prompt": "A legacy subsystem exposes three operations and incompatible data shapes. Which statement separates Adapter and Facade correctly?",
+    "prompt": "A legacy subsystem needs three calls and uses different data formats. How can an Adapter and a Facade divide the work?",
     "options": [
       {
         "id": "a",
-        "text": "Adapter owns commits; Facade guarantees authorization across all calls.",
-        "explanation": "The pattern names do not decide who commits or how authorization is checked. Those rules must be designed and preserved explicitly."
+        "text": "The Adapter commits and the Facade enforces access control.",
+        "explanation": "Neither pattern defines transaction ownership or permissions. Those rules come from the application and API contracts."
       },
       {
         "id": "b",
-        "text": "Adapter releases the dependency; Facade makes its failures recoverable.",
-        "explanation": "A wrapper cannot release an SAP dependency or guarantee recovery. Those facts depend on the real API and its failure behavior."
+        "text": "The Adapter releases the API and the Facade guarantees recovery.",
+        "explanation": "A wrapper cannot change SAP's API release status. Recovery also depends on the operations that actually succeeded."
       },
       {
         "id": "c",
-        "text": "Adapter translates contracts; Facade offers simpler subsystem orchestration.",
-        "explanation": "An Adapter maps the interface, data and errors. A Facade coordinates subsystem steps behind a simpler operation, and one implementation may do both."
+        "text": "The Adapter translates data and the Facade coordinates the calls.",
+        "explanation": "The Adapter maps fields and errors to the expected interface. The Facade offers one simpler operation for the three steps."
       },
       {
         "id": "d",
-        "text": "Adapter simplifies method names; Facade must preserve every legacy parameter.",
-        "explanation": "An Adapter does more than rename methods, and a Facade need not expose every legacy parameter. Their jobs are translation and simpler use of the subsystem."
+        "text": "The Adapter renames methods and the Facade exposes every old parameter.",
+        "explanation": "Renaming alone leaves the data formats incompatible. A Facade can hide parameters that callers do not need."
       }
     ],
     "correctOption": "c"
@@ -86,27 +86,27 @@
   {
     "id": "QUIZ-PAT-04",
     "questionId": "PAT-04",
-    "prompt": "A logging decorator wraps a retry decorator around an idempotent read client. What should the team clarify first?",
+    "prompt": "A logging decorator wraps a retry decorator. It records one duration per call it receives. A read fails twice and succeeds on the third attempt. What does the outer logger record?",
     "options": [
       {
         "id": "a",
-        "text": "Assume diagnostic decorators may swallow wrapped-client exceptions without changing the service contract.",
-        "explanation": "Hiding an exception can make a failed service call look successful. Logging and timing must preserve the result and error behavior callers were promised."
+        "text": "Two durations, one for each failure.",
+        "explanation": "The retry decorator handles both failures internally. The outer logger does not receive separate calls for them."
       },
       {
         "id": "b",
-        "text": "Whether the retry decorator makes every future write idempotent.",
-        "explanation": "A retry wrapper cannot make every remote write safe to repeat. That depends on the business operation and how duplicates are handled."
+        "text": "Three durations, one for each attempt.",
+        "explanation": "To time individual attempts, place the logging decorator inside the retry decorator."
       },
       {
         "id": "c",
-        "text": "Whether all decorators must inherit the client's concrete class.",
-        "explanation": "Decorators can wrap an object through its interface. They do not have to inherit its concrete implementation."
+        "text": "One duration covering only the successful attempt.",
+        "explanation": "Timing starts before the first attempt. The earlier attempts and any retry delays are included."
       },
       {
         "id": "d",
-        "text": "Whether logs represent logical calls or individual retry attempts.",
-        "explanation": "Logging outside retry can observe one overall call; logging inside can observe each attempt. The team should decide which records and timing it needs."
+        "text": "One duration covering all three attempts.",
+        "explanation": "The outer decorator receives one call and sees one final result. Its duration includes all work done inside the retry decorator."
       }
     ],
     "correctOption": "d"
@@ -114,27 +114,27 @@
   {
     "id": "QUIZ-PAT-05",
     "questionId": "PAT-05",
-    "prompt": "Approval routing requires the first matching rule, with an explicit error when none matches. Which contract is strongest?",
+    "prompt": "Approval routing must stop at the first matching rule and report an error if no rule matches. What should the handler chain specify?",
     "options": [
       {
         "id": "a",
-        "text": "Distinguish handled, not applicable and failed, with defined precedence.",
-        "explanation": "The rules say when to stop, when to continue and when to fail. A defined order makes overlapping matches predictable and testable."
+        "text": "Rule order and distinct outcomes for a match, no match and failure.",
+        "explanation": "Continue only when a rule does not apply. Stop on success or failure, and report a missing route if the chain ends without a match."
       },
       {
         "id": "b",
-        "text": "Treat every handler exception as not applicable and continue.",
-        "explanation": "A failure may mean the rule could not determine a route. Continuing as if it did not apply can choose an incorrect or less restrictive approver."
+        "text": "Continue after an exception as though the rule did not apply.",
+        "explanation": "An error may hide a rule that should have applied. Continuing can select the wrong approver."
       },
       {
         "id": "c",
-        "text": "Execute every handler and keep whichever result arrives last.",
-        "explanation": "Keeping the last result conflicts with the required first matching rule. Later handlers could overwrite the intended route."
+        "text": "Run every rule and keep the last matching result.",
+        "explanation": "A later match could override the first one and change the route."
       },
       {
         "id": "d",
-        "text": "Stop after the first handler regardless of its applicability.",
-        "explanation": "The first rule may not apply to the request. Later handlers must have a chance unless a previous one handled the request or failed."
+        "text": "Stop after evaluating the first rule in the chain.",
+        "explanation": "The first rule may be irrelevant. The first matching rule can come later."
       }
     ],
     "correctOption": "a"
@@ -142,27 +142,27 @@
   {
     "id": "QUIZ-PAT-06",
     "questionId": "PAT-06",
-    "prompt": "An ABAP OO event currently refreshes an ALV. A new listener must start a workflow after commit. What additional design is required?",
+    "prompt": "A local ABAP OO event refreshes an ALV. A new workflow must start only after a successful save and survive a restart. What else is needed?",
     "options": [
       {
         "id": "a",
-        "text": "Another SET HANDLER registration with a static receiver method.",
-        "explanation": "Another registration only adds a local listener. It does not persist delivery or ensure that the document commit succeeds first."
+        "text": "Register a static workflow listener with SET HANDLER.",
+        "explanation": "Another local registration cannot guarantee a successful save or preserve a pending message across a restart."
       },
       {
         "id": "b",
-        "text": "Transactional publication plus durable consumer retry and correlation.",
-        "explanation": "The design must connect publication to a successful save and support delivery recovery. A persistent operation link also helps the consumer recognize retries and duplicates."
+        "text": "Tie publication to the save and persist delivery and retry state.",
+        "explanation": "A durable record lets delivery resume after a failure. A stable event ID helps the consumer recognize duplicates."
       },
       {
         "id": "c",
-        "text": "A singleton listener shared by all callers in the session.",
-        "explanation": "A singleton lives in a runtime session. It does not replace a stored message and recovery process after a failure or restart."
+        "text": "Share a singleton listener for the entire internal session.",
+        "explanation": "The listener disappears when its session ends. It cannot recover pending work after a restart."
       },
       {
         "id": "d",
-        "text": "Raising the same event twice to ensure at least one delivery.",
-        "explanation": "Raising a local event twice can repeat side effects. It still does not prove reliable after-commit delivery."
+        "text": "Raise the local event again after a short delay.",
+        "explanation": "A delay does not prove that the save succeeded. Repeating the event can start the workflow twice."
       }
     ],
     "correctOption": "b"
@@ -170,27 +170,27 @@
   {
     "id": "QUIZ-PAT-07",
     "questionId": "PAT-07",
-    "prompt": "A persisted Submit command is replayed after its response was lost. What prevents a second effective submission?",
+    "prompt": "A saved Submit command is replayed after its response was lost. How can a second delivery avoid submitting the same request twice?",
     "options": [
       {
         "id": "a",
-        "text": "An execute method that belongs to a dedicated command class.",
-        "explanation": "A command class packages the work, but execute can still perform it twice. Duplicate handling needs explicit business rules and state."
+        "text": "Move execute into a dedicated command class.",
+        "explanation": "The class packages the action. Its execute method can still run twice."
       },
       {
         "id": "b",
-        "text": "A new command object created for every delivery attempt.",
-        "explanation": "A new object does not know that an earlier object already submitted the request. Recreating it cannot by itself prevent another effect."
+        "text": "Create a fresh command object for each delivery.",
+        "explanation": "The new instance has no record of the first attempt. Its creation cannot prevent another submission."
       },
       {
         "id": "c",
-        "text": "A durable operation identity with a defined replay outcome.",
-        "explanation": "A saved operation ID lets the application recognize the same request again. Its state and repeat-response rules must be coordinated with the submission."
+        "text": "Use a stable operation ID and atomically record the result.",
+        "explanation": "Coordinate the ID check and the business change. Return the recorded result for a matching retry and reject different data under the same ID."
       },
       {
         "id": "d",
-        "text": "An undo method that deletes any duplicate after detection.",
-        "explanation": "An undo method does not prevent the second submission. A valid reversal may not even exist, and compensation has its own business rules."
+        "text": "Provide an undo method to remove duplicate submissions.",
+        "explanation": "An undo runs after the duplicate already happened. Reversal may require a separate business operation."
       }
     ],
     "correctOption": "c"
@@ -198,27 +198,27 @@
   {
     "id": "QUIZ-PAT-08",
     "questionId": "PAT-08",
-    "prompt": "A repository used inside a RAP action reads the database after an unsaved EML update. Its result is stale. What is the appropriate correction?",
+    "prompt": "A managed RAP action uses EML to update an item. Before save, its repository reads the database table and sees the old value. How can it get the current value?",
     "options": [
       {
         "id": "a",
-        "text": "Commit inside the repository before selecting its data.",
-        "explanation": "A commit inside RAP behavior breaks framework transaction ownership. It is not a valid way to make a stale read current."
+        "text": "Issue COMMIT WORK in the repository before SELECT.",
+        "explanation": "RAP controls the save sequence. A repository called from a behavior implementation cannot commit independently."
       },
       {
         "id": "b",
-        "text": "Store a second mutable cache for every managed BO field.",
-        "explanation": "A second cache duplicates RAP state and needs its own synchronization. It can create more stale reads instead of using the existing BO state."
+        "text": "Mirror every pending change in a second cache.",
+        "explanation": "A second cache must stay synchronized with every change or rollback. The BO already maintains its transactional state."
       },
       {
         "id": "c",
-        "text": "Keep the implementation because its interface is easy to mock.",
-        "explanation": "An easy-to-mock interface can still return the wrong data in production. The real implementation must read the state its caller needs."
+        "text": "Repeat SELECT with BYPASSING BUFFER.",
+        "explanation": "That addition bypasses SAP table buffering. It cannot read unsaved values from the RAP transactional buffer."
       },
       {
         "id": "d",
-        "text": "Define transactional-read semantics and use appropriate BO access.",
-        "explanation": "The read must include pending RAP changes when that is what the action needs. Suitable EML access can see relevant buffered state that a table SELECT misses."
+        "text": "Use READ ENTITIES on the relevant BO instance.",
+        "explanation": "EML can read the pending state of the managed business object in this transaction. Direct SQL only sees the table contents."
       }
     ],
     "correctOption": "d"
@@ -226,27 +226,27 @@
   {
     "id": "QUIZ-PAT-09",
     "questionId": "PAT-09",
-    "prompt": "A singleton caches the current approver and test results depend on execution order. What is the most direct design improvement?",
+    "prompt": "A singleton caches the current approver. Tests for different requests pass only in one order. How should the service prevent a stale decision in production?",
     "options": [
       {
         "id": "a",
-        "text": "Make request context explicit and align service lifetime with it.",
-        "explanation": "The service receives the actual request context and keeps data for an appropriate lifetime. That prevents an old approver from silently becoming the answer for another request."
+        "text": "Pass the request context explicitly and scope cached data to it.",
+        "explanation": "The service can then use the correct user, organization and request for each decision. One approval no longer carries over to another."
       },
       {
         "id": "b",
-        "text": "Run the approving test first in every suite.",
-        "explanation": "Fixed test order only hides shared-state leakage. The production service can still reuse a decision from the wrong context."
+        "text": "Always run the approval tests in the passing order.",
+        "explanation": "A fixed order hides the stale decision in tests. Real requests can still arrive in another order."
       },
       {
         "id": "c",
-        "text": "Make the cache static so all test classes see one value.",
-        "explanation": "Making more state static strengthens the sharing that caused the problem. It does not define a correct request lifetime."
+        "text": "Move the same approver value to a static attribute.",
+        "explanation": "The value would still be shared in the session. A static field alone does not distinguish requests."
       },
       {
         "id": "d",
-        "text": "Assume a singleton is globally unique across all SAP users.",
-        "explanation": "A conventional ABAP singleton normally belongs to one internal session. It is not automatically one synchronized object for every SAP user."
+        "text": "Clear the singleton only during test teardown.",
+        "explanation": "That may isolate the tests. The production code would still reuse a cached decision for another request."
       }
     ],
     "correctOption": "a"
@@ -254,27 +254,27 @@
   {
     "id": "QUIZ-PAT-10",
     "questionId": "PAT-10",
-    "prompt": "A framework-created handler needs a testable posting service, but its constructor is not yours to change. What is a practical approach?",
+    "prompt": "A framework creates a handler whose constructor you cannot change. How can you unit-test its posting logic without calling a real posting API?",
     "options": [
       {
         "id": "a",
-        "text": "Add unsupported constructor arguments to the generated handler contract.",
-        "explanation": "The framework will not necessarily call a constructor with invented parameters. Its required signatures must be respected."
+        "text": "Add a mandatory posting client to the handler constructor.",
+        "explanation": "The framework controls construction and cannot supply an extra parameter outside its contract."
       },
       {
         "id": "b",
-        "text": "Delegate to an explicitly wired service using a supported seam.",
-        "explanation": "A small application service can receive controlled dependencies while the framework handler keeps its required shape. Use a seam supported by the framework and release."
+        "text": "Delegate to a service that accepts a posting client explicitly.",
+        "explanation": "The handler keeps the required signature. A test can build the service with a double and exercise the real posting decisions."
       },
       {
         "id": "c",
-        "text": "Resolve every collaborator from a global factory in each method.",
-        "explanation": "Hidden global lookups make tests unable to see or control all dependencies. They can also accidentally obtain a live posting client."
+        "text": "Look up the live posting client inside each business method.",
+        "explanation": "A hidden lookup can bypass test setup and reach the real API. Make the dependency visible where the service is created."
       },
       {
         "id": "d",
-        "text": "Create a generic DI container before writing the first business test.",
-        "explanation": "Explicit construction is enough for a small service. A generic container is optional and can add work before solving the actual testing problem."
+        "text": "Replace the entire handler with a double in the test.",
+        "explanation": "Replacing the code under test would skip the posting decisions the test needs to exercise."
       }
     ],
     "correctOption": "b"
@@ -282,27 +282,27 @@
   {
     "id": "QUIZ-PAT-11",
     "questionId": "PAT-11",
-    "prompt": "A pure report calculation has one stable rule and no external dependencies. What best justifies delaying a Strategy hierarchy?",
+    "prompt": "A report has one stable calculation with no external dependencies. Why might you defer introducing a Strategy hierarchy?",
     "options": [
       {
         "id": "a",
-        "text": "Patterns are incompatible with classic ABAP reports.",
-        "explanation": "Classic ABAP can use design patterns. The question is whether this particular calculation needs one."
+        "text": "Classic ABAP reports cannot use design patterns.",
+        "explanation": "An ABAP report can use classes and interfaces. The question is whether replacing this rule would help."
       },
       {
         "id": "b",
-        "text": "Unit tests require all calculations to stay in one large method.",
-        "explanation": "A calculation can be split into clear small methods and tested without a Strategy hierarchy. Unit tests do not require one large method."
+        "text": "ABAP Unit needs every calculation in one method.",
+        "explanation": "Small methods can be tested independently. ABAP Unit imposes no such requirement."
       },
       {
         "id": "c",
-        "text": "No actual variation or test obstacle currently requires the abstraction.",
-        "explanation": "A clear method already meets the current need. A real second rule or testing problem can justify extracting a Strategy later."
+        "text": "The rule is easy to test and has no current alternatives.",
+        "explanation": "A clear method already solves the problem. A second rule or a concrete testing difficulty could justify Strategy later."
       },
       {
         "id": "d",
-        "text": "Only performance measurements can justify any new interface.",
-        "explanation": "Interfaces can help replace behavior and control outside dependencies even without a speed improvement. Performance is not their only possible purpose."
+        "text": "An interface is justified only by a measured speedup.",
+        "explanation": "Interfaces can make behavior replaceable or isolate an external dependency without changing performance."
       }
     ],
     "correctOption": "c"
@@ -310,27 +310,27 @@
   {
     "id": "QUIZ-PAT-12",
     "questionId": "PAT-12",
-    "prompt": "A configured country has no registered approval Strategy. Which behavior protects the factory/strategy contract?",
+    "prompt": "A country is configured but has no registered approval Strategy. No fallback is authorized. How should the factory respond?",
     "options": [
       {
         "id": "a",
-        "text": "Default to the Strategy that approves the largest number of requests.",
-        "explanation": "Missing configuration must not silently choose a permissive approval rule. That could approve work the intended policy would reject."
+        "text": "Choose the strategy with the highest approval rate.",
+        "explanation": "A permissive fallback can approve a request the intended rule would reject."
       },
       {
         "id": "b",
-        "text": "Interpret the country value as any dynamically constructed class name.",
-        "explanation": "Arbitrary class names are not a safe list of supported strategies. Allowed implementations and dependency release rules still need to be controlled."
+        "text": "Build a class name from the country and instantiate it.",
+        "explanation": "A generated class name can bypass the set of supported strategies. Check registrations and API availability explicitly."
       },
       {
         "id": "c",
-        "text": "Return an empty successful decision and let the UI decide.",
-        "explanation": "An empty success hides the missing rule and lets different clients invent different outcomes. The backend should give an explicit failure."
+        "text": "Return an empty success and let the UI decide.",
+        "explanation": "That hides the missing rule and can produce different decisions across clients."
       },
       {
         "id": "d",
-        "text": "Reject unsupported configuration with a clear diagnosable outcome.",
-        "explanation": "A clear configuration error prevents accidental approval. It also tells support that strategy selection failed, rather than that a valid rule rejected the request."
+        "text": "Stop and report the missing strategy for that country.",
+        "explanation": "The request stays unapproved. Support can distinguish a missing strategy from a valid rule rejecting the request."
       }
     ],
     "correctOption": "d"

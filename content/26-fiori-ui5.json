@@ -1,0 +1,245 @@
+{
+  "id": "26-fiori-ui5",
+  "title": "SAP Fiori and SAPUI5",
+  "intro": "Review page design, launchpad navigation and data binding. Follow an order from a filtered list through editing and saving.",
+  "sources": [
+    {
+      "title": "SAP Learning on SAP Fiori development",
+      "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6"
+    },
+    {
+      "title": "SAPUI5 extension guidelines",
+      "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/d9c146a4e0f049108cf8231bfca5585b.html"
+    },
+    {
+      "title": "List Report and Object Page features",
+      "url": "https://learning.sap.com/courses/developing-an-sap-fiori-elements-app-based-on-a-cap-odata-v4-service/examining-list-report-and-object-page-features_f4eed58a-6c42-430f-9eda-1b0f49c065f3"
+    },
+    {
+      "title": "CDS annotations for metadata-driven UIs",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud"
+    },
+    {
+      "title": "SAP Fiori launchpad content",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/c0cb377b1b694116bc469622b258d0f1.html?locale=en-US"
+    },
+    {
+      "title": "Intent-based navigation",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/bd8ae3d327ab4541bcce8e7353c046fc.html"
+    },
+    {
+      "title": "Configuring launchpad navigation",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/03dbca33e25b44398e13be2f77082e79.html"
+    },
+    {
+      "title": "CDS consumption annotations",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002"
+    },
+    {
+      "title": "RAP side effects for a booking",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-side-effects-for-booking-entity"
+    },
+    {
+      "title": "SAPUI5 view controllers",
+      "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-view-controllers_c4691c5c-320a-4097-bb54-6f50364ebc38"
+    },
+    {
+      "title": "SAPUI5 application descriptor",
+      "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/74038a52dcd7404e82b38be6d5fb1458.html"
+    },
+    {
+      "title": "SAPUI5 models",
+      "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html"
+    },
+    {
+      "title": "List binding in SAPUI5",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html"
+    },
+    {
+      "title": "SAPUI5 OData V4 create and edit flow",
+      "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FIORI-01",
+      "question": "How do SAP Fiori, SAPUI5 and SAP Fiori elements fit together?",
+      "answer": "SAP Fiori defines how an app should work for the user. SAPUI5 supplies the controls and runtime. SAP Fiori elements uses SAPUI5 to build standard pages from OData metadata, annotations and app settings.",
+      "detail": "A buyer filters purchase orders, opens one and approves it. Fiori guides the interaction, Fiori elements provides the list and detail pages, and SAPUI5 renders the controls.\n\nA RAP service can supply the orders and enforce the approval rules. Another backend can supply the same kind of OData contract.",
+      "pitfall": "An app built with SAPUI5 still needs a clear task flow and accessible controls to follow Fiori design guidelines.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "SAP Learning on SAP Fiori development",
+          "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6",
+          "note": "Compare the user experience, the UI toolkit and metadata-driven floorplans."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-02",
+      "question": "When would you choose SAP Fiori elements over freestyle SAPUI5?",
+      "answer": "I start with Fiori elements when a standard page fits the task. I check annotations, app settings and supported extensions for any gaps. I choose freestyle SAPUI5 when a custom interaction drives most of the workflow.",
+      "detail": "For a list of orders with filters and an approval action, I would configure a List Report first. For a planning board where dispatchers drag loads between vehicles, I would prototype the interaction before choosing a custom page or freestyle app.\n\nIn a mixed design I keep standard pages and isolate the custom part. I check the public extension API for the actual floorplan and OData version.",
+      "pitfall": "Reaching into generated controls by internal ID makes an extension dependent on framework implementation details.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "SAP Learning on SAP Fiori development",
+          "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6",
+          "note": "Compare the user experience, the UI toolkit and metadata-driven floorplans."
+        },
+        {
+          "title": "SAPUI5 extension guidelines",
+          "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/d9c146a4e0f049108cf8231bfca5585b.html",
+          "note": "Use only public extension points supported by the deployed SAPUI5 version."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-03",
+      "question": "How do a List Report and an Object Page use CDS UI annotations?",
+      "answer": "A List Report helps users find records. @UI.selectionField proposes filters and @UI.lineItem defines table columns. An Object Page shows one record. Its facets organize sections that can reference fields marked with @UI.identification.",
+      "detail": "The buyer filters orders by supplier, sees the status in the table and opens order 4711. Its General Information section shows the supplier and status together.\n\nFor a RAP UI service, inspect the exposed projection and the annotations delivered to the app. A local annotation, qualifier or saved table variant can change which fields appear.",
+      "pitfall": "A column in the list does not automatically place that field in a detail section. Check which annotation the facet references.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "List Report and Object Page features",
+          "url": "https://learning.sap.com/courses/developing-an-sap-fiori-elements-app-based-on-a-cap-odata-v4-service/examining-list-report-and-object-page-features_f4eed58a-6c42-430f-9eda-1b0f49c065f3",
+          "note": "The lesson uses CAP. The page roles also apply when RAP supplies the OData service."
+        },
+        {
+          "title": "CDS annotations for metadata-driven UIs",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud",
+          "note": "Compare the annotations on the service projection with the effective OData metadata."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-04",
+      "question": "How do catalogs, roles, spaces and pages work in SAP Fiori launchpad?",
+      "answer": "A business catalog groups the apps available through a role. A space groups pages, and each page arranges the apps a user sees. A role connects users to the appropriate content. The backend still checks access to data and operations.",
+      "detail": "A buyer can find an app in the app finder but cannot see its tile on the purchasing page. I check the assigned space, the page layout and personalization before changing authorizations.\n\nIf the app opens but order data is denied, I check the specific service request and the user's business permissions separately.",
+      "pitfall": "Removing a tile from a page changes navigation. It does not revoke permission to use a service.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "SAP Fiori launchpad content",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/c0cb377b1b694116bc469622b258d0f1.html?locale=en-US",
+          "note": "This example assumes an ABAP launchpad using spaces and pages."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-05",
+      "question": "How does intent-based navigation in SAP Fiori resolve an app?",
+      "answer": "An intent combines a semantic object and an action. The launchpad resolves them through a target mapping available to the user. Parameters can carry context, such as the order to display.",
+      "detail": "In #SalesOrder-display?SalesOrder=4711 the object is SalesOrder, the action is display and 4711 identifies the order. The target app must understand the parameter.\n\nIf navigation fails for just one role, I compare target mappings and required parameters. If the correct app opens on the wrong record, I check how that app consumes the startup parameters.",
+      "pitfall": "An intent can resolve to different apps for different roles. A successful launch says nothing about permission to read order 4711.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Intent-based navigation",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/bd8ae3d327ab4541bcce8e7353c046fc.html",
+          "note": "Check how the launchpad resolves the semantic object, action and parameters."
+        },
+        {
+          "title": "Configuring launchpad navigation",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/03dbca33e25b44398e13be2f77082e79.html",
+          "note": "Check the target mapping available to the user's role."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-06",
+      "question": "How do you filter a value help by another field in SAP Fiori elements?",
+      "answer": "I define the value help with @Consumption.valueHelpDefinition and connect the local context field to the matching field in the provider using additionalBinding. I use #FILTER when the context should only narrow the choices.",
+      "detail": "For an order at plant 1000, the storage-location help should list locations at that plant. I bind the order's Plant to the provider's Plant and check that the help request actually carries 1000.\n\nI also try typing a location directly and changing the plant after a location was selected. The backend must validate the combination on save.",
+      "pitfall": "A filtered suggestion list cannot prevent an inconsistent value sent directly to the service.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "CDS consumption annotations",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002",
+          "note": "See valueHelpDefinition and its additionalBinding options for the target release."
+        },
+        {
+          "title": "CDS annotations for metadata-driven UIs",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud",
+          "note": "Compare the annotations on the service projection with the effective OData metadata."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-07",
+      "question": "A total is correct after reopening. Why is it stale in SAP Fiori elements?",
+      "answer": "I check whether the backend recalculated the total for the current edit and whether the client requested the new value. A RAP side effect tells a supporting client what to refresh when an input changes.",
+      "detail": "A buyer changes the quantity from 2 to 3 at 10 per unit. I check the draft response for 30. If it is correct but the screen still shows 20, I inspect side-effect metadata, the follow-up read and the field binding.\n\nIf the response still says 20, I investigate when the calculation runs and which instance it reads. I also check that the behavior projection exposes the side effects.",
+      "pitfall": "A field refresh can only display a value that the service supplies. A calculation that runs solely at save time needs a different design for immediate feedback.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "RAP side effects for a booking",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-side-effects-for-booking-entity",
+          "note": "The example uses a managed draft business object with a calculated total."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-08",
+      "question": "How do MVC and manifest.json divide responsibilities in SAPUI5?",
+      "answer": "The model provides data. The view declares controls and bindings. The controller handles events and coordinates changes. The manifest describes app configuration such as data sources, models and routes.",
+      "detail": "A buyer selects an order. The controller reads the selected row context and asks the router to open the detail page. The view displays the bound properties. I check the route and target in manifest.json if the wrong page opens.\n\nFor a missing value, I compare the model name in the binding with sap.ui5/models and the service referenced under sap.app/dataSources.",
+      "pitfall": "onAfterRendering can run many times. Registering the same listener there on every render can trigger duplicate actions.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "SAPUI5 view controllers",
+          "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-view-controllers_c4691c5c-320a-4097-bb54-6f50364ebc38",
+          "note": "Check the lifecycle of the view instance and its event handlers."
+        },
+        {
+          "title": "SAPUI5 application descriptor",
+          "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/74038a52dcd7404e82b38be6d5fb1458.html",
+          "note": "Check the descriptor schema supported by the installed version."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-09",
+      "question": "How do JSONModel, ODataModel and data binding work together in SAPUI5?",
+      "answer": "I use a JSONModel for small local state and an ODataModel for service data. A list binding supplies a context for each row. A relative property binding reads from that context, while an absolute path starts at the model root.",
+      "detail": "A table binds its items to /Orders and each row displays {OrderID}. The first two rows show 4711 and 4712. A separate named JSONModel can hold {ui>/busy} for the whole table.\n\nFor an empty cell I check the model name, row context, property spelling and fields returned by the service. An OData model may hold just the requested part of a collection.",
+      "pitfall": "Binding every row to the same absolute property can repeat a single value even when the row contexts differ.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "SAPUI5 models",
+          "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html",
+          "note": "Compare models that keep data locally with models backed by an OData service."
+        },
+        {
+          "title": "List binding in SAPUI5",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html",
+          "note": "See how a list binding supplies a row context for relative property paths."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-10",
+      "question": "Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?",
+      "answer": "No. The promise covers the batch request as a whole. A change inside it can still fail. I check the individual responses, service messages and pending changes for the relevant update group before showing success.",
+      "detail": "The service accepts the batch but rejects a price update during validation. I leave the edited price available, show the error on that field and let the user correct it.\n\nFor a draft I also distinguish saving a draft from activating it. If the result is uncertain, I read the relevant record before retrying an operation with side effects.",
+      "pitfall": "An outer HTTP success status is insufficient evidence that the order was saved. Clearing pending edits immediately can lose the user's correction.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "SAPUI5 OData V4 create and edit flow",
+          "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html",
+          "note": "Check the promise returned by submitBatch and the handling of individual errors."
+        }
+      ]
+    }
+  ]
+}

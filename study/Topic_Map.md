@@ -4,7 +4,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## ABAP Cloud architecture
 
-18 questions. Choose extension placement, API boundaries, components and identity for the target landscape.
+18 questions. Language versions, released APIs, components and identity
 
 ### Placement & business boundaries
 
@@ -46,7 +46,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## RAP business objects
 
-63 questions. Model behavior and reason through transactional state, consumer contracts and failure.
+63 questions. Behavior, EML, drafts and the save sequence
 
 ### Model, implementation & exposure
 
@@ -55,12 +55,12 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [RAP-01 - What are the building blocks of a RAP application?](../topics/05-rap-foundations.md#rap-01-what-are-the-building-blocks-of-a-rap-application) | Core |
 | [RAP-02 - How do you choose managed versus unmanaged RAP?](../topics/05-rap-foundations.md#rap-02-how-do-you-choose-managed-versus-unmanaged-rap) | Applied |
 | [RAP-14 - How does persistent field mapping work?](../topics/05-rap-foundations.md#rap-14-how-does-persistent-field-mapping-work) | Core |
-| [ADV-09 - Service definition versus binding and UI versus Web API?](../topics/06-rap-advanced.md#adv-09-service-definition-versus-binding-and-ui-versus-web-api) | Core |
+| [ADV-09 - How do a service definition and a binding differ? When do you choose UI or Web API?](../topics/06-rap-advanced.md#adv-09-how-do-a-service-definition-and-a-binding-differ-when-do-you-choose-ui-or-web-api) | Core |
 | [RAP-18 - How do you enable and use create, update, and delete in managed RAP?](../topics/05-rap-foundations.md#rap-18-how-do-you-enable-and-use-create-update-and-delete-in-managed-rap) | Core |
 | [RAP-19 - How do an order and its items form one managed RAP business object?](../topics/05-rap-foundations.md#rap-19-how-do-an-order-and-its-items-form-one-managed-rap-business-object) | Core |
 | [ADV-10 - What must a custom query provider implement?](../topics/06-rap-advanced.md#adv-10-what-must-a-custom-query-provider-implement) | Advanced |
 | [ADV-12 - How do you extend an existing RAP BO safely?](../topics/06-rap-advanced.md#adv-12-how-do-you-extend-an-existing-rap-bo-safely) | Advanced |
-| [RAP-20 - Create or an action exists in the BO but is missing in the service. What do you check?](../topics/05-rap-foundations.md#rap-20-create-or-an-action-exists-in-the-bo-but-is-missing-in-the-service-what-do-you-check) | Applied |
+| [RAP-20 - A business object supports create or an action, but the service omits it. What do you check?](../topics/05-rap-foundations.md#rap-20-a-business-object-supports-create-or-an-action-but-the-service-omits-it-what-do-you-check) | Applied |
 | [SRAP-01 - A new approval app has custom persistence, while its posting step must reuse an existing transactional API. Which RAP implementation type would you choose?](../topics/17-rap-transactions-senior.md#srap-01-a-new-approval-app-has-custom-persistence-while-its-posting-step-must-reuse-an-existing-transactional-api-which-rap-implementation-type-would-you-choose) | Advanced |
 | [SRAP-16 - An older RAP BO works without strict mode. The team wants to release it for cloud consumption by adding strict(2). Is that sufficient?](../topics/17-rap-transactions-senior.md#srap-16-an-older-rap-bo-works-without-strict-mode-the-team-wants-to-release-it-for-cloud-consumption-by-adding-strict2-is-that-sufficient) | Advanced |
 | [SRAP-22 - Your team finds a useful SAP RAP base BO in ADT, but only a narrower BO interface is released. Which layer should your application consume?](../topics/17-rap-transactions-senior.md#srap-22-your-team-finds-a-useful-sap-rap-base-bo-in-adt-but-only-a-narrower-bo-interface-is-released-which-layer-should-your-application-consume) | Applied |
@@ -85,11 +85,11 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 | Question | Level |
 | --- | --- |
-| [RAP-07 - How do FAILED REPORTED and MAPPED differ?](../topics/05-rap-foundations.md#rap-07-how-do-failed-reported-and-mapped-differ) | Applied |
+| [RAP-07 - How do FAILED, REPORTED and MAPPED differ?](../topics/05-rap-foundations.md#rap-07-how-do-failed-reported-and-mapped-differ) | Applied |
 | [RAP-08 - What is EML and when do you use it instead of SQL?](../topics/05-rap-foundations.md#rap-08-what-is-eml-and-when-do-you-use-it-instead-of-sql) | Core |
-| [RAP-10 - What do %cid %cid_ref %tky and %pid mean?](../topics/05-rap-foundations.md#rap-10-what-do-cid-cid_ref-tky-and-pid-mean) | Applied |
+| [RAP-10 - What do %cid, %cid_ref, %tky and %pid mean?](../topics/05-rap-foundations.md#rap-10-what-do-cid-cid_ref-tky-and-pid-mean) | Applied |
 | [RAP-22 - Why does EML need derived types and %control instead of a database-table row?](../topics/05-rap-foundations.md#rap-22-why-does-eml-need-derived-types-and-control-instead-of-a-database-table-row) | Core |
-| [RAP-11 - Early numbering versus late numbering?](../topics/05-rap-foundations.md#rap-11-early-numbering-versus-late-numbering) | Applied |
+| [RAP-11 - How do early and late numbering differ in RAP?](../topics/05-rap-foundations.md#rap-11-how-do-early-and-late-numbering-differ-in-rap) | Applied |
 | [RAP-21 - How do you read an order's items with EML, and what do RESULT and LINK contain?](../topics/05-rap-foundations.md#rap-21-how-do-you-read-an-orders-items-with-eml-and-what-do-result-and-link-contain) | Applied |
 | [SRAP-05 - A bulk EML update contains 200 instances, including missing keys and unauthorized changes. How do you report and process the result?](../topics/17-rap-transactions-senior.md#srap-05-a-bulk-eml-update-contains-200-instances-including-missing-keys-and-unauthorized-changes-how-do-you-report-and-process-the-result) | Applied |
 | [SRAP-06 - An API consumer sends an empty comment to clear it, but the previous text remains. What do you investigate?](../topics/17-rap-transactions-senior.md#srap-06-an-api-consumer-sends-an-empty-comment-to-clear-it-but-the-previous-text-remains-what-do-you-investigate) | Applied |
@@ -100,8 +100,8 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 | Question | Level |
 | --- | --- |
-| [RAP-06 - Determination validation action or precheck?](../topics/05-rap-foundations.md#rap-06-determination-validation-action-or-precheck) | Core |
-| [ADV-04 - Instance static and factory actions?](../topics/06-rap-advanced.md#adv-04-instance-static-and-factory-actions) | Applied |
+| [RAP-06 - When do you use a determination, validation, action or precheck?](../topics/05-rap-foundations.md#rap-06-when-do-you-use-a-determination-validation-action-or-precheck) | Core |
+| [ADV-04 - How do instance, static and factory actions differ in RAP?](../topics/06-rap-advanced.md#adv-04-how-do-instance-static-and-factory-actions-differ-in-rap) | Applied |
 | [RAP-13 - Can you rely on determination and validation order?](../topics/05-rap-foundations.md#rap-13-can-you-rely-on-determination-and-validation-order) | Applied |
 | [RAP-16 - How do you group a multi-select Fiori action into one changeset with InvocationGrouping?](../topics/05-rap-foundations.md#rap-16-how-do-you-group-a-multi-select-fiori-action-into-one-changeset-with-invocationgrouping) | Applied |
 | [ADV-05 - How do action parameters and results work?](../topics/06-rap-advanced.md#adv-05-how-do-action-parameters-and-results-work) | Applied |
@@ -135,7 +135,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | Question | Level |
 | --- | --- |
 | [ADV-07 - What are side effects in a RAP UI?](../topics/06-rap-advanced.md#adv-07-what-are-side-effects-in-a-rap-ui) | Applied |
-| [ADV-08 - State messages versus transition messages?](../topics/06-rap-advanced.md#adv-08-state-messages-versus-transition-messages) | Applied |
+| [ADV-08 - How do state messages differ from transition messages?](../topics/06-rap-advanced.md#adv-08-how-do-state-messages-differ-from-transition-messages) | Applied |
 | [ADV-11 - How do RAP business events differ from ABAP Objects events?](../topics/06-rap-advanced.md#adv-11-how-do-rap-business-events-differ-from-abap-objects-events) | Advanced |
 | [SRAP-18 - An Approved event should trigger an external workflow. Why is calling its HTTP endpoint from an on-save determination unreliable?](../topics/17-rap-transactions-senior.md#srap-18-an-approved-event-should-trigger-an-external-workflow-why-is-calling-its-http-endpoint-from-an-on-save-determination-unreliable) | Advanced |
 | [SRAP-21 - After a quantity change, the backend total is correct but the Fiori page displays the old value. Is this a transaction bug?](../topics/17-rap-transactions-senior.md#srap-21-after-a-quantity-change-the-backend-total-is-correct-but-the-fiori-page-displays-the-old-value-is-this-a-transaction-bug) | Applied |
@@ -143,14 +143,14 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## Clean Core & extensibility
 
-36 questions. Classify dependencies and choose supported APIs, extension options and bounded exceptions.
+36 questions. Extension options, API contracts and upgrade risks
 
 ### Levels & ATC interpretation
 
 | Question | Level |
 | --- | --- |
-| [CORE-01 - What is Clean Core in a practical ABAP answer?](../topics/08-clean-core.md#core-01-what-is-clean-core-in-a-practical-abap-answer) | Core |
-| [CORE-02 - What are Clean Core levels A B C and D?](../topics/08-clean-core.md#core-02-what-are-clean-core-levels-a-b-c-and-d) | Core |
+| [CORE-01 - What does Clean Core mean for an ABAP developer?](../topics/08-clean-core.md#core-01-what-does-clean-core-mean-for-an-abap-developer) | Core |
+| [CORE-02 - What do Clean Core levels A, B, C and D mean?](../topics/08-clean-core.md#core-02-what-do-clean-core-levels-a-b-c-and-d-mean) | Core |
 | [CORE-03 - How do the levels map to ATC messages?](../topics/08-clean-core.md#core-03-how-do-the-levels-map-to-atc-messages) | Applied |
 | [CORE-06 - What belongs to Level D and what would you do first?](../topics/08-clean-core.md#core-06-what-belongs-to-level-d-and-what-would-you-do-first) | Applied |
 | [CORE-07 - Are A through D the same as the old three tiers?](../topics/08-clean-core.md#core-07-are-a-through-d-the-same-as-the-old-three-tiers) | Core |
@@ -167,7 +167,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | Question | Level |
 | --- | --- |
 | [CORE-08 - Does wrapping an unreleased SAP API make it Level A?](../topics/08-clean-core.md#core-08-does-wrapping-an-unreleased-sap-api-make-it-level-a) | Applied |
-| [CORE-12 - What are release contracts C0 C1 and C2?](../topics/08-clean-core.md#core-12-what-are-release-contracts-c0-c1-and-c2) | Core |
+| [CORE-12 - What are release contracts C0, C1 and C2?](../topics/08-clean-core.md#core-12-what-are-release-contracts-c0-c1-and-c2) | Core |
 | [CORE-13 - Where do you find Classic API, Not Recommended and noAPI classifications, and how do you verify an API choice?](../topics/08-clean-core.md#core-13-where-do-you-find-classic-api-not-recommended-and-noapi-classifications-and-how-do-you-verify-an-api-choice) | Applied |
 | [GOV-02 - An API is released with C1. A team assumes that means Clean Core Level C and permission to expose it remotely. How do you respond?](../topics/20-clean-core-senior.md#gov-02-an-api-is-released-with-c1-a-team-assumes-that-means-clean-core-level-c-and-permission-to-expose-it-remotely-how-do-you-respond) | Core |
 | [GOV-03 - A team wraps an internal SAP function module and releases the wrapper. Has the technical debt disappeared?](../topics/20-clean-core-senior.md#gov-03-a-team-wraps-an-internal-sap-function-module-and-releases-the-wrapper-has-the-technical-debt-disappeared) | Applied |
@@ -178,8 +178,8 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 | Question | Level |
 | --- | --- |
-| [CORE-09 - How do public private and on-premise editions change the answer?](../topics/08-clean-core.md#core-09-how-do-public-private-and-on-premise-editions-change-the-answer) | Core |
-| [CORE-10 - How do you choose key-user on-stack and side-by-side extensibility?](../topics/08-clean-core.md#core-10-how-do-you-choose-key-user-on-stack-and-side-by-side-extensibility) | Applied |
+| [CORE-09 - How does the choice of Public Edition, Private Edition or on-premise affect extensibility?](../topics/08-clean-core.md#core-09-how-does-the-choice-of-public-edition-private-edition-or-on-premise-affect-extensibility) | Core |
+| [CORE-10 - How do you choose between key-user, on-stack developer and side-by-side extensibility?](../topics/08-clean-core.md#core-10-how-do-you-choose-between-key-user-on-stack-developer-and-side-by-side-extensibility) | Applied |
 | [CORE-15 - What if no released API covers the business requirement?](../topics/08-clean-core.md#core-15-what-if-no-released-api-covers-the-business-requirement) | Applied |
 | [CORE-11 - Why is side-by-side not automatically Clean Core?](../topics/08-clean-core.md#core-11-why-is-side-by-side-not-automatically-clean-core) | Applied |
 | [GOV-05 - A Level B solution works in Private Edition. Can the same approval justify deploying it in Public Edition?](../topics/20-clean-core-senior.md#gov-05-a-level-b-solution-works-in-private-edition-can-the-same-approval-justify-deploying-it-in-public-edition) | Applied |
@@ -208,7 +208,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## CDS modeling & security
 
-30 questions. Build correct identities, relationships and query semantics while protecting every consumption path.
+30 questions. View entities, associations, DCL and analytics
 
 ### Entities, keys & relationships
 
@@ -216,9 +216,9 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | --- | --- |
 | [CDS-01 - What does ABAP CDS add to a SQL query?](../topics/04-cds-data-modeling.md#cds-01-what-does-abap-cds-add-to-a-sql-query) | Core |
 | [CDS-02 - What is the difference between a classic CDS view and a CDS view entity?](../topics/04-cds-data-modeling.md#cds-02-what-is-the-difference-between-a-classic-cds-view-and-a-cds-view-entity) | Core |
-| [CDS-03 - Association or join and how do you select cardinality?](../topics/04-cds-data-modeling.md#cds-03-association-or-join-and-how-do-you-select-cardinality) | Applied |
-| [CDS-04 - Association versus composition in RAP?](../topics/04-cds-data-modeling.md#cds-04-association-versus-composition-in-rap) | Core |
-| [CDS-05 - What do interface composite consumption and projection mean?](../topics/04-cds-data-modeling.md#cds-05-what-do-interface-composite-consumption-and-projection-mean) | Core |
+| [CDS-03 - When would you use an association or a join, and how do you choose cardinality?](../topics/04-cds-data-modeling.md#cds-03-when-would-you-use-an-association-or-a-join-and-how-do-you-choose-cardinality) | Applied |
+| [CDS-04 - How does a composition differ from an association in RAP?](../topics/04-cds-data-modeling.md#cds-04-how-does-a-composition-differ-from-an-association-in-rap) | Core |
+| [CDS-05 - What do interface, composite, consumption and projection mean in CDS?](../topics/04-cds-data-modeling.md#cds-05-what-do-interface-composite-consumption-and-projection-mean-in-cds) | Core |
 | [CDS-11 - How do CDS keys and database keys relate?](../topics/04-cds-data-modeling.md#cds-11-how-do-cds-keys-and-database-keys-relate) | Applied |
 | [MODEL-06 - Adding a language-dependent text association doubles order totals. Would DISTINCT be a good fix?](../topics/18-cds-security-senior.md#model-06-adding-a-language-dependent-text-association-doubles-order-totals-would-distinct-be-a-good-fix) | Applied |
 | [MODEL-10 - Two rows in a service share the declared CDS key after a join. Why is this more than a display issue?](../topics/18-cds-security-senior.md#model-10-two-rows-in-a-service-share-the-declared-cds-key-after-a-join-why-is-this-more-than-a-display-issue) | Applied |
@@ -228,7 +228,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | Question | Level |
 | --- | --- |
 | [CDS-08 - Where do UI annotations and value helps belong?](../topics/04-cds-data-modeling.md#cds-08-where-do-ui-annotations-and-value-helps-belong) | Applied |
-| [CDS-12 - Is a maintenance view a RAP view and how are defaults supplied?](../topics/04-cds-data-modeling.md#cds-12-is-a-maintenance-view-a-rap-view-and-how-are-defaults-supplied) | Applied |
+| [CDS-12 - Is a maintenance view a RAP view? How are default values supplied?](../topics/04-cds-data-modeling.md#cds-12-is-a-maintenance-view-a-rap-view-how-are-default-values-supplied) | Applied |
 | [MODEL-08 - A transactional projection needs a calculated field that its provider contract does not permit. How do you redesign it?](../topics/18-cds-security-senior.md#model-08-a-transactional-projection-needs-a-calculated-field-that-its-provider-contract-does-not-permit-how-do-you-redesign-it) | Advanced |
 | [MODEL-17 - A released entity gains a new field that is expensive and sensitive. Is an additive change automatically safe?](../topics/18-cds-security-senior.md#model-17-a-released-entity-gains-a-new-field-that-is-expensive-and-sensitive-is-an-additive-change-automatically-safe) | Advanced |
 
@@ -265,9 +265,43 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [MODEL-07 - A CDS report sums 100 EUR and 100 USD into 200. What should the model and service do?](../topics/18-cds-security-senior.md#model-07-a-cds-report-sums-100-eur-and-100-usd-into-200-what-should-the-model-and-service-do) | Applied |
 | [MODEL-18 - An analytical requirement is added to a transactional BO. Would you put every aggregate into its projection?](../topics/18-cds-security-senior.md#model-18-an-analytical-requirement-is-added-to-a-transactional-bo-would-you-put-every-aggregate-into-its-projection) | Advanced |
 
+## SAP Fiori & SAPUI5
+
+10 questions. Fiori elements, launchpad, annotations and data binding
+
+### Page design and annotations
+
+| Question | Level |
+| --- | --- |
+| [FIORI-01 - How do SAP Fiori, SAPUI5 and SAP Fiori elements fit together?](../topics/26-fiori-ui5.md#fiori-01-how-do-sap-fiori-sapui5-and-sap-fiori-elements-fit-together) | Core |
+| [FIORI-03 - How do a List Report and an Object Page use CDS UI annotations?](../topics/26-fiori-ui5.md#fiori-03-how-do-a-list-report-and-an-object-page-use-cds-ui-annotations) | Core |
+| [FIORI-02 - When would you choose SAP Fiori elements over freestyle SAPUI5?](../topics/26-fiori-ui5.md#fiori-02-when-would-you-choose-sap-fiori-elements-over-freestyle-sapui5) | Applied |
+
+### Launchpad and navigation
+
+| Question | Level |
+| --- | --- |
+| [FIORI-04 - How do catalogs, roles, spaces and pages work in SAP Fiori launchpad?](../topics/26-fiori-ui5.md#fiori-04-how-do-catalogs-roles-spaces-and-pages-work-in-sap-fiori-launchpad) | Core |
+| [FIORI-05 - How does intent-based navigation in SAP Fiori resolve an app?](../topics/26-fiori-ui5.md#fiori-05-how-does-intent-based-navigation-in-sap-fiori-resolve-an-app) | Applied |
+
+### Value help and side effects
+
+| Question | Level |
+| --- | --- |
+| [FIORI-06 - How do you filter a value help by another field in SAP Fiori elements?](../topics/26-fiori-ui5.md#fiori-06-how-do-you-filter-a-value-help-by-another-field-in-sap-fiori-elements) | Applied |
+| [FIORI-07 - A total is correct after reopening. Why is it stale in SAP Fiori elements?](../topics/26-fiori-ui5.md#fiori-07-a-total-is-correct-after-reopening-why-is-it-stale-in-sap-fiori-elements) | Applied |
+
+### SAPUI5 models, binding and saving
+
+| Question | Level |
+| --- | --- |
+| [FIORI-08 - How do MVC and manifest.json divide responsibilities in SAPUI5?](../topics/26-fiori-ui5.md#fiori-08-how-do-mvc-and-manifestjson-divide-responsibilities-in-sapui5) | Core |
+| [FIORI-09 - How do JSONModel, ODataModel and data binding work together in SAPUI5?](../topics/26-fiori-ui5.md#fiori-09-how-do-jsonmodel-odatamodel-and-data-binding-work-together-in-sapui5) | Applied |
+| [FIORI-10 - Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?](../topics/26-fiori-ui5.md#fiori-10-does-a-resolved-submitbatch-promise-in-sapui5-odata-v4-mean-save-succeeded) | Advanced |
+
 ## ABAP, OO & patterns
 
-72 questions. Predict language behavior and design clear contracts, lifetimes and replaceable collaborators.
+72 questions. Internal tables, classes, exceptions and design patterns
 
 ### Language & values
 
@@ -363,7 +397,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## SQL & HANA performance
 
-20 questions. Preserve result semantics, select a database implementation and measure actual cost.
+20 questions. Joins, indexes, buffering, AMDP and tracing
 
 ### Selection, joins & result semantics
 
@@ -402,7 +436,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## Protocols & integration
 
-60 questions. Connect systems with explicit payload, security, transaction and recovery contracts.
+61 questions. HTTP, OData, RFC, BTP, IDoc and AIF
 
 ### HTTP, REST & formats
 
@@ -423,20 +457,21 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [HTTP-13 - How do you send a GET request with released ABAP HTTP APIs?](../topics/13-http-rest-formats.md#http-13-how-do-you-send-a-get-request-with-released-abap-http-apis) | Applied |
 | [HTTP-14 - How do you change remote data safely with PATCH or POST from ABAP?](../topics/13-http-rest-formats.md#http-14-how-do-you-change-remote-data-safely-with-patch-or-post-from-abap) | Advanced |
 
-### OData & Fiori
+### OData & SAP Gateway
 
 | Question | Level |
 | --- | --- |
 | [ODATA-01 - OData V2 vs V4: what really changes, and what are the benefits of each?](../topics/07-odata-fiori.md#odata-01-odata-v2-vs-v4-what-really-changes-and-what-are-the-benefits-of-each) | Core |
 | [ODATA-02 - What does $metadata describe?](../topics/07-odata-fiori.md#odata-02-what-does-metadata-describe) | Core |
-| [ODATA-03 - What are the main query options?](../topics/07-odata-fiori.md#odata-03-what-are-the-main-query-options) | Core |
+| [ODATA-03 - Which OData query options control fields, rows, order and related data?](../topics/07-odata-fiori.md#odata-03-which-odata-query-options-control-fields-rows-order-and-related-data) | Core |
 | [ODATA-05 - What is the difference between actions and functions?](../topics/07-odata-fiori.md#odata-05-what-is-the-difference-between-actions-and-functions) | Core |
 | [ODATA-06 - How do ETags prevent lost updates?](../topics/07-odata-fiori.md#odata-06-how-do-etags-prevent-lost-updates) | Applied |
 | [ODATA-08 - What are MPC_EXT and DPC_EXT in classic Gateway?](../topics/07-odata-fiori.md#odata-08-what-are-mpc_ext-and-dpc_ext-in-classic-gateway) | Core |
-| [ODATA-09 - How do authentication authorization and CSRF differ?](../topics/07-odata-fiori.md#odata-09-how-do-authentication-authorization-and-csrf-differ) | Core |
+| [ODATA-09 - How do authentication, authorization and CSRF protection differ?](../topics/07-odata-fiori.md#odata-09-how-do-authentication-authorization-and-csrf-protection-differ) | Core |
+| [ODATA-13 - How do OData and RFC differ, and when would you choose each?](../topics/07-odata-fiori.md#odata-13-how-do-odata-and-rfc-differ-and-when-would-you-choose-each) | Core |
 | [ODATA-04 - How do paging and total count work in V2 and V4?](../topics/07-odata-fiori.md#odata-04-how-do-paging-and-total-count-work-in-v2-and-v4) | Applied |
 | [ODATA-07 - Is a batch request one database transaction?](../topics/07-odata-fiori.md#odata-07-is-a-batch-request-one-database-transaction) | Applied |
-| [ODATA-10 - How do you design dates media and errors?](../topics/07-odata-fiori.md#odata-10-how-do-you-design-dates-media-and-errors) | Applied |
+| [ODATA-10 - How do you model dates, files and errors in OData?](../topics/07-odata-fiori.md#odata-10-how-do-you-model-dates-files-and-errors-in-odata) | Applied |
 | [ODATA-11 - How do you troubleshoot a slow or failing Fiori request?](../topics/07-odata-fiori.md#odata-11-how-do-you-troubleshoot-a-slow-or-failing-fiori-request) | Applied |
 | [ODATA-12 - How do you evolve an existing API safely?](../topics/07-odata-fiori.md#odata-12-how-do-you-evolve-an-existing-api-safely) | Advanced |
 
@@ -479,19 +514,19 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | Question | Level |
 | --- | --- |
 | [BTP-01 - What is BTP and how is ABAP Cloud different?](../topics/09-btp-integration.md#btp-01-what-is-btp-and-how-is-abap-cloud-different) | Core |
-| [BTP-02 - How do global accounts subaccounts entitlements and spaces relate?](../topics/09-btp-integration.md#btp-02-how-do-global-accounts-subaccounts-entitlements-and-spaces-relate) | Core |
-| [BTP-03 - What is the difference between IaaS PaaS and SaaS?](../topics/09-btp-integration.md#btp-03-what-is-the-difference-between-iaas-paas-and-saas) | Core |
-| [BTP-04 - What are a service instance binding and service key?](../topics/09-btp-integration.md#btp-04-what-are-a-service-instance-binding-and-service-key) | Core |
+| [BTP-02 - How do global accounts, subaccounts, entitlements and spaces relate?](../topics/09-btp-integration.md#btp-02-how-do-global-accounts-subaccounts-entitlements-and-spaces-relate) | Core |
+| [BTP-03 - What is the difference between IaaS, PaaS and SaaS?](../topics/09-btp-integration.md#btp-03-what-is-the-difference-between-iaas-paas-and-saas) | Core |
+| [BTP-04 - How do a service instance, a binding and a service key differ?](../topics/09-btp-integration.md#btp-04-how-do-a-service-instance-a-binding-and-a-service-key-differ) | Core |
 | [BTP-06 - What do destinations and Cloud Connector solve?](../topics/09-btp-integration.md#btp-06-what-do-destinations-and-cloud-connector-solve) | Applied |
 | [BTP-09 - Which tools matter to an ABAP developer on BTP?](../topics/09-btp-integration.md#btp-09-which-tools-matter-to-an-abap-developer-on-btp) | Core |
-| [BTP-05 - What do containers buildpacks droplets and routes do?](../topics/09-btp-integration.md#btp-05-what-do-containers-buildpacks-droplets-and-routes-do) | Core |
+| [BTP-05 - What do containers, buildpacks, droplets and routes do in Cloud Foundry?](../topics/09-btp-integration.md#btp-05-what-do-containers-buildpacks-droplets-and-routes-do-in-cloud-foundry) | Core |
 | [BTP-07 - How do remote transactions differ from local RAP transactions?](../topics/09-btp-integration.md#btp-07-how-do-remote-transactions-differ-from-local-rap-transactions) | Applied |
 | [BTP-08 - What makes event-driven integration reliable?](../topics/09-btp-integration.md#btp-08-what-makes-event-driven-integration-reliable) | Advanced |
 | [BTP-10 - How would you secure and operate a side-by-side extension?](../topics/09-btp-integration.md#btp-10-how-would-you-secure-and-operate-a-side-by-side-extension) | Advanced |
 
 ## Testing, delivery & operations
 
-32 questions. Turn design claims into test evidence, traceable delivery and recoverable production behavior.
+32 questions. ABAP Unit, test doubles, transports and diagnostics
 
 ### Test design & doubles
 
@@ -547,7 +582,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 
 ## Enhancements & workflow
 
-15 questions. Scope classic deliverables and connect extension mechanisms, migration and approval processing.
+15 questions. BAdIs, user exits, forms and approvals
 
 ### Scoping, interfaces & migration
 
@@ -579,9 +614,45 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [RICEFW-13 - How would you diagnose a workflow that did not start or is stuck?](../topics/10-ricefw-workflow.md#ricefw-13-how-would-you-diagnose-a-workflow-that-did-not-start-or-is-stuck) | Applied |
 | [RICEFW-14 - How would you test a workflow or enhancement end to end?](../topics/10-ricefw-workflow.md#ricefw-14-how-would-you-test-a-workflow-or-enhancement-end-to-end) | Advanced |
 
+## SAP architect interviews
+
+12 questions. Design decisions, integration, S/4HANA migration and recovery
+
+### Design decisions and trade-offs
+
+| Question | Level |
+| --- | --- |
+| [ARCH-01 - A business sponsor asks for a “fast and reliable” order app. What do you agree on before designing it?](../topics/27-sap-architecture.md#arch-01-a-business-sponsor-asks-for-a-fast-and-reliable-order-app-what-do-you-agree-on-before-designing-it) | Applied |
+| [ARCH-02 - Where should a rule live if it must reject an invalid S/4HANA order from every channel?](../topics/27-sap-architecture.md#arch-02-where-should-a-rule-live-if-it-must-reject-an-invalid-s4hana-order-from-every-channel) | Advanced |
+| [ARCH-03 - Two teams prefer different platforms for a new extension. How do you make a reviewable architecture decision?](../topics/27-sap-architecture.md#arch-03-two-teams-prefer-different-platforms-for-a-new-extension-how-do-you-make-a-reviewable-architecture-decision) | Applied |
+
+### Data ownership and integration
+
+| Question | Level |
+| --- | --- |
+| [ARCH-04 - CRM and S/4HANA both update a customer’s address. How do you prevent conflicting master data?](../topics/27-sap-architecture.md#arch-04-crm-and-s4hana-both-update-a-customers-address-how-do-you-prevent-conflicting-master-data) | Applied |
+| [ARCH-05 - Should the same OData service feed a Fiori screen and a nightly export of five million rows?](../topics/27-sap-architecture.md#arch-05-should-the-same-odata-service-feed-a-fiori-screen-and-a-nightly-export-of-five-million-rows) | Advanced |
+| [ARCH-06 - The order commits, then the service crashes before publishing its event. How do you close this gap?](../topics/27-sap-architecture.md#arch-06-the-order-commits-then-the-service-crashes-before-publishing-its-event-how-do-you-close-this-gap) | Advanced |
+
+### Identity, resilience and monitoring
+
+| Question | Level |
+| --- | --- |
+| [ARCH-07 - S/4HANA logs every approval under the same technical account. How can you prove who approved each order?](../topics/27-sap-architecture.md#arch-07-s4hana-logs-every-approval-under-the-same-technical-account-how-can-you-prove-who-approved-each-order) | Advanced |
+| [ARCH-08 - A tax service sometimes takes 30 seconds. How do you keep a two-second order preview responsive?](../topics/27-sap-architecture.md#arch-08-a-tax-service-sometimes-takes-30-seconds-how-do-you-keep-a-two-second-order-preview-responsive) | Advanced |
+| [ARCH-09 - All technical monitors are green, but some orders never reach the warehouse. What should you monitor?](../topics/27-sap-architecture.md#arch-09-all-technical-monitors-are-green-but-some-orders-never-reach-the-warehouse-what-should-you-monitor) | Applied |
+
+### Migration, cutover and recovery
+
+| Question | Level |
+| --- | --- |
+| [ARCH-10 - How would you choose between system conversion, a new S/4HANA implementation and selective data transition?](../topics/27-sap-architecture.md#arch-10-how-would-you-choose-between-system-conversion-a-new-s4hana-implementation-and-selective-data-transition) | Advanced |
+| [ARCH-11 - A dress rehearsal takes three hours, but go-live allows two. What must change before cutover?](../topics/27-sap-architecture.md#arch-11-a-dress-rehearsal-takes-three-hours-but-go-live-allows-two-what-must-change-before-cutover) | Advanced |
+| [ARCH-12 - A portal has a 60-minute RTO and a 5-minute RPO. What would prove that the SAP process can recover?](../topics/27-sap-architecture.md#arch-12-a-portal-has-a-60-minute-rto-and-a-5-minute-rpo-what-would-prove-that-the-sap-process-can-recover) | Advanced |
+
 ## Interview stories & judgment
 
-7 questions. Explain your own work, defend decisions and identify the evidence or context still missing.
+7 questions. Project examples, estimates and design decisions
 
 ### Project stories & results
 

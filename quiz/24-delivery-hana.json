@@ -2,27 +2,27 @@
   {
     "id": "QUIZ-SQLX-01",
     "questionId": "SQLX-01",
-    "prompt": "A CDS table-function implementation writes a helper table and joins client-dependent sources without demonstrated isolation. What is the correct review response?",
+    "prompt": "A proposed CDS table function writes to a persistent helper table and joins client-dependent sources. Client isolation is unverified. What should the reviewer request?",
     "options": [
       {
         "id": "a",
-        "text": "Approve it because an outer #CHECK annotation protects every SQLScript statement.",
-        "explanation": "An outer annotation does not prove that every SQLScript read keeps clients separate or enforces the user's business permissions."
+        "text": "Keep the SQLScript and set #CHECK on the outer CDS entity.",
+        "explanation": "An outer annotation cannot make the write valid or prevent a join from mixing clients. Check the actual DCL rules and read path."
       },
       {
         "id": "b",
-        "text": "Remove the write and verify client safety, authorization and target support separately.",
-        "explanation": "This CDS table-function implementation must be read-only. Keeping clients separate is necessary, but users still need the correct business authorization."
+        "text": "Remove the write and verify client isolation, permissions and release support.",
+        "explanation": "A CDS table function must be read-only. Client isolation and the user's access to particular records are separate checks."
       },
       {
         "id": "c",
-        "text": "Keep the write if the helper table is hidden from the CDS result.",
-        "explanation": "The write is still a write even if the helper table is absent from the returned data. It violates this table-function restriction."
+        "text": "Keep the write but omit the helper table from the returned columns.",
+        "explanation": "The read-only restriction applies to the implementation. Hiding fields in the result cannot permit a database write."
       },
       {
         "id": "d",
-        "text": "Reject every AMDP implementation because database pushdown is forbidden in ABAP.",
-        "explanation": "AMDP is supported in suitable environments. Check the specific function rules, release and allowed dependencies instead of rejecting the whole technology."
+        "text": "Reject AMDP because ABAP cannot run calculations in the database.",
+        "explanation": "Supported systems can execute AMDP on HANA. Check the rules for this method, its sources and the target release."
       }
     ],
     "correctOption": "b"
@@ -30,27 +30,27 @@
   {
     "id": "QUIZ-SQLX-02",
     "questionId": "SQLX-02",
-    "prompt": "Two order items total 100 EUR, but joining each to two texts yields 200 EUR. A proposed AMDP runs faster. What should happen first?",
+    "prompt": "Two order items total 100 EUR. Each matches two text rows, so a join produces 200 EUR. A proposed AMDP runs faster. What should you do first?",
     "options": [
       {
         "id": "a",
-        "text": "Accept the AMDP because lower runtime outweighs a duplicated result.",
-        "explanation": "Returning a wrong business total faster does not make the implementation acceptable."
+        "text": "Choose AMDP based on elapsed time and review the total later.",
+        "explanation": "Runtime comparisons are meaningful only after both versions produce the required totals."
       },
       {
         "id": "b",
-        "text": "Divide every aggregate by two before comparing the implementations.",
-        "explanation": "Another order may have one text or three texts. Dividing by today's duplicate count would produce wrong totals for those records."
+        "text": "Divide every total by the number of texts in this sample.",
+        "explanation": "The next item may have one text or three. A fixed divisor would give the wrong amount again."
       },
       {
         "id": "c",
-        "text": "Fix the join and prove the totals are correct before comparing speed.",
-        "explanation": "Fix the join so each amount is counted as intended, then prove the alternatives return the right totals before comparing speed."
+        "text": "Fix the join and verify item totals before comparing performance.",
+        "explanation": "Ensure each amount contributes once. Test missing and repeated texts, then compare timings on equivalent results."
       },
       {
         "id": "d",
-        "text": "Move the duplicate aggregate into ABAP so HANA no longer controls it.",
-        "explanation": "The same wrong join can produce the same wrong total in ABAP. Moving the calculation does not repair its logic."
+        "text": "Use SUM( DISTINCT amount ) to remove repeated amounts.",
+        "explanation": "Two different items could each cost 50 EUR. DISTINCT would count 50 only once and understate the total."
       }
     ],
     "correctOption": "c"
@@ -58,27 +58,27 @@
   {
     "id": "QUIZ-DELIV-01",
     "questionId": "DELIV-01",
-    "prompt": "Local lint passes and abapGit pushes the source revision. What additional evidence supports a claim that the feature reached the intended runtime?",
+    "prompt": "Local lint checks passed and abapGit pushed the revision to Git. What evidence shows that this revision runs in the intended system?",
     "options": [
       {
         "id": "a",
-        "text": "A green Git push with the same repository name as production.",
-        "explanation": "A successful push only shows that source reached Git. It does not show that the target imported, activated or ran it."
+        "text": "A successful push to the designated release branch.",
+        "explanation": "The push proves the source reached Git. It says nothing about import or activation in the target system."
       },
       {
         "id": "b",
-        "text": "An abapGit export proves that all target object types are supported.",
-        "explanation": "Exporting an object does not prove the target release can import and activate that object type."
+        "text": "A complete abapGit export from the development system.",
+        "explanation": "An export cannot show whether the target release supports and activates each object."
       },
       {
         "id": "c",
-        "text": "A local mock test proves that target authorization and service access work.",
-        "explanation": "A mock does not use the real target's users, roles or communication settings, so it cannot prove those work."
+        "text": "A local test with simulated users and service responses.",
+        "explanation": "Simulated calls do not exercise the target system's roles, endpoints or communication settings."
       },
       {
         "id": "d",
-        "text": "Delivery and import records, target checks and a real service test.",
-        "explanation": "Import identifiers and target results link the source revision to the deployed system. A real service check then verifies that the configured consumer can use it."
+        "text": "Linked delivery and import logs, target checks and a live service call.",
+        "explanation": "Link the Git revision to the imported version. Verify activation, run target tests and call the service with the intended user permissions."
       }
     ],
     "correctOption": "d"

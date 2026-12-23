@@ -1,6 +1,6 @@
 # ABAP foundations
 
-Practice explaining data structures and transactional correctness before discussing frameworks. These answers distinguish internal memory, database persistence, and application locks. Classic update-task examples apply to supported Standard ABAP environments; ABAP Cloud and RAP impose additional API and transaction restrictions.
+Explain what changes in program memory, what reaches the database and what an application lock protects. The classic update-task examples apply to Standard ABAP where supported. Check the additional API and transaction rules for RAP and ABAP Cloud.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Practice explaining data structures and transactional correctness before discuss
 
 **Level:** Core
 
-**Short answer:** I choose the table by how I will read it. A standard table is useful for processing rows in sequence or by position. A sorted table keeps rows in key order and helps with key ranges. A hashed table is useful for finding one row by its complete unique key. I also consider how often rows change and how much memory the table needs.
+**Short answer:** I choose by how I read the rows. STANDARD works well for sequential or positional access. SORTED keeps rows in key order for ranges or groups. HASHED gives fast access to one row by its complete unique key.
 
-**Reasoning and example:** Imagine importing orders from a file. If I must report errors in file order, I can keep the rows in a standard table. If I repeatedly find one order by its unique ID, a hashed lookup table can avoid searching every row. If I process all orders for one customer together, a sorted key starting with customer is useful.
+**Reasoning and example:** I import orders into a standard table so I can report errors in file order. For frequent lookups by order ID, I can add a hashed key. For all orders of one customer, I use a sorted key that starts with customer ID.
 
-The important question is which lookup the program actually performs. Searching a hashed table by a different field does not receive the same benefit as using its complete hash key. I test realistic volumes and include the cost of inserting and changing rows, not only reading them.
+I measure reads and updates together. Extra keys need memory and take time to maintain as rows change.
 
-**Avoid this mistake:** A hashed primary key is unique; that does not mean every field value must be unique or that arbitrary partial-key searches are constant time.
+**Avoid this mistake:** A hash lookup needs every key field. If the key is customer and order ID, customer alone can still require a scan.
 
 **Read and verify this answer:**
 
@@ -37,15 +37,15 @@ A free-key linear search, an ordered lookup, and a complete hashed-key lookup fi
 
 **Level:** Core
 
-**Short answer:** The primary key is the main key in the table definition. A secondary key gives another way to find or order its rows. A default key is chosen from the row type, so it may leave out fields I need. An empty key says that I do not need a primary field-based key for this standard table. Secondary keys cost memory and extra work when data changes.
+**Short answer:** Every internal table has a primary key. Secondary keys add other ways to access the rows. DEFAULT KEY derives its fields from the row type. EMPTY KEY gives a standard table a primary key with no fields.
 
-**Reasoning and example:** An import table may need to keep file order while also supporting repeated lookups by customer. I can use a standard table with an empty primary key and a sorted secondary key for customer. The rows still have positions in the standard table; an empty key does not remove that index.
+**Reasoning and example:** An import must keep file order and support frequent searches by customer. I use a standard table with EMPTY KEY and explicitly select a sorted secondary key for customer lookups. Maintaining that extra key costs memory and time.
 
-When reading by customer, I select the intended secondary key explicitly where required. I check whether faster reads justify maintaining another key during imports and changes. This key belongs to the internal table in ABAP memory. It does not create a database index or make a database query faster.
+With a flat structure, DEFAULT KEY includes character-like and byte-like fields. A numeric customer number of type i would be left out. I spell out the fields when the business rule depends on them.
 
-DELETE ADJACENT DUPLICATES removes only neighboring matches. First SORT by the intended duplicate criteria and any rule for which row to retain, then specify those criteria explicitly with COMPARING. For example, sorting by customer and changed_at descending before COMPARING customer keeps the newest row per customer, provided ties have a defined rule. This deliberately changes the original order.
+DELETE ADJACENT DUPLICATES removes neighboring matches. To keep the latest row per customer, sort a copy by customer, then by changed_at descending and a tie-breaker. Use COMPARING customer to state what makes two rows duplicates.
 
-**Avoid this mistake:** An internal table key is not a database index, and an empty key does not remove the standard table's index.
+**Avoid this mistake:** EMPTY KEY keeps the standard table's row index. Internal table keys apply in ABAP memory and have no effect on database indexes.
 
 **Read and verify this answer:**
 
@@ -68,13 +68,13 @@ A free-key linear search, an ordered lookup, and a complete hashed-key lookup fi
 
 **Level:** Core
 
-**Short answer:** BINARY SEARCH works only when a standard table is sorted in ascending order that matches the search fields. Otherwise it can miss an existing row. A normal table expression raises CX_SY_ITAB_LINE_NOT_FOUND when no row matches. I decide whether a missing row is expected and handle it accordingly. For an existence check only, I can use line_exists.
+**Short answer:** For BINARY SEARCH on a standard table, sort ascending by the search fields in the same order. A table expression used to read a value raises CX_SY_ITAB_LINE_NOT_FOUND if the row is missing. For a simple existence check, use line_exists.
 
-**Reasoning and example:** Suppose I sort orders by customer and order ID. A binary search must use fields in an order compatible with that sort. Sorting by order ID alone and then searching by customer is not safe. A sorted table can make the intended order harder to break accidentally.
+**Reasoning and example:** Orders are sorted by customer, then order ID. I can search by customer or by both fields in that order. Searching by order ID alone can miss an existing row. A sorted key can maintain the order for me.
 
-For an optional description, VALUE with OPTIONAL can return an initial value when the row is missing. For a required order, that would hide an error, so I report the missing order instead. When I need the row itself, I normally do one lookup and handle its outcome rather than check existence and repeat the same lookup. line_exists does not set sy-subrc or sy-tabix. Use its boolean result directly; do not inspect those system fields as if READ TABLE had run.
+VALUE with OPTIONAL gives an initial value for a missing optional description. If the order itself is required, I read it once and handle a missing row explicitly. line_exists returns a truth value and leaves sy-subrc and sy-tabix unchanged.
 
-**Avoid this mistake:** Adding BINARY SEARCH to an unsorted table can return incorrect results; modern table-expression syntax does not automatically optimize an unsuitable key.
+**Avoid this mistake:** A table expression can still scan every row if the lookup misses the useful key.
 
 **Read and verify this answer:**
 
@@ -97,13 +97,13 @@ A free-key linear search, an ordered lookup, and a complete hashed-key lookup fi
 
 **Level:** Core
 
-**Short answer:** INTO copies a table row into a work area. Changing that work area alone does not change the table row. ASSIGNING gives a field symbol that points at the row, so changes go straight to it. A data reference stores a reference to a data object that I access explicitly. I check that a field symbol is assigned or a reference is bound before using it.
+**Short answer:** INTO copies a row into a work area. ASSIGNING lets a field symbol access that row directly. A data reference is a value I can store or pass on, then dereference to reach the original data.
 
-**Reasoning and example:** To mark imported orders as checked, I can loop over lt_orders ASSIGNING <ls_order> and change a non-key status field. The change is immediately visible in the internal table. With INTO ls_order, I only change the work area and need a separate table update if that is intended.
+**Reasoning and example:** In LOOP AT lt_orders ASSIGNING <ls_order>, changing a non-key status field updates the row immediately. With INTO ls_order, the same assignment changes the copy. I need a separate operation to write that value back.
 
-I choose the form that makes ownership clear. Copying a row is useful when I need to calculate without changing it yet. Direct access is useful for deliberate updates. I must still respect key restrictions: changing a protected key field through a field symbol can cause an error rather than safely reorganize the table.
+If access can fail, I check the result of the assignment or read immediately. IS ASSIGNED tells me whether a field symbol has a target. IS BOUND tells me whether a reference points to a valid object.
 
-**Avoid this mistake:** Do not change protected table-key components through an alias; key restrictions depend on table category and the access in progress.
+**Avoid this mistake:** A field symbol or reference may point directly into the table. Check which key fields are protected for the table type and the current operation.
 
 **Read and verify this answer:**
 
@@ -114,13 +114,13 @@ I choose the form that makes ownership clear. Copying a row is useful when I nee
 
 **Level:** Core
 
-**Short answer:** A domain describes technical properties, such as a value type and length. A data element gives a field its business meaning and labels. A structure groups fields into one row. A table type describes an internal table, including its row type and keys. None of these definitions alone creates stored database records.
+**Short answer:** A domain defines technical properties such as type and length. A data element gives a field its meaning and labels. A structure groups fields into a row. A table type specifies the row type, table category and keys of an internal table.
 
-**Reasoning and example:** Suppose buyer ID and supplier ID both use the same character length. They may share a domain but use different data elements so the screen labels and documentation explain the correct meaning. A request structure can then combine an ID, amount and currency. A table type describes a list of those request rows.
+**Reasoning and example:** Buyer ID and supplier ID may use the same domain but different data elements to give each field the right label. A request structure groups the buyer ID, amount and currency. A table type describes a list of these requests.
 
-Creating a variable with that table type gives the program an internal table in memory. Saving rows requires a separate persistence operation against an appropriate database object or business API. Also, domain fixed values describe allowed values in certain contexts; the application must still validate rules that are not automatically enforced by its input path.
+A variable of that table type holds rows in memory. Saving them requires a separate database operation or a suitable business API.
 
-**Avoid this mistake:** A DDIC structure is not a database table, and domain fixed values are not a universal substitute for application validation.
+**Avoid this mistake:** Check how data enters the application. Some input paths bypass the fixed values defined in the domain.
 
 **Read and verify this answer:**
 
@@ -143,13 +143,11 @@ A ten-character domain acts like a technical mold; data elements give two fields
 
 **Level:** Core
 
-**Short answer:** A check table contains the values that a field is meant to refer to. A DDIC foreign key describes that relationship and supports applicable input checks. I do not assume it is a database constraint that protects every write. A domain value table is only a proposal when defining the relationship. Setting a value table alone does not complete the check.
+**Short answer:** A DDIC foreign key links fields to a check table that contains valid values. Classic screens can use that link to check input. A domain's value table is a suggested check table when you define the foreign key.
 
-**Reasoning and example:** A country field may refer to a country customizing table. Defining the foreign key tells Dictionary-based tools how the fields belong together and can support input validation. That helps a user choose a valid country in supported screens, but a different program can still write invalid data if it bypasses the required application checks.
+**Reasoning and example:** An order screen checks country codes against the country table. A program that imports orders can bypass that screen, so I test what happens if its input contains an unknown country. The import needs its own check if the write API does not enforce the rule.
 
-I therefore inspect the actual write path before relying on the relationship. A service should reject an unknown country according to its business rules. I also keep the terms separate: the foreign key describes a relationship; a database index helps find rows. One does not automatically provide the function of the other.
-
-**Avoid this mistake:** Foreign key does not mean secondary key or secondary index, and a value table alone does not guarantee valid database content.
+**Avoid this mistake:** A DDIC foreign key alone cannot guarantee valid data for every database write. A secondary index serves a different purpose and speeds up certain searches.
 
 **Read and verify this answer:**
 
@@ -172,13 +170,13 @@ A ten-character domain acts like a technical mold; data elements give two fields
 
 **Level:** Advanced
 
-**Short answer:** A database LUW is one database transaction, ending with commit or rollback. An SAP LUW is the whole business change that the application treats as one unit. In classic dialog processing, it can span several database LUWs. SAP locks and the save process help keep that business change consistent. The application or framework that owns the transaction decides when to save.
+**Short answer:** A database LUW is one database transaction ending in commit or rollback. An SAP LUW groups the changes that must succeed or fail together. In classic dialog processing it can span several database LUWs.
 
-**Reasoning and example:** A user opens an order, changes several fields and then presses Save. Classic dialog steps can cause database transaction boundaries before that final business decision. The application cannot simply keep ordinary database locks open while the user thinks. It uses the appropriate SAP enqueue lock and save mechanism to protect the business operation.
+**Reasoning and example:** A user edits an order across several screens before choosing Save. Database transactions can end between screens. An SAP enqueue lock can protect the order throughout the edit while the application defers the business changes until save.
 
-This is why a helper method must not commit just because its own work is finished. The larger operation may still fail. In RAP, the framework controls the transaction and save sequence, so classic COMMIT WORK patterns cannot simply be inserted into behavior methods. I first identify who owns the complete save.
+The transaction owner decides when to commit. A helper might finish successfully while a later step still fails. In RAP the framework controls the save sequence, so behavior methods must leave the commit to it.
 
-**Avoid this mistake:** A database commit caused by a work-process boundary is not permission to split a business operation into independently committed fragments.
+**Avoid this mistake:** A later rollback cannot undo changes already committed in an earlier database LUW.
 
 **Read and verify this answer:**
 
@@ -201,11 +199,11 @@ Several database transactions can serve a single classic SAP business transactio
 
 **Level:** Advanced
 
-**Short answer:** The caller responsible for the complete business operation should commit. A helper must not save half the work unexpectedly. In classic update processing, COMMIT WORK AND WAIT waits for high-priority updates: sy-subrc is 0 for success and 4 for failure. Without AND WAIT, sy-subrc is 0 without confirming the asynchronous update result. Neither form waits for every external follow-up.
+**Short answer:** The owner of the business transaction decides when to commit. In classic update processing, COMMIT WORK AND WAIT waits for high-priority (V1) updates. Check sy-subrc immediately. A value of 0 means success and 4 means failure.
 
-**Reasoning and example:** Imagine a process that creates a document and then adds required accounting data. If the document helper commits immediately, a later accounting error can leave an incomplete business result. The helper should follow the agreed transaction rules and let the owner decide when the complete operation is ready to save.
+**Reasoning and example:** A helper creates a document, then another step adds required accounting data. If the helper commits and the second step fails, the document may remain incomplete. Both steps should follow the same transaction rules.
 
-AND WAIT is useful for checking the relevant classic update result, but it does not prove that an email, background job or remote system has finished. In a RAP behavior implementation, I do not add COMMIT WORK or BAPI_TRANSACTION_COMMIT. I check both RAP restrictions and any legacy API, because an internal commit hidden inside that API is also a problem.
+Without AND WAIT, sy-subrc is 0 even if a later asynchronous update fails. With AND WAIT, I still check V2 updates, jobs and remote work separately. In RAP behavior code I avoid COMMIT WORK, BAPI_TRANSACTION_COMMIT and APIs that commit internally.
 
 **Avoid this mistake:** COMMIT WORK AND WAIT is not a distributed transaction guarantee and does not authorize commits inside RAP handlers.
 
@@ -231,15 +229,15 @@ Several database transactions can serve a single classic SAP business transactio
 
 **Level:** Advanced
 
-**Short answer:** A database lock protects database work during a database transaction. An SAP enqueue lock says that a business object is being changed and lets cooperating applications detect conflicts. It can cover a longer business interaction, such as editing a document. Every writer must follow the same locking rules. I also handle errors and cancellation so lock ownership is released or transferred correctly.
+**Short answer:** A database lock lasts at most for its database transaction. An SAP enqueue lock can protect an order across several dialog steps, even as database transactions end. All programs changing that order must follow the same locking rules.
 
-**Reasoning and example:** Two users open the same order. The first obtains the appropriate SAP lock; the second receives a clear conflict instead of silently overwriting the first change. The first user then reads the state, edits it and saves through the agreed transaction process. Cancellation must also end the edit cleanly.
+**Reasoning and example:** Two users try to edit one order. The first gets an exclusive SAP lock. The second sees a conflict and can retry later. I also test cancellation and errors to make sure the lock is released or transferred correctly.
 
-An enqueue lock only works when programs respect it. An unrelated SQL update can ignore that agreement, so the lock is not a physical barrier around every table write. In classic systems I may inspect SM12 for diagnosis. The exact lock scope and update ownership matter; in cloud applications I use the supported APIs and tools for that environment.
+In classic systems I can inspect locks in SM12. In generated ENQUEUE and DEQUEUE modules, _SCOPE controls ownership by the dialog or update process. A commit does not release every lock.
 
-For classic generated ENQUEUE/DEQUEUE modules, _SCOPE controls dialog/update ownership; do not assume every lock ends at the same COMMIT. Initial key fields together with initial X_<field> flags can request a generic lock covering multiple records. Check that breadth deliberately. If an operation needs several locks, acquire them in a consistent order across callers and clean up on failure.
+If both a key field and its X_<field> flag are initial, the lock can cover several records. When multiple locks are needed, all callers should acquire them in the same order and release them on failure.
 
-**Avoid this mistake:** An enqueue lock does not physically prevent unrelated SQL code from updating a table if that code ignores the locking protocol.
+**Avoid this mistake:** A direct SQL update can still change the order if it bypasses the SAP locking protocol.
 
 **Read and verify this answer:**
 
@@ -263,13 +261,13 @@ Several database transactions can serve a single classic SAP business transactio
 
 **Level:** Core
 
-**Short answer:** I choose an exception type that tells callers how failure must be handled. CX_STATIC_CHECK makes handling or declaration a syntax-check concern. CX_DYNAMIC_CHECK uses runtime rules when exceptions leave a procedure. CX_NO_CHECK can propagate without a RAISING declaration. I catch an exception where I can recover or explain it better, and keep PREVIOUS when wrapping the original cause.
+**Short answer:** I use CX_STATIC_CHECK when callers should explicitly handle or declare an error. For CX_DYNAMIC_CHECK the runtime checks propagation. CX_NO_CHECK propagates without RAISING. I catch errors where I can recover or add useful context, keeping the cause in PREVIOUS.
 
-**Reasoning and example:** A document reader may fail because a dependency is unavailable. The business service can raise a document-read exception with a useful message while keeping the technical exception in PREVIOUS. Support can then inspect the original cause, and the caller can still tell failure from an ordinary missing document.
+**Reasoning and example:** A document reader loses its connection. The service raises a document-read exception and preserves the connection error in PREVIOUS. The caller can distinguish an unavailable service from a missing document, and support can trace the original error.
 
-I avoid an empty CATCH that makes the program continue as if reading succeeded. I also do not replace an established framework error format without checking callers. All three exception categories can be caught. CX_DYNAMIC_CHECK does not mean an exception may cross any undeclared procedure interface without consequences; its propagation rules still have to be respected.
+If an unhandled CX_DYNAMIC_CHECK exception leaves a method without a matching RAISING declaration, the runtime raises CX_SY_NO_HANDLER. The caller may then see a different exception from the one it expected.
 
-**Avoid this mistake:** NO_CHECK does not mean an exception cannot be caught; DYNAMIC_CHECK does not mean it can cross any procedure interface without declaration.
+**Avoid this mistake:** All three categories can be caught. An empty CATCH can turn a failed read into apparent success.
 
 **Read and verify this answer:**
 
@@ -279,13 +277,13 @@ I avoid an empty CATCH that makes the program continue as if reading succeeded. 
 
 **Level:** Core
 
-**Short answer:** Modern expressions can make simple work easier to read. VALUE builds values, CORRESPONDING copies matching fields, COND chooses a value, and CONV converts a type. Inline declarations and string templates also reduce clutter. I use the syntax supported by the target release. If one expression becomes difficult to explain or debug, I split it into named steps.
+**Short answer:** VALUE constructs data, CORRESPONDING maps fields by name, COND selects a value and CONV converts a type. I use these expressions when they make the result easy to see. If nesting hides a decision, I give that step a name.
 
-**Reasoning and example:** Suppose an import creates a result row from several input fields. A short VALUE expression can show the resulting row in one place. CORRESPONDING is useful when fields have matching names, but I check any mapping and what happens to unmatched fields. CONV performs a technical conversion; it does not prove that a price or business identifier is valid.
+**Reasoning and example:** When importing an order, I use VALUE to show which fields the new row receives. With CORRESPONDING I check what happens to fields with different names. CONV can convert a numeric string to a price, but I still need to check whether the price is allowed.
 
-For a calculation with several decisions, intermediate variables can explain the work better than a deeply nested COND or REDUCE. I choose readability over the fewest lines. These expressions execute ABAP logic; using newer syntax does not automatically move processing to the database or make the program faster.
+Inline declarations and string templates can simplify small steps. For a complex calculation I check which syntax the target release supports and split nested COND or REDUCE expressions into parts I can debug separately.
 
-**Avoid this mistake:** Modern expression syntax is not synonymous with ABAP SQL and does not automatically improve runtime performance.
+**Avoid this mistake:** A shorter expression can still scan a table many times. Check the access path and measure the result.
 
 **Read and verify this answer:**
 
@@ -296,13 +294,13 @@ For a calculation with several decisions, intermediate variables can explain the
 
 **Level:** Core
 
-**Short answer:** An amount needs its currency, and a quantity needs its unit. I use suitable numeric types and explicit conversion and rounding rules. A date identifies a calendar day; a timestamp identifies an instant when its time basis is known. I keep time-zone context when showing it to users. Display formatting must not silently change calculation rules.
+**Short answer:** I keep each amount with its currency and each quantity with its unit. I convert and round using the agreed business rules. A date marks a calendar day. A UTC timestamp marks an instant that I display in the user's time zone.
 
-**Reasoning and example:** An order contains 100 EUR and 100 USD. Adding the numbers to show 200 without a currency conversion is wrong. I either show separate totals or convert using the required rate and date. I also test currencies with different decimal rules and quantities that use different units.
+**Reasoning and example:** For 100 EUR and 100 USD, I show separate totals or convert both to one currency at the required rate and date. I choose a numeric type that preserves the necessary precision and test currencies with different decimal places.
 
-For time, a deadline stored as an instant can be Monday for one user and Sunday for another. I convert it with the intended time zone instead of treating a local clock string as universal. Tests should include daylight-saving changes and rounding boundaries, because those cases often reveal errors that ordinary values hide.
+The same deadline can fall on Monday for one user and Sunday for another. I check the intended time zone, daylight-saving changes and rounding boundaries.
 
-**Avoid this mistake:** A numeric field alone does not explain its currency or unit, and a local date-time string is not an unambiguous global instant.
+**Avoid this mistake:** An amount needs a currency and a quantity needs a unit. Local clock time alone can be ambiguous when daylight saving time ends.
 
 **Read and verify this answer:**
 
@@ -325,13 +323,11 @@ These are two explicitly designed representations of the same sample values, not
 
 **Level:** Advanced
 
-**Short answer:** RTTI lets a program inspect a type at runtime. RTTC lets it create type descriptions for data whose structure is decided at runtime. These tools help genuinely generic code, such as configurable exports. For ordinary business code with known fields, static types are usually easier to understand and check. Any dynamic field or SQL choice still needs validation.
+**Short answer:** RTTI inspects existing types at runtime. RTTC builds type descriptions when the fields are known only at runtime. I use dynamic ABAP for tasks such as configurable exports. For fixed fields, static types catch more mistakes before execution.
 
-**Reasoning and example:** An export tool lets an administrator choose a supported set of columns. It may inspect the source structure and build an output structure with just those columns. Runtime type tools can help because the final shape is not fixed when the program is written. An invoice calculation with a stable list of fields usually does not need that complexity.
+**Reasoning and example:** A user selects columns for an export. RTTI tells me which fields the source structure contains. I validate the selection against the fields that user may export. RTTC lets me build a type for the chosen columns, then CREATE DATA can allocate the result.
 
-I map choices to known fields and reject unsupported names. If dynamic SQL is involved, escaping a value is not enough to approve a table name or a whole condition. Static types remain my default because the compiler, editor and reviewer can see more errors before the program runs.
-
-**Avoid this mistake:** Dynamic programming is not inherently more reusable, and escaping values alone does not validate arbitrary dynamic SQL identifiers or syntax.
+**Avoid this mistake:** For dynamic SQL, check table names, field names and allowed operations separately. Escaping a value cannot validate an entire SQL condition.
 
 **Read and verify this answer:**
 
@@ -341,11 +337,11 @@ I map choices to known fields and reject unsupported names. If dynamic SQL is in
 
 **Level:** Core
 
-**Short answer:** I first collect the failed operation, inputs, time, user and system version. Then I use the relevant logs, dump and call stack to find where it failed. I reproduce the problem safely with controlled data. The fix must address the cause and keep authorization, locks and transaction behavior correct. I add a test for the failing case before declaring it fixed.
+**Short answer:** I start with the operation, time, user and system version. I use logs, the dump and the call stack to locate the failure. Then I reproduce it safely with controlled test data and verify the fix against both the failing and successful cases.
 
-**Reasoning and example:** A job fails while the same operation succeeds in a dialog session. I compare the execution user, authorizations, input data and processing context instead of assuming the code path is identical. In a classic system, ST22 may show the failing statement and call stack. Traces and debugging require suitable permission and a limited scope.
+**Reasoning and example:** A job fails although the same action works in a dialog. I compare the execution users, permissions and input data. In a classic system ST22 may show where execution stopped. I limit tracing and debugging to the authorized scope.
 
-Once I can explain the failure, I test the smallest useful correction and the surrounding success path. Catching every exception or granting broad access may remove the visible error while creating a worse problem. If evidence only suggests a cause, I say it is a hypothesis and identify the next check that can confirm it.
+I add a regression test for the cause I can reproduce. I also check that the change preserves authorizations, locks and the transaction boundary. If the cause is still uncertain, I state what evidence would confirm it.
 
 **Avoid this mistake:** Suppressing an exception or granting broad authorization may hide the symptom while leaving the defect and data-integrity risk intact.
 

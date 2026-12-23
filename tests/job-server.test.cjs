@@ -266,10 +266,51 @@ test('invalid requests spend no database quota and every response has restrictiv
     assert.equal(result.headers.get('Cache-Control'), 'no-store');
     assert.equal(result.headers.get('X-Content-Type-Options'), 'nosniff');
     assert.equal(result.headers.get('Referrer-Policy'), 'no-referrer');
+    assert.equal(result.headers.get('Cross-Origin-Resource-Policy'), 'same-origin');
+    assert.equal(result.headers.get('X-Frame-Options'), 'DENY');
     assert.match(result.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
     assert.equal(result.headers.get('Access-Control-Allow-Origin'), null);
   }
   assert.equal(databaseCalls, 0);
+});
+
+test('foreign browser origins and a blank secret cannot reach the database or model', async () => {
+  const [, service] = await modules;
+  const handler = service.createJobHandler(catalog, { log() {} });
+  let calls = 0;
+  const env = environment({ prepare() { calls++; } }, async () => { calls++; });
+  const url = 'https://studio.example/api/prepare-job';
+  for (const headers of [{ Origin: 'https://external.example' }, { 'Sec-Fetch-Site': 'cross-site' }]) {
+    assert.equal((await handler(new Request(url, { headers }), env)).status, 400);
+  }
+  assert.equal((await handler(request(), { ...env, JOB_RATE_SECRET: ' '.repeat(64) })).status, 503);
+  assert.equal(calls, 0);
+});
+
+test('rolling client cap protects shared slots across midnight and expires independently', async t => {
+  const [, service] = await modules;
+  const db = database();
+  t.after(() => db.sqlite.close());
+  const start = Date.UTC(2026, 11, 23, 23, 59);
+  let clock = start, calls = 0;
+  const handler = service.createJobHandler(catalog, { now: () => clock, log() {} });
+  const env = environment(db, async () => { calls++; return { response: { matches: [] } }; });
+  for (let i = 0; i < 6; i++) {
+    assert.equal((await handler(request(), env)).status, 200);
+    clock += 15000;
+  }
+  const blocked = await handler(request(), env);
+  assert.equal(blocked.status, 429);
+  assert.equal(blocked.headers.get('Retry-After'), new Date(start + 600000).toUTCString());
+  const body = await blocked.json();
+  assert.equal(body.error.code, 'rate_limited');
+  assert.equal(body.quota.used, 2);
+  assert.equal(calls, 6);
+  assert.equal((await handler(request(input, { 'CF-Connecting-IP': '192.0.2.2' }), env)).status, 200);
+  clock = start + 600000;
+  assert.equal((await handler(request(), env)).status, 200);
+  assert.equal((await handler(request(), env)).status, 429);
+  assert.equal(calls, 8);
 });
 
 test('provider errors never expose secrets or job descriptions in responses and logs', async t => {
@@ -383,4 +424,16 @@ test('body deadline is bounded and operational telemetry excludes private conten
   assert.equal(logs[1].matchCount, 1); assert.equal(logs[1].usage.total_tokens, 500);
   for (const privateValue of [input.description, '192.0.2.1', env.JOB_RATE_SECRET, match.relevance_reason]) assert.ok(!JSON.stringify(logs).includes(privateValue));
   assert.deepEqual(Object.keys(logs[1]).sort(), ['candidateCount', 'event', 'latencyMs', 'matchCount', 'status', 'usage']);
+});
+
+test('vacancy retrieval keeps Fiori, OData vs RFC and architecture scenarios available', async () => {
+  const [matching] = await modules;
+  const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../server/catalog.json'), 'utf8'));
+  const picks = description => new Set(matching.buildInference(bank, {
+    description, language: 'en', count: null
+  }).candidates.map(q => q.id));
+  const ui = picks('SAP Fiori SAPUI5 MVC in an ABAP project. OData and RFC are required.');
+  for (const id of ['FIORI-01', 'FIORI-08', 'ODATA-13', 'RFC-03']) assert.ok(ui.has(id), id);
+  const design = picks('SAP Architect. Define RTO and RPO. Own S/4HANA migration, resilience and cutover.');
+  assert.ok(design.has('ARCH-12'));
 });

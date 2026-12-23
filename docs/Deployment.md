@@ -27,9 +27,15 @@ The build also produces `dist.zip` for dashboard upload. Choose Git integration 
 
 ## Publication boundary
 
-Only the explicit static allowlist from `scripts/build_site.py` enters `dist`: the entry pages, visuals, PDFs, flashcards, study/topic guides, public review notes and deployment guide. The site does not publish original personal documents, previous private Git history, task records, credentials or local progress exports. `deployment-manifest.json` records the published paths and hashes.
+The allowlist in `scripts/publication.py` publishes the entry pages, visuals, PDFs, flashcards, study/topic guides, public review notes and deployment guide. The site does not publish original personal documents, previous private Git history, task records, credentials or local progress exports. `deployment-manifest.json` records the published paths and hashes.
 
 This repository and a normal Pages deployment are public. Learner progress is stored in that browser on the site's origin, not sent to a server. The app has no progress import/export interface. Local HTML, different browsers and different devices keep separate progress until an account/synchronization feature is implemented.
+
+## Browser and publishing controls
+
+Run `python scripts/public_safety.py` on the tracked tree before pushing. The static build also checks selected text assets before copying them. The filter reports a file name only. It recognizes common credential and private key patterns and cannot detect arbitrary secrets, images or unrelated files. Review staged changes manually. If a key has been exposed, revoke it at its provider and replace the associated secret before relying on any source cleanup.
+
+Pages serves a [content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) based on generated SHA-256 hashes of the compiled scripts and style sheets. Keep automatic HTML rewrites disabled because they change these hashes. Only inline presentation attributes are allowed for embedded diagrams and interaction sizing. Script attributes, framing, plugins and forms are blocked. The browser can contact the site's own origin. Configure the [optional job matcher](Job_Preparation.md) with runtime bindings. [Pages static headers](https://developers.cloudflare.com/pages/configuration/headers/) apply separately from Function responses.
 
 ## Verification after deployment
 

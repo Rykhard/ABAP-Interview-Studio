@@ -216,7 +216,7 @@
     ],
     "intro": "A temporary request label links the child to its parent before the caller knows the generated key.",
     "language": "ABAP",
-    "context": "External consumer of non-draft managed BO ZI_Order with alias Order and create-enabled composition _Items. Both order and item have managed UUID keys; only Comment and Quantity are required business fields in this small model.",
+    "context": "External consumer of non-draft managed BO ZI_Order with alias Order and create-enabled composition _Items. Both order and item have managed UUID keys; the sample supplies Comment and Quantity and allows an empty comment.",
     "code": "CONSTANTS co_order_cid TYPE abp_behv_cid VALUE 'O1'.\nCONSTANTS co_item_cid TYPE abp_behv_cid VALUE 'I1'.\nMODIFY ENTITIES OF zi_order\n  ENTITY Order\n  CREATE FIELDS ( Comment )\n  WITH VALUE #( ( %cid = co_order_cid Comment = '' ) )\n  CREATE BY \\_Items FIELDS ( Quantity )\n  WITH VALUE #(\n    ( %cid_ref = co_order_cid\n      %target = VALUE #(\n        ( %cid = co_item_cid Quantity = 2 ) ) ) )\n  MAPPED DATA(ls_mapped)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).",
     "highlights": [
       {

@@ -2,7 +2,7 @@
   {
     "id": "ABAP-01",
     "title": "How do you choose between standard, sorted, and hashed internal tables?",
-    "title_ru": "Как выбрать между STANDARD, SORTED и HASHED внутренней таблицей?",
+    "title_ru": "Как выбрать тип внутренней таблицы в ABAP — STANDARD, SORTED или HASHED?",
     "topic": "ABAP, OO & patterns",
     "section": "Tables & expressions",
     "level": "Core"
@@ -50,7 +50,7 @@
   {
     "id": "ABAP-07",
     "title": "How do you explain an SAP LUW versus a database LUW?",
-    "title_ru": "Как объяснить разницу между SAP LUW и database LUW?",
+    "title_ru": "Чем SAP LUW отличается от транзакции базы данных (Database LUW)?",
     "topic": "ABAP, OO & patterns",
     "section": "Language & values",
     "level": "Core"
@@ -74,7 +74,7 @@
   {
     "id": "ABAP-10",
     "title": "How do you choose and propagate class-based exceptions?",
-    "title_ru": "Как выбрать и передавать исключения на основе классов?",
+    "title_ru": "Как выбрать категорию исключения и передать его вызывающему коду?",
     "topic": "ABAP, OO & patterns",
     "section": "Language & values",
     "level": "Applied"
@@ -122,7 +122,7 @@
   {
     "id": "ADV-02",
     "title": "What is the difference between global and instance authorization in RAP, and where do DCL and prechecks fit?",
-    "title_ru": "Чем global authorization отличается от instance authorization в RAP и где нужны DCL и precheck?",
+    "title_ru": "Чем различаются глобальные и экземплярные проверки полномочий в RAP? Где нужны DCL и precheck?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Applied"
@@ -130,15 +130,15 @@
   {
     "id": "ADV-03",
     "title": "What does authorization none on an action mean?",
-    "title_ru": "Что означает authorization: none для action?",
+    "title_ru": "Что означает authorization: none у действия RAP?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Applied"
   },
   {
     "id": "ADV-04",
-    "title": "Instance static and factory actions?",
-    "title_ru": "Чем отличаются instance, static и factory actions?",
+    "title": "How do instance, static and factory actions differ in RAP?",
+    "title_ru": "Чем отличаются действия RAP типов instance, static и factory?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -146,7 +146,7 @@
   {
     "id": "ADV-05",
     "title": "How do action parameters and results work?",
-    "title_ru": "Как работают параметры и результаты action?",
+    "title_ru": "Как задать параметры и вернуть результат действия RAP?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -154,7 +154,7 @@
   {
     "id": "ADV-06",
     "title": "What is augmentation and how does it differ from additional save?",
-    "title_ru": "Что такое augmentation и чем она отличается от additional save?",
+    "title_ru": "Чем augmentation в проекции отличается от additional save?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Advanced"
@@ -162,22 +162,22 @@
   {
     "id": "ADV-07",
     "title": "What are side effects in a RAP UI?",
-    "title_ru": "Что такое side effects в RAP UI?",
+    "title_ru": "Для чего нужны side effects в приложении RAP?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"
   },
   {
     "id": "ADV-08",
-    "title": "State messages versus transition messages?",
-    "title_ru": "Чем state messages отличаются от transition messages?",
+    "title": "How do state messages differ from transition messages?",
+    "title_ru": "Чем state message отличается от transition message?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"
   },
   {
     "id": "ADV-09",
-    "title": "Service definition versus binding and UI versus Web API?",
+    "title": "How do a service definition and a binding differ? When do you choose UI or Web API?",
     "title_ru": "Чем service definition отличается от service binding, а UI service — от Web API?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
@@ -186,7 +186,7 @@
   {
     "id": "ADV-10",
     "title": "What must a custom query provider implement?",
-    "title_ru": "Что должен реализовать собственный query provider?",
+    "title_ru": "Что нужно учесть при реализации IF_RAP_QUERY_PROVIDER?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Advanced"
@@ -194,7 +194,7 @@
   {
     "id": "ADV-11",
     "title": "How do RAP business events differ from ABAP Objects events?",
-    "title_ru": "Чем RAP business events отличаются от событий ABAP Objects?",
+    "title_ru": "Чем бизнес-события RAP отличаются от событий ABAP Objects?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Advanced"
@@ -202,7 +202,7 @@
   {
     "id": "ADV-12",
     "title": "How do you extend an existing RAP BO safely?",
-    "title_ru": "Как безопасно расширить существующий RAP BO?",
+    "title_ru": "Как безопасно расширить существующий бизнес-объект RAP?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Advanced"
@@ -210,7 +210,7 @@
   {
     "id": "ADV-13",
     "title": "How do static and dynamic feature controls differ?",
-    "title_ru": "Чем static feature control отличается от dynamic feature control?",
+    "title_ru": "Чем различаются статическое и динамическое управление доступностью (feature control)?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Applied"
@@ -218,7 +218,7 @@
   {
     "id": "ADV-14",
     "title": "What is a normal RAP function, and when should you use it instead of an action?",
-    "title_ru": "Что такое обычная RAP function и когда она нужна вместо action?",
+    "title_ru": "Когда в RAP использовать функцию вместо действия?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Core"
@@ -226,10 +226,106 @@
   {
     "id": "ADV-15",
     "title": "How does a default function suggest values for RAP action parameters?",
-    "title_ru": "Как default function предлагает начальные значения параметров RAP action?",
+    "title_ru": "Как предложить начальные значения параметров действия RAP?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
+  },
+  {
+    "id": "ARCH-01",
+    "title": "A business sponsor asks for a “fast and reliable” order app. What do you agree on before designing it?",
+    "title_ru": "Заказчик хочет «быстрое и надёжное» приложение заказов. Что согласовать до проектирования?",
+    "topic": "SAP architect interviews",
+    "section": "Design decisions and trade-offs",
+    "level": "Applied"
+  },
+  {
+    "id": "ARCH-02",
+    "title": "Where should a rule live if it must reject an invalid S/4HANA order from every channel?",
+    "title_ru": "Где разместить правило, которое должно отклонять неверный заказ S/4HANA из любого канала?",
+    "topic": "SAP architect interviews",
+    "section": "Design decisions and trade-offs",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-03",
+    "title": "Two teams prefer different platforms for a new extension. How do you make a reviewable architecture decision?",
+    "title_ru": "Две команды предлагают разные платформы для расширения. Как принять решение, которое можно проверить и пересмотреть?",
+    "topic": "SAP architect interviews",
+    "section": "Design decisions and trade-offs",
+    "level": "Applied"
+  },
+  {
+    "id": "ARCH-04",
+    "title": "CRM and S/4HANA both update a customer’s address. How do you prevent conflicting master data?",
+    "title_ru": "CRM и S/4HANA меняют адрес одного клиента. Как избежать конфликтов основных данных?",
+    "topic": "SAP architect interviews",
+    "section": "Data ownership and integration",
+    "level": "Applied"
+  },
+  {
+    "id": "ARCH-05",
+    "title": "Should the same OData service feed a Fiori screen and a nightly export of five million rows?",
+    "title_ru": "Стоит ли использовать один OData-сервис для экрана Fiori и ночной выгрузки пяти миллионов строк?",
+    "topic": "SAP architect interviews",
+    "section": "Data ownership and integration",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-06",
+    "title": "The order commits, then the service crashes before publishing its event. How do you close this gap?",
+    "title_ru": "Заказ сохранился, но сервис упал до отправки события. Как избежать потери уведомления?",
+    "topic": "SAP architect interviews",
+    "section": "Data ownership and integration",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-07",
+    "title": "S/4HANA logs every approval under the same technical account. How can you prove who approved each order?",
+    "title_ru": "В S/4HANA все согласования записаны от имени одной технической учётной записи. Как подтвердить, кто принял решение?",
+    "topic": "SAP architect interviews",
+    "section": "Identity, resilience and monitoring",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-08",
+    "title": "A tax service sometimes takes 30 seconds. How do you keep a two-second order preview responsive?",
+    "title_ru": "Сервис расчёта налога иногда отвечает 30 секунд. Как уложить предварительный просмотр заказа в две секунды?",
+    "topic": "SAP architect interviews",
+    "section": "Identity, resilience and monitoring",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-09",
+    "title": "All technical monitors are green, but some orders never reach the warehouse. What should you monitor?",
+    "title_ru": "Технические мониторы показывают норму, но часть заказов не доходит до склада. Что добавить в мониторинг?",
+    "topic": "SAP architect interviews",
+    "section": "Identity, resilience and monitoring",
+    "level": "Applied"
+  },
+  {
+    "id": "ARCH-10",
+    "title": "How would you choose between system conversion, a new S/4HANA implementation and selective data transition?",
+    "title_ru": "Как выбрать между конверсией системы, новым внедрением S/4HANA и выборочным переносом данных?",
+    "topic": "SAP architect interviews",
+    "section": "Migration, cutover and recovery",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-11",
+    "title": "A dress rehearsal takes three hours, but go-live allows two. What must change before cutover?",
+    "title_ru": "Репетиция перехода заняла три часа при допустимом простое два часа. Что изменить до запуска?",
+    "topic": "SAP architect interviews",
+    "section": "Migration, cutover and recovery",
+    "level": "Advanced"
+  },
+  {
+    "id": "ARCH-12",
+    "title": "A portal has a 60-minute RTO and a 5-minute RPO. What would prove that the SAP process can recover?",
+    "title_ru": "Для портала заданы RTO 60 минут и RPO 5 минут. Как доказать восстановимость всего процесса SAP?",
+    "topic": "SAP architect interviews",
+    "section": "Migration, cutover and recovery",
+    "level": "Advanced"
   },
   {
     "id": "BASE-01",
@@ -266,7 +362,7 @@
   {
     "id": "BASE-05",
     "title": "A READ TABLE fails, yet a later IF sy-subrc = 0 takes the success branch. What do you inspect?",
-    "title_ru": "READ TABLE не нашёл строку, но последующий IF sy-subrc = 0 выполняет успешную ветку. Что проверить?",
+    "title_ru": "READ TABLE не нашёл строку, но следующее условие IF sy-subrc = 0 выполнилось. Что проверить?",
     "topic": "ABAP, OO & patterns",
     "section": "Language & values",
     "level": "Core"
@@ -274,7 +370,7 @@
   {
     "id": "BASE-06",
     "title": "An import must reject precision loss rather than silently round or truncate. Where does EXACT help?",
-    "title_ru": "Импорт должен отклонять потерю точности вместо округления или обрезания. Где помогает EXACT?",
+    "title_ru": "При импорте нельзя терять точность, округлять или обрезать данные. Когда поможет EXACT?",
     "topic": "ABAP, OO & patterns",
     "section": "Language & values",
     "level": "Applied"
@@ -298,7 +394,7 @@
   {
     "id": "BASE-09",
     "title": "Unsorted orders must be processed once per customer with their member rows. How does GROUP BY change the loop?",
-    "title_ru": "Неотсортированные заказы нужно обработать по одному разу на клиента вместе с его строками. Что меняет GROUP BY?",
+    "title_ru": "Заказы не отсортированы. Как с помощью GROUP BY обработать каждого клиента один раз и получить все его строки?",
     "topic": "ABAP, OO & patterns",
     "section": "Tables & expressions",
     "level": "Applied"
@@ -346,7 +442,7 @@
   {
     "id": "BASE-15",
     "title": "A single-line INSERT INTO TABLE hits an existing unique primary key. Does it update the existing row?",
-    "title_ru": "INSERT INTO TABLE одной строки встретил существующий уникальный первичный ключ. Обновится ли строка?",
+    "title_ru": "INSERT INTO TABLE добавляет одну строку с уже занятым уникальным первичным ключом. Изменится ли существующая строка?",
     "topic": "ABAP, OO & patterns",
     "section": "Tables & expressions",
     "level": "Applied"
@@ -369,15 +465,15 @@
   },
   {
     "id": "BTP-02",
-    "title": "How do global accounts subaccounts entitlements and spaces relate?",
-    "title_ru": "Как связаны global account, subaccounts, entitlements и spaces?",
+    "title": "How do global accounts, subaccounts, entitlements and spaces relate?",
+    "title_ru": "Как связаны global account, subaccount, entitlement и space в SAP BTP?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
   {
     "id": "BTP-03",
-    "title": "What is the difference between IaaS PaaS and SaaS?",
+    "title": "What is the difference between IaaS, PaaS and SaaS?",
     "title_ru": "Чем отличаются IaaS, PaaS и SaaS?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
@@ -385,16 +481,16 @@
   },
   {
     "id": "BTP-04",
-    "title": "What are a service instance binding and service key?",
-    "title_ru": "Чем отличаются service instance, binding и service key?",
+    "title": "How do a service instance, a binding and a service key differ?",
+    "title_ru": "Чем отличаются экземпляр сервиса, привязка и сервисный ключ?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
   {
     "id": "BTP-05",
-    "title": "What do containers buildpacks droplets and routes do?",
-    "title_ru": "Для чего нужны containers, buildpacks, droplets и routes?",
+    "title": "What do containers, buildpacks, droplets and routes do in Cloud Foundry?",
+    "title_ru": "Как в Cloud Foundry связаны контейнеры, buildpack, droplet и маршруты?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
     "level": "Core"
@@ -402,7 +498,7 @@
   {
     "id": "BTP-06",
     "title": "What do destinations and Cloud Connector solve?",
-    "title_ru": "Какие задачи решают destinations и Cloud Connector?",
+    "title_ru": "Для чего нужны destination и SAP Cloud Connector?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
     "level": "Applied"
@@ -418,7 +514,7 @@
   {
     "id": "BTP-08",
     "title": "What makes event-driven integration reliable?",
-    "title_ru": "Что делает event-driven integration надёжной?",
+    "title_ru": "Как обеспечить надёжность интеграции через события?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
     "level": "Advanced"
@@ -434,7 +530,7 @@
   {
     "id": "BTP-10",
     "title": "How would you secure and operate a side-by-side extension?",
-    "title_ru": "Как обеспечить безопасность и эксплуатацию side-by-side extension?",
+    "title_ru": "Как безопасно эксплуатировать расширение, работающее отдельно от ERP (side-by-side)?",
     "topic": "Protocols & integration",
     "section": "BTP services & connectivity",
     "level": "Advanced"
@@ -450,31 +546,31 @@
   {
     "id": "CDS-02",
     "title": "What is the difference between a classic CDS view and a CDS view entity?",
-    "title_ru": "Чем classic CDS view отличается от CDS view entity?",
+    "title_ru": "Чем классическое CDS-представление отличается от CDS view entity?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Core"
   },
   {
     "id": "CDS-03",
-    "title": "Association or join and how do you select cardinality?",
-    "title_ru": "Association или JOIN: как выбрать cardinality?",
+    "title": "When would you use an association or a join, and how do you choose cardinality?",
+    "title_ru": "Чем ассоциация отличается от JOIN и как выбрать кардинальность?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Applied"
   },
   {
     "id": "CDS-04",
-    "title": "Association versus composition in RAP?",
-    "title_ru": "Чем association отличается от composition в RAP?",
+    "title": "How does a composition differ from an association in RAP?",
+    "title_ru": "Чем ассоциация отличается от композиции в RAP?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Core"
   },
   {
     "id": "CDS-05",
-    "title": "What do interface composite consumption and projection mean?",
-    "title_ru": "Что означают interface, composite, consumption и projection?",
+    "title": "What do interface, composite, consumption and projection mean in CDS?",
+    "title_ru": "Что означают interface, composite, consumption и projection в CDS?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Core"
@@ -482,7 +578,7 @@
   {
     "id": "CDS-06",
     "title": "What are CDS abstract and custom entities?",
-    "title_ru": "Что такое CDS abstract entity и custom entity?",
+    "title_ru": "Для чего нужны abstract entity и custom entity в CDS?",
     "topic": "CDS modeling & security",
     "section": "Custom queries & virtual elements",
     "level": "Core"
@@ -490,7 +586,7 @@
   {
     "id": "CDS-07",
     "title": "Does DCL on a base view automatically protect every higher view?",
-    "title_ru": "Защищает ли DCL базового view все вышестоящие views автоматически?",
+    "title_ru": "Защищает ли DCL базового представления все построенные на нём представления?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
@@ -498,7 +594,7 @@
   {
     "id": "CDS-08",
     "title": "Where do UI annotations and value helps belong?",
-    "title_ru": "Где размещать аннотации UI и value helps?",
+    "title_ru": "Где размещать аннотации интерфейса и списков выбора (value help)?",
     "topic": "CDS modeling & security",
     "section": "Projections, annotations & evolution",
     "level": "Applied"
@@ -506,7 +602,7 @@
   {
     "id": "CDS-09",
     "title": "What is a virtual element and what are its limits?",
-    "title_ru": "Что такое virtual element и какие у него ограничения?",
+    "title_ru": "Что такое виртуальный элемент CDS и какие у него ограничения?",
     "topic": "CDS modeling & security",
     "section": "Custom queries & virtual elements",
     "level": "Applied"
@@ -522,15 +618,15 @@
   {
     "id": "CDS-11",
     "title": "How do CDS keys and database keys relate?",
-    "title_ru": "Как связаны CDS keys и database keys?",
+    "title_ru": "Чем ключ CDS отличается от первичного ключа таблицы?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Applied"
   },
   {
     "id": "CDS-12",
-    "title": "Is a maintenance view a RAP view and how are defaults supplied?",
-    "title_ru": "Является ли maintenance view RAP view и как задаются defaults?",
+    "title": "Is a maintenance view a RAP view? How are default values supplied?",
+    "title_ru": "Чем классическое представление ведения данных отличается от RAP и как задать значения по умолчанию?",
     "topic": "CDS modeling & security",
     "section": "Projections, annotations & evolution",
     "level": "Applied"
@@ -538,7 +634,7 @@
   {
     "id": "CLOUD-01",
     "title": "A new approval extension needs immediate document validation and an external supplier portal. Would you put everything on-stack or on BTP?",
-    "title_ru": "Расширению согласования нужны немедленная проверка документа и внешний портал поставщика. Разместить всё on-stack или на BTP?",
+    "title_ru": "Документ нужно проверить до сохранения, а поставщику нужен внешний портал. Что оставить в ERP и что вынести на BTP?",
     "topic": "ABAP Cloud architecture",
     "section": "Placement & business boundaries",
     "level": "Advanced"
@@ -546,7 +642,7 @@
   {
     "id": "CLOUD-02",
     "title": "A stakeholder says ABAP Cloud means moving the existing application to SAP BTP ABAP environment. How would you correct the proposal?",
-    "title_ru": "Заказчик считает, что ABAP Cloud означает перенос существующего приложения в SAP BTP ABAP environment. Как поправить предложение?",
+    "title_ru": "Заказчик считает переход на ABAP Cloud обязательным переносом приложения в SAP BTP ABAP environment. Как объяснить разницу?",
     "topic": "ABAP Cloud architecture",
     "section": "Placement & business boundaries",
     "level": "Core"
@@ -554,7 +650,7 @@
   {
     "id": "CLOUD-03",
     "title": "A developer proposes dynamic calls to an unreleased SAP class because static ABAP Cloud checks reject it. What do you do?",
-    "title_ru": "Разработчик предлагает динамически вызывать unreleased SAP-класс, поскольку статическая проверка ABAP Cloud это запрещает. Что делать?",
+    "title_ru": "ABAP Cloud запрещает вызов класса SAP без нужного контракта. Коллега предлагает динамический вызов. Как поступите?",
     "topic": "ABAP Cloud architecture",
     "section": "API selection & contracts",
     "level": "Applied"
@@ -570,7 +666,7 @@
   {
     "id": "CLOUD-05",
     "title": "The same business capability is exposed through a local released API and a remote service. Which should an on-stack application consume?",
-    "title_ru": "Одна бизнес-возможность доступна через локальный released API и удалённый сервис. Что выбрать приложению on-stack?",
+    "title_ru": "Одна операция доступна через локальный API и удалённый сервис. Что выбрать приложению внутри S/4HANA?",
     "topic": "ABAP Cloud architecture",
     "section": "API selection & contracts",
     "level": "Applied"
@@ -586,7 +682,7 @@
   {
     "id": "CLOUD-07",
     "title": "Should a request, its approval history, and an external purchase order be one RAP business object?",
-    "title_ru": "Должны ли заявка, история согласований и внешний заказ на закупку входить в один RAP BO?",
+    "title_ru": "Должны ли заявка, история согласований и внешний заказ на закупку входить в один бизнес-объект RAP?",
     "topic": "ABAP Cloud architecture",
     "section": "Placement & business boundaries",
     "level": "Advanced"
@@ -594,7 +690,7 @@
   {
     "id": "CLOUD-08",
     "title": "A partner wants one ABAP solution to serve several customers. What isolation questions must be answered before calling it multitenant?",
-    "title_ru": "Партнёр хочет одним ABAP-решением обслуживать несколько клиентов. Что проверить, прежде чем обещать multitenancy?",
+    "title_ru": "Партнёр хочет обслуживать несколько клиентов одним решением ABAP. Как проверить их изоляцию (multitenancy)?",
     "topic": "ABAP Cloud architecture",
     "section": "Isolation & identity",
     "level": "Advanced"
@@ -602,7 +698,7 @@
   {
     "id": "CLOUD-09",
     "title": "A business team requests a new field, a rule, and a custom app. How do you decide between configuration, key-user, and developer extensibility?",
-    "title_ru": "Бизнес просит новое поле, правило и собственное приложение. Как выбрать настройку стандарта, key-user или developer extensibility?",
+    "title_ru": "Нужны новое поле, правило и приложение. Когда хватит настроек и инструментов key-user, а когда нужен разработчик?",
     "topic": "ABAP Cloud architecture",
     "section": "Placement & business boundaries",
     "level": "Applied"
@@ -610,7 +706,7 @@
   {
     "id": "CLOUD-10",
     "title": "Can you expose the same RAP projection to a Fiori UI and long-lived external consumers?",
-    "title_ru": "Можно ли использовать одну RAP projection для Fiori UI и внешних потребителей с долгим сроком поддержки?",
+    "title_ru": "Можно ли использовать общую проекцию RAP для приложения Fiori и долгосрочного внешнего API?",
     "topic": "ABAP Cloud architecture",
     "section": "API selection & contracts",
     "level": "Advanced"
@@ -618,7 +714,7 @@
   {
     "id": "CLOUD-11",
     "title": "A released CDS view contains all required fields. Why might it still be unsuitable for implementing a business command?",
-    "title_ru": "Released CDS view содержит все нужные поля. Почему её может быть недостаточно для бизнес-операции?",
+    "title_ru": "Выпущенное представление CDS содержит все поля. Почему его может не хватить для изменения документа?",
     "topic": "ABAP Cloud architecture",
     "section": "API selection & contracts",
     "level": "Core"
@@ -634,7 +730,7 @@
   {
     "id": "CLOUD-13",
     "title": "A shared custom API is widely used but has no named owner. What would you change before accepting another dependency on it?",
-    "title_ru": "Общий собственный API широко используется, но не имеет владельца. Что изменить до добавления новой зависимости?",
+    "title_ru": "У общего API много потребителей, но нет ответственного. Что изменить до подключения ещё одного приложения?",
     "topic": "ABAP Cloud architecture",
     "section": "API selection & contracts",
     "level": "Applied"
@@ -642,7 +738,7 @@
   {
     "id": "CLOUD-14",
     "title": "A released BAdI exists, but it runs after the point where the requirement must reject a transaction. Is it still the right extension?",
-    "title_ru": "Есть released BAdI, но он выполняется позже момента, когда требование должно отклонять транзакцию. Подходит ли он?",
+    "title_ru": "Для проверки найден выпущенный BAdI, но он вызывается слишком поздно, чтобы запретить сохранение. Подходит ли он?",
     "topic": "ABAP Cloud architecture",
     "section": "Placement & business boundaries",
     "level": "Applied"
@@ -666,7 +762,7 @@
   {
     "id": "CLOUD-17",
     "title": "A released dependency is deprecated but still works. How do you decide when and how to replace it?",
-    "title_ru": "Released API помечен deprecated, но работает. Когда и как его заменить?",
+    "title_ru": "Выпущенный API помечен как deprecated, но работает. Когда и как его заменить?",
     "topic": "ABAP Cloud architecture",
     "section": "API selection & contracts",
     "level": "Applied"
@@ -681,15 +777,15 @@
   },
   {
     "id": "CORE-01",
-    "title": "What is Clean Core in a practical ABAP answer?",
-    "title_ru": "Как практически объяснить Clean Core для ABAP?",
+    "title": "What does Clean Core mean for an ABAP developer?",
+    "title_ru": "Как объяснить Clean Core на примере разработки ABAP?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Core"
   },
   {
     "id": "CORE-02",
-    "title": "What are Clean Core levels A B C and D?",
+    "title": "What do Clean Core levels A, B, C and D mean?",
     "title_ru": "Что означают уровни Clean Core A, B, C и D?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
@@ -706,7 +802,7 @@
   {
     "id": "CORE-04",
     "title": "Why is a classic API Level B rather than Level A?",
-    "title_ru": "Почему классический API может иметь Level B, а не A?",
+    "title_ru": "Почему классический API может относиться к уровню B, а не A?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Core"
@@ -714,7 +810,7 @@
   {
     "id": "CORE-05",
     "title": "What does responsible Level C use look like?",
-    "title_ru": "Как ответственно использовать зависимость Level C?",
+    "title_ru": "Как контролировать риск зависимости уровня C?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Applied"
@@ -722,7 +818,7 @@
   {
     "id": "CORE-06",
     "title": "What belongs to Level D and what would you do first?",
-    "title_ru": "Что относится к Level D и что исправлять сначала?",
+    "title_ru": "Что относится к уровню D и что исправлять в первую очередь?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Applied"
@@ -730,7 +826,7 @@
   {
     "id": "CORE-07",
     "title": "Are A through D the same as the old three tiers?",
-    "title_ru": "Совпадают ли уровни A–D с прежней моделью трёх tiers?",
+    "title_ru": "Как связаны уровни A–D с прежней трёхуровневой моделью?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Core"
@@ -738,14 +834,14 @@
   {
     "id": "CORE-08",
     "title": "Does wrapping an unreleased SAP API make it Level A?",
-    "title_ru": "Делает ли обёртка над unreleased SAP API решение Level A?",
+    "title_ru": "Можно ли получить уровень A, если скрыть невыпущенный API SAP за обёрткой?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Applied"
   },
   {
     "id": "CORE-09",
-    "title": "How do public private and on-premise editions change the answer?",
+    "title": "How does the choice of Public Edition, Private Edition or on-premise affect extensibility?",
     "title_ru": "Как Public Edition, Private Edition и on-premise влияют на выбор?",
     "topic": "Clean Core & extensibility",
     "section": "Extension choices & API gaps",
@@ -753,8 +849,8 @@
   },
   {
     "id": "CORE-10",
-    "title": "How do you choose key-user on-stack and side-by-side extensibility?",
-    "title_ru": "Как выбрать key-user, on-stack или side-by-side extensibility?",
+    "title": "How do you choose between key-user, on-stack developer and side-by-side extensibility?",
+    "title_ru": "Когда выбирать key-user, on-stack или side-by-side?",
     "topic": "Clean Core & extensibility",
     "section": "Extension choices & API gaps",
     "level": "Applied"
@@ -769,8 +865,8 @@
   },
   {
     "id": "CORE-12",
-    "title": "What are release contracts C0 C1 and C2?",
-    "title_ru": "Что означают release contracts C0, C1 и C2?",
+    "title": "What are release contracts C0, C1 and C2?",
+    "title_ru": "Что разрешают контракты выпуска C0, C1 и C2?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Core"
@@ -778,7 +874,7 @@
   {
     "id": "CORE-13",
     "title": "Where do you find Classic API, Not Recommended and noAPI classifications, and how do you verify an API choice?",
-    "title_ru": "Где найти Classic API, Not Recommended и noAPI и как проверить выбор API?",
+    "title_ru": "Где проверить Classic API, Not Recommended и noAPI и как выбрать подходящий API?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Applied"
@@ -794,7 +890,7 @@
   {
     "id": "CORE-15",
     "title": "What if no released API covers the business requirement?",
-    "title_ru": "Что делать, если released API не покрывает требование?",
+    "title_ru": "Что делать, если доступный официальный API не покрывает требование?",
     "topic": "Clean Core & extensibility",
     "section": "Extension choices & API gaps",
     "level": "Applied"
@@ -826,7 +922,7 @@
   {
     "id": "DELIV-01",
     "title": "A pull request passes local linting and its ABAP sources are pushed with abapGit. The team calls the cloud feature deployed. What evidence and delivery steps are missing?",
-    "title_ru": "PR прошёл локальный lint, ABAP-исходники отправлены через abapGit. Достаточно ли назвать функцию развёрнутой?",
+    "title_ru": "Запрос на слияние прошёл локальную проверку, а исходники ABAP отправлены через abapGit. Как подтвердить, что функция развёрнута и работает?",
     "topic": "Testing, delivery & operations",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
@@ -834,7 +930,7 @@
   {
     "id": "DEVCORE-01",
     "title": "How do roles, authorization objects and AUTHORITY-CHECK work together?",
-    "title_ru": "Как связаны roles, authorization objects и AUTHORITY-CHECK?",
+    "title_ru": "Как связаны роли, объекты полномочий и AUTHORITY-CHECK?",
     "topic": "Testing, delivery & operations",
     "section": "Security & concurrency tests",
     "level": "Core"
@@ -850,7 +946,7 @@
   {
     "id": "DEVCORE-03",
     "title": "How do you page through changed records without skipping equal timestamps?",
-    "title_ru": "Как читать изменённые записи страницами, не теряя одинаковые timestamp?",
+    "title_ru": "Как читать изменения постранично и не пропускать записи с одинаковым временем изменения?",
     "topic": "SQL & HANA performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
@@ -866,15 +962,95 @@
   {
     "id": "DEVCORE-05",
     "title": "How do logs, metrics and traces help explain a failing request?",
-    "title_ru": "Как logs, metrics и traces помогают разобраться в сбое запроса?",
+    "title_ru": "Как журналы, метрики и трассировки помогают разобраться в сбое запроса?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Core"
   },
   {
+    "id": "FIORI-01",
+    "title": "How do SAP Fiori, SAPUI5 and SAP Fiori elements fit together?",
+    "title_ru": "Чем отличаются SAP Fiori, SAPUI5 и SAP Fiori elements?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Page design and annotations",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-02",
+    "title": "When would you choose SAP Fiori elements over freestyle SAPUI5?",
+    "title_ru": "Когда выбрать SAP Fiori elements, а когда писать приложение на SAPUI5 вручную?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Page design and annotations",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-03",
+    "title": "How do a List Report and an Object Page use CDS UI annotations?",
+    "title_ru": "Как аннотации CDS управляют списком List Report и страницей Object Page?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Page design and annotations",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-04",
+    "title": "How do catalogs, roles, spaces and pages work in SAP Fiori launchpad?",
+    "title_ru": "Как связаны каталоги, роли, пространства и страницы в SAP Fiori launchpad?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Launchpad and navigation",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-05",
+    "title": "How does intent-based navigation in SAP Fiori resolve an app?",
+    "title_ru": "Как работает навигация по намерению в SAP Fiori?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Launchpad and navigation",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-06",
+    "title": "How do you filter a value help by another field in SAP Fiori elements?",
+    "title_ru": "Как отфильтровать справку по значениям по другому полю в SAP Fiori elements?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Value help and side effects",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-07",
+    "title": "A total is correct after reopening. Why is it stale in SAP Fiori elements?",
+    "title_ru": "Почему в SAP Fiori elements сумма обновляется только после повторного открытия?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Value help and side effects",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-08",
+    "title": "How do MVC and manifest.json divide responsibilities in SAPUI5?",
+    "title_ru": "За что отвечают модель, представление, контроллер и manifest.json в SAPUI5?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 models, binding and saving",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-09",
+    "title": "How do JSONModel, ODataModel and data binding work together in SAPUI5?",
+    "title_ru": "Как связаны JSONModel, ODataModel и привязка данных в SAPUI5?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 models, binding and saving",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-10",
+    "title": "Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?",
+    "title_ru": "Означает ли успешное завершение submitBatch в SAPUI5 OData V4, что данные сохранены?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 models, binding and saving",
+    "level": "Advanced"
+  },
+  {
     "id": "GOV-01",
     "title": "A project claims Level A because its frontend uses RAP. How would you assess the extension?",
-    "title_ru": "Проект заявляет Level A, потому что frontend использует RAP. Как оценить расширение?",
+    "title_ru": "Интерфейс работает через сервис RAP. Достаточно ли этого для уровня A в Clean Core?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Applied"
@@ -882,7 +1058,7 @@
   {
     "id": "GOV-02",
     "title": "An API is released with C1. A team assumes that means Clean Core Level C and permission to expose it remotely. How do you respond?",
-    "title_ru": "API имеет контракт C1. Команда считает это Clean Core Level C и разрешением удалённой публикации. Что ответить?",
+    "title_ru": "Команда считает, что C1 означает уровень C по Clean Core и разрешает удалённый вызов. В чём ошибка?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Core"
@@ -890,7 +1066,7 @@
   {
     "id": "GOV-03",
     "title": "A team wraps an internal SAP function module and releases the wrapper. Has the technical debt disappeared?",
-    "title_ru": "Команда обернула внутренний функциональный модуль SAP и выпустила обёртку как released API. Исчез ли технический долг?",
+    "title_ru": "Команда выпустила собственный API над внутренним функциональным модулем SAP. Исчез ли технический долг?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Applied"
@@ -898,7 +1074,7 @@
   {
     "id": "GOV-04",
     "title": "An urgent release needs an ATC exemption for an internal dependency. What makes the exception governable?",
-    "title_ru": "Для срочного выпуска нужно исключение ATC из-за внутренней зависимости. Как сделать его управляемым?",
+    "title_ru": "Для срочного выпуска нужно исключение ATC из-за внутренней зависимости. Как ограничить риск?",
     "topic": "Clean Core & extensibility",
     "section": "Exceptions & delivery governance",
     "level": "Advanced"
@@ -914,7 +1090,7 @@
   {
     "id": "GOV-06",
     "title": "You have thousands of custom objects and a limited upgrade budget. How would you prioritize remediation?",
-    "title_ru": "Есть тысячи собственных объектов и ограниченный бюджет обновления. Как расставить приоритеты исправлений?",
+    "title_ru": "Как расставить приоритеты перед обновлением, если собственных объектов тысячи, а бюджет ограничен?",
     "topic": "Clean Core & extensibility",
     "section": "Modernization & upgrade planning",
     "level": "Advanced"
@@ -922,7 +1098,7 @@
   {
     "id": "GOV-07",
     "title": "No released API supports a required business operation. What would your escalation contain?",
-    "title_ru": "Released API не поддерживает нужную бизнес-операцию. Что включить в запрос поставщику?",
+    "title_ru": "Среди выпущенных API нет нужной операции. Что включить в обращение к поставщику?",
     "topic": "Clean Core & extensibility",
     "section": "Extension choices & API gaps",
     "level": "Applied"
@@ -930,7 +1106,7 @@
   {
     "id": "GOV-08",
     "title": "The business asks to reproduce a heavily customized legacy process exactly. How do you challenge that without dismissing the requirement?",
-    "title_ru": "Бизнес просит точно воспроизвести сильно изменённый старый процесс. Как уважительно обсудить альтернативы?",
+    "title_ru": "Заказчик хочет точно повторить старый процесс со всеми доработками. Как обсудить альтернативы?",
     "topic": "Clean Core & extensibility",
     "section": "Extension choices & API gaps",
     "level": "Applied"
@@ -938,7 +1114,7 @@
   {
     "id": "GOV-09",
     "title": "Your team wants to release a custom API used by three other teams. What must be ready before setting its release state?",
-    "title_ru": "Собственный API используют три команды. Что подготовить до установки release state?",
+    "title_ru": "Собственный API используют три команды. Что подготовить перед его официальным выпуском?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Advanced"
@@ -946,7 +1122,7 @@
   {
     "id": "GOV-10",
     "title": "The direct dependency scan is clean, but an upgrade still breaks the extension. What could the governance model be missing?",
-    "title_ru": "Проверка прямых зависимостей чистая, но обновление всё равно сломало расширение. Чего не хватает в контроле?",
+    "title_ru": "Прямые зависимости проверили, но после обновления расширение перестало работать. Что могли упустить?",
     "topic": "Clean Core & extensibility",
     "section": "Released APIs & dependency chains",
     "level": "Advanced"
@@ -954,7 +1130,7 @@
   {
     "id": "GOV-11",
     "title": "How would you enforce Clean Core in delivery without blocking every legacy transport immediately?",
-    "title_ru": "Как контролировать Clean Core при поставке, не заблокировав сразу все транспортные запросы старого кода?",
+    "title_ru": "Как внедрить контроль Clean Core, сохранив возможность поставлять исправления старого кода?",
     "topic": "Clean Core & extensibility",
     "section": "Exceptions & delivery governance",
     "level": "Advanced"
@@ -962,7 +1138,7 @@
   {
     "id": "GOV-12",
     "title": "A vendor upgrade changes an object used by an approved Level C extension. How do you organize the response?",
-    "title_ru": "Обновление поставщика изменило объект согласованного расширения Level C. Как организовать ответ?",
+    "title_ru": "Поставщик изменил объект, который использует расширение уровня C. Что делать с ранее согласованным исключением?",
     "topic": "Clean Core & extensibility",
     "section": "Exceptions & delivery governance",
     "level": "Advanced"
@@ -978,7 +1154,7 @@
   {
     "id": "GOV-14",
     "title": "A classified classic API meets the need, while a released API covers only half the operation. Would you accept Level B?",
-    "title_ru": "API, отнесённый к classic, полностью решает задачу, а released API — только половину. Допустим ли Level B?",
+    "title_ru": "Классический API решает задачу полностью, а API с контрактом выпуска SAP — лишь частично. Допустим ли уровень B?",
     "topic": "Clean Core & extensibility",
     "section": "Extension choices & API gaps",
     "level": "Advanced"
@@ -986,7 +1162,7 @@
   {
     "id": "GOV-15",
     "title": "A required report uses an internal read object with no current replacement. Would you accept Level C, and under what conditions?",
-    "title_ru": "Нужный отчёт читает внутренний объект без доступной замены. Допустим ли Level C и при каких условиях?",
+    "title_ru": "Отчёту нужен внутренний объект чтения без доступной замены. При каких условиях допустим уровень C?",
     "topic": "Clean Core & extensibility",
     "section": "Exceptions & delivery governance",
     "level": "Advanced"
@@ -994,7 +1170,7 @@
   {
     "id": "GOV-16",
     "title": "How would you assess a solution that uses a released CDS query, a classified classic BAPI, an internal class, and a modification?",
-    "title_ru": "Как оценить решение с released CDS query, classic BAPI, внутренним классом и модификацией?",
+    "title_ru": "Как оценить решение, где есть выпущенный запрос CDS, классический BAPI, внутренний класс и модификация SAP?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Applied"
@@ -1002,7 +1178,7 @@
   {
     "id": "GOV-17",
     "title": "The sponsor says Clean Core is a developer concern and rejects funding for integration monitoring and data cleanup. How would you negotiate?",
-    "title_ru": "Спонсор считает Clean Core делом разработчиков и не финансирует мониторинг интеграций и очистку данных. Как договориться?",
+    "title_ru": "Заказчик считает Clean Core делом разработчиков и не выделяет бюджет на мониторинг интеграций и очистку данных. Как обосновать затраты?",
     "topic": "Clean Core & extensibility",
     "section": "Modernization & upgrade planning",
     "level": "Advanced"
@@ -1010,7 +1186,7 @@
   {
     "id": "GOV-18",
     "title": "An interview panel shows an A-D chart with ATC priorities. What would you clarify before treating it as a release gate?",
-    "title_ru": "На интервью показали схему A–D с приоритетами ATC. Что уточнить до её использования для допуска к выпуску?",
+    "title_ru": "На собеседовании показали уровни A–D и приоритеты ATC. Что уточнить перед использованием этой схемы для допуска к выпуску?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Applied"
@@ -1042,7 +1218,7 @@
   {
     "id": "HTTP-04",
     "title": "What do safe and idempotent mean, and how do they affect retries?",
-    "title_ru": "Что означают safe и idempotent и как это связано с повторными попытками?",
+    "title_ru": "Как безопасность и идемпотентность HTTP-метода влияют на повтор запроса?",
     "topic": "Protocols & integration",
     "section": "HTTP, REST & formats",
     "level": "Applied"
@@ -1098,7 +1274,7 @@
   {
     "id": "HTTP-11",
     "title": "How do authentication, authorization, CORS and CSRF differ?",
-    "title_ru": "Чем отличаются authentication, authorization, CORS и CSRF?",
+    "title_ru": "Чем отличаются аутентификация, авторизация, CORS и защита от CSRF?",
     "topic": "Protocols & integration",
     "section": "HTTP, REST & formats",
     "level": "Core"
@@ -1114,7 +1290,7 @@
   {
     "id": "HTTP-13",
     "title": "How do you send a GET request with released ABAP HTTP APIs?",
-    "title_ru": "Как отправить GET через released HTTP API в ABAP?",
+    "title_ru": "Как отправить GET через разрешённые для ABAP Cloud API HTTP-клиента?",
     "topic": "Protocols & integration",
     "section": "HTTP, REST & formats",
     "level": "Applied"
@@ -1130,7 +1306,7 @@
   {
     "id": "INTF-01",
     "title": "What does an IDoc contain, and how do message type, basic type, and extension differ?",
-    "title_ru": "Из чего состоит IDoc и чем отличаются message type, basic type и extension?",
+    "title_ru": "Из чего состоит IDoc и чем отличаются тип сообщения, базовый тип и расширение?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Core"
@@ -1138,7 +1314,7 @@
   {
     "id": "INTF-02",
     "title": "What do ALE distribution models, partner profiles, ports, and process codes do?",
-    "title_ru": "Для чего нужны ALE distribution model, partner profile, port и process code?",
+    "title_ru": "За что отвечают модель распределения ALE, профиль партнёра, порт и код процесса?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Core"
@@ -1154,7 +1330,7 @@
   {
     "id": "INTF-04",
     "title": "How do you interpret common IDoc statuses without overstating success?",
-    "title_ru": "Как понимать распространённые IDoc-статусы, не приписывая им лишних гарантий?",
+    "title_ru": "Что означают статусы IDoc 03, 51, 53 и 64?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Core"
@@ -1162,7 +1338,7 @@
   {
     "id": "INTF-05",
     "title": "How would you investigate an IDoc that is missing or has failed?",
-    "title_ru": "Как расследовать отсутствие или ошибку IDoc?",
+    "title_ru": "Как найти пропавший IDoc или причину ошибки при его обработке?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Applied"
@@ -1178,7 +1354,7 @@
   {
     "id": "INTF-07",
     "title": "What is SAP Application Interface Framework, and what is it not?",
-    "title_ru": "Что такое SAP Application Interface Framework и чем он не является?",
+    "title_ru": "Для чего нужен SAP Application Interface Framework (AIF) и где границы его возможностей?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Core"
@@ -1186,7 +1362,7 @@
   {
     "id": "INTF-08",
     "title": "How do AIF structure mappings, value mappings, checks, and actions work together?",
-    "title_ru": "Как связаны AIF structure mapping, value mapping, checks и actions?",
+    "title_ru": "Как в AIF связаны преобразования структуры и значений, проверки и действия?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Applied"
@@ -1194,7 +1370,7 @@
   {
     "id": "INTF-09",
     "title": "How would you configure useful and secure AIF monitoring?",
-    "title_ru": "Как настроить полезный и безопасный AIF monitoring?",
+    "title_ru": "Как настроить удобный и безопасный мониторинг в AIF?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Applied"
@@ -1218,7 +1394,7 @@
   {
     "id": "INTF-12",
     "title": "What security and end-to-end tests would you require for an IDoc or AIF interface?",
-    "title_ru": "Какие проверки безопасности и end-to-end нужны IDoc- или AIF-интерфейсу?",
+    "title_ru": "Как проверить безопасность и полный цикл обработки интерфейса IDoc или AIF?",
     "topic": "Protocols & integration",
     "section": "IDoc & AIF",
     "level": "Advanced"
@@ -1226,7 +1402,7 @@
   {
     "id": "MODEL-01",
     "title": "A new consumption entity exposes orders outside the user's sales organization. The base CDS has DCL. What do you investigate?",
-    "title_ru": "Новая сущность потребления показывает заказы чужой сбытовой организации, хотя базовый CDS имеет DCL. Что проверить?",
+    "title_ru": "Сервис показывает заказы чужой сбытовой организации, хотя на базовом представлении есть DCL. Что проверить?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
@@ -1242,7 +1418,7 @@
   {
     "id": "MODEL-03",
     "title": "A custom query returns only authorized rows but an unrestricted total count. Is it secure?",
-    "title_ru": "Custom query возвращает только разрешённые строки, но общий count без ограничений. Это безопасно?",
+    "title_ru": "Собственный запрос возвращает разрешённые строки, но считает все записи. Безопасно ли это?",
     "topic": "CDS modeling & security",
     "section": "Custom queries & virtual elements",
     "level": "Applied"
@@ -1250,7 +1426,7 @@
   {
     "id": "MODEL-04",
     "title": "A query-provider filter cannot be converted to simple ranges. A developer catches the exception and returns everything. What is the correction?",
-    "title_ru": "Фильтр query provider нельзя преобразовать в простые ranges. Разработчик подавил исключение и вернул всё. Как исправить?",
+    "title_ru": "Фильтр не преобразуется в простые диапазоны. Обработчик подавил исключение и вернул все строки. Как исправить?",
     "topic": "CDS modeling & security",
     "section": "Custom queries & virtual elements",
     "level": "Advanced"
@@ -1258,7 +1434,7 @@
   {
     "id": "MODEL-05",
     "title": "A paged custom entity repeats some rows after an insertion. How would you make the contract predictable?",
-    "title_ru": "Custom entity с постраничным чтением повторяет строки после вставки. Как сделать поведение предсказуемым?",
+    "title_ru": "После вставки в списке custom entity повторяются строки на соседних страницах. Что изменить?",
     "topic": "CDS modeling & security",
     "section": "Custom queries & virtual elements",
     "level": "Advanced"
@@ -1266,7 +1442,7 @@
   {
     "id": "MODEL-06",
     "title": "Adding a language-dependent text association doubles order totals. Would DISTINCT be a good fix?",
-    "title_ru": "Association к языковым текстам удвоила суммы заказов. Хорошее ли решение DISTINCT?",
+    "title_ru": "После добавления текстов на разных языках суммы удвоились. Поможет ли DISTINCT?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Applied"
@@ -1274,7 +1450,7 @@
   {
     "id": "MODEL-07",
     "title": "A CDS report sums 100 EUR and 100 USD into 200. What should the model and service do?",
-    "title_ru": "CDS-отчёт сложил 100 EUR и 100 USD в 200. Что должны делать модель и сервис?",
+    "title_ru": "Отчёт CDS сложил 100 EUR и 100 USD и показал 200. Как исправить расчёт?",
     "topic": "CDS modeling & security",
     "section": "Analytics, amounts & aggregation",
     "level": "Applied"
@@ -1282,7 +1458,7 @@
   {
     "id": "MODEL-08",
     "title": "A transactional projection needs a calculated field that its provider contract does not permit. How do you redesign it?",
-    "title_ru": "Transactional projection нужно вычисляемое поле, которое не разрешает её provider contract. Как изменить дизайн?",
+    "title_ru": "Контракт транзакционной проекции запрещает нужное вычисляемое поле. Куда перенести расчёт?",
     "topic": "CDS modeling & security",
     "section": "Projections, annotations & evolution",
     "level": "Advanced"
@@ -1290,7 +1466,7 @@
   {
     "id": "MODEL-09",
     "title": "The business wants to sort a million-row list by a virtual element computed through a remote call. What would you propose?",
-    "title_ru": "Бизнес хочет сортировать миллион строк по virtual element, вычисляемому удалённым вызовом. Что предложить?",
+    "title_ru": "Миллион строк нужно сортировать по виртуальному полю из внешнего сервиса. Что предложить?",
     "topic": "CDS modeling & security",
     "section": "Custom queries & virtual elements",
     "level": "Advanced"
@@ -1298,7 +1474,7 @@
   {
     "id": "MODEL-10",
     "title": "Two rows in a service share the declared CDS key after a join. Why is this more than a display issue?",
-    "title_ru": "После join две строки сервиса имеют одинаковый объявленный CDS key. Почему это не просто ошибка отображения?",
+    "title_ru": "После JOIN две строки сервиса получили одинаковый ключ CDS. Чем это опасно?",
     "topic": "CDS modeling & security",
     "section": "Entities, keys & relationships",
     "level": "Applied"
@@ -1306,7 +1482,7 @@
   {
     "id": "MODEL-11",
     "title": "A value help reveals customer names that the order list hides. Where should the fix live?",
-    "title_ru": "Value help показывает имена клиентов, скрытые в списке заказов. Где исправлять?",
+    "title_ru": "Список выбора (value help) показывает имена клиентов, которых нельзя видеть в заказах. Где исправить доступ?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
@@ -1314,7 +1490,7 @@
   {
     "id": "MODEL-12",
     "title": "A batch job asks to use privileged EML because normal authorization rejects it. How do you evaluate the request?",
-    "title_ru": "Фоновое задание просит privileged EML, потому что обычная проверка полномочий отказывает. Как оценить запрос?",
+    "title_ru": "Фоновому заданию не хватает прав. Как оценить предложение использовать PRIVILEGED в EML?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
@@ -1322,7 +1498,7 @@
   {
     "id": "MODEL-13",
     "title": "A developer uses IN LOCAL MODE in a helper to avoid feature checks. What makes the helper safe or unsafe?",
-    "title_ru": "Вспомогательный метод использует IN LOCAL MODE для обхода feature checks. Что делает его безопасным или опасным?",
+    "title_ru": "Метод использует IN LOCAL MODE и пропускает проверки доступности. Как оценить безопасность такого вызова?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
@@ -1330,7 +1506,7 @@
   {
     "id": "MODEL-14",
     "title": "A CDS unit test passes, but the same entity leaks data for a restricted user. What may the test be missing?",
-    "title_ru": "CDS Unit Test проходит, но пользователь с ограниченными правами видит лишние данные. Чего может не быть в тесте?",
+    "title_ru": "Модульный тест CDS проходит, но пользователь видит лишние данные. Чего могло не хватить в тесте?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
@@ -1338,7 +1514,7 @@
   {
     "id": "MODEL-15",
     "title": "An integration user can access all tenants or clients through a custom read provider. What boundaries must be reviewed?",
-    "title_ru": "Интеграционный пользователь видит все tenant и манданты через собственный read provider. Какие границы проверить?",
+    "title_ru": "Через собственный обработчик запросов учётная запись интеграции видит данные всех клиентов. Какие границы доступа проверить?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
@@ -1346,7 +1522,7 @@
   {
     "id": "MODEL-16",
     "title": "A projection hides an operation, but another consumer can still call the base BO. Is hiding sufficient?",
-    "title_ru": "Projection скрывает операцию, но другой потребитель вызывает базовый BO. Достаточно ли скрытия?",
+    "title_ru": "Проекция не открывает операцию, но другой клиент может вызвать базовый объект. Достаточно ли этого ограничения?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
@@ -1354,7 +1530,7 @@
   {
     "id": "MODEL-17",
     "title": "A released entity gains a new field that is expensive and sensitive. Is an additive change automatically safe?",
-    "title_ru": "В released-сущность добавляют дорогое и чувствительное поле. Безопасно ли любое добавление?",
+    "title_ru": "В выпущенную сущность добавляют конфиденциальное поле с дорогим расчётом. Безопасно ли такое изменение?",
     "topic": "CDS modeling & security",
     "section": "Projections, annotations & evolution",
     "level": "Advanced"
@@ -1362,7 +1538,7 @@
   {
     "id": "MODEL-18",
     "title": "An analytical requirement is added to a transactional BO. Would you put every aggregate into its projection?",
-    "title_ru": "К транзакционному BO добавили аналитику. Стоит ли поместить все агрегаты в его projection?",
+    "title_ru": "Нужна аналитика по транзакционному объекту. Стоит ли переносить все итоги в его проекцию?",
     "topic": "CDS modeling & security",
     "section": "Analytics, amounts & aggregation",
     "level": "Advanced"
@@ -1372,7 +1548,7 @@
     "title": "OData V2 vs V4: what really changes, and what are the benefits of each?",
     "title_ru": "OData V2 и V4: в чём реальная разница и преимущества каждой версии?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Core"
   },
   {
@@ -1380,31 +1556,31 @@
     "title": "What does $metadata describe?",
     "title_ru": "Что описывает $metadata?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Core"
   },
   {
     "id": "ODATA-03",
-    "title": "What are the main query options?",
-    "title_ru": "Какие основные query options есть в OData?",
+    "title": "Which OData query options control fields, rows, order and related data?",
+    "title_ru": "Какие параметры запроса чаще всего используют в OData?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Core"
   },
   {
     "id": "ODATA-04",
     "title": "How do paging and total count work in V2 and V4?",
-    "title_ru": "Как работают paging и total count в V2 и V4?",
+    "title_ru": "Как в OData V2 и V4 получить страницу и общее число строк?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Applied"
   },
   {
     "id": "ODATA-05",
     "title": "What is the difference between actions and functions?",
-    "title_ru": "Чем actions отличаются от functions?",
+    "title_ru": "Чем отличаются действие (action) и функция (function) в OData?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Core"
   },
   {
@@ -1412,39 +1588,39 @@
     "title": "How do ETags prevent lost updates?",
     "title_ru": "Как ETags предотвращают потерю изменений?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Applied"
   },
   {
     "id": "ODATA-07",
     "title": "Is a batch request one database transaction?",
-    "title_ru": "Является ли batch request одной транзакцией базы данных?",
+    "title_ru": "Всегда ли запрос $batch выполняется в одной транзакции базы данных?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Applied"
   },
   {
     "id": "ODATA-08",
     "title": "What are MPC_EXT and DPC_EXT in classic Gateway?",
-    "title_ru": "Что такое MPC_EXT и DPC_EXT в classic Gateway?",
+    "title_ru": "Для чего нужны MPC_EXT и DPC_EXT в классическом SAP Gateway?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Core"
   },
   {
     "id": "ODATA-09",
-    "title": "How do authentication authorization and CSRF differ?",
-    "title_ru": "Чем отличаются authentication, authorization и CSRF?",
+    "title": "How do authentication, authorization and CSRF protection differ?",
+    "title_ru": "Чем отличаются аутентификация, авторизация и защита от CSRF?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Core"
   },
   {
     "id": "ODATA-10",
-    "title": "How do you design dates media and errors?",
+    "title": "How do you model dates, files and errors in OData?",
     "title_ru": "Как проектировать даты, файлы и ошибки в OData?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Applied"
   },
   {
@@ -1452,7 +1628,7 @@
     "title": "How do you troubleshoot a slow or failing Fiori request?",
     "title_ru": "Как исследовать медленный или ошибочный запрос Fiori?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Applied"
   },
   {
@@ -1460,8 +1636,16 @@
     "title": "How do you evolve an existing API safely?",
     "title_ru": "Как безопасно развивать существующий API?",
     "topic": "Protocols & integration",
-    "section": "OData & Fiori",
+    "section": "OData & SAP Gateway",
     "level": "Advanced"
+  },
+  {
+    "id": "ODATA-13",
+    "title": "How do OData and RFC differ, and when would you choose each?",
+    "title_ru": "Чем OData отличается от RFC и когда что выбрать?",
+    "topic": "Protocols & integration",
+    "section": "OData & SAP Gateway",
+    "level": "Core"
   },
   {
     "id": "OO-01",
@@ -1586,7 +1770,7 @@
   {
     "id": "OO-16",
     "title": "Singleton, Factory or Facade: how do you choose with a simple example?",
-    "title_ru": "Singleton, Factory или Facade: как выбрать на простом примере?",
+    "title_ru": "Когда выбрать Singleton, Factory или Facade? Приведите простой пример.",
     "topic": "ABAP, OO & patterns",
     "section": "Patterns",
     "level": "Core"
@@ -1610,7 +1794,7 @@
   {
     "id": "OODEEP-02",
     "title": "A new price-provider implementation rejects quantities below ten although the interface accepts any positive quantity. Is it a valid substitute?",
-    "title_ru": "Новый поставщик цены отклоняет количество меньше десяти, хотя интерфейс разрешает любое положительное. Это корректная замена?",
+    "title_ru": "Интерфейс расчёта цены допускает любое положительное количество. Можно ли заменить реализацию на ту, которая принимает минимум десять единиц?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Applied"
@@ -1618,7 +1802,7 @@
   {
     "id": "OODEEP-03",
     "title": "Two unrelated services share a capability and some validation code. Should their callers depend on an abstract superclass?",
-    "title_ru": "Два несвязанных сервиса имеют общую возможность и часть проверок. Должны ли потребители зависеть от абстрактного суперкласса?",
+    "title_ru": "У двух независимых сервисов есть общая операция и часть проверок. Нужен ли их клиентам абстрактный суперкласс?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Applied"
@@ -1634,7 +1818,7 @@
   {
     "id": "OODEEP-05",
     "title": "A local test class needs access to private state. What does granting friendship expose, and what does it not imply?",
-    "title_ru": "Локальному тестовому классу нужно закрытое состояние. Что даёт friendship и чего она не означает?",
+    "title_ru": "Локальному тестовому классу нужен доступ к закрытому состоянию. Какие права даёт дружба классов в ABAP?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Applied"
@@ -1642,7 +1826,7 @@
   {
     "id": "OODEEP-06",
     "title": "Two references point to one resource-owning object. Does clearing one reference close the resource or destroy the object?",
-    "title_ru": "Две ссылки ведут к объекту, владеющему ресурсом. CLEAR одной закроет ресурс или уничтожит объект?",
+    "title_ru": "Две ссылки ведут к объекту, который владеет ресурсом. Что произойдёт с ресурсом и объектом после CLEAR одной ссылки?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Applied"
@@ -1650,7 +1834,7 @@
   {
     "id": "OODEEP-07",
     "title": "An object can be created with a missing repository and fails much later on its first business call. What would you change?",
-    "title_ru": "Объект создаётся без обязательного репозитория и падает намного позже. Что изменить?",
+    "title_ru": "Объект создаётся без обязательного репозитория и сообщает об ошибке намного позже. Что изменить?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Applied"
@@ -1674,7 +1858,7 @@
   {
     "id": "OODEEP-10",
     "title": "A getter returns a reference to a mutable internal collection. Has private visibility protected the object's invariants?",
-    "title_ru": "Метод чтения возвращает ссылку на изменяемую внутреннюю коллекцию. Защищает ли PRIVATE инварианты?",
+    "title_ru": "Метод чтения возвращает ссылку на изменяемую внутреннюю таблицу. Поможет ли PRIVATE сохранить правила изменения данных?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Applied"
@@ -1682,7 +1866,7 @@
   {
     "id": "OODEEP-11",
     "title": "A widely used provider interface needs an optional new capability. How do you avoid forcing unrelated implementations into fake behavior?",
-    "title_ru": "Широко используемому интерфейсу нужна необязательная новая возможность. Как не заставить все реализации имитировать её?",
+    "title_ru": "Как добавить необязательную операцию в широко используемый интерфейс, если часть классов её не поддерживает?",
     "topic": "ABAP, OO & patterns",
     "section": "OO contracts",
     "level": "Advanced"
@@ -1698,7 +1882,7 @@
   {
     "id": "OPS-01",
     "title": "How would you test a Submit action without replacing the business object you are supposed to verify?",
-    "title_ru": "Как протестировать action Submit, не подменив сам проверяемый BO?",
+    "title_ru": "Как проверить действие Submit, сохранив в тесте настоящую логику бизнес-объекта?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
     "level": "Applied"
@@ -1706,7 +1890,7 @@
   {
     "id": "OPS-02",
     "title": "When would SQL doubles, CDS doubles and RAP BO doubles give misleading confidence?",
-    "title_ru": "Когда SQL doubles, CDS doubles и RAP BO doubles дают ложную уверенность?",
+    "title_ru": "Когда тестовые подстановки SQL, CDS и RAP дают ложную уверенность?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
     "level": "Applied"
@@ -1714,7 +1898,7 @@
   {
     "id": "OPS-03",
     "title": "A bulk EML action processes ten requests and rejects two. What should its test assert?",
-    "title_ru": "Массовая EML action обрабатывает десять запросов и отклоняет два. Что проверяет тест?",
+    "title_ru": "Действие RAP обрабатывает через EML десять заявок и отклоняет две. Что должен проверить тест?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
     "level": "Applied"
@@ -1722,7 +1906,7 @@
   {
     "id": "OPS-04",
     "title": "A draft test passes when run alone but fails after another test. What would you inspect?",
-    "title_ru": "Тест draft проходит отдельно, но падает после другого теста. Что искать?",
+    "title_ru": "Тест черновика проходит отдельно, но падает после другого теста. Что проверить?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
     "level": "Applied"
@@ -1730,7 +1914,7 @@
   {
     "id": "OPS-05",
     "title": "How do you prove optimistic concurrency rather than merely calling the same update twice?",
-    "title_ru": "Как доказать оптимистическую защиту от конкурирующих изменений, а не просто дважды вызвать update?",
+    "title_ru": "Как проверить оптимистическую блокировку при одновременном редактировании?",
     "topic": "Testing, delivery & operations",
     "section": "Security & concurrency tests",
     "level": "Advanced"
@@ -1738,7 +1922,7 @@
   {
     "id": "OPS-06",
     "title": "Fiori still displays an old total after a successful action. How do you separate UI refresh from backend correctness?",
-    "title_ru": "Fiori показывает старый итог после успешной action. Как отделить обновление UI от ошибки backend?",
+    "title_ru": "После успешного действия Fiori показывает старый итог. Как отличить ошибку обновления экрана от ошибки сервера?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Applied"
@@ -1746,7 +1930,7 @@
   {
     "id": "OPS-07",
     "title": "A RAP list becomes slow after enabling count and expanding children. What do you measure first?",
-    "title_ru": "Список RAP замедлился после добавления count и expand дочерних записей. Что измерить первым?",
+    "title_ru": "Список RAP замедлился после добавления $count и $expand. Что измерить сначала?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
@@ -1754,7 +1938,7 @@
   {
     "id": "OPS-08",
     "title": "A custom entity calls a remote API once for every returned row. How would you remove the N+1 pattern?",
-    "title_ru": "Custom entity вызывает удалённый API для каждой строки. Как убрать N+1?",
+    "title_ru": "Для каждой строки custom entity вызывается удалённый API. Как убрать проблему N+1?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
@@ -1762,7 +1946,7 @@
   {
     "id": "OPS-09",
     "title": "A service works in development but fails after transport. What evidence should the handoff have included?",
-    "title_ru": "Сервис работает в системе разработки, но не работает после переноса. Что должна была содержать инструкция поставки?",
+    "title_ru": "После переноса сервис перестал работать. Что стоило включить в инструкцию по поставке?",
     "topic": "Testing, delivery & operations",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
@@ -1770,7 +1954,7 @@
   {
     "id": "OPS-10",
     "title": "How would you evolve a released RAP service when an action needs a new mandatory input?",
-    "title_ru": "Как изменить released RAP service, если action нужен новый обязательный параметр?",
+    "title_ru": "Как добавить обязательный параметр в действие выпущенного сервиса RAP?",
     "topic": "Testing, delivery & operations",
     "section": "Delivery, compatibility & release evidence",
     "level": "Advanced"
@@ -1778,7 +1962,7 @@
   {
     "id": "OPS-11",
     "title": "A remote approval succeeded, but the RAP caller timed out. How should an operator recover?",
-    "title_ru": "Удалённое согласование прошло, но RAP-потребитель получил тайм-аут. Как восстанавливать?",
+    "title_ru": "Внешняя система согласовала заявку, но вызывающее приложение RAP получило тайм-аут. Как восстановить результат?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
@@ -1794,7 +1978,7 @@
   {
     "id": "OPS-13",
     "title": "A production incident starts after a release. How do you contain it without making the data worse?",
-    "title_ru": "После выпуска возник сбой в рабочей системе. Как остановить ущерб, не ухудшив данные?",
+    "title_ru": "После выпуска версии в рабочей системе начались сбои. Как не усугубить проблему с данными?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
@@ -1802,7 +1986,7 @@
   {
     "id": "OPS-14",
     "title": "What belongs in a RAP release gate beyond a passing ATC run?",
-    "title_ru": "Что нужно для допуска RAP-изменения к выпуску кроме успешного ATC?",
+    "title_ru": "Что проверить перед выпуском изменений RAP помимо ATC?",
     "topic": "Testing, delivery & operations",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
@@ -1826,7 +2010,7 @@
   {
     "id": "OPS-17",
     "title": "A cloud job processes 500,000 records and times out. How would you redesign it?",
-    "title_ru": "Облачное фоновое задание обрабатывает 500 000 записей и не укладывается в тайм-аут. Как переделать?",
+    "title_ru": "Облачное задание не успевает обработать 500 000 записей. Как его переработать?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
@@ -1834,7 +2018,7 @@
   {
     "id": "OPS-18",
     "title": "How would you communicate senior readiness when you can review code locally but cannot run SAP checks?",
-    "title_ru": "Как описать готовность решения, если доступно только ревью локального кода, а SAP-проверки ещё не запускались?",
+    "title_ru": "Как оценить готовность решения, если доступен локальный код, а проверки в SAP запустить нельзя?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
     "level": "Core"
@@ -1874,7 +2058,7 @@
   {
     "id": "PAT-05",
     "title": "Three handlers can route a request to an approver. The first matching rule should win. How would you implement and test Chain of Responsibility?",
-    "title_ru": "Три обработчика выбирают согласующего; должно победить первое совпавшее правило. Как применить Chain of Responsibility?",
+    "title_ru": "Согласующего выбирают три обработчика. Должно сработать первое подходящее правило. Как применить и проверить Chain of Responsibility?",
     "topic": "ABAP, OO & patterns",
     "section": "Patterns",
     "level": "Applied"
@@ -1882,7 +2066,7 @@
   {
     "id": "PAT-06",
     "title": "A local ABAP event updates an ALV, and the team proposes another handler to start an external workflow. What boundary has changed?",
-    "title_ru": "Локальное событие ABAP обновляет ALV, а новый обработчик должен запускать внешний workflow. Какая граница изменилась?",
+    "title_ru": "Локальное событие ABAP обновляет ALV. Теперь нужен ещё и запуск внешнего процесса согласования. Что нужно изменить?",
     "topic": "ABAP, OO & patterns",
     "section": "Patterns",
     "level": "Applied"
@@ -1890,7 +2074,7 @@
   {
     "id": "PAT-07",
     "title": "A command object represents Submit and can be queued or retried. Does using Command make execution idempotent or undoable?",
-    "title_ru": "Command представляет Submit и может попасть в очередь или выполняться повторно. Даёт ли паттерн идемпотентность и отмену?",
+    "title_ru": "Команду Submit можно поставить в очередь или выполнить повторно. Гарантирует ли паттерн Command идемпотентность и возможность отмены?",
     "topic": "ABAP, OO & patterns",
     "section": "Patterns",
     "level": "Advanced"
@@ -1898,7 +2082,7 @@
   {
     "id": "PAT-08",
     "title": "A repository interface improves testability, but its RAP implementation reads managed persistence directly. What can go wrong?",
-    "title_ru": "Интерфейс Repository упрощает тесты, но его RAP-реализация читает managed-таблицы напрямую. Что может пойти не так?",
+    "title_ru": "Репозиторий в managed RAP читает таблицы напрямую. Почему удобный для тестов интерфейс Repository может вернуть устаревшие данные?",
     "topic": "ABAP, OO & patterns",
     "section": "Patterns",
     "level": "Applied"
@@ -1906,7 +2090,7 @@
   {
     "id": "PAT-09",
     "title": "A singleton caches the current approver and makes tests pass alone but fail as a suite. How do you redesign its lifetime?",
-    "title_ru": "Singleton кеширует текущего согласующего; тесты проходят отдельно, но падают вместе. Как изменить срок жизни?",
+    "title_ru": "Singleton кеширует текущего согласующего. Тесты проходят отдельно, но падают вместе. Как изменить срок жизни данных?",
     "topic": "ABAP, OO & patterns",
     "section": "Patterns",
     "level": "Applied"
@@ -1954,7 +2138,7 @@
   {
     "id": "RAP-03",
     "title": "What is the transactional buffer?",
-    "title_ru": "Что такое transactional buffer?",
+    "title_ru": "Что хранит транзакционный буфер RAP?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Core"
@@ -1970,14 +2154,14 @@
   {
     "id": "RAP-05",
     "title": "What are the steps of the RAP save sequence, and where is the point of no return?",
-    "title_ru": "Каковы шаги RAP save sequence и где находится point of no return?",
+    "title_ru": "Как проходит сохранение в RAP (save sequence) и где находится точка невозврата?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Applied"
   },
   {
     "id": "RAP-06",
-    "title": "Determination validation action or precheck?",
+    "title": "When do you use a determination, validation, action or precheck?",
     "title_ru": "Когда использовать determination, validation, action или precheck?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
@@ -1985,7 +2169,7 @@
   },
   {
     "id": "RAP-07",
-    "title": "How do FAILED REPORTED and MAPPED differ?",
+    "title": "How do FAILED, REPORTED and MAPPED differ?",
     "title_ru": "Чем отличаются FAILED, REPORTED и MAPPED?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
@@ -2009,7 +2193,7 @@
   },
   {
     "id": "RAP-10",
-    "title": "What do %cid %cid_ref %tky and %pid mean?",
+    "title": "What do %cid, %cid_ref, %tky and %pid mean?",
     "title_ru": "Что означают %cid, %cid_ref, %tky и %pid?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
@@ -2017,8 +2201,8 @@
   },
   {
     "id": "RAP-11",
-    "title": "Early numbering versus late numbering?",
-    "title_ru": "Чем early numbering отличается от late numbering?",
+    "title": "How do early and late numbering differ in RAP?",
+    "title_ru": "Чем ранняя нумерация (early numbering) отличается от поздней (late numbering)?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
     "level": "Applied"
@@ -2026,7 +2210,7 @@
   {
     "id": "RAP-12",
     "title": "What problem does draft solve?",
-    "title_ru": "Какую проблему решает draft?",
+    "title_ru": "Зачем в RAP нужен черновик (draft)?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Core"
@@ -2034,7 +2218,7 @@
   {
     "id": "RAP-13",
     "title": "Can you rely on determination and validation order?",
-    "title_ru": "Можно ли полагаться на порядок determinations и validations?",
+    "title_ru": "Можно ли полагаться на порядок выполнения determinations и validations?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -2042,7 +2226,7 @@
   {
     "id": "RAP-14",
     "title": "How does persistent field mapping work?",
-    "title_ru": "Как работает persistent field mapping?",
+    "title_ru": "Как связать поля CDS с колонками таблицы в RAP?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Core"
@@ -2058,7 +2242,7 @@
   {
     "id": "RAP-16",
     "title": "How do you group a multi-select Fiori action into one changeset with InvocationGrouping?",
-    "title_ru": "Как объединить Fiori action для нескольких выбранных строк в один changeset через InvocationGrouping?",
+    "title_ru": "Как через InvocationGrouping объединить действие для нескольких строк Fiori в одну группу изменений (changeset)?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -2082,15 +2266,15 @@
   {
     "id": "RAP-19",
     "title": "How do an order and its items form one managed RAP business object?",
-    "title_ru": "Как заказ и его позиции образуют один managed RAP business object?",
+    "title_ru": "Как заказ и его позиции образуют один бизнес-объект в managed RAP?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Core"
   },
   {
     "id": "RAP-20",
-    "title": "Create or an action exists in the BO but is missing in the service. What do you check?",
-    "title_ru": "Create или action есть в BO, но отсутствует в сервисе. Что проверить?",
+    "title": "A business object supports create or an action, but the service omits it. What do you check?",
+    "title_ru": "В бизнес-объекте есть create или действие, а в сервисе их нет. Что проверить?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Applied"
@@ -2106,7 +2290,7 @@
   {
     "id": "RAP-22",
     "title": "Why does EML need derived types and %control instead of a database-table row?",
-    "title_ru": "Зачем EML нужны derived types и %control вместо строки таблицы базы данных?",
+    "title_ru": "Зачем в EML нужны производные типы и %control, если есть строка таблицы?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
     "level": "Core"
@@ -2114,7 +2298,7 @@
   {
     "id": "RAP-23",
     "title": "What must change when a managed RAP BO becomes draft-enabled?",
-    "title_ru": "Что нужно изменить, чтобы managed RAP BO поддерживал draft?",
+    "title_ru": "Что нужно изменить для поддержки черновиков в managed RAP?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Applied"
@@ -2122,7 +2306,7 @@
   {
     "id": "RAP-24",
     "title": "What is a determine action, and how does it differ from a determination or ordinary action?",
-    "title_ru": "Что такое determine action и чем она отличается от determination и обычной action?",
+    "title_ru": "Чем determine action отличается от determination и обычного действия?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -2130,7 +2314,7 @@
   {
     "id": "RFC-01",
     "title": "How does a function module differ from an ABAP method?",
-    "title_ru": "Чем function module отличается от метода ABAP?",
+    "title_ru": "Чем функциональный модуль отличается от метода ABAP?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Core"
@@ -2138,7 +2322,7 @@
   {
     "id": "RFC-02",
     "title": "How do synchronous, asynchronous, transactional, queued, and background RFC differ?",
-    "title_ru": "Чем отличаются synchronous, asynchronous, transactional, queued и background RFC?",
+    "title_ru": "Чем различаются sRFC, aRFC, tRFC, qRFC и bgRFC?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Core"
@@ -2146,7 +2330,7 @@
   {
     "id": "RFC-03",
     "title": "What is the difference between a BAPI and an RFC-enabled function module?",
-    "title_ru": "Чем BAPI отличается от RFC-enabled function module?",
+    "title_ru": "Чем BAPI отличается от функционального модуля с удалённым доступом по RFC?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Core"
@@ -2186,7 +2370,7 @@
   {
     "id": "RFC-08",
     "title": "Why are WAIT and implicit database commits important in parallel processing?",
-    "title_ru": "Почему WAIT и неявные database COMMIT важны при параллельной обработке?",
+    "title_ru": "Чем важны WAIT и неявная фиксация изменений при параллельной обработке?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
@@ -2194,7 +2378,7 @@
   {
     "id": "RFC-09",
     "title": "How would you design parallel workers that can be restarted safely?",
-    "title_ru": "Как спроектировать workers с безопасным перезапуском?",
+    "title_ru": "Как организовать параллельные задачи с безопасным перезапуском?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
@@ -2202,7 +2386,7 @@
   {
     "id": "RFC-10",
     "title": "How do you schedule and troubleshoot a classic background job?",
-    "title_ru": "Как запланировать и диагностировать classic background job?",
+    "title_ru": "Как запланировать фоновое задание в классическом ABAP и найти причину сбоя?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
@@ -2210,7 +2394,7 @@
   {
     "id": "RFC-11",
     "title": "How do application jobs differ from classic report scheduling in ABAP Cloud?",
-    "title_ru": "Чем application jobs отличаются от classic report scheduling в ABAP Cloud?",
+    "title_ru": "Чем Application Jobs в ABAP Cloud отличаются от классического планирования отчётов?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
@@ -2218,7 +2402,7 @@
   {
     "id": "RFC-12",
     "title": "Which operational and security checks make RFC or job processing production-ready?",
-    "title_ru": "Какие проверки эксплуатации и безопасности нужны RFC или job перед production?",
+    "title_ru": "Что проверить перед запуском RFC или фонового задания в рабочей системе?",
     "topic": "Protocols & integration",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
@@ -2226,7 +2410,7 @@
   {
     "id": "RICEFW-01",
     "title": "What does RICEFW mean, and how would you scope a deliverable?",
-    "title_ru": "Что означает RICEFW и как определить объём результата?",
+    "title_ru": "Что означает RICEFW и как оценить объём работ?",
     "topic": "Enhancements & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Core"
@@ -2234,7 +2418,7 @@
   {
     "id": "RICEFW-02",
     "title": "How do you choose between a standard API, IDoc, migration tooling, and BDC?",
-    "title_ru": "Как выбрать стандартный API, IDoc, инструменты миграции или BDC?",
+    "title_ru": "Когда выбрать стандартный API, IDoc, инструмент миграции или BDC?",
     "topic": "Enhancements & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Applied"
@@ -2290,7 +2474,7 @@
   {
     "id": "RICEFW-09",
     "title": "How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?",
-    "title_ru": "Чем отличаются classic Workflow, Flexible Workflow и SAP Build Process Automation?",
+    "title_ru": "Чем отличаются классический SAP Business Workflow, Flexible Workflow и SAP Build Process Automation?",
     "topic": "Enhancements & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Core"
@@ -2338,7 +2522,7 @@
   {
     "id": "RICEFW-15",
     "title": "Which S/4HANA changes can affect existing ABAP developments?",
-    "title_ru": "Какие изменения S/4HANA могут повлиять на существующий ABAP?",
+    "title_ru": "Какие изменения в S/4HANA затрагивают существующий код ABAP?",
     "topic": "Enhancements & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Applied"
@@ -2370,7 +2554,7 @@
   {
     "id": "SQL-04",
     "title": "How can a LEFT OUTER JOIN accidentally behave like an inner join?",
-    "title_ru": "Как LEFT OUTER JOIN может случайно превратиться по поведению в INNER JOIN?",
+    "title_ru": "Почему LEFT OUTER JOIN иногда возвращает тот же результат, что и INNER JOIN?",
     "topic": "SQL & HANA performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
@@ -2378,7 +2562,7 @@
   {
     "id": "SQL-05",
     "title": "What is the difference between SQL NULL and an ABAP initial value?",
-    "title_ru": "Чем SQL NULL отличается от ABAP initial value?",
+    "title_ru": "Чем SQL NULL отличается от начального значения поля в ABAP?",
     "topic": "SQL & HANA performance",
     "section": "Selection, joins & result semantics",
     "level": "Core"
@@ -2394,7 +2578,7 @@
   {
     "id": "SQL-07",
     "title": "What do cardinality and uniqueness mean for join correctness?",
-    "title_ru": "Что cardinality и uniqueness означают для правильного JOIN?",
+    "title_ru": "Как кардинальность и уникальность влияют на результат JOIN?",
     "topic": "SQL & HANA performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
@@ -2434,7 +2618,7 @@
   {
     "id": "SQL-12",
     "title": "When is table buffering appropriate?",
-    "title_ru": "Когда уместен ABAP table buffering?",
+    "title_ru": "Когда стоит использовать буферизацию таблиц в ABAP?",
     "topic": "SQL & HANA performance",
     "section": "Measurement, buffering & data design",
     "level": "Applied"
@@ -2442,7 +2626,7 @@
   {
     "id": "SQL-13",
     "title": "What are normalization and denormalization, and how do they affect ABAP design?",
-    "title_ru": "Что такое normalization и denormalization и как они влияют на проектирование данных?",
+    "title_ru": "Как нормализация и денормализация влияют на модель данных в ABAP?",
     "topic": "SQL & HANA performance",
     "section": "Measurement, buffering & data design",
     "level": "Core"
@@ -2458,7 +2642,7 @@
   {
     "id": "SQL-15",
     "title": "AMDP procedure or CDS table function: what is the difference, and when would you use each?",
-    "title_ru": "AMDP procedure или CDS table function: в чём разница и когда что использовать?",
+    "title_ru": "Когда выбрать процедуру AMDP, а когда табличную функцию CDS?",
     "topic": "SQL & HANA performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Applied"
@@ -2466,7 +2650,7 @@
   {
     "id": "SQL-16",
     "title": "What do window functions do in ABAP SQL, and when are they useful?",
-    "title_ru": "Что делают window functions в ABAP SQL и когда они полезны?",
+    "title_ru": "Что делают оконные функции в ABAP SQL и когда они полезны?",
     "topic": "SQL & HANA performance",
     "section": "Selection, joins & result semantics",
     "level": "Core"
@@ -2482,7 +2666,7 @@
   {
     "id": "SQLX-01",
     "title": "A CDS table function joins client-dependent purchasing data in SQLScript, writes a helper table, and assumes the outer CDS DCL protects every internal read. Would you approve it?",
-    "title_ru": "CDS table function соединяет данные закупок разных мандантов в SQLScript, пишет вспомогательную таблицу и рассчитывает на внешний DCL. Одобрите такой код?",
+    "title_ru": "Табличная функция CDS соединяет в SQLScript данные закупок из зависимых от манданта таблиц, пишет во вспомогательную таблицу и полагается на внешний DCL. Одобрите такой код?",
     "topic": "SQL & HANA performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Advanced"
@@ -2490,7 +2674,7 @@
   {
     "id": "SQLX-02",
     "title": "A report transfers one million item rows to ABAP to calculate totals. A rewrite uses AMDP but doubles amounts after a text join. Which implementation would you recommend?",
-    "title_ru": "Отчёт переносит миллион позиций в ABAP для итогов. AMDP-замена удваивает суммы после JOIN текста. Что выбрать?",
+    "title_ru": "Отчёт передаёт в ABAP миллион позиций для расчёта итогов. Вариант на AMDP удваивает суммы после соединения с текстами. Что выбрать?",
     "topic": "SQL & HANA performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Advanced"
@@ -2498,7 +2682,7 @@
   {
     "id": "SRAP-01",
     "title": "A new approval app has custom persistence, while its posting step must reuse an existing transactional API. Which RAP implementation type would you choose?",
-    "title_ru": "Новому приложению согласования нужны собственные таблицы, а проведение должно использовать существующий API проведения. Какой тип RAP выбрать?",
+    "title_ru": "У приложения согласования свои таблицы, а для проведения нужен существующий API. Какой тип реализации RAP выбрать?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Advanced"
@@ -2506,7 +2690,7 @@
   {
     "id": "SRAP-02",
     "title": "An audit record must be saved with every managed order change. Should you use a determination, additional save, or unmanaged save?",
-    "title_ru": "При каждом изменении managed-заказа нужна запись аудита. Выбрать determination, additional save или unmanaged save?",
+    "title_ru": "При каждом изменении заказа в managed RAP нужна запись аудита. Выбрать determination, additional save или unmanaged save?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Applied"
@@ -2522,7 +2706,7 @@
   {
     "id": "SRAP-04",
     "title": "One action updates two local RAP BOs and then calls a remote payment service. Can the whole action be atomic?",
-    "title_ru": "Action изменяет два локальных RAP BO и вызывает удалённую оплату. Может ли вся action быть атомарной?",
+    "title_ru": "Действие меняет два локальных объекта RAP и запрашивает оплату по HTTP. Можно ли обеспечить единую транзакцию?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Advanced"
@@ -2538,7 +2722,7 @@
   {
     "id": "SRAP-06",
     "title": "An API consumer sends an empty comment to clear it, but the previous text remains. What do you investigate?",
-    "title_ru": "Потребитель отправляет пустой комментарий для очищения, но старый текст остаётся. Что проверить?",
+    "title_ru": "Клиент отправил пустой комментарий, но старый текст остался. Что проверить?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
     "level": "Applied"
@@ -2546,7 +2730,7 @@
   {
     "id": "SRAP-07",
     "title": "You must create three new orders with items in one EML request before final order numbers exist. How do you correlate the tree?",
-    "title_ru": "Нужно создать три заказа с позициями в одном EML-запросе до появления окончательных номеров. Как связать дерево?",
+    "title_ru": "Как связать три новых заказа с позициями в одном запросе EML, если окончательных номеров ещё нет?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
     "level": "Applied"
@@ -2554,7 +2738,7 @@
   {
     "id": "SRAP-08",
     "title": "A posting API returns the final document number only when called. How would you integrate numbering without publishing incorrect keys?",
-    "title_ru": "API проведения возвращает окончательный номер документа только при вызове. Как встроить назначение номеров без неверных опубликованных ключей?",
+    "title_ru": "API проведения выдаёт номер при создании документа. Как не показать пользователю неверный ключ?",
     "topic": "RAP business objects",
     "section": "EML, responses & numbering",
     "level": "Advanced"
@@ -2562,7 +2746,7 @@
   {
     "id": "SRAP-09",
     "title": "A user saves a draft, closes the browser, returns, and presses Activate. What state transitions and failures would you explain?",
-    "title_ru": "Пользователь сохраняет draft, закрывает браузер, возвращается и нажимает Activate. Какие переходы и ошибки объяснить?",
+    "title_ru": "Пользователь сохранил черновик, закрыл браузер и позже нажал Activate. Что произойдёт при успехе и при отказе?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Applied"
@@ -2570,7 +2754,7 @@
   {
     "id": "SRAP-10",
     "title": "A draft lock expires, another process changes an active child, and the first user resumes editing. How do you prevent silent loss of the child change?",
-    "title_ru": "Блокировка draft истекла, другой процесс изменил активную дочернюю запись, а первый пользователь продолжил редактирование. Как не потерять изменение дочерней записи?",
+    "title_ru": "Блокировка черновика истекла, и другой процесс изменил активную позицию. Как при Resume не потерять это изменение?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Advanced"
@@ -2578,7 +2762,7 @@
   {
     "id": "SRAP-11",
     "title": "Two determinations calculate discount and total. Production results depend on which one executes first. How would you redesign them?",
-    "title_ru": "Две determinations считают скидку и итог. Результат зависит от порядка выполнения. Как переделать?",
+    "title_ru": "Два правила рассчитывают скидку и итог. Результат зависит от порядка их запуска. Что изменить?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -2586,7 +2770,7 @@
   {
     "id": "SRAP-12",
     "title": "A request changes CompanyCode to an unauthorized value and also makes its dates inconsistent. Would you use prechecks or validations?",
-    "title_ru": "Запрос меняет CompanyCode на запрещённый и делает даты несогласованными. Использовать prechecks или validations?",
+    "title_ru": "Запрос меняет CompanyCode на запрещённое значение и нарушает порядок дат. Где применить precheck, а где validation?",
     "topic": "RAP business objects",
     "section": "Draft, concurrency & access",
     "level": "Advanced"
@@ -2594,7 +2778,7 @@
   {
     "id": "SRAP-13",
     "title": "A CopyOrder action creates an order, but the UI stays on the source and the consumer cannot identify the copy. How do you review the action contract?",
-    "title_ru": "CopyOrder создаёт заказ, но UI остаётся на исходном, а потребитель не знает ID копии. Как проверить контракт action?",
+    "title_ru": "CopyOrder создаёт заказ, но интерфейс остаётся на исходном, а клиент не видит ключа копии. Что проверить?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Applied"
@@ -2602,7 +2786,7 @@
   {
     "id": "SRAP-14",
     "title": "A projection accepts a convenience field that must enrich an underlying create. Why might augmentation fit, and what are its boundaries?",
-    "title_ru": "Projection принимает удобное дополнительное поле для дополнения базовой операции создания. Чем поможет augmentation и где её границы?",
+    "title_ru": "Как использовать дополнительное поле проекции при создании базовой записи через augmentation? Какие есть ограничения?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Advanced"
@@ -2610,7 +2794,7 @@
   {
     "id": "SRAP-15",
     "title": "A legacy function module issues COMMIT WORK internally. Can you make it safe by wrapping it in a RAP action?",
-    "title_ru": "Старый функциональный модуль делает внутренний COMMIT WORK. Сделает ли обёртка в RAP action его безопасным?",
+    "title_ru": "Старый функциональный модуль выполняет COMMIT WORK. Поможет ли обёртка в действии RAP?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Applied"
@@ -2618,7 +2802,7 @@
   {
     "id": "SRAP-16",
     "title": "An older RAP BO works without strict mode. The team wants to release it for cloud consumption by adding strict(2). Is that sufficient?",
-    "title_ru": "Старый RAP BO работает без strict mode. Достаточно ли добавить strict(2), чтобы выпустить API для использования в ABAP Cloud?",
+    "title_ru": "Достаточно ли включить strict(2) в старом объекте RAP, чтобы выпустить его API для ABAP Cloud?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Advanced"
@@ -2626,7 +2810,7 @@
   {
     "id": "SRAP-17",
     "title": "An unmanaged BO passes isolated tests but a second request reads leftovers after an earlier save rejection. Where do you look?",
-    "title_ru": "Unmanaged BO проходит отдельные тесты, но второй запрос читает остатки после отклонённого сохранения. Где искать?",
+    "title_ru": "В unmanaged RAP после отказа в сохранении следующий запрос видит старые данные. Где искать причину?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Advanced"
@@ -2634,7 +2818,7 @@
   {
     "id": "SRAP-18",
     "title": "An Approved event should trigger an external workflow. Why is calling its HTTP endpoint from an on-save determination unreliable?",
-    "title_ru": "Событие Approved должно запускать внешний workflow. Почему HTTP из on-save determination ненадёжен?",
+    "title_ru": "Approved запускает внешний процесс. Чем опасен HTTP-вызов из determination on save?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Advanced"
@@ -2642,7 +2826,7 @@
   {
     "id": "SRAP-19",
     "title": "A credit-limit check runs successfully on a draft, but active data is later saved through another consumer with an invalid amount. What is missing?",
-    "title_ru": "Проверка кредитного лимита прошла на draft, но другой потребитель позже сохранил активные данные с неверной суммой. Чего не хватает?",
+    "title_ru": "Проверка лимита прошла в черновике, но другой клиент записал недопустимую сумму в активные данные. Что упустили?",
     "topic": "RAP business objects",
     "section": "Rules, actions & augmentation",
     "level": "Advanced"
@@ -2650,7 +2834,7 @@
   {
     "id": "SRAP-20",
     "title": "In a mass approval request, one instance fails. Must all other approvals be rolled back?",
-    "title_ru": "При массовом согласовании один экземпляр не прошёл. Обязателен ли откат остальных?",
+    "title_ru": "При массовом согласовании одна заявка отклонена. Обязательно ли откатывать остальные?",
     "topic": "RAP business objects",
     "section": "Transactions & save ownership",
     "level": "Advanced"
@@ -2658,7 +2842,7 @@
   {
     "id": "SRAP-21",
     "title": "After a quantity change, the backend total is correct but the Fiori page displays the old value. Is this a transaction bug?",
-    "title_ru": "После изменения количества итог на backend правильный, а Fiori показывает старый. Это ошибка транзакции?",
+    "title_ru": "Количество изменили, на сервере итог верный, а в Fiori остался прежним. Это ошибка транзакции?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"
@@ -2666,7 +2850,7 @@
   {
     "id": "SRAP-22",
     "title": "Your team finds a useful SAP RAP base BO in ADT, but only a narrower BO interface is released. Which layer should your application consume?",
-    "title_ru": "В ADT найден полезный базовый SAP RAP BO, но released только его узкий BO interface. Какой слой использовать?",
+    "title_ru": "В ADT виден базовый объект RAP, но выпущен лишь его узкий интерфейс. Какой слой использовать?",
     "topic": "RAP business objects",
     "section": "Model, implementation & exposure",
     "level": "Applied"
@@ -2682,7 +2866,7 @@
   {
     "id": "SRAP-24",
     "title": "A validation reports the right error once, but the message remains after correction or appears on the wrong child. How would you debug it?",
-    "title_ru": "Validation показывает правильную ошибку, но после исправления она остаётся или появляется у другого дочернего объекта. Как искать причину?",
+    "title_ru": "После исправления ошибка остаётся или отображается у другой позиции. Как проверить сообщения validation?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"
@@ -2690,7 +2874,7 @@
   {
     "id": "STORY-01",
     "title": "How would you introduce yourself for an ABAP role?",
-    "title_ru": "Как представить себя на интервью на ABAP-позицию?",
+    "title_ru": "Как представиться на собеседовании на позицию ABAP-разработчика?",
     "topic": "Interview stories & judgment",
     "section": "Project stories & results",
     "level": "Core"
@@ -2770,7 +2954,7 @@
   {
     "id": "TEST-04",
     "title": "How do SQL and CDS test doubles help?",
-    "title_ru": "Чем помогают SQL и CDS test doubles?",
+    "title_ru": "Когда использовать тестовые подмены SQL и CDS?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
     "level": "Applied"

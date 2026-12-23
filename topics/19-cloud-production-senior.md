@@ -1,6 +1,6 @@
 # Senior RAP testing, performance and production
 
-Defend the evidence behind a cloud service: observable behavior, failure recovery, real consumer security, measured performance and reliable delivery. All scenarios are hypothetical; no SAP execution is implied.
+Practice testing RAP behavior, tracing production issues and recovering safely after failures. These scenarios are hypothetical. They describe checks to run in your own system.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Defend the evidence behind a cloud service: observable behavior, failure recover
 
 **Level:** Senior
 
-**Short answer:** I run the real Submit action and keep the business rules I want to test. I replace only outside dependencies, such as another service or business object, with suitable test doubles. Then I call the action, often through EML, and check its results, errors and saved state. Mocking Submit itself would not test Submit.
+**Short answer:** Call the actual Submit implementation through EML. Replace only outside dependencies such as a separate credit service. Assert the resulting status, rejected instances and messages. Verify persistence in a separate save test with isolated storage.
 
-**Reasoning and example:** A purchase request may be submitted only when every item has an account assignment. I create one valid request and another with an assignment missing. Both tests execute the real Submit implementation. I check that the valid request reaches the intended state and that the invalid one is rejected with the correct message.
+**Reasoning and example:** A request needs an account assignment on every item. Submit one valid request and one with an assignment missing. Check the first status and verify that the second request fails with a message on the right item.
 
-If a different business object supplies a spending limit, I can replace that dependency with a supported double and choose its returned limit. That keeps this test focused on Submit. I also verify the saved outcome through the test framework's supported save boundary. A predefined successful response from a fake Submit would prove none of these rules.
+A test double can provide a fixed spending limit while the actual business rule still runs. Verify that every persistence path is isolated before testing a commit. Read the saved active instance by its final key.
 
-**Avoid this mistake:** Do not label a test of a mocked Submit response as a test of Submit.
+**Avoid this mistake:** A canned Submit response can test the caller but cannot exercise the Submit rule itself.
 
 **Interviewer follow-ups:**
 
@@ -63,13 +63,13 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** Test doubles replace particular dependencies; they do not prove the whole application works. SQL doubles help isolate database access, CDS doubles help test CDS logic, and RAP BO doubles can replace another object's EML behavior. I choose the double for the rule being tested. Real persistence, permissions and service behavior still need suitable integration checks.
+**Short answer:** SQL doubles isolate database access, CDS doubles isolate sources for CDS logic, and RAP doubles can stand in for another object's EML behavior. The risk is claiming coverage of the behavior you replaced. Check real persistence, authorizations and service integration separately.
 
-**Reasoning and example:** A pricing calculation reads a table. A SQL double can supply controlled prices so the test checks the calculation without depending on production data. That test does not prove an external action is still compatible. Likewise, a fake EML error response can test how a consumer handles failure, but it does not test the provider that would produce the real error.
+**Reasoning and example:** A SQL double supplies prices for a real discount calculation. A RAP double returns a rejected posting to test how the caller handles it. Neither test runs the real posting provider.
 
-I state what each test actually executes and replaces. A generic BO buffer double does not run arbitrary custom provider logic, and access-control behavior needs explicit checks. Focused integration tests then cover the real save, authorization and service path. A more advanced-looking double does not automatically supply stronger evidence.
+Use the appropriate supported framework and verify which reads and writes are redirected. A generic BO buffer double does not run custom provider logic. Test DCL explicitly when checking read access.
 
-**Avoid this mistake:** A more sophisticated double does not automatically provide broader integration evidence.
+**Avoid this mistake:** State which rule ran, which dependencies were replaced and which integration test is still needed.
 
 **Interviewer follow-ups:**
 
@@ -119,13 +119,13 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** I check which specific requests succeeded or failed, using their identities rather than row positions. I verify FAILED entries, message targets and the resulting data. I also test whether the chosen operation should allow partial success or require everything to succeed together. A successful interaction is not enough if saving later rejects the change.
+**Short answer:** Match all ten results by identity. Assert the two exact FAILED entries, their message fields and the expected state of the other eight. Check the agreed partial-success policy. Test a separate save-time rejection after successful interaction.
 
-**Reasoning and example:** I send ten requests with deliberately nonsequential keys. Two have different invalid values. The test checks that exactly those identities appear as failed, that each message points to the right request and that valid requests receive the intended treatment. Reordering inputs helps reveal code that accidentally matches results by row number.
+**Reasoning and example:** Give requests 17 and 42 different errors, then shuffle the ten inputs. The same two keys should fail with the right messages. No other request should inherit their errors.
 
-Next, I test a failure during save after the interaction step appeared successful. The consumer must not report that object as permanently completed. I inspect buffered and saved state according to the supported test boundary. The expected all-or-nothing or partial-result rule must be defined first; counting ten messages cannot tell me whether ten operations were handled correctly.
+For independent changes, verify the accepted rows after save. For an all-or-nothing operation, verify rollback when any input fails. In either case, check buffered and committed outcomes separately.
 
-**Avoid this mistake:** Ten messages do not prove ten correct results. Match outcomes to the actual request identities.
+**Avoid this mistake:** Message count alone cannot show whether every input was handled correctly.
 
 **Interviewer follow-ups:**
 
@@ -174,18 +174,18 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** I look for state left behind by the earlier test. That can include draft or active data, transaction buffers, locks and configured test-double responses. Each test should set up its own state and clean up through supported test mechanisms. I do not add random commits to hide the problem, because that can change what the test proves.
+**Short answer:** Look for shared draft or active records, locks, transactional buffers and double responses. Give each test its own fixtures. In an EML consumer test, use ROLLBACK ENTITIES in teardown for pending state and reset doubles separately. Then reverse the test order.
 
-**Reasoning and example:** Two tests use request 4711. The first leaves a draft or a configured double response behind, while the second assumes a clean active request. Running the second alone works; running the pair fails. I run them in the opposite order and inspect setup and teardown to find the shared state.
+**Reasoning and example:** Both tests use request 4711. One leaves a draft behind and the next expects only an active request. Distinct test keys help confirm the cause. Check setup and teardown for both identities.
 
-Distinct fixture keys can help confirm the cause, but the final fix should still manage the test environment correctly. I check active and draft identities separately, release supported resources and reset doubles as required. A fixture for an active instance is not automatically a valid draft fixture. An order-dependent pass is weak evidence of correct draft behavior.
+Run each test alone, in both orders and in the suite. Check cleanup after a failed assertion. Establish persistence isolation before any real save.
 
-**Avoid this mistake:** A test that depends on execution order is unreliable evidence for draft behavior.
+**Avoid this mistake:** A rollback cannot undo a committed write. Adding extra commits can hide the isolation defect.
 
 **Interviewer follow-ups:**
 
 - Are active and draft transactional keys distinct?
-- Which setup/teardown resource is shared?
+- Which shared resource survives teardown?
 
 **Strong answer criteria:**
 
@@ -229,13 +229,13 @@ The desk represents the current transactional buffer; the draft cabinet represen
 
 **Level:** Senior
 
-**Short answer:** I use two independent clients that read the same version before either saves. The first update should succeed; the second should be rejected when it sends the old ETag. I check that the first user's data remains intact. Draft locks and the draft total ETag need separate tests because they protect different parts of the editing flow.
+**Short answer:** Have two independent clients read the same ETag. Let the first save a change. The second sends its original If-Match token and should receive a stale-version rejection. Read the final value to prove the first update survived.
 
-**Reasoning and example:** Alice and Ben both read one entity instance and keep its ETag. Alice changes it and saves. Ben then updates that same instance with his old token. The expected result is a stale-version rejection, not an overwrite. If Ben rereads first, he gets the new token and the test no longer exercises a stale writer.
+**Reasoning and example:** Both clients read V1. Alice saves quantity 3, producing V2. Ben tries to save quantity 4 with V1. Expect rejection and a stored quantity of 3. If Ben refreshes first, the test loses the stale token.
 
-For draft, I separately test editing while an exclusive lock is valid and resuming after it expires. A child-only change to active data should be considered by the configured draft total ETag check. That is different from the entity-level If-Match test. Two updates inside one shared transaction do not reproduce two users with independent versions.
+Test draft locking separately. Let the exclusive lock expire, change only an active child and resume the draft to check the total ETag.
 
-**Avoid this mistake:** Two updates in one shared transaction are not a realistic two-user concurrency test.
+**Avoid this mistake:** Two updates in one shared transaction cannot reproduce two independent readers holding the same old version.
 
 **Interviewer follow-ups:**
 
@@ -284,13 +284,13 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Senior
 
-**Short answer:** I first read the business object again to see whether the server saved the right value. If the value is wrong there, I investigate the backend calculation. If it is right, I check what the UI refreshes after the action. The action result, side effects and deployed metadata must tell the client what changed.
+**Short answer:** Read the same draft or active instance the UI displays. If the total is wrong on the server, check calculation triggers. If it is correct, compare the action result, deployed side-effect metadata, refresh requests and the client binding.
 
-**Reasoning and example:** An item quantity changes and the server recalculates the order total, but the original Fiori screen still shows the old amount. I compare a direct read, a new UI session and the original session's network requests. If both fresh reads show the correct total, the likely problem is that the original screen did not request the changed field.
+**Reasoning and example:** The service returns 45 while the page still shows 30. Check the browser network trace. If there is no request for the changed total after the action, fix the refresh target. If a response contains 45, inspect the binding.
 
-I inspect the supported side-effect declaration and action result, then test a targeted refresh with the actual deployed metadata. I do not add a second total calculation in the browser to hide a backend problem. Another commit or a full-page reload may mask the symptom without fixing the missing refresh behavior.
+Retest with the deployed metadata. Keep the calculation on the server. Confirm the UI shows the new value while preserving the editing context.
 
-**Avoid this mistake:** A page reload workaround does not explain whether the backend or refresh contract was defective.
+**Avoid this mistake:** Reloading the whole page may hide a missing refresh and lose pending edits.
 
 **Interviewer follow-ups:**
 
@@ -326,13 +326,13 @@ Use the observed backend value to choose the next debugging branch.
 
 **Level:** Senior
 
-**Short answer:** I measure where the request spends its time: selecting rows, counting, loading children or doing extra ABAP and remote work. I use representative data and the affected user's permissions. Then I change the largest proven cost and repeat the same test. I preserve filtering, count correctness and access checks while reducing unnecessary work.
+**Short answer:** Compare the same page alone, with $count and with $expand. Measure database time, ABAP time, remote calls and rows transferred for representative data and permissions. Optimize the largest measured cost and repeat the same requests, checking totals and access.
 
-**Reasoning and example:** A page shows only 20 orders, but its count scans millions of allowed records and its expansion loads many child items. I compare a page-only request, a request with count and one with expansion. Traces show database time, application time, rows and any remote calls, so I can see which addition causes the delay.
+**Reasoning and example:** The screen shows 20 orders, but the count may scan millions of authorized rows and $expand may load thousands of items. If the expansion dominates, fetch children when the user needs them.
 
-I repeat the measurement with a restricted user because authorization filtering can change the database work. If expansion is the issue, the consumer may not need every child on the first screen. If count dominates, changing a small handler calculation will do little. I compare before and after using the same parameters and volume.
+Test both broad and restricted roles. Compare traces before and after the change with identical filters and volumes. Verify that count still reflects permitted rows before paging.
 
-**Avoid this mistake:** Do not optimize the shortest visible SELECT before finding the dominant request cost.
+**Avoid this mistake:** A slow list may spend most of its time outside the SELECT that retrieves the page.
 
 **Interviewer follow-ups:**
 
@@ -381,13 +381,13 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Level:** Senior
 
-**Short answer:** I look for a supported bulk request instead of one remote call per row. I fetch only the references needed for the current result and limit request size. A cache is an option only with clear freshness and access rules. I still handle missing results, throttling and partial failures rather than hide them behind a faster response.
+**Short answer:** Collect distinct reference keys and fetch them through a supported bulk API in bounded batches. Match results by key and handle missing records, rate limits and partial failures. Cache only when access scope, freshness and invalidation are defined.
 
-**Reasoning and example:** A page reads 50 orders and then calls a remote service once for each supplier. Together with the original read, that is 51 calls. A supported bulk endpoint may fetch the needed supplier references in one request. I remove duplicate keys and keep the batch within the service's limits instead of downloading every supplier.
+**Reasoning and example:** Reading 50 orders and calling once per order makes 51 calls. If only 12 suppliers are involved and the API accepts 12 IDs, one additional bulk call can replace all 50 lookups.
 
-The bulk response may still contain missing references or individual errors. I test those cases and rate limits, not just the reduced call count. If caching is needed, I define how long values remain valid and which user or tenant may reuse them. A shared cache must not expose one customer's data to another.
+Use page keys only for display enrichment. If a remote field affects filtering or sorting, resolve that before paging. Test partial responses and ensure cached results cannot cross customer or permission boundaries.
 
-**Avoid this mistake:** An unbounded cache can trade latency for stale or cross-user data leakage.
+**Avoid this mistake:** A shared cache keyed only by supplier ID may return another user's data.
 
 **Interviewer follow-ups:**
 
@@ -423,13 +423,13 @@ Use the requirement to decide where a value must exist before filtering, orderin
 
 **Level:** Senior
 
-**Short answer:** A transport moves code, but the service may also need configuration, roles, communication setup and frontend deployment. I verify the active version and dependencies in the target system. The handoff should name these requirements and their owners. A working development preview or successful import does not prove that the real production user can use the service.
+**Short answer:** Record the delivered revision, dependency order, service exposure, roles, communication settings and frontend deployment. Name the owner of each item. Test a real operation on the target endpoint with the intended identity after import.
 
-**Reasoning and example:** The RAP behavior activates after import, but an action fails because the destination or communication arrangement is missing. In another system, the endpoint exists but the intended user's role does not grant access. These are different failures from a defect in the business calculation, so I inspect the actual target setup before changing code.
+**Reasoning and example:** The behavior activates, but Submit fails because a communication arrangement is missing. In another system the endpoint responds but the user lacks permission. Check the active version, target connection and role before changing the handler.
 
-The handoff should list the code and non-code prerequisites, installation order and a small end-to-end check. I verify the imported revision, service exposure, communication settings and consuming identity. Each item needs a responsible person and an observed result. Publishing a binding locally in development does not establish a usable production endpoint.
+Separate transportable source objects from environment-specific setup. Include the installation order and one short end-to-end check with its actual result.
 
-**Avoid this mistake:** A successful transport import does not prove that the service works for its real users.
+**Avoid this mistake:** Local publication in development does not establish a working endpoint in the target system.
 
 **Interviewer follow-ups:**
 
@@ -478,17 +478,17 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** A new required parameter can break every existing caller that does not send it. I check whether a valid optional value or default can preserve old behavior. If not, I plan a new operation or version and a controlled migration. The change must meet the real business rule while giving consumers an explicit path to update.
+**Short answer:** A required input breaks callers that omit it. Use a default only if it preserves the business rule and the release contract permits the change. Otherwise provide a successor operation or version, agree on migration timing and test unchanged clients.
 
-**Reasoning and example:** An approval action now needs a legal justification. Old clients have no field for it. Supplying an empty default would keep calls running but might violate the new requirement, so technical compatibility alone is not enough. I agree a supported transition that respects when the new business rule must take effect.
+**Reasoning and example:** An approval now needs a reason from the approver. An empty default would defeat the rule. Offer a version that accepts the reason and coordinate migration before the new requirement takes effect.
 
-That may involve a successor action, an announced retirement date and updates to both UI and integration clients. I test generated clients, metadata-driven screens and direct API consumers separately. I track actual use of the old operation before retiring it where the policy permits a transition. Successful server activation does not prove that existing requests still work.
+Test generated clients, metadata-driven screens and direct API requests. Monitor remaining use of the old operation and retire it according to the agreed policy.
 
-**Avoid this mistake:** A changed action can activate successfully while still breaking existing callers.
+**Avoid this mistake:** A successful service activation cannot prove that old requests still work.
 
 **Interviewer follow-ups:**
 
-- Is a default legally/business valid?
+- Would a default meet both business and legal requirements?
 - How do you know which consumers still use the old contract?
 
 **Strong answer criteria:**
@@ -520,13 +520,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** A timeout leaves the result unknown until I check it. I use the request's stable reference to find the remote approval before submitting again. If it exists, recovery should reuse that result. If it cannot be determined, the case needs a visible status and an owner. Local rollback cannot erase an approval already committed remotely.
+**Short answer:** Treat the timeout as an unknown outcome. Look up the original request by its stable reference. Reuse an existing approval if found. If its status is unavailable, keep a visible recovery case with a named owner and avoid a blind retry.
 
-**Reasoning and example:** The remote workflow creates approval 9001, but its response never reaches the RAP caller. A new creation request could start approval 9002 for the same submission. I query by the original reference or use the service's documented idempotency rule so a retry returns or reuses the first result. The local app records the resolved workflow link.
+**Reasoning and example:** The workflow created approval 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.
 
-If the remote outcome cannot be queried, I keep a durable recovery record and use the agreed operator or compensation procedure. I also test a late duplicate callback and a callback for a request version that has since changed. A delayed response must not approve stale local data or repeat an already completed decision.
+Record the resolved link locally. Handle duplicate callbacks and replies for an older version. If lookup is impossible, use the agreed operator or compensation procedure.
 
-**Avoid this mistake:** A timeout is not evidence that the other system performed no work.
+**Avoid this mistake:** A local rollback cannot reverse an approval already committed in another system.
 
 **Interviewer follow-ups:**
 
@@ -536,7 +536,7 @@ If the remote outcome cannot be queried, I keep a durable recovery record and us
 **Strong answer criteria:**
 
 - Distinguishes unknown from failed
-- Finds the original result before unsafe retry
+- Finds the original result before retrying
 - Handles duplicate and outdated callbacks
 
 **Verification evidence:** Simulate a lost response. Verify one intended business effect and a visible status from which recovery is possible.
@@ -588,13 +588,13 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** I separate business audit records from technical diagnostics and user messages. A log written inside a rolled-back transaction may disappear too. I use supported monitoring for diagnostics that must survive, rather than add a commit inside RAP behavior code. Logs should identify the failed request without exposing secrets or claiming that a rejected business change succeeded.
+**Short answer:** Keep business audit, technical diagnostics and user messages separate. Logs in the same transaction can disappear on rollback. Use supported monitoring with documented retention for diagnostics that must survive. Record a request identifier and error context without secrets or sensitive payloads.
 
-**Reasoning and example:** An order fails validation. FAILED identifies the rejection and REPORTED supplies the relevant message, but no order is saved. Support still needs to connect that user error to the failed request. I use the available service or application monitoring facilities with their documented save and privacy behavior for that diagnostic purpose.
+**Reasoning and example:** A validation rejects an order. FAILED identifies the instance and REPORTED carries the message. Support can trace the request ID in service monitoring. An audit entry saying "order submitted" should be absent because no submission occurred.
 
-A business audit entry saying 'order submitted' has a different meaning and should accompany a successful business transition, not survive a rejected submission as a false fact. I test success and rollback and inspect which records remain. Adding COMMIT WORK in a handler just to keep a log would break RAP's ownership of transaction completion.
+Test both success and rollback. Verify which records remain, who can read them and when they expire.
 
-**Avoid this mistake:** Do not add COMMIT WORK inside a handler just to preserve a log entry.
+**Avoid this mistake:** Never issue COMMIT WORK inside a RAP handler just to retain a log entry.
 
 **Interviewer follow-ups:**
 
@@ -617,13 +617,13 @@ A business audit entry saying 'order submitted' has a different meaning and shou
 
 **Level:** Senior
 
-**Short answer:** I first limit the harmful processing through authorized operational controls and preserve the evidence. Then I identify the affected records and what has already committed. I choose a code fix, rollback or replay only after understanding those effects. Reverting code does not reverse business data, and replaying a backlog can repeat the damage.
+**Short answer:** Pause the affected processing through approved controls and retain request IDs, timestamps and the release version. Identify what already committed locally and remotely. Fix the cause, reconcile affected records, then test a small replay before resuming the backlog.
 
-**Reasoning and example:** A new Submit implementation starts duplicate remote approvals. I stop the affected scheduled initiation through the authorized control and record the release, request references and time window. Then I compare local requests with the remote approvals to find what was already created. Simply deploying the old code would not remove those duplicates.
+**Reasoning and example:** A new Submit implementation creates duplicate approvals. Pause the scheduled job. Match local requests to remote approvals before deciding whether any requests need to be sent again.
 
-After fixing duplicate handling, I test recovery on a controlled sample and reconcile existing approvals using supported business procedures. Only then do I resume the backlog, watching error counts and the rate of processing. The recovery plan needs a clear condition for resuming and an owner for unresolved records. Replaying everything before the fix could create even more approvals.
+Reverting code leaves committed approvals in place. Resolve duplicates through supported business procedures. Name an owner for uncertain cases and resume in stages while monitoring duplicates and failures.
 
-**Avoid this mistake:** Do not rerun the whole backlog while the duplicate-creation defect remains active.
+**Avoid this mistake:** Replaying every request after a code rollback can create a second approval for each completed request.
 
 **Interviewer follow-ups:**
 
@@ -632,7 +632,7 @@ After fixing duplicate handling, I test recovery on a controlled sample and reco
 
 **Strong answer criteria:**
 
-- Stops harmful work before replaying it
+- Pauses the affected processing before replay
 - Repairs code and business data separately
 - Defines when processing can safely resume
 
@@ -646,18 +646,18 @@ After fixing duplicate handling, I test recovery on a controlled sample and reco
 
 **Level:** Senior
 
-**Short answer:** ATC is one check, not proof that the feature works. I also test the business rules, failures, permissions and integrations affected by the change. Changes involving saves or concurrency need matching rollback and conflict tests. I record the version and environment for each result, and clearly mark anything not run rather than count it as passed.
+**Short answer:** Use the change to decide what to test. Include affected business rules, permissions and existing callers. For changes to saving or concurrency, test rejection, rollback and conflicts. Record each result against its revision and environment, with owners for pending checks.
 
-**Reasoning and example:** A release changes an action parameter and publishes a new approval event. I test existing callers against the new action, verify the event after a successful save and check duplicate delivery. I also test a user who must not submit. These checks address the risks of this change; they are more useful than repeating an unrelated checklist.
+**Reasoning and example:** An approval action gains a parameter and emits an event. Call it from an unchanged client and from a user without permission. Verify event delivery after a successful save, absence after rollback and safe handling of duplicate deliveries.
 
-For a label-only adjustment, the required evidence would be much smaller. For this release, I also verify relevant performance, dependency compatibility and target configuration. ATC can find issues covered by its configured checks, but it cannot prove every business rule or external connection. The release record should show executed results, pending checks and their owners.
+ATC checks source against a configured set of rules. Add runtime tests for performance, integration or target configuration when the change affects them.
 
-**Avoid this mistake:** Choose tests for the failure risks this change creates; a generic checklist alone is not enough.
+**Avoid this mistake:** An ATC pass cannot show how an older client reacts to a changed action.
 
 **Interviewer follow-ups:**
 
 - Which new failure mode did this change introduce?
-- Which result is pending rather than passed?
+- Which checks have yet to run?
 
 **Strong answer criteria:**
 
@@ -702,13 +702,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** Coverage tells me which statements ran, not whether the results were correct. I add checks that fail when an important business rule is broken. For RAP, that can include rejected identities, messages, saved state and unwanted side effects. I then use coverage to find remaining gaps instead of adding meaningless code or repeating happy-path calls.
+**Short answer:** Statement coverage shows which statements ran. Add assertions for the exact FAILED keys, message targets, saved values and unwanted changes. In an isolated test, deliberately break the rule and check that the test fails. Use coverage to find remaining gaps.
 
-**Reasoning and example:** A test executes a validation for a missing account assignment and reports high coverage. However, it never checks FAILED, the message target or whether the invalid request can be saved. If I temporarily remove the rejection and the test still passes, it does not prove the validation works. I strengthen those assertions and restore the implementation.
+**Reasoning and example:** A validation rejects an item with no account assignment. A useful test fails if the rejection disappears or the message moves to a different item. Check that the invalid data never reaches isolated persistence.
 
-I apply the same idea to successful processing: the test must check the expected state and absence of unintended changes. Coverage remains useful for locating paths we never executed, but the percentage is not the acceptance criterion by itself. A smaller set of failure-sensitive tests can provide stronger evidence than many calls without meaningful checks.
+Restore the original code and rerun. Also verify the accepted case, including unchanged neighboring records.
 
-**Avoid this mistake:** High statement coverage can still miss a broken business rule.
+**Avoid this mistake:** A call with no checks can increase coverage even when the result is wrong.
 
 **Interviewer follow-ups:**
 
@@ -721,7 +721,7 @@ I apply the same idea to successful processing: the test must check the expected
 - Uses tests that fail when the rule is broken
 - Does not treat coverage as proof of correctness
 
-**Verification evidence:** Demonstrate a test failing when rejection or saving is deliberately broken, then restore the code.
+**Verification evidence:** In an isolated copy, deliberately break a rule or save, verify test failure and restore the original code.
 
 **Read and verify this answer:**
 
@@ -758,13 +758,13 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** I list the APIs and extension points the application actually uses, then check what changes in the target release. I prioritize important business flows and known exceptions. Tests run against a representative target system and include affected consumers, permissions and behavior. Released APIs reduce some upgrade risk, but they do not remove the need to test our application.
+**Short answer:** Inventory the APIs and extension points in use, including dependencies behind wrappers. Check their status and replacements in the target release. Assign owners to exceptions. Rerun relevant ATC checks and regression tests on a representative upgraded system with existing clients and roles.
 
-**Reasoning and example:** An extension calls a classic dependency through a wrapper and also exposes a released service to another system. I give each dependency an owner and check its target-release status, including any deprecation or successor. A wrapper does not make an underlying upgrade risk disappear. Existing external clients need testing against the upgraded service too.
+**Reasoning and example:** An extension calls a classic function through a wrapper and exposes a service to a partner. Test the wrapped function on the new release and replay a real partner request with representative test data.
 
-I then run focused regression tests for the affected metadata, draft behavior, authorization, performance and configuration. If an API must be replaced, the plan includes moving consumers before retiring the old path. Last year's ATC result is not evidence for this year's target release. I retain the tested versions and actual results for the important flows.
+Check affected metadata, draft handling, permissions, performance and configuration. If an API is deprecated, agree how to move consumers before retiring the old path.
 
-**Avoid this mistake:** Do not treat last year's clean ATC report as evidence for the new target release.
+**Avoid this mistake:** A wrapper still depends on the underlying API working in the target release.
 
 **Interviewer follow-ups:**
 
@@ -800,15 +800,15 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Senior
 
-**Short answer:** I split the work into limited-size packages that can restart safely. Each package has stable record IDs, a clear commit boundary and recorded progress. I use background or application-job features supported by the target system and limit parallel work. Recovery checks what actually completed, including changes that may have saved just before the job failed.
+**Short answer:** Use a supported application job with bounded, restartable packages. Define stable IDs, a commit boundary and a progress record for each package. On restart, check actual business effects for uncertain results. Tune package size and parallelism against memory, locks and remote limits.
 
-**Reasoning and example:** A pricing job finishes 20 packages and crashes during the next. On restart, it should not blindly repeat the completed work. I use recorded progress plus stable business references to distinguish completed, failed, pending and uncertain results. I also check whether a user edited a record after the original calculation so recovery does not overwrite newer data.
+**Reasoning and example:** A pricing job stops after saving package 21, before recording its progress. Use the original request IDs to detect completed updates. Recheck record versions so a retry cannot overwrite a user's later change.
 
-A critical test crashes between the business update and checkpoint handling. The design must detect the existing effect or repeat it safely; a checkpoint alone may not prove exactly-once execution. I tune package size and concurrency against database locks and remote limits. Moving one huge loop into a background job does not solve its restart problem.
+Where possible, commit business changes and progress together. For independent systems, use idempotent operations or reconcile uncertain outcomes. Simulate a failure between the update and the checkpoint.
 
-Moving a job to background avoids a dialog waiting limit; it does not make an unbounded selection or retained internal table use less memory. Reduce the selected population and retained data, or design bounded, restartable processing. See SQL-17 for package lifetime and memory checks.
+Restrict both the selection and the data kept in memory. SQL-17 explains when earlier packages can still occupy memory.
 
-**Avoid this mistake:** Moving a huge synchronous loop into a background job does not solve its transaction or restart design.
+**Avoid this mistake:** A background job can still exhaust memory if it accumulates every processed row.
 
 **Interviewer follow-ups:**
 
@@ -844,13 +844,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Senior
 
-**Short answer:** I say clearly what I reviewed, what I prepared and what I actually ran. Local review can find defects and produce useful tests, but it cannot prove SAP activation or real runtime behavior. I provide exact target-system steps and expected results. Missing evidence stays pending; I do not replace it with a guessed pass or unrelated performance number.
+**Short answer:** Report the source revision, what you reviewed, what actually ran and which checks remain. Give each pending check a target environment, prerequisites, steps and expected result. Keep SAP activation, ATC and runtime behavior unverified until there is evidence from that system.
 
-**Reasoning and example:** For a RAP approval change, I can review the source and prepare tests for a valid submission, a denied user and a rejected save. I can also provide a two-session concurrency scenario and a service smoke test. The handoff states which source revision to transfer, which roles are needed and what each result should show.
+**Reasoning and example:** For Submit, report a completed source review and prepared tests for a valid request, a denied user and a rejected save. Specify roles and expected statuses for each case. Add a two-session update conflict and an actual service call.
 
-The person with target access then runs syntax and activation checks, ATC and the relevant tests, returning logs tied to that revision and environment. Until then, prepared test code is not an executed result. A UI running against mocks also does not prove integration with RAP. Clear limits make the evidence more useful, not less credible.
+Ask the person with target access to retain activation results, ATC findings, test logs and system version for the same source revision. Record any differences from the local source.
 
-**Avoid this mistake:** Do not present prepared test code or a mocked UI as successful SAP integration.
+**Avoid this mistake:** A working screen backed by test doubles leaves the RAP integration unverified.
 
 **Interviewer follow-ups:**
 

@@ -2,7 +2,7 @@ export const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 export const LIMITS = Object.freeze({ descriptionChars: 6000, descriptionBytes: 10000, bodyBytes: 16000, count: 60, outputTokens: 2300, maxOutputTokens: 2300, contextTokens: 24000, chatOverhead: 1024 });
 const encoder = new TextEncoder();
 const stopwords = new Set('a an the and or in on to for of with we you our your is are be have has will as at by from this that role experience knowledge required preferred must should developer development years work team sap abap developer job position skills и в на с для по от к у мы вы наш ваши это как или быть опыт знание знания требуется работа разработчик разработка лет обязательно желательно нужен нужно использование использования использовать'.split(' '));
-const aliases = { рап: 'rap', цдс: 'cds', ооп: 'oo', оdata: 'odata', амдп: 'amdp', авторизац: 'authorization', полномоч: 'authorization', производительност: 'performance', таблиц: 'table', тестирован: 'testing', блокиров: 'lock', фабрик: 'factory', синглтон: 'singleton' };
+const aliases = { фиори: 'fiori', ui5: 'sapui5', рап: 'rap', цдс: 'cds', ооп: 'oo', оdata: 'odata', одата: 'odata', рфс: 'rfc', 'рфц': 'rfc', архитектор: 'architect', амдп: 'amdp', авторизац: 'authorization', полномоч: 'authorization', производительност: 'performance', таблиц: 'table', тестирован: 'testing', блокиров: 'lock', фабрик: 'factory', синглтон: 'singleton' };
 const prefixAliases = Object.entries(aliases).filter(([key]) => key.length > 4);
 const catalogIndexes = new WeakMap();
 export function words(text) {
@@ -63,7 +63,7 @@ export function retrieveCandidates(catalog, description, maximum = 60) {
   const add = item => { if (item && selected.size < maximum) selected.set(item.id, item); };
   // Explicit skill anchors prevent narrative/marketing language from crowding
   // named technologies out. These are concepts, never hand-picked question IDs.
-  const skills = ['RAP', 'CDS', 'OData', 'BTP', 'Fiori', 'BOPF', 'key user', 'factory', 'builder', 'interface', 'inheritance', 'exception', 'domain', 'data element', 'table type', 'enqueue', 'background job', 'shared memory', 'ABAP Unit', 'transport', 'performance', 'estimate'];
+  const skills = ['RAP', 'CDS', 'OData', 'RFC', 'BTP', 'Fiori', 'SAPUI5', 'BOPF', 'key user', 'factory', 'builder', 'interface', 'inheritance', 'exception', 'domain', 'data element', 'table type', 'enqueue', 'background job', 'shared memory', 'ABAP Unit', 'transport', 'performance', 'estimate'];
   const jobTerms = new Set(words(description));
   for (const skill of skills) {
     const terms = words(skill);
@@ -73,7 +73,15 @@ export function retrieveCandidates(catalog, description, maximum = 60) {
       return terms.every(term => title.has(term));
     });
     ranked.sort((a, b) => {
-      const introductory = item => (item.level.toLowerCase() === 'core' ? 2 : 0) + (/^[A-Z]+$/.test(skill) && /^what (is|are|does)\b/i.test(item.title) ? 1 : 0);
+      // Preserve a skill overview even when a short cross-technology
+      // comparison contains the same keyword. Reward explicit comparisons
+      // when the vacancy names all of the technologies involved.
+      const introductory = item => {
+        const technologies = technologyEvidence.filter(pattern => pattern.test(item.title));
+        const overview = words(item.title)[0] === terms[0] || (/^[A-Z]+$/.test(skill) && /^what (is|are|does)\b/i.test(item.title));
+        const comparison = technologies.length > 1 && technologies.every(pattern => pattern.test(description));
+        return (item.level.toLowerCase() === 'core' ? 4 : 0) + (overview ? 2 : 0) + (comparison ? 1 : 0);
+      };
       return introductory(b) - introductory(a);
     });
     ranked.slice(0, 2).forEach(add);
@@ -126,8 +134,15 @@ export function resultSchema(selections, count) {
 const genericEvidenceWords = new Set('how what when which why would should could can does do use used useful first choose explain difference different work works make makes practical example development implementation implement technical business solution solutions sap abap experience skill skills как что когда какой какие почему использовать работа разработка пример'.split(' '));
 for (const term of 'requirement decision concept approach risk quality support process design application team into onto through during while before after between within without about above below under over across against along around behind beyond toward towards both either neither each every any all some another other others same such own new old more most less least many much several so too very also just not no than then yet still whether where who whom whose whatever something anything nothing using used need needs needed involve involves including include includes ensure consider provide'.split(' ')) genericEvidenceWords.add(term);
 const testingEvidence = /\bunit\b|\btest(?:ing|s)?\b|тест/iu;
-const technologyEvidence = [ /\brap\b/iu, /\bcds\b/iu, /\bodata\b/iu, /\bbtp\b/iu, /\bidocs?\b|\bale\b/iu, /\brfc\b/iu, /\bamdp\b/iu, /\bmvc\b/iu, testingEvidence, /clean core/iu, /key[- ]user/iu, /\bfiori\b/iu, /\bhttp\b|\brest\b/iu, /\bjson\b/iu, /\bxml\b/iu, /\bsql\b|\badbc\b/iu ];
+const technologyEvidence = [ /\brap\b/iu, /\bcds\b/iu, /\bodata\b/iu, /\bbtp\b/iu, /\bidocs?\b|\bale\b/iu, /\brfc\b/iu, /\bamdp\b/iu, /\bmvc\b/iu, testingEvidence, /clean core/iu, /key[- ]user/iu, /\bfiori\b|фиори/iu, /\b(?:sap)?ui5\b/iu, /\bhttp\b|\brest\b/iu, /\bjson\b/iu, /\bxml\b/iu, /\bsql\b|\badbc\b/iu ];
+function technicalSpelling(text) {
+  // Match transliterations locally while retaining the verbatim evidence.
+  return text.replace(/(?<![\p{L}\d_])(?:одата|оdata|рфс|рфц|рап|цдс|фиори)(?![\p{L}\d_])/giu,
+    token => aliases[token.toLowerCase()]);
+}
+
 export function evidenceSupport(question, text) {
+  text = technicalSpelling(text);
   if (/bachelor|master.s degree|spoken english|german language|степень бакалавра/iu.test(text)) return 0;
   if (/\bperformance\b/i.test(question.title) && !/performance|runtime|profil|slow|latency|memory|производит/iu.test(text)) return 0;
   if (/\bincident\b/i.test(question.title) && !/incident|production support|production defect|инцидент/iu.test(text)) return 0;
@@ -137,6 +152,7 @@ export function evidenceSupport(question, text) {
   // Shared verbs such as "review", "implement" or "optimize" are insufficient.
   const domain = question.id.split('-')[0];
   const domains = {
+    ARCH:/\barchitect(?:ure|ural)?\b|архитектор(?:а|ом)?(?!\p{L})|архитектур|\b(?:RPO|RTO|ISA-M)\b|cutover/iu,
     OO:/\babap\b|\boo\b|object.oriented|interface|class|method|constructor|inheritance|polymorphism|encapsulation|dependency|\btest|класс|метод|наследован|интерфейс/iu,
     OODEEP:/\babap\b|\boo\b|object.oriented|interface|class|method|constructor|inheritance|polymorphism|encapsulation|dependency|\btest|класс|метод|наследован|интерфейс/iu,
     HTTP:/\bhttp\b|\brest\b|\bodata\b|\bjson\b|\bxml\b/iu,
@@ -148,6 +164,7 @@ export function evidenceSupport(question, text) {
     CDS:/\bcds\b|\bdcl\b/iu,
     MODEL:/\bcds\b|\bdcl\b|\brap\b/iu,
     ODATA:/odata|fiori/iu,
+    FIORI:/\bfiori\b|\b(?:sap)?ui5\b|фиори/iu,
     BTP:/\bbtp\b|side.by.side|cloud/iu,
     CLOUD:/\bbtp\b|cloud|extensib|extension|released|clean core|расширен/iu,
     CORE:/clean core|clean abap|extensib|extension|released|\batc\b|custom.code|расширен/iu,
@@ -190,6 +207,7 @@ export function evidencePriority(description, excerpt) {
 // A preparation plan can teach prerequisites of a named skill. This separate
 // eligibility rule never turns an adjacent technology into a job requirement.
 export function preparationSupport(question, text) {
+  text = technicalSpelling(text);
   if (/explicitly outside this role|not used in this role|not part of (?:this|the) role|не используются в этой роли/iu.test(text)) return null;
   if (/BAdI|customer exit|user exit/i.test(question.title) && !/BAdI|customer exit|user exit/iu.test(text)) return null;
   if (/\bdraft\b|Submit action/i.test(question.title) && !/\bdraft\b|\brap\b|\bbopf\b/iu.test(text)) return null;
@@ -202,7 +220,8 @@ export function preparationSupport(question, text) {
     ABAP: /\babap\b/iu, BASE: /\babap\b/iu, OO: /\babap\b|\bobjects\b|object.oriented/iu,
     RAP: /\brap\b/iu, SRAP: /\brap\b/iu, ADV: /\brap\b/iu,
     CDS: /\bcds\b/iu, MODEL: /\bcds\b/iu,
-    ODATA: /\bodata\b/iu, BTP: /\bbtp\b/iu,
+    FIORI: /\bfiori\b|\b(?:sap)?ui5\b|фиори/iu, ODATA: /\bodata\b/iu, BTP: /\bbtp\b/iu,
+    RFC: /\brfc\b/iu, ARCH: /\barchitect\b|архитектор(?!\p{L})/iu,
     HTTP: /\bhttp\b|\brest\b/iu, SQL: /\bsql\b|\bhana\b|\badbc\b/iu,
     PAT: /design patterns?|\bpatterns\b|паттерн/iu,
     CORE: /clean core|key.user extensib|расширен/iu
@@ -215,9 +234,9 @@ export function preparationSupport(question, text) {
   const education = /bachelor|master.s degree|spoken english|german language/iu.test(text);
   const canTeach = namedSkill && supportedTechnology && !education && ['core', 'applied'].includes(level);
   // Broad technology names alone do not explicitly request every mechanism.
-  const broad = new Set(['rap','cds','odata','btp','abap','oo','hana','http','rest','sql','pattern','fiori','key','service','test','testing']);
+  const broad = new Set(['rap','cds','odata','btp','abap','oo','hana','http','rest','sql','pattern','fiori','sapui5','key','service','test','testing']);
   const terms = new Set(words(text));
-  const specific = words(question.title).filter(term => !genericEvidenceWords.has(term) && !broad.has(term) && terms.has(term));
+  const specific = words(`${question.title} ${question.title_ru || ''}`).filter(term => !genericEvidenceWords.has(term) && !broad.has(term) && terms.has(term));
   const preciseMechanism = specific.some(term => ['rollback','concurrency','etag','idoc','rfc','authorization','deadlock'].includes(term));
   if (level === 'advanced' && specific.length < 2 && !preciseMechanism) return null;
   if (direct > 0) return { score: direct, relationship: specific.length ? 'direct' : 'foundation' };

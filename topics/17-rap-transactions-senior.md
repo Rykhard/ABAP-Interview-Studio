@@ -1,6 +1,6 @@
 # ABAP Cloud: senior RAP transactions and behavior design
 
-The main interview track: explain a decision, trace its failure paths, and name the evidence that would prove it. These original scenarios extend the supplied RAP notes beyond terminology. They are practice scenarios, not a measured ranking of interview frequency. The target product, ABAP release, language version, BO implementation type and consumer are intentionally unspecified: establish them before promising syntax or runtime support. Read each short answer aloud, then defend it against both follow-up probes.
+For each scenario, identify which changes share a transaction and when they can fail. Check the release, behavior type and consumer before choosing a RAP feature. Explain how you would verify the outcome.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ The main interview track: explain a decision, trace its failure paths, and name 
 
 **Level:** Senior
 
-**Short answer:** Start with managed RAP for the new approval tables. If an eligible API must perform the actual writes while RAP can manage the pending changes, consider managed RAP with unmanaged save. Use fully unmanaged RAP when existing logic must also handle interaction. Check the API's locks, permissions, numbering, buffering, and commits. Calling it a BAPI does not prove it fits.
+**Short answer:** Use managed RAP for the approval tables. If a compatible API must replace persistence for an entity, consider managed interaction with unmanaged save. Use fully unmanaged RAP only when the application must also handle interaction and buffering. Treat remote posting as a separate transaction.
 
-**Reasoning and example:** Follow one successful approval and one rejected approval through the proposed design. Identify who holds pending changes and who writes each document. Additional save adds work alongside managed database writes; it is not a way to replace the owner of those writes. Make that choice explicit before implementing the handlers.
+**Reasoning and example:** An approval saves locally, but posting in another system is unavailable. Keep a pending status, queue the posting after a successful save and use a stable reference to avoid creating a second document on retry.
 
-If posting happens in another system, it has a separate transaction. A managed approval object with a pending-posting state and reliable asynchronous processing may fit better than a synchronous action that promises everything commits together. Test what happens when approval saves but posting is unavailable, and how a retry avoids creating a second document. Complexity alone is not a reason to choose unmanaged RAP.
+For a local API, check locks, permissions, numbering, buffering, update tasks and internal commits. Trace both a successful and a rejected approval. Additional save supplements managed persistence. Unmanaged save replaces it for the affected entity.
 
-**Avoid this mistake:** Choosing unmanaged merely because the application is complex, or assuming managed with unmanaged save removes RAP transaction rules.
+**Avoid this mistake:** Even unmanaged save must respect RAP transaction rules. An internal API commit can disqualify an otherwise suitable adapter.
 
 **Interviewer follow-ups:**
 
@@ -63,15 +63,15 @@ Trace the same request through three implementation choices and name the owner o
 
 **Level:** Senior
 
-**Short answer:** For an audit that must be saved with a managed order change, additional save may fit. RAP still writes the order, and the supported save extension writes the audit without committing separately. A determination is for deriving object data, not recording an already completed save. Distinguish this business audit from technical logs that may need to survive a rejected transaction.
+**Short answer:** Use additional save when the order and audit must commit together. RAP persists the order and save_modified writes the audit in the same transaction. A determination can run before a rejected save. Unmanaged save would replace the order's standard persistence.
 
-**Reasoning and example:** An audit record may need the user, operation, changed values, and an identifier linking it to the order change. Check which data the save extension actually receives. Changed-field input is not necessarily a complete before-and-after image; use the documented data options and obtain any required previous values correctly. Explicitly cleared fields matter too.
+**Reasoning and example:** A user clears the delivery note. Record the order key, user and operation. Check %control so an explicit clear appears in the audit. If save fails, neither the order change nor its business audit should persist.
 
-Test order creation, update, deletion, and a rejected save. The business audit should match the actual saved outcome, rather than claiming a change happened when it rolled back. Technical diagnostics for the failure may have a separate purpose and lifecycle. Do not switch all order persistence to unmanaged save merely to add logging, or directly rewrite managed order tables from additional save.
+Check the payload for create, update and delete separately. WITH FULL DATA can provide more than changed fields where supported, but it does not by itself supply both old and new values. Establish a reliable source for the previous value.
 
-For a managed BO, with additional save keeps the framework's order persistence and adds save_modified for extra work. With unmanaged save replaces that persistence with your implementation of save_modified. A fully unmanaged BO has its own saver contract, commonly save. Neither variant allows your code to execute COMMIT WORK or BAPI_TRANSACTION_COMMIT. BRFplus does not change these rules. For a BAPI integration, review RAP-15 rather than assuming that any API is safe in the audit save hook.
+Technical diagnostics may need to survive a rejected transaction and require a different design. Never issue an independent commit in save_modified.
 
-**Avoid this mistake:** Writing the audit in another LUW and claiming it is guaranteed to match the order, or updating managed order tables directly from additional save.
+**Avoid this mistake:** Additional save must not rewrite managed order tables. A separately committed audit can disagree with the order.
 
 **Interviewer follow-ups:**
 
@@ -84,7 +84,7 @@ For a managed BO, with additional save keeps the framework's order persistence a
 - Preserves managed persistence and commit ownership
 - Checks available change-image semantics
 
-**Verification evidence:** Test successful create/update/delete and rejected save; compare order and audit persistence, including explicitly cleared fields.
+**Verification evidence:** Test creation, update, deletion and a rejected save. Compare saved order and audit values, including fields cleared on purpose.
 
 **Read and verify this answer:**
 
@@ -160,13 +160,13 @@ Locate the input transformation and persistence supplement on the same conceptua
 
 **Level:** Senior
 
-**Short answer:** Move predictable business checks to the supported early save checks, after needed calculations and before late saving. Late save normally writes data that has already passed those checks. An error message is not a general rollback mechanism there. SAP does document special failure-capable saver options for some BAPI integrations. Verify that exact option and release instead of assuming all late failures work alike.
+**Short answer:** Complete final derivations in FINALIZE and reject predictable business errors in early save checks. Use managed validations or unmanaged CHECK_BEFORE_SAVE. SAVE normally persists consistent data. A failure-capable saver is a documented exception for specific integrations, including some BAPI scenarios.
 
-**Reasoning and example:** An approval amount exceeds the permitted limit. Detect that before database writes and return a message linked to the failing instance. The user can then correct the amount. Waiting until SAVE just because the final values are convenient there puts an ordinary business check at the wrong stage.
+**Reasoning and example:** An approval amount exceeds the limit. Return the instance in FAILED and explain the error in REPORTED during the consistency check. The user can correct the amount before any late numbering or writes.
 
-A database outage is a different technical failure and needs its supported recovery behavior. If a BAPI integration genuinely needs a documented failure-capable saver, inspect its generated signature and target-release guidance. That exception is not a reason to postpone checks that can run earlier, and it does not allow independently committed side effects. Avoid both absolutes: routine errors cannot all be returned from SAVE, but supported special cases do exist.
+For a technical failure, follow the runtime recovery contract. If a BAPI requires CL_ABAP_BEHAVIOR_SAVER_FAILED, verify its generated signature and support on the target release. It cannot undo independently committed effects.
 
-**Avoid this mistake:** Saying either 'all errors can be returned from SAVE' or 'no supported late-save failure mechanism exists anywhere'.
+**Avoid this mistake:** An error message in an ordinary SAVE implementation is no general rollback mechanism.
 
 **Interviewer follow-ups:**
 
@@ -229,13 +229,13 @@ Read each card as a separate design question; this is not an execution sequence.
 
 **Level:** Senior
 
-**Short answer:** Compatible local RAP objects can take part in the same RAP-controlled SAP transaction. A normal HTTP payment call cannot join that database transaction. If payment succeeds and local saving fails, local rollback will not undo payment. Model pending work and reliable delivery, or an explicit compensating process. Define timeout, retry, and reconciliation behavior instead of promising one atomic action.
+**Short answer:** Compatible local objects can share one RAP transaction. A remote HTTP payment has an independent outcome. Save a pending payment request with a stable reference and reconcile uncertain results. If payment has already succeeded, a local rollback cannot reverse it.
 
-**Reasoning and example:** Update the two local objects through supported behavior interfaces and check the permitted cross-object operations for the phase. Do not commit each object separately. Their shared local transaction can coordinate those compatible changes, but a remote payment has its own outcome and owner.
+**Reasoning and example:** The payment request times out. The bank may still have charged the customer. Check status by the original reference or reconcile before retrying. Reuse an idempotency key if the payment API supports one.
 
-Store a stable business reference for the payment request. If the remote response times out, payment may still have completed; treat the result as unknown until a status check or reconciliation establishes it. A blind retry can charge twice. Show users an honest pending or recovery status, and test failures before and after both local save and remote response so every saved state has a recovery path.
+Use permitted operations for both local objects and let RAP commit them together. Define reliable delivery, recovery states and any compensating transaction. Test failures on both sides of the local commit and the remote response.
 
-**Avoid this mistake:** Assuming that calling HTTP inside an action enrolls the remote system in the SAP database transaction.
+**Avoid this mistake:** A timeout means the result is unknown. A blind retry can charge the customer twice.
 
 **Interviewer follow-ups:**
 
@@ -248,7 +248,7 @@ Store a stable business reference for the payment request. If the remote respons
 - Models uncertain remote outcomes
 - Designs idempotency and reconciliation
 
-**Verification evidence:** Fault-inject before and after each local save and remote response boundary; verify that every persisted state has a documented recovery path.
+**Verification evidence:** Simulate failures around local save and remote replies. Show how to recover from each saved state.
 
 **Read and verify this answer:**
 
@@ -284,13 +284,13 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** Handle all 200 inputs and keep each response linked to the right instance. FAILED identifies rejected work; REPORTED carries messages, including non-errors. MAPPED is for supported identity mappings, not a list of every success. Combine nested-call responses without losing earlier failures. The caller must still apply its commit policy and inspect the later save result.
+**Short answer:** Process all 200 inputs in bulk. Match FAILED and REPORTED to the correct keys, including failures from nested calls. A message may be informational. MAPPED relates identities for supported operations. The caller must still decide whether to save and check the save result.
 
-**Reasoning and example:** Read the required current object state in suitable bulk operations instead of running a separate query for each row. Some keys may be missing, some updates may be unauthorized, and others may be valid. Every input needs an accountable outcome; unprocessed rows must not accidentally look successful because no error was added for them.
+**Reasoning and example:** Suppose three keys are missing and two updates are forbidden. Match the five failures by transactional key. Account for the other 195 inputs and confirm they were actually processed before treating them as accepted.
 
-The consumer then decides whether the intended business unit permits eligible updates to continue or requires rejection of the whole unit. That decision depends on the supported operation and transaction boundary. Test several different failures in one input set and reconcile counts, identities, messages, and final database state. MODIFY ENTITIES accepting a change is not proof it has been committed.
+Read current state in bulk. If partial success is allowed, only accepted changes can proceed to save. If all 200 are required, the external transaction owner should roll back after a partial rejection. A save-time failure can still block the whole commit.
 
-**Avoid this mistake:** Checking only the first input row, treating every REPORTED entry as failure, or declaring the operation committed after MODIFY ENTITIES.
+**Avoid this mistake:** MAPPED is not a success list. A successful MODIFY ENTITIES does not guarantee persistence.
 
 **Interviewer follow-ups:**
 
@@ -303,7 +303,7 @@ The consumer then decides whether the intended business unit permits eligible up
 - Separates response roles and transaction phases
 - Avoids row-by-row dependency access
 
-**Verification evidence:** Run a mixed-input EML test with multiple distinct failures; assert key/message correlation, processed counts and final database state.
+**Verification evidence:** Mix valid and invalid EML inputs. Verify messages by key, processed counts and final database state.
 
 **Read and verify this answer:**
 
@@ -326,13 +326,13 @@ Three input identities produce separate rejection, message, and key-correlation 
 
 **Level:** Senior
 
-**Short answer:** Check whether the caller supplied an empty value or omitted the field. In EML, the field list or %control says which fields should change. An empty value without that update instruction can correctly leave the old value alone. Trace payload conversion, adapter change flags, and defaulting logic. Do not mark every field supplied just to fix one cleared comment.
+**Short answer:** Check field presence separately from its value. FIELDS or %control must include Comment to clear it. Trace the incoming payload through EML and any adapter flags. Then check whether a defaulting rule restores the old text.
 
-**Reasoning and example:** The caller sends only Comment with an empty value because it wants to remove the text. Amount and Currency are omitted and must remain unchanged. Verify that the service-to-EML mapping marks Comment for update, then check whether a determination fills the old default again. If a legacy API is called, map the corresponding change indicator too.
+**Reasoning and example:** An update sends Comment = '' and omits Amount and Currency. Mark only Comment for update. If a legacy API expects a change indicator, set it for that field too. The other fields must retain their values.
 
-Test three cases separately: omitted comment, explicitly empty comment, and new nonempty text. Apply the same distinction to zero or false values where the field's business rules permit them. IS INITIAL alone cannot tell you whether the caller intended a change. Setting all control flags can fix the comment while accidentally clearing unrelated fields.
+Test an omitted comment, an explicit empty comment and new text. Apply the same distinction to zero and false where the business rules allow these values.
 
-**Avoid this mistake:** Using IS INITIAL to mean 'not provided' for every update field, or blindly setting all control flags on.
+**Avoid this mistake:** IS INITIAL cannot reveal whether the caller supplied a field. Marking every field can clear unrelated data.
 
 **Interviewer follow-ups:**
 
@@ -368,13 +368,13 @@ The first two requests carry the same initial ABAP value but differ in update in
 
 **Level:** Senior
 
-**Short answer:** Give each new order a unique content ID for this request. Use %cid_ref to connect item creation to the correct newly created parent. Keep child identities and creation mappings too. Use the generated behavior types and read mappings by identifier, not row position. These content IDs link work within a request; they are not final document numbers or durable retry keys.
+**Short answer:** Assign distinct %cid values to each new order and item. In create by association, %cid_ref points to the new parent. Match MAPPED by identifier, preserve draft and preliminary keys, and correlate child errors without relying on row order.
 
-**Reasoning and example:** Create three orders, each with several items, before final order numbers are assigned. One item under the second order is invalid. Its message must still point to the correct child and parent, even if inputs are reordered or one creation is rejected. Guessing database keys or matching response-table positions makes this fragile.
+**Reasoning and example:** Create H1, H2 and H3. A child of H2 is invalid. Its %cid, the parent reference and the message path should still identify the right order and item after you reorder the input.
 
-Use the supported create-by-association correlation and retain draft or preliminary-key context where applicable. When final keys are assigned, the original parent-child relationships must remain correct. Check MAPPED rather than assuming its order matches the input. Finally, let the external transaction owner apply the intended all-or-nothing policy; correct creation mapping does not by itself decide whether the three orders must save together.
+Use BDEF-derived types. Verify the parent-child links after final numbering. The transaction owner decides whether to proceed with any accepted changes if part of the create fails.
 
-**Avoid this mistake:** Assigning a fake database key to a new parent, correlating by row index, or confusing %cid with %pid.
+**Avoid this mistake:** %cid correlates work within a request. It is neither the late-numbering %pid nor a durable key for retries.
 
 **Interviewer follow-ups:**
 
@@ -436,13 +436,15 @@ Compare when the identity becomes final and when persistence is confirmed.
 
 **Level:** Senior
 
-**Short answer:** Keep preliminary identities until the supported save process assigns final document keys. Map %pre to the final %key during number adjustment. SAP documents a BAPI pattern that calls creation in ADJUST_NUMBERS with a suitable failure-capable saver. Check its availability, API release status, and error rules on the target system. Do not present an earlier identifier as a committed document number.
+**Short answer:** If the API assigns the real entity key, use late numbering. In the supported BAPI pattern the create call runs in ADJUST_NUMBERS and maps %pre to %key. Verify the API, failure-capable saver and target release. Publish the final number only after successful save.
 
-**Reasoning and example:** Create several documents concurrently and include a rejected API call. Verify that items and returned mappings still identify the right final documents. Do not publish a number in an email or external event before the business change is durably saved. Late numbering alone also does not guarantee a gap-free sequence; number-range and posting-API behavior still matter.
+**Reasoning and example:** Two requests receive preliminary identifiers. The posting API assigns numbers 4711 and 4712. Verify each item's parent by mapping, even if responses arrive in a different order. An external EML consumer can retrieve final keys with CONVERT KEY OF inside COMMIT ENTITIES BEGIN and END.
 
-In the documented failure-capable late-save scenario, a late-save failure makes COMMIT ENTITIES return sy-subrc 8. An external EML consumer must issue ROLLBACK ENTITIES before continuing. Verify support for that exact pattern. This rule does not allow commit or rollback statements inside a behavior implementation, and ordinary ADJUST_NUMBERS must not be assumed to offer the special failure response.
+A reported late failure can return sy-subrc 8. The external transaction owner must issue ROLLBACK ENTITIES before continuing. A handler or saver never commits or rolls back on its own. Check availability of CL_ABAP_BEHAVIOR_SAVER_FAILED for the specific integration.
 
-**Avoid this mistake:** Do not use SELECT MAX plus one, lose the preliminary-to-final key mapping, or assume ordinary ADJUST_NUMBERS supports recoverable failures without the documented special saver.
+Number-range buffering and posting failures can affect gaps. A SELECT MAX plus one approach is unsafe with parallel requests.
+
+**Avoid this mistake:** Ordinary ADJUST_NUMBERS does not offer a general recovery mechanism. Late numbering alone cannot guarantee gap-free numbers.
 
 **Interviewer follow-ups:**
 
@@ -460,6 +462,7 @@ In the documented failure-capable late-save scenario, a late-save failure makes 
 **Read and verify this answer:**
 
 - [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP ABAP keyword documentation on key conversion](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html) - Check the COMMIT ENTITIES scope required for CONVERT KEY OF.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -491,30 +494,34 @@ Compare when the identity becomes final and when persistence is confirmed.
 
 **Level:** Senior
 
-**Short answer:** A saved draft is unfinished work, separate from active data. Activating a new draft creates active data; activating an edit draft applies changes to its active instance. Assigned Prepare checks, activation, and final saving must succeed. Discarding an edit draft leaves the existing active object intact. A business Submit action is a separate operation unless explicitly designed otherwise.
+**Short answer:** A persisted draft survives the browser session. ACTIVATE invokes PREPARE and, if checks pass, transfers the changes to the active buffer. Only a successful save updates active data. DISCARD removes the draft and keeps any existing active record.
 
-**Reasoning and example:** Ask what the user means by Save. A draft update can store unfinished editing data without completing the business document. The user can close the browser and later continue from that stored draft. If activation finds missing required data, the user should be able to correct the draft rather than lose the work.
+**Reasoning and example:** A reopened draft lacks a required date. An explicit PREPARE can return an empty FAILED even when a validation rejects the date. Read the draft to see the state message. ACTIVATE cannot complete until the user fixes the date.
 
-Test both new and edit drafts through the intended UI or service. Discard a new draft and confirm it creates no active object; discard an edit draft and confirm the previous active object remains. Reopen in a fresh browser session and check messages as well as data. Other consumers that write active instances directly still need the appropriate checks; a draft-only flow cannot protect every write automatically.
+An explicit PREPARE returns a failed key if no such draft exists. It can succeed for an invalid draft. Its REPORTED carries transition messages. State messages stay with the draft and are returned on READ.
 
-**Avoid this mistake:** Treating draft persistence as a final business commit or implementing Submit by directly updating draft tables.
+ACTIVATE, DISCARD and PREPARE skip the usual RAP authorization methods. If revoked rights must block activation, check them in a validation that runs for activation. Protect direct active writes as well. Activation creates an active instance for a new draft and updates the existing one for an edit draft.
+
+**Avoid this mistake:** An empty FAILED for PREPARE cannot prove a draft is ready to activate. A separate business action such as Submit may still be required after save.
 
 **Interviewer follow-ups:**
 
-- Which checks must still protect an API that writes active instances directly?
-- What remains after discarding an edit draft versus a new draft?
+- How would you block activation after permission is revoked?
+- What remains after discarding a new draft versus an edit draft?
 
 **Strong answer criteria:**
 
-- Distinguishes draft, activation and business status
-- Explains both new and edit drafts
-- Preserves a recoverable validation experience
+- Separates explicit PREPARE from ACTIVATE
+- Distinguishes state messages from transition messages
+- Protects activation and direct writes
 
-**Verification evidence:** Test new/edit draft creation, browser reopen, failed Prepare, successful activation and both discard variants; inspect active and draft results.
+**Verification evidence:** Reopen both draft types. Compare explicit PREPARE, draft READ and rejected ACTIVATE. Correct and save. Test discard, a missing draft key and loss of permission before activation.
 
 **Read and verify this answer:**
 
-- [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime) - Check draft and active instance transitions for the target release.
+- [SAP on preparing draft instances for activation](https://help.sap.com/docs/abap-cloud/abap-rap/preparing-draft-instances-for-activation) - Compare the explicit PREPARE response with state messages returned on draft READ and the later ACTIVATE result.
+- [SAP on RAP authorization for draft actions](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-authorization?locale=en-US&state=PRODUCTION&version=latest) - Verify which draft actions skip authorization methods and where to prevent unauthorized activation.
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -546,13 +553,13 @@ The desk represents the current transactional buffer; the draft cabinet represen
 
 **Level:** Senior
 
-**Short answer:** Check the total ETag for the whole relevant active object, including child changes. After an exclusive draft lock expires, resume uses that version to detect changes made to active data. A normal entity ETag has a different request-level job. If a child update does not advance the required total version, an old draft may overwrite newer work unnoticed.
+**Short answer:** Use a root total ETag that reflects relevant changes across the active object, including its children. After the exclusive draft lock expires, Resume compares versions to detect a stale draft. An entity ETag protects individual requests through If-Match.
 
-**Reasoning and example:** A user starts editing an order draft and leaves it open until the exclusive lock expires. Another process changes only an active item. When the first user resumes, the application should detect that the active object changed and offer the supported conflict recovery, rather than treating the old draft as current.
+**Reasoning and example:** The draft shows quantity 2. After its lock expires, another session changes the active item to 5. Resume must detect the stale draft and preserve 5 until the user resolves the conflict.
 
-Test this exact child-only case with two sessions. Check all active update paths, including APIs outside the UI. In unmanaged RAP, inspect the implemented lock and version maintenance rather than assuming it is provided automatically. Direct table writes can bypass it entirely. Renewing a lock is not proof that a stored draft still matches active data; the total-ETag check supplies that missing comparison.
+Repeat through each active update path, including APIs outside the UI. In unmanaged RAP check custom lock and version maintenance. Direct table writes can bypass both.
 
-**Avoid this mistake:** Checking only the root's own business fields or assuming an expired lock means the stored draft is automatically current.
+**Avoid this mistake:** Reacquiring a lock alone cannot show whether active items changed during the gap.
 
 **Interviewer follow-ups:**
 
@@ -614,13 +621,13 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Senior
 
-**Short answer:** Calculate discount and total from the current source values without relying on an unspecified handler order. Repeating the calculation with the same input must give the same result. Cover every input that can affect it and avoid trigger loops. A shared calculation routine can help. For unmanaged active instances, first confirm that the chosen determination mechanism is actually supported.
+**Short answer:** Derive discount and total together from current base values. Make the calculation repeatable without accumulating discounts. Include all relevant inputs in the triggers and update only changed outputs to avoid loops. For unmanaged active instances, implement the logic in the appropriate handlers.
 
-**Reasoning and example:** If a rule subtracts a discount from an amount already discounted by a previous run, repeating it keeps lowering the total. Calculate from base price, quantity, and the intended discount instead. Changing Quantity and Discount together should produce the same final total as changing them separately. Update only the derived values that need changing.
+**Reasoning and example:** A 10% discount on 100 must still yield 90 after a second run. Subtracting another 10% from the previous result gives 81. Start each calculation with the base price and quantity.
 
-Test repeated execution, combined edits, draft activation, and rules that trigger each other. Make sure they settle on a consistent result rather than loop or create extra children. Keep notifications and remote side effects out of repeatable calculations. A session flag saying run once can hide the symptom while leaving later valid changes uncalculated, so it is not a reliable replacement for correct derivation logic.
+Compare combined and separate edits, repeat the update and activate a draft. Keep notifications and remote effects out of the calculation. In unmanaged RAP, BDEF determinations apply to drafts.
 
-**Avoid this mistake:** Depending on declaration order, using a session flag to run once, or sending a notification each time the determination runs.
+**Avoid this mistake:** A session flag that runs the rule only once can suppress a necessary recalculation after the next edit.
 
 **Interviewer follow-ups:**
 
@@ -633,7 +640,7 @@ Test repeated execution, combined edits, draft activation, and rules that trigge
 - Does not rely on an unsupported handler order
 - Checks triggers and what the implementation type supports
 
-**Verification evidence:** Test combined and separate field changes, repeated evaluation, draft activation and create-then-delete in one transaction; compare final values.
+**Verification evidence:** Compare results for single and combined field changes, repeated runs, draft activation and creation followed by deletion in one transaction.
 
 **Read and verify this answer:**
 
@@ -656,13 +663,13 @@ Read each card as a separate design question; this is not an execution sequence.
 
 **Level:** Senior
 
-**Short answer:** Use a supported precheck to reject a disallowed incoming company-code change before it enters the buffer. Use the appropriate validation to reject inconsistent final dates. Keep the complete RAP authorization design as well; neither mechanism replaces it. For partial updates, combine supplied fields with the existing values needed for the check. Do not assume the request contains every field.
+**Short answer:** Keep RAP authorization for the operation and existing instance. Check a proposed CompanyCode in a precheck before the update enters the buffer. A validation checks the final date range. For partial updates, combine supplied fields with current transaction state.
 
-**Reasoning and example:** A user may be allowed to edit a request in company 1000 but not move it to company 2000. Check the proposed target context at the allowed operation boundary, including any permissions needed for the original context. The precheck must not accidentally accept an unauthorized change because it only examines the old company.
+**Reasoning and example:** Editing a request in 1000 is allowed, but moving it to 2000 is forbidden. Reject the move in the precheck. In a separate allowed update that supplies only the end date, compare it with the current start date.
 
-Separately, check the resulting date range. If only the end date is supplied, read the current start date needed for comparison. Test through both EML and the service so the rule is not just a UI convenience. For unmanaged active instances, implement consistency in the suitable handler or save checks; declared draft validations do not automatically protect active database writes.
+Test both EML and the service. In unmanaged RAP, protect active instances with the appropriate operation and saver checks. BDEF validations on drafts alone cannot protect an active write.
 
-**Avoid this mistake:** Treating prechecks as a global security bypass or believing a UI mandatory marker enforces all backend invariants.
+**Avoid this mistake:** A precheck only handles the proposed change. Validate the final state independently.
 
 **Interviewer follow-ups:**
 
@@ -675,7 +682,7 @@ Separately, check the resulting date range. If only the end date is supplied, re
 - Keeps authorization explicit
 - Accounts for partial updates and unmanaged restrictions
 
-**Verification evidence:** Verify that a denied target context is rejected by the precheck before entering the transactional buffer. Separately verify that inconsistent dates are rejected by validation and cannot be persisted; test correction and successful retry through EML and the service.
+**Verification evidence:** Check that the precheck rejects a forbidden destination before buffering. Test that invalid dates cannot be saved. Correct them and retry through EML and the service.
 
 **Read and verify this answer:**
 
@@ -724,13 +731,13 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Level:** Senior
 
-**Short answer:** Decide whether CopyOrder should be a factory action that creates a new instance. Its MAPPED response links the caller's content ID to that creation; it is not an ordinary action-result parameter. A normal action with a declared result must fill that result correctly instead. Check supported cardinality and UI navigation on the target release. Returning $self does not automatically mean create a copy.
+**Short answer:** For a new instance created from an existing order, consider an instance factory action. Its MAPPED response links the caller's %cid to the new identity. An ordinary action fills its declared result instead. Verify navigation and supported cardinality on the target client.
 
-**Reasoning and example:** Define what copying means before debugging navigation. Generate a new identity, reset approval status, omit source audit ownership, and decide which children should be copied. Assigning the whole source structure can incorrectly copy permissions or business state even when the new key is returned correctly.
+**Reasoning and example:** Copy order A to B. Give B a fresh identity, reset approval, omit the original audit fields and copy only eligible items. Check that the action maps to B before debugging the UI.
 
-Then call the action with several inputs through EML and the UI. Verify that each created object maps to the right source request and that the UI navigates according to the supported action behavior. If one source must create several targets, check the allowed cardinality for this release and consumer. A hard-coded UI redirect can hide a broken action response instead of fixing its identification rules.
+Test several source requests through EML and the UI. For multiple targets per source, check the exact feature set on your release and OData version. Returning $self alone does not create an object.
 
-**Avoid this mistake:** Assuming all factory-action cardinalities are identical on every release or solving wrong result mapping with a hard-coded UI redirect.
+**Avoid this mistake:** A hard-coded redirect can hide a missing or incorrect mapping.
 
 **Interviewer follow-ups:**
 
@@ -743,7 +750,7 @@ Then call the action with several inputs through EML and the UI. Verify that eac
 - Preserves request-to-created-instance mapping
 - Defines copy semantics and release-dependent consumer behavior
 
-**Verification evidence:** Call the action through EML and the UI with multiple inputs; verify mappings, new identities, reset fields and navigation to the correct instance.
+**Verification evidence:** Call the action with several inputs through EML and the UI. Verify mappings, new keys, cleared fields and navigation to the right instance.
 
 **Read and verify this answer:**
 
@@ -766,13 +773,13 @@ Content IDs connect entries within a request. Transactional and preliminary iden
 
 **Level:** Senior
 
-**Short answer:** Augmentation can add or translate input for supported operations at a RAP projection. Preserve values the caller already supplied and link generated work back to its original request. Check the permitted operations, control flags, and response behavior on the target release. It is not a general save hook. The base object's business rules must still protect every consumer.
+**Short answer:** Use projection augmentation to add supported input or related operations before the base create runs. Set %control only for additional fields and correlate generated work with its source. Shared validations belong in the base behavior so they protect other projections too.
 
-**Reasoning and example:** A specialized projection accepts a display language when creating a request. Supported augmentation may add a related text creation so the underlying object receives both pieces of input. If the caller already supplied that text or a conflicting value, handle the conflict deliberately rather than overwriting it without explanation.
+**Reasoning and example:** A request includes a translated description. The projection can add a related text creation for the chosen language. If the caller already supplies the same field on that instance, the augmenting request must not overwrite it.
 
-Use unique content IDs and the supported correlation mechanism so an error in generated child work can be traced to the original create. Test multiple instances, omitted convenience input, and generated-operation failures. Augmenting EML does not behave like an unrestricted normal modify call with arbitrary immediate results. Keep permanent consistency checks in the base behavior so another projection cannot bypass them by omitting the augmentation.
+Use unique content IDs and the supported RELATING mechanism to link errors to the source create. Test missing values, multiple requests and failures in generated operations. Check which operations the target release supports.
 
-**Avoid this mistake:** Using augmentation to bypass base validations or expecting an unrestricted local result from an augmenting operation.
+**Avoid this mistake:** MODIFY AUGMENTING ENTITIES has a restricted response contract. It cannot replace a save hook or bypass base checks.
 
 **Interviewer follow-ups:**
 
@@ -785,11 +792,12 @@ Use unique content IDs and the supported correlation mechanism so an error in ge
 - Preserves supplied-field flags and request correlation
 - Keeps shared business checks in the base object
 
-**Verification evidence:** Test absent/present convenience fields, conflicting underlying input, multi-instance requests and generated-operation failures with the supported augmentation API.
+**Verification evidence:** Test the convenience field present and absent. Include conflicting input, multiple instances and errors in operations added by augmentation.
 
 **Read and verify this answer:**
 
 - [SAP: Operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - Check the %control restrictions on supplied fields.
 
 <details>
 <summary>Visual: Augmentation versus additional save</summary>
@@ -808,13 +816,13 @@ Locate the input transformation and persistence supplement on the same conceptua
 
 **Level:** Senior
 
-**Short answer:** No. The wrapper still executes the function module's commit, which conflicts with RAP owning the transaction. Moving that call into a saver does not remove the problem. Look for a supported API with compatible buffering and saving, or design a separate asynchronous transaction explicitly. Check the entire call chain, language permissions, API release state, and authorization rules before integrating it.
+**Short answer:** No. A wrapped COMMIT WORK still violates RAP transaction ownership and may cause a runtime error, even in a saver. Trace nested calls and replace the function with a compatible API or design an explicitly separate asynchronous transaction.
 
-**Reasoning and example:** Calling a function module that commits inside local RAP processing violates the runtime rules and may cause a runtime error. Do not assume the commit will simply succeed and RAP will continue normally. Trace the full call chain to find explicit or implicit commits before selecting the integration approach.
+**Reasoning and example:** Moving the call to another RFC or HTTP session can create a document there while local saving fails. If the work may finish later, use a pending state, safe retry and reconciliation.
 
-Moving the call to RFC or HTTP in a separate transaction does not restore atomicity. That remote operation can commit while local RAP saving later fails, leaving a real document behind despite the local rejection. If separate processing is necessary, define pending states, safe retry, and reconciliation. Test where durable effects occur. Do not hide the committing call or disable checks while promising that RAP can roll everything back.
+Inspect the full call chain for explicit and implicit commits. Verify the API release state, language version, required authorization and the first point at which data becomes durable.
 
-**Avoid this mistake:** Do not hide a commit inside a wrapper or disable runtime checks. Moving it to another task does not make the separate transactions one LUW.
+**Avoid this mistake:** A local rollback cannot undo a separately committed remote operation.
 
 **Interviewer follow-ups:**
 
@@ -827,7 +835,7 @@ Moving the call to RFC or HTTP in a separate transaction does not restore atomic
 - Audits nested and implicit transaction effects
 - Offers a viable alternative integration boundary
 
-**Verification evidence:** Review the dependency call graph and trace successful and rejected requests; document the first durable effect and the actual transaction owner.
+**Verification evidence:** Trace accepted and rejected requests through the actual API calls. Identify the first committed change and the transaction owner.
 
 **Read and verify this answer:**
 
@@ -864,13 +872,13 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Level:** Senior
 
-**Short answer:** No. strict(2) adds modeling and implementation checks; it does not release the object as an API. Review base and projection behavior together, including locks, permissions, ETags, and composition relationships. Check derived-type changes and eligible dependencies. A released API also needs a stable supported interface and lifecycle plan. Syntax success alone proves neither compatibility nor secure operation.
+**Short answer:** No. The strict(2) mode adds modeling and implementation checks. API release requires a suitable contract, permitted dependencies and a compatibility policy. Review base and projection behavior together, including composition, locks, permissions, ETags and changes in generated EML types.
 
-**Reasoning and example:** Capture the existing service metadata and representative EML and OData calls before enabling strict mode. Previously implicit behavior may need to be declared explicitly, and changes can affect what existing callers may do. Activate and test the whole dependent model on the target release, not just the base behavior definition.
+**Reasoning and example:** Record existing $metadata and representative EML and OData calls. Enabling strict mode may require explicit declarations for previously implicit behavior. Activate the full model on the target release and run those same calls again.
 
-Decide what the future released interface promises and which implementation details remain private. Check consumption and extension permissions separately, and define how incompatible changes will be handled. Documentation for a newer product version may describe features unavailable on this target. Run appropriate ATC checks and real consumer regressions, but do not treat strict mode as a Clean Core grade or an automatic API-release switch.
+Decide which fields and operations form the stable public interface. Check use and extension contracts separately and define how breaking changes will be handled. Run the relevant ATC checks.
 
-**Avoid this mistake:** Treating strict(2) as a clean-core grade or API-release switch, or enabling it only on one layer and ignoring resulting contract changes.
+**Avoid this mistake:** strict(2) alone establishes neither an API release nor a Clean Core level.
 
 **Interviewer follow-ups:**
 
@@ -883,7 +891,7 @@ Decide what the future released interface promises and which implementation deta
 - Reviews all affected layers
 - Plans compatibility and consumer regression evidence
 
-**Verification evidence:** Record before/after metadata, activate the full dependency set, run ATC and execute representative old consumer calls on the target release.
+**Verification evidence:** Compare the metadata, activate all dependencies, run ATC and test requests from existing consumers on the target release.
 
 **Read and verify this answer:**
 
@@ -919,13 +927,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** Inspect the custom buffer's lifetime and every cleanup path, including early save rejection and external rollback. Reads must show this transaction's changes, not leftovers from an earlier one. CLEANUP and CLEANUP_FINALIZE have different jobs. After an early rejection, remove the appropriate finalize-derived work while retaining the state needed for valid continued interaction. Do not clear all data blindly.
+**Short answer:** Check whether the second read belongs to the same transaction. After early failure, CLEANUP_FINALIZE can undo work from FINALIZE while keeping correctable input. At the end of the transaction, CLEANUP must remove all transaction-local state, including on rollback.
 
-**Reasoning and example:** An unmanaged implementation stores pending rows in a static internal table. Tests pass when each starts in a fresh session, but a failed transaction leaves entries that the next transaction reads. The problem can affect deleted rows, preliminary keys, counters, and dependency data as well as ordinary updates. A static table is not automatically a safe cache.
+**Reasoning and example:** An unmanaged object stores pending rows in a static table. After rollback, a new transaction in the same session sees an old row. Check cleanup of buffered changes, deletion flags, counters and preliminary keys.
 
-Run failure-then-success and rollback-then-read sequences in a reused session. Also test correcting data after an early save rejection. Identify which values came from user interaction and which were added during FINALIZE, then apply the documented cleanup behavior for each phase. Cleaning only after successful saves leaks state; erasing every user change after rejection can break the intended retry behavior.
+In one session, test correction after early rejection as well as rollback followed by a fresh read. Distinguish changes made during interaction from values added in FINALIZE. Preserve the former when the transaction continues.
 
-**Avoid this mistake:** Implementing cleanup only after success or deleting all user changes after an early-save rejection without understanding the retry contract.
+**Avoid this mistake:** Clearing only after success leaks stale state. Clearing every change after early failure can break a valid retry.
 
 **Interviewer follow-ups:**
 
@@ -938,7 +946,7 @@ Run failure-then-success and rollback-then-read sequences in a reused session. A
 - Distinguishes the cleanup phases
 - Reads current pending changes and preserves correct retry behavior
 
-**Verification evidence:** Run failure-then-success, rollback-then-read and repeated-save sequences within a reused session; assert no stale buffer entries or leaked temporary identifiers.
+**Verification evidence:** In one session try an error followed by success, a read after rollback and repeated saves. Check for stale values and leftover temporary keys.
 
 **Read and verify this answer:**
 
@@ -961,13 +969,13 @@ During modification, the transactional view can show 120 EUR while saved data st
 
 **Level:** Senior
 
-**Short answer:** An on-save determination can run before commit and can run again. Its remote HTTP call cannot be undone by a local rollback. Use supported transactional event publication or another deliberately designed delivery mechanism. The event should describe a committed business change. Delivery and processing can still be retried, so the consumer must prevent duplicate effects and support recovery.
+**Short answer:** An on-save determination can run more than once, before commit. Local rollback cannot undo a remote HTTP request. Use supported transactional publication tied to a successful save, and let the consumer recognize duplicate or stale events.
 
-**Reasoning and example:** An order is approved locally, but saving later fails. If a determination already called the workflow endpoint, a workflow may exist for an approval that never became permanent. Publish through the supported transaction-aware path so that rejected local work does not create that false business fact.
+**Reasoning and example:** A remote workflow starts, then local validation rejects the order. The workflow now refers to an approval that never took effect. Transactional publication avoids sending that false approval.
 
-Give the event a stable identity and enough version or transition information for the consumer to recognize duplicates and stale work. A repeated event must not create a second workflow, and a delayed event may need checking against a later cancellation. Monitor the local change, publication, delivery attempts, and consumer outcome separately. A successful HTTP response or in-process event is not proof of exactly-once business completion.
+Give each approval transition a stable identity and version. If the event arrives after cancellation, check current status before processing it. Monitor local save, publication, delivery and workflow creation separately.
 
-**Avoid this mistake:** Equating a successful HTTP response or a raised in-process event with durable, exactly-once end-to-end workflow execution.
+**Avoid this mistake:** HTTP success cannot guarantee that exactly one workflow completed.
 
 **Interviewer follow-ups:**
 
@@ -980,7 +988,7 @@ Give the event a stable identity and enough version or transition information fo
 - Handles duplicate and stale events safely
 - Monitors publication separately from consumer processing
 
-**Verification evidence:** Test rejected save, publisher outage, duplicate delivery and stale delivery; verify no workflow for rejected data and one effective workflow per transition.
+**Verification evidence:** Test rejected saves, publisher outages, duplicates and stale events. Expect no workflow for rejected data and one workflow per valid transition.
 
 **Read and verify this answer:**
 
@@ -1029,13 +1037,13 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** Protect the credit rule on every supported write path, including direct active updates. Check validation triggers, Prepare, and the implementation type. Managed save validation and fully unmanaged active consistency handling are different mechanisms. Also consider concurrent credit use. Passing a check earlier does not reserve credit or guarantee that the same amount is still available when saving.
+**Short answer:** Enforce the credit rule on every supported write path. Check triggers, Prepare and direct active updates. Use managed validations or unmanaged active consistency checks as appropriate. A successful draft check does not reserve credit against competing orders.
 
-**Reasoning and example:** A draft passes the credit check at 10:00. Before activation, another order uses part of the same customer's limit. The old check now describes an earlier situation. An API that writes active data directly can also miss a rule implemented only for a draft screen or draft-specific check.
+**Reasoning and example:** Two orders each request 70 against a remaining limit of 100. Both can pass a separate read. Together they exceed the limit by 40. Coordinate consumption through a reservation or lock enforced by the credit owner.
 
-Test both draft activation and direct active writes. Then run two transactions whose individual amounts fit the limit but whose combined amount exceeds it. Depending on the credit service, you may need an authoritative reservation, suitable locking, or a process that permits later rejection. Adding the same simple read twice does not eliminate the race between checking available credit and consuming it.
+Test activation and direct active writes. If the credit service cannot reserve synchronously, agree on a process with a pending state and possible later rejection.
 
-**Avoid this mistake:** Duplicating the check only in the UI or assuming validation alone eliminates a cross-transaction race.
+**Avoid this mistake:** Repeating the same read cannot close the gap between checking and consuming credit.
 
 **Interviewer follow-ups:**
 
@@ -1084,13 +1092,13 @@ Read each card as a separate design question; this is not an execution sequence.
 
 **Level:** Senior
 
-**Short answer:** It depends on the business unit of work and the actual transaction boundary. An EML operation, a SAP LUW, an OData atomicity group, and a whole batch are not the same scope. One FAILED entry alone does not define the outcome for every other input. The transaction owner must inspect responses and apply the required save or rollback policy.
+**Short answer:** One FAILED entry during interaction identifies a rejected instance. The caller decides whether accepted changes may proceed. If save fails, the whole RAP transaction fails to commit. An OData $batch can contain several independent atomic groups.
 
-**Reasoning and example:** If the business approves a package only when every request qualifies, model that package's all-or-nothing requirement explicitly and test the save boundary. If approvals are independent, split work into appropriate independent units and show each result clearly. Neither policy should happen accidentally because of how a loop or HTTP envelope was written.
+**Reasoning and example:** A package of ten approvals must succeed together. If one fails during interaction, the external EML owner rolls back the pending changes. For independent approvals, use separate transaction boundaries and display each outcome.
 
-Run a mixed-success case through the actual EML consumer and OData request structure. Check the final database state after the chosen commit or rollback path. A successful interaction response is not proof of persistence, and an OData batch can contain separate atomicity groups. Align the technical boundary with the business expectation rather than claiming every batch succeeds or fails as one transaction.
+Test the actual EML consumer and OData request layout. Within one changeset, a failure prevents all changes in that group from committing. Verify persistence in a fresh read.
 
-**Avoid this mistake:** Claiming that any FAILED entry universally rolls back every request, or that every OData batch is one atomic transaction.
+**Avoid this mistake:** A successful interaction response is provisional. Neither the number of input rows nor the $batch envelope defines a single atomic unit.
 
 **Interviewer follow-ups:**
 
@@ -1103,7 +1111,7 @@ Run a mixed-success case through the actual EML consumer and OData request struc
 - Distinguishes accepted changes from a successful save
 - Matches transaction handling to the business requirement
 
-**Verification evidence:** Test a mixed-success action via EML and the actual OData request shape; inspect persisted state after both intended commit and rollback paths.
+**Verification evidence:** Send valid and invalid items together via EML and OData. Verify stored data after both commit and rollback.
 
 **Read and verify this answer:**
 
@@ -1139,13 +1147,13 @@ Three input identities produce separate rejection, message, and key-correlation 
 
 **Level:** Senior
 
-**Short answer:** First check whether the backend value is correct in the relevant draft or active state. If it is, inspect action results, side-effect metadata, and the UI's actual refresh requests. Side effects tell supported consumers what to reread; they do not calculate totals or commit data. Fix the refresh rule when that is the problem, rather than adding a commit.
+**Short answer:** First confirm the total for the same draft or active instance the UI displays. If it is correct, inspect the action result, side-effect metadata, refresh requests and data binding. If it changes only at activation, check when the backend calculation runs.
 
-**Reasoning and example:** Change an item quantity, then read the object through the service or EML in the same relevant state. If the total is already correct there, compare the browser's requests and response values. A missing refresh after a child change can explain why the screen shows the old total even though the calculation worked.
+**Reasoning and example:** An item changes and the draft total becomes 45 in the service. Fiori still shows 30. Check whether the browser rereads the parent total when the child quantity changes. If the response contains 45, inspect the client binding.
 
-Verify that the metadata asks the supported client to refresh the needed total and action availability, and confirm those requests really occur. Reloading the entire page may hide the issue while losing edit context and fetching unnecessary data. If the total only becomes correct after activation, investigate the backend trigger timing too. Keep backend calculation and client display evidence separate throughout diagnosis.
+Confirm the metadata includes the affected fields and operation availability. Measure follow-up requests and preserve the editing context. A full reload can mask the missing refresh.
 
-**Avoid this mistake:** Adding COMMIT WORK to make the UI update or treating a side-effect declaration as a substitute for a backend determination.
+**Avoid this mistake:** Side effects coordinate refreshes. Adding COMMIT WORK to a handler to update the screen violates RAP rules.
 
 **Interviewer follow-ups:**
 
@@ -1158,7 +1166,7 @@ Verify that the metadata asks the supported client to refresh the needed total a
 - Preserves transaction ownership
 - Validates metadata against real consumer behavior
 
-**Verification evidence:** Compare EML/service values with browser requests before and after the change; verify draft context, refreshed totals and request volume.
+**Verification evidence:** Compare EML and service results with browser responses before and after the edit. Check the draft, updated total and request count.
 
 **Read and verify this answer:**
 
@@ -1181,13 +1189,13 @@ Use the observed backend value to choose the next debugging branch.
 
 **Level:** Senior
 
-**Short answer:** Use the released BO interface and only the fields and operations it exposes for your allowed use. Visible source in ADT is not permission to consume the underlying base object. The interface lets the provider change internals while supporting callers. If an operation is missing, find another released API, request it, or revise the process. Do not bypass the interface with table writes.
+**Short answer:** Use the released business object interface within its permitted visibility. Check the exact fields, actions, associations and draft operations it exposes. For a missing operation, find another released API, request an extension or revise the process.
 
-**Reasoning and example:** Check whether the released interface includes the actions, fields, associations, and draft operations your application needs. A RAP BO interface exposes a supported subset of a business object; it is not simply an ordinary OO interface where you invent a handler. Target-release and cross-component visibility rules still apply.
+**Reasoning and example:** The base object has an Approve action, but the released interface allows only reading. A caller that updates the base table directly would bypass the operation's contract. Record the missing approval capability and find a supported alternative.
 
-Build the consumer using only that exposed subset and test its permissions and failure responses. If the base implementation has a useful extra operation, resist calling it merely because it activates today. C1 permission to consume the interface also does not imply permission to extend every underlying object. Record the actual capability gap so the design decision is explicit rather than hidden in an unsupported call.
+Review cross-component access, authorization and failure responses on the target release. A RAP BO interface exposes part of the underlying behavior. It is distinct from an ABAP Objects interface.
 
-**Avoid this mistake:** Calling the base BO because it activates today, or equating C1 consumption permission with permission to extend every underlying artifact.
+**Avoid this mistake:** ADT source visibility is no release contract. C1 for use does not grant C0 extension rights.
 
 **Interviewer follow-ups:**
 
@@ -1200,7 +1208,7 @@ Build the consumer using only that exposed subset and test its permissions and f
 - Separates permission to use from permission to extend
 - Checks missing capabilities before implementing
 
-**Verification evidence:** Record API state and visibility in the target system; compile and test the consumer using only exposed fields, associations and operations.
+**Verification evidence:** Record API State and visibility in the target system. Compile and test a client using only exposed fields, associations and operations.
 
 **Read and verify this answer:**
 
@@ -1236,13 +1244,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** Protect Submit as a business-state change using the appropriate locks and version checks. Then define what a retry means once submission has already succeeded. Return the original effective result or reject the repeat consistently. Use durable correlation for downstream work so retries do not duplicate it. A disabled button or request-local content ID cannot provide that protection across requests.
+**Short answer:** Protect the Submit transition with locks and version checks. Persist a scoped request identity together with the outcome and follow-up work. A retry should return the original result or a defined rejection without submitting twice.
 
-**Reasoning and example:** Two requests both read status Open before either has protected the transition. Without the right concurrency handling, both may start submission. Coordinate the transition and its durable follow-up intent so only the intended business effect is created. Test simultaneous calls as well as a later retry after the response to a successful commit was lost.
+**Reasoning and example:** Both calls read Open. Let only one commit the change to Submitted and the follow-up request. If its response is lost, the retry can find the recorded result and avoid creating a second task.
 
-If callers provide an idempotency key, scope it to the operation and relevant business context. Detect reuse with incompatible parameters and decide how long the result is retained and found. A timeout should not force the caller to guess whether another Submit is safe. A singleton flag, browser debounce, or %cid does not store the cross-request business history needed for this decision.
+Scope an idempotency key to the operation, tenant and business context. Detect reuse with different input and set a retention period that covers expected retries.
 
-**Avoid this mistake:** Relying on a singleton flag, browser debounce, or request-local %cid as a durable cross-request idempotency key.
+**Avoid this mistake:** A disabled button, an in-memory flag or a request-local %cid cannot deduplicate later requests.
 
 **Interviewer follow-ups:**
 
@@ -1255,7 +1263,7 @@ If callers provide an idempotency key, scope it to the operation and relevant bu
 - Defines retry outcomes explicitly
 - Prevents duplicate downstream effects durably
 
-**Verification evidence:** Run simultaneous Submit calls and replay after a simulated lost response; verify one effective transition and one intended downstream operation.
+**Verification evidence:** Submit concurrently and retry after a lost response. Verify one status change and one downstream operation.
 
 **Read and verify this answer:**
 
@@ -1292,13 +1300,13 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** Check the message's transactional key, field markers, parent path, and state area. A state message must be removed or replaced when its condition is checked again. Confirm that correction triggers the right validation and uses the right draft instance. Add FAILED where rejection is required. Correct text alone cannot fix a message attached to the wrong child or stale state.
+**Short answer:** Check %tky, %element, %path and %state_area. Verify that correction triggers validation for the right child and draft. Invalidate the previous state message before reporting current errors. Return FAILED as well as REPORTED when the change must be rejected.
 
-**Reasoning and example:** Two items have different delivery dates, and only the second is invalid. The message must identify that item and its parent path correctly. After the user fixes its date, revalidate the affected state area and clear the obsolete result using the supported pattern. Do not simply append another copy of the same message on every call.
+**Reasoning and example:** Only item 2 has an invalid date. When its date changes, report the same key and state area without %msg to invalidate the old message. Add a new field message only if the date remains invalid.
 
-Test invalid-to-valid-to-invalid edits, deletion of the failing child, and draft activation. Preserve unrelated errors from other checks rather than clearing all messages globally. Compare state messages that describe current invalid data with transition messages that describe one operation. Finally, verify the actual save rejection: REPORTED alone is not a substitute for the required FAILED response.
+Verify the parent path. Test invalid, valid and invalid values in sequence, then delete the child and try activation. Keep other state areas intact. Transition messages apply only to their operation.
 
-**Avoid this mistake:** Appending error text on every call without resetting its state area, or assuming REPORTED alone rejects a save.
+**Avoid this mistake:** Clearing every message can hide unrelated errors. REPORTED alone cannot force a failed save.
 
 **Interviewer follow-ups:**
 
@@ -1311,7 +1319,7 @@ Test invalid-to-valid-to-invalid edits, deletion of the failing child, and draft
 - Manages state areas without erasing unrelated state
 - Separates messaging from operation rejection
 
-**Verification evidence:** Test invalid-to-valid-to-invalid edits on two children, child deletion and activation; assert message paths, stale-message removal and correct save rejection.
+**Verification evidence:** Correct and reintroduce errors on two items. Test deletion and activation. Check message targets, removal of stale errors and rejection of invalid saves.
 
 **Read and verify this answer:**
 

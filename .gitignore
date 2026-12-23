@@ -12,6 +12,13 @@ node_modules/
 .dev.vars
 .dev.vars.*
 wrangler.local.jsonc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+*.secrets.json
 abap-study-progress.json
 originals/
 tasks/

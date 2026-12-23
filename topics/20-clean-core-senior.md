@@ -1,6 +1,6 @@
 # Senior Clean Core governance and tradeoffs
 
-Clean Core decisions require evidence about dependencies, supported extension contracts, business impact, and ownership. These scenarios use A-D as extensibility classifications while keeping API release contracts and ATC severities separate. A senior answer should make uncertainty visible, defend a practical decision, and define how the organization will detect and reduce the remaining risk.
+Evaluate extensions against the target release. Practice explaining Clean Core levels A to D, release contracts and ATC findings, then decide when to replace a dependency or accept a documented risk.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Clean Core decisions require evidence about dependencies, supported extension co
 
 **Level:** Senior
 
-**Short answer:** Check the whole extension, including wrappers and the SAP objects they call. RAP and Fiori do not decide the Clean Core level. A depends on released contracts; B uses classified classic options; C uses internals; D uses non-recommended dependencies or techniques. Record the actual classification for each path on the target system. Do not call a mixed solution entirely Level A.
+**Short answer:** Trace the extension from the RAP service through wrappers to SAP dependencies. Check the target edition, release and language version. Level A relies on released APIs, B permits designated classic options, C uses internal objects and D involves explicitly discouraged dependencies or techniques.
 
-**Reasoning and example:** A RAP handler calls a custom wrapper, which then calls an internal SAP class. Looking only at the handler's released custom interface misses the underlying dependency. Assess the consumer and wrapper separately where appropriate, but include both in the delivered solution's dependency record. A customer namespace does not erase the risk.
+**Reasoning and example:** A RAP handler calls a released customer wrapper. The wrapper calls an internal SAP class. Its public contract can protect callers, but the solution still contains an internal dependency.
 
-Link each finding to the business capability it affects and the person responsible for maintaining it. Confirm the applicable API state, classification, and ATC result for the same source version. A passing UI test shows that a tested interaction worked, not that every call underneath uses Level A interfaces. State clearly what is included in any classification claim.
+Assess the caller and the wrapper separately. Record the scope of each claim, API states, classifications, business impact, owners and ATC results for the same revision.
 
-**Avoid this mistake:** RAP, BTP deployment, a customer namespace, or a green UI test is not proof that every underlying dependency is Level A.
+**Avoid this mistake:** Choosing RAP for the backend or Fiori for the frontend cannot establish the level of every dependency.
 
 **Interviewer follow-ups:**
 
@@ -63,13 +63,13 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Level:** Senior
 
-**Short answer:** These are two different naming systems. C0 means Extend, C1 means Use System-Internally, and C2 means Use as Remote API. They are release-contract purposes, not Clean Core levels A to D. Check the object's visibility for the intended caller too. A C1 release does not by itself authorize remote exposure or classify the dependency as Level C.
+**Short answer:** C1 covers use within the system. C0 covers extension and C2 covers remote API use. These are release contracts. Check visibility for the intended caller. C1 alone grants neither a remote contract nor a Clean Core Level C classification.
 
-**Reasoning and example:** A locally released class may be suitable for an on-stack application without being a remote API. If you build a custom remote service over it, you become the provider of a new interface. You must define authentication, business permissions, errors, transaction behavior, and how callers can rely on future versions.
+**Reasoning and example:** A local application uses a C1 class. If you expose a supported custom service that calls the class, you own the new remote interface. The original class keeps its local contract.
 
-The local API has not magically changed to C2, and your service does not inherit guarantees that its provider never made. Inspect API-state properties and documentation for the exact supported use. Keep the separate questions clear: what release purpose is allowed, who may consume it, and what Clean Core classification applies to the implementation's actual dependencies?
+In ADT, check API State for Extend (C0), Use System-Internally (C1) or Use as Remote API (C2) as applicable. Define authentication, authorizations, errors, transaction behavior and compatibility for your service.
 
-**Avoid this mistake:** C0/C1/C2 and Clean Core A/B/C/D are different classifications; release for one purpose does not release every possible usage.
+**Avoid this mistake:** The C in a release contract carries no Clean Core level information.
 
 **Interviewer follow-ups:**
 
@@ -105,13 +105,13 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Level:** Senior
 
-**Short answer:** No. A wrapper can protect callers from some changes, but the underlying SAP dependency still has its original release status and upgrade risk. Record both the wrapper's public promise and its implementation dependency. Where allowed, give it an owner, regression tests, and a replacement plan. A useful wrapper hides unstable details; merely renaming the same internal interface adds little protection.
+**Short answer:** No. Releasing a wrapper defines what its callers can rely on. The underlying SAP function keeps its classification and upgrade risk. Where this dependency is allowed, hide unstable details, test the wrapper contract and assign an owner and a replacement plan.
 
-**Reasoning and example:** If the wrapper exposes the internal function module's structures unchanged, a provider change can still spread to every caller. A smaller request and result designed around the business need can contain more of that change inside the wrapper. Test those promised inputs, outcomes, and failures rather than only checking that the call returns.
+**Reasoning and example:** A wrapper passes an internal SAP structure straight to five callers. A changed field can break all five. Expose a smaller request and result and convert the internal structure inside the wrapper.
 
-A wrapper over a classified classic API can fall within the applicable Level B guidance. Wrapping an internal object does not make it a designated classic API. Keep the target-release assessment visible and define when a released replacement should be adopted. Your own release flag is a promise you maintain, not a way to change SAP's classification of its underlying object.
+A wrapper over a designated classic API may qualify for Level B where that model applies. Wrapping an internal function cannot give it classic API status. Check the target classification and agree when to switch to a released alternative.
 
-**Avoid this mistake:** A customer release flag does not turn an unreleased SAP dependency into a released SAP API or erase its classification.
+**Avoid this mistake:** A release flag on customer code cannot change the SAP object's release status.
 
 **Interviewer follow-ups:**
 
@@ -160,13 +160,13 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Level:** Senior
 
-**Short answer:** Make the exception specific: business need, exact finding, source scope, target edition, alternatives, risk owner, and supporting tests. Give it an expiry or review trigger and a realistic fix plan. An ATC exemption changes how a finding is handled. It does not make forbidden code legal or turn the dependency into Level A. The release decision must accept the remaining risk explicitly.
+**Short answer:** Tie the exemption to the exact ATC finding, affected code and target release. Document the business need, alternatives, tests, risk owner and approval. Set a review date or trigger and a concrete fix plan. The API classification and language restrictions still apply.
 
-**Reasoning and example:** An approved exception covers one read-only adapter. A later change adds a write through another internal call. That new risk must not silently inherit the old approval. Tie the exception to the relevant objects and finding category, rerun checks after changes, and revisit it when the provider or target release changes.
+**Reasoning and example:** Approval covered one read-only adapter. A later change adds a write through a second internal call. That change needs a separate risk assessment even if it is in the same class.
 
-Keep security and transaction defects visible as separate decisions; they are not automatically accepted by a Clean Core waiver. State which tests reduce the risk and who will replace the dependency. An indefinite blanket exemption makes future changes hard to assess. A bounded exception lets the team deliver a justified need while preserving a clear limit on what was actually accepted.
+Rerun the relevant checks when the code, provider or release changes. Keep security and transaction defects visible. An exception for an internal dependency cannot settle those risks.
 
-**Avoid this mistake:** An approved exemption is not a reclassification to Level A and must not become a general permission to bypass ABAP Cloud restrictions.
+**Avoid this mistake:** An ATC exemption cannot enable an API forbidden by the ABAP language version.
 
 **Interviewer follow-ups:**
 
@@ -202,13 +202,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Senior
 
-**Short answer:** No. A Level B decision does not override Public Edition's supported APIs, language rules, or extension options. Reassess the business need for that target using configuration, key-user tools, developer extensibility, and supported remote integration. Identify what cannot move and compare a supported redesign with keeping the current deployment. Even Level A does not guarantee identical capabilities across editions.
+**Short answer:** No. Reassess the operation against Public Edition APIs, language restrictions and extension points. Check configuration, key user and developer extensibility, then supported remote options. Identify gaps and compare redesign costs with keeping the current deployment.
 
-**Reasoning and example:** A Private Edition app uses a classic enhancement or SAP GUI-dependent component. It may have a justified role there but no supported equivalent in the proposed Public Edition scope. Moving its screen to BTP does not make an unavailable backend operation suddenly callable. Test the required business operation against actual target APIs.
+**Reasoning and example:** A Private Edition app depends on a classic enhancement. Before moving the screen to SAP BTP, verify that Public Edition offers a supported way to execute the required business operation.
 
-Separate the parts that can be reused from those needing redesign. Record each missing capability and its effect on the process, then let the business compare alternatives with evidence. Prior approval of a dependency in one landscape is not permission in another. Classification helps assess risk; product availability and technical restrictions still determine which solution can be built.
+List reusable parts and features that need a different implementation. Even an application using only released APIs can depend on an API missing in another edition.
 
-**Avoid this mistake:** Level B is not a universal deployment permission, and Level A design does not guarantee identical API coverage across editions.
+**Avoid this mistake:** Moving a screen to SAP BTP cannot make an unavailable backend operation callable.
 
 **Interviewer follow-ups:**
 
@@ -257,13 +257,13 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Level:** Senior
 
-**Short answer:** Prioritize by actual use, business importance, dependency risk, target-upgrade changes, and effort. Validate unused-code candidates before retiring them. Investigate high-impact non-recommended or changed internal paths early, and give remaining work owners and acceptance criteria. Do not rank only by object count or execution frequency. One critical posting dependency may matter more than hundreds of small utilities.
+**Short answer:** Rank changes by business impact, actual use, dependency risk, target release changes and effort. Start with critical processes likely to break. Confirm apparent nonuse with process owners before retiring code. Give each remaining item an owner and an acceptance test.
 
-**Reasoning and example:** A year-end report has no executions in a three-month trace. Deleting it based on that trace alone can cause an outage at closing time. An emergency posting tool may run only once a year and still be essential when it is needed. Combine usage evidence with process-owner confirmation and the limits of the observation period.
+**Reasoning and example:** A year-end report never appears in a trace from April to June. Check the closing calendar and confirm with finance before retiring it. An emergency posting tool may be equally important despite running only once a year.
 
-Then compare target-upgrade changes with business impact and replacement cost. A daily financial dependency that changes in the target release may deserve urgent attention, while an unaffected lower-risk utility can wait. Record why each item has its priority and how success will be tested. A large findings count is not yet a useful remediation plan.
+Compare this with a daily posting API changing in the target release. Estimate replacement effort and test the most exposed business operations first. Document the observation window behind usage claims.
 
-**Avoid this mistake:** Do not equate low execution frequency with low business importance or treat every finding as equal remediation work.
+**Avoid this mistake:** Execution count alone can hide a rarely used function that is essential at closing.
 
 **Interviewer follow-ups:**
 
@@ -299,13 +299,13 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Level:** Senior
 
-**Short answer:** Describe the business operation you need, the target product and release, and why existing supported options do not meet it. Include transaction behavior, permissions, expected volume, and failure needs. Provide a small reproducible example where helpful. Ask for a supported capability rather than simply a table release. Meanwhile, choose an explicit interim process, scope change, or permitted governed alternative.
+**Short answer:** Describe the missing business operation for the exact product, edition and release. List the APIs and extension points checked and the gap in each. Include permissions, transaction boundaries, volume, failure behavior and a small example. Agree on a supported interim process.
 
-**Reasoning and example:** Instead of saying release this table, explain that the application must close a document with the right validations, permissions, and failure response. Show which APIs and extension points were checked and the exact operation each cannot provide. That gives the provider a requirement it can act on without committing to your proposed internal implementation.
+**Reasoning and example:** An API can read an invoice but cannot close it. Show one valid invoice and one that must stay open because approval is pending. Specify who may close it and which errors the caller expects.
 
-The project still needs a plan while the request is assessed. It may delay this feature, adjust the process, or use an edition-appropriate temporary exception with a retirement condition. Opening an API-gap ticket does not authorize direct table access, and it does not guarantee a delivery date. Keep the gap visible rather than hiding it inside a workaround.
+The provider can then assess a supported capability. While waiting, keep the current process or reduce the scope. Any temporary alternative must be permitted for the edition and have an owner and retirement condition.
 
-**Avoid this mistake:** An API-gap ticket does not authorize direct table access or promise that the requested API will arrive by the project's deadline.
+**Avoid this mistake:** An API request grants no direct table access and promises no delivery date.
 
 **Interviewer follow-ups:**
 
@@ -315,7 +315,7 @@ The project still needs a plan while the request is assessed. It may delay this 
 **Strong answer criteria:**
 
 - Requests a supported business operation
-- Explains why supported alternatives do not fit
+- Explains why existing APIs fall short
 - Defines what the project will do while waiting
 
 **Verification evidence:** A clear API-gap record with searches for the target release, required operation and failure behavior, a reproducible example, and the chosen interim scope.
@@ -367,13 +367,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Senior
 
-**Short answer:** Separate the business result that must be preserved from the old screen or implementation. Demonstrate how standard configuration and supported extensions meet that result, including exception cases. Keep legal and contractual requirements explicit. Compare the ongoing cost of each retained customization with its value. Let the business owner decide using concrete behavior, cost, and risk rather than slogans.
+**Short answer:** Ask the process owner which results, controls and legal or contractual obligations must survive. Demonstrate those cases in standard software, including exceptions. For each gap, compare the cost, benefit and upgrade risk of adjusting the process, extending the standard or retaining the customization.
 
-**Reasoning and example:** The old approval screen combines several steps that standard applications separate. The real control may be that the requester cannot approve their own request and that every decision is recorded. Rebuilding the exact screen through internal hooks may add upgrade risk without improving either control. Walk through those requirements with the process owner.
+**Reasoning and example:** The old approval screen combines several steps. The business requires that requesters cannot approve their own requests and that every decision is recorded. Demonstrate both controls in the standard flow, even if it uses two screens.
 
-Include unusual cases such as withdrawal, delegation, and rejected approvals so standard functionality is not accepted on a happy-path demo alone. Where a real requirement is missing, compare a supported extension or process adjustment with preserving the deviation. Fit-to-standard should help make that tradeoff visible, not dismiss a legitimate need or assume visual parity is the only measure of success.
+Include delegation, withdrawal and rejection in the fit-to-standard workshop. Record any unmet requirements, lifecycle costs and the process owner's decision.
 
-**Avoid this mistake:** Fit-to-standard is not a slogan for refusing real requirements, and exact visual parity is not always the real business invariant.
+**Avoid this mistake:** A successful approval demo can hide missing controls for delegation and rejection.
 
 **Interviewer follow-ups:**
 
@@ -409,13 +409,13 @@ Start from the business need and transaction boundary before choosing an extensi
 
 **Level:** Senior
 
-**Short answer:** Before release, define the API's supported inputs, outcomes, errors, transaction behavior, and permissions. Give it an owner willing to maintain compatibility. Keep stable types and behavior public and private storage details private. Capture a delivered baseline and set compatibility, deprecation, and successor rules. If the API is still experimental, coordinated component access may fit better than a premature stability promise.
+**Short answer:** Define supported inputs, outcomes, errors, permissions and transaction behavior. Choose the release contract, visibility and an owner. Keep public types stable and storage details private. Plan compatibility tests against a delivered snapshot, consumer tests, deprecation and migration.
 
-**Reasoning and example:** Three teams already call a pricing API. Removing an optional field or changing rounding may look like cleanup to the provider but break one caller's business result. Keep a snapshot of what was delivered and use the applicable compatibility checks for detectable technical changes. Consumer tests cover meanings and outcomes that a signature comparison cannot prove.
+**Reasoning and example:** Three teams use a pricing API. A technical check against the delivered snapshot may detect removal of a parameter. A change to rounding needs consumer tests with exact expected amounts.
 
-Do not replace the old baseline just to silence a genuine incompatibility finding. Plan how current users migrate when a breaking change is needed, and communicate support periods. Supported access permission can enable internal collaboration, but releasing a stable API is a stronger ongoing commitment. Set the release state only when the provider is prepared to meet that commitment.
+Preserve the previous snapshot when evaluating a change. If a change breaks callers, provide a migration path and support period. Where permitted, coordinated component access can suit experimental code before a stability commitment.
 
-**Avoid this mistake:** Releasing an API is a provider commitment; broad access permission is not equivalent to a stable contract.
+**Avoid this mistake:** Replacing the baseline with today's interface can hide a real incompatibility.
 
 **Interviewer follow-ups:**
 
@@ -439,13 +439,13 @@ Do not replace the old baseline just to silence a genuine incompatibility findin
 
 **Level:** Senior
 
-**Short answer:** Check what the scan did not cover: indirect calls, dynamic selection, configured implementations, remote interfaces, and data assumptions. Verify its package scope, check version, and classification data too. Connect static findings with a dependency map and process tests. Clean direct references are useful evidence, but they do not prove that every runtime path will survive an upgrade.
+**Short answer:** Check scan scope, tool version and classification data. Map indirect calls, dynamic targets, implementations selected by configuration and remote services. Rehearse key processes in the upgraded system with realistic data. Verify assumptions about results as well as API availability.
 
-**Reasoning and example:** A custom facade chooses an internal implementation from configuration, so scanning only its direct references misses the actual dependency. A remote service can also change independently of the ABAP transport. Include these paths in the map and assign owners who can explain and test them.
+**Reasoning and example:** A facade reads an implementation class from configuration. Scanning the facade's direct references misses the selected class. Check the actual configuration and trace a representative call.
 
-Another upgrade failure may come from data behavior: a query expected one text row, but changed data now gives several and doubles a total. No forbidden direct call is needed for that defect. Rehearse representative configured processes on the target upgrade and document what the checks and tests covered. A green result is meaningful only within that stated scope; it is not proof that all hidden assumptions are safe.
+Even with unchanged APIs, a join expecting one text row may now match two and double a total. Test affected reports, independently deployed services and all relevant configurations. Record which paths the tests covered.
 
-**Avoid this mistake:** A green direct-reference check is not proof that the whole solution has no unsupported or semantically fragile dependencies.
+**Avoid this mistake:** A direct-reference scan can miss both a dynamic call and a change in data cardinality.
 
 **Interviewer follow-ups:**
 
@@ -458,7 +458,7 @@ Another upgrade failure may come from data behavior: a query expected one text r
 - Checks whether the scan covered the needed objects
 - Tests complete business processes
 
-**Verification evidence:** An expanded dependency graph, documented scan scope and tool versions, and upgrade regression evidence covering configured runtime paths.
+**Verification evidence:** Show the dependency map, scan scope and tool versions alongside regression results for the upgraded system.
 
 **Read and verify this answer:**
 
@@ -468,13 +468,13 @@ Another upgrade failure may come from data behavior: a query expected one text r
 
 **Level:** Senior
 
-**Short answer:** Record existing findings as a clear baseline and prevent new unapproved risk. Use checks appropriate to the target environment for language, APIs, extension techniques, compatibility, security, and correctness. Keep existing exceptions bounded and prioritize their fixes. Make the gate's scope and thresholds reproducible. Give developers feedback early enough to fix issues before release day.
+**Short answer:** Record current findings as a baseline. Run the same checks early and review new or higher risks before transport. Document the check variant, scope, priorities, blocking policy and exemptions. Assign owners and review dates to the existing backlog.
 
-**Reasoning and example:** A layout change to a legacy report should not automatically demand an unplanned rewrite of the whole application. It also must not quietly introduce a new internal write dependency. Compare the current findings with the accepted baseline, then review new findings and any change that makes an existing exception riskier.
+**Reasoning and example:** A report layout change leaves an existing read dependency unchanged. A new write to an internal object increases risk and needs review even in the same report. Compare current findings with the agreed baseline.
 
-Store the check variant, versions, priorities, scope, and exception policy so teams cannot redefine green by weakening checks. Protect and review policy changes. Plan remediation for existing exposure with named owners instead of suppressing it forever. The baseline explains known risk; it is not permission to add unlimited new debt, and transport-blocking priorities are a configured team policy rather than universal ATC behavior.
+Protect shared check settings. Include appropriate checks for APIs, language, security, extension techniques, compatibility and correctness. Record tool versions and track agreed fixes for older findings.
 
-**Avoid this mistake:** A baseline is not approval for unlimited new debt, and transport blocking thresholds are configured policy rather than a universal property of every ATC check.
+**Avoid this mistake:** Whether an ATC finding blocks a transport depends on the configured policy.
 
 **Interviewer follow-ups:**
 
@@ -484,7 +484,7 @@ Store the check variant, versions, priorities, scope, and exception policy so te
 **Strong answer criteria:**
 
 - Distinguishes baseline from new risk
-- Uses reproducible early gates
+- Runs repeatable checks early in delivery
 - Governs exception and policy changes
 
 **Verification evidence:** A versioned gate policy, representative pass/fail cases, a protected check-configuration record, and a baseline-to-current findings comparison.
@@ -510,13 +510,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Senior
 
-**Short answer:** Reassess the exception for the new vendor release. Find affected callers and processes, reproduce the failure, and compare old and new behavior. Check whether a suitable released replacement now exists. If the internal dependency remains justified, adapt its isolated boundary and test the full affected process. Coordinate vendor and custom delivery, including rollback or business recovery where data changes are involved.
+**Short answer:** Identify affected callers and reproduce the change with the same data on both versions. Look for a released replacement. If the exception remains justified, adapt the isolated dependency and retest the business process. Coordinate deployment and recovery with the vendor.
 
-**Reasoning and example:** An internal object's signature is unchanged, but its defaulting or validation now behaves differently. A syntax-only repair cannot show whether postings, permissions, messages, and resulting document states still meet the business need. In another case, activation fails because a type changed; fixing that type still needs behavioral regression tests.
+**Reasoning and example:** A function still accepts the same parameters but now defaults a different posting date. Compare dates, document status and messages for an accepted and a rejected posting. Include a user with limited permissions.
 
-Use the actual upgraded environment and record both vendor and custom source versions. Compare representative successful and rejected transactions, and investigate whether the defect depends on specific data. If a supported successor now covers the need, revisit keeping the exception at all. Last year's approval or successful upgrade is evidence about the previous situation, not a guarantee for this release.
+Record both vendor and customer revisions. Review whether the approved exception still covers the new risk. If incorrect documents were saved, plan how to correct them through supported business procedures.
 
-**Avoid this mistake:** A previous exception or successful prior upgrade does not prove compatibility with the next vendor release.
+**Avoid this mistake:** Successful activation cannot prove that defaults and validations kept their old meaning.
 
 **Interviewer follow-ups:**
 
@@ -552,13 +552,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Senior
 
-**Short answer:** Build the roadmap around business capabilities and reduced maintenance risk. Retire confirmed unused functions, replace important risky dependencies, and use supported ABAP Cloud options for suitable new work. Valuable classic code can remain under clear governance. Give each phase owners, measurable outcomes, and operational acceptance. Reserve capacity for upgrades and API changes instead of promising a full RAP rewrite by a date.
+**Short answer:** Year one can confirm usage, retire unused functions and remove the most dangerous dependencies. Year two can replace critical integrations and rehearse the upgrade. Keep useful classic code under review. Fund testing, support and API changes, with an owner and measurable result for each phase.
 
-**Reasoning and example:** One phase removes an unused interface after confirming business ownership. Another replaces internal reads with a released query. A third redesigns a critical posting path. These changes need different tests and deliver different benefits, so counting converted classes gives a poor picture of progress.
+**Reasoning and example:** A first milestone retires a confirmed unused interface. A second replaces an internal read with a released query and verifies the totals. A third moves posting to a supported API and tests rollback and permissions.
 
-For each phase, say what risk or cost will decrease and how that will be demonstrated. Examples include fewer unsupported write paths, a successful target-upgrade rehearsal, or lower effort to adapt a shared interface. Budget for integration and operational acceptance, not only new screens. A roadmap can support gradual coexistence while still setting clear retirement goals for temporary bridges and unnecessary dependencies.
+Choose ABAP Cloud where it fits new work. Track unsupported writes removed, upgrade test results and time spent adapting shared interfaces. Plan how to retire temporary adapters and verify each handover with operations.
 
-**Avoid this mistake:** Modernization is not measured reliably by RAP object count or by replacing all classic code regardless of business value.
+**Avoid this mistake:** Counting converted RAP objects says little about the remaining cost of an upgrade.
 
 **Interviewer follow-ups:**
 
@@ -567,7 +567,7 @@ For each phase, say what risk or cost will decrease and how that will be demonst
 
 **Strong answer criteria:**
 
-- Prioritizes outcomes for business capabilities
+- Sets priorities by business outcome
 - Keeps justified classic and modern code working together
 - Measures the reduction in maintenance and upgrade risk
 
@@ -581,13 +581,13 @@ For each phase, say what risk or cost will decrease and how that will be demonst
 
 **Level:** Senior
 
-**Short answer:** Yes, where the target permits it, a verified Level B API can be a reasonable choice. Compare the complete supported operation with the partial released alternative, including permissions, transaction safety, and maintenance. Verify the whole dependency path and state the B dependency honestly. Keep a reason to reassess later. This choice does not override Public Edition or restricted ABAP Cloud access rules.
+**Short answer:** Yes, where the edition and access rules permit it. Verify SAP's classification for the exact API and technique. Compare the complete operation, permissions, transaction handling, failure cases and maintenance costs. Record the Level B dependency and when to review it.
 
-**Reasoning and example:** The released API supports only part of the posting operation. Completing the rest with direct table updates may be less safe than using a properly classified classic API that performs the full transaction. Test the actual business result, required fields, rejection paths, and authorization rather than choosing a label without considering completeness.
+**Reasoning and example:** A released API covers half a posting. A designated classic API covers the full transaction. In a suitable environment, test the latter with valid input, missing fields, denied permissions and a rejected posting. Avoid patching missing steps with direct table updates.
 
-Check the exact object's classification and extension technique; the name BAPI does not prove Level B. If the consumer uses a restricted language version, verify the allowed access design separately. Record why the decision fits this target and what successor or upgrade change would trigger review. Accepting B can be a responsible documented choice, but should never be presented as direct unrestricted Cloud access or an entirely A solution.
+Check the allowed access path for ABAP for Cloud Development separately. Revisit the decision when a released alternative covers the whole operation or the target edition changes.
 
-**Avoid this mistake:** Not every old API is Level B, and a Level B assessment does not make it directly callable from restricted ABAP Cloud code.
+**Avoid this mistake:** A BAPI name proves neither Level B classification nor permission to call it from ABAP Cloud.
 
 **Interviewer follow-ups:**
 
@@ -636,13 +636,13 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 **Level:** Senior
 
-**Short answer:** First prove that no suitable supported read meets the need and that the target allows the proposed use. If C is accepted, isolate the internal dependency, limit what callers depend on, and name its owner. Set a review trigger and replacement plan. Read-only reduces some write risks but still has confidentiality, result-correctness, and upgrade risks. Test those explicitly.
+**Short answer:** Only if the target permits the dependency, supported alternatives fall short and the risk is accepted. Isolate that read, limit exposed fields and appoint an owner. Test confidentiality and correctness across upgrades. Define the review date and replacement conditions.
 
-**Reasoning and example:** An internal view changes a join after an upgrade. The report still activates but now returns duplicate rows and a wrong business total. Another change could broaden returned data for a restricted user. A test that merely executes the SELECT successfully misses both problems.
+**Reasoning and example:** An internal view changes a join. The report still activates but shows duplicate rows and doubles the total. Another change might expose a company code to the wrong user. Test both row identities and access.
 
-Capture representative expected totals, row identities, filters, and denied-access results. Recheck them on the target release and use available SAP change information as supporting evidence, not a complete guarantee. Keep the exception tied to this precise dependency and purpose, with a date or event that forces review. A justified internal read is not blanket approval for other internal objects or non-recommended Level D techniques.
+Keep baseline filters, expected totals and denied-access cases. Compare them on the new release and review SAP change information. The exception covers only this object and purpose.
 
-**Avoid this mistake:** Read-only does not mean risk-free, and Level C is not a blanket exemption for all internal objects or non-recommended Level D techniques.
+**Avoid this mistake:** Read-only access can still expose restricted data or produce incorrect results.
 
 **Interviewer follow-ups:**
 
@@ -651,9 +651,9 @@ Capture representative expected totals, row identities, filters, and denied-acce
 
 **Strong answer criteria:**
 
-- Treats read semantics as consequential
-- Isolates and owns exposure
-- Defines focused compatibility evidence
+- Checks access and meaning of the returned data
+- Isolates the internal read and assigns an owner
+- Defines targeted compatibility tests
 
 **Verification evidence:** A bounded exception with dependency classification, authorization and result baselines, target-upgrade checks, and replacement-review triggers.
 
@@ -704,13 +704,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Senior
 
-**Short answer:** Assess each path separately on the actual target. The released query may support A use, the classified classic BAPI introduces B, the internal class introduces C, and a non-recommended modification can introduce D. Do not average them into one reassuring score. Link each to business use, ownership, and alternatives, then prioritize fixes using impact as well as classification.
+**Short answer:** Classify each dependency in the target release. The released query may qualify for A, the designated classic BAPI for B, the internal class for C and the SAP modification for D. Prioritize fixes using actual use, business impact, alternatives and cost.
 
-**Reasoning and example:** The modification may sit in an old unused path, while the internal class is called during daily financial posting. Both dependencies belong in the factual assessment, but those usage differences affect what to fix first. Confirm historical and seasonal use with the process owner before deciding to remove anything.
+**Reasoning and example:** The modification may be dormant while the internal class runs in daily financial postings and changes in the upgrade. The posting risk may need attention first. Confirm seasonal use with the process owner before retiring the modification.
 
-For a replacement, test the full intended operation and its errors, not just successful activation. Keep the classification evidence, target version, owner, and business impact beside each finding. A single letter for the entire solution can hide these facts. Classification describes the exposure; remediation priority also needs use, criticality, available alternatives, and the cost of changing the business process safely.
+For each dependency record the object, operation, classification evidence, target release, process owner and proposed change. Retest the complete operation and its errors after replacement.
 
-**Avoid this mistake:** A single letter for a mixed solution can hide scope; classification and remediation priority are related but are not the same decision.
+**Avoid this mistake:** Averaging A to D hides which process is at risk and which fix is urgent.
 
 **Interviewer follow-ups:**
 
@@ -719,7 +719,7 @@ For a replacement, test the full intended operation and its errors, not just suc
 
 **Strong answer criteria:**
 
-- Classifies each dependency instead of averaging grades
+- Classifies each dependency separately
 - Separates classification from fix priority
 - Uses business importance and actual usage
 
@@ -746,13 +746,13 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Level:** Senior
 
-**Short answer:** Explain the business failures that monitoring and data quality prevent. Clean Core includes more than extension code: poor master data, unsupported integrations, and unmanaged process variants also make change difficult. Propose a small set of owned controls with clear outcomes and costs. Phase improvements where reasonable. Make any deferred business risk and its operating owner explicit.
+**Short answer:** Show how bad data or an unattended integration stops business work. Compare the cost of delayed orders with the cost of monitoring and cleanup. Propose a small first step with owners and measurable targets. Agree who accepts any remaining risk.
 
-**Reasoning and example:** An order API is properly released, but invalid customer mappings make messages fail repeatedly. Nobody owns the queue, so business orders remain incomplete even though the code uses supported interfaces. Another wrapper or ATC exception will not repair the mapping or ensure someone retries failed work.
+**Reasoning and example:** A released order API works, but customer IDs are mapped incorrectly. Orders accumulate in a queue nobody monitors. Start with a queue owner, an alert for old failures and a procedure to fix mappings and reconcile orders.
 
-Agree who maintains mappings, responds to alerts, reconciles results, and prioritizes cleanup. Use a concrete incident or realistic failure scenario to compare the cost of controls with the cost of unprocessed business work. Define measurable service expectations and distinguish essential controls from improvements that can wait. A good extensibility grade does not certify data quality, secure integration, or effective day-to-day operation.
+Agree on a response time and measure unresolved orders. Plan further cleanup by impact. Clean Core also covers data, processes, integration and operations beyond the code of the extension.
 
-**Avoid this mistake:** A strong extensibility classification does not certify clean data, standard processes, secure integrations, or effective operations.
+**Avoid this mistake:** A supported API can still leave orders unprocessed when data quality or monitoring fails.
 
 **Interviewer follow-ups:**
 
@@ -775,13 +775,13 @@ Agree who maintains mappings, responds to alerts, reconciles results, and priori
 
 **Level:** Senior
 
-**Short answer:** Explain that the A-D priority mapping belongs to particular Clean Core checks. Ask which variant, checks, classification data, object scope, and target release produced the results. Other ATC priorities can describe security or performance issues instead. Define what the release gate proves, which exemptions remain, and which runtime tests are still needed. Save enough run information to repeat the assessment.
+**Short answer:** Check the ATC variant, individual checks, classification data, object scope and target release. Only specific Clean Core checks map priorities to levels. Review exemptions, transport rules and runtime tests separately. Keep the settings and source revision so the assessment can be repeated.
 
-**Reasoning and example:** One project has fewer findings because its variant omitted an enhancement check or used different classification data. Comparing the raw count with another project can therefore reward missing checks rather than safer code. Store the configuration, source version, scope, and exemptions so the comparison is like for like.
+**Reasoning and example:** In the standard Clean Core Usage of APIs check, A produces no usage finding, B maps to priority 3, C to 2 and D to 1. A priority 1 security finding from another check has a different meaning.
 
-Even matching static checks do not prove that a posting transaction behaves correctly. Add the relevant runtime evidence and distinguish a resolved dependency from a finding that was merely exempted. Do not treat every priority 1 as Level D or every priority 2 as C across all ATC checks. Absence of findings also does not prove complete Level A coverage when assessment scope is incomplete.
+A project may show fewer findings because its variant omitted a check. Compare equal scopes and versions. Separate resolved dependencies from exemptions and test critical business operations in the target environment.
 
-**Avoid this mistake:** Do not interpret every priority 1 finding as Level D, every priority 2 as Level C, or absence of findings as proof of complete Level A coverage.
+**Avoid this mistake:** An empty result cannot establish Level A if the relevant check never ran.
 
 **Interviewer follow-ups:**
 
@@ -790,7 +790,7 @@ Even matching static checks do not prove that a posting transaction behaves corr
 
 **Strong answer criteria:**
 
-- Explains which check gives the priority mapping
+- Names the check with the priority mapping
 - Records enough information to repeat the assessment
 - Distinguishes static checks from runtime tests
 
@@ -799,6 +799,7 @@ Even matching static checks do not prove that a posting transaction behaves corr
 **Read and verify this answer:**
 
 - [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Learning on the Clean Core level concept](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the priority mapping in the context of the Clean Core checks and their configured variant.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>

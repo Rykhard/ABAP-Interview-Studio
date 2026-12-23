@@ -1,6 +1,6 @@
-# OData Gateway and Fiori integration
+# OData, SAP Gateway and Fiori integration
 
-Separate the OData protocol from SAP implementation technologies. Practice explaining a request, its transaction boundary and the returned metadata or error. Keep legacy Gateway knowledge while choosing supported modern bindings for new services.
+Follow a request from the client to the service. Compare the V2 and V4 contracts, identify transaction boundaries and diagnose a missing field, slow response or failed save.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,19 +8,15 @@ Separate the OData protocol from SAP implementation technologies. Practice expla
 
 **Level:** Core
 
-**Short answer:** Both let an app read and change business data over HTTP. V4 gives a clearer API contract: separate actions and functions, a date-only type, and more expressive queries. V2 is valuable when existing SAP apps or partners already depend on it. For a new RAP app, I normally choose V4 when the backend and UI support the required features. V4 is not an automatic speed upgrade, and a V2 client cannot simply switch its URL and become a V4 client.
+**Short answer:** Choose V2 for compatibility with existing clients. V4 adds Edm.Date, separate actions and functions, and richer queries inside $expand. For a new RAP app, check that the binding and SAPUI5 model support the required features.
 
-**Reasoning and example:** One example: a purchase-request app shows 20 orders and lets the user approve one. In V2, an inline count uses $inlinecount=allpages; its JSON collection is inside d.results with __count. In V4, use $count=true; the rows are in value with @odata.count. The screen can look identical, but the client must understand the different contract. Open the two Code examples to compare the same two orders.
+**Reasoning and example:** An order list shows 20 of 500 orders. With V2, $inlinecount=allpages puts the total in d.__count and rows in d.results. With V4, $count=true gives @odata.count and value.
 
-Dates and operations: V4 has Edm.Date for a calendar date such as a delivery day. V2 has no equivalent date-only primitive; SAP services commonly use Edm.DateTime with a date-display annotation. V4 also distinguishes a read/calculation function from a potentially modifying action called with POST; V2 exposes service operations through function imports. These differences make intent clearer, but the exact RAP exposure still depends on the supported binding.
+V2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. A V4 query such as $expand=Items($select=Quantity) limits the fields of related items if the provider supports it.
 
-Queries: V4 can place query options inside $expand, for example requesting only selected fields of related items. This can avoid unnecessary transferred data when the service supports it. V2 already has $filter, $select, $expand and $batch, so these are not all new V4 features. Both versions support batch changesets; putting requests in one batch does not by itself make the whole batch atomic.
+During migration, compare metadata, date handling, operation calls, errors, paging and concurrency. Keep the V2 endpoint available while existing consumers move.
 
-The practical benefit of V2 is compatibility: keep a working partner integration or older Fiori app without forcing a client rewrite. The benefit of V4 is its richer protocol and the matching modern SAPUI5/Fiori elements capabilities on supported releases. SAPUI5 V2 and V4 models have different programming APIs; changing only the service URL is not a migration.
-
-My decision: use a supported V4 binding for the new purchase-request UI, but keep the existing V2 partner endpoint while that consumer migrates. Test metadata, dates, action calls, errors, paging and concurrency. RAP and draft are available in supported V2 scenarios too. Measure real payload size, round trips and backend processing before claiming a performance benefit.
-
-**Avoid this mistake:** Do not claim that V2 only supports XML, V4 introduced $batch, or only V4 supports RAP/draft. Both can use JSON. Protocol support, SAP provider support and UI5 model capabilities are separate checks.
+**Avoid this mistake:** Both versions support JSON and $batch. Changing the URL alone leaves the client using the old model API and response format.
 
 **Read and verify this answer:**
 
@@ -34,13 +30,13 @@ My decision: use a supported V4 binding for the new purchase-request UI, but kee
 
 **Level:** Core
 
-**Short answer:** $metadata tells a client what the service offers. It lists fields, their types, keys, relationships and available operations. It describes the shape of the API, rather than the actual orders or customers. When a field or action is missing in an app, I check this document first.
+**Short answer:** $metadata describes the service contract. It lists entity types, keys, properties, relationships and operations. Check it first when a field or action is missing.
 
-**Reasoning and example:** Imagine adding an Approve action to a RAP business object, but no button appears in Fiori. First, I open the metadata of the endpoint the app actually calls. If the action is absent, I check whether the projection and service expose it. Debugging the action handler would not help yet because the client cannot see that action.
+**Reasoning and example:** Approve is missing in Fiori. Open $metadata for the service the app actually calls. If the action is absent there, check the RAP projection and service exposure.
 
-If the action is present, I next check the UI annotations, template support and the metadata used by the running app. The same approach works for a missing field. Adding a database column does not automatically add a property to the public service.
+If the action is present, inspect the UI annotations, page template and loaded model. Check availability for the selected instance separately.
 
-**Avoid this mistake:** A database field is not automatically visible in the service just because it exists in persistence.
+**Avoid this mistake:** A column in a database table only reaches the client if the public model exposes it.
 
 **Read and verify this answer:**
 
@@ -72,17 +68,17 @@ Read the method, target, status and headers before interpreting the body. The sa
 
 </details>
 
-## ODATA-03 What are the main query options?
+## ODATA-03 Which OData query options control fields, rows, order and related data?
 
 **Level:** Core
 
-**Short answer:** OData query options tell the service which data the client needs. $filter chooses rows, $select chooses fields and $orderby sorts them. $top and $skip request a page, while $expand includes related data. I check which options the service supports and keep the request as small as the use case allows.
+**Short answer:** $filter selects rows, $select chooses fields and $orderby sorts the result. $top limits the rows and $skip skips a number of them. $expand includes related entities.
 
-**Reasoning and example:** For a list of open orders, I request only the order number, customer and amount. I filter for open status and use a stable order, such as order number, before requesting the first page. This avoids sending full orders with every item when the screen only needs a short list.
+**Reasoning and example:** To show the first 20 open orders, filter by status, select ID and Amount, order by ID and request $top=20. Load items when someone opens an order.
 
-If the user opens one order, I can request its items separately or use a supported $expand. Free-text $search is useful only when that service implements it. Count and search details also differ by protocol version. An option appearing in the OData standard does not mean an individual SAP endpoint accepts it.
+For a screen that needs items immediately, compare one supported $expand with a separate request. Use $search only when the service implements free-text search.
 
-**Avoid this mistake:** The existence of an OData option in the standard does not guarantee that every SAP service implements it.
+**Avoid this mistake:** Check service capabilities before relying on an optional query feature.
 
 **Read and verify this answer:**
 
@@ -105,16 +101,17 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 **Level:** Advanced
 
-**Short answer:** The total count tells the client how many rows match the filter, not how many fit on one page. Filter first, then count and page with a stable order. V2 commonly uses $inlinecount=allpages; V4 uses $count=true for an inline count. When the server returns a next link, the client should follow it.
+**Short answer:** The total counts all matching rows before paging. V2 uses $inlinecount=allpages and V4 uses $count=true to include it with the page. Follow the server’s next link when supplied.
 
-**Reasoning and example:** A filter finds 500 open orders, but the screen displays 20 at a time. The response can correctly contain 20 orders and a total of 500. Returning 20 as the total would make the screen think there are no more pages. The /$count resource is another way to request a count.
+**Reasoning and example:** Of 500 matching orders, only 20 fit on screen. Return 20 rows and a total of 500. A client that needs just the number can request /$count where supported.
 
-Sorting matters too. Without a stable order, rows may move between pages even when the underlying data has not changed. Concurrent inserts or deletes can still affect offset paging. In a custom provider, I use the actual response API for that framework; I do not assume every Gateway implementation has the same method for setting the count.
+For offset paging, add a unique key to $orderby to resolve ties. Concurrent inserts and deletes can still shift rows between pages.
 
-**Avoid this mistake:** Use the response API of the actual provider. Do not assume every Gateway implementation has one generic SET_COUNT method.
+**Avoid this mistake:** Counting the current page can hide all later pages. Use the actual provider’s count API.
 
 **Read and verify this answer:**
 
+- [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/) - Check how $inlinecount and $skip interact with filtering in V2.
 - [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
 
 <details>
@@ -134,13 +131,13 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 **Level:** Core
 
-**Short answer:** In OData V4, a function reads or calculates a result without requesting a business change. An action can change business data and is called with POST. An operation can belong to a particular entity, a collection, or neither. V2 uses function imports for its operation patterns, so I check the version before explaining the endpoint.
+**Short answer:** In OData V4, a function uses GET to return a result without side effects. An action uses POST and may change business data. Either can be bound to an entity or collection, or exposed unbound.
 
-**Reasoning and example:** Consider a request with a calculated delivery estimate and a Submit button. A supported function could return the estimate without saving or approving anything. Submit is an action because it moves the request to a new business state. The action must check whether that transition is allowed.
+**Reasoning and example:** EstimateDelivery calculates a date. Submit moves request 4711 into approval and checks whether the transition is allowed.
 
-A bound action might operate on request 4711, while an unbound operation is not attached to a specific entity. These choices are part of the service definition and client contract. I do not implement approval behind GET: a read can be repeated by clients or infrastructure, and it should not unexpectedly approve a document.
+In V2, check the function import and the HTTP method declared by the service. Its name alone does not tell you whether it changes data.
 
-**Avoid this mistake:** An HTTP GET should not create or approve business documents.
+**Avoid this mistake:** Clients and intermediaries can repeat GET requests. Keep business changes out of reads.
 
 **Read and verify this answer:**
 
@@ -150,13 +147,13 @@ A bound action might operate on request 4711, while an unbound operation is not 
 
 **Level:** Core
 
-**Short answer:** An ETag is a version token for the data a client read. The client sends it back in If-Match when changing that data. If someone else has changed the version, the service normally rejects the request with HTTP 412. The user can then reload and resolve the conflict instead of losing the other person's changes.
+**Short answer:** The client sends the ETag it read in the If-Match header when saving. If the resource has changed, the service normally rejects the stale write with HTTP 412. Reload and resolve the conflict before retrying.
 
-**Reasoning and example:** Alice and Ben both read order 4711 with the same ETag. Alice changes the amount and saves, so the server now has a new version. Ben then sends his old ETag with a change to that same order. The service should reject Ben's stale update instead of silently overwriting Alice's work.
+**Reasoning and example:** Two users read order 4711. The first saves a new amount. The second still has the old ETag, so the service refuses to overwrite the new amount.
 
-I test this with independent clients and inspect both the response and saved data. In RAP, the configured ETag field must change when the relevant data changes. Sending If-Match with a wildcard removes the specific version comparison. An ETag also does not replace authorization: Ben still needs permission to change the order.
+Test with two independent sessions and check the stored value. In RAP, verify that each relevant change updates the field used for the ETag.
 
-**Avoid this mistake:** An If-Match wildcard can skip the intended version comparison. A timestamp also does not give a user permission to update.
+**Avoid this mistake:** If-Match with * only checks for an existing representation. It gives up the comparison with the version the user saw.
 
 **Read and verify this answer:**
 
@@ -179,13 +176,13 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Advanced
 
-**Short answer:** A batch is an envelope containing several requests. It does not automatically make them one transaction. Changesets provide atomic groups in multipart batches; OData 4.01 JSON batch has atomicity groups. I check what the service supports and inspect every inner result. An outer success response does not mean every operation succeeded.
+**Short answer:** No. $batch combines requests for transport. A changeset groups writes that must succeed or fail together. OData 4.01 JSON batches can use atomicity groups. Check each result inside the response.
 
-**Reasoning and example:** Suppose a batch contains an order creation and an unrelated address change. These may belong to different groups and finish differently. If creating an order and its items must succeed together, the requests need the supported atomic grouping, or a supported deep-create operation for that structure. Deep create still needs correct backend transaction handling.
+**Reasoning and example:** An order and its items must be created together, so put their writes in one supported changeset. A separate address update can fail independently.
 
-I test an invalid item and verify that the intended group leaves no partly created order. I also test a failure in a separate group and inspect each inner response. A service called V4 does not automatically implement every V4.01 JSON batch feature, so I verify its actual protocol and provider capabilities.
+Read the nested status codes and error messages. If a group fails, check whether later requests ran before considering a retry.
 
-**Avoid this mistake:** HTTP 200 for a batch does not mean every operation inside it succeeded.
+**Avoid this mistake:** A successful outer HTTP response only confirms processing of the envelope. Providers differ in the batch formats they accept.
 
 **Read and verify this answer:**
 
@@ -209,32 +206,34 @@ The outer envelope reduces HTTP packaging overhead; it does not establish one un
 
 **Level:** Core
 
-**Short answer:** In classic Gateway, MPC_EXT describes or extends the service model. DPC_EXT handles data requests and their errors. Customer changes belong in these extension classes rather than generated base classes. I keep reusable business rules in separate classes where practical. RAP uses a different model, with behavior implementations instead of this classic provider structure.
+**Short answer:** In classic SAP Gateway, MPC_EXT extends the service model. DPC_EXT implements data operations and maps errors. Put custom code in these extension classes so regeneration can safely replace the generated base classes.
 
-**Reasoning and example:** In a SEGW service, a list request may reach GET_ENTITYSET in DPC_EXT. I use that method to read the requested collection and map the result to the service response. CREATE_ENTITY, or the relevant deep-create implementation, handles an incoming creation request. Model changes and metadata belong on the model-provider side.
+**Reasoning and example:** For an order list in SEGW, check the properties in the model. In DPC_EXT, redefine the entity set’s GET_ENTITYSET method to read the orders and return the selected data.
 
-For a pricing rule used by several entry points, I put the calculation in a separate class and call it from the provider. This lets tests check the rule without building an HTTP request each time. It also reduces duplicated logic. I still test the provider itself for request mapping and correct business error responses.
+Keep reusable order rules in a separate class. Test the rules independently, then check how the provider maps data and business errors to OData.
 
-**Avoid this mistake:** Putting all business rules in DPC_EXT makes them harder to reuse and test. MPC_EXT still matters when the model needs extending.
+**Avoid this mistake:** RAP uses CDS projections, behavior definitions and service bindings. Look for an MPC_EXT or DPC_EXT only in the corresponding classic model.
 
 **Read and verify this answer:**
 
+- [SAP Gateway reading operations](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations) - Follow the implementation of a collection read in classic SAP Gateway.
 - [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
 
-## ODATA-09 How do authentication authorization and CSRF differ?
+## ODATA-09 How do authentication, authorization and CSRF protection differ?
 
 **Level:** Core
 
-**Short answer:** Authentication tells the system who is calling. Authorization decides what that caller may do. CSRF protection helps stop unwanted requests that misuse a browser's logged-in session. Gateway writes commonly need a fetched CSRF token and the matching session. I check the endpoint's authentication flow because the exact requirements can differ.
+**Short answer:** Authentication verifies identity. Authorization checks permission for the operation. CSRF protection helps prevent a third-party site from triggering changes through an existing browser session.
 
-**Reasoning and example:** An app reads an order successfully but gets 403 when saving. I inspect the error first. A missing CSRF token, missing service permission and a denied business action need different fixes, even if they use the same HTTP status. For a token problem, I check how the client fetched the token and kept the required session context.
+**Reasoning and example:** An order opens, but saving returns 403. Read the error. A CSRF validation failure calls for checking token handling and the matching session. A denied approval calls for checking business permissions.
 
-If the user lacks approval permission, fetching another token will not help. The backend must still deny that action. CSRF protection is not a universal requirement imposed by the OData standard itself, and a valid token never grants the user access to a business operation.
+In a typical Gateway flow the client requests X-CSRF-Token with the value Fetch on a read, then sends the returned token with the same session on writes. Follow the service’s authentication requirements.
 
-**Avoid this mistake:** CSRF is not a universal OData-standard requirement and a valid token does not grant business permission.
+**Avoid this mistake:** A valid CSRF token confers no business permissions. Keep tokens and session cookies out of diagnostic logs.
 
 **Read and verify this answer:**
 
+- [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) - Verify token handling for your SAP Gateway version and session setup.
 - [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
 
 <details>
@@ -250,17 +249,17 @@ Treat identity, business permission and contextual availability as separate chec
 
 </details>
 
-## ODATA-10 How do you design dates media and errors?
+## ODATA-10 How do you model dates, files and errors in OData?
 
 **Level:** Advanced
 
-**Short answer:** I use the service's documented types for dates and timestamps, with a clear time-zone meaning. Files need the supported binary endpoint and correct content type. Errors should tell the client what failed without exposing secrets or internal details. I follow the actual Gateway or RAP error model because their implementation APIs are different.
+**Short answer:** Keep calendar dates separate from instants in time. Specify the media stream and content type for files. Return a clear error code and actionable message without exposing credentials or implementation details.
 
-**Reasoning and example:** An invoice date such as 12 October is a calendar date; converting it between time zones should not turn it into the previous day. An event timestamp represents a point in time and needs the agreed time-zone handling. V4 has Edm.Date, but V2 does not use the same date representation. I test both against the actual consumer.
+**Reasoning and example:** An invoice dated 12 October should still show 12 October abroad. Use Edm.Date in V4 for the invoice day and a timestamp with defined time-zone semantics for the upload.
 
-For an invoice PDF, I verify the binary content, media type and download behavior. For a rejected update, I use Gateway's supported exception and message facilities, or RAP FAILED and REPORTED as required. The response should identify the problem clearly while keeping credentials and implementation details out.
+Serve the PDF through the supported media resource with Content-Type application/pdf. For validation errors, identify the affected field. RAP reports failed instances and messages through FAILED and REPORTED. Classic Gateway uses its own exception and message APIs.
 
-**Avoid this mistake:** Edm.Date is a V4 type; do not assume identical date serialization in V2.
+**Avoid this mistake:** Edm.Date is a V4 type. Check how a V2 client interprets a date-only value before converting it.
 
 **Read and verify this answer:**
 
@@ -270,16 +269,17 @@ For an invoice PDF, I verify the binary content, media type and download behavio
 
 **Level:** Advanced
 
-**Short answer:** I start with the exact failing or slow request from the browser. Then I check its response, service metadata and backend logs. For performance, I measure network size, backend time and database work before changing code. I also repeat the request with the affected user's permissions, because a developer preview may use a different setup.
+**Short answer:** Find the exact request in the browser, including any operation inside $batch. For errors, follow its status and timestamp into the service logs. For slowness, measure transfer size, server time and SQL time separately.
 
-**Reasoning and example:** A Fiori list takes eight seconds to open. The network trace shows that it requests every order together with all items through $expand. Each database statement may be reasonably fast, but the combined result is huge. I compare a small page request with the expanded request and measure row counts, payload size and total time.
+**Reasoning and example:** An order list takes eight seconds. The browser shows an $expand that downloads every item. Compare the same list with only the displayed fields and measure the difference.
 
-If the request fails instead, I keep the timestamp and correlation ID to find the matching server log. I check routing, identity, authorization and metadata before blaming the UI. Traces belong in an authorized test context. A working ADT preview does not prove that the deployed app reaches the same endpoint under the same user.
+For classic Gateway errors, check /IWFND/ERROR_LOG and the applicable backend log. Match the deployed route, service version and user permissions in an authorized test environment.
 
-**Avoid this mistake:** A working ADT preview does not prove a deployed app's routing, identity, metadata cache and backend authorization are correct.
+**Avoid this mistake:** An ADT preview may use a different service, route or user. Confirm each before tuning SQL.
 
 **Read and verify this answer:**
 
+- [SAP Gateway error logs](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079375.html) - Use the relevant log for your Gateway deployment and backend.
 - [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
 
 <details>
@@ -299,20 +299,44 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 **Level:** Advanced
 
-**Short answer:** I treat an API as an agreement with every app that uses it. Changing keys, field names, types or action behavior can break those apps. I prefer additions that existing clients can tolerate and use a new version for breaking changes. Before retiring an old endpoint, I test the old clients and confirm they have moved.
+**Short answer:** Check how current clients use keys, types, field names and behavior. Prefer compatible additions. If a change breaks those assumptions, publish a version alongside the old one and verify each consumer’s migration before retirement.
 
-**Reasoning and example:** Suppose an existing integration reads a field named CustomerNumber. Renaming it to BusinessPartner might make the new model clearer, but the old client still sends and reads the original name. Saved UI state or generated client code can also depend on that field. I identify these consumers before changing the public contract.
+**Reasoning and example:** Renaming CustomerNumber to BusinessPartner breaks clients that still send CustomerNumber. If their meanings match, expose both during migration and define how conflicting inputs are handled.
 
-A separate RAP service can run alongside a classic Gateway service while consumers migrate. I document the new behavior, test both contracts and track actual use of the old endpoint. Even an added field needs compatibility checks for strict clients. Creating a new RAP service does not automatically update a V2 consumer or preserve every old business rule.
+Run contract tests with old payloads, stored URLs, filters, actions and errors. Include clients that reject unknown properties. Agree on a retirement date and verify actual usage.
 
-**Avoid this mistake:** A new RAP service does not automatically update an old V2 client or preserve every behavior that client relies on.
+**Avoid this mistake:** Even adding an optional property can break a strict parser. Replaying a known client request catches more than a metadata comparison alone.
 
 **Read and verify this answer:**
 
 - [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+
+## ODATA-13 How do OData and RFC differ, and when would you choose each?
+
+**Level:** Core
+
+**Short answer:** OData exposes entities and operations over HTTP. RFC invokes a remote-enabled function module using its parameter interface. Choose OData for an SAP Fiori list with filtering and paging. Choose RFC when the caller can use an existing, supported BAPI directly.
+
+**Reasoning and example:** A buyer filters open orders in Fiori. OData lets the app request just the required fields with $select and filter rows with $filter. A backend job that needs an existing order BAPI can pass its parameters through RFC and check the returned messages.
+
+OData describes the service through $metadata and returns HTTP statuses and service errors. An RFC client works with parameters, exceptions and any business messages defined by the function. For writes, check who commits the change and how the client handles a lost response.
+
+**Avoid this mistake:** Both can read and change data. RFC can be synchronous or asynchronous. Check release status, permissions and transaction handling for the chosen API.
+
+**Read and verify this answer:**
+
+- [SAP Gateway and OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Review resource addressing, metadata and query options.
+- [SAP ABAP RFC services](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/rfc-communication-via-communication-arrangements) - Check the supported RFC client and connection setup in the target system.
+- [SAP BAPI transaction model](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - Check the specific BAPI’s transaction documentation, including any exceptions.
 
 ## Official references
 
 - [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-)
 - [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service)
 - [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html)
+- [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/)
+- [SAP Gateway reading operations](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations)
+- [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html)
+- [SAP Gateway error logs](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079375.html)
+- [SAP ABAP RFC services](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/rfc-communication-via-communication-arrangements)
+- [SAP BAPI transaction model](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm)

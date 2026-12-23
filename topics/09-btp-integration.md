@@ -1,6 +1,6 @@
-# BTP and cloud integration for ABAP developers
+# SAP BTP and cloud integration for ABAP developers
 
-Focus on what an ABAP developer must design, configure or troubleshoot. Separate the ABAP development model from its hosting location, and distinguish Cloud Foundry app mechanics from the managed ABAP environment.
+Compare development models, hosting options and service access. Review how a remote system handles a retry and how operators can recover from a partial failure.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Focus on what an ABAP developer must design, configure or troubleshoot. Separate
 
 **Level:** Core
 
-**Short answer:** SAP BTP provides services for building apps, connecting systems and handling data. ABAP Cloud is a way of developing ABAP with allowed language features and released APIs. You can use that model in BTP ABAP environment and supported S/4HANA systems. BTP is therefore a platform; ABAP Cloud describes how you develop.
+**Short answer:** SAP BTP is a platform for applications, integration and data services. ABAP Cloud is the ABAP development model built around restricted language features and released APIs. It works in SAP BTP ABAP environment and supported SAP S/4HANA systems.
 
-**Reasoning and example:** A team wants a supplier portal separate from its ERP system. It might build the ABAP part in BTP ABAP environment and call a released ERP API. Another team needs a field and validation close to an S/4HANA document. It might use ABAP Cloud directly in that supported S/4HANA system instead.
+**Reasoning and example:** A supplier portal can run alongside ERP in SAP BTP ABAP environment and call a released order API. A validation close to the order can use ABAP Cloud directly in an eligible S/4HANA system.
 
-Both teams follow ABAP Cloud rules, but their applications run in different places. That difference matters for latency, identity and transactions. BTP ABAP environment is a managed ABAP system with its own development and delivery tools. It is not a regular Cloud Foundry application that you deploy with cf push.
+Choose the deployment location based on data ownership, transaction boundaries and available extension points. Then check which APIs are released there.
 
-**Avoid this mistake:** Do not call BTP ABAP simply a normal application container deployed with cf push.
+**Avoid this mistake:** SAP BTP ABAP environment has its own ABAP deployment process. The cf push command targets Cloud Foundry apps.
 
 **Read and verify this answer:**
 
@@ -46,20 +46,21 @@ Read the nesting as an organizational example, then distinguish the application,
 
 </details>
 
-## BTP-02 How do global accounts subaccounts entitlements and spaces relate?
+## BTP-02 How do global accounts, subaccounts, entitlements and spaces relate?
 
 **Level:** Core
 
-**Short answer:** A global account is the top-level place for managing your BTP use. Subaccounts separate applications and administration, for example by region or environment. Entitlements say which services and quotas you can use. For Cloud Foundry apps, organizations and spaces organize deployment. These layers have different jobs, so I check them separately when something cannot be created.
+**Short answer:** A global account manages entitlements and quotas. A subaccount receives access to specific service plans and separates administration by region or environment. In Cloud Foundry, an organization contains spaces for deploying applications and services.
 
-**Reasoning and example:** A developer wants to create a service in a test subaccount but cannot find the required plan. I check whether the global account has that entitlement and whether enough quota was assigned to the subaccount. I also check that the service is available in the selected region and that the developer has the necessary role.
+**Reasoning and example:** A database plan is missing in test. Check the entitlement, the quota assigned to the test subaccount, and availability in its region. Then check the target Cloud Foundry org, space and developer role.
 
-If it is a Cloud Foundry application, I then check its organization and space. I do not apply that same space-based procedure to every BTP service. An entitlement permits consumption; it does not mean a running service instance already exists. The actual creation steps depend on the selected service and account setup.
+Entitlements describe what you may consume. Provisioning creates the actual service resource. Some services use subscriptions or other setup flows.
 
-**Avoid this mistake:** An entitlement is not a runtime container, and every BTP service does not require the same CF-space workflow.
+**Avoid this mistake:** An entitlement alone neither provisions a service instance nor grants a developer access to the space.
 
 **Read and verify this answer:**
 
+- [SAP BTP entitlements and quotas](https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts) - Check how a subaccount receives a plan and quota.
 - [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
 
 <details>
@@ -75,36 +76,37 @@ Read the nesting as an organizational example, then distinguish the application,
 
 </details>
 
-## BTP-03 What is the difference between IaaS PaaS and SaaS?
+## BTP-03 What is the difference between IaaS, PaaS and SaaS?
 
 **Level:** Core
 
-**Short answer:** The difference is how much you operate yourself. With IaaS, you receive infrastructure and manage more of the software above it. With PaaS, the provider runs an application platform and you build on it. With SaaS, you use an existing application. In each case, I check who manages security, configuration and data.
+**Short answer:** IaaS supplies infrastructure and leaves the operating system and application stack to you. PaaS runs the platform for your code. SaaS provides a finished application that you configure and use.
 
-**Reasoning and example:** Imagine a business needs an approval solution. With infrastructure services, its team may have to manage the operating system and application runtime before building the solution. A managed application platform removes much of that runtime work, but the team still develops and maintains its own approval code. A ready-made business application supplies the business capability itself.
+**Reasoning and example:** For approvals, you could run your own server on a virtual machine, deploy custom approval logic to a managed runtime, or configure a workflow in a hosted business application.
 
-A managed ABAP environment is a useful platform example: developers work within the available ABAP services and rules. They still own their custom application's behavior and access setup. SAP HANA Cloud is a managed database service, so I would not describe it as a finished business application simply because it is delivered as a service.
+In each model, identify who patches each layer, controls access, retains data and restores service after failure.
 
-**Avoid this mistake:** SAP HANA Cloud is a managed database service, not a generic example of a finished business SaaS application.
+**Avoid this mistake:** A managed database such as SAP HANA Cloud still needs an application to implement the approval process.
 
 **Read and verify this answer:**
 
 - [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
 
-## BTP-04 What are a service instance binding and service key?
+## BTP-04 How do a service instance, a binding and a service key differ?
 
 **Level:** Core
 
-**Short answer:** A service instance is a service resource you have created. A binding connects an application to that resource and gives it the required connection information. A service key supplies credentials for a supported external-client use case. These are different objects; creating a binding does not always create a separate service key.
+**Short answer:** A service instance is a provisioned resource. A binding supplies a connected app with access details. A service key provides credentials for a supported client that needs separate configuration.
 
-**Reasoning and example:** Suppose a Cloud Foundry app needs a database service. I create the supported service instance and bind the app to it. The app reads the supplied connection settings rather than keeping a password in source code. In Cloud Foundry, this information is commonly available through VCAP_SERVICES, though other delivery methods exist.
+**Reasoning and example:** Bind a Cloud Foundry application to its database instance. Use the supplied connection settings in the app. A separate administration tool may need a narrowly scoped service key if the service supports one.
 
-An external tool may instead need a service key if that service supports the use case. I protect and rotate those credentials too. When a binding changes, I check whether the app needs a restart or restage to use the new settings. A local default-env.json file is a development convention, not the universal way Cloud Foundry delivers credentials.
+Store credentials in an approved secret store. Plan rotation and revocation. Check whether a restart or restage is required for the running app to pick up a change.
 
-**Avoid this mistake:** default-env.json is a local development convention, not the universal Cloud Foundry credential transport.
+**Avoid this mistake:** A binding need not create a separate service key. Keep local credential files such as default-env.json out of Git.
 
 **Read and verify this answer:**
 
+- [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html) - Check whether the service plan supports keys or requires another access mechanism.
 - [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) - Check where the app runs, which user it calls as and how it connects.
 
 <details>
@@ -120,17 +122,17 @@ Read the nesting as an organizational example, then distinguish the application,
 
 </details>
 
-## BTP-05 What do containers buildpacks droplets and routes do?
+## BTP-05 What do containers, buildpacks, droplets and routes do in Cloud Foundry?
 
 **Level:** Advanced
 
-**Short answer:** In Cloud Foundry, a buildpack prepares an app with the runtime it needs. Staging produces a runnable package called a droplet. Containers run isolated app instances, and routes send requests to them. One app can have several instances. Reliability still depends on those instances and the services they need, not just on having a container.
+**Short answer:** In a buildpack deployment, Cloud Foundry stages the code and runtime into a runnable droplet. Containers run instances of it. Routes direct incoming requests to the mapped application.
 
-**Reasoning and example:** A Java app is staged with a suitable buildpack, which prepares the runtime and application package. Two app instances then run that package. A route lets users reach the app without knowing which instance handles their request. If one instance fails, the design needs enough healthy capacity and working dependencies to keep serving users.
+**Reasoning and example:** A Java buildpack prepares the runtime. Two app instances run the resulting droplet. Both can serve the same public route, so the caller uses one URL.
 
-During blue-green deployment, traffic moves from the old version to the new one. I still check database compatibility and what happens to requests already running on the old version. Changing a route does not repair an incompatible database change. A container is also not the same as a full virtual machine.
+For a rollout, check instance health and compatibility with shared data before switching traffic. Keep running requests and rollback in mind.
 
-**Avoid this mistake:** A container is not a standalone virtual machine, and one application does not always mean exactly one container.
+**Avoid this mistake:** Reverting a route does not undo a database migration. Keep schema changes compatible with both app versions during rollout.
 
 **Read and verify this answer:**
 
@@ -153,13 +155,13 @@ Read the nesting as an organizational example, then distinguish the application,
 
 **Level:** Core
 
-**Short answer:** A destination stores connection and authentication settings for a service call. Cloud Connector allows configured cloud access to selected on-premise resources. Together they help an app reach the backend without putting passwords in code. I still check the caller's permissions and the API's release status. Connectivity alone does not make an internal SAP API supported.
+**Short answer:** A destination defines where and how an app connects, including authentication settings. SAP Cloud Connector provides a controlled path to explicitly exposed on-premise resources. The target still checks permissions.
 
-**Reasoning and example:** A BTP app needs to read orders from an on-premise system. I check the destination, the configured Cloud Connector connection and the specific resource exposed through it. Then I verify the certificate or token and the user's backend permissions. A connection can be technically available while the business request is still forbidden.
+**Reasoning and example:** A BTP app reads orders from an on-premise service. Match the destination’s virtual host and port to the Cloud Connector mapping. Check the exposed path and the identity seen by the backend.
 
-When troubleshooting, I locate the failing step instead of changing all settings at once. Cloud Connector exposes configured resources; it is not an unrestricted opening into the entire company network. I also confirm that the chosen order API is allowed for this extension. A successful request to an internal endpoint is not proof that SAP supports that use.
+For a failed call, separate network reachability, certificate trust, authentication and authorization. Confirm that the chosen API is released for the intended use.
 
-**Avoid this mistake:** Cloud Connector is not simply an unrestricted inbound opening of the entire corporate network.
+**Avoid this mistake:** A successful connection test says little about permission to read a specific order or use an internal SAP API.
 
 **Read and verify this answer:**
 
@@ -182,13 +184,13 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Level:** Advanced
 
-**Short answer:** A remote API usually saves data in a separate transaction. If my local RAP transaction rolls back, the remote system may still keep its change. I therefore plan how to find the original result, retry safely and handle partial success. A timeout means the outcome may be unknown; it does not prove the remote operation failed.
+**Short answer:** A remote service normally commits independently. Rolling back a local RAP transaction can leave the remote change in place. Treat timeouts as unknown outcomes and design a way to reconcile, retry or compensate.
 
-**Reasoning and example:** Our app asks a remote payment service to create a payment. The service creates it, but the response is lost. If we simply send a new creation request, we may pay twice. I use the service's documented idempotency mechanism, meaning the same request identifier reuses the original business effect, or query the payment by a stable reference.
+**Reasoning and example:** A payment service accepts a transfer, but the reply is lost. Look up the transfer using its original business reference. If the API supports idempotency, reuse the same request key for a retry.
 
-The local app keeps a recoverable pending or uncertain status until it knows the result. If one side succeeds and the other cannot complete, a supported cancellation or other compensating business step may be needed. Calling HTTP inside a RAP action does not make the two systems share one rollback.
+For work that can wait, record the intent with the local change and dispatch it after a successful commit using a supported mechanism. Define how to reconcile remote success with a local failure.
 
-**Avoid this mistake:** Calling HTTP inside an action does not make the remote change part of the local RAP database transaction.
+**Avoid this mistake:** An HTTP call inside a RAP action does not give the two systems a shared rollback.
 
 **Read and verify this answer:**
 
@@ -224,16 +226,17 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Level:** Advanced
 
-**Short answer:** Reliable event handling assumes messages can be delayed or delivered again. I publish events in a way that matches committed business data and use durable delivery when needed. The consumer remembers a stable event or business identifier so repeating a message does not repeat the effect. I also define retries and how failed messages reach an operator.
+**Short answer:** Publish events consistently with committed data. Expect retries and duplicates. Use a stable identifier so repeated delivery has one business effect, and give operators a way to investigate messages that keep failing.
 
-**Reasoning and example:** An order submission should start one approval workflow. If an event is delivered twice, the consumer checks the request and event identifiers and finds the workflow already started. It must not create another process just because the transport delivered another copy. The publication mechanism must also avoid announcing a submission that later rolls back.
+**Reasoning and example:** Two deliveries of OrderSubmitted should start one approval workflow. Use a unique key for the submission. Record that key and the local outcome atomically, or use an idempotent downstream operation.
 
-I test a temporary outage, a duplicate delivery and a message that repeatedly fails. After bounded retries, the failed message needs a visible recovery path, such as a dead-letter queue where supported. Ordering and retention depend on the configured broker and protocol. I do not promise global ordering or exactly-once business processing without proving the complete design.
+Acknowledge after durable processing. Set retry limits, isolate persistent failures and monitor queue age. Confirm the ordering, retention and delivery guarantees of the actual broker.
 
-**Avoid this mistake:** Do not promise exactly-once end-to-end processing or global ordering without a specific proven design.
+**Avoid this mistake:** A delivery guarantee from the broker covers one part of the process. Verify the final business effect after a crash and redelivery.
 
 **Read and verify this answer:**
 
+- [SAP Event Mesh delivery](https://help.sap.com/docs/integration-suite/isuite-event-mesh/publish-and-consume-events) - Check the selected messaging protocol and delivery settings.
 - [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
 
 <details>
@@ -266,13 +269,13 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Core
 
-**Short answer:** I use ADT in Eclipse for ABAP development. Fiori tools support UI development, while the BTP cockpit and service tools manage accounts, access and connections. The correct tool depends on where the application runs. For ABAP work, I should be able to find a released API, run checks and tests, and investigate a failed service call.
+**Short answer:** Use ABAP Development Tools (ADT) in Eclipse for ABAP code and tests, SAP Fiori tools for the UI, and SAP BTP cockpit for accounts, service access and connectivity. Choose diagnostics for the actual runtime.
 
-**Reasoning and example:** To build an ABAP extension, I first connect ADT to the intended ABAP system. I check available APIs and their release status there, then develop and test the service. If the project includes a Fiori app, I use supported Fiori tooling for that UI rather than assuming the ABAP deployment also deploys every frontend artifact.
+**Reasoning and example:** For a new RAP service, connect ADT to the target system, verify API release status, run ABAP Unit and ATC, then inspect the service binding and test the UI.
 
-For a connection failure, I may need the BTP cockpit or a service-specific monitor to inspect roles, destinations or communication setup. I verify tool versions against the target system. Older diagrams showing only Neo and Cloud Foundry, or the historical SAP Cloud Platform name, do not fully describe today's BTP services.
+For connectivity issues, identify the actual destination, communication arrangement and technical identity where applicable. Use the logs of the system that received the call.
 
-**Avoid this mistake:** The historical name SAP Cloud Platform and a Neo-versus-CF-only diagram are not a complete current BTP model.
+**Avoid this mistake:** A successful local preview can use different credentials and routing from the deployed app.
 
 **Read and verify this answer:**
 
@@ -295,13 +298,13 @@ Read the nesting as an organizational example, then distinguish the application,
 
 **Level:** Advanced
 
-**Short answer:** I secure both the extension and its calls to other systems. Users and technical identities get only the permissions they need, and credentials stay outside source code. I monitor failures and response times, with a clear owner for recovery. Production readiness also includes safe deployment, API compatibility and a tested way to recover data or service availability.
+**Short answer:** Give users and technical identities the minimum permissions required. Protect service credentials, trace calls across systems without logging secrets, and assign owners for failures, upgrades and recovery.
 
-**Reasoning and example:** A supplier portal works in development, but production needs more than a successful API call. I check which identity reads each supplier's data, how credentials are stored and revoked, and whether logs hide sensitive fields. Test and production use separate configuration so a test request cannot accidentally post a production order.
+**Reasoning and example:** For a supplier portal, verify which identity reads each order. Confirm that a supplier can only see its own data. Rotate service credentials and check that old access has been revoked.
 
-For an outage, the operator needs a request identifier, a visible status and instructions for safe retry. I also define who owns failures in the ERP API and who owns portal failures. Before changing a dependency, we test compatibility. Backup and recovery procedures must fit the actual services rather than rely on an assumed platform guarantee.
+Use a correlation ID to follow failures. Alert on error rates, latency and stalled processing. Test API compatibility, restore procedures and rollback before a release.
 
-**Avoid this mistake:** Successful connectivity from a developer machine is not evidence of secure production operation.
+**Avoid this mistake:** Separate login to the portal from authorization to read an individual business document in the backend.
 
 **Read and verify this answer:**
 
@@ -327,3 +330,6 @@ Read the nesting as an organizational example, then distinguish the application,
 - [Cloud Foundry environment variables](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html)
 - [SAP BTP documentation](https://help.sap.com/docs/btp)
 - [Cloud Foundry: how applications are staged](https://docs.cloudfoundry.org/devguide/deploy-apps/how-applications-are-staged.html)
+- [SAP BTP entitlements and quotas](https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts)
+- [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html)
+- [SAP Event Mesh delivery](https://help.sap.com/docs/integration-suite/isuite-event-mesh/publish-and-consume-events)

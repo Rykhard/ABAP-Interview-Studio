@@ -8,7 +8,7 @@ import pymupdf as fitz
 from study_topics import topic_catalog
 from code_examples import load_examples
 from guided_lessons import load_lessons
-from study_catalog import ordered_modules, is_cloud, catalog, track_key
+from study_catalog import anki_front, ordered_modules, is_cloud, catalog, track_key
 from localization import localized_payloads
 from publication import publication_files
 
@@ -51,7 +51,7 @@ if len(rows)!=len(questions) or any(len(r)!=3 for r in rows):errors.append('Flas
 def check_flashcard_content(deck, label):
     by_front={row[0]:row for row in deck if len(row)==3}
     for q in questions:
-        front=html_escape(q['id']+' | '+q['question'])
+        front=html_escape(anki_front(q))
         row=by_front.get(front)
         if not row:
             errors.append(label+' missing question '+q['id'])

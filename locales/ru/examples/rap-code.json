@@ -1,16 +1,16 @@
 [
   {
     "id": "managed-order-behavior",
-    "title": "Дать RAP сохранить заказ",
+    "title": "Поручить сохранение заказа RAP",
     "questions": [
       "RAP-01",
       "RAP-02",
       "RAP-11",
       "RAP-14"
     ],
-    "intro": "Behavior definition добавляет custom order стандартные create и update.",
+    "intro": "Определение поведения добавляет заказу стандартные операции создания и изменения.",
     "language": "BDEF",
-    "context": "Base BDEF существующих custom root CDS entity ZI_Order и table zorder. OrderUUID — key RAW(16), Comment — бизнес-поле. Generated global authorization handler должен реализовать permissions приложения.",
+    "context": "Базовое определение поведения (BDEF) для корневой сущности CDS ZI_Order и таблицы zorder. Ключ OrderUUID имеет тип RAW(16). В поле Comment хранится комментарий. Реализуйте проверку прав в сгенерированном обработчике глобальных полномочий.",
     "code": "managed implementation in class zbp_i_order unique;\nstrict ( 2 );\ndefine behavior for ZI_Order alias Order\npersistent table zorder\nlock master\nauthorization master ( global )\n{\n  create;\n  update;\n  field ( numbering : managed, readonly ) OrderUUID;\n  mapping for zorder\n  {\n    OrderUUID = order_uuid;\n    Comment = order_comment;\n  }\n}",
     "highlights": [
       {
@@ -18,15 +18,15 @@
           1,
           4
         ],
-        "label": "Persistence принадлежит RAP",
-        "explanation": "Managed RAP буферизует изменения и пишет в zorder при успешном save. CRUD SQL вручную не нужен."
+        "label": "Оставить запись в базе за RAP",
+        "explanation": "В managed RAP изменения попадают в буфер, а при успешном сохранении — в zorder. Писать SQL для этих операций вручную не нужно."
       },
       {
         "lines": [
           10
         ],
-        "label": "Technical key появляется автоматически",
-        "explanation": "RAP создаёт UUID при create. Это managed early numbering, а не окончательный бизнес-номер от posting API."
+        "label": "Получить технический ключ",
+        "explanation": "RAP создаёт UUID уже при создании заказа. Это ранняя нумерация. Окончательный номер документа может присвоить отдельный API проведения."
       },
       {
         "lines": [
@@ -34,33 +34,33 @@
           13,
           14
         ],
-        "label": "Сопоставить CDS names и table columns",
-        "explanation": "Comment BO хранится в order_comment. Mapping связывает имена.",
+        "label": "Связать поля CDS со столбцами таблицы",
+        "explanation": "Раздел mapping указывает, что значение Comment нужно записать в столбец order_comment.",
         "questions": [
           "RAP-14"
         ]
       }
     ],
-    "outcome": "При create заказ получает UUID; успешный save записывает Comment в сопоставленный столбец БД.",
-    "caveat": "Учебный BDEF fragment, не готовый BO. Для target release нужно завершить strict-mode requirements, field mapping, authorization и service exposure.",
+    "outcome": "При создании заказ получает UUID. После успешного сохранения комментарий находится в столбце order_comment.",
+    "caveat": "В примере показана часть BDEF. Для целевого релиза уточните требования строгого режима, сопоставьте остальные поля, настройте права и публикацию сервиса.",
     "references": [
       {
-        "title": "SAP sample: managed behavior, numbering и mapping",
+        "title": "Пример SAP с управляемым поведением, нумерацией и сопоставлением полей",
         "url": "https://github.com/SAP-samples/abap-platform-rap-opensap/blob/main/week3/unit2.md"
       }
     ]
   },
   {
     "id": "read-unsaved-order",
-    "title": "Прочитать несохранённое значение пользователя",
+    "title": "Прочитать ещё не сохранённый комментарий",
     "questions": [
       "RAP-03",
       "RAP-08",
       "RAP-09"
     ],
-    "intro": "EML читает текущий заказ RAP, включая buffered changes.",
+    "intro": "Через EML можно получить текущее состояние заказа с учётом изменений в буфере.",
     "language": "ABAP",
-    "context": "Внутри handler custom BO ZI_Order. Generated keys содержит transactional keys; Order — BDEF alias. Фрагмент только читает данные.",
+    "context": "Код выполняется в обработчике бизнес-объекта ZI_Order. В параметре keys находятся транзакционные ключи. Order — псевдоним в BDEF. Фрагмент только читает данные.",
     "code": "READ ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order\n  FIELDS ( Comment )\n  WITH CORRESPONDING #( keys )\n  RESULT DATA(lt_orders)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).",
     "highlights": [
       {
@@ -69,8 +69,8 @@
           3,
           5
         ],
-        "label": "Прочитать буфер",
-        "explanation": "Если Comment изменён с Old на New в этой транзакции, чтение может вернуть New до save БД.",
+        "label": "Прочитать значение из буфера",
+        "explanation": "Если в текущей транзакции Comment изменили с Old на New, чтение может вернуть New ещё до записи в базу.",
         "questions": [
           "RAP-03"
         ]
@@ -80,40 +80,40 @@
           1,
           4
         ],
-        "label": "Сохранить нужный экземпляр",
-        "explanation": "Входящий transactional key сохраняет draft identity, когда она есть. Local mode допустим здесь: код относится к собственной реализации BO."
+        "label": "Сохранить полный ключ экземпляра",
+        "explanation": "Транзакционный ключ включает признак черновика, если он предусмотрен. Здесь IN LOCAL MODE применяется внутри реализации своего объекта."
       },
       {
         "lines": [
           6,
           7
         ],
-        "label": "Проверить failed reads",
-        "explanation": "Не каждый key обязан дать result row. Продолжая handler, учитывайте failure и message responses.",
+        "label": "Проверить отказы при чтении",
+        "explanation": "Строка результата может вернуться не для каждого ключа. Разберите FAILED и REPORTED перед дальнейшей обработкой.",
         "questions": [
           "RAP-09"
         ]
       }
     ],
-    "outcome": "Следующее бизнес-правило использует новый comment, а не старое значение БД.",
-    "caveat": "Local mode обходит определённые BO access checks. Это не обход authorization для внешнего consumer. Обработка responses находится вне этого короткого фрагмента.",
+    "outcome": "Следующее бизнес-правило получает новый комментарий, хотя в базе ещё хранится прежний текст.",
+    "caveat": "IN LOCAL MODE пропускает часть проверок доступа к объекту. Права внешнего клиента нужно проверить на входе в операцию. Обработка ответа в примере опущена.",
     "references": [
       {
-        "title": "SAP: EML READ",
+        "title": "SAP о чтении через EML",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/read"
       }
     ]
   },
   {
     "id": "clear-comment-control",
-    "title": "Пустое значение может быть намеренным update",
+    "title": "Очистить комментарий через %control",
     "questions": [
       "SRAP-06",
       "RAP-08"
     ],
-    "intro": "Control flag сообщает RAP: очистить Comment, а не оставить прежним.",
+    "intro": "Флаг изменения позволяет отличить очистку Comment от пропуска этого поля.",
     "language": "ABAP",
-    "context": "Внешний EML consumer non-draft custom BO ZI_Order, alias Order. order_uuid содержит существующий UUID; Comment допускает пустое значение. Клиент владеет последующим решением о save.",
+    "context": "Внешний вызов EML для ZI_Order без черновиков. Order — псевдоним сущности. Переменная order_uuid содержит ключ существующего заказа. В Comment допускается пустой текст. Вызывающая программа решает, сохранять ли изменения.",
     "code": "MODIFY ENTITIES OF zi_order\n  ENTITY Order\n  UPDATE FROM VALUE #(\n    ( OrderUUID = order_uuid\n      Comment = ''\n      %control-Comment = if_abap_behv=>mk-on ) )\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).",
     "highlights": [
       {
@@ -121,8 +121,8 @@
           5,
           6
         ],
-        "label": "Очистить, а не игнорировать",
-        "explanation": "Пустой Comment с mk-on заменяет старый текст пустым. Initial field без control flag означает, что поле не передано.",
+        "label": "Явно запросить очистку",
+        "explanation": "Пустой Comment вместе с mk-on означает замену старого текста пустым. При выключенном флаге поле не участвует в обновлении.",
         "questions": [
           "SRAP-06"
         ]
@@ -132,31 +132,31 @@
           7,
           8
         ],
-        "label": "Modify ещё не save",
-        "explanation": "Сначала проверьте failures и messages. Успешный modify меняет только RAP transaction; внешний клиент ещё должен решить о save."
+        "label": "Отдельно принять решение о сохранении",
+        "explanation": "Сначала разберите FAILED и REPORTED. Успешный MODIFY меняет данные в буфере. Решение о сохранении остаётся за вызывающей программой."
       }
     ],
-    "outcome": "Если update и save успешны, прежний comment исчезнет.",
-    "caveat": "Для draft или late numbering используйте полный transactional identity. UPDATE FIELDS ( Comment ) WITH — другой способ указать намеренно изменяемое поле.",
+    "outcome": "После успешного изменения и сохранения комментарий станет пустым.",
+    "caveat": "Для черновиков или поздней нумерации используйте полный транзакционный ключ. Изменяемое поле можно также указать через UPDATE FIELDS ( Comment ) WITH.",
     "references": [
       {
-        "title": "SAP samples: EML update fields и control",
+        "title": "Примеры SAP с указанием полей обновления и %control в EML",
         "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md"
       }
     ]
   },
   {
     "id": "external-eml-save",
-    "title": "Сохранить из внешнего клиента",
+    "title": "Сохранить изменения из вызывающей программы",
     "questions": [
       "RAP-04",
       "RAP-05",
       "SRAP-15",
       "SRAP-20"
     ],
-    "intro": "Внешний EML caller может сохранить принятые изменения; RAP handler не может сам сделать COMMIT.",
+    "intro": "Внешняя программа управляет транзакцией EML. Обработчику RAP запрещено самостоятельно выполнять COMMIT.",
     "language": "ABAP",
-    "context": "Внешний ABAP method после изменения custom BO ZI_Order. ls_failed — предыдущий modify response. Здесь при любой ошибке modification клиент отказывается от всей local transaction.",
+    "context": "Фрагмент внешнего метода ABAP после изменения ZI_Order. В ls_failed находится ответ предыдущего MODIFY. Программа откатывает всю локальную транзакцию при ошибке хотя бы одной операции.",
     "code": "IF ls_failed IS NOT INITIAL.\n  ROLLBACK ENTITIES.\n  RETURN.\nENDIF.\nCOMMIT ENTITIES RESPONSE OF zi_order\n  FAILED DATA(ls_save_failed)\n  REPORTED DATA(ls_save_reported).\nDATA(save_subrc) = sy-subrc.\nIF save_subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",
     "highlights": [
       {
@@ -165,8 +165,8 @@
           2,
           3
         ],
-        "label": "Выбрать batch policy",
-        "explanation": "Этот клиент отбрасывает все buffered changes после failed modify. Это не единственная возможная политика всех массовых операций RAP.",
+        "label": "Выбрать правило для всего пакета",
+        "explanation": "В этом примере любой отказ при MODIFY отменяет все изменения в буфере. Для других массовых операций допустимость частичного успеха определяет их контракт.",
         "questions": [
           "SRAP-20"
         ]
@@ -178,8 +178,8 @@
           7,
           8
         ],
-        "label": "У save собственный результат",
-        "explanation": "Modify может быть успешен, а save — нет. Сохраните save return code и responses, не сообщайте успех заранее.",
+        "label": "Проверить ответ сохранения",
+        "explanation": "Даже после успешного MODIFY сохранение может завершиться ошибкой. Сразу сохраните sy-subrc и разберите ответы COMMIT ENTITIES.",
         "questions": [
           "RAP-05"
         ]
@@ -189,19 +189,19 @@
           9,
           10
         ],
-        "label": "Отказаться от транзакции после save failure",
-        "explanation": "ROLLBACK очищает неудачную local transaction. Для поддерживаемого late-save failure с return code 8 перед продолжением требуется ROLLBACK."
+        "label": "Обработать отказ при сохранении",
+        "explanation": "Здесь программа выбирает откат при любой ошибке сохранения. Если поддерживаемый поздний отказ вернул код 8, перед продолжением обязательно выполните ROLLBACK ENTITIES."
       }
     ],
-    "outcome": "Только успешный COMMIT считается завершённым local save. Неудачные транзакции отбрасываются.",
-    "caveat": "Не вставляйте этот код в RAP handler или saver. Настоящий клиент должен показать сохранённые messages. ROLLBACK не отменяет независимо committed remote request.",
+    "outcome": "Только успешный COMMIT подтверждает сохранение локальных данных. При отказе программа откатывает транзакцию.",
+    "caveat": "Не переносите этот фрагмент в обработчик или класс сохранения RAP. В рабочей программе покажите полученные сообщения. Локальный откат не отменяет фиксацию в удалённой системе.",
     "references": [
       {
-        "title": "SAP: COMMIT ENTITIES response",
+        "title": "SAP об ответе COMMIT ENTITIES",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/commit-entities-response-of-long-form"
       },
       {
-        "title": "SAP: LUWs и late-save failure",
+        "title": "SAP о границах транзакции и поздней ошибке сохранения",
         "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap"
       }
     ]
@@ -214,9 +214,9 @@
       "SRAP-07",
       "RAP-07"
     ],
-    "intro": "Временная метка запроса связывает child с parent до получения generated key клиентом.",
+    "intro": "Временный идентификатор связывает позицию с заказом ещё до получения окончательного ключа.",
     "language": "ABAP",
-    "context": "Внешний consumer non-draft managed BO ZI_Order с alias Order и create-enabled composition _Items. Order и item имеют managed UUID keys; в маленькой модели обязательны только Comment и Quantity.",
+    "context": "Внешний вызов ZI_Order в managed RAP без черновиков. Псевдоним сущности — Order. Композиция _Items разрешает создание позиций. RAP генерирует UUID заказа и позиции. Из прикладных полей здесь переданы Comment и Quantity.",
     "code": "CONSTANTS co_order_cid TYPE abp_behv_cid VALUE 'O1'.\nCONSTANTS co_item_cid TYPE abp_behv_cid VALUE 'I1'.\nMODIFY ENTITIES OF zi_order\n  ENTITY Order\n  CREATE FIELDS ( Comment )\n  WITH VALUE #( ( %cid = co_order_cid Comment = '' ) )\n  CREATE BY \\_Items FIELDS ( Quantity )\n  WITH VALUE #(\n    ( %cid_ref = co_order_cid\n      %target = VALUE #(\n        ( %cid = co_item_cid Quantity = 2 ) ) ) )\n  MAPPED DATA(ls_mapped)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).",
     "highlights": [
       {
@@ -225,8 +225,8 @@
           6,
           9
         ],
-        "label": "O1 обозначает этого нового parent",
-        "explanation": "%cid_ref child указывает на %cid parent в запросе. O1 не является database key."
+        "label": "Указать новый заказ через O1",
+        "explanation": "В %cid_ref передан %cid родителя в этом запросе. Значение O1 служит для связи операций и не является ключом базы."
       },
       {
         "lines": [
@@ -234,8 +234,8 @@
           10,
           11
         ],
-        "label": "Создать через composition",
-        "explanation": "CREATE BY _Items создаёт позицию под этим заказом. У позиции своя request label I1.",
+        "label": "Создать позицию через композицию",
+        "explanation": "CREATE BY по связи _Items добавляет позицию к выбранному заказу. У позиции свой идентификатор I1.",
         "questions": [
           "SRAP-07"
         ]
@@ -246,34 +246,34 @@
           13,
           14
         ],
-        "label": "Сопоставить метки с ключами",
-        "explanation": "MAPPED связывает успешные create с generated identities. FAILED обозначает отказы, REPORTED содержит messages.",
+        "label": "Сопоставить идентификаторы с ключами",
+        "explanation": "MAPPED связывает успешные операции создания с полученными ключами. FAILED указывает отказы, REPORTED содержит сообщения.",
         "questions": [
           "RAP-07"
         ]
       }
     ],
-    "outcome": "Один запрос создаёт order и его item с quantity 2 в RAP buffer, сохраняя правильную parent-child связь.",
-    "caveat": "Перед save проверьте все responses. Draft create требует draft identity; late numbering добавляет не показанную здесь обработку preliminary keys.",
+    "outcome": "За один запрос в буфере RAP создаются заказ и связанная с ним позиция с количеством 2.",
+    "caveat": "Перед сохранением разберите все ответы. Для черновика учтите его признак в ключе. При поздней нумерации дополнительно обработайте предварительные ключи.",
     "references": [
       {
-        "title": "SAP samples: EML content IDs и create by association",
+        "title": "Примеры SAP с идентификаторами запроса EML и созданием по ассоциации",
         "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md"
       }
     ]
   },
   {
     "id": "validation-trigger",
-    "title": "Указать RAP, когда проверять даты",
+    "title": "Задать условия проверки дат",
     "questions": [
       "RAP-06",
       "RAP-13",
       "SRAP-03",
       "SRAP-19"
     ],
-    "intro": "Validation объявляется в BDEF, чтобы правило работало на всех нужных save paths.",
+    "intro": "Объявите правило в BDEF, чтобы RAP проверял даты при нужных операциях сохранения.",
     "language": "BDEF",
-    "context": "Фрагмент внутри entity body managed draft-enabled Order BDEF. BeginDate и EndDate существуют. Generated validateDates handler реализует проверку дат.",
+    "context": "Фрагмент определения поведения Order в managed RAP с черновиками. У сущности есть BeginDate и EndDate. Проверку этих полей реализуйте в сгенерированном обработчике validateDates.",
     "code": "validation validateDates on save\n{\n  create;\n  field BeginDate, EndDate;\n}\ndraft determine action Prepare\n{\n  validation validateDates;\n}",
     "highlights": [
       {
@@ -282,46 +282,46 @@
           3,
           4
         ],
-        "label": "Покрыть создание и оба поля",
-        "explanation": "Правило запускается при новом заказе и изменении любой даты. Это не только проверка кнопки одного экрана."
+        "label": "Проверять создание и обе даты",
+        "explanation": "Правило запускается при создании заказа и изменении любой из двух дат. Оно действует и при вызове без экрана приложения."
       },
       {
         "lines": [
           6,
           8
         ],
-        "label": "Включить draft preparation",
-        "explanation": "Prepare включает validation подготовки draft. On-save rule остаётся важным для соответствующих active-data save paths.",
+        "label": "Включить проверку в Prepare",
+        "explanation": "Prepare вызывает validateDates для черновика. Для прямого сохранения активных данных также нужно правило on save.",
         "questions": [
           "SRAP-19"
         ]
       }
     ],
-    "outcome": "Validation может отклонить заказ с EndDate раньше BeginDate до persistence.",
-    "caveat": "Объедините с существующим Prepare вместо второго объявления. Не рассчитывайте на фиксированный порядок или однократный запуск правила.",
+    "outcome": "Проверка может отклонить заказ до записи в базу, если EndDate раньше BeginDate.",
+    "caveat": "Если Prepare уже объявлен, добавьте проверку в него. Не рассчитывайте на фиксированный порядок или однократный запуск правил.",
     "references": [
       {
-        "title": "SAP sample: validation и draft Prepare",
+        "title": "Пример SAP с проверкой черновика в Prepare",
         "url": "https://github.com/SAP-samples/abap-platform-rap120/blob/main/exercises/ex04/README.md"
       },
       {
-        "title": "SAP: моделирование determinations и validations",
+        "title": "SAP о моделировании расчётов и проверок",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/determination-and-validation-modelling?locale=en-US"
       }
     ]
   },
   {
     "id": "validation-failure-and-message",
-    "title": "Отклонить заказ и объяснить причину",
+    "title": "Отклонить заказ и показать ошибку у нужного поля",
     "questions": [
       "RAP-06",
       "RAP-07",
       "ADV-08",
       "SRAP-24"
     ],
-    "intro": "FAILED отклоняет неверный экземпляр; REPORTED объясняет, что исправить.",
+    "intro": "FAILED указывает отклонённый экземпляр, а REPORTED помогает пользователю исправить дату.",
     "language": "ABAP",
-    "context": "В Order validateDates после EML-чтения BeginDate и EndDate в lt_orders. Constants co_state_dates, co_message_id и co_bad_dates задают state area и переводимое сообщение message class.",
+    "context": "Фрагмент обработчика validateDates после чтения BeginDate и EndDate в lt_orders через EML. Константа co_state_dates задаёт область сообщений о состоянии. Константы co_message_id и co_bad_dates указывают класс и номер переводимого сообщения.",
     "code": "LOOP AT lt_orders INTO DATA(ls_order).\n  APPEND VALUE #(\n    %tky = ls_order-%tky\n    %state_area = co_state_dates ) TO reported-order.\n  IF ls_order-EndDate < ls_order-BeginDate.\n    APPEND VALUE #( %tky = ls_order-%tky )\n      TO failed-order.\n    APPEND VALUE #(\n      %tky = ls_order-%tky\n      %state_area = co_state_dates\n      %element-EndDate = if_abap_behv=>mk-on\n      %msg = new_message(\n        id = co_message_id\n        number = co_bad_dates\n        severity = if_abap_behv_message=>severity-error ) )\n      TO reported-order.\n  ENDIF.\nENDLOOP.",
     "highlights": [
       {
@@ -330,8 +330,8 @@
           3,
           4
         ],
-        "label": "Очистить прежний результат проверки",
-        "explanation": "Пустая запись state area инвалидирует прежнее сообщение дат экземпляра перед повторной проверкой."
+        "label": "Снять прежнюю ошибку",
+        "explanation": "Запись с ключом и %state_area без текста сбрасывает старое сообщение этой проверки для конкретного заказа."
       },
       {
         "lines": [
@@ -339,8 +339,8 @@
           6,
           7
         ],
-        "label": "Отклонить этот экземпляр",
-        "explanation": "При слишком ранней EndDate transactional key добавляется в FAILED. Одно error message не является отказом.",
+        "label": "Отклонить заказ с неверной датой",
+        "explanation": "Если дата окончания раньше даты начала, транзакционный ключ добавляется в FAILED. Одного сообщения об ошибке для отказа недостаточно.",
         "questions": [
           "RAP-07"
         ]
@@ -354,22 +354,22 @@
           16
         ],
         "label": "Указать поле для исправления",
-        "explanation": "REPORTED error связан с заказом и EndDate. После исправления старое state message очищается, а новая ошибка не добавляется.",
+        "explanation": "В REPORTED ошибка привязывается к заказу и полю EndDate. После исправления прежнее сообщение снимается, а новой ошибки нет.",
         "questions": [
           "ADV-08",
           "SRAP-24"
         ]
       }
     ],
-    "outcome": "Неверный заказ нельзя сохранить. Пользователь видит ошибку даты нужного заказа; исправление дат очищает её при повторной validation.",
-    "caveat": "Пример draft-enabled root. Включите validation в Prepare. Ошибкам child нужен путь к parent; если initial dates запрещены, нужна отдельная проверка.",
+    "outcome": "Заказ с неверными датами нельзя сохранить. При повторной проверке исправленного заказа сообщение исчезает.",
+    "caveat": "Пример относится к корневой сущности с черновиками. Включите проверку в Prepare. Для ошибки в позиции укажите путь к родителю. Запрет пустых дат требует отдельного правила.",
     "references": [
       {
-        "title": "SAP: реализация validations",
+        "title": "SAP о реализации проверок RAP",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-validations"
       },
       {
-        "title": "SAP: generic message implementation",
+        "title": "SAP о формировании сообщений",
         "url": "https://help.sap.com/docs/ABAP_Cloud/abap-rap/generic-message-implementation"
       }
     ],
@@ -379,16 +379,16 @@
   },
   {
     "id": "repeatable-total-determination",
-    "title": "Пересчитать, а не добавить дважды",
+    "title": "Пересчитать сумму без повторного начисления",
     "questions": [
       "RAP-06",
       "RAP-13",
       "SRAP-11",
       "MODEL-13"
     ],
-    "intro": "Повтор determination с теми же inputs должен дать тот же total.",
+    "intro": "При одинаковых исходных данных повторный запуск расчёта должен дать ту же сумму.",
     "language": "ABAP",
-    "context": "Внутри Order determination custom managed BO ZI_Order. BDEF запускает её при create и изменении Quantity или UnitPrice. Total вычисляемый и read-only для внешних consumers; числа имеют подходящие decimal types.",
+    "context": "Фрагмент автоматического расчёта (determination) для ZI_Order в managed RAP. BDEF задаёт запуск при создании заказа и изменении Quantity или UnitPrice. Поле Total доступно внешним клиентам только для чтения. Для чисел выбраны подходящие десятичные типы.",
     "code": "READ ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order\n  FIELDS ( Quantity UnitPrice )\n  WITH CORRESPONDING #( keys )\n  RESULT DATA(lt_orders).\nMODIFY ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order\n  UPDATE FIELDS ( Total )\n  WITH VALUE #( FOR ls_order IN lt_orders\n    ( %tky = ls_order-%tky\n      Total = ls_order-Quantity * ls_order-UnitPrice ) )\n  REPORTED DATA(ls_reported).\nAPPEND LINES OF ls_reported-order TO reported-order.",
     "highlights": [
       {
@@ -397,8 +397,8 @@
           3,
           5
         ],
-        "label": "Прочитать текущие inputs",
-        "explanation": "Используйте quantity и price транзакции, включая unsaved edits."
+        "label": "Прочитать текущие значения",
+        "explanation": "Используйте количество и цену из текущей транзакции, включая ещё не сохранённые правки."
       },
       {
         "lines": [
@@ -406,8 +406,8 @@
           10,
           11
         ],
-        "label": "Заменить total",
-        "explanation": "Quantity 3 и price 10 каждый раз дают Total 30. Прибавление 30 к прежнему total ошибочно дало бы 60 во второй раз.",
+        "label": "Заменить сумму результатом расчёта",
+        "explanation": "При количестве 3 и цене 10 сумма каждый раз равна 30. Если прибавлять 30 к прежнему итогу, повторный запуск ошибочно даст 60.",
         "questions": [
           "RAP-13",
           "SRAP-11"
@@ -422,15 +422,15 @@
         "questions": [
           "MODEL-13"
         ],
-        "label": "Только доверенный расчёт",
-        "explanation": "Local mode обновляет readonly-поле Total из Quantity и UnitPrice. Если публичный action вместо этого принимает произвольный Total от пользователя, он может открыть обход запрета на изменение поля. Проверяйте вход и полномочия публичной операции."
+        "label": "Вычислять итог из проверенных данных",
+        "explanation": "IN LOCAL MODE позволяет записать вычисленный Total. Принимая произвольную сумму от клиента, публичное действие могло бы обойти запрет записи. Проверяйте права и входные данные действия."
       }
     ],
-    "outcome": "Buffered Total становится 30 при quantity 3 и unit price 10 независимо от повторных запусков на этих данных.",
-    "caveat": "Показана формула. Production нужны currency rounding и response handling реального BO. У determinations нет FAILED output; они не заменяют отклоняющие validations.",
+    "outcome": "Для количества 3 и цены 10 в буфере останется сумма 30 независимо от числа повторных запусков.",
+    "caveat": "Здесь показана формула. Для рабочих данных учтите округление валюты и обработайте ответы EML. У determination нет выходного параметра FAILED. Для отказа нужна отдельная проверка.",
     "references": [
       {
-        "title": "SAP: моделирование determinations и validations",
+        "title": "SAP о моделировании расчётов и проверок",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/determination-and-validation-modelling?locale=en-US"
       }
     ],
@@ -441,14 +441,14 @@
   },
   {
     "id": "action-self-result",
-    "title": "Вернуть изменённый заказ из action",
+    "title": "Вернуть изменённый заказ из действия",
     "questions": [
       "ADV-04",
       "ADV-05"
     ],
-    "intro": "Изменение заказа и заполнение action result — два разных шага.",
+    "intro": "Изменение заказа и формирование результата действия выполняются отдельно.",
     "language": "ABAP",
-    "context": "Конец instance action handler Order с BDEF action Approve result [1] $self. Предшествующий update уже успешен для lt_successful_keys — таблицы transactional keys; failures и messages уже собраны.",
+    "context": "Конец обработчика действия Approve для экземпляров Order. В BDEF указан результат [1] $self. Таблица lt_successful_keys содержит транзакционные ключи заказов, для которых обновление прошло успешно. Отказы и сообщения предыдущего шага уже собраны.",
     "code": "READ ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order\n  ALL FIELDS\n  WITH CORRESPONDING #( lt_successful_keys )\n  RESULT DATA(lt_orders)\n  FAILED DATA(ls_read_failed)\n  REPORTED DATA(ls_read_reported).\nresult = VALUE #( FOR ls_order IN lt_orders\n  ( %tky = ls_order-%tky\n    %param = ls_order ) ).",
     "highlights": [
       {
@@ -457,8 +457,8 @@
           4,
           5
         ],
-        "label": "Прочитать изменённые данные",
-        "explanation": "После изменения status прочитайте успешные экземпляры из transaction. Не возвращайте старые input rows."
+        "label": "Перечитать изменённые данные",
+        "explanation": "После изменения статуса получите текущее состояние успешных экземпляров из буфера. Во входных строках ещё может быть прежний статус."
       },
       {
         "lines": [
@@ -466,34 +466,34 @@
           9,
           10
         ],
-        "label": "Заполнить объявленный result",
-        "explanation": "%tky идентифицирует экземпляр action, %param содержит данные заказа для объявленного $self result.",
+        "label": "Заполнить результат действия",
+        "explanation": "Поле %tky связывает результат с заказом. В %param передайте актуальные данные заказа согласно объявлению $self.",
         "questions": [
           "ADV-05"
         ]
       }
     ],
-    "outcome": "Успешный Approve возвращает актуальные данные согласованного заказа, а не пустой ответ.",
-    "caveat": "Показано только построение result. Включите read failures/messages в responses action. Copy или factory action требует собственного create/result contract; фрагмент не реализует CopyOrder.",
+    "outcome": "Действие Approve возвращает клиенту обновлённые данные согласованного заказа.",
+    "caveat": "Здесь показана сборка результата. Включите отказы и сообщения чтения в ответ действия. Для копирования через фабричное действие нужен отдельный контракт создания и сопоставления ключей.",
     "references": [
       {
-        "title": "SAP sample: instance actions и $self results",
+        "title": "Пример SAP с действием экземпляра и результатом $self",
         "url": "https://github.com/SAP-samples/abap-platform-rap-opensap/blob/main/week3/unit6.md"
       }
     ]
   },
   {
     "id": "projection-behavior",
-    "title": "Выбрать операции, доступные сервису",
+    "title": "Выбрать операции для сервиса",
     "questions": [
       "RAP-01",
       "ADV-09",
       "CDS-05",
       "MODEL-16"
     ],
-    "intro": "Projection использует выбранный behavior нижележащего BO.",
+    "intro": "Проекция открывает выбранные операции базового бизнес-объекта.",
     "language": "BDEF",
-    "context": "Projection behavior custom CDS projection ZC_Order над ZI_Order. Base behavior уже имеет create, update и Approve; оба используют strict mode 2. Пример без draft.",
+    "context": "Проекция поведения ZC_Order над ZI_Order без черновиков. Базовое поведение уже содержит create, update и Approve. В обоих определениях действует строгий режим версии 2.",
     "code": "projection;\nstrict ( 2 );\ndefine behavior for ZC_Order alias Order\n{\n  use create;\n  use update;\n  use action Approve;\n}",
     "highlights": [
       {
@@ -501,8 +501,8 @@
           1,
           3
         ],
-        "label": "Слой для consumer",
-        "explanation": "ZC_Order проецирует исходный order BO, а не реализует второе сохранение в БД."
+        "label": "Подготовить интерфейс для клиента",
+        "explanation": "ZC_Order использует существующий объект заказа. Отдельно реализовывать запись в базу в проекции не нужно."
       },
       {
         "lines": [
@@ -510,33 +510,33 @@
           6,
           7
         ],
-        "label": "Открыть выбранные операции",
-        "explanation": "Consumer получает create, update и Approve base behavior. Нельзя придумать отсутствующую base-операцию одним use.",
+        "label": "Открыть три операции",
+        "explanation": "Клиент получает создание, изменение и согласование. Ключевое слово use требует, чтобы операция уже существовала в базовом поведении.",
         "questions": [
           "CDS-05",
           "MODEL-16"
         ]
       }
     ],
-    "outcome": "Projected BO предоставляет consumers эти выбранные операции.",
-    "caveat": "Projection не становится автоматически released SAP BO interface. Перед межкомпонентным использованием или вызовом SAP API проверьте реальный release contract объекта.",
+    "outcome": "В проекции доступны только выбранные операции с заказами.",
+    "caveat": "Проекция сама по себе не становится выпущенным интерфейсом бизнес-объекта SAP. Перед вызовом из другого компонента проверьте контракт выпуска и видимость объекта.",
     "references": [
       {
-        "title": "SAP: projection behavior definition",
+        "title": "SAP об определении поведения проекции",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/projecting-behavior?locale=en-US"
       }
     ]
   },
   {
     "id": "service-definition",
-    "title": "Назначить entity имя в сервисе",
+    "title": "Задать внешнее имя сущности в сервисе",
     "questions": [
       "RAP-01",
       "ADV-09"
     ],
-    "intro": "Service definition выбирает entities; service binding задаёт protocol.",
+    "intro": "Определение сервиса выбирает сущности, а привязка сервиса задаёт протокол.",
     "language": "CDS",
-    "context": "Service definition ZUI_Order для существующей custom transactional projection ZC_Order. Нужный service binding создаётся отдельным ADT repository object.",
+    "context": "Определение сервиса ZUI_Order для существующей транзакционной проекции ZC_Order. Создайте привязку сервиса как отдельный объект репозитория в ADT.",
     "code": "@EndUserText.label: 'Order service'\ndefine service ZUI_Order\n{\n  expose ZC_Order as Orders;\n}",
     "highlights": [
       {
@@ -544,8 +544,8 @@
           2,
           4
         ],
-        "label": "Открыть форму entity",
-        "explanation": "Сервис включает ZC_Order под внешним именем Orders."
+        "label": "Включить сущность в сервис",
+        "explanation": "В сервисе проекция ZC_Order получает внешнее имя Orders."
       },
       {
         "lines": [
@@ -555,19 +555,19 @@
           4,
           5
         ],
-        "label": "Здесь нет версии OData",
-        "explanation": "OData V4 UI или Web API выбирается в binding, а не definition. Activation этого исходника сама не создаёт пригодный endpoint."
+        "label": "Выбрать версию OData отдельно",
+        "explanation": "Тип OData V4 UI или Web API выбирают в привязке сервиса. Одной активации определения сервиса недостаточно, чтобы обращаться к нему по сети."
       }
     ],
-    "outcome": "Подходящий опубликованный binding может открыть Orders с projected fields и supported behavior.",
-    "caveat": "Service access, публикация binding, communication setup и UI annotations — отдельные задачи. Доступные binding types зависят от продукта и release.",
+    "outcome": "После публикации подходящей привязки клиент может получить Orders с полями и операциями проекции.",
+    "caveat": "Отдельно настройте доступ, публикацию привязки, соединения и аннотации интерфейса. Доступные типы привязок зависят от продукта и релиза.",
     "references": [
       {
-        "title": "SAP: service definition",
+        "title": "SAP об определении сервиса",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/cds-sdl-define-service"
       },
       {
-        "title": "SAP: service binding",
+        "title": "SAP о привязке сервиса",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding"
       }
     ],
@@ -577,16 +577,16 @@
   },
   {
     "id": "draft-and-two-etags",
-    "title": "Две временные метки для двух проверок",
+    "title": "Использовать две временные метки для разных проверок",
     "questions": [
       "RAP-12",
       "ADV-01",
       "SRAP-09",
       "SRAP-10"
     ],
-    "intro": "ETag сущности помогает отклонить устаревшее изменение клиента. Total ETag помогает обнаружить изменения активных данных перед продолжением работы с draft.",
+    "intro": "ETag сущности защищает отдельное обновление. Общий маркер версии (total ETag) помогает обнаружить изменения активных данных при возобновлении правок черновика.",
     "language": "BDEF",
-    "context": "Фрагменты BDEF для managed draft Order. Полное определение уже содержит with draft, таблицу хранения, операции и поля readonly. zorder_d — сгенерированная draft-таблица. Для обеих временных меток заданы подходящие административные аннотации CDS.",
+    "context": "Два фрагмента BDEF для Order в managed RAP с черновиками. В полном определении уже есть with draft, основная таблица, операции и поля readonly. Таблица черновиков zorder_d сгенерирована. Для обеих временных меток заданы административные аннотации CDS.",
     "code": "draft table zorder_d\netag master LocalLastChangedAt\nlock master total etag LastChangedAt\n\n// Inside the Order entity body:\ndraft action Edit;\ndraft action Activate optimized;\ndraft action Discard;\ndraft action Resume;\ndraft determine action Prepare;",
     "highlights": [
       {
@@ -594,7 +594,7 @@
           2
         ],
         "label": "Проверить версию сущности",
-        "explanation": "LocalLastChangedAt используется для проверки версии при изменении сущности клиентом.",
+        "explanation": "LocalLastChangedAt позволяет проверить, не устарела ли версия записи, которую клиент хочет изменить.",
         "questions": [
           "ADV-01",
           "SRAP-09"
@@ -604,8 +604,8 @@
         "lines": [
           3
         ],
-        "label": "Обнаружить изменения активных данных всего BO",
-        "explanation": "LastChangedAt — total ETag. Если активные данные BO изменились после снятия блокировки draft, старый draft не должен незаметно заменить новое состояние.",
+        "label": "Обнаружить изменения всего объекта",
+        "explanation": "LastChangedAt служит общим маркером версии. Если после истечения блокировки изменилась хотя бы одна значимая позиция, при возобновлении работы RAP должен выявить устаревший черновик.",
         "questions": [
           "SRAP-10"
         ]
@@ -617,36 +617,36 @@
           8,
           9
         ],
-        "label": "Разделить draft и активные данные",
-        "explanation": "Edit начинает редактирование draft. Activate пытается записать активные данные. Discard удаляет draft. Resume продолжает работу с существующим draft.",
+        "label": "Различить действия с черновиком",
+        "explanation": "Edit открывает черновик для правок. Activate переносит изменения в активный буфер после проверок. Discard удаляет черновик. Resume возобновляет редактирование.",
         "questions": [
           "RAP-12"
         ]
       }
     ],
-    "outcome": "Устаревший запрос или draft получает отказ вместо молчаливой перезаписи более новых активных данных.",
-    "caveat": "Показаны два фрагмента, а не полный BDEF. Нужны корректные зависимости блокировок дочерних сущностей и обновление временных меток. Соответствующие validations включаются в существующий Prepare.",
+    "outcome": "Проверка версии помогает отклонить устаревший запрос или черновик и сохранить более новые активные данные.",
+    "caveat": "Проверьте зависимости блокировок у позиций и обновление обеих меток. Включите нужные проверки в существующий Prepare. После Activate запись в базу всё ещё требует успешного сохранения.",
     "references": [
       {
-        "title": "SAP: optimistic concurrency control",
+        "title": "SAP об оптимистической блокировке",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control"
       },
       {
-        "title": "SAP sample: объявления draft и ETag",
+        "title": "Пример SAP с черновиком и ETag",
         "url": "https://github.com/SAP-samples/abap-platform-rap120/blob/main/exercises/ex04/README.md"
       }
     ]
   },
   {
     "id": "side-effects-refresh-total",
-    "title": "Попросить UI перечитать Total",
+    "title": "Попросить приложение перечитать сумму",
     "questions": [
       "ADV-07",
       "SRAP-21"
     ],
-    "intro": "Side effect обновляет экранное значение после изменения другого поля.",
+    "intro": "Правило side effects подсказывает интерфейсу, что перечитать после изменения количества.",
     "language": "BDEF",
-    "context": "Первый блок находится в base Order BDEF entity body, последняя строка — в projection BDEF entity body. Quantity и Total существуют; backend determination уже пересчитывает Total.",
+    "context": "Первый блок находится в базовом определении поведения Order. Последняя строка относится к проекции поведения. В модели уже есть Quantity и Total, а серверная логика пересчитывает сумму.",
     "code": "// Base behavior: what must be reloaded?\nside effects\n{\n  field Quantity affects field Total;\n}\n\n// Projection behavior: expose that rule.\nuse side effects;",
     "highlights": [
       {
@@ -654,37 +654,37 @@
           2,
           4
         ],
-        "label": "Зависимость обновления UI",
-        "explanation": "После изменения Quantity UI получает указание перечитать Total."
+        "label": "Связать обновление суммы с количеством",
+        "explanation": "При изменении Quantity правило указывает, что поле Total нужно запросить заново."
       },
       {
         "lines": [
           8
         ],
-        "label": "Открыть правило consumer",
-        "explanation": "Projection использует base side-effect rules, чтобы supporting consumer мог их получить."
+        "label": "Открыть правило через проекцию",
+        "explanation": "Строка use side effects включает правило базового объекта в проекцию, доступную приложению."
       }
     ],
-    "outcome": "После изменения Quantity с 2 на 3 поддерживающий Fiori consumer перечитывает backend Total и показывает новое значение.",
-    "caveat": "Это не вычисляет Total, не сохраняет данные и не заменяет authorization. Проверьте RAP side-effect support и generated metadata для целевых binding и UI.",
+    "outcome": "Если количество изменилось с 2 на 3, приложение Fiori с поддержкой этого правила перечитает сумму с сервера и покажет её на экране.",
+    "caveat": "Само правило не вычисляет сумму, не сохраняет данные и не проверяет права. Сверьте метаданные опубликованной привязки и поддержку side effects в целевом приложении.",
     "references": [
       {
-        "title": "SAP: синтаксис RAP side effects",
+        "title": "SAP о синтаксисе side effects в RAP",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-side-effect?locale=en-US&state=PRODUCTION&version=latest"
       }
     ]
   },
   {
     "id": "order-composition",
-    "title": "Позиции принадлежат composition tree заказа",
+    "title": "Включить позиции в состав заказа",
     "questions": [
       "RAP-01",
       "SRAP-07",
       "CDS-04"
     ],
-    "intro": "Composition описывает child entities одного BO.",
+    "intro": "Композиция связывает корневую сущность заказа с принадлежащими ему позициями в одном бизнес-объекте.",
     "language": "CDS",
-    "context": "Root CDS entity для custom table zorder. ZI_OrderItem уже имеет association to parent ZI_Order как _Order с parent UUID join. Зависимые CDS definitions активируются вместе.",
+    "context": "Корневая сущность CDS над таблицей zorder. У ZI_OrderItem уже объявлена обратная связь _Order с родителем ZI_Order по UUID заказа. Активируйте взаимозависимые определения CDS вместе.",
     "code": "define root view entity ZI_Order\n  as select from zorder\n  composition [0..*] of ZI_OrderItem as _Items\n{\n  key order_uuid as OrderUUID,\n      order_comment as Comment,\n      _Items\n}",
     "highlights": [
       {
@@ -692,22 +692,22 @@
           1,
           3
         ],
-        "label": "Один root, несколько children",
-        "explanation": "У order может быть ноль или больше items в BO tree. Child нужна соответствующая обратная association к parent."
+        "label": "Описать связь заказа с позициями",
+        "explanation": "У заказа может быть любое число позиций, в том числе ни одной. Для позиции нужна обратная связь с родителем."
       },
       {
         "lines": [
           7
         ],
-        "label": "Открыть навигацию",
-        "explanation": "_Items в element list делает composition доступной в CDS model. BDEF отдельно включает create-by-association и задаёт lock и authorization dependencies."
+        "label": "Открыть переход к позициям",
+        "explanation": "Связь _Items в списке элементов открывает связь в модели CDS. В BDEF отдельно разрешите создание по ассоциации и задайте зависимости блокировок и полномочий."
       }
     ],
-    "outcome": "В модели появляется Order-to-Items composition для parent-child operations RAP behavior.",
-    "caveat": "Один composition syntax не создаёт полный transactional BO, межсистемную атомарность или нужный access-control дизайн.",
+    "outcome": "Теперь операции RAP могут использовать композицию заказа и позиций для работы с дочерними записями.",
+    "caveat": "Одного объявления композиции недостаточно для полноценного транзакционного объекта. Права и поведение опишите отдельно. Между системами композиция не создаёт общую транзакцию.",
     "references": [
       {
-        "title": "SAP sample: модель parent-child composition",
+        "title": "Пример SAP с композицией родительской и дочерней сущностей",
         "url": "https://github.com/SAP-samples/abap-platform-rap-opensap/blob/main/week2/unit3.md"
       }
     ]
@@ -722,9 +722,9 @@
     ],
     "language": "ABAP",
     "code": "\"BDEF header of entity Project:\n\"authorization master ( global, instance )\n\n\"Declarations in the local Project behavior handler:\nMETHODS get_global_authorizations FOR GLOBAL AUTHORIZATION\n  IMPORTING REQUEST requested_authorizations\n  FOR Project RESULT result.\n\nMETHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION\n  IMPORTING keys REQUEST requested_authorizations\n  FOR Project RESULT result.",
-    "title": "Два handler: без ключей и с ключами",
-    "intro": "Оба возвращают права; ключи записей получает только instance handler.",
-    "context": "Фрагменты объявлений существующей RAP-сущности с alias Project. Строку заголовка BDEF поместите в behavior definition, объявления METHODS — в определение локального handler. ADT Quick Fix по BDEF сгенерирует сигнатуры для вашей цели.",
+    "title": "Сравнить глобальную проверку прав и проверку экземпляра",
+    "intro": "Оба обработчика возвращают решение о доступе. Только второй получает ключи конкретных записей.",
+    "context": "Фрагменты объявлений для сущности с псевдонимом Project. Строка authorization master относится к заголовку BDEF. Объявления METHODS входят в локальный класс обработчика. Для своего релиза сгенерируйте сигнатуры через Quick Fix в ADT.",
     "highlights": [
       {
         "lines": [
@@ -732,7 +732,7 @@
           2
         ],
         "label": "Включить обе проверки",
-        "explanation": "BDEF выбирает global и instance authorization для этого authorization master."
+        "explanation": "В BDEF для Project выбраны глобальная проверка и проверка прав на уровне экземпляра."
       },
       {
         "lines": [
@@ -744,31 +744,31 @@
           11
         ],
         "label": "Сравнить входные параметры",
-        "explanation": "Оба метода получают requested_authorizations. Только get_instance_authorizations получает keys; в его результате %tky различает записи."
+        "explanation": "Оба метода получают requested_authorizations. Только get_instance_authorizations получает keys. В результате поле %tky связывает решение с конкретной записью."
       }
     ],
-    "outcome": "Выберите следующие два примера, чтобы сравнить реальный AUTHORITY-CHECK в global и instance handler.",
-    "caveat": "Это объявления, а не полный BDEF или класс handler. CDS, операции, блокировки и объект полномочий должны существовать. Одно объявление без правильной логики handler не защищает данные.",
+    "outcome": "В следующих двух примерах сравните вызовы AUTHORITY-CHECK для операции в целом и для отдельных проектов.",
+    "caveat": "Показаны только объявления. Подготовьте CDS, операции, блокировки и объект полномочий. Для защиты данных реализуйте проверки в методах.",
     "references": [
       {
-        "title": "SAP: реализация instance authorization",
+        "title": "SAP о проверке полномочий экземпляра",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization"
       },
       {
-        "title": "SAP: AUTHORITY-CHECK и полномочия RAP",
+        "title": "SAP об AUTHORITY-CHECK в RAP",
         "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/25_Authorization_Checks.md"
       }
     ]
   },
   {
     "id": "global-update-authorization",
-    "title": "Global: может ли пользователь изменять проекты вообще?",
+    "title": "Проверить общее право на изменение проектов",
     "questions": [
       "ADV-02"
     ],
-    "intro": "Проверяем действие, не выбирая конкретный проект.",
+    "intro": "Сначала выясните, может ли пользователь в принципе менять проекты. Конкретный проект здесь ещё не выбран.",
     "language": "ABAP",
-    "context": "Фрагмент только для Update внутри сгенерированного handler get_global_authorizations сущности Project. В BDEF указано authorization master ( global, instance ). Собственный объект полномочий Z_PROJECT должен существовать с полями ACTVT и BUKRS и настроенными ролями. Другим запрошенным операциям нужны отдельные решения.",
+    "context": "Фрагмент get_global_authorizations для операции обновления Project. В BDEF задано authorization master ( global, instance ). Нужны объект полномочий Z_PROJECT с полями ACTVT и BUKRS и назначенные роли. Остальные операции требуют отдельной проверки.",
     "code": "CONSTANTS co_change TYPE c LENGTH 2 VALUE '02'.\nIF requested_authorizations-%update = if_abap_behv=>mk-on.\n  AUTHORITY-CHECK OBJECT 'Z_PROJECT'\n    ID 'ACTVT' FIELD co_change\n    ID 'BUKRS' DUMMY.\n  result-%update = COND #(\n    WHEN sy-subrc = 0\n    THEN if_abap_behv=>auth-allowed\n    ELSE if_abap_behv=>auth-unauthorized ).\nENDIF.",
     "highlights": [
       {
@@ -779,8 +779,8 @@
           4,
           5
         ],
-        "label": "Проверить право на действие",
-        "explanation": "ACTVT 02 означает Change. BUKRS DUMMY пропускает проверку Company Code, а не проверяет доступ ко всем Company Code."
+        "label": "Проверить право на изменение",
+        "explanation": "Значение ACTVT 02 означает изменение. BUKRS DUMMY пропускает проверку балансовой единицы. Это не даёт прав на все балансовые единицы."
       },
       {
         "lines": [
@@ -790,18 +790,18 @@
           9
         ],
         "label": "Вернуть решение RAP",
-        "explanation": "Сразу читаем sy-subrc. Пользователь с правом Change для 1000 может пройти общую проверку; отдельная instance-проверка ещё должна проверить каждый проект."
+        "explanation": "Сразу проверьте sy-subrc. Пользователь с правом изменения в балансовой единице 1000 может пройти общую проверку. Каждый проект всё ещё нужно проверить отдельно."
       }
     ],
-    "outcome": "Результат отвечает на вопрос об Update в целом. В нём нет ключа проекта, и он не даёт доступ ко всем проектам.",
-    "caveat": "Это одна операция, а не вся модель полномочий. Отдельно реализуйте instance-проверки, DCL и нужные precheck. Проверьте объект полномочий и настройку проверок в целевой системе.",
+    "outcome": "В результате указано общее право на обновление. Ключа проекта здесь нет, поэтому доступ к любому проекту из этого решения не следует.",
+    "caveat": "Реализуйте также проверки для конкретных записей, правила DCL и при необходимости precheck для новых значений. Сверьте объект полномочий и настройки в целевой системе.",
     "references": [
       {
-        "title": "SAP: AUTHORITY-CHECK и полномочия RAP",
+        "title": "SAP об AUTHORITY-CHECK в RAP",
         "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/25_Authorization_Checks.md"
       },
       {
-        "title": "SAP: реализация instance authorization",
+        "title": "SAP о проверке полномочий экземпляра",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization"
       }
     ]
@@ -813,9 +813,9 @@
     ],
     "language": "ABAP",
     "code": "CONSTANTS co_change TYPE c LENGTH 2 VALUE '02'.\nIF requested_authorizations-%update <> if_abap_behv=>mk-on.\n  RETURN.\nENDIF.\nREAD ENTITIES OF zi_project IN LOCAL MODE\n  ENTITY Project FIELDS ( CompanyCode )\n  WITH CORRESPONDING #( keys )\n  RESULT DATA(lt_projects)\n  FAILED DATA(ls_read_failed).\nAPPEND LINES OF ls_read_failed-Project TO failed-Project.\nLOOP AT lt_projects INTO DATA(ls_project).\n  AUTHORITY-CHECK OBJECT 'Z_PROJECT'\n    ID 'ACTVT' FIELD co_change\n    ID 'BUKRS' FIELD ls_project-CompanyCode.\n  APPEND VALUE #(\n    %tky = ls_project-%tky\n    %update = COND #( WHEN sy-subrc = 0\n      THEN if_abap_behv=>auth-allowed\n      ELSE if_abap_behv=>auth-unauthorized ) ) TO result.\nENDLOOP.",
-    "title": "Instance: разрешить 1000, запретить 2000",
-    "intro": "Используем существующий Company Code каждого запрошенного проекта.",
-    "context": "Тело только для Update в сгенерированном handler get_instance_authorizations сущности Project внутри её behavior pool. Нужны root CDS ZI_Project, alias Project, поле CompanyCode, authorization master ( global, instance ) и настроенный Z_PROJECT с ACTVT и BUKRS. IN LOCAL MODE здесь используется для внутреннего чтения перед решением о правах, а не как вариант доступа внешнего клиента.",
+    "title": "Разрешить проект в балансовой единице 1000 и отклонить проект в 2000",
+    "intro": "Проверьте текущую балансовую единицу каждого запрошенного проекта.",
+    "context": "Фрагмент get_instance_authorizations для обновления сущности Project внутри её пула поведения. Нужны ZI_Project, поле CompanyCode, обе проверки полномочий в BDEF и настроенный объект Z_PROJECT с полями ACTVT и BUKRS. Здесь IN LOCAL MODE используется для внутреннего чтения при принятии решения о доступе.",
     "highlights": [
       {
         "lines": [
@@ -829,8 +829,8 @@
           9,
           10
         ],
-        "label": "Прочитать запрошенные записи",
-        "explanation": "Читаем Company Code одним EML-запросом. Передаём ошибки отсутствующих записей; для непрочитанной записи не придумываем разрешение."
+        "label": "Прочитать все запрошенные проекты",
+        "explanation": "Получите балансовые единицы одним запросом EML. Если проект не найден, передайте отказ. Нельзя разрешать изменение непрочитанной записи."
       },
       {
         "lines": [
@@ -839,8 +839,8 @@
           13,
           14
         ],
-        "label": "Проверить конкретный Company Code",
-        "explanation": "Если пользователь имеет права только на 1000, проверка проходит для проекта A в 1000 и не проходит для проекта B в 2000."
+        "label": "Проверить балансовую единицу проекта",
+        "explanation": "Пользователь имеет права только для 1000. Проверка разрешит обновить проект A в 1000 и запретит проект B в 2000."
       },
       {
         "lines": [
@@ -851,33 +851,33 @@
           19
         ],
         "label": "Связать решение с ключом",
-        "explanation": "%tky сохраняет связь результата с нужным transactional instance. Это не одно общее решение для всего запроса."
+        "explanation": "Поле %tky связывает каждый ответ с конкретным экземпляром в транзакции. В одном запросе могут быть разные решения."
       }
     ],
-    "outcome": "В смешанном запросе A получает allowed, B — unauthorized, согласно настроенным ролям.",
-    "caveat": "Другие операции этот фрагмент не реализует. Instance authorization оценивает существующее состояние, а не новый CompanyCode из входящего payload. Для новых значений используйте подходящий precheck. Отдельно проверьте DCL-чтение, Update, Create и draft в целевом релизе.",
+    "outcome": "При таких ролях для проекта A вернётся разрешение, для B — отказ в доступе.",
+    "caveat": "Показана только операция обновления. Проверка экземпляра видит текущую балансовую единицу. Для нового CompanyCode во входных данных предусмотрите precheck. Отдельно проверьте DCL при чтении, создание, обновление и черновики.",
     "references": [
       {
-        "title": "SAP: реализация instance authorization",
+        "title": "SAP о проверке полномочий экземпляра",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization"
       },
       {
-        "title": "SAP TechEd: пример проверки прав на изменение",
+        "title": "Пример SAP TechEd с проверкой прав на изменение",
         "url": "https://github.com/SAP-samples/teched2025-AD164/blob/main/exercises/ex08/README.md"
       }
     ]
   },
   {
     "id": "query-count-and-page",
-    "title": "Посчитать total до выделения страницы",
+    "title": "Посчитать строки до разбиения на страницы",
     "questions": [
       "ADV-10",
       "MODEL-03",
       "MODEL-05"
     ],
-    "intro": "Total count описывает все совпавшие строки; data response содержит только нужную страницу.",
+    "intro": "Общее число относится ко всем подходящим записям. В ответ с данными попадает только запрошенная страница.",
     "language": "ABAP",
-    "context": "Внутри IF_RAP_QUERY_PROVIDER~SELECT маленького in-memory примера. lt_all — standard table результата, уже отфильтрованная, ограниченная полномочиями и отсортированная как запрошено с unique tie-breaker. lt_page имеет тот же table type.",
+    "context": "Пример обработки небольшого набора в памяти внутри IF_RAP_QUERY_PROVIDER~SELECT. В стандартной таблице lt_all уже учтены фильтры, права и запрошенная сортировка. При равных значениях порядок задаёт уникальный ключ. У lt_page тот же тип.",
     "code": "IF io_request->is_total_numb_of_rec_requested( ).\n  io_response->set_total_number_of_records( lines( lt_all ) ).\nENDIF.\nIF io_request->is_data_requested( ).\n  DATA(paging) = io_request->get_paging( ).\n  DATA(page_size) = paging->get_page_size( ).\n  DATA(offset) = paging->get_offset( ).\n  CLEAR lt_page.\n  LOOP AT lt_all INTO DATA(ls_row).\n    IF sy-tabix <= offset.\n      CONTINUE.\n    ENDIF.\n    IF page_size <> if_rap_query_paging=>page_size_unlimited\n       AND lines( lt_page ) >= page_size.\n      EXIT.\n    ENDIF.\n    APPEND ls_row TO lt_page.\n  ENDLOOP.\n  io_response->set_data( lt_page ).\nENDIF.",
     "highlights": [
       {
@@ -885,8 +885,8 @@
           1,
           2
         ],
-        "label": "Посчитать полный разрешённый набор",
-        "explanation": "Lea может читать 101, 104, 108 и 110. Верните count 4, даже если запрошены две строки.",
+        "label": "Посчитать все доступные строки",
+        "explanation": "Пользователю доступны заказы 101, 104, 108 и 110. Общее число равно 4, даже если на странице нужны только две строки.",
         "questions": [
           "MODEL-03"
         ]
@@ -899,8 +899,8 @@
           14,
           15
         ],
-        "label": "Применить skip и top",
-        "explanation": "Пропустите offset, затем остановитесь на page size. Нулевой size не возвращает data; unlimited constant не ограничивает размер.",
+        "label": "Применить смещение и размер страницы",
+        "explanation": "Пропустите offset строк и наберите не больше page_size. При нулевом размере страница пуста. Константа page_size_unlimited снимает ограничение размера.",
         "questions": [
           "MODEL-05"
         ]
@@ -909,99 +909,99 @@
         "lines": [
           19
         ],
-        "label": "Отправить только страницу",
-        "explanation": "При skip 1 и top 2 верните 104 и 108 из того же разрешённого однозначно упорядоченного набора."
+        "label": "Вернуть запрошенную страницу",
+        "explanation": "При $skip=1 и $top=2 из того же отсортированного набора возвращаются заказы 104 и 108."
       }
     ],
-    "outcome": "Страница содержит 104 и 108, а total count остаётся 4.",
-    "caveat": "Это формирование response, а не полный query provider. До paging примените filters, authorization, requested sorting, search и supported aggregation. На больших наборах переносите работу в источник данных.",
+    "outcome": "Страница содержит заказы 104 и 108. Общее число доступных заказов остаётся равным 4.",
+    "caveat": "Здесь показано формирование ответа. До разбиения на страницы примените фильтры, права, поиск, сортировку и поддерживаемую агрегацию. При больших объёмах выполняйте эти операции в источнике данных.",
     "references": [
       {
-        "title": "SAP: реализация unmanaged query",
+        "title": "SAP о реализации собственного запроса RAP",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query"
       },
       {
-        "title": "SAP: IF_RAP_QUERY_PAGING",
+        "title": "SAP об интерфейсе IF_RAP_QUERY_PAGING",
         "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us"
       }
     ]
   },
   {
     "id": "extend-custom-order-projection",
-    "title": "Открыть новое поле через разрешённое extension",
+    "title": "Добавить поле через расширение проекции",
     "questions": [
       "ADV-12"
     ],
-    "intro": "Добавление поля в consumer projection — один из шагов расширения BO.",
+    "intro": "Чтобы новое поле стало доступно приложению, его нужно провести через нужные слои бизнес-объекта.",
     "language": "CDS",
-    "context": "CDS view-entity extension собственной ZC_Order над ZI_Order. В table и base entity уже есть ApprovalReference, persistence mapping настроен, а ZC_Order разрешает extension на target release. Это не SAP standard BO.",
+    "context": "Расширение собственной проекции CDS ZC_Order над ZI_Order. В таблице и базовой сущности уже есть ApprovalReference, сопоставление со столбцом настроено. В целевой версии ZC_Order разрешает такое расширение. Пример относится к объекту заказчика.",
     "code": "extend view entity ZC_Order with\n{\n  @EndUserText.label: 'Order approval reference'\n  ApprovalReference\n}",
     "highlights": [
       {
         "lines": [
           1
         ],
-        "label": "Расширить разрешённый слой",
-        "explanation": "Extension дополняет существующую projection. Сначала убедитесь, что именно эту entity разрешено расширять."
+        "label": "Проверить возможность расширения",
+        "explanation": "Код дополняет существующую проекцию. Сначала убедитесь, что для этой сущности разрешено расширение нужного типа."
       },
       {
         "lines": [
           4
         ],
-        "label": "Открыть существующее base field",
-        "explanation": "ApprovalReference уже есть ниже projection. Эта строка включает его в список полей, но не создаёт table column и не реализует validation."
+        "label": "Включить существующее поле",
+        "explanation": "Строка ApprovalReference добавляет поле в проекцию. Столбец таблицы и проверки значения нужно определить отдельно."
       }
     ],
-    "outcome": "После activation совместимых объектов projection содержит ApprovalReference. Проверьте поле в service metadata, затем read, update и save через настоящий service.",
-    "caveat": "Для SAP BO используйте только released extension points и поддерживаемые имена. Проверьте persistence, BDEF extension support, field permissions, validation, UI metadata и старых consumers; одного фрагмента недостаточно для end-to-end extensibility.",
+    "outcome": "После активации совместимых объектов поле появится в проекции. Сверьте его с метаданными сервиса и проверьте чтение, изменение и сохранение через сервис.",
+    "caveat": "Для объектов SAP используйте только выпущенные точки расширения и разрешённые имена. Проверьте хранение, поддержку расширения BDEF, права на поле, проверку значений, метаданные интерфейса и совместимость со старыми клиентами.",
     "references": [
       {
-        "title": "SAP: RAP extensibility enablement",
+        "title": "SAP о поддержке расширений RAP",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/rap-extensibility-enablement"
       },
       {
-        "title": "SAP: расширение CDS projection views",
+        "title": "SAP о расширении проекций CDS",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-cds-projection-views"
       }
     ]
   },
   {
     "id": "late-numbering-marker",
-    "title": "Late number назначается во время save",
+    "title": "Присвоить окончательный номер при сохранении",
     "questions": [
       "RAP-11",
       "SRAP-08"
     ],
-    "intro": "Late numbering сообщает RAP, что окончательного бизнес-ключа ещё нет при первоначальном create.",
+    "intro": "При поздней нумерации в момент создания заказа его окончательный ключ ещё неизвестен.",
     "language": "BDEF",
-    "context": "Выбранные области custom managed Order BDEF: key OrderNumber назначается ADJUST_NUMBERS во время save. Behavior implementation содержит нужную saver logic ADJUST_NUMBERS. Эта альтернативная модель отделена от UUID-примеров.",
+    "context": "Два фрагмента BDEF для Order в managed RAP. Здесь ключом служит номер документа OrderNumber. Его назначает метод ADJUST_NUMBERS в классе сохранения. Это отдельная модель, отличная от примеров с ключом UUID.",
     "code": "// In the Order entity header:\nlate numbering\n\n// Inside the Order entity body:\ncreate;\nfield ( readonly ) OrderNumber;",
     "highlights": [
       {
         "lines": [
           2
         ],
-        "label": "Объявить момент numbering",
-        "explanation": "Новые экземпляры используют preliminary identity до назначения final key в save sequence. Saver обязан сопоставить preliminary identity с настоящим номером."
+        "label": "Указать момент нумерации",
+        "explanation": "До присвоения окончательного ключа новый заказ имеет предварительный идентификатор. В ADJUST_NUMBERS свяжите его с полученным номером."
       },
       {
         "lines": [
           5,
           6
         ],
-        "label": "Не просить клиента придумать key",
-        "explanation": "Consumer создаёт order без OrderNumber. Временную метку нельзя считать окончательным posting number."
+        "label": "Дать клиенту создать заказ без номера",
+        "explanation": "Клиент не передаёт OrderNumber. Временный идентификатор запроса нельзя выдавать за окончательный номер документа."
       }
     ],
-    "outcome": "Модель представляет новый заказ ещё до появления final document number.",
-    "caveat": "Это только объявление: оно не реализует ADJUST_NUMBERS и не делает self-committing API безопасным. Draft требует подходящего preliminary-key modeling; BAPI integration и late-save failure support зависят от target release.",
+    "outcome": "Модель позволяет работать с новым заказом до получения его окончательного номера.",
+    "caveat": "Объявление не реализует ADJUST_NUMBERS и не устраняет риск внутреннего COMMIT у вызываемого API. Для черновика продумайте предварительный ключ. Поддержка интеграции с BAPI и позднего отказа зависит от релиза.",
     "references": [
       {
-        "title": "SAP sample: объявления late numbering",
+        "title": "Пример SAP с объявлением поздней нумерации",
         "url": "https://github.com/SAP-samples/abap-platform-rap110/blob/main/exercises/ex03/README.md"
       },
       {
-        "title": "SAP: BAPI numbering и save sequence",
+        "title": "SAP о нумерации через BAPI и этапах сохранения",
         "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap"
       }
     ],
@@ -1011,14 +1011,14 @@
   },
   {
     "id": "cds-currency-reference",
-    "title": "Хранить сумму вместе с валютой",
+    "title": "Связать сумму с валютой",
     "questions": [
       "CDS-01",
       "MODEL-07"
     ],
-    "intro": "Число 100 не является полной денежной суммой без currency.",
+    "intro": "Число 100 без валюты не позволяет понять, о какой денежной сумме идёт речь.",
     "language": "CDS",
-    "context": "Custom CDS view entity над zorder с подходящими total_amount и currency_code. Это data-model fragment, а не analytical query.",
+    "context": "Сущность CDS над таблицей zorder с полем суммы total_amount и полем валюты currency_code. Здесь показана часть модели данных для последующего использования в запросах.",
     "code": "define view entity ZI_OrderAmount\n  as select from zorder\n{\n  key order_uuid as OrderUUID,\n      currency_code as CurrencyCode,\n      @Semantics.amount.currencyCode: 'CurrencyCode'\n      total_amount as TotalAmount\n}",
     "highlights": [
       {
@@ -1027,38 +1027,38 @@
           6,
           7
         ],
-        "label": "Указать currency field",
-        "explanation": "Annotation связывает TotalAmount с CurrencyCode той же entity. Consumer различает 100 EUR и 100 USD."
+        "label": "Указать поле валюты",
+        "explanation": "Аннотация связывает TotalAmount с CurrencyCode той же сущности. Клиент может отличить 100 EUR от 100 USD."
       },
       {
         "lines": [
           6
         ],
-        "label": "Это смысл, а не conversion",
-        "explanation": "Annotation не переводит USD в EUR. До сложения разных валют нужна группировка по currency или явно заданная conversion."
+        "label": "Явно выбрать способ пересчёта",
+        "explanation": "Аннотация не переводит доллары в евро. До сложения сгруппируйте суммы по валютам или пересчитайте в одну валюту по согласованному правилу."
       }
     ],
-    "outcome": "Service может описать сумму вместе с currency вместо числа без объяснения.",
-    "caveat": "Обычный SQL SUM не обязан автоматически соблюдать currency semantics. Conversion требует выбранных rate type, rate date, target currency и error policy.",
+    "outcome": "Сервис может передать клиенту сумму вместе с валютой, к которой она относится.",
+    "caveat": "Обычный SUM в SQL сам не учитывает разные валюты. Для пересчёта задайте тип и дату курса, целевую валюту и порядок обработки ошибок.",
     "references": [
       {
-        "title": "SAP: семантика amount и currency в CDS",
+        "title": "SAP о семантике суммы и валюты в CDS",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-data-model-in-cds-views"
       }
     ]
   },
   {
     "id": "cds-one-language-text",
-    "title": "Присоединить только нужный язык текста",
+    "title": "Выбрать текст только на языке сеанса",
     "questions": [
       "CDS-03",
       "CDS-11",
       "MODEL-06",
       "MODEL-10"
     ],
-    "intro": "Полный text JOIN не превращает один заказ в несколько языковых строк.",
+    "intro": "Условие по языку помогает сохранить одну строку на заказ при присоединении текстов статуса.",
     "language": "CDS",
-    "context": "Custom zorder содержит одну строку на order_uuid и status. ZI_StatusText имеет настоящий unique key Status + Language и поле Description; Language соответствует session language format.",
+    "context": "Таблица zorder содержит одну строку для каждого order_uuid и поле status. В ZI_StatusText сочетание Status и Language уникально. Текст находится в Description, а формат Language совпадает с форматом языка сеанса.",
     "code": "define view entity ZI_OrderText\n  as select from zorder as Orders\n  association [0..1] to ZI_StatusText as _Text\n    on Orders.status = _Text.Status\n    and _Text.Language = $session.system_language\n{\n  key Orders.order_uuid as OrderUUID,\n      Orders.status as Status,\n      _Text.Description as StatusText\n}",
     "highlights": [
       {
@@ -1066,8 +1066,8 @@
           4,
           5
         ],
-        "label": "Сопоставить обе части text key",
-        "explanation": "Только Status может найти EN, DE и FR. Условие language выбирает текущий язык."
+        "label": "Сопоставить обе части ключа",
+        "explanation": "По одному Status могут найтись тексты на английском, немецком и французском. Условие по Language оставляет язык текущего сеанса."
       },
       {
         "lines": [
@@ -1075,28 +1075,28 @@
           7,
           9
         ],
-        "label": "Cardinality должна соответствовать данным",
-        "explanation": "При максимуме одной строки на status и language выбор StatusText сохраняет одну строку на order. Объявление [0..1] или key не удаляет дубликаты."
+        "label": "Проверить кардинальность по данным",
+        "explanation": "Если на статус и язык приходится не более одного текста, StatusText не размножит строки заказа. Объявления [0..1] и key не устраняют дубли."
       }
     ],
-    "outcome": "Заказ с EN и DE texts всё ещё выводится один раз при выборе одного языка.",
-    "caveat": "Отсутствующий текст может остаться пустым; fallback-language logic отдельна. Проверьте все измерения key и реальную уникальность source, а не скрывайте неполный JOIN через DISTINCT.",
+    "outcome": "Даже при наличии английского и немецкого текстов заказ появится в результате один раз, с текстом на выбранном языке.",
+    "caveat": "Если перевода нет, текст может остаться пустым. Переход на запасной язык реализуйте отдельно. Проверьте состав ключа и уникальность данных до применения DISTINCT.",
     "references": [
       {
-        "title": "SAP sample: text association с session language",
+        "title": "Пример SAP со связью по языку сеанса",
         "url": "https://github.com/SAP-samples/abap-partner-reference-application/blob/main/src/zpra_mf_service/zpra_mf_i_visit_status_vh.ddls.asddls"
       }
     ]
   },
   {
     "id": "cds-ui-metadata-extension",
-    "title": "Разместить подсказки UI в metadata extension",
+    "title": "Описать отображение поля в расширении метаданных",
     "questions": [
       "CDS-08"
     ],
-    "intro": "UI annotations описывают показ поля, не меняя сохранение заказа.",
+    "intro": "Аннотации интерфейса определяют показ поля, сохраняя прежнюю логику записи заказа.",
     "language": "CDS",
-    "context": "Metadata extension собственной ZC_Order с @Metadata.allowExtensions: true. OrderNumber существует. Здесь CORE используется для metadata собственного базового приложения, а не как универсальный layer расширения SAP apps.",
+    "context": "Расширение метаданных собственной сущности ZC_Order с аннотацией @Metadata.allowExtensions: true. Поле OrderNumber уже есть. Слой #CORE выбран для метаданных собственного базового приложения. Для расширений приложений SAP слой выбирают отдельно.",
     "code": "@Metadata.layer: #CORE\nannotate entity ZC_Order with\n{\n  @UI.lineItem: [ { position: 10 } ]\n  @UI.identification: [ { position: 10 } ]\n  OrderNumber;\n}",
     "highlights": [
       {
@@ -1104,8 +1104,8 @@
           1,
           2
         ],
-        "label": "Аннотировать существующую entity",
-        "explanation": "Metadata extension адресует ZC_Order. Он добавляет presentation information, не создавая новый BO или table."
+        "label": "Дополнить существующую сущность",
+        "explanation": "Расширение добавляет к ZC_Order сведения об отображении. Новый бизнес-объект или таблица для этого не нужны."
       },
       {
         "lines": [
@@ -1113,56 +1113,56 @@
           5,
           6
         ],
-        "label": "Показать поле в UI",
-        "explanation": "LineItem описывает поле списка, Identification — поле идентификации. Position помогает упорядочить поля supporting Fiori elements consumer."
+        "label": "Показать номер заказа",
+        "explanation": "@UI.lineItem описывает колонку списка, @UI.identification — поле идентификации. Параметр position помогает упорядочить поля в Fiori elements."
       }
     ],
-    "outcome": "Поддерживающий UI может показать OrderNumber в списке и identification area по service metadata.",
-    "caveat": "Допустимы только annotations, разрешённые в metadata extensions. Layout также зависит от facets и UI configuration; annotation layers управляют приоритетом, а не authorization.",
+    "outcome": "По метаданным сервиса приложение может показать OrderNumber в списке и в области идентификации объекта.",
+    "caveat": "Используйте только разрешённые в расширениях аннотации. Расположение полей также зависит от разделов страницы и настроек приложения. Слои аннотаций определяют приоритет и не задают полномочия.",
     "references": [
       {
-        "title": "SAP: metadata extensions и допустимые annotations",
+        "title": "SAP о расширениях метаданных и допустимых аннотациях",
         "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/metadata-extensions"
       }
     ]
   },
   {
     "id": "cds-explicit-read-inheritance",
-    "title": "Защитить entity реального чтения consumer",
+    "title": "Защитить сущность, которую читает приложение",
     "questions": [
       "CDS-07",
       "MODEL-01",
       "MODEL-14"
     ],
-    "intro": "Верхняя CDS entity не наследует автоматически read restrictions нижней.",
+    "intro": "Ограничения чтения базовой сущности CDS не переносятся автоматически на использующую её проекцию.",
     "language": "CDS",
-    "context": "DCL для custom ZC_Order над ZI_Order. У ZI_Order уже есть нужный DCL; ZC_Order использует #CHECK и открывает authorization-relevant fields под совместимыми именами. В примере нет другой роли с более широким доступом.",
+    "context": "Правило DCL для ZC_Order над ZI_Order. В ZI_Order уже заданы нужные условия доступа. В ZC_Order указан #CHECK и доступны все нужные для проверки поля под совместимыми именами. В этом примере нет других ролей с более широким доступом.",
     "code": "@MappingRole: true\ndefine role ZC_Order\n{\n  grant select on ZC_Order\n    where inheriting conditions from entity ZI_Order;\n}",
     "highlights": [
       {
         "lines": [
           4
         ],
-        "label": "Защитить используемую entity",
-        "explanation": "Правило указывает ZC_Order, которую читает consumer. Одно правило ZI_Order автоматически не защищает ZC_Order."
+        "label": "Указать сущность чтения",
+        "explanation": "Приложение читает ZC_Order. Если задать правило только на ZI_Order, оно само по себе не ограничит чтение ZC_Order."
       },
       {
         "lines": [
           5
         ],
-        "label": "Явно использовать нижние условия",
-        "explanation": "Inheritance condition применяет ограничения ZI_Order к совместимой модели. Для переименованных полей или изменённых paths могут понадобиться replacement mappings."
+        "label": "Явно унаследовать условия",
+        "explanation": "Конструкция inheriting conditions переносит условия ZI_Order в совместимую модель. Если изменились имена полей или пути к ним, может потребоваться явное сопоставление."
       }
     ],
-    "outcome": "Обычное защищённое DCL чтение ZC_Order применяет унаследованные row restrictions, а не показывает все заказы.",
-    "caveat": "Проверяйте ограниченными business users через настоящий consumer. CDS read checks не заменяют RAP operation authorization; privileged reads и более широкие DCL grants требуют отдельного review.",
+    "outcome": "При обычном чтении ZC_Order с проверкой DCL клиент увидит только строки, разрешённые унаследованными условиями.",
+    "caveat": "Проверьте приложение под пользователями с ограниченными правами. DCL на чтение не заменяет проверку полномочий на операции RAP. Привилегированное чтение и более широкие права других ролей разберите отдельно.",
     "references": [
       {
-        "title": "SAP: CDS access control и неавтоматическое inheritance",
+        "title": "SAP о контроле доступа к CDS и наследовании условий",
         "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept"
       },
       {
-        "title": "SAP: реализация inherited read protection",
+        "title": "SAP о реализации наследуемых ограничений чтения",
         "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/implementing-read-protection"
       }
     ]

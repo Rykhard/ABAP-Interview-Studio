@@ -1,0 +1,35 @@
+# ABAP Interview Studio
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Experienced ABAP developers revisiting technical decisions before an interview. A developer may know the language well and still be meeting a particular service or framework for the first time.
+
+## Product purpose
+
+Let someone find a topic, recall the deciding condition, and rehearse a precise answer. An overview of the whole subject library is the starting point. Returning readers should be able to resume a specific question without searching for it again.
+
+## Operating context
+
+Readers switch between English and Russian, a desktop at work and a phone between meetings. The website and the portable HTML edition share the same study material. Saved questions, preferences and progress belong to the current browser and origin.
+
+## Capabilities and constraints
+
+- Stable question IDs keep links, saved collections, ratings and translations connected.
+- Show a concise answer and an example. Keep technical caveats, references, code and guided steps available as needed.
+- Speaking practice and multiple-choice quizzes measure different abilities. Opening a question records a visit.
+- The optional job assistant chooses from existing questions using supplied job text. Study and practice must work offline without it.
+- Publish only reviewed learning material. Credentials and private job text stay out of public artifacts.
+
+## Evidence on hand
+
+The authored question bank lives in `content/`, with its Russian counterpart in `locales/ru/`. Paths live in `curriculum/learning.json`. Quizzes, worked examples and illustrations have separate reviewed sources. The app explains SAP behavior through examples. It has no connection to a learner's SAP system.
+
+## Accessibility and inclusion
+
+Support keyboard navigation, legible answers at several text sizes, light and dark themes, reduced motion and narrow screens in both languages.

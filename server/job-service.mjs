@@ -4,9 +4,12 @@ export const RESERVE_SQL = `INSERT INTO job_requests(id, client_hash, day, creat
 SELECT ?, ?, ?, ?, ?
 WHERE NOT EXISTS (SELECT 1 FROM job_daily_blocks WHERE day = ?)
 AND (SELECT COUNT(*) FROM job_requests WHERE day = ?) < ?
-AND NOT EXISTS (SELECT 1 FROM job_requests WHERE client_hash = ? AND lease_until > ?)`;
+AND NOT EXISTS (SELECT 1 FROM job_requests WHERE client_hash = ? AND lease_until > ?)
+AND (SELECT COUNT(*) FROM job_requests WHERE client_hash = ? AND created_at > ?) < ?`;
 const DAY = 86400000;
 const leaseDuration = 90000;
+const burstWindow = 10 * 60 * 1000;
+const burstLimit = 6;
 export const dailyReset = now => new Date(Math.floor(now / DAY) * DAY + DAY).toISOString();
 const dayKey = now => new Date(now).toISOString().slice(0, 10);
 // An application abuse ceiling, not a guarantee of remaining provider capacity.
@@ -67,15 +70,18 @@ export function createJobHandler(catalog, { timeoutMs = 70000, bodyTimeoutMs = 5
   prepareCatalog(catalog);
   async function handleJob(request, env, metrics) {
     if (!['GET', 'POST'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, POST', 'Cache-Control': 'no-store' } });
-    if (env.JOB_PREP_ENABLED !== 'true' || !env.AI?.run || !env.JOB_DB?.prepare || typeof env.JOB_RATE_SECRET !== 'string' || env.JOB_RATE_SECRET.length < 32) return failure('disabled');
+    if (env.JOB_PREP_ENABLED !== 'true' || !env.AI?.run || !env.JOB_DB?.prepare || typeof env.JOB_RATE_SECRET !== 'string' || env.JOB_RATE_SECRET.trim().length < 32) return failure('disabled');
+    const origin = request.headers.get('Origin');
+    const site = request.headers.get('Sec-Fetch-Site');
+    if ((site && !['same-origin', 'none'].includes(site)) ||
+        ((origin !== null || request.method === 'POST') && origin !== new URL(request.url).origin)) {
+      return failure('invalid_input');
+    }
     const started = now(); const day = dayKey(started); const db = env.JOB_DB;
     let reservation; let retainLease = false;
     try {
       let input;
       if (request.method === 'POST') {
-        // Reject malformed and cross-origin traffic before spending D1 quota.
-        // Origin validation is a browser boundary, not bot authentication.
-        if (request.headers.get('Origin') !== new URL(request.url).origin || request.headers.get('Sec-Fetch-Site') === 'cross-site') return failure('invalid_input');
         try { input = await readBody(request, bodyTimeoutMs); } catch (error) { return failure(error?.message === 'body_timeout' ? 'timeout' : 'invalid_input'); }
       }
       let quota = await readQuota(db, day, dailyCap(env), started);
@@ -90,11 +96,20 @@ export function createJobHandler(catalog, { timeoutMs = 70000, bodyTimeoutMs = 5
       const id = crypto.randomUUID();
       await db.prepare('DELETE FROM job_requests WHERE created_at < ?').bind(started - 2 * DAY).run();
       await db.prepare('DELETE FROM job_daily_blocks WHERE day < ?').bind(dayKey(started - 2 * DAY)).run();
-      const inserted = await db.prepare(RESERVE_SQL).bind(id, client, day, started, started + leaseDuration, day, day, dailyCap(env), client, started).run();
+      // Check the rolling window in the same statement that takes a daily slot.
+      const cutoff = started - burstWindow;
+      const inserted = await db.prepare(RESERVE_SQL).bind(
+        id, client, day, started, started + leaseDuration, day, day, dailyCap(env),
+        client, started, client, cutoff, burstLimit
+      ).run();
       if (!inserted.meta?.changes) {
         quota = await readQuota(db, day, dailyCap(env), started);
         if (!quota.remaining) return failure('daily_limit', quota.resetAt, quota);
-        const state = await db.prepare('SELECT MAX(lease_until) AS lease FROM job_requests WHERE client_hash = ?').bind(client).first();
+        const state = await db.prepare(`SELECT MAX(lease_until) AS lease, COUNT(*) AS used,
+          MIN(created_at) AS oldest FROM job_requests WHERE client_hash = ? AND created_at > ?`).bind(client, cutoff).first();
+        if (state.used >= burstLimit) {
+          return failure('rate_limited', new Date(Math.max(state.oldest + burstWindow, state.lease)).toISOString(), quota);
+        }
         return failure('busy', new Date(Math.max(started + 1000, state.lease || 0)).toISOString(), quota);
       }
       reservation = id;
@@ -138,6 +153,8 @@ export function createJobHandler(catalog, { timeoutMs = 70000, bodyTimeoutMs = 5
     result.headers.set('X-Content-Type-Options', 'nosniff');
     result.headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
     result.headers.set('Referrer-Policy', 'no-referrer');
+    result.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+    result.headers.set('X-Frame-Options', 'DENY');
     try { log({ event: 'job_preparation', latencyMs: Math.max(0, now() - started), status: result.status, ...metrics }); } catch { /* Telemetry cannot affect the user response. */ }
     return result;
   };

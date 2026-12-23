@@ -1,0 +1,157 @@
+[
+  {
+    "id": "fiori-order-fields",
+    "title": "Поля заказа в списке и на странице объекта",
+    "questions": [
+      "FIORI-03"
+    ],
+    "language": "CDS",
+    "intro": "Проследите, где отображается поле Supplier, от панели фильтров до страницы заказа.",
+    "context": "Расширение метаданных собственной проекции RAP с @Metadata.allowExtensions: true. В сервисе для интерфейса доступны все три поля проекции.",
+    "code": "@Metadata.layer: #CORE\nannotate entity ZC_PurchaseOrder with\n{\n  @UI.facet: [{\n    id: 'General', type: #IDENTIFICATION_REFERENCE,\n    label: 'General Information', position: 10\n  }]\n  @UI.lineItem: [{ position: 10 }]\n  PurchaseOrder;\n\n  @UI.selectionField: [{ position: 10 }]\n  @UI.lineItem: [{ position: 20 }]\n  @UI.identification: [{ position: 10 }]\n  Supplier;\n\n  @UI.lineItem: [{ position: 30 }]\n  @UI.identification: [{ position: 20 }]\n  Status;\n}",
+    "highlights": [
+      {
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "label": "Создать раздел",
+        "explanation": "Раздел ссылается на поля identification без квалификатора. Значение position определяет порядок разделов на странице объекта."
+      },
+      {
+        "lines": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "label": "Найти Supplier",
+        "explanation": "Одно поле используется в фильтре, во втором столбце списка и на первом месте в разделе общих сведений."
+      },
+      {
+        "lines": [
+          16,
+          17,
+          18
+        ],
+        "label": "Добавить статус",
+        "explanation": "Статус появится в третьем столбце списка и вторым полем в разделе общих сведений."
+      }
+    ],
+    "outcome": "Закупщик фильтрует заказы по поставщику, видит номер и статус в списке, а на странице заказа — поставщика и статус.",
+    "caveat": "Проверьте итоговые аннотации и сохранённые варианты. Аннотации интерфейса не предоставляют права на данные.",
+    "references": [
+      {
+        "title": "Аннотации CDS для интерфейса",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud"
+      }
+    ]
+  },
+  {
+    "id": "fiori-order-models",
+    "title": "Связать представление с нужной моделью",
+    "questions": [
+      "FIORI-08"
+    ],
+    "language": "JSON",
+    "intro": "У источника данных есть имя, а связанная с ним модель используется по умолчанию.",
+    "context": "Два раздела manifest.json для приложения OData V4 на SAPUI5 версии 1.110 или новее. Сопоставьте путь из примера с вашим сервисом.",
+    "code": "{\n  \"sap.app\": {\n    \"dataSources\": {\n      \"orders\": {\n        \"uri\": \"/odata/v4/orders/\",\n        \"type\": \"OData\",\n        \"settings\": { \"odataVersion\": \"4.0\" }\n      }\n    }\n  },\n  \"sap.ui5\": {\n    \"models\": {\n      \"\": { \"dataSource\": \"orders\" },\n      \"ui\": { \"type\": \"sap.ui.model.json.JSONModel\" }\n    }\n  }\n}",
+    "highlights": [
+      {
+        "lines": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "label": "Описать сервис",
+        "explanation": "Источник orders задаёт корневой адрес сервиса и версию OData V4."
+      },
+      {
+        "lines": [
+          11,
+          12,
+          13
+        ],
+        "label": "Связать модель по умолчанию",
+        "explanation": "Пустой ключ обозначает модель по умолчанию. Значение dataSource ссылается на источник orders выше."
+      },
+      {
+        "lines": [
+          14
+        ],
+        "label": "Отделить состояние интерфейса",
+        "explanation": "Локальная модель ui хранит состояние представления, например busy. Это свойство не становится полем заказа."
+      }
+    ],
+    "outcome": "Привязка без префикса получает заказы. Префикс ui> указывает на отдельную локальную модель.",
+    "caveat": "Для краткости опущены метаданные компонента, маршруты и настройка сервиса. Приложение само задаёт начальное значение busy.",
+    "references": [
+      {
+        "title": "Дескриптор приложения SAPUI5",
+        "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/74038a52dcd7404e82b38be6d5fb1458.html"
+      },
+      {
+        "title": "Модели данных SAPUI5",
+        "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html"
+      },
+      {
+        "title": "Изменения модели в SAPUI5 1.110",
+        "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/71a855cfc8ad43b2b19f03bcce65bef4.html?locale=en-US&state=PRODUCTION&version=1.149"
+      }
+    ]
+  },
+  {
+    "id": "fiori-order-binding",
+    "title": "Показать свой номер заказа в каждой строке",
+    "questions": [
+      "FIORI-09"
+    ],
+    "language": "XML",
+    "intro": "Сравните четыре привязки к трём моделям в одном XML-представлении.",
+    "context": "В модели по умолчанию есть Orders и OrderID. В локальной модели ui есть логическое поле busy. Модель ресурсов i18n предоставляет заголовок столбца.",
+    "code": "<mvc:View xmlns:mvc=\"sap.ui.core.mvc\" xmlns=\"sap.m\">\n  <Table items=\"{/Orders}\" busy=\"{ui>/busy}\">\n    <columns>\n      <Column><Text text=\"{i18n>orderId}\" /></Column>\n    </columns>\n    <items>\n      <ColumnListItem>\n        <cells>\n          <Text text=\"{OrderID}\" />\n        </cells>\n      </ColumnListItem>\n    </items>\n  </Table>\n</mvc:View>",
+    "highlights": [
+      {
+        "lines": [
+          2
+        ],
+        "label": "Получить коллекцию",
+        "explanation": "Путь /Orders начинается в корне модели по умолчанию. Привязка агрегации items создаёт контекст строки для каждого заказа."
+      },
+      {
+        "lines": [
+          7,
+          8,
+          9
+        ],
+        "label": "Прочитать текущий заказ",
+        "explanation": "Перед OrderID нет косой черты. Каждый элемент Text берёт значение из контекста своей строки."
+      },
+      {
+        "lines": [
+          2,
+          4
+        ],
+        "label": "Обратиться к именованным моделям",
+        "explanation": "Значение busy поступает из модели ui, а заголовок — из i18n. Эти привязки не зависят от строки заказа."
+      }
+    ],
+    "outcome": "В первой строке виден заказ 4711, а во второй — 4712. Изменение ui>/busy влияет на состояние всей таблицы.",
+    "caveat": "Регистр символов важен. Прежде чем отлаживать сервер, проверьте имя свойства и модель, назначенную элементу.",
+    "references": [
+      {
+        "title": "Привязка списка в SAPUI5",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html"
+      },
+      {
+        "title": "Модели данных SAPUI5",
+        "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html"
+      }
+    ]
+  }
+]

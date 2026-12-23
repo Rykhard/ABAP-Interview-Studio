@@ -3,7 +3,7 @@
     "id": "cloud",
     "title": "Архитектура ABAP Cloud",
     "icon": "cloud",
-    "description": "Выбирайте место расширения, API, компоненты и способы идентификации с учётом целевой системы.",
+    "description": "Версии языка, доступные API, компоненты и идентификация",
     "sections": [
       {
         "id": "cloud-placement",
@@ -53,7 +53,7 @@
     "id": "rap",
     "title": "Бизнес-объекты RAP",
     "icon": "rap",
-    "description": "Разбирайте поведение объектов, транзакции, взаимодействие с клиентами и обработку ошибок.",
+    "description": "Поведение, EML, черновики и этапы сохранения",
     "sections": [
       {
         "id": "rap-model",
@@ -108,7 +108,7 @@
       },
       {
         "id": "rap-behavior",
-        "title": "Правила, actions и augmentation",
+        "title": "Правила, действия и дополнение запроса",
         "questionIds": [
           "RAP-06",
           "ADV-04",
@@ -127,7 +127,7 @@
       },
       {
         "id": "rap-state",
-        "title": "Draft, параллельные изменения и доступ",
+        "title": "Черновики, параллельные изменения и доступ",
         "questionIds": [
           "RAP-12",
           "ADV-01",
@@ -144,7 +144,7 @@
       },
       {
         "id": "rap-feedback",
-        "title": "Сообщения, side effects и события",
+        "title": "Сообщения, обновление полей и события",
         "questionIds": [
           "ADV-07",
           "ADV-08",
@@ -160,7 +160,7 @@
     "id": "clean-core",
     "title": "Clean Core и расширения",
     "icon": "core",
-    "description": "Оценивайте зависимости и выбирайте поддерживаемые API, способы расширения и обоснованные исключения.",
+    "description": "Способы расширения, контракты API и риски обновлений",
     "sections": [
       {
         "id": "core-levels",
@@ -182,7 +182,7 @@
       },
       {
         "id": "core-contracts",
-        "title": "Released API и цепочки зависимостей",
+        "title": "Разрешённые API и цепочки зависимостей",
         "questionIds": [
           "CORE-08",
           "CORE-12",
@@ -234,7 +234,7 @@
     "id": "cds",
     "title": "Моделирование CDS и безопасность",
     "icon": "cds",
-    "description": "Создавайте корректные ключи, связи и запросы. Проверяйте доступ на каждом пути чтения данных.",
+    "description": "Сущности, ассоциации, DCL и аналитика",
     "sections": [
       {
         "id": "cds-model",
@@ -277,7 +277,7 @@
       },
       {
         "id": "cds-query",
-        "title": "Custom queries и virtual elements",
+        "title": "Собственные запросы и виртуальные элементы",
         "questionIds": [
           "CDS-06",
           "CDS-09",
@@ -299,10 +299,52 @@
     ]
   },
   {
+    "id": "fiori",
+    "title": "SAP Fiori и SAPUI5",
+    "icon": "fiori",
+    "description": "Fiori elements, панель запуска, аннотации и привязка данных",
+    "sections": [
+      {
+        "id": "fiori-pages",
+        "title": "Страницы и аннотации",
+        "questionIds": [
+          "FIORI-01",
+          "FIORI-03",
+          "FIORI-02"
+        ]
+      },
+      {
+        "id": "fiori-launchpad",
+        "title": "Панель запуска и навигация",
+        "questionIds": [
+          "FIORI-04",
+          "FIORI-05"
+        ]
+      },
+      {
+        "id": "fiori-behavior",
+        "title": "Справка по значениям и побочные эффекты",
+        "questionIds": [
+          "FIORI-06",
+          "FIORI-07"
+        ]
+      },
+      {
+        "id": "fiori-ui5",
+        "title": "Модели, привязка и сохранение в SAPUI5",
+        "questionIds": [
+          "FIORI-08",
+          "FIORI-09",
+          "FIORI-10"
+        ]
+      }
+    ]
+  },
+  {
     "id": "abap",
     "title": "ABAP, ООП и паттерны",
     "icon": "abap",
-    "description": "Понимайте поведение языка и создавайте ясные интерфейсы, управляемые объекты и заменяемые зависимости.",
+    "description": "Внутренние таблицы, классы, исключения и паттерны",
     "sections": [
       {
         "id": "abap-language",
@@ -404,9 +446,9 @@
   },
   {
     "id": "sql",
-    "title": "SQL и производительность HANA",
+    "title": "Оптимизация SQL и HANA",
     "icon": "performance",
-    "description": "Сохраняйте смысл результатов запросов, выбирайте способ обработки и измеряйте реальную стоимость.",
+    "description": "Соединения, индексы, буферизация, AMDP и трассировка",
     "sections": [
       {
         "id": "sql-queries",
@@ -437,7 +479,7 @@
       },
       {
         "id": "sql-pushdown",
-        "title": "CDS, AMDP и code pushdown",
+        "title": "CDS, AMDP и перенос расчётов в базу",
         "questionIds": [
           "SQL-01",
           "SQL-14",
@@ -452,7 +494,7 @@
     "id": "integration",
     "title": "Протоколы и интеграция",
     "icon": "integration",
-    "description": "Связывайте системы с понятными форматами данных, правилами доступа, транзакциями и восстановлением после ошибок.",
+    "description": "Протоколы HTTP, OData и RFC, BTP, IDoc и AIF",
     "sections": [
       {
         "id": "integration-http",
@@ -476,7 +518,7 @@
       },
       {
         "id": "integration-odata",
-        "title": "OData и Fiori",
+        "title": "OData и SAP Gateway",
         "questionIds": [
           "ODATA-01",
           "ODATA-02",
@@ -485,6 +527,7 @@
           "ODATA-06",
           "ODATA-08",
           "ODATA-09",
+          "ODATA-13",
           "ODATA-04",
           "ODATA-07",
           "ODATA-10",
@@ -494,7 +537,7 @@
       },
       {
         "id": "integration-rfc",
-        "title": "RFC, BAPI и jobs",
+        "title": "RFC, BAPI и фоновые задания",
         "questionIds": [
           "RFC-01",
           "RFC-02",
@@ -548,13 +591,13 @@
   },
   {
     "id": "quality",
-    "title": "Тестирование, поставка и эксплуатация",
+    "title": "Тестирование, переносы и поддержка",
     "icon": "quality",
-    "description": "Проверяйте решения тестами, отслеживайте изменения и проектируйте восстановление после сбоев.",
+    "description": "ABAP Unit, тестовые двойники, транспорты и диагностика",
     "sections": [
       {
         "id": "quality-tests",
-        "title": "Дизайн тестов и test doubles",
+        "title": "Проектирование тестов и тестовые двойники",
         "questionIds": [
           "TEST-01",
           "TEST-02",
@@ -612,9 +655,9 @@
   },
   {
     "id": "extensions",
-    "title": "Enhancements и workflow",
+    "title": "Расширения и бизнес-процессы",
     "icon": "extension",
-    "description": "Определяйте объём классических разработок, выбирайте способы расширения и разбирайте процессы согласования.",
+    "description": "BAdI, user exit, формы и согласования",
     "sections": [
       {
         "id": "extensions-scope",
@@ -630,7 +673,7 @@
       },
       {
         "id": "extensions-hooks",
-        "title": "Enhancements и формы",
+        "title": "Расширения и формы",
         "questionIds": [
           "RICEFW-03",
           "RICEFW-04",
@@ -639,7 +682,7 @@
       },
       {
         "id": "extensions-workflow",
-        "title": "Workflow и жизненный цикл согласования",
+        "title": "Рабочие процессы и этапы согласования",
         "questionIds": [
           "RICEFW-09",
           "RICEFW-10",
@@ -652,10 +695,54 @@
     ]
   },
   {
+    "id": "architect",
+    "title": "Вопросы для архитектора SAP",
+    "icon": "architect",
+    "description": "Выбор решений, интеграция, переход на S/4HANA и восстановление",
+    "sections": [
+      {
+        "id": "architect-decisions",
+        "title": "Выбор решения и компромиссы",
+        "questionIds": [
+          "ARCH-01",
+          "ARCH-02",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "architect-data",
+        "title": "Ответственность за данные и интеграция",
+        "questionIds": [
+          "ARCH-04",
+          "ARCH-05",
+          "ARCH-06"
+        ]
+      },
+      {
+        "id": "architect-reliability",
+        "title": "Доступ, отказоустойчивость и мониторинг",
+        "questionIds": [
+          "ARCH-07",
+          "ARCH-08",
+          "ARCH-09"
+        ]
+      },
+      {
+        "id": "architect-change",
+        "title": "Миграция, запуск и восстановление",
+        "questionIds": [
+          "ARCH-10",
+          "ARCH-11",
+          "ARCH-12"
+        ]
+      }
+    ]
+  },
+  {
     "id": "interview",
-    "title": "Опыт проектов и решения на интервью",
+    "title": "Опыт проектов и выбор решений",
     "icon": "interview",
-    "description": "Рассказывайте о своей работе, обосновывайте решения и уточняйте недостающие данные.",
+    "description": "Примеры из проектов, оценка трудозатрат и выбор решений",
     "sections": [
       {
         "id": "interview-stories",

@@ -1,6 +1,6 @@
 # Practical OO: contracts, state, and substitutability
 
-Work through these decisions after the OO fundamentals. The emphasis is on observable promises: valid state, compatible substitutes, honest failure, ownership, and useful tests. Design recommendations are applications of the cited language rules and SAP guidance, not claims that the compiler enforces a complete business contract.
+Examine what a caller can rely on when a dependency changes, a method fails or several objects share state. The compiler checks the signature. The examples show how to specify and test the behavior that callers need.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Work through these decisions after the OO fundamentals. The emphasis is on obser
 
 **Level:** Senior
 
-**Short answer:** I explain what inputs are accepted, what success means and what can change before a failure. The caller also needs to know whether the reservation is already saved, whether repeating the call is safe and who commits. Parameter types cannot answer those questions. I document these rules and test them so another implementation cannot quietly change the caller's expectations.
+**Short answer:** I document valid inputs, what a returned ID means and who commits the change. I also specify what may remain after a failure and how a retry is handled. I test those guarantees against each implementation.
 
-**Reasoning and example:** A caller needs to reserve two items together. The first implementation returns an ID but leaves saving to the caller. A replacement implementation returns an ID and commits immediately. Both can have the same ABAP signature, yet the second leaves the first reservation saved if reserving the second item fails.
+**Reasoning and example:** Two items must be reserved together. If reserve commits the first item immediately, a failure on the second can leave a partial reservation. If the caller owns the transaction, it can decide whether to save both changes or discard them.
 
-I therefore state whether reserve only prepares the change or makes it permanent. I also define repeated calls, invalid inputs and error results in ABAP Doc or the relevant API documentation. Tests include failure on the second item and inspect the first item afterward. Returning an ID is useful, but it is not proof that a save has happened or that rollback remains possible.
+I use ABAP Doc to explain whether the change is buffered or permanent. Tests cover invalid input, failure on the second item and a retry with the same business request ID.
 
-**Avoid this mistake:** RETURNING an identifier does not itself promise committed persistence, and a method name cannot replace a transaction contract.
+**Avoid this mistake:** An identifier can be assigned before the transaction commits. Check the persistence contract before treating it as confirmation.
 
 **Interviewer follow-ups:**
 
@@ -50,11 +50,11 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Level:** Senior
 
-**Short answer:** No, because callers are allowed to request any positive quantity. Refusing quantities below ten adds a new restriction and breaks valid callers. The replacement must keep the original promise, or expose its narrower capability separately. I compare errors and side effects as well as successful results. Implementing the same ABAP interface proves compatible types, not compatible behavior.
+**Short answer:** No. Requiring at least ten units strengthens the precondition and violates the substitution principle. A caller entitled to request one unit would fail. I keep the original contract or expose bulk pricing through a separate capability.
 
-**Reasoning and example:** A checkout calls the price-provider interface for one unit. The existing provider returns a quote, as documented. A new bulk provider rejects that request because its own minimum is ten. The program activates, but the checkout now fails for an input it was always allowed to send.
+**Reasoning and example:** Checkout requests a price for one item. The old provider returns a quote, while the bulk provider rejects the order. The ABAP types match, but the replacement breaks an existing checkout.
 
-I can keep the shared behavior, choose the provider only through an explicit bulk-specific capability, or change the shared API through a planned migration. I do not hide the new restriction behind the old interface. A common test suite should run the same accepted-input, result and failure cases against each implementation. That checks the promises a caller relies on, rather than merely whether both classes compile.
+I run the same contract tests against every provider, including the smallest allowed quantity, currency, errors and side effects. If the shared API must change, I plan how existing callers will migrate.
 
 **Avoid this mistake:** Implementing an interface or passing a cast check proves type compatibility, not behavioral substitutability.
 
@@ -92,11 +92,11 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Level:** Senior
 
-**Short answer:** I would use an interface for the shared capability and a helper object for shared validation. That lets unrelated services reuse what they need without pretending they belong to one class family. An abstract superclass is useful when there is a real shared process and deliberate specialization. Similar code alone is not enough reason, especially because an ABAP class has only one superclass.
+**Short answer:** I expose the shared operation through an interface and put common validation in a separate object. An abstract superclass fits when both services follow the same stable process and specialize particular steps. An ABAP class can have only one direct superclass.
 
-**Reasoning and example:** A document exporter and a notification sender both support cancellation, but their work is otherwise unrelated. A small cancellation interface lets a coordinator call either one. If both need the same cancellation policy, they can each use a policy object without inheriting all of one another's shared setup.
+**Reasoning and example:** A document exporter and a notification sender both support cancellation. A coordinator calls cancel through one interface. Each service can delegate the shared cancellation checks to a policy object while keeping its own implementation.
 
-By contrast, a family of parsers may genuinely share a fixed sequence with a few defined steps implemented by subclasses. An abstract base class could fit that situation. I ask what the caller needs and what implementation is actually reusable before choosing. Putting shared code into a base class is convenient initially, but a forced hierarchy can make later independent changes much harder.
+A family of parsers might share an entire processing sequence with a few variable steps. In that case an abstract base can own the sequence if every subtype respects the same behavior.
 
 **Avoid this mistake:** An abstract superclass is not automatically a better contract because it can carry reusable implementation.
 
@@ -134,11 +134,11 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Level:** Advanced
 
-**Short answer:** No. REDEFINITION changes an eligible inherited instance method implementation while keeping its interface. It cannot add a new mandatory parameter. ABAP does not solve this with same-name methods having different signatures. If the new input changes what the operation means, I design a separate operation or a deliberate API change. Existing base-type callers must still work as promised.
+**Short answer:** No. REDEFINITION changes the implementation of an eligible inherited instance method while preserving its signature. I can supply the extra data during object creation if the original contract still holds. Otherwise I design a separate operation or plan an API change.
 
-**Reasoning and example:** A base method formats a document using its declared inputs. A specialized formatter now needs an extra profile. I cannot simply add that profile to the redefined method signature. A separately named operation may be clearer, or a required profile can be supplied during valid object setup if that still fits the original method rules.
+**Reasoning and example:** A specialized document formatter needs a profile. Its constructor can accept the profile while format keeps the original signature. A caller with only a base-class reference still calls format normally, and ABAP selects the subclass implementation.
 
-The important test is a caller holding only the base reference. It must not suddenly need a downcast and a hidden setup call to use an operation that previously worked. I check successful results, errors and initialization together. Even adding an optional parameter elsewhere does not automatically make a changed behavior compatible; the caller's expectations still need review.
+I test the call through the base reference. If callers need a downcast or an undocumented setup call, the subclass no longer satisfies the original contract.
 
 **Avoid this mistake:** Redefinition is not method overloading, and optional parameters do not automatically make every behavioral change compatible.
 
@@ -164,13 +164,13 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Level:** Advanced
 
-**Short answer:** Friendship allows access to the granting class's private and protected components. It goes one way; the granting class does not automatically gain the same access back. A superclass friend is not automatically a friend of its subclasses, while subclasses of a friend can gain access. I keep the grant narrow and prefer testing public behavior when that is enough.
+**Short answer:** A friend can access the granting class's private and protected components. Access is one-way. Subclasses of the friend also gain that access, but the friend gets no automatic access to the private components introduced by subclasses of the granting class.
 
-**Reasoning and example:** A local test class needs a legacy seam that cannot yet be reached through the public API. Granting friendship to that focused final test class can be narrower than making production attributes public. The test can then access the granting class's internals without opening them to every ordinary caller.
+**Reasoning and example:** Class A names test class B as a friend. B can inspect A's private total. If a subclass of A adds its own private discount field, friendship with A alone will not let B read that field.
 
-I still inspect who receives the permission. Granting friendship to a broadly implemented interface can give access to its implementing classes, which is much wider than one test class. The inheritance directions matter too: a friend class and a subclass of the class granting friendship are different situations. I do not reduce the rule to friendship is inherited or is never inherited; I check the actual classes involved.
+I prefer testing public behavior. If a legacy test needs internal access, a small FINAL test class limits the scope. Granting friendship to an interface also grants it to the implementing classes.
 
-**Avoid this mistake:** Do not summarize friendship as simply inherited or not inherited; the direction and which class is subclassed matter.
+**Avoid this mistake:** Friendship also grants access to READ-ONLY attributes for writing and can bypass creation visibility. Keep the grant narrow.
 
 **Read and verify this answer:**
 
@@ -193,13 +193,13 @@ Invalid dependencies are rejected before use. In the successful test, the input 
 
 **Level:** Senior
 
-**Short answer:** Clearing one reference only clears that variable. If another reference still points to the object, the object remains reachable. Memory cleanup is also different from closing a connection or releasing a business lock. For resources that must be released promptly, I define an explicit owner and close or release operation. I run it on the required success and error paths.
+**Short answer:** No. CLEAR resets one reference variable. The second reference still reaches the same object. I specify who owns the resource and when that owner must close it, including on failure. Garbage collection cannot guarantee timely release of a connection or lock.
 
-**Reasoning and example:** A coordinator and a cache both refer to one session object. Clearing the coordinator reference leaves the cache reference usable, so it cannot guarantee that the session resource was closed. Even when an object later becomes unreachable, relying on garbage collection is not a precise business-resource release plan.
+**Reasoning and example:** A coordinator and a cache refer to one session object. Clearing the coordinator's reference leaves the cached reference usable. If the coordinator owns the connection, it must explicitly close it and define what later calls through the cache should do.
 
-If the coordinator owns the resource, an explicit close operation may be appropriate. Other holders then need a defined response if they try to use it after closure. If the coordinator merely borrowed it, closing it may break the real owner. I test both ownership and failure paths instead of assuming CLEAR on a reference provides object destruction or lock release.
+If the coordinator merely borrowed the connection, closing it can break the owner's next call. I test repeated close attempts, access after closure and cleanup after errors.
 
-**Avoid this mistake:** Reference clearing is not an object-level close operation and must not be used as a lock-release guarantee.
+**Avoid this mistake:** Clearing a reference does not call close. Release locks explicitly when the resource contract requires it.
 
 **Interviewer follow-ups:**
 
@@ -235,11 +235,11 @@ Two structure values own independent string values but lead to the same pricing 
 
 **Level:** Senior
 
-**Short answer:** I would require the repository when creating the service and reject an invalid reference immediately. That avoids an object that looks usable but fails later because setup was forgotten. Constructor injection makes required helpers visible. A factory can coordinate more complex creation. I still check the reference explicitly; declaring a constructor parameter does not guarantee the caller passed a bound object.
+**Short answer:** I require the repository in the constructor and check IS BOUND before accepting it. Even a mandatory reference parameter can be initial. If creation involves several dependencies or alternatives, a factory can validate and assemble them before returning the service.
 
-**Reasoning and example:** An approval service currently has a public empty constructor and a later set_repository call. One caller forgets that setter, and approve fails far away from the mistake. Requiring the repository and policy during creation makes the missing setup visible at the point where the object is built.
+**Reasoning and example:** A caller creates an approval service but forgets set_repository. The mistake surfaces much later in approve. With constructor injection, the missing or invalid dependency fails at creation and the caller knows which setup step to fix.
 
-I validate the required references and return a meaningful construction failure where appropriate. I do not need to perform every remote call in the constructor. If opening an external session is a separate step, I define that lifecycle clearly and test calls before and after opening. The goal is a predictable usable state, not heavy hidden initialization that surprises callers.
+A connection may need a separate open operation. I document and test that lifecycle instead of hiding a slow remote call in object creation.
 
 **Avoid this mistake:** Constructor injection does not validate an initial reference automatically, and heavy I/O is not required for good initialization.
 
@@ -277,13 +277,13 @@ Invalid dependencies are rejected before use. In the successful test, the input 
 
 **Level:** Senior
 
-**Short answer:** NEW creates a new instance, but it does not reset CLASS-DATA. That class-level state can be shared by instances in the same internal session and can remain after a test finishes. I remove unnecessary shared mutable state or provide a controlled reset. If a cache is required, I define its keys and refresh rules. It is not automatically synchronized across servers.
+**Short answer:** NEW creates a fresh instance while CLASS-DATA remains shared within the internal session. A previous test can leave cached values behind. I prefer an instance dependency per test or reset unavoidable shared state explicitly, then test in different orders.
 
-**Reasoning and example:** The first test loads a policy into a static cache. The second prepares different policy data and creates a new service, but the service still reads the old class-level cache. The second test fails only when run after the first, which is a sign that test state is leaking.
+**Reasoning and example:** The first test caches an approval limit of 100. The second supplies a limit of 200 and creates a new service. If that service still reads the cached 100, a request for 150 follows the wrong path.
 
-An injected provider created for each test can remove that unwanted sharing. If production genuinely needs caching, I test cache invalidation and all relevant context in the key, such as the intended user or organizational scope. A reset can help isolate legacy tests, but it does not fix an incorrect production cache lifetime. Changing test order only hides the problem.
+I can inject a new limit provider for each test. If the application needs a cache, I check its lifetime, refresh rules and keys, including relevant user and organizational context. Resetting the test cache alone cannot fix incorrect production behavior.
 
-**Avoid this mistake:** CLASS-DATA is not per instance, but it is also not a globally synchronized cache across application servers.
+**Avoid this mistake:** CLASS-DATA is shared by instances within an internal session. It provides no automatic synchronization across application servers.
 
 **Interviewer follow-ups:**
 
@@ -319,13 +319,13 @@ Empty row slots and the initial allocation are deliberately drawn separately. A 
 
 **Level:** Senior
 
-**Short answer:** Usually no. Returning an empty result can make a technical failure look like a valid not-found result. I catch the failure where I can recover or turn it into a meaningful service error. If I wrap the exception, I keep PREVIOUS so the original cause remains available. Missing data, a rejected business request and an unavailable dependency should remain distinguishable.
+**Short answer:** Usually no. An empty result can hide a failed read as missing data. I catch the specific exception where I can recover or translate it into a meaningful service error. When wrapping it, I preserve the original cause in PREVIOUS.
 
-**Reasoning and example:** A pricing repository cannot be reached. If the service catches CX_ROOT and returns an empty price, the caller might assume no price exists and apply a default such as zero. A network problem has now become an apparently valid business result, which is more dangerous than a clear error.
+**Reasoning and example:** A pricing service cannot reach its repository. If it returns an empty price, checkout may assume the item costs zero. I distinguish an unavailable source, a confirmed missing price and a business rejection, then test all three outcomes.
 
-I define separate handling for a confirmed missing price and a failed attempt to read the price. The service can expose a useful unavailable message while preserving the low-level cause for diagnosis. Tests simulate both cases and verify that neither accidentally produces a successful free item. A broad catch can be appropriate at a final error-handling point, but not as permission to invent success data.
+A top-level handler may catch CX_ROOT to log a failure and return safe feedback. I keep technical diagnostics available for support without exposing sensitive details to the user.
 
-**Avoid this mistake:** Broad catch-and-default handling is not resilience when it changes an unknown outcome into valid-looking data.
+**Avoid this mistake:** A fallback value is safe only when the business contract explicitly allows it for that failure.
 
 **Interviewer follow-ups:**
 
@@ -361,13 +361,13 @@ The table names three exit paths that require separate reasoning. The exception 
 
 **Level:** Senior
 
-**Short answer:** No. Private storage is not protected if a getter returns a reference that lets callers change the same data directly. I decide whether the getter returns an independent value, read access or intentionally shared state. Business changes should normally go through methods that check the rules. Returning a table value removes that table alias, but object references inside its rows can still be shared.
+**Short answer:** No. A writable reference lets callers bypass the object's validation. I return a value copy or expose narrow read operations, and keep changes behind checked methods. If a copied table contains object references, the referenced objects may still be shared.
 
-**Reasoning and example:** A cart add_item method rejects negative quantities. Its get_items method returns a writable reference to the real internal item table. A caller uses that reference to insert a negative quantity, bypassing add_item completely. The attribute is private, but the cart can still enter a state its own rules forbid.
+**Reasoning and example:** A cart's add_item method rejects a negative quantity. If get_items returns a writable reference to the real table, a caller can insert a negative quantity directly. The cart now contains an item it would have rejected through its public method.
 
-Returning a suitable value copy can prevent direct changes to that table. I still inspect row components: a copied object reference points to the same object, so it may expose another way to change internal state. Alternatively, I offer the specific read operations callers need. Tests should try the exposed access paths, not only check that the attribute declaration says PRIVATE.
+I test whether the caller can change both the returned rows and any objects reachable through them. A promised snapshot must remain stable when the original cart changes.
 
-**Avoid this mistake:** A copied reference is not a copied referent; changing the static view alone does not create immutable state.
+**Avoid this mistake:** Copying or upcasting a reference leaves both references pointing to the same object. Another caller may still be able to change it.
 
 **Interviewer follow-ups:**
 
@@ -403,13 +403,13 @@ Two structure values own independent string values but lead to the same pricing 
 
 **Level:** Senior
 
-**Short answer:** I would consider a separate interface for the optional capability. Providers that really support it can implement it, while existing callers keep using the original interface. Adding a method affects implementers even if old callers never use it. If the main interface must change, I plan the meaning and rollout. Returning fake success is not a valid way to pretend support.
+**Short answer:** I give the new capability its own small interface. Only providers that support it implement it. If the original interface must evolve, I check every implementation and define what happens when support is missing. Silent success can hide an unsupported operation.
 
-**Reasoning and example:** A price-provider interface is widely used, and a new caller needs simulation. One external provider cannot simulate. Adding simulate to every provider and having that one return an empty successful result hides the limitation and can mislead the caller.
+**Reasoning and example:** A caller needs a price simulation. One external provider can only return real quotes. A separate simulation interface lets setup code select a capable provider or report that simulation is unavailable. Existing quote requests continue to work.
 
-A separate simulation capability lets setup code choose a suitable provider or report that the capability is unavailable. Ordinary pricing callers need not change. I test supported and unsupported selection as well as the simulation itself. A no-op implementation is acceptable only if doing nothing truly meets the documented rule. Interface evolution requires checking both sides: existing callers and every class that must implement the new operation.
+On releases supporting optional interface methods, DEFAULT FAIL raises CX_SY_DYN_CALL_ILLEGAL_METHOD if no implementation exists. DEFAULT IGNORE behaves like an empty implementation. I use it only if doing nothing genuinely satisfies the contract.
 
-**Avoid this mistake:** Adding a method is not automatically harmless merely because existing callers do not invoke it.
+**Avoid this mistake:** An interface change affects both the callers and the classes that implement it. Test both sides before rollout.
 
 **Interviewer follow-ups:**
 
@@ -426,6 +426,7 @@ A separate simulation capability lets setup code choose a suitable provider or r
 
 **Read and verify this answer:**
 
+- [SAP: Optional interface methods](https://help.sap.com/docs/abap-cloud/abap-keywords/methods-default?version=latest) - Compare DEFAULT IGNORE and DEFAULT FAIL when a class omits the implementation.
 - [SAP: Interfaces in ABAP Objects](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md#interfaces) - Interface components and implementation syntax underpin capability evolution.
 
 <details>
@@ -445,13 +446,13 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Level:** Senior
 
-**Short answer:** It mainly proves that the mock returns the value configured by the test. It does not prove the real total calculation. To test calculation, I keep calculate_total real and replace outside inputs such as a price source. A different test may mock the calculator when it is testing checkout coordination. The important question is which real behavior the test claims to verify.
+**Short answer:** It mainly verifies the mock setup. To test the total, I run calculate_total with controlled prices and compare the result with an independently calculated expectation. A calculator double makes sense in a separate test of how checkout reacts to that result.
 
-**Reasoning and example:** For a discount rule, the test supplies known prices and calls the real calculation with quantities below, at and above the threshold. It asserts totals derived from the business rule. If the calculation method itself is mocked to return 90 and the test checks 90, a broken implementation could still pass unchanged.
+**Reasoning and example:** A 10% discount applies from 100. With a price of 100, the real calculation must produce 90. A mock configured to return 90 would keep passing even if the discount rule broke. I also test values just below and above the threshold.
 
-A checkout test has another purpose: it may verify that a total is requested before posting or that a calculation error prevents posting. There, a calculator double can be appropriate. I name the subject and expected behavior clearly so reviewers can tell these cases apart. High coverage or many mocks alone cannot establish useful test evidence.
+In a checkout test, I can make the calculator fail and verify that posting stops. This checks how checkout handles the failure. The calculation itself has its own tests.
 
-**Avoid this mistake:** The same component can be a real subject in one test and a doubled dependency in another; coverage alone does not settle test quality.
+**Avoid this mistake:** A calculator can be the subject of one test and a double in another. Specify which behavior each test must verify.
 
 **Interviewer follow-ups:**
 
@@ -464,7 +465,7 @@ A checkout test has another purpose: it may verify that a total is requested bef
 - Replaces dependencies rather than the tested rule
 - Derives expected results independently from the implementation
 
-**Verification evidence:** A deliberately changed business rule makes its calculation test fail, while orchestration tests remain separately meaningful.
+**Verification evidence:** Deliberately change the discount rule. Its calculation test should fail even if the checkout tests still pass.
 
 **Read and verify this answer:**
 

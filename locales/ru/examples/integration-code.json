@@ -1,14 +1,14 @@
 [
   {
     "id": "http-request-response",
-    "title": "Прочитать запрос сверху вниз",
+    "title": "Запрос на создание заказа и ответ сервера",
     "questions": [
       "HTTP-01",
       "HTTP-02",
       "HTTP-05",
       "HTTP-06"
     ],
-    "intro": "Первая строка говорит, что сделать. Заголовки описывают сообщение, тело содержит данные.",
+    "intro": "Посмотрите на метод, заголовки и тело запроса, затем найдите подтверждение создания.",
     "language": "HTTP",
     "context": "Учебный обмен по HTTPS с вымышленным адресом /orders. Заголовки аутентификации опущены для читаемости. Длина — число байтов ASCII в теле без завершающего перевода строки.",
     "code": "POST /orders HTTP/1.1\nHost: api.example.com\nAccept: application/json\nContent-Type: application/json\nContent-Length: 32\n\n{\"customer\":\"C100\",\"quantity\":2}\n\nHTTP/1.1 201 Created\nLocation: /orders/4711\nContent-Type: application/json\nContent-Length: 29\n\n{\"id\":\"4711\",\"status\":\"Open\"}",
@@ -20,8 +20,8 @@
           4,
           7
         ],
-        "label": "Отправить заказ",
-        "explanation": "POST просит создать заказ. Content-Type описывает JSON body; Accept запрашивает JSON-ответ."
+        "label": "Отправка заказа",
+        "explanation": "POST передаёт заказ. Content-Type указывает формат тела, а Accept сообщает, что клиент ожидает ответ в JSON."
       },
       {
         "lines": [
@@ -29,16 +29,16 @@
           10,
           14
         ],
-        "label": "Прочитать результат",
-        "explanation": "201 сообщает о созданном ресурсе. Location указывает на него, body возвращает ID.",
+        "label": "Результат создания",
+        "explanation": "Код 201 подтверждает создание. В Location указан адрес ресурса, а в теле ответа — его номер.",
         "questions": [
           "HTTP-05",
           "HTTP-06"
         ]
       }
     ],
-    "outcome": "Клиент получает заказ 4711. Ответ 202 означал бы приём в обработку: окончательный результат ещё нужно получить.",
-    "caveat": "HTTP сам по себе не делает API сервисом OData. Адреса, содержимое сообщений и правила ошибок определяет конкретный API.",
+    "outcome": "Клиент получил заказ 4711. Код 202 означал бы, что запрос лишь принят в обработку и итог ещё нужно проверить.",
+    "caveat": "Для OData нужны определённые соглашения об адресах, данных и операциях. Пример показывает обычный обмен по HTTP.",
     "references": [
       {
         "title": "IETF: семантика HTTP",
@@ -48,15 +48,15 @@
   },
   {
     "id": "http-idempotent-put",
-    "title": "Повторять замену, а не увеличение",
+    "title": "Повторный PUT с тем же количеством",
     "questions": [
       "HTTP-03",
       "HTTP-04",
       "HTTP-12"
     ],
-    "intro": "Повтор одного желаемого состояния не должен добавлять ещё две позиции.",
+    "intro": "Два одинаковых запроса устанавливают одно и то же значение.",
     "language": "HTTP",
-    "context": "Вымышленный REST API: PUT полностью заменяет ресурс количества. Показаны два независимых одинаковых запроса.",
+    "context": "В этом примере PUT полностью заменяет ресурс, который хранит количество.",
     "code": "PUT /orders/4711/quantity HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nContent-Length: 11\n\n{\"value\":2}\n\nPUT /orders/4711/quantity HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nContent-Length: 11\n\n{\"value\":2}",
     "highlights": [
       {
@@ -64,24 +64,24 @@
           1,
           6
         ],
-        "label": "Установить нужное значение",
-        "explanation": "Запрос говорит «quantity равно 2», а не «увеличить quantity на 2»."
+        "label": "Первый запрос",
+        "explanation": "Тело запроса задаёт количество 2. Серверу не нужно прибавлять 2 к прежнему значению."
       },
       {
         "lines": [
           8,
           13
         ],
-        "label": "Повторить тот же запрос",
-        "explanation": "После одного или двух принятых запросов нужное quantity всё ещё равно 2.",
+        "label": "Повтор",
+        "explanation": "Если оба запроса приняты и между ними никто не менял данные, итоговое количество равно 2.",
         "questions": [
           "HTTP-04",
           "HTTP-12"
         ]
       }
     ],
-    "outcome": "Операция идемпотентна, даже если первый ответ 201, а второй 200 или 204.",
-    "caveat": "Повторный запрос может конфликтовать с другим пользователем. При необходимости примените правила API для конкурентных изменений. POST и PATCH не становятся автоматически безопасными для повтора.",
+    "outcome": "Эффект одинаков, хотя коды ответа могут различаться. Первый запрос может вернуть 201, второй — 200 или 204.",
+    "caveat": "Учитывайте изменения других пользователей между запросами. Для повтора POST или PATCH проверьте гарантии конкретной операции.",
     "references": [
       {
         "title": "IETF: идемпотентные methods",
@@ -91,33 +91,33 @@
   },
   {
     "id": "odata-etag-conflict",
-    "title": "Увидеть отказ устаревшей версии",
+    "title": "Конфликт версий при сохранении",
     "questions": [
       "ODATA-06",
       "OPS-05"
     ],
-    "intro": "Идентификатор версии позволяет серверу обнаружить чужое изменение заказа.",
+    "intro": "ETag помогает обнаружить, что с момента чтения заказ изменился.",
     "language": "HTTP",
-    "context": "Пример OData V4. Другой пользователь уже изменил заказ 4711 с v1 на v2. Показанный клиент всё ещё передаёт v1.",
+    "context": "Другой пользователь сохранил заказ 4711 и получил версию v2. В показанном запросе клиент ещё работает с v1.",
     "code": "PATCH /Orders(4711) HTTP/1.1\nHost: api.example.com\nIf-Match: W/\"v1\"\nContent-Type: application/json\nContent-Length: 28\n\n{\"Note\":\"Deliver on Friday\"}\n\nHTTP/1.1 412 Precondition Failed\nContent-Length: 0",
     "highlights": [
       {
         "lines": [
           3
         ],
-        "label": "Передать прочитанную версию",
-        "explanation": "If-Match содержит прежний ETag, возвращённый этим OData service."
+        "label": "Сравнение версий",
+        "explanation": "В If-Match передан прежний ETag, полученный при чтении заказа из сервиса OData."
       },
       {
         "lines": [
           9
         ],
-        "label": "Отклонить старый update",
-        "explanation": "Сервис обнаруживает несовпадение. Нельзя перезаписать новый заказ этим старым запросом."
+        "label": "Отказ в записи",
+        "explanation": "Версии различаются. Сервис возвращает 412 и сохраняет изменения другого пользователя."
       }
     ],
-    "outcome": "Клиент перечитывает заказ и помогает пользователю согласовать изменения до повторной отправки.",
-    "caveat": "Показанный слабый ETag соответствует правилам OData. Обычный HTTP If-Match использует сильное сравнение. Нельзя подставлять * только ради обхода конфликта.",
+    "outcome": "Перед повтором клиенту нужно перечитать заказ и дать пользователю возможность согласовать изменения.",
+    "caveat": "Слабый ETag в примере относится к правилам OData. В обычном HTTP для If-Match используют сильное сравнение. Звёздочка уберёт проверку конкретной версии.",
     "references": [
       {
         "title": "OASIS: conditional requests OData",
@@ -131,13 +131,13 @@
   },
   {
     "id": "json-types-and-presence",
-    "title": "Различать код, число и null",
+    "title": "Значения и отсутствие поля в JSON",
     "questions": [
       "HTTP-07"
     ],
-    "intro": "На экране значения могут выглядеть похоже, но несут разную информацию.",
+    "intro": "Ноль, false, null и пропущенное свойство могут означать разные вещи.",
     "language": "JSON",
-    "context": "Учебный JSON вымышленного API заказов. По его контракту null очищает note, а отсутствие note сохраняет прежнее значение.",
+    "context": "В этом API null очищает примечание note. Если поле пропущено, прежний текст сохраняется.",
     "code": "{\n  \"customerId\": \"0000123\",\n  \"quantity\": 0,\n  \"approved\": false,\n  \"note\": null,\n  \"amount\": \"12.30\",\n  \"currency\": \"EUR\"\n}",
     "highlights": [
       {
@@ -146,27 +146,27 @@
           3,
           4
         ],
-        "label": "Сохранить типы",
-        "explanation": "Customer ID — текст с ведущими нулями. Zero — число, false — boolean; ни одно не означает отсутствие."
+        "label": "Типы значений",
+        "explanation": "customerId — строка с ведущими нулями. В quantity передан числовой ноль, в approved — логическое значение false. Оба свойства присутствуют."
       },
       {
         "lines": [
           5
         ],
-        "label": "Сохранить наличие поля",
-        "explanation": "Сообщение явно содержит note: null. Mapper без presence не отличит очистку note от сохранения прежнего значения."
+        "label": "Присутствие поля",
+        "explanation": "В запросе note явно задано как null. Если не учитывать наличие поля, нельзя отличить очистку примечания от сохранения прежнего значения."
       },
       {
         "lines": [
           6,
           7
         ],
-        "label": "Следовать контракту суммы",
-        "explanation": "Этот API использует decimal text и currency. Преобразуйте с объявленной точностью, а не через случайный binary floating point."
+        "label": "Точность суммы",
+        "explanation": "Сумма «12.30» передана строкой, валюта EUR указана отдельно. Преобразуйте сумму с согласованной десятичной точностью."
       }
     ],
     "outcome": "Преобразование в ABAP должно сохранить и значение нужного типа, и факт передачи поля.",
-    "caveat": "JSON сам не определяет правила изменения данных или специальный тип денежных сумм. Очистка поля, сохранение старого значения и формат суммы здесь заданы контрактом конкретного API.",
+    "caveat": "Смысл null и способ передачи суммы задаёт этот API. В другом контракте правила могут отличаться.",
     "references": [
       {
         "title": "IETF: формат обмена JSON",
@@ -176,13 +176,13 @@
   },
   {
     "id": "xml-namespace-and-escaping",
-    "title": "Прочитать имена, атрибуты и экранированный текст",
+    "title": "Пространство имён и текст в XML",
     "questions": [
       "HTTP-08"
     ],
-    "intro": "Пространство имён определяет принадлежность элемента. Префикс — только короткое обозначение.",
+    "intro": "Префикс помогает найти пространство имён. Экранирование отделяет текст от разметки.",
     "language": "XML",
-    "context": "Синтаксически корректный вымышленный XML-документ заказа. Это объяснение формата XML, а не схема интерфейса SAP.",
+    "context": "Учебный документ с заказом. В нём показаны правила XML без привязки к конкретному интерфейсу SAP.",
     "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ord:Order xmlns:ord=\"urn:example:orders:v1\"\n           id=\"4711\">\n  <ord:Customer>0000123</ord:Customer>\n  <ord:Note>A &amp; B &lt;priority&gt;</ord:Note>\n  <ord:Amount currency=\"EUR\">12.30</ord:Amount>\n</ord:Order>",
     "highlights": [
       {
@@ -190,19 +190,19 @@
           2,
           4
         ],
-        "label": "Определить namespace",
-        "explanation": "ord:Customer относится к urn:example:orders:v1. Замена prefix ord не меняет смысл, если URI прежний."
+        "label": "Имя элемента",
+        "explanation": "У ord:Customer пространство имён urn:example:orders:v1. При смене префикса и сохранении URI полное имя останется прежним."
       },
       {
         "lines": [
           5,
           6
         ],
-        "label": "Прочитать текст и attributes",
-        "explanation": "Note означает A & B <priority>. Currency — attribute Amount, а не часть его числового текста."
+        "label": "Текст и атрибуты",
+        "explanation": "В Note записано A & B <priority>. Валюта задана атрибутом currency элемента Amount, отдельно от суммы."
       }
     ],
-    "outcome": "Парсер с поддержкой пространств имён читает customer, note и amount, не путая текст с разметкой.",
+    "outcome": "Парсер читает поля Customer, Note и Amount и восстанавливает специальные символы в тексте.",
     "caveat": "Правильный синтаксис XML ещё не доказывает соответствие бизнес-схеме. Настройте безопасный разбор и отдельно проверяйте обязательные поля.",
     "references": [
       {
@@ -213,13 +213,13 @@
   },
   {
     "id": "abap-xml-roundtrip",
-    "title": "Преобразовать значение ABAP в XML и прочитать обратно",
+    "title": "Из ABAP в XML и обратно",
     "questions": [
       "HTTP-09"
     ],
-    "intro": "Используйте сериализацию XML вместо склейки строк и ручного экранирования.",
+    "intro": "Сравните строку до и после преобразования.",
     "language": "ABAP",
-    "context": "Фрагмент ABAP-метода со встроенной identity transformation. Значения учебные, собственные объекты не нужны. Проверьте поддержку в целевой версии языка.",
+    "context": "Фрагмент метода ABAP использует стандартное преобразование ID. Уточните поддержку в целевой версии языка.",
     "code": "CONSTANTS co_note TYPE string VALUE `A & B`.\nDATA note TYPE string VALUE co_note.\nDATA xml TYPE xstring.\nDATA restored_note TYPE string.\n\nCALL TRANSFORMATION id\n  SOURCE note = note\n  RESULT XML xml.\n\nCALL TRANSFORMATION id\n  SOURCE XML xml\n  RESULT note = restored_note.",
     "highlights": [
       {
@@ -228,8 +228,8 @@
           7,
           8
         ],
-        "label": "Сериализовать значение",
-        "explanation": "Transformation пишет SAP canonical asXML и правильно экранирует амперсанд."
+        "label": "Запись XML",
+        "explanation": "Преобразование создаёт документ asXML и экранирует амперсанд."
       },
       {
         "lines": [
@@ -237,12 +237,12 @@
           11,
           12
         ],
-        "label": "Прочитать формат обратно",
-        "explanation": "Та же root binding note восстанавливает исходный текст в restored_note."
+        "label": "Обратное чтение",
+        "explanation": "Корневое имя note связывает данные с переменной restored_note."
       }
     ],
-    "outcome": "restored_note содержит A & B. XML — представление для передачи; note не изменяется.",
-    "caveat": "Identity transformation создаёт asXML, а не произвольную схему партнёра. Для формата партнёра нужна соответствующая трансформация и обработка CX_TRANSFORMATION_ERROR вызывающим кодом. Пример не запускался в SAP.",
+    "outcome": "В restored_note окажется исходная строка A & B.",
+    "caveat": "Для другой схемы XML настройте отдельное преобразование. В вызывающем коде обработайте CX_TRANSFORMATION_ERROR. Пример не выполнялся в SAP.",
     "references": [
       {
         "title": "SAP: CALL TRANSFORMATION",
@@ -252,32 +252,32 @@
   },
   {
     "id": "odata-query-options",
-    "title": "Запросить два поля и небольшую страницу",
+    "title": "Один список с подсчётом строк и без него",
     "questions": [
       "ODATA-03",
       "OPS-07"
     ],
-    "intro": "URL сообщает сервису, какие строки и поля нужны списку.",
+    "intro": "Сравните два запроса и найдите дополнительную работу для сервера.",
     "language": "HTTP",
-    "context": "Вымышленный набор сущностей OData V4 Orders с числовым ключом ID. Запросы независимы; второй дополнительно запрашивает общее количество.",
+    "context": "Учебный сервис OData V4 с набором Orders. Ключ ID числовой. Второй запрос дополнительно запрашивает общее число строк.",
     "code": "GET /Orders?$select=ID,Total&$top=20 HTTP/1.1\nHost: api.example.com\nAccept: application/json\n\nGET /Orders?$select=ID,Total&$top=20&$count=true HTTP/1.1\nHost: api.example.com\nAccept: application/json",
     "highlights": [
       {
         "lines": [
           1
         ],
-        "label": "Ограничить payload списка",
-        "explanation": "$select запрашивает ID и Total. $top — максимум 20 строк, а не все заказы."
+        "label": "Поля и размер страницы",
+        "explanation": "$select оставляет ID и Total, а $top ограничивает число возвращаемых заказов двадцатью."
       },
       {
         "lines": [
           5
         ],
-        "label": "Заметить дополнительную работу",
-        "explanation": "Второй запрос сохраняет поля и лимит, добавляя count совпадений. Измерение этой работы может объяснить медленный список."
+        "label": "Подсчёт строк",
+        "explanation": "Поля и размер страницы те же, но теперь $count=true запрашивает общее число совпадений."
       }
     ],
-    "outcome": "Сравните размер ответа и время сервера с подсчётом количества и без него, прежде чем искать проблему в сети или Fiori.",
+    "outcome": "Сравните время обработки и объём ответа для двух запросов. Это покажет, влияет ли подсчёт на задержку.",
     "caveat": "В коротком примере нет фильтра и сортировки. Для настоящей постраничной выдачи нужен однозначный порядок и поддержка параметров сервисом. Сам $top не гарантирует дешёвый запрос к БД.",
     "references": [
       {
@@ -288,33 +288,33 @@
   },
   {
     "id": "odata-filter-order",
-    "title": "Отфильтровать статус и задать однозначный порядок",
+    "title": "Фильтрация и сортировка в OData",
     "questions": [
       "ODATA-03",
       "ODATA-04"
     ],
-    "intro": "Фильтр выбирает записи, а сортировка задаёт их порядок.",
+    "intro": "Первый запрос отбирает строки. Второй иллюстрирует отдельный запрос страницы.",
     "language": "HTTP",
-    "context": "Вымышленная модель OData V4 Orders. Status — текст, ID — уникальный числовой ключ. Пробелы закодированы в URI.",
+    "context": "В наборе Orders поле Status текстовое, а ID — уникальный числовой ключ. Пробелы в адресе закодированы.",
     "code": "GET /Orders?$filter=Status%20eq%20%27Open%27 HTTP/1.1\nHost: api.example.com\nAccept: application/json\n\nGET /Orders?$orderby=ID&$skip=20&$top=20 HTTP/1.1\nHost: api.example.com\nAccept: application/json",
     "highlights": [
       {
         "lines": [
           1
         ],
-        "label": "Выбрать совпадения",
-        "explanation": "Декодированный filter — Status eq 'Open'. Клиент запрашивает открытые заказы."
+        "label": "Отбор по статусу",
+        "explanation": "После декодирования получаем Status eq 'Open'. Сервис вернёт открытые заказы."
       },
       {
         "lines": [
           5
         ],
-        "label": "Запросить следующую offset page",
-        "explanation": "Второй отдельный запрос сортирует все заказы по ID, пропускает 20 и запрашивает следующие 20."
+        "label": "Смещение страницы",
+        "explanation": "Второй запрос сортирует все заказы по ID, пропускает первые 20 и запрашивает следующие 20."
       }
     ],
-    "outcome": "Можно объяснить, какая часть меняет набор результатов, а какая — возвращаемую страницу.",
-    "caveat": "Примеры намеренно разделяют параметры. Для страницы отфильтрованного списка объедините их. При изменении данных страницы с offset могут сдвигаться. Если сервер вернул nextLink, следуйте этой ссылке.",
+    "outcome": "Для второй страницы открытых заказов объедините фильтр с сортировкой и параметрами страницы.",
+    "caveat": "При изменении данных границы страниц со смещением могут сдвинуться. Если сервер вернул nextLink, используйте его.",
     "references": [
       {
         "title": "OASIS: query options OData",
@@ -324,11 +324,11 @@
   },
   {
     "id": "odata-server-paging",
-    "title": "Следовать nextLink, а не угадывать URL",
+    "title": "Следующая страница по ссылке nextLink",
     "questions": [
       "ODATA-04"
     ],
-    "intro": "Страница может быть меньше полного результата. Сервер может точно указать продолжение.",
+    "intro": "Сервер указывает, как получить продолжение списка.",
     "language": "JSON",
     "context": "Учебный JSON-ответ OData V4 на запрос общего количества. Совпали три заказа, сервер вернул первые два.",
     "code": "{\n  \"@odata.context\": \"$metadata#Orders\",\n  \"@odata.count\": 3,\n  \"value\": [\n    {\"ID\": 4711},\n    {\"ID\": 4712}\n  ],\n  \"@odata.nextLink\": \"Orders?$skiptoken=abc123\"\n}",
@@ -340,22 +340,22 @@
           5,
           6
         ],
-        "label": "Отделить total от размера страницы",
-        "explanation": "Total равен 3, но value содержит только 2 заказа."
+        "label": "Количество и размер страницы",
+        "explanation": "Всего найдено три заказа. Массив value содержит только два."
       },
       {
         "lines": [
           8
         ],
-        "label": "Перейти по выданной ссылке",
-        "explanation": "Разрешите относительную ссылку от service URL и следуйте ей. Skip token считайте непрозрачным.",
+        "label": "Следующий запрос",
+        "explanation": "Разрешите относительный адрес с учётом базового URL сервиса. Используйте значение $skiptoken без изменений.",
         "questions": [
           "ODATA-04"
         ]
       }
     ],
     "outcome": "Клиент получает оставшийся заказ, не пытаясь самостоятельно вычислить токен следующей страницы.",
-    "caveat": "В OData V2 правила количества и следующей ссылки отличаются. NextLink не гарантирует неизменный снимок данных при работе других пользователей.",
+    "caveat": "У OData V2 свои поля для количества и продолжения. Ссылка не гарантирует, что данные останутся неизменными между запросами.",
     "references": [
       {
         "title": "OASIS: server-driven paging OData",
@@ -368,13 +368,13 @@
   },
   {
     "id": "odata-json-batch-group",
-    "title": "Объединить две записи в atomicity group",
+    "title": "Две операции в одной группе изменений",
     "questions": [
       "ODATA-07"
     ],
-    "intro": "Один контейнер batch не обязательно является одной группой «всё или ничего».",
+    "intro": "Узнайте, что связывает две записи в одну атомарную группу.",
     "language": "JSON",
-    "context": "Тело OData 4.01 JSON batch для вымышленных Orders. Используйте его с $batch только при явной поддержке JSON batch этой версией сервиса SAP.",
+    "context": "Учебное тело JSON-запроса $batch в OData 4.01. Проверьте поддержку такого формата в целевом сервисе SAP.",
     "code": "{\n  \"requests\": [\n    {\n      \"id\": \"1\", \"atomicityGroup\": \"g1\",\n      \"method\": \"PATCH\", \"url\": \"Orders(4711)\",\n      \"headers\": {\"content-type\": \"application/json\"},\n      \"body\": {\"Note\": \"First\"}\n    },\n    {\n      \"id\": \"2\", \"atomicityGroup\": \"g1\",\n      \"method\": \"PATCH\", \"url\": \"Orders(4712)\",\n      \"headers\": {\"content-type\": \"application/json\"},\n      \"body\": {\"Note\": \"Second\"}\n    }\n  ]\n}",
     "highlights": [
       {
@@ -382,20 +382,20 @@
           4,
           10
         ],
-        "label": "Задать общую группу",
-        "explanation": "Обе записи входят в g1. При ошибке одной группа не должна оставить другую committed."
+        "label": "Общая группа",
+        "explanation": "У обоих запросов atomicityGroup равно g1. При ошибке одного запроса изменения второго тоже не должны сохраниться."
       },
       {
         "lines": [
           5,
           11
         ],
-        "label": "Отделить envelope от транзакции",
-        "explanation": "Два URL относятся к разным заказам. Другие запросы batch не обязаны разделять эту transaction boundary."
+        "label": "Границы операции",
+        "explanation": "Пути указывают на разные заказы. Другие операции того же пакета могут образовывать отдельные группы."
       }
     ],
-    "outcome": "Проверяйте каждый внутренний ответ и результат группы, а не только внешний HTTP-статус.",
-    "caveat": "Это не универсальный формат запросов RAP. Многие сервисы SAP используют multipart batch с changesets. Аутентификацию, CSRF и нужные заголовки If-Match добавляйте по контракту сервиса.",
+    "outcome": "Сверьте ответы отдельных операций и общий результат группы.",
+    "caveat": "В SAP также применяется формат multipart с группами changeset. Аутентификацию, CSRF и заголовки If-Match определяет контракт сервиса.",
     "references": [
       {
         "title": "OASIS: JSON batch requests",
@@ -405,14 +405,14 @@
   },
   {
     "id": "odata-metadata-fields",
-    "title": "Прочитать модель данных по метаданным",
+    "title": "Структура сущности в метаданных",
     "questions": [
       "ODATA-02",
       "ODATA-12"
     ],
-    "intro": "Метаданные сообщают клиенту ключ и типы полей до чтения заказа.",
+    "intro": "По метаданным можно узнать ключ, типы и длину полей до чтения заказа.",
     "language": "XML",
-    "context": "Корректный XML-фрагмент CSDL Schema из вымышленного OData V4 $metadata. Внешний документ edmx и EntityContainer опущены.",
+    "context": "Фрагмент схемы CSDL из $metadata учебного сервиса OData V4. Внешняя часть документа и EntityContainer опущены.",
     "code": "<Schema Namespace=\"Demo\"\n xmlns=\"http://docs.oasis-open.org/odata/ns/edm\">\n  <EntityType Name=\"Order\">\n    <Key><PropertyRef Name=\"ID\"/></Key>\n    <Property Name=\"ID\" Type=\"Edm.Int32\"\n              Nullable=\"false\"/>\n    <Property Name=\"Note\" Type=\"Edm.String\"\n              MaxLength=\"80\"/>\n  </EntityType>\n</Schema>",
     "highlights": [
       {
@@ -421,20 +421,20 @@
           5,
           6
         ],
-        "label": "Найти identity",
-        "explanation": "ID является key, имеет integer type и не допускает null."
+        "label": "Ключ",
+        "explanation": "Ключевое поле ID имеет целочисленный тип Edm.Int32 и не допускает null."
       },
       {
         "lines": [
           7,
           8
         ],
-        "label": "Прочитать контракт поля",
-        "explanation": "Note — текст максимум 80 символов. Клиент может учитывать лимит при вводе."
+        "label": "Ограничение длины",
+        "explanation": "Note содержит до 80 символов. Клиент может ограничить ввод этой длиной."
       }
     ],
     "outcome": "Изменение типа ID или сокращение Note до 20 символов может сломать существующего клиента.",
-    "caveat": "Фрагмент не описывает все полномочия, поведение и возможности. Изучите полные метаданные и аннотации, затем проверьте работу сервиса.",
+    "caveat": "Права на конкретные записи и операции проверьте отдельно по полным метаданным, аннотациям и поведению сервиса.",
     "references": [
       {
         "title": "OASIS: OData CSDL",
@@ -444,33 +444,33 @@
   },
   {
     "id": "odata-function-action",
-    "title": "Function читает данные, action может их менять",
+    "title": "Расчёт через функцию и отправка через действие",
     "questions": [
       "ODATA-05"
     ],
-    "intro": "Function отвечает на вопрос. Action может менять бизнес-состояние.",
+    "intro": "Функция возвращает расчёт. Действие может изменить заказ.",
     "language": "HTTP",
-    "context": "Два независимых вызова вымышленного OData V4-сервиса. Метаданные объявляют bound function Demo.CalculateTax и action Demo.Submit.",
+    "context": "Два независимых запроса OData V4. В учебной модели функция Demo.CalculateTax и действие Demo.Submit привязаны к заказу.",
     "code": "GET /Orders(4711)/Demo.CalculateTax() HTTP/1.1\nHost: api.example.com\nAccept: application/json\n\nPOST /Orders(4711)/Demo.Submit HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nContent-Length: 2\n\n{}",
     "highlights": [
       {
         "lines": [
           1
         ],
-        "label": "Прочитать расчёт",
-        "explanation": "Function возвращает налоговый расчёт без изменения бизнес-состояния."
+        "label": "Расчёт налога",
+        "explanation": "GET вызывает функцию, которая возвращает сумму налога без изменения заказа."
       },
       {
         "lines": [
           5,
           10
         ],
-        "label": "Запросить изменение состояния",
-        "explanation": "Action просит отправить заказ. Пустой объект означает отсутствие дополнительных параметров у этого учебного action."
+        "label": "Отправка заказа",
+        "explanation": "POST вызывает действие Submit. В учебном примере у него нет дополнительных параметров, поэтому тело содержит пустой объект."
       }
     ],
-    "outcome": "Клиент должен обрабатывать Submit как бизнес-операцию: возможны ошибки данных, отказ в полномочиях и конфликт одновременных изменений.",
-    "caveat": "Это не имена готовых SAP API. Используйте настоящие метаданные сервиса, обязательные заголовки и параметры action. GET не должен скрыто проводить документ.",
+    "outcome": "При вызове Submit обработайте ошибки данных, отсутствие полномочий и конфликт версий.",
+    "caveat": "Сверьте имена операций, заголовки и параметры с метаданными реального сервиса. GET не должен проводить документ.",
     "references": [
       {
         "title": "OASIS: actions и functions",
@@ -480,15 +480,15 @@
   },
   {
     "id": "classic-rfc-call",
-    "title": "Отделить ошибку связи от бизнес-результата",
+    "title": "Ошибка связи и результат RFC",
     "questions": [
       "RFC-01",
       "RFC-03",
       "RFC-12"
     ],
-    "intro": "RFC может завершиться ошибкой до получения бизнес-результата.",
+    "intro": "Сначала проверьте, завершился ли вызов, затем оцените ответы приложения.",
     "language": "ABAP",
-    "context": "Фрагмент classic ABAP method. Custom remote-enabled Z_GET_ORDER принимает IV_ID и возвращает ES_ORDER. destination, order_id и типизированная ls_order уже существуют. В примере у FM нет application exceptions.",
+    "context": "Фрагмент метода классического ABAP. Для удалённого вызова Z_GET_ORDER предусмотрены вход IV_ID и выход ES_ORDER. Переменные destination, order_id и ls_order уже объявлены. Прикладные исключения в этой сигнатуре отсутствуют.",
     "code": "DATA rfc_message TYPE c LENGTH 255.\nCALL FUNCTION 'Z_GET_ORDER'\n  DESTINATION destination\n  EXPORTING iv_id = order_id\n  IMPORTING es_order = ls_order\n  EXCEPTIONS\n    system_failure = 1 MESSAGE rfc_message\n    communication_failure = 2 MESSAGE rfc_message.\nDATA(rfc_result) = sy-subrc.\nIF rfc_result <> 0.\n  RETURN.\nENDIF.",
     "highlights": [
       {
@@ -498,8 +498,8 @@
           4,
           5
         ],
-        "label": "Вызвать remote-enabled function",
-        "explanation": "Destination выбирает соединение. Входные параметры идут функции, выходные возвращаются клиенту."
+        "label": "Вызов модуля",
+        "explanation": "DESTINATION задаёт подключение. Номер заказа передаётся в IV_ID, данные вернутся в ls_order."
       },
       {
         "lines": [
@@ -507,15 +507,15 @@
           8,
           9
         ],
-        "label": "Сразу зафиксировать transport failure",
-        "explanation": "Сохраните sy-subrc до его изменения другой командой. Эту ветку нельзя считать корректным ответом заказа.",
+        "label": "Проверка результата связи",
+        "explanation": "Сразу сохраните sy-subrc. Системная ошибка и сбой связи имеют разные коды. Текст доступен в rfc_message.",
         "questions": [
           "RFC-12"
         ]
       }
     ],
-    "outcome": "Успешный RFC-вызов ещё требует проверки бизнес-результата по контракту Z_GET_ORDER. Признак RFC-enabled не делает функцию released BAPI.",
-    "caveat": "RETURN только останавливает успешный путь. Рабочее приложение должно показать полученную ошибку и проверить полномочия. Собственные функции и типы нужно создать заранее. Классический RFC не считается автоматически разрешённым в ABAP Cloud. Пример не запускался в SAP.",
+    "outcome": "После успешной передачи проверьте, найден ли заказ, по правилам Z_GET_ORDER.",
+    "caveat": "В примере RETURN останавливает обработку. В приложении сообщите причину и проверьте полномочия. Для ABAP Cloud отдельно уточните допустимость вызова. В SAP пример не запускался.",
     "references": [
       {
         "title": "SAP: варианты RFC",
@@ -529,14 +529,14 @@
   },
   {
     "id": "classic-bapi-commit",
-    "title": "Оставить решение о COMMIT вызывающему коду BAPI",
+    "title": "Кто завершает транзакцию BAPI",
     "questions": [
       "RFC-04",
       "RFC-05"
     ],
-    "intro": "Сначала проверьте результат BAPI. COMMIT выполняет компонент, отвечающий за транзакцию.",
+    "intro": "Выбор между фиксацией и откатом зависит от результата вызванной операции.",
     "language": "ABAP",
-    "context": "Фрагмент классического вызывающего кода после локального BAPI. has_business_error получен по правилам RETURN конкретного BAPI. Вызывающий код управляет LUW; это не RAP handler.",
+    "context": "Фрагмент вызывающей программы после локального BAPI. Признак has_business_error вычислен по сообщениям RETURN этого BAPI. Программа управляет SAP LUW самостоятельно. В обработчике RAP такой код недопустим.",
     "code": "CONSTANTS co_error_types TYPE c LENGTH 3 VALUE 'AEX'.\nDATA ls_commit_return TYPE bapiret2.\nIF has_business_error = abap_true.\n  CALL FUNCTION 'BAPI_TRANSACTION_ROLLBACK'.\n  RETURN.\nENDIF.\n\nCALL FUNCTION 'BAPI_TRANSACTION_COMMIT'\n  EXPORTING wait = abap_true\n  IMPORTING return = ls_commit_return.\n\nIF ls_commit_return-type CA co_error_types.\n  RETURN.\nENDIF.",
     "highlights": [
       {
@@ -545,8 +545,8 @@
           4,
           5
         ],
-        "label": "Остановиться при бизнес-ошибке",
-        "explanation": "Клиент делает ROLLBACK вместо проводки только на основании нормального возврата BAPI."
+        "label": "Отказ при ошибке",
+        "explanation": "Если операция отклонена по бизнес-правилам, отмените ожидающие изменения и завершите обработку."
       },
       {
         "lines": [
@@ -554,15 +554,15 @@
           9,
           10
         ],
-        "label": "Сделать COMMIT и проверить результат",
-        "explanation": "WAIT запрашивает синхронное завершение соответствующего update. Результат COMMIT отделён от прежнего BAPI result.",
+        "label": "Проверка фиксации",
+        "explanation": "При успехе выполните BAPI_TRANSACTION_COMMIT с ожиданием обновлений V1. Проверьте тип сообщения в ls_commit_return.",
         "questions": [
           "RFC-05"
         ]
       }
     ],
-    "outcome": "Клиент различает отклонённый бизнес-запрос и неудачный COMMIT, правильно сообщая каждый исход.",
-    "caveat": "Ветки ошибок здесь только останавливаются: добавьте сообщение о причине. WAIT не ждёт все workflow и удалённые системы. Для удалённого BAPI COMMIT должен выполняться в том же удалённом транзакционном контексте, а не локально. Проверьте исключения API. Пример не разрешает COMMIT в RAP и не запускался в SAP.",
+    "outcome": "Различайте отказ самой операции и ошибку при фиксации. Сообщайте причину вызывающему коду.",
+    "caveat": "WAIT не дожидается всех фоновых процессов. Для удалённого BAPI завершайте транзакцию в том же удалённом контексте. Сверьте исключения в документации. Пример не запускался в SAP.",
     "references": [
       {
         "title": "SAP: BAPI transaction model",
@@ -572,14 +572,14 @@
   },
   {
     "id": "classic-arfc-callback",
-    "title": "Получить результат исполнителя через callback",
+    "title": "Результат aRFC в обработчике завершения",
     "questions": [
       "RFC-06",
       "RFC-07"
     ],
-    "intro": "Задача запускается раньше, чем приходит её результат.",
+    "intro": "Успешный запуск и успешное выполнение задачи проверяются отдельно.",
     "language": "ABAP",
-    "context": "Фрагменты classic ABAP class. Custom remote FM Z_CALCULATE_PACKAGE возвращает EV_TOTAL. У on_end один importing character-like task_name; task_id, callback_done, result_code и total — class attributes. Клиент ограничивает число активных tasks.",
+    "context": "Фрагменты классического класса ABAP. У модуля Z_CALCULATE_PACKAGE есть выход EV_TOTAL, у метода on_end — входной символьный параметр task_name. Остальные переменные объявлены как атрибуты класса.",
     "code": "CALL FUNCTION 'Z_CALCULATE_PACKAGE'\n  STARTING NEW TASK task_id\n  DESTINATION IN GROUP DEFAULT\n  CALLING on_end ON END OF TASK\n  EXCEPTIONS\n    resource_failure = 1\n    communication_failure = 2\n    system_failure = 3.\nDATA(start_result) = sy-subrc.\n\nMETHOD on_end.\n  RECEIVE RESULTS FROM FUNCTION 'Z_CALCULATE_PACKAGE'\n    IMPORTING ev_total = total\n    EXCEPTIONS\n      communication_failure = 1\n      system_failure = 2.\n  result_code = sy-subrc.\n  callback_done = abap_true.\nENDMETHOD.",
     "highlights": [
       {
@@ -590,8 +590,8 @@
           6,
           9
         ],
-        "label": "Запустить без предположения об успехе",
-        "explanation": "Resource failure означает, что worker не стартовал. Нужен ограниченный retry/backoff, а не лавина новых tasks."
+        "label": "Запуск задачи",
+        "explanation": "STARTING NEW TASK запускает расчёт. Проверьте start_result, включая отказ из-за нехватки ресурсов."
       },
       {
         "lines": [
@@ -599,15 +599,15 @@
           17,
           18
         ],
-        "label": "Получить завершённую task",
-        "explanation": "RECEIVE получает результат или ошибку. Отметьте получение callback даже при ошибке, затем определите успех по result_code.",
+        "label": "Получение ответа",
+        "explanation": "Когда сработает on_end, оператор RECEIVE RESULTS FROM FUNCTION прочитает итог или сообщит об ошибке. Сохраните result_code.",
         "questions": [
           "RFC-07"
         ]
       }
     ],
-    "outcome": "Координатор отдельно хранит start_result и result_code и сопоставляет callback task_name с пакетом.",
-    "caveat": "Два фрагмента, а не полный класс. Нужны отдельное состояние каждой задачи, ошибки запуска, тайм-аут и безопасный повтор. Callback не доказывает сохранение бизнес-результата. Классический API не считается автоматически разрешённым для ABAP Cloud. В SAP пример не запускался.",
+    "outcome": "По task_name сопоставьте ответ с пакетом. Храните код запуска и результат выполнения отдельно.",
+    "caveat": "Для параллельных задач нужны отдельные состояния, лимит числа запусков и обработка тайм-аута. Полученный ответ сам по себе не подтверждает сохранение. Уточните поддержку в целевой системе. Пример не запускался в SAP.",
     "references": [
       {
         "title": "SAP: реализация parallel processing",
@@ -617,13 +617,13 @@
   },
   {
     "id": "classic-wait-boundary",
-    "title": "Почему WAIT нужен вне незавершённых записей",
+    "title": "Граница транзакции при WAIT",
     "questions": [
       "RFC-08"
     ],
-    "intro": "Ожидающий координатор должен учитывать границы БД.",
+    "intro": "Перед ожиданием определите, какие изменения уже допустимо фиксировать.",
     "language": "ABAP",
-    "context": "Фрагмент классического метода. Здесь не должно быть незавершённых записей БД или открытого курсора. callbacks_received обновляется обратными вызовами aRFC; tasks_started считает только успешно запущенные задачи.",
+    "context": "Фрагмент классического ABAP без незавершённых записей и открытого курсора. Обработчики aRFC увеличивают callbacks_received, а tasks_started учитывает только запущенные задачи.",
     "code": "CONSTANTS co_timeout_seconds TYPE i VALUE 10.\n\nWAIT UNTIL callbacks_received = tasks_started\n  UP TO co_timeout_seconds SECONDS.\nDATA(wait_result) = sy-subrc.\n\nIF callbacks_received < tasks_started.\n  RETURN.\nENDIF.",
     "highlights": [
       {
@@ -632,20 +632,20 @@
           4,
           5
         ],
-        "label": "Ограничить ожидание",
-        "explanation": "Клиент даёт callbacks время прийти и сохраняет результат WAIT. Бесконечного ожидания нет."
+        "label": "Предел ожидания",
+        "explanation": "Программа ждёт, пока число ответов сравняется с числом задач, но не дольше десяти секунд."
       },
       {
         "lines": [
           7,
           8
         ],
-        "label": "Явно обработать отсутствующие callbacks",
-        "explanation": "Некоторые tasks ещё могут работать. Нужны recovery или видимый оператору неполный результат, а не сообщение об успехе."
+        "label": "Неполный результат",
+        "explanation": "После WAIT сравните счётчики. Если не все ответы получены, обработайте незавершённые задачи отдельно."
       }
     ],
-    "outcome": "После ожидания координатор проверяет результат каждого исполнителя. Получить все callbacks не значит успешно выполнить все задачи.",
-    "caveat": "Классический WAIT может выполнить COMMIT базы данных. Это не COMMIT WORK AND WAIT и не подтверждение бизнес-успеха. RETURN обозначает выход с неполным результатом для дальнейшей обработки. Не переносите этот подход в RAP handler. Пример не запускался в SAP.",
+    "outcome": "Даже если все ответы получены, проверьте результат каждой задачи.",
+    "caveat": "WAIT может привести к неявной фиксации в базе. У COMMIT WORK AND WAIT иное назначение. RETURN здесь лишь завершает этот путь. Не переносите фрагмент в обработчик RAP. В SAP пример не запускался.",
     "references": [
       {
         "title": "SAP: WAIT UNTIL",
@@ -655,13 +655,13 @@
   },
   {
     "id": "classic-job-scheduling",
-    "title": "Создать задание, добавить шаг и разрешить запуск",
+    "title": "Планирование фонового задания",
     "questions": [
       "RFC-10"
     ],
-    "intro": "Один заголовок фонового задания ещё не задаёт полезную работу.",
+    "intro": "Создайте задание, добавьте шаг и проверьте, разрешён ли запуск.",
     "language": "ABAP",
-    "context": "Фрагмент classic method. job_name имеет TYPE tbtcjob-jobname, job_count — tbtcjob-jobcount, released — c LENGTH 1. Custom report Z_RECONCILE безопасен для background и не имеет обязательных selection parameters.",
+    "context": "Классический ABAP. Для job_name и job_count используются типы tbtcjob-jobname и tbtcjob-jobcount, для released — c LENGTH 1. Отчёт Z_RECONCILE поддерживает фоновый запуск без обязательных параметров.",
     "code": "CALL FUNCTION 'JOB_OPEN'\n  EXPORTING jobname = job_name\n  IMPORTING jobcount = job_count\n  EXCEPTIONS OTHERS = 1.\nIF sy-subrc <> 0.\n  RETURN.\nENDIF.\nSUBMIT z_reconcile\n  VIA JOB job_name NUMBER job_count AND RETURN.\nIF sy-subrc <> 0.\n  RETURN.\nENDIF.\nCALL FUNCTION 'JOB_CLOSE'\n  EXPORTING jobname = job_name\n            jobcount = job_count\n            strtimmed = abap_true\n  IMPORTING job_was_released = released\n  EXCEPTIONS OTHERS = 1.\nDATA(close_result) = sy-subrc.",
     "highlights": [
       {
@@ -671,8 +671,8 @@
           8,
           9
         ],
-        "label": "Создать header и step",
-        "explanation": "Сохраните job name и job count. SUBMIT добавляет report шагом именно этой job."
+        "label": "Задание и шаг",
+        "explanation": "JOB_OPEN возвращает номер задания. Через SUBMIT добавляется шаг с отчётом Z_RECONCILE. Проверяйте sy-subrc после каждого вызова."
       },
       {
         "lines": [
@@ -681,12 +681,12 @@
           17,
           19
         ],
-        "label": "Запросить release и проверить его",
-        "explanation": "Немедленный start всё ещё зависит от release authorization и ресурсов обработки."
+        "label": "Разрешение запуска",
+        "explanation": "JOB_CLOSE запрашивает немедленный запуск. Для проверки нужны и код возврата, и значение job_was_released."
       }
     ],
-    "outcome": "По close_result и released определите результат планирования. Затем по тому же ID проверьте SM37, журнал и бизнес-итоги.",
-    "caveat": "Рабочий код должен сообщать каждую ошибку и обрабатывать частично созданное задание. Здесь неудачный путь только останавливается. Статус Finished не доказывает проведение всех записей. Классические API планировщика отличаются от application-job API в ABAP Cloud. В SAP пример не запускался.",
+    "outcome": "По имени и номеру найдите задание в SM37. Проверьте журнал и обработанные документы.",
+    "caveat": "Предусмотрите разбор ошибок и частично созданных заданий. Статус Finished не гарантирует проведение каждой записи. В ABAP Cloud проверьте доступные API Application Jobs. Пример не запускался в SAP.",
     "references": [
       {
         "title": "SAP: function modules для background processing",
@@ -696,16 +696,16 @@
   },
   {
     "id": "idoc-control-and-segments",
-    "title": "Отличить управляющие поля IDoc от данных заказа",
+    "title": "Управляющая запись и сегменты IDoc",
     "questions": [
       "INTF-01",
       "INTF-02",
       "INTF-03",
       "RICEFW-02"
     ],
-    "intro": "Управляющие поля описывают обмен, сегменты содержат бизнес-значения.",
+    "intro": "Посмотрите, где указаны участники обмена и где передаются данные заказа.",
     "language": "XML",
-    "context": "Сокращённое учебное XML-представление собственного IDoc. ZORDERS01, ZORDER и Z1ORDER вымышлены: это не полная сгенерированная XML-схема.",
+    "context": "Сокращённый XML с вымышленными именами ZORDERS01, ZORDER и Z1ORDER. В реальной схеме есть дополнительные обязательные поля.",
     "code": "<ZORDERS01>\n  <IDOC BEGIN=\"1\">\n    <EDI_DC40 SEGMENT=\"1\">\n      <IDOCTYP>ZORDERS01</IDOCTYP>\n      <MESTYP>ZORDER</MESTYP>\n      <SNDPRN>PARTNER_A</SNDPRN>\n      <RCVPRN>ERP_100</RCVPRN>\n    </EDI_DC40>\n    <Z1ORDER SEGMENT=\"1\">\n      <EXTERNAL_ID>PO-0071</EXTERNAL_ID>\n      <CUSTOMER>0000123</CUSTOMER>\n    </Z1ORDER>\n  </IDOC>\n</ZORDERS01>",
     "highlights": [
       {
@@ -715,8 +715,8 @@
           6,
           7
         ],
-        "label": "Прочитать control information",
-        "explanation": "Basic type описывает segment structure, message type — бизнес-сообщение. Sender и receiver помогают выбрать processing configuration."
+        "label": "Параметры обмена",
+        "explanation": "В EDI_DC40 указаны базовый тип IDoc, тип сообщения, отправитель PARTNER_A и получатель ERP_100."
       },
       {
         "lines": [
@@ -724,15 +724,15 @@
           10,
           11
         ],
-        "label": "Прочитать бизнес-данные",
-        "explanation": "Order segment содержит external order ID и customer. Эти значения всё ещё должны пройти application checks.",
+        "label": "Данные заказа",
+        "explanation": "Сегмент Z1ORDER содержит внешний номер PO-0071 и код клиента с ведущими нулями.",
         "questions": [
           "INTF-03"
         ]
       }
     ],
-    "outcome": "Неверный получатель или отсутствующий профиль партнёра — проблема маршрутизации и настройки. Неизвестный клиент — проблема бизнес-данных.",
-    "caveat": "Настоящие управляющие записи и схемы содержат дополнительные обязательные поля. Порты, профили партнёров и process codes настраиваются отдельно, содержимое сообщения их не создаёт. Реальный IDoc не генерировался.",
+    "outcome": "Ошибку получателя ищите в маршрутизации и профиле партнёра. Неизвестного клиента проверяйте в основных данных.",
+    "caveat": "Порты, профили партнёров и коды процессов настраивают отдельно. Реальный IDoc в этом примере не создавался.",
     "references": [
       {
         "title": "SAP: IDoc control record и структура",
@@ -742,15 +742,15 @@
   },
   {
     "id": "idoc-status-evidence",
-    "title": "Различать отправку, ошибку и проводку",
+    "title": "Что подтверждают статусы IDoc",
     "questions": [
       "INTF-04",
       "INTF-05",
       "RICEFW-06"
     ],
-    "intro": "Успешный статус отправки не означает, что получатель провёл заказ.",
+    "intro": "Успешная отправка ещё не подтверждает проведение заказа у получателя.",
     "language": "JSON",
-    "context": "Учебная диагностическая запись в JSON, а не формат SAP API. У отправителя и получателя разные локальные номера IDoc.",
+    "context": "Учебная диагностическая запись в JSON. В двух системах у сообщения разные локальные номера IDoc.",
     "code": "{\n  \"businessKey\": \"PARTNER_A/PO-0071\",\n  \"outbound\": {\n    \"system\": \"SOURCE\", \"idoc\": \"0000000000000101\",\n    \"status\": \"03\"\n  },\n  \"inbound\": {\n    \"system\": \"ERP\", \"idoc\": \"0000000000000822\",\n    \"status\": \"51\", \"error\": \"Customer not found\"\n  },\n  \"applicationDocument\": null\n}",
     "highlights": [
       {
@@ -759,8 +759,8 @@
           4,
           5
         ],
-        "label": "Проверить sender",
-        "explanation": "Status 03 означает передачу порту. Он не доказывает создание заказа в ERP."
+        "label": "Статус отправителя",
+        "explanation": "Код 03 означает, что данные переданы порту. Сопоставьте сообщение с входящим по ключу PARTNER_A/PO-0071."
       },
       {
         "lines": [
@@ -769,16 +769,16 @@
           9,
           11
         ],
-        "label": "Найти бизнес-ошибку receiver",
-        "explanation": "У receiver status 51 и нет подтверждённого application document. До retry изучите подробные status messages.",
+        "label": "Статус получателя",
+        "explanation": "Код 51 и текст ошибки указывают, что приложение не нашло клиента.",
         "questions": [
           "INTF-05",
           "RICEFW-06"
         ]
       }
     ],
-    "outcome": "Поддержка связывает сообщения по бизнес-ссылке, исправляет данные клиента или сопоставление значений и затем контролируемо повторяет обработку.",
-    "caveat": "Показаны обычные классические статусы. Используйте подробные сообщения и реальные данные приложения. Пустое поле учебной записи не доказывает отсутствие документа. Настоящие клиенты и IDoc здесь не представлены.",
+    "outcome": "Проверьте код клиента и его соответствие в целевой системе. До повтора выясните, нет ли уже проведённого документа.",
+    "caveat": "Поле applicationDocument со значением null в диагностической записи само по себе не доказывает отсутствия документа. Проверьте приложение.",
     "references": [
       {
         "title": "SAP: IDoc communication status и application outcome",
@@ -788,14 +788,14 @@
   },
   {
     "id": "aif-mapping-fixture",
-    "title": "Разделить сопоставление полей и преобразование значений",
+    "title": "Преобразование полей и кодов в AIF",
     "questions": [
       "INTF-08",
       "INTF-10"
     ],
-    "intro": "Один шаг переносит поле, другой преобразует его значение.",
+    "intro": "Сопоставление полей и перевод справочных кодов решают разные задачи.",
     "language": "JSON",
-    "context": "Учебные входные данные и ожидаемый результат вымышленного интерфейса AIF. Это не синтаксис настройки AIF; механизм обработки и сопоставления настраиваются отдельно.",
+    "context": "Пример входных данных и ожидаемого результата. Он помогает проверить настройки преобразования AIF.",
     "code": "{\n  \"incoming\": {\n    \"company\": \"EXT01\",\n    \"orderRef\": \"PO-0071\"\n  },\n  \"expectedTarget\": {\n    \"companyCode\": \"1000\",\n    \"externalOrderId\": \"PO-0071\"\n  },\n  \"unmappedCompany\": \"EXT99\",\n  \"expectedOnUnmapped\": \"Reject before posting\"\n}",
     "highlights": [
       {
@@ -803,31 +803,31 @@
           3,
           7
         ],
-        "label": "Преобразовать company value",
-        "explanation": "Поддерживаемый mapping превращает EXT01 в 1000. Для отсутствующего EXT99 нужен определённый путь ошибки."
+        "label": "Код компании",
+        "explanation": "Внешний код EXT01 соответствует балансовой единице 1000."
       },
       {
         "lines": [
           4,
           8
         ],
-        "label": "Перенести reference field",
-        "explanation": "Structure mapping переносит orderRef в externalOrderId без изменения самой reference."
+        "label": "Поле внешнего номера",
+        "explanation": "Значение PO-0071 из orderRef переносится в externalOrderId без изменения."
       },
       {
         "lines": [
           10,
           11
         ],
-        "label": "Проверить отказ",
-        "explanation": "Неудачный mapping не должен молча проводить в угаданный default company code.",
+        "label": "Нет соответствия",
+        "explanation": "Для EXT99 соответствие отсутствует. По правилам примера сообщение отклоняют до проведения.",
         "questions": [
           "INTF-10"
         ]
       }
     ],
-    "outcome": "Оператор находит исходное значение с ошибочным соответствием, исправляет его и повторяет обработку по правилам восстановления интерфейса.",
-    "caveat": "Порядок обработки AIF зависит от настроенного механизма. Для проведения по-прежнему нужны полномочия, защита от дублей и правильное управление транзакцией.",
+    "outcome": "Оператор уточняет верное соответствие кода, исправляет причину сбоя и повторяет обработку по правилам интерфейса.",
+    "caveat": "Порядок преобразований зависит от настроенного механизма AIF. Полномочия, защиту от дублей и границы транзакции проверяйте отдельно.",
     "references": [
       {
         "title": "SAP: создание AIF interface",
@@ -837,16 +837,16 @@
   },
   {
     "id": "event-id-versus-business-id",
-    "title": "Отделить ID доставки от версии бизнес-объекта",
+    "title": "Две доставки одной операции",
     "questions": [
       "BTP-08",
       "RICEFW-12",
       "INTF-06",
       "OPS-11"
     ],
-    "intro": "Новая доставка не обязательно означает новую бизнес-команду.",
+    "intro": "Сравните технические номера доставки и версию заказа.",
     "language": "JSON",
-    "context": "Учебный пример доставки в интеграции согласования. Одна версия заказа приходит дважды с разными техническими ID доставки.",
+    "context": "Сервис согласования дважды получил сообщение об отправке одной версии заказа.",
     "code": "[\n  {\n    \"deliveryId\": \"delivery-901\",\n    \"source\": \"ERP\", \"orderId\": \"4711\",\n    \"version\": 3, \"event\": \"Submitted\"\n  },\n  {\n    \"deliveryId\": \"delivery-902\",\n    \"source\": \"ERP\", \"orderId\": \"4711\",\n    \"version\": 3, \"event\": \"Submitted\"\n  }\n]",
     "highlights": [
       {
@@ -854,8 +854,8 @@
           3,
           8
         ],
-        "label": "Заметить две доставки",
-        "explanation": "Technical delivery IDs различаются. Дедупликация только по ним позволила бы обоим сообщениям запустить approval."
+        "label": "Номера доставки",
+        "explanation": "У двух сообщений разные deliveryId. Этого недостаточно, чтобы считать их разными операциями."
       },
       {
         "lines": [
@@ -864,12 +864,12 @@
           9,
           10
         ],
-        "label": "Сопоставить бизнес-операцию",
-        "explanation": "Source, order, version и event здесь определяют одну отправку. Сохраняйте принятую операцию устойчиво вместе с результатом."
+        "label": "Ключ операции",
+        "explanation": "Совпадают источник ERP, заказ 4711, версия 3 и событие Submitted. В данном сценарии это одна отправка на согласование."
       }
     ],
-    "outcome": "На повтор получатель возвращает известный результат согласования, а не согласовывает заказ второй раз.",
-    "caveat": "Ключ примера определяется приложением. Проверка дубля и бизнес-действие должны быть защищены от одновременной обработки: простой проверки перед вставкой недостаточно. После тайм-аута удалённого вызова сначала ищите уже полученный результат.",
+    "outcome": "При повторе получатель использует уже известный результат и не запускает второе согласование.",
+    "caveat": "Согласуйте ключ дубля с бизнес-правилами. Защитите проверку и запись результата от одновременных запросов. При тайм-ауте сначала выясните, выполнилась ли операция.",
     "references": [
       {
         "title": "SAP: RAP business-object contract",
@@ -883,13 +883,13 @@
   },
   {
     "id": "badi-filter-selection",
-    "title": "Дать BAdI выбрать реализацию",
+    "title": "Выбор реализации BAdI по стране",
     "questions": [
       "RICEFW-03"
     ],
-    "intro": "Приложение вызывает предусмотренную точку расширения вместо изменения стандартной реализации.",
+    "intro": "Разные правила обработки можно подключить к одной точке расширения.",
     "language": "ABAP",
-    "context": "Учебный custom single-use new-style BAdI. У ZBADI_ORDER_CHECK есть COUNTRY filter и CHECK с importing IS_ORDER и exporting EV_ALLOWED. order_check имеет REF TO zbadi_order_check; ls_order и allowed соответствуют интерфейсу. Fallback implementation настроена.",
+    "context": "Для вымышленного BAdI ZBADI_ORDER_CHECK задан фильтр COUNTRY и предусмотрена одна выбранная реализация. У метода CHECK вход IS_ORDER и выход EV_ALLOWED. У order_check тип REF TO zbadi_order_check. Предусмотрена резервная реализация.",
     "code": "CONSTANTS co_country TYPE c LENGTH 2 VALUE 'PL'.\n\nGET BADI order_check\n  FILTERS country = co_country.\n\nCALL BADI order_check->check\n  EXPORTING is_order = ls_order\n  IMPORTING ev_allowed = allowed.",
     "highlights": [
       {
@@ -897,8 +897,8 @@
           3,
           4
         ],
-        "label": "Выбрать через extension definition",
-        "explanation": "GET BADI по filter value находит configured implementation или fallback."
+        "label": "Выбор реализации",
+        "explanation": "GET BADI использует значение PL для фильтра страны."
       },
       {
         "lines": [
@@ -906,12 +906,12 @@
           7,
           8
         ],
-        "label": "Вызвать согласованный метод",
-        "explanation": "Host передаёт order и получает решение через BAdI interface, не зная implementation class."
+        "label": "Вызов проверки",
+        "explanation": "CALL BADI вызывает метод check с данными заказа ls_order. Результат проверки поступает в allowed."
       }
     ],
-    "outcome": "Другая реализация поддержит другую страну, а клиент продолжит использовать тот же интерфейс.",
-    "caveat": "Все Z-объекты и сигнатуры вымышлены; их нужно определить заранее. В настоящем BAdI учитывайте исключения и допустимое число реализаций. Видимый BAdI не становится автоматически released для ABAP Cloud или допустимым в любой фазе транзакции. Пример не запускался в SAP.",
+    "outcome": "Для другой страны можно подключить другое правило, сохранив интерфейс вызова.",
+    "caveat": "Уточните сигнатуру, обработку исключений, допустимое число реализаций и статус BAdI для ABAP Cloud. Проверьте, в какой фазе разрешён вызов. В SAP пример не запускался.",
     "references": [
       {
         "title": "SAP: object plug-ins и BAdIs",
@@ -925,13 +925,13 @@
   },
   {
     "id": "abap-http-client-status",
-    "title": "Прочитать HTTP-ответ и закрыть соединение на любом пути",
+    "title": "Проверка HTTP-ответа и закрытие клиента",
     "questions": [
       "HTTP-10",
       "BTP-06"
     ],
-    "intro": "Полученный ответ ещё нужно проверить по HTTP status. Ошибка соединения — другой результат.",
-    "context": "Фрагмент тела метода. destination — уже полученная ссылка IF_HTTP_DESTINATION. Учебный API возвращает заказ 4711 в JSON со статусом HTTP 200; /api/orders/4711 — пример пути, а не стандартный endpoint SAP. Обёртка должна передать полученные результаты вызывающему коду.",
+    "intro": "Различайте исключение при вызове, код ответа сервера и ошибку закрытия.",
+    "context": "Метод уже получил destination типа IF_HTTP_DESTINATION. Учебный API по адресу /api/orders/4711 возвращает заказ в JSON с кодом 200. Результат передаётся вызывающему коду.",
     "language": "ABAP",
     "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
     "highlights": [
@@ -943,8 +943,8 @@
           16,
           17
         ],
-        "label": "Подготовить чтение",
-        "explanation": "Создаём released HTTP-клиент, задаём путь ресурса и запрашиваем JSON."
+        "label": "Подготовка запроса",
+        "explanation": "Создайте клиент для указанного подключения. Задайте путь, формат ожидаемого ответа и тайм-аут вызова."
       },
       {
         "lines": [
@@ -956,8 +956,8 @@
           23,
           24
         ],
-        "label": "Разделить ответ и исключение",
-        "explanation": "Сохраняем доступные status и body. Исключения клиента и обработки сообщения сохраняем отдельно: полученные 404 и 500 сами по себе не являются ошибкой соединения. Сохраняем точный ETag для следующего изменения, если сервер его вернул."
+        "label": "Чтение ответа",
+        "explanation": "При получении ответа сохраните статус, тело и ETag. В случае исключения сохраните причину отдельно в failure."
       },
       {
         "lines": [
@@ -970,12 +970,12 @@
           33,
           34
         ],
-        "label": "Закрыть в обоих случаях",
-        "explanation": "Закрываем соединение после успеха и после ошибки. Ошибка закрытия хранится отдельно: она не должна скрывать исходную ошибку или менять уже известный результат сервера."
+        "label": "Освобождение клиента",
+        "explanation": "Если клиент успел создаться, закройте его и при успехе, и при ошибке. Исключение при закрытии сохраните в cleanup_failure."
       }
     ],
-    "outcome": "read_succeeded устанавливается только при HTTP 200 и отсутствии исключения. Прежде чем использовать заказ, вызывающий код ещё проверяет Content-Type и содержимое ответа.",
-    "caveat": "Переменные результата показывают границу учебного адаптера, а не предлагают молча игнорировать ошибки: верните их вызывающему коду или преобразуйте в результат приложения; в журнал пишите только безопасные диагностические данные. Ошибку закрытия сообщайте отдельно. Тайм-аут относится к execute и не отменяет ограничения прокси и сервера. Автоматические повторы и запуск в SAP не показаны.",
+    "outcome": "read_succeeded требует статуса 200 и отсутствия ошибки основного вызова. До использования данных проверьте тип и содержимое ответа.",
+    "caveat": "Передайте ошибки вызывающему коду. Сообщите о сбое закрытия отдельно, не записывайте секреты в журнал. У прокси и сервера могут быть свои тайм-ауты. Пример не запускался в SAP.",
     "references": [
       {
         "title": "SAP: outbound HTTP, destinations и методы клиента",

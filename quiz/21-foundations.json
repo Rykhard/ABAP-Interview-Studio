@@ -2,27 +2,27 @@
   {
     "id": "QUIZ-BASE-01",
     "questionId": "BASE-01",
-    "prompt": "A method receives plain integer amount = 10 through CHANGING VALUE(amount), sets its local amount to 20, then raises an exception caught by the caller. No other side effects occur. What is the caller's amount?",
+    "prompt": "A method receives the integer 10 via CHANGING VALUE(amount), sets amount to 20 and raises an exception. The caller catches it. With no other side effects, what value does the caller see?",
     "options": [
       {
         "id": "a",
-        "text": "20, because CHANGING always aliases the caller.",
-        "explanation": "VALUE gives the method a local copy. Because the exception leaves the method, its changed value is not copied back to the caller."
+        "text": "20 because CHANGING passes the integer by reference.",
+        "explanation": "VALUE gives the method its own copy. Only a normal return would copy 20 back to the caller."
       },
       {
         "id": "b",
-        "text": "10, because exceptional exit prevents normal copy-back.",
-        "explanation": "The method changed only its local integer to 20. It did not finish normally, so the caller keeps 10."
+        "text": "10 because the method exited with an exception.",
+        "explanation": "The local 20 would be copied back on normal return. The exception leaves the method, so the caller still has 10."
       },
       {
         "id": "c",
-        "text": "0, because exceptional exit initializes the actual parameter.",
-        "explanation": "The exception does not clear the caller's variable. Without normal copy-back, its original value stays 10."
+        "text": "0 because the exception clears the argument.",
+        "explanation": "The exception prevents copy-back. The caller's variable keeps its original value of 10."
       },
       {
         "id": "d",
-        "text": "Undefined, because catching an exception discards caller data.",
-        "explanation": "Catching the exception does not discard the caller's data. The integer remains valid and still contains 10."
+        "text": "20 because the caller caught the exception.",
+        "explanation": "Catching the exception outside the method does not turn its exit into a normal return. The caller keeps 10."
       }
     ],
     "correctOption": "b"
@@ -30,27 +30,27 @@
   {
     "id": "QUIZ-BASE-02",
     "questionId": "BASE-02",
-    "prompt": "ls_copy = ls_original copies a structure with a string and a reference to a mutable object. Which subsequent change affects an object visible through both structures?",
+    "prompt": "After ls_copy = ls_original, each structure contains text and an object reference. Which change through ls_copy is visible through ls_original?",
     "options": [
       {
         "id": "a",
-        "text": "Replacing the copied string with a different string.",
-        "explanation": "Changing the copied string does not change the original string. A string component is copied as a value."
+        "text": "Replace the text in ls_copy.",
+        "explanation": "A string is copied by value. Assigning new text to the copy leaves the original text intact."
       },
       {
         "id": "b",
-        "text": "Clearing only the copied reference variable.",
-        "explanation": "Clearing the copied reference changes only that reference variable. The original reference still points to the same object."
+        "text": "Clear the reference in ls_copy.",
+        "explanation": "Only the copied reference becomes initial. The original still points to the object."
       },
       {
         "id": "c",
-        "text": "Calling a state-changing method through the copied reference.",
-        "explanation": "Both references point to one object. A method that changes that object changes what both references can observe."
+        "text": "Call a setter on the referenced object.",
+        "explanation": "Both references point to one object. Both structures can see the new attribute value."
       },
       {
         "id": "d",
-        "text": "Assigning a new object to the copied reference variable.",
-        "explanation": "Assigning a new object changes only the copied reference. The original reference still points to the old object."
+        "text": "Point the reference field of ls_copy at a new object.",
+        "explanation": "The copy now points to a different object. The original still points to the first one."
       }
     ],
     "correctOption": "c"
@@ -58,27 +58,27 @@
   {
     "id": "QUIZ-BASE-03",
     "questionId": "BASE-03",
-    "prompt": "A headerless temporary table is empty after CLEAR. Which reason specifically favors FREE when no near-term reuse is planned?",
+    "prompt": "CLEAR emptied a temporary internal table without a header line. You will not reuse it soon. What extra benefit does FREE provide?",
     "options": [
       {
         "id": "a",
-        "text": "It also releases the table's initial memory allocation.",
-        "explanation": "Both statements remove the rows. FREE also releases the initial table allocation that CLEAR keeps available."
+        "text": "It releases the table's initial memory allocation.",
+        "explanation": "CLEAR keeps the initial allocation for reuse. FREE releases that block as well."
       },
       {
         "id": "b",
-        "text": "It guarantees the operating system immediately shrinks the process.",
-        "explanation": "ABAP can release table memory without the operating system immediately showing a smaller process. That effect is not guaranteed."
+        "text": "The operating system immediately reports less process memory.",
+        "explanation": "ABAP can reuse the released memory internally. Process size in the operating system may stay the same."
       },
       {
         "id": "c",
-        "text": "It deletes the declared variable from its scope.",
-        "explanation": "FREE does not remove the variable declaration. The program can fill the same table again afterward."
+        "text": "It removes the variable from the current scope.",
+        "explanation": "The table variable still exists. You can fill it again after FREE."
       },
       {
         "id": "d",
-        "text": "It destroys every object referenced by former table rows.",
-        "explanation": "Other references may still point to those objects. Removing table rows does not guarantee object destruction or resource release."
+        "text": "It destroys the objects referenced by the rows.",
+        "explanation": "Other references can keep those objects alive even after the table is empty."
       }
     ],
     "correctOption": "a"
@@ -86,27 +86,27 @@
   {
     "id": "QUIZ-BASE-04",
     "questionId": "BASE-04",
-    "prompt": "A field symbol previously assigned to PRICE is reused by a dynamic ASSIGN of nonexistent component PRCIE without ELSE UNASSIGN. What is the safest conclusion?",
+    "prompt": "A field symbol points to PRICE. A dynamic ASSIGN then looks for PRCIE, a misspelled component, without ELSE UNASSIGN. How can you prevent an accidental write to PRICE?",
     "options": [
       {
         "id": "a",
-        "text": "IS ASSIGNED must now be false.",
-        "explanation": "A failed dynamic assignment can leave the previous target in place. IS ASSIGNED can therefore still be true."
+        "text": "Write whenever IS ASSIGNED is true.",
+        "explanation": "The old assignment to PRICE can survive. IS ASSIGNED alone cannot confirm the new lookup."
       },
       {
         "id": "b",
-        "text": "Writing through it necessarily raises an unassigned-symbol error.",
-        "explanation": "The field symbol may still point to PRICE. The write can succeed but change the wrong field."
+        "text": "Write and catch an unassigned-symbol error.",
+        "explanation": "The write may succeed and overwrite PRICE. No error would signal that the wrong field changed."
       },
       {
         "id": "c",
-        "text": "An inline declaration would prove the new component exists.",
-        "explanation": "An inline declaration does not verify that PRCIE exists. The program still has to check the lookup result."
+        "text": "Declare the field symbol inline and skip the check.",
+        "explanation": "An inline declaration cannot validate a component name supplied at runtime."
       },
       {
         "id": "d",
-        "text": "Check the latest ASSIGN result before using the symbol.",
-        "explanation": "The latest ASSIGN result tells whether this lookup worked. IS ASSIGNED alone may only confirm the old PRICE assignment."
+        "text": "Write only if sy-subrc is 0 immediately after ASSIGN.",
+        "explanation": "The return code describes this lookup. A failed search for PRCIE must stop the write even if PRICE remains assigned."
       }
     ],
     "correctOption": "d"
@@ -114,27 +114,27 @@
   {
     "id": "QUIZ-BASE-05",
     "questionId": "BASE-05",
-    "prompt": "READ TABLE fails; a subsequent FIND succeeds; then IF sy-subrc = 0 is evaluated. What does that branch test?",
+    "prompt": "READ TABLE misses a row. FIND then finds a match. What does the next IF sy-subrc = 0 test?",
     "options": [
       {
         "id": "a",
-        "text": "Whether READ TABLE found its row.",
-        "explanation": "FIND has overwritten sy-subrc after the failed read. The later IF no longer checks the READ TABLE result."
+        "text": "Whether READ TABLE found the row.",
+        "explanation": "FIND has already overwritten the read result. Check or save sy-subrc immediately after READ TABLE."
       },
       {
         "id": "b",
-        "text": "The result of the intervening FIND.",
-        "explanation": "FIND succeeded and set sy-subrc to zero. The IF therefore takes its success branch even though READ TABLE failed."
+        "text": "Whether FIND found a match.",
+        "explanation": "FIND set sy-subrc to 0. The branch runs despite the failed read."
       },
       {
         "id": "c",
-        "text": "Whether both READ TABLE and FIND succeeded.",
-        "explanation": "sy-subrc holds one statement result, not a combined history. FIND success does not turn the earlier read into success."
+        "text": "Whether both operations succeeded.",
+        "explanation": "sy-subrc contains the last code written to it. It cannot combine two results."
       },
       {
         "id": "d",
-        "text": "Whether either statement raised an exception.",
-        "explanation": "sy-subrc is not a general exception flag. Here it contains the return code set by FIND."
+        "text": "Whether an exception was raised.",
+        "explanation": "Here sy-subrc is the return code of FIND. It does not record exceptions across statements."
       }
     ],
     "correctOption": "b"
@@ -142,27 +142,27 @@
   {
     "id": "QUIZ-BASE-06",
     "questionId": "BASE-06",
-    "prompt": "A runtime text value ABCD must fit a three-character target without losing any characters. Which boundary best enforces that requirement?",
+    "prompt": "A three-character field must reject any input that would lose a character. The incoming text is ABCD. Which conversion detects the loss?",
     "options": [
       {
         "id": "a",
-        "text": "Use EXACT for the target type and handle conversion failure.",
-        "explanation": "EXACT rejects a conversion that would lose the fourth character. The caller can then receive a clear input error."
+        "text": "Use EXACT and handle the conversion error.",
+        "explanation": "EXACT rejects the loss of D. The caller can report that the value is too long."
       },
       {
         "id": "b",
-        "text": "Use CONV for the target type and accept the result.",
-        "explanation": "CONV follows ordinary conversion rules. A three-character target can receive ABC while losing D, which violates this requirement."
+        "text": "Use CONV and accept the converted field.",
+        "explanation": "Ordinary conversion to a three-character field can truncate ABCD to ABC."
       },
       {
         "id": "c",
-        "text": "Assign normally and check that the result is not initial.",
-        "explanation": "ABC is not initial, so this check passes even though D was lost. A nonempty result does not prove a lossless conversion."
+        "text": "Assign the text and check IS NOT INITIAL.",
+        "explanation": "ABC passes the check even though the assignment lost D."
       },
       {
         "id": "d",
-        "text": "Convert to string first, then assign normally to the target.",
-        "explanation": "Converting to string first does not fix the final narrow assignment. Moving it normally into three characters can still discard D."
+        "text": "Convert to string before ordinary assignment.",
+        "explanation": "The final assignment can still drop D, even if the intermediate string contains all four letters."
       }
     ],
     "correctOption": "a"
@@ -170,27 +170,27 @@
   {
     "id": "QUIZ-BASE-07",
     "questionId": "BASE-07",
-    "prompt": "The agreed policy is half-up rounding to two decimals. Two unrounded line amounts are 0.005 each. Which pair is correct: sum of rounded lines; rounded sum?",
+    "prompt": "Two lines each contain exactly 0.005. Round half up to two decimals. What totals do you get when you round each line first and when you round only the sum, in that order?",
     "options": [
       {
         "id": "a",
-        "text": "0.01; 0.02",
-        "explanation": "The pair is reversed. Rounded lines total 0.02; the rounded precise sum is 0.01."
+        "text": "0.01 and 0.02",
+        "explanation": "The values are reversed. Rounding each line gives a total of 0.02. Rounding once gives 0.01."
       },
       {
         "id": "b",
-        "text": "0.01; 0.01",
-        "explanation": "Each 0.005 line rounds to 0.01 under the stated rule. Adding those rounded lines therefore gives 0.02."
+        "text": "0.01 and 0.01",
+        "explanation": "Each 0.005 rounds to 0.01, so the two rounded lines add up to 0.02."
       },
       {
         "id": "c",
-        "text": "0.02; 0.01",
-        "explanation": "Rounding each line gives 0.01 + 0.01 = 0.02. Adding first gives 0.010, which rounds to 0.01."
+        "text": "0.02 and 0.01",
+        "explanation": "Rounding first gives 0.01 + 0.01 = 0.02. Adding first gives 0.010, which rounds to 0.01."
       },
       {
         "id": "d",
-        "text": "0.02; 0.02",
-        "explanation": "The precise sum is 0.010. Rounding that value once to two decimals gives 0.01, not 0.02."
+        "text": "0.02 and 0.02",
+        "explanation": "The exact sum is 0.010. Rounding it once gives 0.01."
       }
     ],
     "correctOption": "c"
@@ -198,27 +198,27 @@
   {
     "id": "QUIZ-BASE-08",
     "questionId": "BASE-08",
-    "prompt": "ls_target-status is Approved. ls_source has only a note component. What happens with ls_target = CORRESPONDING #( ls_source )?",
+    "prompt": "ls_target has a note and status Approved. ls_source has only a compatible note field. What happens to status after ls_target = CORRESPONDING #( ls_source )?",
     "options": [
       {
         "id": "a",
-        "text": "Status stays Approved because matching is by name.",
-        "explanation": "Plain CORRESPONDING builds a new value. The source has no status, so status is initial in that new result."
+        "text": "It stays Approved because the source omits it.",
+        "explanation": "Plain CORRESPONDING builds a fresh result. The unmatched status gets its initial value."
       },
       {
         "id": "b",
-        "text": "The assignment fails because the structures differ.",
-        "explanation": "CORRESPONDING is designed to map matching components between different structures. Different component lists do not by themselves cause failure."
+        "text": "The assignment fails because the field lists differ.",
+        "explanation": "CORRESPONDING can map a compatible note field even when the structures have different components."
       },
       {
         "id": "c",
-        "text": "Status changes only if ls_source-note is initial.",
-        "explanation": "Status is unmatched regardless of the note value. It becomes initial because the constructor creates a new result without BASE."
+        "text": "It changes only if the source note is empty.",
+        "explanation": "The note's contents have no effect on a missing status field."
       },
       {
         "id": "d",
-        "text": "Status becomes initial; BASE would preserve the unmatched status.",
-        "explanation": "BASE can start the result with the existing target values. Since the source has no status component, that existing status is then preserved."
+        "text": "It takes the initial value for its type.",
+        "explanation": "There is no source status to copy. BASE ( ls_target ) would preserve the existing status here."
       }
     ],
     "correctOption": "d"
@@ -226,27 +226,27 @@
   {
     "id": "QUIZ-BASE-09",
     "questionId": "BASE-09",
-    "prompt": "An internal table has customers A, B, A in that order. LOOP AT ... GROUP BY customer is used without WITHOUT MEMBERS. Which result is correct?",
+    "prompt": "A table contains customers A, B, A in that order. LOOP AT ... GROUP BY customer keeps group members. How many groups form, and which rows belong to A?",
     "options": [
       {
         "id": "a",
-        "text": "Two groups, with both A rows available in A's member loop.",
-        "explanation": "GROUP BY puts equal customer keys together even when separated in the input. Both A rows remain members of the A group."
+        "text": "Two groups. Group A has both A rows.",
+        "explanation": "Grouping uses equal customer keys, so rows 1 and 3 belong to the same group."
       },
       {
         "id": "b",
-        "text": "Three groups because the source was not sorted.",
-        "explanation": "The two A rows do not have to be next to each other. GROUP BY still creates only groups A and B."
+        "text": "Three groups because the input is unsorted.",
+        "explanation": "Rows with the same key can be separated in the input. GROUP BY still combines them."
       },
       {
         "id": "c",
-        "text": "Two groups, but only the first A row remains accessible.",
-        "explanation": "One row may represent the group, but it does not replace all the members. Both A rows are available to the member loop."
+        "text": "Two groups. Only the first A row is accessible.",
+        "explanation": "A representative row can identify a group. The member loop can still access both A rows."
       },
       {
         "id": "d",
-        "text": "One group because no sorted table key was declared.",
-        "explanation": "The grouping expression chooses the groups. A sorted table key is not required to form the two customer groups here."
+        "text": "One group because there is no sorted key.",
+        "explanation": "The customer expression defines the groups. No sorted key is required here."
       }
     ],
     "correctOption": "a"
@@ -254,27 +254,27 @@
   {
     "id": "QUIZ-BASE-10",
     "questionId": "BASE-10",
-    "prompt": "A standard table has an empty primary key and a sorted secondary key by customer. A basic FILTER selects one customer. What is required?",
+    "prompt": "A standard table has an empty primary key and a sorted secondary key by_customer on customer. How should the basic FILTER expression select one customer?",
     "options": [
       {
         "id": "a",
-        "text": "Convert it to a hashed table because FILTER rejects standard tables.",
-        "explanation": "A standard table can use FILTER with an appropriate secondary key. Converting it to a hashed table is unnecessary here."
+        "text": "Convert the table to a hashed table first.",
+        "explanation": "The existing sorted secondary key already supports the condition. A hashed table might also rule out multiple rows per customer."
       },
       {
         "id": "b",
-        "text": "Rely on the empty primary key to scan every row.",
-        "explanation": "The empty primary key does not satisfy the basic FILTER key requirement. Use the suitable sorted secondary key."
+        "text": "Let FILTER scan using the empty primary key.",
+        "explanation": "The basic form of FILTER needs a suitable sorted or hashed key. The empty primary key cannot provide that access."
       },
       {
         "id": "c",
-        "text": "Select the suitable secondary key with USING KEY.",
-        "explanation": "USING KEY selects the sorted customer key. That supplies the key access required for this supported customer condition."
+        "text": "Specify USING KEY by_customer.",
+        "explanation": "The named secondary key supports equality on customer. USING KEY selects it explicitly."
       },
       {
         "id": "d",
-        "text": "Add ORDER BY to FILTER before its WHERE clause.",
-        "explanation": "ORDER BY does not select a FILTER key. USING KEY is the relevant choice for this internal-table expression."
+        "text": "Add ORDER BY customer before WHERE.",
+        "explanation": "FILTER has no ORDER BY clause. Select the key with USING KEY."
       }
     ],
     "correctOption": "c"
@@ -282,27 +282,27 @@
   {
     "id": "QUIZ-BASE-11",
     "questionId": "BASE-11",
-    "prompt": "A REDUCE maximum starts with max = 0 and processes -8 and -3 using max = greatest(max, current). What is the defect?",
+    "prompt": "A REDUCE expression starts its maximum at 0. For each of -8 and -3 it keeps the larger of the current maximum and the next value. Why is the result wrong?",
     "options": [
       {
         "id": "a",
-        "text": "The input must be sorted for a maximum calculation.",
-        "explanation": "A maximum calculation does not require sorted input. The wrong starting value causes this result."
+        "text": "The input must be sorted first.",
+        "explanation": "Changing the order cannot help. Both values are below the starting value of 0."
       },
       {
         "id": "b",
-        "text": "Initialization adds zero as a candidate absent from the data.",
-        "explanation": "Zero is greater than both -8 and -3, so it remains the accumulator. The true maximum is -3; zero was never an input."
+        "text": "The starting value is larger than every input.",
+        "explanation": "Zero stays in the accumulator, but the largest input is -3. For nonempty input, start with a real value from the table."
       },
       {
         "id": "c",
-        "text": "REDUCE cannot return negative numeric values.",
-        "explanation": "REDUCE can produce a negative number. The zero starting value prevents this particular calculation from finding the correct one."
+        "text": "REDUCE cannot return a negative value.",
+        "explanation": "A signed result type can hold -3. The starting value prevents this calculation from reaching it."
       },
       {
         "id": "d",
-        "text": "The two values cancel because REDUCE always aggregates by sum.",
-        "explanation": "REDUCE performs the state update written by the developer. It does not automatically sum values or cancel these inputs."
+        "text": "REDUCE adds the values before comparing them.",
+        "explanation": "The NEXT expression controls the update. No implicit addition takes place."
       }
     ],
     "correctOption": "b"
@@ -310,27 +310,27 @@
   {
     "id": "QUIZ-BASE-12",
     "questionId": "BASE-12",
-    "prompt": "A search API accepts free-text customer name and a requested sort column. Which design best protects SQL syntax?",
+    "prompt": "A search API accepts free text for a customer name and a sort option. How should the query handle these inputs safely?",
     "options": [
       {
         "id": "a",
-        "text": "Quote both inputs and concatenate them into WHERE and ORDER BY.",
-        "explanation": "Quoting a value does not approve a column name or SQL clause. Treat data values and SQL syntax differently."
+        "text": "Quote both inputs and append them to the SQL text.",
+        "explanation": "Quoting a value cannot establish that a requested column is permitted."
       },
       {
         "id": "b",
-        "text": "Bind the sort column as a value and concatenate the customer text.",
-        "explanation": "A host value is data, not a replacement column name. Concatenating the customer text also creates an avoidable SQL risk."
+        "text": "Bind the column as a value and append the name to WHERE.",
+        "explanation": "A bound value cannot name a column. Appending free text also risks changing the query syntax."
       },
       {
         "id": "c",
-        "text": "Allow any column if the customer value uses a host variable.",
-        "explanation": "Binding the customer value protects that value only. The requested column still needs to be mapped to an allowed choice."
+        "text": "Bind the name and allow any requested sort expression.",
+        "explanation": "Binding the name protects that input alone. The caller could still supply an unwanted sort expression."
       },
       {
         "id": "d",
-        "text": "Bind the customer value and map allowed sort options to known columns.",
-        "explanation": "The customer text stays a data value. A controlled mapping limits sorting to known approved columns and directions."
+        "text": "Bind the name and map sort options to approved columns.",
+        "explanation": "The customer name stays a data value. The application controls which columns and directions may appear in ORDER BY."
       }
     ],
     "correctOption": "d"
@@ -338,27 +338,27 @@
   {
     "id": "QUIZ-BASE-13",
     "questionId": "BASE-13",
-    "prompt": "TRY completes normally. Its only resource-release statement is in CLEANUP. What follows?",
+    "prompt": "A TRY block completes normally. The only call that releases a resource is in CLEANUP. When does it run on this path?",
     "options": [
       {
         "id": "a",
-        "text": "The release does not run merely because ENDTRY is reached.",
-        "explanation": "CLEANUP is used for the relevant exception propagation. Normal arrival at ENDTRY does not execute the release inside it."
+        "text": "It does not run on this path.",
+        "explanation": "CLEANUP handles exceptional exits when an exception propagates out of TRY. Normal completion needs its own release."
       },
       {
         "id": "b",
-        "text": "The release runs exactly once after ENDTRY.",
-        "explanation": "CLEANUP is not a general finally block. A separate normal-success path must perform the required release."
+        "text": "Immediately after ENDTRY.",
+        "explanation": "CLEANUP has no automatic action after a successful ENDTRY. It differs from a general finally block."
       },
       {
         "id": "c",
-        "text": "The release runs before the final successful statement in TRY.",
-        "explanation": "Normal successful execution does not enter CLEANUP before the last statement or afterward. The release needs another path."
+        "text": "Before the last statement of TRY.",
+        "explanation": "The successful path runs the statements in TRY and skips CLEANUP entirely."
       },
       {
         "id": "d",
-        "text": "The runtime raises an exception because CLEANUP was skipped.",
-        "explanation": "Skipping CLEANUP on success is normal behavior. The runtime does not raise an exception just because that block did not run."
+        "text": "When the current method returns normally.",
+        "explanation": "CLEANUP is tied to exception handling within TRY. Returning from the method does not schedule it."
       }
     ],
     "correctOption": "a"
@@ -366,27 +366,27 @@
   {
     "id": "QUIZ-BASE-14",
     "questionId": "BASE-14",
-    "prompt": "An optional integer parameter defaults to zero. Call A omits it; call B explicitly passes zero. Which observation distinguishes A from B?",
+    "prompt": "An optional integer defaults to 0. Call A omits the argument. Call B passes 0. What distinguishes them inside the method?",
     "options": [
       {
         "id": "a",
         "text": "IS INITIAL is false only in B.",
-        "explanation": "Both parameter values are zero, so both are initial. IS INITIAL cannot tell whether zero was passed explicitly."
+        "explanation": "Both values are 0, so IS INITIAL is true in both calls."
       },
       {
         "id": "b",
-        "text": "The formal parameter type differs in B.",
-        "explanation": "The declared parameter type is the same in both calls. Passing zero changes neither the type nor its declaration."
+        "text": "The parameter has a different type in B.",
+        "explanation": "Both calls use the same declared integer type."
       },
       {
         "id": "c",
         "text": "IS SUPPLIED is false in A and true in B.",
-        "explanation": "IS SUPPLIED checks whether an argument was passed. It is false for omission and true for an explicit zero."
+        "explanation": "IS SUPPLIED checks whether the caller passed an argument. An explicit 0 counts as supplied."
       },
       {
         "id": "d",
         "text": "sy-subrc is nonzero only in A.",
-        "explanation": "Omitting an optional argument is not reported by this sy-subrc rule. Use IS SUPPLIED to inspect argument presence."
+        "explanation": "Omitting an optional argument has no such return code. Check IS SUPPLIED instead."
       }
     ],
     "correctOption": "c"
@@ -394,27 +394,27 @@
   {
     "id": "QUIZ-BASE-15",
     "questionId": "BASE-15",
-    "prompt": "A unique hashed internal table contains key 7 with amount 10. A single-line INSERT INTO TABLE attempts key 7 with amount 20. What happens?",
+    "prompt": "A hashed table has one key field, id. Row 7 has amount 10. A single INSERT ls_row INTO TABLE lt_items tries to add id 7 with amount 20. What happens?",
     "options": [
       {
         "id": "a",
-        "text": "The existing row is replaced with amount 20.",
-        "explanation": "INSERT does not replace the existing row in this case. The old amount remains 10."
+        "text": "The row changes to 20 and sy-subrc is 0.",
+        "explanation": "A single INSERT with a duplicate primary key leaves the existing row unchanged."
       },
       {
         "id": "b",
-        "text": "The row remains amount 10 and sy-subrc indicates the duplicate.",
-        "explanation": "The duplicate unique primary key prevents insertion. The table keeps amount 10, and the program must handle the return code."
+        "text": "The row keeps 10 and sy-subrc is 4.",
+        "explanation": "The unique primary key already contains 7. Check sy-subrc immediately to detect the rejected insert."
       },
       {
         "id": "c",
-        "text": "Both rows remain because their amounts differ.",
-        "explanation": "The key is 7 in both rows. A different amount does not make that defined key unique."
+        "text": "Both rows are stored because the amounts differ.",
+        "explanation": "Only id determines uniqueness. Changing amount cannot create a new key."
       },
       {
         "id": "d",
-        "text": "The table is cleared to restore key uniqueness.",
-        "explanation": "The failed insertion does not clear the table. The existing row stays unchanged."
+        "text": "The statement raises CX_SY_ITAB_DUPLICATE_KEY.",
+        "explanation": "A unique secondary-key conflict can raise that exception. This single primary-key conflict sets sy-subrc to 4."
       }
     ],
     "correctOption": "b"
@@ -422,27 +422,27 @@
   {
     "id": "QUIZ-BASE-16",
     "questionId": "BASE-16",
-    "prompt": "A user has no allowed plants; the authorization helper returns an initial plant range. What should the caller do before WHERE plant IN range?",
+    "prompt": "A user has no permitted plants. The authorization check returns an empty selection range lt_plants. What should happen before WHERE plant IN @lt_plants?",
     "options": [
       {
         "id": "a",
-        "text": "Run the query because an empty range means no plants.",
-        "explanation": "An initial selection range does not restrict IN. Running this query can expose data instead of returning no plants."
+        "text": "Run the query and expect no matching plants.",
+        "explanation": "An empty range places no restriction on IN. This condition would allow every plant through."
       },
       {
         "id": "b",
-        "text": "Remove the condition to make the no-permission case explicit.",
-        "explanation": "Removing the plant condition broadens the read. It does not represent a denial of access."
+        "text": "Omit the plant condition for this request.",
+        "explanation": "Removing the filter leaves the query with no plant restriction. It cannot enforce the denial."
       },
       {
         "id": "c",
-        "text": "Insert a dummy initial plant and assume it can never exist.",
-        "explanation": "A made-up plant value is not a dependable security rule. Handle the no-permission result directly rather than assume that value cannot match."
+        "text": "Add a dummy plant assumed to be impossible.",
+        "explanation": "A guessed value might match a real record. Access rules must handle the empty authorization result directly."
       },
       {
         "id": "d",
-        "text": "Handle no permission explicitly and return no rows or reject.",
-        "explanation": "The caller must stop or return no data when no plants are allowed. An empty range cannot safely express that denial in IN."
+        "text": "Stop and return no data or deny access.",
+        "explanation": "No plants are permitted, so the application must prevent the read. An optional search filter can follow different rules."
       }
     ],
     "correctOption": "d"

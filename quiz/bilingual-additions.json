@@ -2,84 +2,84 @@
   {
     "id": "QUIZ-PRACTICAL-OO-16",
     "questionId": "OO-16",
-    "prompt": "Three screens repeat read order, pack items and estimate delivery. What most directly simplifies their callers?",
+    "prompt": "Three screens repeat the same steps to read an order, plan packing and estimate delivery. What would simplify all three callers?",
     "correctOption": "b",
     "options": [
       {
         "id": "a",
-        "text": "A Singleton for every service.",
-        "explanation": "Shared lifetime does not remove the repeated sequence. It can add unwanted shared state."
+        "text": "Make each service a Singleton.",
+        "explanation": "A shared instance still leaves every screen coordinating the calls."
       },
       {
         "id": "b",
-        "text": "A Facade exposing one preview_delivery operation.",
-        "explanation": "The Facade coordinates the sequence behind one clear entry point. Its collaborators can still be injected and tested."
+        "text": "Provide preview_delivery through a Facade.",
+        "explanation": "One operation coordinates all three steps. Tests can still inject substitutes for individual services."
       },
       {
         "id": "c",
-        "text": "A Factory that only creates the reader.",
-        "explanation": "That centralizes one creation decision but leaves all callers coordinating the repeated process."
+        "text": "Create the order reader through a Factory.",
+        "explanation": "That centralizes creation of one dependency. Packing and estimation remain in the screens."
       },
       {
         "id": "d",
-        "text": "COMMIT WORK between each step.",
-        "explanation": "The example is a read-only preview. Extra commits neither simplify the interface nor make the process atomic."
+        "text": "Insert COMMIT WORK between calls.",
+        "explanation": "The preview only reads data. Extra commits introduce unrelated transaction boundaries."
       }
     ]
   },
   {
     "id": "QUIZ-PRACTICAL-RAP-16",
     "questionId": "RAP-16",
-    "prompt": "Three selected orders invoke Approve through one $batch. One order fails. What establishes whether the other two roll back together?",
+    "prompt": "Fiori sends three Approve calls in one $batch. One fails. How do you know whether the others roll back too?",
     "correctOption": "b",
     "options": [
       {
         "id": "a",
-        "text": "The presence of /$batch alone.",
-        "explanation": "One batch can contain several independent changesets. The envelope alone does not prove atomic grouping."
+        "text": "Look for /$batch in the URL.",
+        "explanation": "A batch can carry several independent changesets."
       },
       {
         "id": "b",
-        "text": "The shared changeset, requested with #CHANGE_SET and verified in metadata, payload and a failure test.",
-        "explanation": "InvocationGrouping configures the supporting UI. You must verify the actual common changeset and all-or-nothing persistence."
+        "text": "Check for one shared changeset and test the saved state after a failure.",
+        "explanation": "For a supporting UI, #CHANGE_SET requests grouped execution. Verify the actual requests and persistence."
       },
       {
         "id": "c",
-        "text": "Adding COMMIT WORK in each action handler.",
-        "explanation": "RAP owns commit. A provider-side COMMIT violates the transaction model instead of grouping requests."
+        "text": "Add COMMIT WORK in each handler.",
+        "explanation": "RAP owns the transaction. A handler cannot commit the separate operations this way."
       },
       {
         "id": "d",
-        "text": "Assuming #ISOLATED means no batching at all.",
-        "explanation": "Isolated changesets may still travel together in a batch request."
+        "text": "Assume #ISOLATED disables batching.",
+        "explanation": "The UI can send separate changesets in a single batch."
       }
     ]
   },
   {
     "id": "QUIZ-PRACTICAL-RAP-17",
     "questionId": "RAP-17",
-    "prompt": "A legacy BAPI always executes COMMIT WORK internally. Which statement is correct?",
+    "prompt": "A legacy BAPI always executes COMMIT WORK internally. How should a RAP provider handle it?",
     "correctOption": "b",
     "options": [
       {
         "id": "a",
-        "text": "Moving it into save_modified makes the COMMIT legal.",
-        "explanation": "A saver is still RAP provider code. Changing the save option does not transfer commit ownership to the BAPI."
+        "text": "Call it from save_modified instead.",
+        "explanation": "The saver is still subject to RAP transaction rules."
       },
       {
         "id": "b",
-        "text": "Review or replace the API; neither BRFplus nor bgRFC automatically removes its transaction restrictions.",
-        "explanation": "BRFplus is a rules engine; ordinary bgRFC units forbid COMMIT. A supported bgPF uncontrolled operation is a separate option for logic needing its own commit. It still needs explicit completion, retry and partial-failure handling outside the original RAP transaction."
+        "text": "Use a compatible API or design a separate supported operation.",
+        "explanation": "An internal commit conflicts with RAP ownership. A separate process needs a result check, retry policy and recovery plan."
       },
       {
         "id": "c",
-        "text": "Calling it through BRFplus guarantees one atomic LUW.",
-        "explanation": "A rules engine is not a transaction isolation mechanism."
+        "text": "Invoke it through a BRFplus rule.",
+        "explanation": "BRFplus evaluates rules. It does not isolate a transaction."
       },
       {
         "id": "d",
-        "text": "Any separate RFC can be rolled back by the original RAP transaction.",
-        "explanation": "A separately committed remote operation cannot be undone by local rollback."
+        "text": "Put it in an ordinary bgRFC unit.",
+        "explanation": "Ordinary bgRFC units also restrict explicit commits. Check the exact execution framework."
       }
     ]
   }

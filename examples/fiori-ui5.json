@@ -1,0 +1,157 @@
+[
+  {
+    "id": "fiori-order-fields",
+    "title": "Show order fields in two places",
+    "questions": [
+      "FIORI-03"
+    ],
+    "language": "CDS",
+    "intro": "Follow Supplier from the filter bar to the order detail section.",
+    "context": "A metadata extension for a custom RAP projection with @Metadata.allowExtensions: true. The projection exposes all three elements through a UI service.",
+    "code": "@Metadata.layer: #CORE\nannotate entity ZC_PurchaseOrder with\n{\n  @UI.facet: [{\n    id: 'General', type: #IDENTIFICATION_REFERENCE,\n    label: 'General Information', position: 10\n  }]\n  @UI.lineItem: [{ position: 10 }]\n  PurchaseOrder;\n\n  @UI.selectionField: [{ position: 10 }]\n  @UI.lineItem: [{ position: 20 }]\n  @UI.identification: [{ position: 10 }]\n  Supplier;\n\n  @UI.lineItem: [{ position: 30 }]\n  @UI.identification: [{ position: 20 }]\n  Status;\n}",
+    "highlights": [
+      {
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "label": "Create a detail section",
+        "explanation": "The facet references the unqualified identification fields. Its position orders sections on the object page."
+      },
+      {
+        "lines": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "label": "Follow Supplier",
+        "explanation": "The same field has three jobs. It is a filter, the second list column and the first identification field."
+      },
+      {
+        "lines": [
+          16,
+          17,
+          18
+        ],
+        "label": "Place the status",
+        "explanation": "Status is the third list column and the second field in the General Information section."
+      }
+    ],
+    "outcome": "A buyer can filter by supplier, see the order and status in the list and read the supplier and status together on the order page.",
+    "caveat": "Check the effective annotations and saved variants. UI annotations control presentation. They cannot grant access to data.",
+    "references": [
+      {
+        "title": "CDS annotations for metadata-driven UIs",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud"
+      }
+    ]
+  },
+  {
+    "id": "fiori-order-models",
+    "title": "Connect the view to the right model",
+    "questions": [
+      "FIORI-08"
+    ],
+    "language": "JSON",
+    "intro": "The service has a name, while its model is the default.",
+    "context": "Two sections of manifest.json for an OData V4 app on SAPUI5 1.110 or newer. Route the example URI to your service.",
+    "code": "{\n  \"sap.app\": {\n    \"dataSources\": {\n      \"orders\": {\n        \"uri\": \"/odata/v4/orders/\",\n        \"type\": \"OData\",\n        \"settings\": { \"odataVersion\": \"4.0\" }\n      }\n    }\n  },\n  \"sap.ui5\": {\n    \"models\": {\n      \"\": { \"dataSource\": \"orders\" },\n      \"ui\": { \"type\": \"sap.ui.model.json.JSONModel\" }\n    }\n  }\n}",
+    "highlights": [
+      {
+        "lines": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "label": "Define the service",
+        "explanation": "The data source orders points at the service root and declares OData V4."
+      },
+      {
+        "lines": [
+          11,
+          12,
+          13
+        ],
+        "label": "Connect the default model",
+        "explanation": "The empty key names the default model. Its dataSource value refers to orders above."
+      },
+      {
+        "lines": [
+          14
+        ],
+        "label": "Keep local state separate",
+        "explanation": "The named ui model holds view state such as busy. Its properties do not become order fields."
+      }
+    ],
+    "outcome": "An unprefixed binding can read orders. A binding prefixed with ui> reads the separate local model.",
+    "caveat": "This excerpt omits component metadata, routing and service configuration. The app still has to initialize the local busy property.",
+    "references": [
+      {
+        "title": "SAPUI5 application descriptor",
+        "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/74038a52dcd7404e82b38be6d5fb1458.html"
+      },
+      {
+        "title": "SAPUI5 models",
+        "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html"
+      },
+      {
+        "title": "SAPUI5 1.110 model changes",
+        "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/71a855cfc8ad43b2b19f03bcce65bef4.html?locale=en-US&state=PRODUCTION&version=1.149"
+      }
+    ]
+  },
+  {
+    "id": "fiori-order-binding",
+    "title": "Read a different order in each row",
+    "questions": [
+      "FIORI-09"
+    ],
+    "language": "XML",
+    "intro": "Follow four bindings across three models in one XML view.",
+    "context": "The default model exposes Orders and OrderID. The local ui model has a Boolean busy property. The i18n resource model supplies the column heading.",
+    "code": "<mvc:View xmlns:mvc=\"sap.ui.core.mvc\" xmlns=\"sap.m\">\n  <Table items=\"{/Orders}\" busy=\"{ui>/busy}\">\n    <columns>\n      <Column><Text text=\"{i18n>orderId}\" /></Column>\n    </columns>\n    <items>\n      <ColumnListItem>\n        <cells>\n          <Text text=\"{OrderID}\" />\n        </cells>\n      </ColumnListItem>\n    </items>\n  </Table>\n</mvc:View>",
+    "highlights": [
+      {
+        "lines": [
+          2
+        ],
+        "label": "Bind a collection",
+        "explanation": "The leading slash in /Orders starts at the default model root. The items aggregation creates a row context for each order."
+      },
+      {
+        "lines": [
+          7,
+          8,
+          9
+        ],
+        "label": "Read the current order",
+        "explanation": "OrderID has no leading slash. Each text control resolves it from its own row context."
+      },
+      {
+        "lines": [
+          2,
+          4
+        ],
+        "label": "Use named models",
+        "explanation": "The table reads busy from ui. The column heading comes from i18n. Neither binding uses the order row."
+      }
+    ],
+    "outcome": "With orders 4711 and 4712, each row displays its own ID. Changing ui>/busy changes the state of the whole table.",
+    "caveat": "Names are case-sensitive. Check the actual property name and the model attached to the control before debugging the server.",
+    "references": [
+      {
+        "title": "List binding in SAPUI5",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html"
+      },
+      {
+        "title": "SAPUI5 models",
+        "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html"
+      }
+    ]
+  }
+]

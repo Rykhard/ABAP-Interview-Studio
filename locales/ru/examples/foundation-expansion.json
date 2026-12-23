@@ -7,19 +7,19 @@
     ],
     "language": "ABAP",
     "code": "TYPES: BEGIN OF ty_order,\n         order_id TYPE i,\n         amount   TYPE i,\n       END OF ty_order.\nDATA lt_orders TYPE STANDARD TABLE OF ty_order\n  WITH EMPTY KEY.\nAPPEND VALUE #( order_id = 9 amount = 200 ) TO lt_orders.\nAPPEND VALUE #( order_id = 7 amount = 100 ) TO lt_orders.\nDATA(ls_first) = lt_orders[ 1 ].\nDATA lt_processed_ids TYPE STANDARD TABLE OF i WITH EMPTY KEY.\nLOOP AT lt_orders INTO DATA(ls_order).\n  APPEND ls_order-order_id TO lt_processed_ids.\nENDLOOP.",
-    "title": "STANDARD: сохранить порядок добавления",
-    "intro": "Подходит, когда важны порядок строк или доступ по позиции.",
-    "context": "Самодостаточный фрагмент метода. Числа — учебные данные в памяти. lt_processed_ids сохраняет фактический порядок обработки.",
-    "outcome": "В ls_first находится заказ 9. При последовательной обработке порядок остаётся таким же, как при добавлении: 9, затем 7.",
-    "caveat": "Первичный индекс — не индекс по order_id. Поиск по произвольному полю обычно просматривает строки; подходящий вторичный ключ может дать другой способ доступа. Здесь индекс 1 безопасен, поскольку две строки уже добавлены.",
+    "title": "Порядок добавления в STANDARD TABLE",
+    "intro": "Стандартная таблица подходит, если важны последовательность строк или доступ по номеру.",
+    "context": "Самостоятельный фрагмент метода с учебными числами. В lt_processed_ids записывается фактический порядок обработки заказов.",
+    "outcome": "В ls_first попадёт заказ 9. Цикл обойдёт строки в порядке добавления — сначала 9, затем 7.",
+    "caveat": "Первичный индекс задаёт позицию строки. Без подходящего вторичного ключа поиск по order_id обычно требует просмотра строк. Первая строка здесь точно есть, поскольку добавлены две записи.",
     "highlights": [
       {
         "lines": [
           5,
           6
         ],
-        "label": "Последовательность без уникального бизнес-ключа",
-        "explanation": "EMPTY KEY не требует уникальности бизнес-полей."
+        "label": "Задать таблицу без уникального ключа",
+        "explanation": "При EMPTY KEY первичный ключ не требует уникальности значений полей заказа."
       },
       {
         "lines": [
@@ -31,8 +31,8 @@
           12,
           13
         ],
-        "label": "Позиция следует порядку добавления",
-        "explanation": "Первым будет заказ 9, хотя число 7 меньше."
+        "label": "Сравнить порядок строк и значения ID",
+        "explanation": "Сначала добавлен заказ 9, затем заказ 7. Несмотря на меньшее значение ID, заказ 7 находится во второй строке."
       }
     ],
     "references": [
@@ -50,19 +50,19 @@
     ],
     "language": "ABAP",
     "code": "TYPES: BEGIN OF ty_order,\n         customer TYPE i,\n         order_id TYPE i,\n         amount   TYPE i,\n       END OF ty_order.\nDATA lt_orders TYPE SORTED TABLE OF ty_order\n  WITH UNIQUE KEY customer order_id.\nINSERT VALUE #( customer = 2 order_id = 9 amount = 200 )\n  INTO TABLE lt_orders.\nINSERT VALUE #( customer = 1 order_id = 7 amount = 100 )\n  INTO TABLE lt_orders.\nINSERT VALUE #( customer = 2 order_id = 8 amount = 50 )\n  INTO TABLE lt_orders.\nDATA(total) = 0.\nLOOP AT lt_orders INTO DATA(ls_order) WHERE customer = 2.\n  total = total + ls_order-amount.\nENDLOOP.",
-    "title": "SORTED: обработать заказы одного клиента",
-    "intro": "Начало ключа объединяет строки, которые нужны этому поиску.",
-    "context": "Самодостаточный фрагмент метода. Каждая пара (customer, order_id) уникальна. Суммы — условные учебные числа без валюты.",
-    "outcome": "Для клиента 2 строки обрабатываются по order_id: сначала 8, затем 9; total равен 250. Вся таблица упорядочена так: (1,7), (2,8), (2,9).",
-    "caveat": "Оптимизированный отбор использует равенство по первому компоненту ключа customer. Поиск только по order_id — другой способ доступа. Для настоящих входных данных обработайте вставку повторного ключа.",
+    "title": "Заказы одного клиента в SORTED TABLE",
+    "intro": "Если клиент стоит первым в ключе, его заказы в сортированной таблице окажутся рядом.",
+    "context": "Самостоятельный фрагмент метода. Пара customer и order_id уникальна. Суммы заданы условными числами без привязки к валюте.",
+    "outcome": "Ключи строк идут в порядке (1, 7), (2, 8), (2, 9). Для клиента 2 сначала обрабатывается заказ 8, затем заказ 9. Итог равен 250.",
+    "caveat": "Отбор можно ускорить благодаря условию равенства по первому полю ключа customer. При поиске только по order_id это преимущество теряется. В рабочем коде обрабатывайте попытки вставки повторных ключей.",
     "highlights": [
       {
         "lines": [
           6,
           7
         ],
-        "label": "Порядок задан типом таблицы",
-        "explanation": "INSERT помещает строку по customer и order_id; отдельный SORT не нужен."
+        "label": "Задать порядок через ключ таблицы",
+        "explanation": "При каждой вставке INSERT размещает строку по значениям customer и order_id. Отдельная сортировка не нужна."
       },
       {
         "lines": [
@@ -71,8 +71,8 @@
           16,
           17
         ],
-        "label": "Обработать подходящую группу ключа",
-        "explanation": "Учитывается только клиент 2: 50 + 200 = 250."
+        "label": "Обработать заказы клиента",
+        "explanation": "В расчёт входят только заказы клиента 2. Сумма равна 50 + 200 = 250."
       }
     ],
     "references": [
@@ -90,11 +90,11 @@
     ],
     "language": "ABAP",
     "code": "CLASS lcl_order_helper DEFINITION FINAL.\n  PUBLIC SECTION.\n    CLASS-DATA class_starts TYPE i READ-ONLY.\n    CLASS-DATA created TYPE i READ-ONLY.\n    DATA order_id TYPE i READ-ONLY.\n    CLASS-METHODS class_constructor.\n    METHODS constructor IMPORTING order_id TYPE i.\nENDCLASS.\nCLASS lcl_order_helper IMPLEMENTATION.\n  METHOD class_constructor.\n    class_starts = class_starts + 1.\n  ENDMETHOD.\n  METHOD constructor.\n    me->order_id = order_id.\n    created = created + 1.\n  ENDMETHOD.\nENDCLASS.\n\"Caller, for example inside a separate main method:\nDATA(first) = NEW lcl_order_helper( order_id = 7 ).\nDATA(second) = NEW lcl_order_helper( order_id = 9 ).\nASSERT lcl_order_helper=>class_starts = 1.\nASSERT lcl_order_helper=>created = 2.\nASSERT first->order_id = 7.\nASSERT second->order_id = 9.",
-    "title": "Одна инициализация класса, две инициализации объектов",
-    "intro": "Счётчики показывают разницу во времени жизни.",
-    "context": "Определение и реализация локального класса, затем отдельный вызывающий фрагмент. Выполните его один раз в новой внутренней сессии. Счётчики и ASSERT служат для обучения, а не предлагают архитектуру приложения.",
-    "outcome": "У каждого объекта свой ID заказа. Счётчик инициализации класса равен 1, а счётчик созданных объектов — 2.",
-    "caveat": "Если в этой внутренней сессии уже создавались объекты, created будет другим. Статический метод или атрибут может инициализировать класс до NEW. Наследования здесь нет; его правила нужно рассматривать отдельно.",
+    "title": "Один вызов конструктора класса и два вызова конструктора экземпляра",
+    "intro": "Два счётчика показывают, когда и сколько раз выполняется каждый конструктор.",
+    "context": "Сначала приведены определение и реализация локального класса, затем отдельный фрагмент вызывающего кода. Выполните его один раз в новой внутренней сессии. Счётчики и ASSERT добавлены для наглядности.",
+    "outcome": "У первого объекта ID заказа равен 7, у второго — 9. Счётчик инициализаций класса равен 1, а счётчик созданных объектов — 2.",
+    "caveat": "Если в этой сессии уже создавали объекты, значение created будет другим. Вызов статического метода или обращение к атрибуту класса может запустить инициализацию ещё до NEW. Пример не охватывает правила наследования.",
     "highlights": [
       {
         "lines": [
@@ -102,8 +102,8 @@
           11,
           12
         ],
-        "label": "Один раз для класса",
-        "explanation": "Среда выполнения вызывает class_constructor один раз в этой внутренней сессии."
+        "label": "Инициализировать класс",
+        "explanation": "В этой внутренней сессии среда выполнения вызовет class_constructor один раз."
       },
       {
         "lines": [
@@ -112,8 +112,8 @@
           15,
           16
         ],
-        "label": "Один раз для каждого нового объекта",
-        "explanation": "me->order_id принадлежит конкретному объекту, а created — классу."
+        "label": "Инициализировать каждый объект",
+        "explanation": "У каждого объекта своё поле me->order_id, а счётчик created общий для всего класса."
       },
       {
         "lines": [
@@ -124,8 +124,8 @@
           23,
           24
         ],
-        "label": "Проверить результат",
-        "explanation": "Два успешных вызова NEW выполняют два конструктора экземпляра."
+        "label": "Проверить оба счётчика",
+        "explanation": "Два успешных вызова NEW приводят к двум вызовам конструктора экземпляра."
       }
     ],
     "references": [
@@ -143,11 +143,11 @@
     ],
     "language": "ABAP",
     "code": "CLASS zcl_study_sum DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_amdp_marker_hdb.\n    TYPES: BEGIN OF ty_item,\n             quantity TYPE i,\n           END OF ty_item,\n           ty_items TYPE STANDARD TABLE OF ty_item WITH EMPTY KEY.\n    CLASS-METHODS sum_quantities\n      IMPORTING VALUE(lt_items) TYPE ty_items\n      EXPORTING VALUE(total) TYPE i.\nENDCLASS.\nCLASS zcl_study_sum IMPLEMENTATION.\n  METHOD sum_quantities BY DATABASE PROCEDURE\n    FOR HDB LANGUAGE SQLSCRIPT OPTIONS READ-ONLY.\n    SELECT COALESCE(SUM(quantity), 0) INTO total FROM :lt_items;\n  ENDMETHOD.\nENDCLASS.\n\"Separate ABAP caller fragment:\nDATA lt_items TYPE zcl_study_sum=>ty_items.\nlt_items = VALUE #( ( quantity = 40 ) ( quantity = 60 ) ).\nzcl_study_sum=>sum_quantities(\n  EXPORTING lt_items = lt_items\n  IMPORTING total = DATA(total) ).",
-    "title": "AMDP procedure: вызов метода",
-    "intro": "Входные и выходные параметры передают данные между ABAP и HANA.",
-    "context": "Global AMDP-класс для Standard ABAP на HANA. Класс zcl_study_sum и отдельный вызывающий фрагмент размещаются в разных местах: caller — внутри ABAP-метода. Локальный класс не подходит. Таблица БД не требуется.",
-    "outcome": "Ожидаемый total равен 100; пустой вход даёт 0. У процедуры есть EXPORTING total, а не RETURNING.",
-    "caveat": "Сумма намеренно простая и не оправдывает применение AMDP: её лучше считать обычным ABAP или SQL. Для настоящего расчёта нужны обработка переполнения, исключений и проверка полномочий. Перед применением в ABAP Cloud проверьте дополнительные объявления для безопасной обработки манданта в целевом релизе.",
+    "title": "Вызов процедуры AMDP из ABAP",
+    "intro": "Метод получает данные через входной параметр, выполняет расчёт в HANA и возвращает итог через выходной параметр.",
+    "context": "Для Standard ABAP на HANA создайте глобальный класс AMDP zcl_study_sum. Вызов поместите в отдельный метод ABAP. Локальный класс не подходит. Таблица базы не нужна.",
+    "outcome": "Для значений 40 и 60 ожидается итог 100, для пустой таблицы — 0. В объявлении процедуры total задан как выходной параметр EXPORTING. Параметра RETURNING нет.",
+    "caveat": "Для такой простой суммы обычно достаточно ABAP или SQL. В реальном расчёте проверяйте полномочия, обрабатывайте переполнение и исключения. Для ABAP Cloud уточните, какие дополнительные объявления нужны в целевом релизе для изоляции мандантов.",
     "highlights": [
       {
         "lines": [
@@ -157,7 +157,7 @@
           10
         ],
         "label": "Объявить интерфейс процедуры",
-        "explanation": "Маркер обозначает класс AMDP. Оба параметра передаются через VALUE."
+        "explanation": "Интерфейс-маркер if_amdp_marker_hdb обозначает класс AMDP для HANA. Оба параметра передаются по значению через VALUE."
       },
       {
         "lines": [
@@ -166,8 +166,8 @@
           15,
           16
         ],
-        "label": "Выполнить SQLScript на HANA",
-        "explanation": "COALESCE заменяет NULL пустой суммы на ноль."
+        "label": "Выполнить SQLScript в HANA",
+        "explanation": "Для пустой таблицы SUM возвращает NULL. Функция COALESCE заменяет его нулём."
       },
       {
         "lines": [
@@ -177,8 +177,8 @@
           22,
           23
         ],
-        "label": "Вызвать из ABAP",
-        "explanation": "Вызывающий код получает выходной параметр через IMPORTING."
+        "label": "Получить результат в ABAP",
+        "explanation": "Вызывающий код передаёт lt_items через EXPORTING и получает total через IMPORTING."
       }
     ],
     "references": [
@@ -196,11 +196,11 @@
     ],
     "language": "CDS",
     "code": "@EndUserText.label: 'Study order amounts'\n@ClientHandling.type: #CLIENT_INDEPENDENT\ndefine table function ZTF_Study_Amounts\n  with parameters p_minimum : abap.int4\n  returns {\n    order_id : abap.int4;\n    amount   : abap.int4;\n  }\n  implemented by method zcl_study_amounts=>read_amounts;",
-    "title": "CDS table function: объявить форму результата",
-    "intro": "CDS задаёт параметр и колонки результата, а AMDP-метод возвращает строки.",
-    "context": "Отдельное определение CDS ZTF_Study_Amounts для учебной среды Standard ABAP/HANA с поддержкой CDS table functions. Связанный глобальный класс показан в следующем примере. Учебные данные намеренно не зависят от манданта и не содержат настоящих бизнес-записей.",
-    "outcome": "Потребителю доступны p_minimum и ровно две колонки результата. Реализация должна вернуть совместимые типы и колонки в объявленном порядке.",
-    "caveat": "Классическая аннотация показана для указанной среды Standard ABAP. Для ABAP Cloud проверьте актуальные аннотации безопасной работы с мандантом. Нельзя переносить независимость от манданта на реальные зависимые данные или считать это определение проверкой полномочий.",
+    "title": "Параметр и результат табличной функции CDS",
+    "intro": "Определение CDS задаёт входной параметр и столбцы результата. Строки возвращает метод AMDP.",
+    "context": "Отдельное определение ZTF_Study_Amounts для Standard ABAP на HANA с поддержкой табличных функций CDS. Глобальный класс приведён в следующем примере. Данные учебные и не зависят от манданта.",
+    "outcome": "Потребитель задаёт p_minimum и получает два столбца. Реализация должна вернуть сначала order_id, затем amount. Типы столбцов должны соответствовать определению CDS.",
+    "caveat": "Классическая аннотация показана для Standard ABAP. Для ABAP Cloud уточните актуальные требования к изоляции мандантов. Не объявляйте данные, зависящие от манданта, независимыми. Это определение не проверяет полномочия.",
     "highlights": [
       {
         "lines": [
@@ -211,15 +211,15 @@
           7,
           8
         ],
-        "label": "Контракт запроса",
-        "explanation": "Результат — таблица ID заказов и сумм с отбором по входному порогу."
+        "label": "Описать результат запроса",
+        "explanation": "Функция принимает нижнюю границу суммы и возвращает таблицу с номерами заказов и суммами."
       },
       {
         "lines": [
           9
         ],
-        "label": "Связать с реализацией",
-        "explanation": "Метод объявляется с FOR TABLE FUNCTION; список параметров вручную не повторяется."
+        "label": "Указать метод реализации",
+        "explanation": "Метод объявляется с FOR TABLE FUNCTION. Повторять список параметров вручную не нужно."
       }
     ],
     "references": [
@@ -237,11 +237,11 @@
     ],
     "language": "ABAP",
     "code": "CLASS zcl_study_amounts DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_amdp_marker_hdb.\n    CLASS-METHODS read_amounts FOR TABLE FUNCTION ztf_study_amounts.\nENDCLASS.\nCLASS zcl_study_amounts IMPLEMENTATION.\n  METHOD read_amounts BY DATABASE FUNCTION\n    FOR HDB LANGUAGE SQLSCRIPT OPTIONS READ-ONLY\n    USING zt_study_amount.\n    RETURN SELECT order_id, amount FROM zt_study_amount\n      WHERE amount >= :p_minimum;\n  ENDMETHOD.\nENDCLASS.\n\"Separate ABAP consumer fragment:\nSELECT FROM ztf_study_amounts( p_minimum = 50 )\n  FIELDS order_id, amount\n  ORDER BY order_id\n  INTO TABLE @DATA(lt_amounts).",
-    "title": "Читать CDS-сущность, а не вызывать метод реализации",
-    "intro": "FOR TABLE FUNCTION получает интерфейс метода из определения CDS.",
-    "context": "Standard ABAP/HANA: нужны CDS table function из предыдущего примера и собственная таблица zt_study_amount. Глобальный класс и ABAP caller размещаются отдельно. Учебная таблица client-independent: уникальный order_id INT4, amount INT4, без client. Строки: (7,40), (9,60), (11,10). Это собственные учебные объекты, а не SAP API.",
-    "outcome": "SELECT возвращает одну строку: order_id 9, amount 60. Прямого ABAP-вызова read_amounts здесь нет.",
-    "caveat": "Простой фильтр можно написать сразу на ABAP SQL; здесь он лишь показывает интерфейс. Для бизнес-данных нужны безопасная обработка манданта, полномочия, допустимые зависимости и проверка числовых типов. READ-ONLY запрещает запись, но не выполняет эти проверки.",
+    "title": "Чтение результата табличной функции CDS через SELECT",
+    "intro": "Благодаря FOR TABLE FUNCTION метод получает параметры и тип результата из определения CDS.",
+    "context": "Для Standard ABAP на HANA нужны функция CDS из предыдущего примера и учебная таблица zt_study_amount без манданта. Ключ order_id и поле amount имеют тип INT4. Добавьте строки (7, 40), (9, 60), (11, 10). Глобальный класс и вызов разместите отдельно.",
+    "outcome": "При пороге 50 запрос вернёт одну строку с order_id = 9 и amount = 60. Метод read_amounts напрямую из ABAP не вызывается.",
+    "caveat": "Такой простой фильтр можно написать на ABAP SQL. Здесь он показывает связь CDS и AMDP. Для реальных данных проверьте изоляцию мандантов, полномочия, допустимость зависимостей и числовые типы. READ-ONLY только запрещает запись.",
     "highlights": [
       {
         "lines": [
@@ -250,16 +250,16 @@
           8,
           9
         ],
-        "label": "Реализовать функцию базы",
-        "explanation": "Функция работает только на чтение и объявляет используемую таблицу."
+        "label": "Реализовать функцию базы данных",
+        "explanation": "Функция работает только на чтение. В USING указана таблица zt_study_amount, от которой зависит реализация."
       },
       {
         "lines": [
           10,
           11
         ],
-        "label": "Вернуть подходящие строки",
-        "explanation": "Параметр p_minimum задан контрактом CDS."
+        "label": "Отобрать подходящие строки",
+        "explanation": "Порог p_minimum задан в определении CDS. В результат войдут строки с суммой не ниже этого порога."
       },
       {
         "lines": [
@@ -268,8 +268,8 @@
           17,
           18
         ],
-        "label": "Прочитать через SELECT",
-        "explanation": "CDS-сущность служит источником запроса. Если важен порядок строк, ORDER BY задают в запросе потребителя."
+        "label": "Прочитать данные через SELECT",
+        "explanation": "Источником запроса служит табличная функция CDS. Если порядок строк важен, задайте ORDER BY в запросе потребителя."
       }
     ],
     "references": [

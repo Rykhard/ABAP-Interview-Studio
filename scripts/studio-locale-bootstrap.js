@@ -10,9 +10,7 @@ function localeCount(count,kind){
  return count+' '+forms[index];
 }
 const englishStudyModules=readStudioData('study-data');
-const englishQuestionText=new Map(englishStudyModules.flatMap(m=>m.questions.map(q=>[q.id,[q.question,q.answer,q.detail,q.pitfall].join(' ')])));
 const otherLocalePayloads=readStudioData('ru-data');
-const russianQuestionText=new Map(otherLocalePayloads['study-data'].flatMap(m=>m.questions.map(q=>[q.id,[q.question,q.answer,q.detail,q.pitfall].join(' ')])));
 if(studioLocale==='ru'){
  selectStudioData(otherLocalePayloads);
  const dictionary=readStudioData('ui-ru-data');

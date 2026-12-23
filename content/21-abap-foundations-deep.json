@@ -1,7 +1,7 @@
 {
   "id": "21-abap-foundations-deep",
   "title": "Practical ABAP: values, expressions, and failure paths",
-  "intro": "Use these worked scenarios after the basic language questions. They test the consequences of parameter passing, aliasing, partial updates, and failure handling rather than syntax recall alone. Modern additions require a supporting target release and language version; examples are teaching scenarios, not executed SAP evidence.",
+  "intro": "Predict what the caller sees after each operation. Follow parameter values, shared references and partial updates through success and failure. These examples illustrate expected behavior. Verify support for newer syntax on the target release and language version.",
   "sources": [
     {
       "title": "SAP: Pass by value",
@@ -72,8 +72,8 @@
     {
       "id": "BASE-01",
       "question": "What changes when a method receives a CHANGING parameter by value instead of by reference?",
-      "answer": "By reference, the method works on the caller's data directly. With VALUE on a CHANGING parameter, it works on a local value and copies it back when the method finishes normally. If an exception leaves the method, that normal copy-back does not happen. This can protect the caller's value, but it does not roll back database writes or changes to shared objects.",
-      "detail": "Start with a plain integer containing 10. A method changes its CHANGING parameter to 20 and then raises an exception that leaves the method. With reference passing, the caller can already see 20. With value passing, the caller retains 10 because the local result was not copied back. On normal completion, both forms can return the changed value.\n\nThat difference is important when changing an existing method signature. Tests must cover both successful completion and escaping exceptions. If the value contains an object reference, changing the referenced object is a separate effect: the copy still points to that object. VALUE is not a general undo mechanism for everything the method does.",
+      "answer": "A CHANGING parameter passed by reference updates the caller's data immediately. With CHANGING VALUE, the method works on a local copy. ABAP copies it back on normal return. If an exception leaves the method, the caller keeps the original value.",
+      "detail": "A method changes an integer from 10 to 20, then raises an exception caught by the caller. By reference, the caller sees 20. By value, the caller still sees 10. On normal return both forms deliver 20.\n\nI test both exit paths before changing a signature. A copied reference still points to the same object, so a change to that object's state can remain visible even after an exception.",
       "pitfall": "Pass-by-value is not a transaction rollback and does not clone objects behind reference parameters.",
       "followups": [
         "How would this change with an object reference parameter?",
@@ -97,9 +97,9 @@
     {
       "id": "BASE-02",
       "question": "A copied structure contains a string, a nested table, and an object reference. Is it an independent snapshot?",
-      "answer": "Not completely. The copied string and nested internal table behave as independent values when changed. A copied object reference still points to the same object. Changing that object through either structure can therefore affect what the other sees. For a true snapshot, I decide how to handle every mutable referenced object instead of assuming ordinary assignment clones it.",
-      "detail": "Suppose ls_request contains a note, an item table and a reference to a pricing object. I copy it to keep a before-change version. Editing the copied note or item values does not change the original value components. But calling a setter on the copied pricing reference changes the same pricing object used by the original structure.\n\nIf the snapshot must preserve the old price, I store the calculated price as a value, use an immutable object or implement a deliberate copy of the required object state. A full clone needs rules for shared identities and cycles. Runtime memory-sharing optimizations do not change these value-versus-reference rules; a deep ABAP type is not automatically a deep object clone.",
-      "pitfall": "A deep ABAP type is not a promise that ordinary assignment recursively clones the entire object graph.",
+      "answer": "The string and nested table have value semantics, so editing their copied values leaves the original values intact. The copied object reference still points to the same object. A change to that object's state is visible through both structures.",
+      "detail": "A copied request contains a note, line items and a pricing object. Changing the copied note or an item's quantity leaves the original request unchanged. Changing the price through the copied reference affects the pricing object used by both requests.\n\nFor an audit snapshot I store the calculated price as a value, use an immutable object or explicitly copy the needed state. A full clone also needs rules for references shared by several objects and for cycles.",
+      "pitfall": "ABAP can share memory internally until a value changes. That optimization is separate from sharing a mutable object through references.",
       "followups": [
         "Which components need copying for an audit snapshot?",
         "How would you test sharing without inspecting memory addresses?"
@@ -122,9 +122,9 @@
     {
       "id": "BASE-03",
       "question": "A large temporary internal table is no longer needed. When would you choose CLEAR or FREE?",
-      "answer": "For an internal table without a header line, CLEAR and FREE both remove the rows. CLEAR keeps the initial memory allocation available; FREE releases that allocation too. I use CLEAR when I expect to refill the table soon, and FREE when it is finished for now. Neither removes the variable declaration or guarantees that the operating system immediately shows lower process memory.",
-      "detail": "A package loop fills a small work table, processes it and starts the next package. CLEAR is often a sensible reset because the table will be used again. Repeatedly freeing and allocating it may add unnecessary work. After a one-off large reconciliation, FREE may be appropriate when the table will no longer be needed.\n\nI distinguish memory used by current rows from memory retained for future use, and measure in the relevant ABAP session. CLEAR does not promise to retain every byte the table ever needed. FREE also does not destroy an object that another reference still reaches. A single process-memory number cannot explain all of those separate lifetimes.",
-      "pitfall": "Do not claim CLEAR retains every byte ever allocated, or that FREE destroys referenced objects still reachable elsewhere.",
+      "answer": "For a table without a header line, both CLEAR and FREE remove all rows. CLEAR retains the initial allocation and suits a table I will refill soon. FREE releases that allocation too, which helps after a large one-off operation.",
+      "detail": "I use CLEAR between packages when I refill the same work table. After a large reconciliation, I can use FREE if the table is no longer needed. I compare ABAP memory snapshots to measure the difference.\n\nIn obsolete code with a header line, CLEAR on the table name clears the header. Adding [] targets the table body. FREE affects the body. Neither operation guarantees an immediate drop in operating-system process memory.",
+      "pitfall": "CLEAR can release excess table memory. FREE still leaves referenced objects alive if other references reach them.",
       "followups": [
         "What changes for an obsolete table with a header line?",
         "Which memory measurement would verify the effect?"
@@ -138,6 +138,11 @@
       "level": "Advanced",
       "references": [
         {
+          "title": "SAP: FREE",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/free",
+          "note": "Compare the memory retained after CLEAR with the memory released by FREE."
+        },
+        {
           "title": "SAP: CLEAR",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear?locale=en-US&state=PRODUCTION&version=latest",
           "note": "CLEAR releases table rows but retains the initial memory requirement; FREE releases that too."
@@ -147,9 +152,9 @@
     {
       "id": "BASE-04",
       "question": "A dynamic ASSIGN fails, but IS ASSIGNED is still true. How can the program update the wrong field?",
-      "answer": "The field symbol may still point to the previous successful target after a failed dynamic ASSIGN. IS ASSIGNED only says it points somewhere; it does not prove the latest lookup worked. I check the ASSIGN result immediately. Where supported, ELSE UNASSIGN makes failure clear. Otherwise I unassign before the lookup and handle failure before writing through the field symbol.",
-      "detail": "A generic mapper first assigns component PRICE and writes an amount. It then tries the misspelled component PRCIE using the same field symbol. If that lookup fails but the old assignment remains, checking only IS ASSIGNED can allow the next write to change PRICE again. The program has updated a real field, but the wrong one.\n\nI test the sequence of one successful lookup followed by one failed lookup. An isolated failure test can miss the stale assignment. The mapper should reject the unknown component or follow a clearly defined skip rule, and it must not write through the old alias. I verify release support before using ELSE UNASSIGN syntax.",
-      "pitfall": "An assigned field symbol is not evidence that the most recent dynamic ASSIGN succeeded.",
+      "answer": "A failed dynamic ASSIGN can leave the field symbol pointing to its previous target. IS ASSIGNED reports that old binding too. I check sy-subrc immediately and use ELSE UNASSIGN where supported, or unassign the symbol before the lookup.",
+      "detail": "A mapper assigns PRICE, then looks for PRCIE by mistake. If the second lookup fails and the code checks only IS ASSIGNED, the next write may change PRICE again.\n\nMy regression test performs a successful lookup followed by a failed one. I check that the original field retains its value and that the unknown name is rejected or skipped according to the agreed rule.",
+      "pitfall": "A test that starts with an unassigned symbol can miss the stale binding.",
       "followups": [
         "How would you fix this on a release without ELSE UNASSIGN?",
         "Why can a test containing only the invalid name miss the defect?"
@@ -172,9 +177,9 @@
     {
       "id": "BASE-05",
       "question": "A READ TABLE fails, yet a later IF sy-subrc = 0 takes the success branch. What do you inspect?",
-      "answer": "sy-subrc holds the result of the most recent statement that set it. It is not permanently attached to READ TABLE. Another statement between the read and the IF may have replaced the value. I check it immediately or save it in a named variable. Table expressions have their own exception or predicate behavior, so I do not assume they work like READ TABLE.",
-      "detail": "A READ TABLE does not find an order. Before checking the result, the program uses FIND to prepare a log message, and FIND succeeds. The later IF sy-subrc = 0 now checks the FIND result, so it enters the success branch even though the order lookup failed.\n\nI move the decision directly after the read or preserve the read result before doing other work. The regression case includes a missing order and successful log preparation, because that is the sequence that caused the bug. Not every statement changes sy-subrc, so I inspect the actual intervening statements rather than guess. A modern table expression must be handled according to its documented missing-row behavior.",
-      "pitfall": "Not every statement resets sy-subrc, and a table expression is not a drop-in sy-subrc-producing READ TABLE.",
+      "answer": "I find the last statement that set sy-subrc. A later operation may have replaced the READ TABLE result before the IF. I test the return code immediately after the read or save it before doing any other work.",
+      "detail": "READ TABLE fails to find an order. A subsequent FIND succeeds while preparing a log message. IF sy-subrc = 0 now checks the successful FIND, so the code treats the missing order as found.\n\nI reproduce both operations in the test. A value read using a table expression needs its own missing-row handling. For an existence test, I can use the result of line_exists directly.",
+      "pitfall": "A value read with a table expression does not set sy-subrc like READ TABLE. Handle a missing row explicitly.",
       "followups": [
         "Which exact statement last wrote sy-subrc?",
         "Would line_exists plus a second lookup improve this case?"
@@ -197,9 +202,9 @@
     {
       "id": "BASE-06",
       "question": "An import must reject precision loss rather than silently round or truncate. Where does EXACT help?",
-      "answer": "EXACT checks that an assignment or calculation can produce its target value without losing information. It raises an appropriate exception when that is impossible. CONV uses normal conversion rules and is not the same check. I catch conversion failures at the input boundary and explain them to the caller. I still validate business rules, because an exact value can still be forbidden.",
-      "detail": "An import receives a text value longer than the fixed-length target field. A normal conversion may discard characters, while a lossless conversion can reject that input. For a packed result with two decimals, a calculation such as one divided by three cannot be represented exactly, so EXACT is useful if rounding is prohibited.\n\nIf the business actually requires rounding, I apply the agreed rounding rule explicitly instead of treating every inexact result as invalid. I also check rules such as a positive amount, a known currency or an allowed identifier. EXACT can detect loss of technical information; it cannot decide whether a perfectly representable negative amount is acceptable for this document.",
-      "pitfall": "EXACT does not prove that a technically representable value is an allowed business value.",
+      "answer": "I use EXACT when the input must fit the target type without information loss. It raises an exception if the required assignment or calculation cannot be exact. CONV applies normal conversion rules, which may allow rounding or truncation.",
+      "detail": "A five-character ID must fit a four-character field. A normal conversion could drop the last significant character. EXACT lets the import reject the row. Likewise, one third cannot fit exactly in a packed decimal field with two decimal places.\n\nI report the affected field and row when conversion fails. If rounding is part of the business rule, I apply it explicitly. I still check restrictions such as a positive amount and a valid currency.",
+      "pitfall": "A negative quantity can fit the target type exactly. Its business meaning still needs validation.",
       "followups": [
         "Which exception family would you translate at the import boundary?",
         "When would requiring exactness reject a legitimate business calculation?"
@@ -222,8 +227,8 @@
     {
       "id": "BASE-07",
       "question": "Two invoice totals differ by one cent although both use decimal types. How do you diagnose rounding?",
-      "answer": "I check where rounding happens, which rounding mode is required and the precision of intermediate values. Rounding each line and then adding can differ from adding first and rounding the total. Decimal types do not decide that business rule for me. I keep the currency context and write tests for values near the rounding boundary.",
-      "detail": "Assume the agreed rule is half-up rounding to two decimals. Two positive line results are each 0.005. If each line is rounded first, each becomes 0.01 and the total is 0.02. If I add the precise values first, the sum is 0.010 and rounds to 0.01. Both calculations follow their chosen order, but only the specified order is correct for the document.\n\nI compare the implementation with that rule, including intermediate assignments that may already round a value. I test multiple small lines, negative amounts where allowed and currency-specific requirements. Changing the display to two decimals or choosing decfloat34 does not by itself settle when or how the business wants rounding.",
+      "answer": "I compare the rounding mode, the precision of each intermediate value and the step where rounding occurs. Rounding each line before adding can differ from rounding the final sum. The currency and document rules decide which result is correct.",
+      "detail": "With half-up rounding to two decimal places, two positive lines of 0.005 each become 0.01 each, totaling 0.02. Add first and the sum is 0.010, which rounds to 0.01. The order of operations explains the cent.\n\nI inspect intermediate assignments for hidden rounding. I test several small lines, negative amounts where permitted, and currencies with different decimal places.",
       "pitfall": "Choosing decfloat34 or formatting two decimals does not settle the business rounding policy.",
       "followups": [
         "How do negative half-way values affect the selected mode?",
@@ -247,9 +252,9 @@
     {
       "id": "BASE-08",
       "question": "Why can replacing MOVE-CORRESPONDING with CORRESPONDING erase an existing structure field?",
-      "answer": "Plain CORRESPONDING builds a new result. Fields missing from the source therefore become initial in that result. MOVE-CORRESPONDING between structures keeps unmatched fields already in the target. A CORRESPONDING expression with BASE can start from existing values, but matching source fields still overwrite them, even with initial values. I choose the form based on the intended update behavior.",
-      "detail": "The existing request has status Approved and a note. The incoming structure contains only a new note. MOVE-CORRESPONDING updates the note and leaves the status. Assigning a plain CORRESPONDING result replaces the whole target with a new value, so the unmatched status becomes initial. Supplying the existing structure as BASE preserves that unmatched status.\n\nNow consider a source type that also contains status, but with a blank value. Status matches by name, so it can overwrite the BASE value with blank. BASE is not an automatic ignore-empty or PATCH rule. If an API must distinguish an omitted field from an explicitly cleared field, I define and test field-presence handling separately.",
-      "pitfall": "BASE preserves unmatched components; it does not mean ignore every initial source value or implement PATCH automatically.",
+      "answer": "MOVE-CORRESPONDING updates matching structure fields in place. Plain CORRESPONDING builds a new value with initial values for unmatched fields. BASE starts from the existing structure, but a matching source field can still overwrite the target with an initial value.",
+      "detail": "A request has status Approved. The incoming structure contains only a note. MOVE-CORRESPONDING keeps the status. Assigning a fresh CORRESPONDING result clears it. Using the existing request as BASE keeps Approved.\n\nIf the source also contains an empty status field, that field matches and can clear Approved even with BASE. For partial updates I track whether the caller supplied each field, so omission and deliberate clearing remain distinct.",
+      "pitfall": "BASE alone cannot implement PATCH semantics. A matching field may be explicitly empty.",
       "followups": [
         "What happens when status exists but is initial in the source?",
         "How do table BASE semantics differ from structure merging?"
@@ -263,6 +268,11 @@
       "level": "Advanced",
       "references": [
         {
+          "title": "SAP: CORRESPONDING and BASE",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/corresponding-basic-form?locale=en-US&state=PRODUCTION&version=latest",
+          "note": "Check which components are preserved, replaced or initialized."
+        },
+        {
           "title": "SAP: Working with structures",
           "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/working-with-structures?locale=en-US",
           "note": "Compares MOVE-CORRESPONDING with CORRESPONDING and BASE."
@@ -272,8 +282,8 @@
     {
       "id": "BASE-09",
       "question": "Unsorted orders must be processed once per customer with their member rows. How does GROUP BY change the loop?",
-      "answer": "LOOP AT with GROUP BY collects rows with equal group keys even when they are not adjacent. The outer loop then runs once per group. LOOP AT GROUP can process that group's members. This avoids relying on the input being sorted for traditional control-level processing. I still define the required group and member order rather than assume grouping provides the business sort order.",
-      "detail": "The input customer sequence is A, B, A. Grouping by customer creates two groups, and both A orders belong together despite being separated in the input. The group loop runs twice. Inside the A group, a member loop can calculate its total or process each of its orders.\n\nI use an explicit group key when it makes the code easier to follow. If I request WITHOUT MEMBERS because only distinct customers are needed, I cannot later loop over the missing group members. This processing happens on an internal table in ABAP memory, not as database aggregation. If the output must be customer-sorted, I express and test that ordering instead of relying on encounter order.",
+      "answer": "LOOP AT with GROUP BY groups equal keys even when their rows are far apart. The outer loop runs once per group. LOOP AT GROUP visits the members. No preliminary sort is required for grouping, but I specify any required output order.",
+      "detail": "Orders arrive for A, B and A. The outer loop runs twice. The member loop for A sees both orders and can add their amounts. The first A row by itself is only a representative, so its amount is not the group total.\n\nWITHOUT MEMBERS works when I only need distinct keys, but then I cannot loop over the members. If the database can return the totals directly and I do not need individual orders, I consider SQL aggregation.",
       "pitfall": "Grouping an internal table is not database aggregation, and its default group order is not automatically business sort order.",
       "followups": [
         "When would you aggregate at the database instead?",
@@ -297,9 +307,9 @@
     {
       "id": "BASE-10",
       "question": "A FILTER expression is proposed for a standard table with an empty primary key. Is that enough?",
-      "answer": "An empty primary key alone is not enough for the basic FILTER form. It needs a suitable sorted or hashed key. A standard table can work if it has a suitable secondary key selected with USING KEY. The condition must also follow the chosen key rules. For an arbitrary condition, a FOR expression or a normal loop may be clearer.",
-      "detail": "A standard table keeps orders in arrival order but also has a sorted secondary key starting with customer. A key-based FILTER can use that secondary key to select a customer according to the supported predicate rules. The table does not need to lose its arrival-order use just to gain another access path.\n\nA condition combining unrelated fields with a complex OR is a different problem. I do not force it into FILTER just because the syntax looks shorter. A straightforward loop or suitable FOR expression can express the intended rule more clearly. I check the actual key definition and target-release syntax, then measure if performance matters; the keyword alone does not prove a faster implementation.",
-      "pitfall": "FILTER is not a general-purpose synonym for every WHERE expression supported by LOOP or FOR.",
+      "answer": "No. Basic FILTER requires a sorted or hashed key. For a standard table, specify a suitable secondary key with USING KEY. Cover a leading part of a sorted key, or compare every component of a hash key for equality.",
+      "detail": "Orders stay in arrival order in a standard table. A sorted secondary key starts with customer, followed by order ID. I can use that key to select all orders for one customer without reordering the source table.\n\nThe basic FILTER condition combines key comparisons with AND. For an OR across unrelated fields I use a loop or FOR expression. For a single pass I weigh any speedup against creating and maintaining the key.",
+      "pitfall": "A condition that works in LOOP or FOR can be invalid in FILTER. Check the chosen key and the operators it supports.",
       "followups": [
         "What must a hashed-key predicate provide?",
         "Would adding a secondary key be worthwhile for a single filtering pass?"
@@ -322,9 +332,9 @@
     {
       "id": "BASE-11",
       "question": "A REDUCE expression calculates a maximum, but all-negative input returns zero. What went wrong?",
-      "answer": "The initial accumulator value is wrong for this input. Starting a maximum at zero makes zero a candidate, even if every real value is negative. I start from a valid member or represent no result explicitly. I also define what empty input means. REDUCE makes the loop concise, but it does not choose the correct starting value or numeric type for me.",
-      "detail": "For values -8 and -3, the maximum is -3. An accumulator initialized to zero stays at zero because neither input is larger. The result looks like a valid number but does not occur in the input and is not its maximum. Initializing from a valid first member avoids that invented candidate.\n\nAn empty table needs a separate decision: perhaps return an optional result, or raise a meaningful exception if at least one value is required. I test empty, all-negative, mixed and single-value inputs. I also check intermediate type limits and rounding. A reviewer should be able to see initialization, comparison and update clearly; if the expression hides them, I use a named step or loop.",
-      "pitfall": "REDUCE does not supply mathematically correct initial values or empty-set semantics on the developer's behalf.",
+      "answer": "Initializing the maximum to zero adds a candidate that is greater than every negative input. I start from the first actual value after checking for empty input, or track whether a value has been seen. The accumulator type must also fit the data.",
+      "detail": "For -8 and -3 the maximum is -3. Starting at zero, neither comparison updates the accumulator. Starting at -8, the second comparison replaces it with -3.\n\nFor an empty table I return an explicit absence or raise an exception, depending on the contract. I also test one row, mixed signs and values near the type limits. If REDUCE makes the initial state hard to see, a loop may be clearer.",
+      "pitfall": "For empty input REDUCE returns its initial accumulator. Decide what an empty maximum should mean before choosing that value.",
       "followups": [
         "How would you represent maximum of an empty set?",
         "Can a narrow accumulator overflow before assignment to a wider result?"
@@ -347,9 +357,9 @@
     {
       "id": "BASE-12",
       "question": "A report accepts a filter value and a sort-column name. Is escaping quotes sufficient for safe SQL?",
-      "answer": "No. A filter value and a column name are different kinds of input. I pass values through host variables in static ABAP SQL where possible. For a configurable column or dynamic clause, I map approved choices to known SQL elements and reject anything else. Escaping quotes in a value does not make arbitrary SQL text safe or authorized.",
-      "detail": "A customer name containing an apostrophe should be treated as a value, not assembled into executable SQL text. A requested sort option is different: I map an accepted choice such as newest to a known timestamp column and direction. I do not accept any string and insert it as ORDER BY syntax.\n\nMandatory authorization restrictions are built separately from optional user filters. The user must not be able to remove them by changing a filter or sort parameter. I test unknown columns, invalid directions and inputs containing SQL-like text, as well as ordinary names. Safe quoting protects one kind of value; it does not approve table names, operators, whole conditions or access to restricted data.",
-      "pitfall": "Input that is safely quoted as a literal is not therefore safe as SQL syntax or an authorized data access.",
+      "answer": "No. I pass filter values as host variables in static ABAP SQL. For a dynamic sort column or direction, I map approved choices to known SQL elements and reject unknown options. Mandatory access checks apply independently of user filters.",
+      "detail": "A customer's name may contain an apostrophe. I pass it as data. For sorting, the choice “newest” maps to a known timestamp field in descending order. The client never supplies the ORDER BY clause itself.\n\nI test unknown fields, invalid directions, ordinary names and restricted records. Adding or removing a search filter must leave the required authorization conditions in place.",
+      "pitfall": "Quoting a text value does not validate a column name or grant access to data. Check those separately.",
       "followups": [
         "How would you test an input that is valid syntax but unauthorized?",
         "Which parts of the SQL shape can remain completely static?"
@@ -372,8 +382,8 @@
     {
       "id": "BASE-13",
       "question": "A resource release is placed only in CLEANUP. Why can it remain unreleased after success?",
-      "answer": "CLEANUP is not a finally block that runs after every TRY. It is used during the relevant exception propagation to an outer handler. It does not run just because normal processing reaches ENDTRY. I arrange release on success and on the required error paths. I also check who owns the resource so I do not release framework-owned locks too early.",
-      "detail": "A method opens an application-owned temporary handle and processes data successfully. If release exists only in CLEANUP, reaching ENDTRY normally leaves that handle open. An exception caught inside the same TRY also does not make CLEANUP a universal after-CATCH step. I therefore make the successful release and exceptional release paths explicit.\n\nI test normal completion, a locally handled exception and an exception that leaves for an outer handler. Release can fail too, so I handle that without hiding the original error or letting an exception escape CLEANUP. The same reasoning applies to lock ownership: cleanup must respect the intended lifetime, not remove a framework lock while the business transaction still needs it.",
+      "answer": "CLEANUP runs when an exception from this TRY propagates to an outer handler. It does not run on normal completion or after a CATCH in the same TRY. I release resources I own on each applicable exit path.",
+      "detail": "A method opens a temporary file handle and finishes normally. If the only close operation is in CLEANUP, the handle remains open. I include a release on the normal path and check the locally handled error path too.\n\nI test normal return, a local CATCH and an outer CATCH. If release itself fails, I preserve the original error and handle the new failure inside CLEANUP. I leave framework-owned locks under the framework's control.",
       "pitfall": "Do not assume CLEANUP automatically runs after a CATCH in the same TRY, or release framework-owned locks prematurely.",
       "followups": [
         "What changes when the exception is caught inside the same TRY?",
@@ -388,6 +398,11 @@
       "level": "Senior",
       "references": [
         {
+          "title": "SAP: CLEANUP",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/cleanup?locale=en-US&state=PRODUCTION&version=latest",
+          "note": "Check which exceptions cause the runtime to leave the current TRY block through CLEANUP."
+        },
+        {
           "title": "SAP: Exception system response",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENEXCEPTIONS_SYSTEM_RESPONSE.html",
           "note": "Explains stack unwinding and when CLEANUP blocks run or do not run."
@@ -397,9 +412,9 @@
     {
       "id": "BASE-14",
       "question": "An optional limit parameter is omitted in one call and explicitly set to zero in another. How can a method distinguish them?",
-      "answer": "IS SUPPLIED checks whether the caller passed the parameter. IS INITIAL checks its value. Those are different: an omitted parameter and an explicit zero can both contain zero. I use presence only when omission has a defined meaning in the API. A wrapper must preserve that meaning, because forwarding its own initial variable makes the downstream parameter supplied.",
-      "detail": "A helper treats an omitted limit as use the configured default, while a supplied zero means return no rows. Checking IS INITIAL cannot distinguish these calls. IS SUPPLIED can, so the helper first decides which meaning the caller requested and then applies the value rule.\n\nA wrapper introduces another risk. If it always forwards its own optional parameter variable, the next method sees a supplied argument even when the original caller omitted it. I test the direct calls and the wrapper path, and forward conditionally or pass explicit presence information where appropriate. OPTIONAL permits omission; it does not automatically carry that omission through every later method call.",
-      "pitfall": "OPTIONAL does not automatically preserve absent-versus-present semantics across another method boundary.",
+      "answer": "IS SUPPLIED tells me whether this caller passed an argument. IS INITIAL tests its value. An omitted numeric parameter and an explicit zero can both be initial. A wrapper that always forwards its variable makes the argument supplied to the next method.",
+      "detail": "A helper uses the configured limit when the caller omits it. Explicit zero means return no rows. I check IS SUPPLIED before interpreting the number and handle zero before issuing the query.\n\nI test omission, zero and a positive limit both directly and through a wrapper. I can forward the argument conditionally or pass a separate presence flag if the API needs one.",
+      "pitfall": "An API that treats zero as “no rows” needs an explicit check. In ABAP SQL, UP TO 0 ROWS does not request an empty result.",
       "followups": [
         "What happens when a wrapper always forwards an optional argument?",
         "Would an explicit request structure with a presence flag be clearer?"
@@ -413,6 +428,11 @@
       "level": "Advanced",
       "references": [
         {
+          "title": "SAP: UP TO and OFFSET",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-up-to-offset?locale=en-US&state=PRODUCTION&version=classic_2025",
+          "note": "The value zero in UP TO n ROWS has a special meaning in ABAP SQL."
+        },
+        {
           "title": "SAP: IS SUPPLIED",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rel-exp-is-supplied",
           "note": "Presence of an actual argument is independent of its initial value."
@@ -422,9 +442,9 @@
     {
       "id": "BASE-15",
       "question": "A single-line INSERT INTO TABLE hits an existing unique primary key. Does it update the existing row?",
-      "answer": "No. In this single-row internal-table INSERT case, a duplicate unique primary key prevents insertion and is reported through sy-subrc. The existing row is not updated. I decide whether duplicates should be rejected, merged or replaced and implement that decision explicitly. Other insertion forms and secondary-key conflicts can behave differently, so I do not generalize this return-code rule.",
-      "detail": "An import contains order 7 twice, first with amount 100 and then with amount 200. Inserting both into a hashed table with a unique order key does not replace 100 with 200 automatically. If the program ignores the failed insertion, it may silently keep the first row and hide conflicting input.\n\nI define the import rule before coding. Identical duplicates might be acceptable, in which case I compare the relevant values. Conflicting duplicates should produce a useful error with the order and input position, unless a deliberate replacement rule exists. I check sy-subrc immediately for this operation and test both cases. Uniqueness prevents duplicate keys; it does not explain which business value should win.",
-      "pitfall": "Uniqueness enforcement is not a complete deduplication policy, and INSERT is not an automatic upsert.",
+      "answer": "No. For a single-row INSERT INTO TABLE with a duplicate unique primary key, sy-subrc is 4 and the existing row stays unchanged. I check the code immediately and apply the agreed rule for rejecting, merging or replacing duplicate input.",
+      "detail": "An import contains order 7 twice, with amounts 100 and 200. After both inserts into a hashed table keyed by order ID, the amount is still 100. Ignoring the second return code hides the conflict.\n\nI distinguish a repeated identical row from different data under the same key. If the policy rejects conflicting duplicates, the error should identify the order and source row. I test both cases.",
+      "pitfall": "A conflict on a unique secondary key can raise CX_SY_ITAB_DUPLICATE_KEY. Check the rules for the specific insertion form.",
       "followups": [
         "What should happen for identical versus conflicting duplicates?",
         "Why must constructor-expression and secondary-key failures be checked separately?"
@@ -438,6 +458,11 @@
       "level": "Advanced",
       "references": [
         {
+          "title": "SAP: INSERT into an internal table",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/insert-itab?locale=en-US&state=PRODUCTION&version=latest",
+          "note": "A duplicate primary key and a duplicate unique secondary key have different failure modes."
+        },
+        {
           "title": "SAP: Populating internal tables",
           "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/populating-internal-tables",
           "note": "Single-line insertion with duplicate unique primary key returns sy-subrc 4."
@@ -447,9 +472,9 @@
     {
       "id": "BASE-16",
       "question": "An authorization helper returns an empty range table. Why is WHERE field IN range unsafe as the only access restriction?",
-      "answer": "An empty ABAP selection range means no restriction for IN. It does not mean the user is allowed no values. If an authorization lookup returns no allowed plants, I return no data or reject the request before querying. I keep mandatory access restrictions separate from optional user filters. Nonempty ranges also have inclusion and exclusion rules, not just list membership.",
-      "detail": "A user has no permission for any plant. The helper returns an empty range, and a query uses WHERE plant IN that range as its only access check. The initial range does not narrow the selection, so the query can expose records the user should never see. The program must handle the no-permission result explicitly first.\n\nI test a user with no allowed plants, one allowed plant and relevant exclusions. I also test that adding or omitting a user search filter cannot remove the mandatory restriction. An empty optional filter may correctly mean show all permitted data; an empty authorization result means no permitted data. They must not share an ambiguous representation without an explicit check.",
-      "pitfall": "An empty ABAP selection range is not the same as an SQL list containing zero allowed values.",
+      "answer": "An empty ABAP selection range places no restriction on IN. If the authorization lookup finds no permitted values, I deny access or return no data before the query. I keep this decision separate from optional search filters.",
+      "detail": "A user has access to no plants. Passing an empty range to WHERE plant IN @lt_plants would let every plant through that condition. I stop before querying and check that neither rows nor aggregate totals are returned.\n\nA range containing only exclusions allows all values except those excluded. I test that separately from a range with one permitted plant. An empty optional search filter can still mean all permitted data.",
+      "pitfall": "Do not use the same empty range to represent both unrestricted access and no permission without a separate authorization result.",
       "followups": [
         "How do you distinguish an optional filter from mandatory authorization?",
         "What result do you expect from a range containing only exclusions?"

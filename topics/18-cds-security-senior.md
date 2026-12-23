@@ -1,6 +1,6 @@
 # Senior CDS, query contracts and security
 
-Diagnose data leaks, identity defects and query errors through the actual consumer boundary. Preserve business semantics, authorization and supported contracts when redesigning the model.
+Trace what a service user can read or change. Verify row identity, filter handling, totals, paging and authorization through the actual consumer.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Diagnose data leaks, identity defects and query errors through the actual consum
 
 **Level:** Senior
 
-**Short answer:** Trace the entity that the service actually reads and its access rules. DCL on the base view does not automatically protect every higher view or navigation path. Define the required restrictions, using supported inheritance and mappings where appropriate. Test both allowed and denied data. A UI filter or #CHECK annotation alone cannot create the missing security rule.
+**Short answer:** Find the entity the service actually reads. A base CDS access rule does not automatically protect the views above it. Define DCL for the exposed entity or explicitly inherit suitable conditions and map the fields. Test navigation and direct access with restricted users.
 
-**Reasoning and example:** Create similar orders in sales organizations A and B, then use an identity allowed only for A. Compare direct base reads, the exposed projection, and association navigation. This reveals where the intended restriction stops being applied, rather than assuming the layer with DCL secures all later layers.
+**Reasoning and example:** A user may see orders only in sales organization A. Create comparable orders in A and B. Compare the base read, the exposed projection and association navigation to find where B becomes visible.
 
-Include counts, value helps, and alternative service paths. A hidden organization's key or count can still disclose information even when its rows are absent from the main list. Preserve legitimate access and any deliberate documented exceptions while fixing the rule. Keep RAP update and action permissions separate: proving which rows a user can read does not prove which operations that user may perform.
+Test counts, value helps and alternative services. A hidden key or count can still disclose information. Retest permitted access and check RAP update and action authorization separately.
 
-**Avoid this mistake:** Do not add #CHECK and assume it creates a missing rule.
+**Avoid this mistake:** A UI filter or @AccessControl.authorizationCheck: #CHECK alone cannot create a missing DCL rule.
 
 **Interviewer follow-ups:**
 
@@ -50,13 +50,13 @@ Review security where consumers enter the model, rather than assuming that lower
 
 **Level:** Senior
 
-**Short answer:** Permission to update an order in A does not automatically allow moving it into B. Check both the current object and the proposed target values at the appropriate operation boundary. Supported prechecks can help reject disallowed input before it enters the buffer. Cover creates, updates, and derived changes. Keep the complete authorization and business validation design, not just the existing-instance check.
+**Short answer:** No. Instance authorization checks the order's existing state in A. Check the proposed organization B separately in a supported precheck before the change enters the buffer. Also cover creation and changes produced by internal logic.
 
-**Reasoning and example:** An approver can edit an order in organization A, so the check against its current state succeeds. The update payload changes Organization to B, which the user is not allowed to choose. Without a target-value check, permission for A becomes an unintended route into B.
+**Reasoning and example:** An approver may correct the delivery date in A. The same user submits Organization = B. The first edit is allowed, but the second must be rejected if the user lacks permission for B.
 
-Test A-to-A changes, denied A-to-B changes, initial values, and several inputs in one request. If a determination derives the organization, that result must also remain within the intended rules. Internal local-mode updates should sit behind a properly checked public operation, not provide an indirect way to submit forbidden values. Creation needs its own checks because there is no existing instance whose authorization settles the question.
+Test missing and initial values, mixed requests and a determination that derives the organization. Preserve authorization on the public operation even if it uses IN LOCAL MODE internally. Creation needs its own checks because there is no existing order.
 
-**Avoid this mistake:** Do not equate authorization for the current object with authorization for any future object state.
+**Avoid this mistake:** An existing-instance check cannot decide whether every proposed change is permitted.
 
 **Interviewer follow-ups:**
 
@@ -105,13 +105,13 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Level:** Senior
 
-**Short answer:** No. The count must describe the same authorized, filtered result as the returned rows, before paging. A custom provider cannot assume remote or manually assembled data is protected automatically by database access control. Apply the same restrictions to data, count, and supported aggregates. If an operation cannot be answered securely and correctly, reject it clearly instead of returning misleading information.
+**Short answer:** No. Use the same access rules and filters for rows, counts and supported aggregates. Count the permitted matches before paging, including for count-only requests. A custom provider must enforce these restrictions for remote and manually assembled data too.
 
-**Reasoning and example:** A user can see five permitted orders, but the service returns a total count of 900 including hidden orders. The list has filtered the rows, yet the count still reveals information. Use one consistent definition of the permitted result before calculating its count or selecting a page. Do not simply fetch everything remotely and hide only the displayed rows.
+**Reasoning and example:** Only five of 900 orders are visible to the user. Returning five rows with a total of 900 reveals the existence of hidden orders. The filtered total must be five, even when the page contains just two.
 
-Test a user with no access, a count-only request, filters, ordering, and any navigation or aggregation the service supports. A count-only request must still apply permissions even when no rows are requested. If the remote source cannot support the required secure selection, choose a suitable safe implementation or explicitly reject the unsupported request.
+Test a user with no access and repeat with navigation, aggregation and count-only requests. If the provider cannot enforce the required restriction, reject the unsupported request explicitly.
 
-**Avoid this mistake:** Filtering only the displayed page leaves count, aggregates and existence checks exposed.
+**Avoid this mistake:** Filtering the displayed page alone can leave totals and existence checks exposed.
 
 **Interviewer follow-ups:**
 
@@ -160,13 +160,13 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Level:** Senior
 
-**Short answer:** Do not turn a filter-conversion failure into an unrestricted read. Preserve the original AND/OR grouping using a supported expression representation or another safe translation. If the provider cannot support the filter, reject it clearly. Keep mandatory authorization restrictions separate from user filters so neither disappears on an error. Handle dynamic field names and values through supported safe APIs.
+**Short answer:** Preserve the complete filter, including AND and OR grouping, using a supported representation. If a faithful translation is impossible, reject the request explicitly. Enforce mandatory access rules independently of user filters, including when parsing fails.
 
-**Reasoning and example:** The filter means either region A with amount above 100, or region B with Urgent true. Converting that into separate region and amount ranges can change which records match. A request that should return selected urgent B records may instead return too much or hide legitimate matches.
+**Reasoning and example:** The user wants (region A and amount above 100) or (region B and urgent). Separate lists of regions and amounts lose the relationship. An urgent B order for 50 must still match, while a nonurgent B order for 200 must not.
 
-Create test rows that distinguish the original grouped expression from the simplified one. Include an unsupported function and verify that its failure returns the documented error rather than all records. Authorization restrictions must remain in force regardless of filter parsing. If the backend cannot express the requested condition faithfully, an explicit unsupported-request response is safer and more useful than a successful-looking incorrect dataset.
+If get_as_ranges cannot represent the expression, check the supported filter tree or a safe target-specific translation. Validate field names and values. Test unsupported functions and confirm no error path broadens the result.
 
-**Avoid this mistake:** A swallowed filter exception must not become an unrestricted selection.
+**Avoid this mistake:** Never replace a failed filter conversion with an unrestricted read.
 
 **Interviewer follow-ups:**
 
@@ -215,13 +215,13 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Level:** Senior
 
-**Short answer:** Use a deterministic sort order with a unique tie-breaker. Then decide what consistency the caller needs across pages. Stable ordering does not freeze the data: an insertion can still shift offset-based pages. Use a supported continuation or snapshot approach where required, or document the weaker behavior of a live list. A complete export needs stronger planning than ordinary UI browsing.
+**Short answer:** Use a deterministic order with a unique tie-breaker. Offset pages can still shift when rows change. Agree whether a live list is sufficient or a reproducible snapshot is required. Choose a supported continuation or snapshot mechanism with the needed guarantees.
 
-**Reasoning and example:** Twenty orders share the same creation date. Sorting only by that date leaves their relative order unclear, so add an appropriate unique key as a tie-breaker. Now insert an order between page requests: even with that stable order, an offset can move and cause a repeated or missed row. These are two different problems.
+**Reasoning and example:** Page one shows orders 10 and 20. Insert order 15 before fetching the next page. Skipping two now returns 20 again. A unique sort resolved ties, but the offset changed.
 
-Clarify whether the screen should show a changing current list or the caller needs a reproducible extraction. Test equal sort values, descending order, insertions, deletions, empty pages, and changing counts. Choose a supported mechanism that meets the requirement and state its limits. Adding ORDER BY fixes ambiguous ordering, but cannot alone promise a frozen dataset across separate requests.
+Test descending order, equal dates, inserts, deletes, empty pages and count changes. A continuation token can help with navigation. Verify separately whether it preserves a consistent snapshot for a full export.
 
-**Avoid this mistake:** Adding ORDER BY alone does not guarantee a frozen dataset across requests.
+**Avoid this mistake:** ORDER BY does not freeze a changing data set across requests.
 
 **Interviewer follow-ups:**
 
@@ -270,13 +270,13 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Level:** Senior
 
-**Short answer:** Find out what one result row should represent and why the join produces more than one matching text. Check language, validity dates, and any other condition needed for uniqueness. Fix that relationship or aggregate at the correct level. DISTINCT may hide rows without fixing totals. Declaring to-one cardinality does not make duplicate matches disappear.
+**Short answer:** First determine what one row represents. Fix the text association so only the intended language and validity interval match, or separate text lookup from aggregation. DISTINCT may discard legitimate rows or leave an inflated total.
 
-**Reasoning and example:** An order for 100 EUR joins to two language texts. The resulting query now contains two copies of the order amount, so a later sum becomes 200 EUR. The problem is the relationship's actual multiplicity, not simply the appearance of repeated labels. A false to-one declaration can also mislead query optimization.
+**Reasoning and example:** An order for 100 EUR matches two language texts, so SUM returns 200 EUR. Restrict the match to one valid translation and verify the consumer now shows 100 EUR.
 
-Use fixtures with two languages, missing texts, and overlapping validity periods. Decide which text should apply and express the supported condition, or separate text retrieval from aggregation where appropriate. Check both detailed rows and the consuming total. DISTINCT can discard legitimate detail or leave the incorrect aggregate in place, so demonstrate the intended row identity and amount after the real fix.
+Test missing translations and overlapping validity intervals. If several rows are legitimate, choose a separate aggregation level. Verify both the detailed rows and the total.
 
-**Avoid this mistake:** Do not fix an incorrect join by simply declaring a to-one cardinality.
+**Avoid this mistake:** A false to-one cardinality can mislead the optimizer. It cannot remove duplicates.
 
 **Interviewer follow-ups:**
 
@@ -325,13 +325,13 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Level:** Senior
 
-**Short answer:** Do not add amounts in different currencies as though they were the same unit. Group totals by currency or perform an agreed conversion first. Define the target currency, rate type, date, and rounding rule with the business. Preserve the currency and unit links in the model. An annotation describes those links; it does not automatically perform conversion.
+**Short answer:** Return separate totals by currency or convert to an agreed reporting currency before adding. Define the rate type, date and rounding rule. Preserve the CDS links from amounts to currencies and quantities to units. These annotations do not perform conversion.
 
-**Reasoning and example:** A report contains 100 EUR and 100 USD. Showing 200 without a currency policy gives a misleading total. The business may want separate currency totals, or a total in EUR using a specified exchange-rate date. Those are different valid requirements and should be chosen deliberately.
+**Reasoning and example:** At an illustrative rate of 0.90 EUR per USD, 100 USD becomes 90 EUR. Combined with 100 EUR the result is 190 EUR. If the report requires original currencies, show the two original totals separately.
 
-Test mixed currencies, a missing rate, and values that require rounding. Check whether rounding happens per item or after aggregation, because totals can differ. Keep original values where reconciliation needs them and inspect how the real analytical or transactional consumer interprets the fields. The same principle applies to quantities with different units. A correctly annotated amount still needs correctly designed calculation behavior.
+Test missing rates and check whether rounding occurs per line or after aggregation. Keep source amounts for reconciliation. Apply the same unit discipline to quantities.
 
-**Avoid this mistake:** Do not confuse semantic annotations with conversion logic.
+**Avoid this mistake:** A missing rate must not silently turn an amount into zero or a value in the wrong currency.
 
 **Interviewer follow-ups:**
 
@@ -367,13 +367,13 @@ Use the requirement to decide where a value must exist before filtering, orderin
 
 **Level:** Senior
 
-**Short answer:** Check what the projection's provider contract allows on the target release. Put the calculation in a suitable underlying model, a separate read model, or a supported virtual element if its limits fit. Preserve stable identity, permissions, and update behavior. Do not force arbitrary joins into a transactional projection just for display. Test filtering and sorting as well as reading the field.
+**Short answer:** Check the projection's provider contract and target release. Put the expression in an eligible underlying view or a separate read model. Use a virtual element only if it supports the required query behavior. Preserve the transactional key, permissions and update mapping.
 
-**Reasoning and example:** The UI asks for a calculated risk band and wants to filter orders by it. An ABAP-calculated display value might look correct for the current page but not support the required server-side filter. Decide where that value belongs: stored business state, a database expression, or a read-only enrichment with clearly limited query support.
+**Reasoning and example:** The UI must filter all orders by risk band. Computing it in ABAP after selecting one page cannot filter the entire list. Consider a database expression or a stored value with defined recalculation rules.
 
-Identify who recalculates it when source data changes. Then test read, filter, order, and update through the intended binding on the actual release. The transactional entity must still identify the right object and preserve behavior mapping and authorization. A field appearing in a preview proves display in that path, not a complete supported query-and-update design for every consumer.
+Test read, filter, sort and update through the intended binding. Verify recalculation when source data changes and ensure the result still identifies the correct business object.
 
-**Avoid this mistake:** A field that displays in preview is not proof of a supported filterable transactional contract.
+**Avoid this mistake:** A field visible in preview may still lack server-side filtering or sorting.
 
 **Interviewer follow-ups:**
 
@@ -422,13 +422,13 @@ Use the requirement to decide where a value must exist before filtering, orderin
 
 **Level:** Senior
 
-**Short answer:** Do not calculate a million remote scores row by row just to sort a list. A virtual element does not automatically support efficient database sorting or filtering. Consider a suitable stored read model with refresh rules, a supported database calculation, or limited enrichment without global sorting. Agree how fresh results must be and how failures appear. Measure with realistic data.
+**Short answer:** Global sorting must happen before paging. Consider a stored, regularly refreshed score or a supported database calculation. If neither is feasible, agree on a bounded list or display-only enrichment. Measure calls and latency at realistic volume.
 
-**Reasoning and example:** A remote provider supplies each customer's risk score. Sorting all orders by that score may require far more work than displaying scores for one small page. Ten demo rows hide the cost of remote calls, data transfer, and rebuilding the result before paging. Virtual-element logic does not automatically move to HANA.
+**Reasoning and example:** A remote source supplies one risk score per customer. Batch-refresh those scores into a local read model if allowed, then join and sort orders by score before selecting the page. Display the refresh time.
 
-Ask whether scores can be stored and refreshed under an agreed policy, or whether users can work with a bounded result instead. Define what happens when the provider is unavailable and how stale values are marked or reconciled. Measure latency, calls, and transferred rows for both data and count requests. Choose a design that makes the sort correct at the required scale, not merely visually convincing.
+Agree how old a score may be and what to show during an outage. Compare request counts, transfer volume and latency for page and count queries. Enriching ten displayed rows cannot establish the leading ten scores across a million rows.
 
-**Avoid this mistake:** Do not claim that adding a virtual element automatically pushes its logic to HANA.
+**Avoid this mistake:** A virtual element does not automatically move ABAP or remote computation to HANA.
 
 **Interviewer follow-ups:**
 
@@ -464,13 +464,13 @@ Use the requirement to decide where a value must exist before filtering, orderin
 
 **Level:** Senior
 
-**Short answer:** A service key must identify exactly one exposed instance and stay stable. Declaring CDS fields as key does not force a joined query to be unique. Duplicate identities can break navigation, caching, selection, and updates. Fix the query or key design and assess existing consumers. If a public key's meaning must change, plan an explicit API transition.
+**Short answer:** A service key must identify one stable result row. CDS key declarations cannot enforce uniqueness after a join. Duplicate identities can misdirect navigation, caching and writes. Fix the query or the key and plan a migration if existing clients depend on it.
 
-**Reasoning and example:** An order-item entity exposes only OrderId as its key. Two items in the same order therefore look like the same resource to the client. The list may show rows, but opening or updating one can target the wrong item. Client-side deduplication hides the symptom while losing legitimate data.
+**Reasoning and example:** An item entity uses only OrderID as its key. Two items of the same order share a URL. An edit could target the wrong item. If the rows represent individual items, include the item ID too.
 
-Test multiple items with read-by-key, navigation, stable URLs, and update targeting. Repeat reads in different orders to expose cache or selection confusion. Determine whether one row should represent an item or an aggregate, then choose the matching identity and query. If callers already rely on the incorrect public key, coordinate a migration instead of silently changing what an existing URL means.
+Test reads by key, navigation, caching and updates with multiple children and different read orders. Do not silently change the meaning of an existing public URL.
 
-**Avoid this mistake:** Do not hide duplicate-key rows with client-side deduplication.
+**Avoid this mistake:** Client-side deduplication can hide valid data and leave the underlying identity defect intact.
 
 **Interviewer follow-ups:**
 
@@ -519,13 +519,11 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Level:** Senior
 
-**Short answer:** Protect the value-help entity and its text and navigation paths as read entry points in their own right. Linking it from a protected order list does not automatically restrict it. Test direct service access with the actual user context. Also validate selected values when writing an order. Clients can submit a customer key without ever opening the picker.
+**Short answer:** Protect the value-help entity, text associations and navigation paths independently. Test direct search and count requests under restricted permissions. Also validate the submitted customer key when saving an order, because a client can skip the picker entirely.
 
-**Reasoning and example:** A restricted user cannot see another organization's orders but can search its customer names in the value help. The auxiliary search is leaking information even though the main list looks correct. Check its access rules, text associations, search results, and counts using the same restricted identity. Hiding the picker does not protect direct requests.
+**Reasoning and example:** A user cannot see another organization's orders but can search for its customers by name. Check the value-help service directly. After fixing read access, submit a forbidden customer ID in an update and verify rejection.
 
-Then send an update containing a forbidden customer key directly to the service. The write path must reject it under the required business and permission rules even if the search now hides it correctly. Read restrictions stop disclosure; write checks stop an invalid or unauthorized reference being saved. Both are necessary because the UI is only one possible consumer.
-
-**Avoid this mistake:** Hiding the value-help control is not a backend security fix.
+**Avoid this mistake:** Hiding the picker can leave its service and update path exposed.
 
 **Interviewer follow-ups:**
 
@@ -574,13 +572,13 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Senior
 
-**Short answer:** First check the job's legitimate scope and whether normal permissions can represent it. Privileged EML requires a provider-supported privilege design; it is not a generic fix for rejected calls. Verify exactly which checks it bypasses and which trusted callers may reach it. Keep business checks and auditability. PRIVILEGED, IN LOCAL MODE, and a technical user are different mechanisms.
+**Short answer:** First check whether narrowly scoped job permissions suffice. PRIVILEGED EML requires support in the provider's behavior definition. Review the authorization context and trusted entry points, preserve the job's intended scope and business checks, and record each repair for audit.
 
-**Reasoning and example:** A repair job is authorized to reconcile one organization. Giving it a broadly callable privileged helper could accidentally let normal consumers perform unrestricted posting. Review the provider's authorization contexts and enabled privileged entry points, then expose only the narrow operation the job actually needs.
+**Reasoning and example:** A repair job covers one sales organization. Grant access only to that scope. If privileged execution is justified, verify which checks the provider disables, log the initiator and test that an ordinary caller cannot invoke the repair.
 
-Test the approved repair and a denied attempt from an ordinary caller. Record who requested the repair and which business records it affected. If ordinary scoped authorization can meet the requirement, prefer that simpler model. If privilege is justified, document the precise bypass behavior on this provider and release. The fact that a background identity is technical does not by itself explain or authorize every bypass.
+Check the release-specific contract for with privileged mode and its authorization contexts. Test an out-of-scope record as well as a valid repair.
 
-**Avoid this mistake:** Do not assume PRIVILEGED, IN LOCAL MODE and a technical user are equivalent.
+**Avoid this mistake:** A technical user identifies the caller. PRIVILEGED and IN LOCAL MODE have distinct RAP contracts.
 
 **Interviewer follow-ups:**
 
@@ -598,6 +596,7 @@ Test the approved repair and a denied attempt from an ordinary caller. Record wh
 **Read and verify this answer:**
 
 - [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP ABAP keyword documentation on PRIVILEGED](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-eml-privileged) - Check the business object's privilege configuration.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -616,13 +615,13 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Senior
 
-**Short answer:** Check that the helper belongs to the object's own behavior implementation and trace every public operation that reaches it. Local mode can skip defined checks for internal maintenance, depending on the operation. It does not approve arbitrary user input or remove RAP transaction rules. Validate public inputs first, preserve business rules internally, and assess calls to other objects separately.
+**Short answer:** Trace every public call into the helper. IN LOCAL MODE is for permitted internal work in the object's behavior pool. Identify which checks it skips, authorize the public operation and ensure the caller cannot inject values intended to be derived internally.
 
-**Reasoning and example:** A determination calculates a readonly total from approved input and updates it through internal EML. That can be a valid use of local mode. Now a new public action accepts a Total parameter and passes it directly to the same helper. The helper has become an indirect way for callers to overwrite a field they could not normally change.
+**Reasoning and example:** A determination calculates a read-only total from the items. An internal EML update can set that total. A public action passing a caller-supplied Total into the same helper could let a user override it.
 
-Test those action inputs and examine which controls the specific local-mode operation bypasses. Keep caller-controlled values separate from trusted derived values, and verify the public operation's permission and input checks. A helper's name does not make it safe. Its safety depends on how it is reached, what values it accepts, and which changes it can make.
+Test attempts to supply a protected value. Local mode keeps the current transaction rules. Review cross-object associations separately. On supported releases, an association target with a privileged context can be accessed in privileged mode when the source uses local mode.
 
-**Avoid this mistake:** Do not fix missing authorization by routing all work through local mode.
+**Avoid this mistake:** Local mode cannot replace the authorization checks required at the public entry point.
 
 **Interviewer follow-ups:**
 
@@ -640,6 +639,7 @@ Test those action inputs and examine which controls the specific local-mode oper
 **Read and verify this answer:**
 
 - [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP RAP cross-BO associations](https://help.sap.com/docs/abap-cloud/abap-rap/cross-bo-transactional-enablement-and-orchestration) - Verify whether the target has a privileged context and check release support.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -671,13 +671,13 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Level:** Senior
 
-**Short answer:** Check whether the test actually evaluates access control. CDS doubles used to test joins may isolate or disable DCL, so a passing query test is not automatically a security test. Use supported access-control test setup with meaningful permission data where available. Add real service tests with restricted identities. Keep query correctness and deployed authorization evidence separate.
+**Short answer:** Check whether the test environment activates DCL and supplies meaningful authorization data. A test double can isolate a join from access control. Add positive and negative permission cases, then test the deployed service with restricted identities.
 
-**Reasoning and example:** A unit test proves that a join returns three expected rows from fixture data. That is useful, but it says nothing about whether a user should see all three. Add cases for no access and two different organizational scopes, and inspect the test configuration to confirm that DCL is enabled and exercised.
+**Reasoning and example:** A join test expects three orders. One belongs to A and two to B. Repeat with access only to A, only to B and to neither. Expect one, two and zero rows respectively.
 
-Finally call the real service with restricted users. That checks the consumed entity, binding, and identity propagation that the isolated test may not cover. Capture positive cases too, so a fix does not simply block everyone. A green double-based test and a passing restricted-user service test prove different things; neither result should be inferred from the other.
+Inspect which entity the service reads and which identity the binding passes on. Confirm that legitimate access still works. Record the isolated query test and the deployed service result separately.
 
-**Avoid this mistake:** A green database-double test does not prove deployed authorization.
+**Avoid this mistake:** Correct joins do not establish that deployed authorization works.
 
 **Interviewer follow-ups:**
 
@@ -690,7 +690,7 @@ Finally call the real service with restricted users. That checks the consumed en
 - Adds denied and scoped authorization cases
 - Separates unit and deployed evidence
 
-**Verification evidence:** Show test configuration plus restricted-user service results; do not infer one from the other.
+**Verification evidence:** Show the test configuration and the service results for a restricted user. Confirm each independently.
 
 **Read and verify this answer:**
 
@@ -726,13 +726,13 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** Review client handling, tenant isolation, business permissions, and remote credentials separately. Local CDS restrictions do not automatically protect data assembled through custom or remote calls. Do not trust an unrestricted tenant selector from request input. Use the environment's supported tenant-aware configuration and check the identity seen downstream. The correct isolation model depends on the actual runtime.
+**Short answer:** Check tenant isolation, ABAP client handling, business permissions and the remote identity separately. Derive the permitted scope from trusted runtime configuration. Reject unauthorized selectors before the remote request. Local CDS access rules do not automatically filter a remote response.
 
-**Reasoning and example:** The caller supplies a tenant or company parameter, and a custom provider forwards it through a remote connection with broad privileges. The remote response may contain another customer's records even if the local CDS model appears restricted. Inspect who controls that selector and how it is checked before building the remote request.
+**Reasoning and example:** Two tenants each have document 100. A provider forwards an unchecked tenant parameter over a connection with broad permissions. Both responses contain 100, but the wrong customer's data may have been returned.
 
-Test two scopes that share the same document numbers. Verify request construction, remote identity, and returned data so matching business IDs do not hide a cross-scope leak. Review permitted communication configuration without exposing credentials. A client field, destination name, or successful login covers only part of the chain. The whole path must preserve the intended tenant and business access boundaries.
+Verify the selected destination, downstream identity and actual document content for each customer. Check communication settings without copying credentials into logs or test reports.
 
-**Avoid this mistake:** Do not treat a client field, a destination name or authentication alone as complete tenant isolation.
+**Avoid this mistake:** A client column, destination name or successful login alone cannot prove tenant isolation.
 
 **Interviewer follow-ups:**
 
@@ -755,13 +755,13 @@ Test two scopes that share the same document numbers. Verify request constructio
 
 **Level:** Senior
 
-**Short answer:** Hiding an operation in one projection limits that consumer's interface, not every possible caller. Check who can use the base object or another released interface. Enforce the required permissions in the appropriate behavior implementation and align release visibility and package access. Feature control can explain availability, but alternative entry points still need authorization. Review every supported change path.
+**Short answer:** No. A projection narrows one interface. Other consumers may use a broader released interface or have access to the base object. Enforce authorization in the relevant behavior and review package access, release visibility and all supported write paths.
 
-**Reasoning and example:** The Fiori projection omits Delete, while a background program uses a broader local interface that includes it. That may be intentional for a controlled cleanup job, but the job's permission must be explicit. The missing UI button does not prove an ordinary user cannot delete through another supported route.
+**Reasoning and example:** The Fiori projection omits Delete. A background cleanup job still needs it through a local interface. Give the job explicit permission and test that ordinary users cannot delete records through another route.
 
-Build a simple list of consumers, operations, and allowed identities. Test unauthorized delete attempts through each exposed mutation path, including local and remote consumers where applicable. Check where the decisive permission decision occurs and whether base access is properly limited. Fixing only the UI service shape leaves a gap whenever a different caller can reach the underlying operation.
+List consumers, operations and permitted identities. Check direct local and remote calls and verify where the decisive authorization check runs. Feature control alone cannot establish user permissions.
 
-**Avoid this mistake:** Do not use the UI service shape as the only security policy.
+**Avoid this mistake:** A hidden button or omitted projection operation is only one part of access control.
 
 **Interviewer follow-ups:**
 
@@ -836,13 +836,13 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Level:** Senior
 
-**Short answer:** An added field can still change security, cost, or behavior for existing consumers. Check default reads, broad selections, serialization, metadata-driven clients, and permissions. A sensitive or expensive field may belong in a more restricted interface. Verify the release contract's evolution rules and test unchanged callers. Old code still compiling is not enough to prove the addition is safe.
+**Short answer:** No. A new field may change default payloads, expose sensitive data or slow down existing calls. Check the release contract and test unchanged clients with both explicit and default field selection. Consider a separate restricted interface for costly or sensitive data.
 
-**Reasoning and example:** A new personal-data field appears automatically in a broad select or export. No caller changed, yet users now receive information that needs a different access decision. Another added field calculates remotely for every returned row, making an existing list much slower. Both are compatibility concerns beyond the ABAP signature.
+**Reasoning and example:** An existing export selects all fields. A new personal-data field now appears in the export without a code change. If it also performs a remote lookup per row, the same request can become much slower.
 
-Compare old and new payloads, permission results, and latency for representative requests. Test explicit field selection, default selection, and UIs that build screens from metadata. Decide whether the field should be exposed separately, selected only when needed, or protected differently under supported mechanisms. Keep existing consumers' expectations in view before describing an additive change as harmless.
+Compare payloads, permissions and latency before and after the change. Include metadata-driven screens. If the field is sensitive, protect access on the server even when clients normally omit it.
 
-**Avoid this mistake:** Do not assess compatibility using only whether old source code still compiles.
+**Avoid this mistake:** Existing code can still compile while access or response time changes.
 
 **Interviewer follow-ups:**
 
@@ -865,13 +865,13 @@ Compare old and new payloads, permission results, and latency for representative
 
 **Level:** Senior
 
-**Short answer:** Choose an analytical read model that represents the required totals and groups. Do not distort an editable object's identity to fit every aggregate. Reuse reliable data meanings where possible, but define aggregation, currency, permissions, and freshness explicitly. Keep changes on the transactional object's supported operations. A separate read model needs ownership and consistency rules, not duplicated business logic nobody maintains.
+**Short answer:** Use a separate analytical read model when a group has a different identity from an editable record. Reuse shared business meanings and define aggregation, currency, access and freshness explicitly. Keep writes on supported transactional operations.
 
-**Reasoning and example:** An approval app edits individual items, while management wants monthly spend by organization. One monthly total is not the same kind of entity as one editable item. Treating both as a single transactional projection can make keys, permissions, and behavior confusing. Build a read model that clearly represents the monthly grouping instead.
+**Reasoning and example:** An approval app edits individual items. Management wants monthly spend by organization. A report row identifies an organization, month and currency. It has no single item key that the user could edit.
 
-Reconcile its totals with authorized transactional fixtures, including mixed currencies and late changes. Decide whether a live query meets response-time needs or whether a refreshed read model needs a defined delay and reconciliation process. Keep shared rules owned and consistent across the models. The fact that an aggregate comes from writable business data does not make the aggregate itself a sensible writable object.
+Reconcile totals with authorized source rows, including mixed currencies and late changes. Compare a live query with periodic refresh. If a delay is acceptable, define its limit and who investigates discrepancies.
 
-**Avoid this mistake:** Do not make an aggregate writable merely because its source is a transactional BO.
+**Avoid this mistake:** Source records may be editable while the aggregate remains read-only.
 
 **Interviewer follow-ups:**
 

@@ -27,9 +27,19 @@ function pathQuestionLink(id,path){return `<a href="#q-${id}&path=${path.topic}"
 function topicStartingPath(topic){
  const path=learningPaths.get(topic.id),seen=path.questionIds.filter(id=>visitedQuestions.has(id)).length;
  const next=path.questionIds.find(id=>!visitedQuestions.has(id))||path.questionIds[0];
- return `<section class="topic-start learning-path" aria-label="Suggested learning path"><div class="topic-start-heading"><h3>${esc(learningText(path,'title'))}</h3><p>${esc(learningText(path,'goal'))}</p></div><div class="learning-path-actions"><button class="primary" data-start-path="${path.topic}" data-path-question="${next}">${seen&&seen<path.questionIds.length?'Continue path':'Explore path'} &rarr;</button><span class="small subtle">${seen} / ${path.questionIds.length} opened &middot; Reading is not a mastery score.</span></div><details><summary>View learning path <span class="small">(${path.questionIds.length})</span></summary><ol>${path.questionIds.map((id,index)=>`<li><span class="topic-start-number">${index+1}</span><div>${pathQuestionLink(id,path)}${learningBadge(byId.get(id))}</div></li>`).join('')}</ol><p class="small subtle">This path includes several levels. Filters apply to the question library below.</p></details></section>`;
+ return `<section class="topic-start learning-path" aria-label="Suggested learning path">
+  <details>
+   <summary>Reading path <span>${seen} / ${path.questionIds.length} opened</span></summary>
+   <div class="topic-start-heading"><h3>${esc(learningText(path,'title'))}</h3><p>${esc(learningText(path,'goal'))}</p></div>
+   <ol>${path.questionIds.map((id,index)=>`<li><span class="topic-start-number">${index+1}</span><div>${pathQuestionLink(id,path)}${learningBadge(byId.get(id))}</div></li>`).join('')}</ol>
+   <p class="small subtle">This path includes several levels. Filters apply to the question library below.</p>
+  </details>
+  <button data-start-path="${path.topic}" data-path-question="${next}">${seen&&seen<path.questionIds.length?'Continue path':'Start path'}${icon('arrow')}</button>
+ </section>`;
 }
-function learningEntry(){return `<div class="learning-entry" role="group" aria-label="Choose a study goal"><span>What would you like to do?</span><button data-learning-entry="basics">Learn the basics</button><button data-learning-entry="interview">Prepare for an interview</button></div>`;}
+function learningEntry(){
+ return '<div class="learning-entry"><button data-learning-entry="basics">Review ABAP basics</button></div>';
+}
 function catalogLevelStatus(){
  const level=learningLevels.get($('scope').value);
  return level?`<div class="catalog-level-state"><span>Learning level: <strong>${esc(learningText(level,'title'))}</strong></span><button data-clear-catalog-level>Show all levels</button></div>`:'';
@@ -64,9 +74,8 @@ function bindLearningControls(){
  document.querySelectorAll('[data-learning-path]').forEach(link=>link.onclick=event=>{if(!isPlainLinkClick(event))return;event.preventDefault();activeLearningPath=link.dataset.learningPath;openQuestion(link.dataset.openQuestion);});
  document.querySelectorAll('[data-prerequisite]').forEach(link=>link.onclick=event=>{if(!isPlainLinkClick(event))return;event.preventDefault();activeLearningPath='';openQuestion(link.dataset.openQuestion);});
  document.querySelector('[data-exit-path]')?.addEventListener('click',()=>{activeLearningPath='';openTopic($('topic').value);});
- document.querySelectorAll('[data-learning-entry]').forEach(button=>button.onclick=()=>{
-  if(button.dataset.learningEntry==='basics'){learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap');}
-  else{openTopic('');prefs.learn.scope='all';restoreFilters();setMode('train');}
+ document.querySelector('[data-learning-entry=basics]')?.addEventListener('click',()=>{
+  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap');
  });
  document.querySelector('[data-practice-path]')?.addEventListener('click',event=>{
   const path=learningPaths.get(event.currentTarget.dataset.practicePath);

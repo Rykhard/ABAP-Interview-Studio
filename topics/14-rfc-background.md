@@ -1,6 +1,6 @@
-# Function modules, RFC, BAPI, parallel processing, and jobs
+# Function modules, RFC, BAPI, parallel processing and jobs
 
-Separate the callable unit, the communication mechanism, and the business transaction. Classic RFC and job transactions remain important interview topics, but their statements and APIs are not automatically available in ABAP Cloud. Explain ownership, restart behavior, and observable outcomes before promising reliability or faster processing.
+Identify who owns the transaction, where work runs and how to restart it safely. Check the target ABAP release before using classic statements or job APIs.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Separate the callable unit, the communication mechanism, and the business transa
 
 **Level:** Core
 
-**Short answer:** A function module is a procedure in a function group; modules in that group can share state. A method belongs to a class or interface and fits object-oriented design. I usually put new business rules in testable classes. Existing function modules can remain as required API or framework entry points and call those classes.
+**Short answer:** A function module belongs to a function group and can share its global data. A method belongs to a class or is declared by an interface. Methods support encapsulation, polymorphism and explicit dependencies.
 
-**Reasoning and example:** An integration already calls a function module to calculate an order charge. I can keep that public interface and move the calculation into a class with clear inputs and outputs. The function module then passes the request to the class and returns the result. Existing callers keep working, while unit tests can exercise the calculation directly.
+**Reasoning and example:** An integration calls a function module to calculate a fee. Keep its interface stable, delegate the calculation to a class and unit-test the class with known input values.
 
-I still check the function module's actual attributes. A normal function module is not automatically remote-enabled or an update module; those are different execution models. Moving code into a method also does not make it stateless, remotely callable or released for ABAP Cloud. Those properties need their own design and checks.
+A function module may need special attributes for RFC or the update task. A method can be static or tied to an object. Choose the entry point required by the caller.
 
-**Avoid this mistake:** A method is not automatically stateless, remotely callable or released for ABAP Cloud.
+**Avoid this mistake:** Moving logic to a method does not automatically make it stateless, remotely callable or released for ABAP Cloud.
 
 **Read and verify this answer:**
 
@@ -37,13 +37,13 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Core
 
-**Short answer:** sRFC waits for a reply; aRFC lets the caller continue and collect results later. tRFC records a unit for processing after commit, with durable retry. qRFC adds ordering through queues, while bgRFC supports transactional and queued units with newer infrastructure. I choose by response, retry and ordering needs, within the target system's supported options.
+**Short answer:** sRFC waits for a reply. aRFC starts work and can return results later. tRFC registers a durable unit for execution after commit. qRFC adds queue ordering. bgRFC supports transactional and queued units in the newer framework.
 
-**Reasoning and example:** A tRFC call is first registered in the current SAP LUW. COMMIT WORK triggers processing of that registered unit; ROLLBACK WORK removes the current registrations. The registration itself is not proof that the receiver has finished. sRFC and aRFC do not provide that same durable retry model.
+**Reasoning and example:** Use sRFC for an immediate lookup, aRFC for independent calculations and a queued unit when changes to one order must arrive in sequence.
 
-The documented unit guarantees are Exactly Once for tRFC and bgRFC type T, with ordering in the configured scope for qRFC and bgRFC type Q. That does not guarantee one business effect across an entire distributed process: two separate submissions may still create two orders. bgRFC is the successor technology. I let the runtime manage the unit's transaction and do not assume unrelated queues share one global order.
+In classic tRFC, COMMIT WORK releases registrations for processing. ROLLBACK WORK discards pending registrations in that SAP LUW. A transport guarantee for one unit still allows a caller to submit the same business request twice under different IDs.
 
-**Avoid this mistake:** STARTING NEW TASK does not provide durable message retry. Separate queues do not automatically have one shared processing order.
+**Avoid this mistake:** STARTING NEW TASK provides no durable retry queue. Ordering in one queue does not impose a global order across other queues.
 
 **Read and verify this answer:**
 
@@ -68,13 +68,13 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Core
 
-**Short answer:** RFC is a mechanism for calling remote-enabled function modules. A BAPI is a business API, traditionally implemented by such a module for a business object or interface. A remote-enabled module is not automatically a BAPI. I check the particular API's business rules, return messages, transaction handling and release status before using it.
+**Short answer:** RFC is the remote call mechanism. A BAPI defines a business operation, traditionally implemented by a remote-enabled function module for a business object or interface. The remote-enabled attribute alone does not make a module a BAPI.
 
-**Reasoning and example:** A classic integration may call a BAPI to create a sales order. The BAPI defines the business input, supported behavior and returned messages; RFC provides the remote call mechanism. A custom remote-enabled utility function has the mechanism too, but that alone does not give it a BAPI business contract.
+**Reasoning and example:** An order BAPI defines input structures, business rules and return messages. RFC lets a client invoke that module. A custom RFC module that only reads a table has no such business contract by default.
 
-Release status is another separate question. A BAPI supported in a classic integration may not be released for direct ABAP Cloud use. A modern released business API may use HTTP or OData instead of a classic BAPI. I therefore check the target development model and Clean Core classification rather than infer them from the name or remote-enabled flag.
+Before using either, check transaction ownership, documented errors and whether the API is permitted in the target system.
 
-**Avoid this mistake:** Remote-enabled, BAPI, released API and Clean Core Level A mean different things. Verify each relevant property.
+**Avoid this mistake:** A BAPI name gives no guarantee of ABAP Cloud release status or Clean Core Level A.
 
 **Read and verify this answer:**
 
@@ -97,13 +97,13 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Advanced
 
-**Short answer:** The code that owns the BAPI transaction decides when to commit or roll back after checking the business results. For a remote BAPI, transaction control must reach the correct remote context. WAIT requests completion of high-priority updates; it does not wait for every later workflow or interface. I also check the specific BAPI's documented exceptions.
+**Short answer:** The caller owning the BAPI transaction checks business results, then calls BAPI_TRANSACTION_COMMIT on success or BAPI_TRANSACTION_ROLLBACK on failure in the same context. WAIT requests synchronous completion of high-priority updates. Check documented BAPI exceptions.
 
-**Reasoning and example:** A client calls two BAPIs that are meant to form one transaction. It checks their relevant return messages and exceptions before asking the correct transaction context to commit. If the operation fails, it follows the documented rollback path. A local COMMIT WORK is not a way to commit an unrelated remote session.
+**Reasoning and example:** Two compatible BAPIs form one unit of work. Check exceptions and RETURN messages for both before committing. For remote calls, keep the same transaction context until commit or rollback.
 
-After BAPI_TRANSACTION_COMMIT with WAIT, I check the commit result as well. Downstream messages, lower-priority work or workflows may still be pending. Some documented legacy BAPIs commit internally, so I verify the actual API behavior before combining calls. Inside RAP behavior code, inserting this commit function is not a permitted shortcut around framework transaction ownership.
+With WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.
 
-**Avoid this mistake:** Check the BAPI's actual success rules and return messages. Local COMMIT WORK cannot commit an unrelated remote BAPI context.
+**Avoid this mistake:** A local COMMIT WORK cannot commit an unrelated remote session. In a RAP behavior handler, leave transaction control to RAP.
 
 **Read and verify this answer:**
 
@@ -126,13 +126,13 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Advanced
 
-**Short answer:** I do not assume that the caller and remote system share one rollback. Remote execution has its own context, and each side's transaction owner must be clear. Calls that must share a remote transaction need the correct session handling. If the remote side has already committed, local rollback cannot undo it; recovery needs an explicit business step.
+**Short answer:** Remote execution has its own transaction context. A local rollback cannot undo a remote commit. For calls that must share one remote transaction, preserve the required session and identify the code responsible for completing it.
 
-**Reasoning and example:** A program remotely creates a document, then fails while recording its local reference. If the remote document was committed, rolling back the caller leaves that document in place. The program must find it using a stable reference and either complete the local record or use a supported cancellation process. Sending another creation request may duplicate it.
+**Reasoning and example:** A remote order is saved, but writing its number locally fails. Locate the order by its business reference and repair the link or arrange a supported cancellation.
 
-For two remote BAPI calls intended to commit together, I use the connector's supported transaction context and send transaction control to that context. Reusing a destination name alone is not a complete session design. An aRFC worker also cannot simply inherit the caller's uncommitted transaction buffer or memory.
+Distinguish a tRFC registration in the caller’s SAP LUW from later execution at the receiver. Also check the implicit database commit rules for the specific RFC statement and execution context.
 
-**Avoid this mistake:** ROLLBACK WORK in the caller cannot undo an already committed remote business document or external side effect.
+**Avoid this mistake:** Using the same destination name alone does not prove that independent calls share an active transaction.
 
 **Read and verify this answer:**
 
@@ -156,16 +156,17 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Advanced
 
-**Short answer:** I start each aRFC call with a task ID and an end-of-task callback. In the callback, RECEIVE RESULTS FROM FUNCTION collects the result and handles communication or system errors. I track which tasks started, completed, failed or timed out. Starting a task successfully only proves dispatch, not that its business work succeeded.
+**Short answer:** Give each aRFC task an ID and register a callback with CALLING … ON END OF TASK. In that callback use RECEIVE RESULTS FROM FUNCTION. Track dispatch errors, replies, business failures and timeouts separately.
 
-**Reasoning and example:** A coordinator splits six invoices into three packages of two and launches remote-enabled function calls with STARTING NEW TASK within its concurrency limit. Each task ID points back to its package. CALLING or PERFORMING ON END OF TASK registers the callback, which uses RECEIVE RESULTS FROM FUNCTION to collect the output and record the outcome.
+**Reasoning and example:** Split six invoices into three packages. Map each task ID to its package. When a callback arrives, receive the result, handle communication or system failures, and mark the package outcome.
 
-Package three may finish before package one, so I never match results by arrival order. The caller must stay alive and allow callbacks to run, using an appropriate bounded wait where needed. I also handle tasks that never return in time. The usual synchronous IMPORTING pattern is not how an aRFC caller receives its eventual results.
+Wait only for tasks that started. Use a bounded wait where appropriate. Reconcile late or missing replies before scheduling another run.
 
-**Avoid this mistake:** An immediate successful dispatch does not mean business success, and the normal synchronous IMPORTING pattern does not collect an aRFC result.
+**Avoid this mistake:** Successful dispatch does not confirm the posting. The result arrives through the callback, separate from the initial call.
 
 **Read and verify this answer:**
 
+- [SAP asynchronous RFC callbacks](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPCALL_FUNCTION_STARTING.html) - For classic ABAP, check the task ID, destination group and callback restrictions.
 - [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
 
 <details>
@@ -185,13 +186,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Advanced
 
-**Short answer:** I limit how many tasks can run at once and give each task a useful-sized package. In classic ABAP, DESTINATION IN GROUP can use a configured RFC server group. Resource availability can change, so I handle RESOURCE_FAILURE and reduce or delay dispatch. I measure the result: more parallel tasks can increase waiting and make the job slower.
+**Short answer:** Limit concurrent aRFC tasks, batch independent records and use an approved server group with DESTINATION IN GROUP. Handle RESOURCE_FAILURE by delaying dispatch or reducing concurrency. Measure throughput, database load and lock waits.
 
-**Reasoning and example:** A report needs to process 100,000 independent records. Starting one task per record wastes resources. I choose packages large enough to justify call overhead, use the agreed RFC group and cap outstanding tasks. RZ12 defines the relevant groups in classic systems, and SPBT_INITIALIZE can help inspect currently available resources.
+**Reasoning and example:** For 100,000 rows, compare several package sizes with a fixed limit on active tasks. Increase parallelism only while useful throughput improves and the system has spare capacity.
 
-That resource count is only a snapshot, not a reservation. If dispatch fails because capacity disappeared, the coordinator must throttle or retry within a limit. I also measure locks and database load. A background coordinator may start aRFC workers in dialog work processes, so its own job type does not mean every worker uses a background process.
+A background job can launch aRFC workers in dialog work processes. A resource check is a snapshot, so handle dispatch failures even after a successful check.
 
-**Avoid this mistake:** A resource count is a snapshot, not a reservation; hard-coded maximum concurrency can overload the system or increase lock contention.
+**Avoid this mistake:** One task per row can spend more time on scheduling and communication than on useful work.
 
 **Read and verify this answer:**
 
@@ -214,16 +215,17 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Advanced
 
-**Short answer:** WAIT is not always a harmless pause. Classic WAIT can cause a database commit, so I avoid placing it around unfinished writes or an open database cursor without checking the exact rules. RFC boundaries can matter too. A database commit does not mean every update task or remote business operation has completed successfully.
+**Short answer:** In classic ABAP a WAIT that switches work processes can trigger an implicit database commit. Some RFC calls also create database transaction boundaries. Plan those points before writing data or opening a cursor.
 
-**Reasoning and example:** A coordinator writes some rows and then waits for parallel workers. If that wait causes an unexpected database boundary, the program may save part of its work earlier than intended. An open database cursor can also be affected. I therefore design the commit boundaries before dispatch and waiting instead of relying on timing to make the program work.
+**Reasoning and example:** A coordinator saves rows and then waits for callbacks. If the wait commits those rows, a later rollback cannot undo them. An open database cursor can also become invalid.
 
-Workers should receive self-contained input rather than depend on the caller's pending writes or transaction buffer. COMMIT WORK AND WAIT, WAIT UNTIL and collecting an aRFC callback solve different problems. I check the exact statement and framework context; neither 'RFC never commits' nor 'every RFC commits the whole business transaction' is a safe general rule.
+Give workers self-contained input. WAIT FOR ASYNCHRONOUS TASKS coordinates replies. COMMIT WORK AND WAIT ends the SAP LUW and waits for high-priority updates. Check which statements the calling framework permits.
 
-**Avoid this mistake:** Neither 'RFC never commits' nor 'every RFC commits the whole business transaction' is a safe rule; statement, context, and framework restrictions matter.
+**Avoid this mistake:** A database commit is only one boundary. It gives no confirmation that remote processing or later updates finished.
 
 **Read and verify this answer:**
 
+- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Distinguish implicit database commits from the SAP LUW and RAP transaction rules.
 - [SAP WAIT UNTIL and database commit implications](https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
 
 <details>
@@ -256,15 +258,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Advanced
 
-**Short answer:** Each worker needs a clear package, transaction boundary and restart rule. I use stable business keys so a retry can find work already completed. Different workers should avoid changing the same locked object at the same time. After a timeout, I check the actual business result rather than assume the package failed and run everything again.
+**Short answer:** Partition work by business key, define the transaction for each package and record outcomes durably. On restart, identify completed, pending and uncertain work. Reconcile uncertain results before retrying.
 
-**Reasoning and example:** Six workers process six packages. Five report success and the sixth times out. Restarting all six could repeat work that already committed. I record completed, pending and uncertain outcomes and use stable references to locate each package's business documents. Independent worker commits mean the overall job can be partly complete.
+**Reasoning and example:** Five packages finish and the sixth times out. Check whether its worker is still running and whether any documents already exist. Reprocess only missing work under the original keys.
 
-There is a harder case: the sixth worker saved its document but failed before recording completion. A package status alone cannot prove that nothing happened. Recovery must check the business effect or use a documented idempotent operation. I also test two packages that accidentally contain the same object, because lock contention can remove the benefit of parallel processing.
+Where possible, commit the local result and its checkpoint together. Protect claims against two workers taking the same package and define how to recover abandoned claims.
 
-For a custom work queue, define how two workers claim one item atomically. One design is to lock the item, re-read its pending state, record the owner and claim, then release the lock under a documented transaction boundary. Every worker must follow that protocol. Recovery of an abandoned claim must check whether the original worker is still active and whether its business effect already exists; an expired timer alone must not authorize duplicate processing.
-
-**Avoid this mistake:** Separately committed workers are not one all-or-nothing transaction. Extra workers can also make lock contention worse.
+**Avoid this mistake:** Independently committed workers cannot be rolled back as one unit. Timeout alone is insufficient reason to issue a duplicate posting.
 
 **Read and verify this answer:**
 
@@ -289,13 +289,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Core
 
-**Short answer:** In a classic system, I schedule job steps, variants, user and start conditions, commonly in SM36. In SM37, I inspect status, job log, steps and spool. I then follow application errors or dumps. Before restarting a canceled job, I check what it already saved; cancellation does not undo earlier commits.
+**Short answer:** In classic ABAP, define steps, variants, execution user and start conditions in SM36. Check status, job log, steps and spool in SM37. Before restarting, reconcile the records the job already saved.
 
-**Reasoning and example:** A nightly posting job is canceled halfway through its input. I inspect the job log and application records to find the last confirmed business results. The rerun must use a stable selection and avoid posting the completed records again. If the job is periodic, I also check whether the next run could overlap with recovery.
+**Reasoning and example:** A nightly posting job stops halfway through. Compare the job log with the posted documents. Locate the failed step, check its application log and any short dump, then restart only missing work.
 
-Job states such as scheduled, released, ready, active, finished and canceled describe execution progress. Finished only means the job completed technically; the report may still have rejected individual business records. I reconcile accepted and failed records and define who handles missed runs, authorization errors and unavailable external systems.
+If the job never started, inspect its release, start condition, scheduling user and available background capacity. For a finished job, reconcile rejected records separately.
 
-**Avoid this mistake:** SM37 Finished is not proof that every business record succeeded, and canceling a job does not reverse its earlier commits.
+**Avoid this mistake:** Finished in SM37 does not guarantee every record posted. Cancellation leaves previous commits intact.
 
 **Read and verify this answer:**
 
@@ -318,16 +318,17 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Core
 
-**Short answer:** Application jobs use the execution framework supported by the target product. A catalog entry connects executable logic with parameter metadata; a template provides scheduling defaults. Users operate jobs through supported apps or APIs. I check the actual interfaces and permissions rather than copy a classic report-scheduling pattern into ABAP Cloud.
+**Short answer:** Application Jobs use a supported executable implementation, a catalog entry describing it and a template with parameter defaults. Users schedule and monitor runs through the product’s apps or APIs. Classic report scheduling uses jobs, steps and variants.
 
-**Reasoning and example:** A cloud application needs a nightly cleanup for completed requests. I implement the supported executable class and connect it to the appropriate job catalog entry. A template can supply the usual retention period, while another template uses a different business selection. The scheduler still needs permission to run the job and process the selected data.
+**Reasoning and example:** For nightly cleanup, implement the supported job class and create a catalog entry. Put the usual retention period in a template. Schedule a recurring run and check its application log.
 
-I verify how the class, catalog, template and Application Jobs app fit together on the target release. I do not assume JOB_OPEN, SUBMIT or an interface signature from another release is available. Application jobs also exist in supported on-premise products, so the concept is not limited to cloud systems.
+Verify the execution interface, parameter definitions, access roles and scheduling APIs on the target release. Application Jobs are also available in supported on-premise products.
 
-**Avoid this mistake:** Do not copy an unreleased JOB_OPEN or SUBMIT pattern into ABAP Cloud, or assume an interface signature from a different release.
+**Avoid this mistake:** Check release status before reusing a classic JOB_OPEN or SUBMIT pattern in ABAP Cloud.
 
 **Read and verify this answer:**
 
+- [SAP Application Job templates](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/editing-application-job-templates) - Check the job template and catalog entry supported in ADT.
 - [SAP application job implementation, catalog entries, and templates](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
 
 <details>
@@ -347,13 +348,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Advanced
 
-**Short answer:** I check who calls the RFC or runs the job, what they may do and how connections are secured. Operators need useful logs, alerts and a safe recovery procedure. Tests include outages, duplicate requests, locks, bad input and timeouts. A scheduling or transport acknowledgment is only one step; I verify the final business result too.
+**Short answer:** Verify the runtime identity, permissions and connection security. Provide useful logs, alerts and a supported restart procedure. Test outages, duplicate requests, locks and timeouts, then confirm the final business outcome.
 
-**Reasoning and example:** A queued posting stops because the receiver is unavailable. An operator needs to find the affected business requests, understand whether anything was posted and restart only through the supported recovery path. In classic systems, relevant tools can include SM58 for tRFC, SMQ1 or SMQ2 for queues and SBGRFCMON for bgRFC.
+**Reasoning and example:** A posting queue stops while the receiver is offline. An operator must identify affected orders, check what already posted and resume processing through the supported monitor.
 
-I test both temporary technical failures and permanent business errors using realistic volumes. The technical user should have only the required access, and operators should not receive unrestricted payload-editing rights just to inspect failures. RFC authorization does not replace application authorization. Durable queues also need monitoring; persistence alone does not guarantee that someone resolves a stuck message.
+Log a correlation key and sanitized error, restrict the recovery role and define escalation for old queue entries. Test the technical user’s access to both the RFC entry point and the requested business operation.
 
-**Avoid this mistake:** RFC permission does not replace business permission. A durable queue still needs someone to monitor and recover failures.
+**Avoid this mistake:** Authorization to call a module alone should never authorize every business document it can reach.
 
 **Read and verify this answer:**
 
@@ -394,3 +395,6 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 - [SAP WAIT UNTIL and database commit implications](https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm)
 - [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm)
 - [SAP application job implementation, catalog entries, and templates](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt)
+- [SAP asynchronous RFC callbacks](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPCALL_FUNCTION_STARTING.html)
+- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap)
+- [SAP Application Job templates](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/editing-application-job-templates)

@@ -1,7 +1,7 @@
 {
   "id": "24-delivery-and-hana-decisions",
   "title": "Supporting skills: HANA decisions and source-to-release delivery",
-  "intro": "Three focused senior code-review decisions complement the main ABAP Cloud track: choose database implementation from semantics and evidence, protect client and authorization boundaries, and distinguish source history from tested runtime delivery. The fixtures are original; target product and release remain required inputs.",
+  "intro": "Review three decisions about ABAP Cloud and HANA. Keep client data separate, validate totals before optimizing queries and verify that tested code works after delivery. Check the product and release for each scenario.",
   "sources": [
     {
       "title": "SAP CDS table functions: SQLScript, read-only and client safety",
@@ -39,9 +39,9 @@
       "id": "SQLX-01",
       "level": "Senior",
       "question": "A CDS table function joins client-dependent purchasing data in SQLScript, writes a helper table, and assumes the outer CDS DCL protects every internal read. Would you approve it?",
-      "answer": "No. A CDS table function's AMDP database function must be read-only under its documented rules. I remove the write and check every source and join for correct client handling. Business authorization is a separate check: an outer CDS rule does not automatically protect every internal SQLScript read. I also verify target support and allowed dependencies.",
-      "detail": "Two clients contain purchase order 4711. If a SQLScript join matches only the order number, it can combine records from both clients and produce the wrong total or expose data. Filtering the final rows may not undo a total already contaminated by that join. I check client handling in the actual sources and joins, then test overlapping keys.\n\nI separately test users with different purchasing permissions through the real supported read path. SQLScript does not automatically reproduce ABAP SQL or CDS access checks. I also review return types, intended rows and USING dependencies. If supported CDS or ABAP SQL already solves the task, it may be simpler. General AMDP capabilities are broader than this read-only table-function case.",
-      "pitfall": "The CDS table function is read-only. ABAP Cloud also restricts AMDP procedures to reads; Standard ABAP procedure capabilities are broader. None of these options grants permission to read any SAP table.",
+      "answer": "No. A CDS table function must be read-only. I remove the write and verify client isolation in each data source and join. I check user permissions separately because an outer CDS access rule cannot protect every internal SQLScript read.",
+      "detail": "Two clients each have purchase order 4711. If both clients' rows are visible to a join on order number alone, the total can include items from both orders. Filtering the final result cannot repair a total already calculated from the wrong rows.\n\nI test overlapping keys and allowed and denied purchasing roles through the actual read path. I inspect the client-handling options, USING dependencies and return types. If supported ABAP SQL or CDS can express the calculation, I compare that simpler option too.",
+      "pitfall": "ABAP for Cloud Development also requires read-only, client-safe AMDP procedures. Standard ABAP allows broader procedure capabilities. Read-only access still needs authorization.",
       "followups": [
         "How can joining data from two clients produce a wrong total even if final rows are filtered?",
         "Which tests prove both client separation and the user's purchasing permissions?"
@@ -53,6 +53,11 @@
       ],
       "evidence": "Activate on the target release and inspect the real read path. Test overlapping keys across clients and users with allowed and denied purchasing access.",
       "references": [
+        {
+          "title": "SAP: Client handling in AMDP",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABENAMDP_CLIENT_HDL_DEF.html",
+          "note": "Check the client-safety requirements for the actual method and its dependencies."
+        },
         {
           "title": "SAP CDS table functions: SQLScript, read-only and client safety",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html",
@@ -69,8 +74,8 @@
       "id": "SQLX-02",
       "level": "Senior",
       "question": "A report transfers one million item rows to ABAP to calculate totals. A rewrite uses AMDP but doubles amounts after a text join. Which implementation would you recommend?",
-      "answer": "I fix the wrong total before comparing speed. Then I try a supported ABAP SQL or CDS aggregation and use AMDP only if its extra capabilities are needed. The database should filter and total suitable data before sending it to ABAP. I preserve currencies, permissions and correct joins, and measure the full request rather than assume SQLScript is faster.",
-      "detail": "Order 4711 has two items: 40 EUR and 60 EUR. Its total should be 100 EUR. If each item joins to two language texts, the joined result has four rows and totals 200 EUR. I fix the relationship or aggregation order according to the required result. DISTINCT or dividing by two merely hides the current symptom.\n\nOnly after proving the totals do I compare alternatives using realistic data. I test missing texts, duplicate texts, different currencies and null values. Traces should show database work, transferred rows and end-to-end time. Returning fewer rows can reduce transfer, but it does not by itself prove that the database did less work.",
+      "answer": "I fix the join first and verify the totals. Then I compare aggregation in ABAP SQL or CDS with AMDP on representative data. I keep currencies and permissions intact and choose the simplest supported solution that meets the measured performance target.",
+      "detail": "Order 4711 contains items of EUR 40 and EUR 60. Two language texts per item turn two rows into four and EUR 100 into EUR 200. I join the required language or aggregate before adding a single applicable description.\n\nI check missing and duplicate texts, multiple currencies and NULL values. Then I compare database work, transferred rows and full request time. Sending fewer rows to ABAP may help even when the database still has work to do.",
       "pitfall": "Do not hide a wrong join with DISTINCT or a fixed division factor. HANA being available is not a reason by itself to choose AMDP.",
       "followups": [
         "Which measurements distinguish too much data transfer from expensive database work?",
@@ -99,9 +104,9 @@
       "id": "DELIV-01",
       "level": "Senior",
       "question": "A pull request passes local linting and its ABAP sources are pushed with abapGit. The team calls the cloud feature deployed. What evidence and delivery steps are missing?",
-      "answer": "Git stores source history, and abapGit transfers supported development objects. Neither proves that the feature is deployed and usable. I choose the delivery route supported by the actual ABAP product, then verify the target version, activation, tests and configuration. A real service check must show that the intended user can work and a denied user cannot.",
-      "detail": "A pull request passes local lint, but the target system may still reject an object during activation or lack a required dependency. I link the source revision to the component versions, delivery identifiers and target import evidence. For BTP ABAP environment, supported transport/gCTS or add-on scenarios may apply; other ABAP Cloud products have their own delivery routes.\n\nThe target checks include syntax, activation, ATC, meaningful ABAP Unit tests and relevant integration tests. I also verify service access, communication setup and recovery ownership. Local lint is not SAP activation, and mocks do not prove real permissions. Technical identities and secrets stay out of Git. A source export alone is not a complete application deployment.",
-      "pitfall": "An abapGit push is not a transport release, and gCTS is not another name for abapGit. Delivery routes differ across ABAP Cloud products.",
+      "answer": "Git records source history and abapGit transfers supported objects. I still need the target product's delivery process, a successful import and activation, test results and configuration checks. I verify the real service with users who should be allowed and denied access.",
+      "detail": "The source passes lint, but a missing dependency prevents activation in the target system. I link the tested revision to component versions, delivery IDs and import logs. SAP BTP ABAP environment supports delivery scenarios such as gCTS or an add-on, depending on the landscape.\n\nI verify syntax, activation, ATC, ABAP Unit and integration results for that revision. I check publication, roles, communication settings and recovery ownership. Credentials stay out of version control.",
+      "pitfall": "An abapGit push does not release a transport. gCTS is a separate delivery mechanism. Check which route the target product supports.",
       "followups": [
         "How do you prove the target received the same source revision that was tested?",
         "Which missing configuration can break an active service after a successful import?"

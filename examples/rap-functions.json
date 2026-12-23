@@ -42,11 +42,11 @@
     "startFor": [
       "ADV-14"
     ],
-    "title": "Return 30 without changing the order",
-    "intro": "Read Quantity 3 and UnitPrice 10 from the current transaction, then return their product.",
+    "title": "Preview a total of 30 without changing the order",
+    "intro": "Read quantity 3 and unit price 10 in the current transaction and return the product.",
     "language": "ABAP",
-    "context": "Handler method for function PreviewTotal result [1] ZA_OrderPreview in custom BO ZI_Order, alias Order. ADT generates METHODS PreviewTotal FOR READ IMPORTING keys FOR FUNCTION Order~PreviewTotal RESULT result. Quantity and UnitPrice are decimal fields, CurrencyCode is CUKY, and ZA_OrderPreview contains Amount DEC(15,2) and CurrencyCode CUKY. The public function authorization is configured separately.",
-    "code": "METHOD PreviewTotal.\n  READ ENTITIES OF zi_order IN LOCAL MODE\n    ENTITY Order\n    FIELDS ( Quantity UnitPrice CurrencyCode )\n    WITH CORRESPONDING #( keys )\n    RESULT DATA(lt_orders)\n    FAILED DATA(ls_failed)\n    REPORTED DATA(ls_reported).\n  failed = CORRESPONDING #( DEEP ls_failed ).\n  reported = CORRESPONDING #( DEEP ls_reported ).\n  result = VALUE #( FOR ls_order IN lt_orders\n    ( %tky = ls_order-%tky\n      %param-Amount = ls_order-Quantity * ls_order-UnitPrice\n      %param-CurrencyCode = ls_order-CurrencyCode ) ).\nENDMETHOD.",
+    "context": "Excerpt from the PreviewTotal handler for ZI_Order, alias Order. ADT generates a FOR READ method with keys and result. Quantity and UnitPrice are decimal fields. ZA_OrderPreview has Amount DEC(15,2) and CurrencyCode CUKY. Configure authorization for calling the function separately.",
+    "code": "METHOD PreviewTotal.\n  READ ENTITIES OF zi_order\n    ENTITY Order\n    FIELDS ( Quantity UnitPrice CurrencyCode )\n    WITH CORRESPONDING #( keys )\n    RESULT DATA(lt_orders)\n    FAILED DATA(ls_failed)\n    REPORTED DATA(ls_reported).\n  \" Mapping input IDs, causes and the function marker to FAILED is omitted.\n  \" Supply a related error in REPORTED for each cause except not_found.\n  result = VALUE #( FOR ls_order IN lt_orders\n    ( %tky = ls_order-%tky\n      %param-Amount = ls_order-Quantity * ls_order-UnitPrice\n      %param-CurrencyCode = ls_order-CurrencyCode ) ).\nENDMETHOD.",
     "highlights": [
       {
         "lines": [
@@ -55,8 +55,8 @@
           5,
           6
         ],
-        "label": "Read the pending values",
-        "explanation": "EML reads this BO transaction, including unsaved changes. Local mode is used inside its own implementation, not as an external authorization bypass."
+        "label": "Read only visible orders",
+        "explanation": "A regular READ ENTITIES applies configured read access and includes buffered changes. A denied order must produce no preview."
       },
       {
         "lines": [
@@ -65,8 +65,8 @@
           9,
           10
         ],
-        "label": "Keep failed inputs visible",
-        "explanation": "Forward the read failures and messages. A key that produced no row must not silently be presented as a successful preview."
+        "label": "Map read errors to the function",
+        "explanation": "Mapping is omitted here. In FAILED identify the original input, the cause and the PreviewTotal function marker. For each cause except not_found return a related error in REPORTED."
       },
       {
         "lines": [
@@ -75,20 +75,24 @@
           13,
           14
         ],
-        "label": "Return a calculation, not an update",
-        "explanation": "%tky links each result to its order. Amount becomes 30 for Quantity 3 and UnitPrice 10. No MODIFY, INSERT or COMMIT occurs."
+        "label": "Return one calculation per order",
+        "explanation": "%tky links the result to the order. %param carries amount 30 and its currency. No update or commit occurs."
       }
     ],
-    "outcome": "The caller receives Amount 30 with its currency. The order buffer and database remain unchanged.",
-    "caveat": "Teaching handler body with stated custom types, not an activated application. Production amounts need agreed decimal ranges and currency rounding. Test multiple keys, denied execution and missing instances. A read-only implementation must not trigger remote business changes.",
+    "outcome": "For an accessible order the caller receives 30 and the currency code. The buffer and database remain unchanged.",
+    "caveat": "Complete the outer function failure mapping before use. Copying a nested READ response alone is insufficient. Test several keys, a missing order and denied access. Define amount precision and currency rounding for production.",
     "references": [
       {
-        "title": "SAP: FOR READ handler contract",
+        "title": "SAP on the FOR READ handler contract",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method"
       },
       {
-        "title": "SAP: function definition and controls",
+        "title": "SAP on function definitions and access controls",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/function-definition"
+      },
+      {
+        "title": "SAP RAP function implementation contract",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html"
       }
     ]
   },
@@ -139,11 +143,11 @@
     "startFor": [
       "ADV-15"
     ],
-    "title": "Suggest 10 or 5 percent without applying it",
-    "intro": "The suggestion depends on the selected order, so a function is more useful here than one fixed default.",
+    "title": "Suggest a 10 or 5 percent discount",
+    "intro": "Use the selected order's total to suggest a discount without applying it.",
     "language": "ABAP",
-    "context": "Body of the ADT-generated handler for GetDefaultsForApplyDiscount in custom ZI_Order, alias Order. The instance action uses ZA_Discount with DiscountPercent INT1. The generated method is FOR READ IMPORTING keys FOR FUNCTION Order~GetDefaultsForApplyDiscount RESULT result. All teaching orders use EUR and Total is decimal; 1000 EUR is an illustrative threshold, not a SAP pricing rule.",
-    "code": "METHOD GetDefaultsForApplyDiscount.\n  CONSTANTS co_large_order TYPE decfloat34 VALUE 1000.\n  CONSTANTS co_large_discount TYPE i VALUE 10.\n  CONSTANTS co_small_discount TYPE i VALUE 5.\n  READ ENTITIES OF zi_order IN LOCAL MODE\n    ENTITY Order\n    FIELDS ( Total ) WITH CORRESPONDING #( keys )\n    RESULT DATA(lt_orders)\n    FAILED DATA(ls_failed)\n    REPORTED DATA(ls_reported).\n  failed = CORRESPONDING #( DEEP ls_failed ).\n  reported = CORRESPONDING #( DEEP ls_reported ).\n  result = VALUE #( FOR ls_order IN lt_orders\n    ( %tky = ls_order-%tky\n      %param-DiscountPercent = COND #(\n        WHEN ls_order-Total >= co_large_order\n        THEN co_large_discount ELSE co_small_discount ) ) ).\nENDMETHOD.",
+    "context": "Excerpt from the GetDefaultsForApplyDiscount handler in ZI_Order, alias Order. The generated FOR READ method imports keys and returns result. ZA_Discount has DiscountPercent INT1. All sample orders use EUR and Total is decimal. The threshold of 1000 EUR is illustrative.",
+    "code": "METHOD GetDefaultsForApplyDiscount.\n  CONSTANTS co_large_order TYPE decfloat34 VALUE 1000.\n  CONSTANTS co_large_discount TYPE i VALUE 10.\n  CONSTANTS co_small_discount TYPE i VALUE 5.\n  READ ENTITIES OF zi_order\n    ENTITY Order\n    FIELDS ( Total ) WITH CORRESPONDING #( keys )\n    RESULT DATA(lt_orders)\n    FAILED DATA(ls_failed)\n    REPORTED DATA(ls_reported).\n  \" Mapping input IDs, causes and the function marker to FAILED is omitted.\n  \" Supply a related error in REPORTED for each cause except not_found.\n  result = VALUE #( FOR ls_order IN lt_orders\n    ( %tky = ls_order-%tky\n      %param-DiscountPercent = COND #(\n        WHEN ls_order-Total >= co_large_order\n        THEN co_large_discount ELSE co_small_discount ) ) ).\nENDMETHOD.",
     "highlights": [
       {
         "lines": [
@@ -154,8 +158,8 @@
           7,
           8
         ],
-        "label": "Read the inputs for the suggestion",
-        "explanation": "Use each selected order's current total. Orders of 1200 EUR and 200 EUR qualify for different suggestions."
+        "label": "Check order visibility first",
+        "explanation": "Action parameter defaults follow the authority-like-read rule. Regular EML READ applies configured read access. An inaccessible order must yield no suggestion even if its key is known."
       },
       {
         "lines": [
@@ -164,8 +168,8 @@
           11,
           12
         ],
-        "label": "Forward read failures",
-        "explanation": "Keep missing or failed instances identifiable instead of returning a made-up percentage for every input key."
+        "label": "Map read failures to the function",
+        "explanation": "Mapping is omitted here. In FAILED identify the original input, the cause and the GetDefaultsForApplyDiscount function marker. For every cause except not_found return a related error in REPORTED."
       },
       {
         "lines": [
@@ -175,20 +179,24 @@
           16,
           17
         ],
-        "label": "Fill the dialog values only",
-        "explanation": "%param contains 10 for the large order and 5 for the small one. No discount is applied until the actual action executes and validates its own input."
+        "label": "Fill only the dialog values",
+        "explanation": "For 1200 EUR, %param returns 10. For 200 EUR it returns 5. Cancelling the dialog changes nothing."
       }
     ],
-    "outcome": "The consumer receives one suggestion per successfully read order. Cancelling the dialog changes no business data.",
-    "caveat": "An illustrative rule, not a complete pricing implementation. Handle currencies, rounding and policy changes in a real app. The action must recheck permission and input; default values can be edited, skipped or become outdated. Verify multi-selection behavior in the actual client.",
+    "outcome": "The caller receives one suggestion per successfully read order. ApplyDiscount must still check permissions and validate the submitted percentage.",
+    "caveat": "Complete the outer function failure mapping before use. Simply copying READ responses is insufficient. Test allowed and denied orders together, cancellation and a direct action call without defaults. Real pricing must account for currency and rounding.",
     "references": [
       {
-        "title": "SAP: default values function implementation",
+        "title": "SAP on implementing default values functions",
         "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations"
       },
       {
-        "title": "SAP: FOR READ handler",
+        "title": "SAP on the FOR READ handler",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method"
+      },
+      {
+        "title": "SAP RAP function implementation contract",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html"
       }
     ]
   }

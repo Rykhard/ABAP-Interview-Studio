@@ -1,7 +1,7 @@
 {
   "id": "12-interview-stories",
   "title": "Interview answers and project discussion",
-  "intro": "Use these structures with your real experience. Keep the first answer to about one minute, then expand when asked. Be explicit about the part you owned, the constraints and the evidence for the outcome.",
+  "intro": "Build a one-minute answer from your own experience. Explain what you were responsible for, what constrained the decision and how you checked the outcome. Keep extra detail for follow-up questions.",
   "sources": [
     {
       "title": "SAP Activate: release planning and Planning Poker",
@@ -21,57 +21,57 @@
       "id": "STORY-01",
       "level": "Core",
       "question": "How would you introduce yourself for an ABAP role?",
-      "answer": "I would give a short, truthful summary of my ABAP work and connect it to this role. I would name my main responsibilities, two relevant strengths and one real example. I would clearly separate production work from courses or personal projects. The aim is to give the interviewer useful starting points, rather than list every technology I have heard of.",
-      "detail": "Use this outline with your own facts: My current focus is [real area]. I mainly work on [actual responsibilities]. My strongest relevant skills are [skill one] and [skill two]. In [real project or clearly labeled lab], I handled [your contribution], and the result was [supported outcome]. This role interests me because [honest reason].\n\nKeep the first version short enough to say naturally. Prepare a deeper explanation for each claim, including the system context and what you personally did. If RAP experience comes from a lab, say so and explain what you built and tested there. Do not fill missing experience with invented clients, years or metrics.",
+      "answer": "I briefly describe the ABAP work I own and connect two relevant strengths to the role. I give one real example, explain my contribution and name the outcome. I distinguish production experience from training or personal projects.",
+      "detail": "If your experience is mainly classic ABAP and you studied RAP in a lab, lead with a real report or integration you delivered. Then explain which RAP behavior you built and tested in the lab and why it matters for this role.\n\nKeep the introduction to about a minute. Be ready to describe the system, your responsibility, one technical decision and the evidence for the result.",
       "pitfall": "Do not invent years, clients, performance metrics or RAP production experience."
     },
     {
       "id": "STORY-02",
       "level": "Core",
       "question": "How do you explain a project you owned?",
-      "answer": "I start with the problem and who needed it solved. Then I explain my own responsibility, the important constraint and the design I chose. I describe how I tested the work and what actually happened after delivery. Finally, I mention one thing I would improve. I keep the background short so there is time for technical follow-up questions.",
-      "detail": "Prepare a real example using these prompts: [users] needed [business outcome]. I owned [specific part], while [other team] owned [their part]. The main constraint was [actual constraint]. I chose [design] because [reason], and checked it with [tests actually run]. The observed result was [truthful outcome].\n\nBe ready to draw the request and save flow, explain one rejected option and discuss a failure case. If you have a classic ABAP example and a modern service example, prepare both. A learning project is still useful when labeled accurately. Listing transaction codes alone does not explain ownership; your decisions and evidence show what you contributed.",
+      "answer": "I describe the user problem, the part I owned and the constraint that shaped my decision. Then I explain the design, one alternative I considered, how I tested it and what changed after delivery. I finish with one improvement I would make now.",
+      "detail": "For an integration you actually delivered, trace one request from receipt to save. Say who owned the sender, which checks you implemented, how you handled a rejected request and how you confirmed the final document was correct.\n\nA short diagram can clarify a complex flow. Keep team results separate from the work you personally delivered. If the example came from a learning project, label it accordingly.",
       "pitfall": "Listing transactions and technologies without explaining the result does not show ownership."
     },
     {
       "id": "STORY-03",
       "level": "Advanced",
       "question": "How do you answer a question when the SAP release is unknown?",
-      "answer": "I explain the part of the answer that is generally true, then identify what depends on the SAP edition or release. I ask for that missing context and say how I would verify support. I can also describe a supported alternative if the feature is unavailable. This is more useful than guessing syntax or just saying it depends.",
-      "detail": "For a RAP question, I can first explain the business need: for example, reject an invalid change before saving. Then I identify the exact feature or BDL syntax whose availability needs checking in the target release. For an API, I check whether the required operation is released for the intended use, not just whether an object with that name exists.\n\nA spoken answer can use placeholders honestly: On [known environment] I used [actual feature]. For your release, I would check [specific documentation or repository release information] before choosing it. If unavailable, I would evaluate [real alternative]. This shows a verification method without pretending all SAP systems support the same implementation.",
-      "pitfall": "Saying it depends without explaining what it depends on is not a useful answer."
+      "answer": "I state the general rule first. Then I ask which edition, release and ABAP language version apply. I name the exact feature or API I need to verify, where I would check it and what alternative I would evaluate if it is unavailable.",
+      "detail": "Suppose the interviewer asks how to reject an invalid change before save. I can explain the validation rule immediately. Before promising a specific RAP extension, I check whether the target business object exposes it and whether the release allows it for the intended use.\n\nCheck the release-specific documentation and API release information in the repository. If no suitable hook exists, explain which supported alternative you would investigate and where its behavior might differ.",
+      "pitfall": "If the choice depends on the release, name the feature you need and explain how you would verify its availability."
     },
     {
       "id": "STORY-04",
       "level": "Core",
       "question": "How do you discuss a performance improvement?",
-      "answer": "I explain what was slow, how I measured it and what data volume the measurement used. Then I describe the bottleneck, the change and the measured result. I also explain how I checked that the result stayed correct. I use only figures from my actual work. If no reliable numbers were recorded, I say that instead of inventing a speedup.",
-      "detail": "Prepare a real sequence: [operation] was slow with [representative workload]. I used [tool actually used] and found [observed cause]. I changed [specific access or processing step]. Under [comparable test conditions], the result changed from [measured baseline] to [measured outcome]. I checked correctness using [actual comparison or tests].\n\nBe ready to explain why the change helped. Fewer database round trips, fewer transferred rows or an appropriate internal-table key are clearer than saying the code was optimized. Include a limitation, such as a workload not yet measured, if it is real. If your example is a lab benchmark, identify it as one and do not present its results as production evidence.",
+      "answer": "I name the slow operation, workload and tool I used. Then I explain what consumed the time, what I changed and how I compared results under similar conditions. If I have no reliable before-and-after figures, I say so.",
+      "detail": "If you replaced repeated SELECT calls with one bulk read, explain how you found them in the trace. Compare the number of calls, elapsed time and returned rows. Show how you checked totals and missing records after the change.\n\nUse the actual workload and measurements. Name a limitation, such as a customer volume you have not tested. Label a lab benchmark as a lab result.",
       "pitfall": "Do not claim a speedup from code appearance alone or memorize an invented percentage."
     },
     {
       "id": "STORY-05",
       "level": "Advanced",
       "question": "How would you defend an architecture trade-off?",
-      "answer": "I compare options using the actual requirement: what must save together, which APIs exist, who uses the result and how failures are handled. I state my choice and its main cost. I also explain what would make me choose differently. A good answer shows why the decision fits this situation, not loyalty to a particular SAP product.",
-      "detail": "For a real extension decision, describe [business need] and the change that must happen reliably. If validation must reject a local save, explain which supported extension point can run at the right time. If a separate portal is involved, explain its remote calls, login needs and recovery when one system is unavailable.\n\nThen state the evidence you would check: API availability in [target product], transaction behavior and a realistic failure test. Use your actual experience or label the example as a proposed design. Saying always use BTP or always use RAP skips the reason for the choice. A convincing answer includes the downside of the selected option and when it stops being suitable.",
-      "pitfall": "Always use RAP or always use BTP is not an architecture argument."
+      "answer": "I compare the options against the same constraints, especially what must save together, which APIs are available and how failures are handled. I state my choice, its main cost and the condition that would make me reconsider.",
+      "detail": "If an invalid order must be rejected before save, a supported local validation can do that. A separate portal can serve several systems, but a check performed only there may miss orders created through another channel.\n\nI verify the extension point, API availability, permissions and behavior on failure. If this is a proposed design, I say which assumptions still need a test.",
+      "pitfall": "Naming RAP or BTP alone leaves the decision unexplained. State the constraint that made the chosen approach fit."
     },
     {
       "id": "STORY-06",
       "level": "Core",
       "question": "What should you ask the interviewer?",
-      "answer": "I would ask about the SAP systems, the work I would own and how the team delivers changes. I want to know the mix of classic ABAP and RAP, the Clean Core rules, and the testing and release process. I would also ask who handles UI, integration and production incidents. Three focused questions are usually better than a long technology checklist.",
-      "detail": "Choose questions that affect your daily work: Which editions and releases do you support? What would I build or maintain in the first few months? How does a change move from development to production? These invite concrete answers about the role, rather than only a list of products.\n\nThen follow one answer with a practical example: Can you describe a recent Clean Core decision or a difficult production issue and how the team handled it? Listen for ownership, review and testing responsibilities. The title ABAP Developer can cover maintenance, new services or migration work. Use the discussion to understand the actual job and compare it with your real experience and learning goals.",
+      "answer": "I would ask which SAP editions and releases the team supports, what I would own in my first few months and how a change reaches production. Then I would ask for a recent example that shows how the team makes technical decisions.",
+      "detail": "If the role mentions Clean Core, ask how the team handled its last missing API. Who checked the alternatives? Who approved the approach? How did the team test it after an upgrade?\n\nFollow up on the daily mix of classic ABAP, RAP, UI, integration and incident support. The answers help you compare the real work with your strengths and learning goals.",
       "pitfall": "Do not assume the role title tells you whether the work is maintenance, migration or new development."
     },
     {
       "id": "STORY-07",
       "level": "Advanced",
       "question": "How do you estimate an ABAP or RAP task when some requirements are still unclear?",
-      "answer": "First agree what finished means, then split the work into small parts. Compare familiar parts with similar completed work and estimate them from the bottom up. Use a range for uncertain parts and a short investigation for the biggest unknown. Include testing, review and delivery. Effort in person-days is not the same as a calendar deadline.",
-      "detail": "Suppose the task is a RAP Submit action. A teaching example for the most likely effort is: clarify the API and rules, 0.5 day; implement the action, 1 day; authorization and validation, 1 day; automated and integration tests, 1 day; review and handoff, 0.5 day. That is 4 person-days under the stated assumptions. These are illustrative numbers, not standard durations for RAP work. Waiting for an API owner or a test system affects the delivery date separately.\n\nChoose the technique for the information available. Analogy compares a genuinely similar completed task and adjusts for differences. Bottom-up estimation adds the work packages. Three-point estimation records optimistic, most likely and pessimistic cases, for example 2, 4 and 8 person-days. Explain what causes each case; these values are not guaranteed bounds or a promised probability. Planning Poker helps a team compare relative size and discuss different assumptions. Story points are not a fixed number of hours and should not be used to compare developer productivity.\n\nIf the key uncertainty is whether an API supports the required save behavior, time-box a small spike before committing to a delivery forecast. Agree its question, owner and time limit. Record assumptions, exclusions, dependencies and acceptance checks, then update the estimate when evidence changes. Include the spike effort explicitly; do not hide it in an unexplained buffer. A date forecast also needs team availability, dependencies and the planned release window.",
-      "pitfall": "Do not estimate only coding time, convert story points into fixed hours, or present an uncertain forecast as a guaranteed deadline.",
+      "answer": "I agree on acceptance criteria and split the work into parts, including tests, review and delivery. I compare known parts with completed tasks and give a range for uncertain ones. I investigate the biggest risk first and forecast a delivery date separately from effort.",
+      "detail": "A teaching example for a RAP Submit action totals four person-days. Allow half a day to clarify the API, one for the action, one for authorization and validation, one for tests and half a day for review and handoff. Waiting for the API owner affects the calendar date separately.\n\nAnalogy uses a comparable completed task. A bottom-up estimate adds individual parts. A three-point estimate might give 2, 4 and 8 person-days for optimistic, most likely and pessimistic cases. Explain what changes between them. The numbers are illustrative. Planning Poker compares relative size and surfaces different assumptions.\n\nIf the API's save behavior is uncertain, agree on a short investigation with a specific question, owner and time limit. Include its effort, record the assumptions and update the forecast after the check. Team availability, dependencies and the release window all affect the date.",
+      "pitfall": "Story points have no fixed conversion to hours and are unsuitable for comparing individual productivity. An estimate is a forecast that can change with new information.",
       "followups": [
         "What could move this task from the optimistic to the pessimistic case?",
         "When is a small spike more useful than adding a large contingency?",
@@ -82,7 +82,7 @@
         "Includes testing, review, integration and waiting dependencies",
         "Revises the forecast using evidence rather than defending the first number"
       ],
-      "evidence": "A small work breakdown with assumptions, an uncertainty range and a separately explained delivery forecast; use real project evidence or label teaching figures.",
+      "evidence": "Break the work into tasks. Show the assumptions, range of effort and expected delivery date separately. Identify any figures that are only examples.",
       "references": [
         {
           "title": "SAP Activate: release planning and Planning Poker",

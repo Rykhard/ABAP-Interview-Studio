@@ -149,7 +149,7 @@ test('disabled service and non-JSON failure are recoverable without modifying th
   await page.locator('#prepareJob').click();
   await expect(page.locator('#jobStatus')).toContainText('currently unavailable');
   await page.keyboard.press('Escape');
-  await expect(page.locator('.topic-card')).toHaveCount(10);
+  await expect(page.locator('.topic-card')).toHaveCount(require('../../curriculum/learning.json').paths.length);
 });
 
 test('all retryable server errors stay distinct and do not retry automatically', async ({page}) => {

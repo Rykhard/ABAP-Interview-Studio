@@ -1,7 +1,7 @@
 {
   "id": "03-sql-performance",
   "title": "ABAP SQL, HANA, and performance",
-  "intro": "Start with correct result semantics, then measure execution cost. Be ready to explain row multiplication, empty selection drivers, NULL values, and transaction-sensitive buffering before recommending a faster query. HANA-specific techniques and tool availability depend on the target edition and release.",
+  "intro": "Start with the rows and totals the query should return. Check duplicate matches, empty input, NULL values and buffering before comparing run times. HANA features and diagnostic tools vary by product and release.",
   "sources": [
     {
       "title": "SAP ABAP SQL examples and semantics",
@@ -28,11 +28,16 @@
     {
       "id": "SQL-01",
       "question": "How do ABAP SQL, Native SQL, CDS, and AMDP differ?",
-      "answer": "ABAP SQL is the usual way to read and change database data from ABAP. CDS defines reusable data models and queries. Native SQL uses database-specific SQL, so the developer must handle more details. AMDP manages HANA database procedures and functions written in SQLScript through ABAP classes. I start with the simplest supported option and check client, authorization and release rules.",
-      "detail": "A report needs totals for one company and month. ABAP SQL may express the whole selection and sum clearly. CDS becomes useful when the same data model should be reused by several consumers. Neither requirement automatically needs a database procedure.\n\nIf a necessary calculation cannot be expressed well in supported ABAP SQL or CDS, I consider AMDP and measure the result. I also check which dependencies are allowed in the target environment. Writing SQLScript inside an ABAP-managed method does not turn it into ABAP SQL. In particular, direct table reads must not be assumed to apply the access control of a CDS entity that would otherwise protect those records.\n\nADBC is an ABAP API for Native SQL, useful when a permitted database-specific operation cannot be expressed through ABAP SQL. It does not add ABAP SQL client handling: a client-dependent table needs the correct explicit client restriction. Bind data values, allowlist any configurable identifiers, and perform the required authorization checks. Native SQL also does not inherit a CDS entity's DCL just because it reads the same tables. ABAP Cloud requires the language and released APIs allowed in the target environment.",
-      "pitfall": "ABAP syntax around an AMDP method does not turn its SQLScript body into ABAP SQL or automatically apply CDS access control.",
+      "answer": "ABAP SQL reads and changes database data from ABAP. CDS defines reusable data models and queries. Native SQL uses the database's own dialect. AMDP manages database procedures and functions in ABAP classes, typically using SQLScript on SAP HANA.",
+      "detail": "For one monthly sales total I can use SUM in ABAP SQL. If several reports need the same model, I consider CDS. If the required calculation exceeds the available SQL and CDS features, I compare an AMDP implementation with the existing solution.\n\nIn Standard ABAP, ADBC provides an API for Native SQL. I bind data values, check configurable identifiers against an allowed list and explicitly restrict client-dependent table reads to the intended client.\n\nIn every case I check authorizations, client handling and release restrictions. Direct table reads do not inherit another CDS entity's access control. In ABAP Cloud I check the allowed language features and released APIs.",
+      "pitfall": "SQLScript inside an AMDP method follows database rules. Review access control even when the caller uses ABAP.",
       "level": "Core",
       "references": [
+        {
+          "title": "SAP: ABAP Database Connectivity",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/abenadbc_intf.html",
+          "note": "ADBC is one way of using Native SQL in Standard ABAP."
+        },
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
@@ -53,9 +58,9 @@
     {
       "id": "SQL-02",
       "question": "What is the empty-table trap in FOR ALL ENTRIES?",
-      "answer": "An empty FOR ALL ENTRIES driver is dangerous: the WHERE condition is ignored, so the query can read all rows in scope. I check that the driver is not empty before selecting. I also decide how duplicates should be handled. FOR ALL ENTRIES removes duplicate result rows, which can matter when selected columns do not uniquely identify records.",
-      "detail": "A report receives a list of customer IDs and should read their orders. If the list is empty, I normally return an empty result without running the selection. Adding another condition in the same WHERE clause is not a replacement for that guard: the empty-driver rule still applies.\n\nI can remove repeated driver keys to reduce unnecessary work, but I separately check the output. Two different orders may have the same selected customer and amount. If I omit the order identity, result duplicate elimination can collapse those rows. I test empty input, repeated IDs and distinct records with equal displayed values before deciding the query is correct.",
-      "pitfall": "An empty FAE driver does not mean no rows; a separate filter in the same WHERE clause is not a safe replacement for the guard.",
+      "answer": "If the FOR ALL ENTRIES driver table is empty, the entire WHERE condition is ignored. I skip the SELECT when empty input means no results. I also check which columns I select, because identical result rows collapse into one.",
+      "detail": "An order report receives no customer IDs. Even a date filter in the same WHERE cannot protect it from reading all rows in scope. I return an empty result before running the query.\n\nTwo orders can have the same customer and amount. If I select only those fields, one row can disappear. I include the order ID when both orders matter. Removing repeated input IDs may save work but does not change the result's duplicate rules.",
+      "pitfall": "If you skip SELECT, clear any reused result table so old orders cannot leak into this run.",
       "level": "Core",
       "references": [
         {
@@ -68,9 +73,9 @@
     {
       "id": "SQL-03",
       "question": "When would you use a join instead of FOR ALL ENTRIES?",
-      "answer": "A join is useful when related database rows can be selected together with clear matching rules. FOR ALL ENTRIES can fit when the driver data already exists in ABAP. Neither is always faster. They can return different duplicates and row counts, so I check the required result first. Then I compare database work, transferred data and performance with realistic inputs.",
-      "detail": "An order-to-item join produces a row for each matching item. That is useful when the report needs the item details, but it repeats order fields. If the report only needs orders that have an item meeting a condition, an EXISTS selection may describe the requirement more clearly than joining and removing duplicates afterward.\n\nFOR ALL ENTRIES also has its own duplicate elimination and empty-driver behavior. Replacing it with a join requires tests for those differences, not just a runtime comparison. I include large customers, customers with no matching items and repeated driver values. A faster statement is only an improvement if it still produces the business result the caller expects.",
-      "pitfall": "Replacing FAE with a join can change duplicates and row counts even when the new query runs faster.",
+      "answer": "I prefer a join when the database already holds both sets of rows and I need their matching combinations. FOR ALL ENTRIES can fit when ABAP already has the keys. I check duplicate handling and empty inputs before comparing runtime.",
+      "detail": "One order with three matching items gives three rows in an inner join. If I only need to know which orders have a matching item, EXISTS expresses that directly and avoids repeating the header.\n\nFOR ALL ENTRIES removes identical result rows and ignores WHERE for an empty driver. Before replacing it, I test missing items, repeated keys and large customers. Then I compare database work and data transfer.",
+      "pitfall": "A faster join can return more rows than FOR ALL ENTRIES. Compare duplicate keys, projected columns and totals.",
       "level": "Core",
       "references": [
         {
@@ -88,9 +93,9 @@
     {
       "id": "SQL-04",
       "question": "How can a LEFT OUTER JOIN accidentally behave like an inner join?",
-      "answer": "A LEFT OUTER JOIN keeps left-side rows even when no right-side row matches. The missing right side contains SQL NULL values. A WHERE condition demanding a right-side value can remove those rows again. I put a condition in ON when it defines which right rows may match. I use WHERE when I really want to filter the final result.",
-      "detail": "The report must show every order, with an English description where available. I join the description using the order key and language condition in ON. An order without English text remains in the list, with no matching description. The user can still see that the order exists.\n\nIf I put the right-side language condition in WHERE instead, the unmatched row does not meet it and disappears. The report now hides some orders, even though the SQL still says LEFT OUTER JOIN. I test an order with English text, one with only another language and one with no text. That makes the intended behavior visible before tuning the query.",
-      "pitfall": "Moving conditions between ON and WHERE is not always semantics-preserving for outer joins.",
+      "answer": "A LEFT OUTER JOIN fills unmatched right-side columns with NULL. A WHERE predicate such as right_status = 'A' then removes those rows. If the filter only defines which right-side rows qualify, I put it in ON to keep every left row.",
+      "detail": "The report needs every order and its English description if available. I match on order ID and language in ON. Orders with only a German description, or no description at all, stay in the report.\n\nIf I filter for English in WHERE, both orders disappear. A useful test includes one order with English text, one with only another language and one without text.",
+      "pitfall": "The key question is whether the WHERE condition rejects NULL. A condition such as right_id IS NULL specifically keeps unmatched rows when right_id is mandatory.",
       "level": "Advanced",
       "references": [
         {
@@ -103,9 +108,9 @@
     {
       "id": "SQL-05",
       "question": "What is the difference between SQL NULL and an ABAP initial value?",
-      "answer": "SQL NULL means a value is missing or unknown. An ABAP initial value is a real value, such as zero or blank. Comparing something with NULL does not behave like comparing it with zero. I use IS NULL to check for NULL and COALESCE when a replacement is intended. Supported null indicators can preserve the distinction when reading into ABAP.",
-      "detail": "A left outer join reads orders and optional payments. One order has a payment of zero; another has no payment row. Those are different facts, but a plain transfer into an ABAP amount field can make both look like zero. I preserve the missing-row information if the report needs to distinguish them.\n\nFor example, I can include a suitable existence indicator or use supported null handling rather than guessing from the amount. COALESCE replaces NULL with a chosen value, but that deliberately loses the distinction unless I keep it elsewhere. It does not replace an ordinary stored zero or blank. I test both cases so missing data is not shown as a confirmed amount.",
-      "pitfall": "COALESCE replaces NULL, not every initial or blank value, and WHERE column = NULL is not a correct null test.",
+      "answer": "NULL represents a missing or unknown value. An ABAP initial value is a defined value such as zero or blank. A plain read into ABAP can make both look identical. Use IS NULL to test for NULL or null indicators to preserve the distinction.",
+      "detail": "An order has a payment of zero. Another order has no payment row. After a LEFT OUTER JOIN both amounts may appear as zero in ABAP. I check a mandatory payment key for NULL or use supported null indicators to tell the two cases apart.\n\nCOALESCE can supply a default amount for a missing payment. If the report still needs to know whether a payment existed, I keep a separate indicator.",
+      "pitfall": "COALESCE replaces only NULL. Stored zeros and blanks pass through unchanged.",
       "level": "Advanced",
       "references": [
         {
@@ -118,9 +123,9 @@
     {
       "id": "SQL-06",
       "question": "How do GROUP BY, WHERE, and HAVING work together?",
-      "answer": "WHERE filters the rows before grouping. GROUP BY collects rows with the same chosen fields, and functions such as SUM calculate a result for each group. HAVING filters the resulting groups. I let the database do this work when it is appropriate. I still check currencies and joins, because a fast sum can be wrong if it adds incompatible or repeated amounts.",
-      "detail": "To show monthly sales totals above a threshold, I first use WHERE to select the month. I group by company and currency so euros and dollars remain separate. SUM calculates each total, and HAVING keeps only groups above the required threshold. The application receives a small result instead of every sales row.\n\nBefore trusting it, I check any join added to the query. If one sales item matches three partner rows, its amount may be counted three times. A small fixture with one known item and several partners reveals that error. The right fix is to model the required rows correctly, not simply to accept the database total because aggregation ran successfully.",
-      "pitfall": "Database aggregation is not automatically correct if different currencies are mixed or joins multiply the rows being aggregated.",
+      "answer": "WHERE selects rows before grouping. GROUP BY puts rows with the same grouping values together. Aggregates such as SUM calculate one result per group. HAVING keeps only the groups that meet the final condition.",
+      "detail": "For monthly sales above a threshold, WHERE selects the month. I group by company and currency, sum the amounts and use HAVING to keep only totals above the threshold. This keeps EUR and USD separate.\n\nI test a sale of 100 linked to three partners. If a join repeats the sale three times before grouping, SUM returns 300. I fix the matching logic before trusting the total.",
+      "pitfall": "Grouping the wrong rows can double an amount or combine unrelated currencies. Check the input to SUM.",
       "level": "Core",
       "references": [
         {
@@ -133,9 +138,9 @@
     {
       "id": "SQL-07",
       "question": "What do cardinality and uniqueness mean for join correctness?",
-      "answer": "Cardinality describes how many matches a relationship can have: none, one or many. The actual join fields and data decide which rows are returned. Missing key fields can multiply rows or join unrelated records. I check the complete identity and test missing and multiple matches. A CDS key or a to-one declaration does not repair incorrect data or matching logic.",
-      "detail": "A document number may be unique only together with company code and year. Joining by number alone can connect an item to a different document with the same number. Text tables introduce another common issue: one record can have several languages, so omitting language can multiply the result.\n\nI prepare test data with the same number in different years and with several text languages. Then I compare the returned rows with the intended matches. DISTINCT may hide duplicated output rows, but it does not correct a wrong selected description or an inflated sum. I fix the join condition and only declare cardinality that the model and data actually support.",
-      "pitfall": "DISTINCT can conceal an incomplete join condition while leaving aggregates or selected attributes logically wrong.",
+      "answer": "Cardinality describes how many matches each row can have. For a to-one relationship, the join must identify at most one matching row. Missing key fields can multiply rows or link the wrong records. Declaring a CDS key alone does not enforce uniqueness.",
+      "detail": "Document 42 exists in two fiscal years. Joining items by document number alone can match both headers. I include company code and fiscal year where they form part of the identity. For language-dependent texts I also match the required language.\n\nI test zero, one and several matches before declaring cardinality. A false to-one claim can mislead the optimizer and make the result depend on which columns are requested.",
+      "pitfall": "DISTINCT can hide a missing join condition. Two different items with the same amount may then be counted only once.",
       "level": "Advanced",
       "references": [
         {
@@ -148,8 +153,8 @@
     {
       "id": "SQL-08",
       "question": "Does SELECT SINGLE return a predictable first row?",
-      "answer": "SELECT SINGLE does not mean the latest, smallest or first business record. It is suitable when the conditions identify one required row, or when any match is acceptable. If several rows match and their order matters, I use a supported limited query with ORDER BY. I include a unique tie-breaker so equal sort values still give a predictable result.",
-      "detail": "A status table contains several events for one order. Reading one matching row without ordering can return an old event. If I need the latest status, I sort by event time and a unique sequence or ID, then limit the result to one row using supported syntax.\n\nThe unique extra sort field matters when two events have the same timestamp. Without it, either tied row may be chosen. I test those equal timestamps and an order with no events. I do not rely on the row that happened to be returned in development: a changed index, execution plan or data distribution can change that result without any change to the ABAP statement.",
+      "answer": "SELECT SINGLE returns one match. It is suitable when the key is unique or any matching row will do. If I need the latest row, I use ORDER BY with a deterministic tie-breaker and UP TO 1 ROWS.",
+      "detail": "Two status changes have the same timestamp. If the higher event sequence marks the later change, I sort first by time descending, then by sequence descending. Limiting the result to one row now gives the expected status.\n\nI also test an order with no events. Without explicit ordering, an index or plan change could alter which matching row the query returns.",
       "pitfall": "The primary key definition or a convenient current execution plan is not an implicit ORDER BY guarantee.",
       "level": "Core",
       "references": [
@@ -163,8 +168,8 @@
     {
       "id": "SQL-09",
       "question": "What do you optimize first in a slow data selection?",
-      "answer": "I first confirm the correct result and measure a repeatable slow case. Then I look for too many rows, unnecessary columns, repeated queries and joins that create extra work. Reducing database calls and data transfer often helps more than changing ABAP syntax. I measure each change with realistic data and verify that permissions and business results stay correct.",
-      "detail": "A report loops over thousands of items and issues one SELECT for each item. Even a fast individual query can become expensive when called thousands of times. Reading the required data together can reduce those round trips, provided the new query preserves the intended matching and authorization rules.\n\nI compare total runtime, number of calls and transferred rows before and after the change. I also test missing records and a large customer whose data is much less evenly distributed than the development sample. Selecting every column or returning an unlimited result can still waste memory after the repeated calls are removed. The goal is less necessary work, supported by measurements.\n\nThere is no universal sequence such as indexes first, then CDS, then AMDP. Start with the measured bottleneck: ABAP work, database work, transfer, locks or a remote dependency. Choose a change that removes that cost and preserves behavior. Pushdown is useful when appropriate set processing belongs near the data, not merely because the target database is HANA.",
+      "answer": "I reproduce the slow case, verify the expected rows and measure where the time goes. I look for repeated calls, excess rows or columns and joins that multiply data. Then I change the largest measured cost and compare results and runtime with the same inputs.",
+      "detail": "A report issues one short SELECT for each of 5,000 items. I try reading the required rows together and compare call counts, rows transferred and total time. I verify missing items, duplicate keys and permissions before accepting the change.\n\nIf the trace shows most time in ABAP, a lock wait or a remote call, a database index will do little. I use database-side processing when it actually reduces work or data transfer and compare memory use as well.",
       "pitfall": "A query that is fast on ten development rows may be unsuitable for millions of production rows or a different key distribution.",
       "level": "Core",
       "references": [
@@ -183,9 +188,9 @@
     {
       "id": "SQL-10",
       "question": "Which tools help locate ABAP, database, and memory performance problems?",
-      "answer": "Start with the slow business request and locate where its time or memory goes. Where available, ST03N/STAD help identify costly workloads or requests, SAT traces ABAP execution, and ST05 traces SQL. ST12 combines relevant traces. SQL Monitor helps prioritize SQL across a wider workload; a database plan explains one statement. Memory analysis needs its own evidence.",
-      "detail": "A report is slow, but the longest individual SQL statement may not dominate total time. Use workload/request statistics to choose a representative case, then trace it. Compare call count, transferred rows and total time: a short statement called thousands of times may be the real problem. SQLM can collect a broader SQL profile; SWLT can combine runtime evidence and static findings where supported. Its low monitoring overhead is not zero or a guarantee for every workload: scope collection and permissions appropriately.\n\nFor a memory dump, inspect ST22 and compare Memory Inspector snapshots at comparable phases. Look for growing internal tables, retained copies and objects. A database execution plan instead helps explain scans, joins, sorts and large database intermediates. Change one measured bottleneck, then verify the same result, runtime and peak memory again.\n\nTool access depends on the deployment. Do not promise classic transactions in every ABAP Cloud environment. Use supported ADT profiling/SQL analysis and the available monitoring apps. In SAP BTP ABAP environment, administrator SQL tracing can be started through Capture Request Statistics; detailed trace evaluation uses the Technical Monitoring Cockpit. The exact role, release and tool entry point must be checked.",
-      "pitfall": "The slowest individual SQL statement may not be the largest total cost if another cheap statement is executed thousands of times.",
+      "answer": "Where available, I use ST03N or STAD to find expensive requests, SAT for ABAP runtime and ST05 for SQL. ST12 combines traces. SQLM shows cumulative SQL costs. For memory issues I start with ST22 and compare Memory Inspector snapshots.",
+      "detail": "A query taking 2 ms runs 5,000 times. Its total is about 10 seconds, more than a single 2-second query. I compare counts, total time and transferred rows, then inspect the database plan for expensive joins, sorts and intermediate results.\n\nFor a memory dump, I compare snapshots at the same processing stage and look for growing tables or retained objects. Where supported, SWLT combines SQL Monitor data and static findings. I limit trace scope, duration and access.\n\nIn ABAP Cloud I check available ADT profilers and monitoring apps. In SAP BTP ABAP environment an administrator can use Capture Request Statistics to start SQL tracing and Technical Monitoring Cockpit to analyze it, subject to release and role.",
+      "pitfall": "A database plan explains execution inside the database. For memory retained by ABAP objects, inspect the ABAP session.",
       "level": "Advanced",
       "references": [
         {
@@ -218,9 +223,9 @@
     {
       "id": "SQL-11",
       "question": "Does SAP HANA remove the need for indexes and performance tuning?",
-      "answer": "HANA still needs performance analysis. Its storage and processing are fast, but a query can still read too much data or create huge intermediate results. A secondary index may help a particular lookup, while costing memory and extra update work. I decide from the actual table, workload and execution plan. I do not add indexes just because another database used them.",
-      "detail": "A service repeatedly finds a tiny number of records using the same combination of attributes. I inspect how HANA executes that selection and whether a supported secondary index could help. I compare the lookup gain with memory use and the effect on inserts and updates, because the workload includes writes too.\n\nFor a query that legitimately reads much of a column, the same index may offer little benefit. I also avoid describing every primary key as a SQL Server-style clustered index that defines physical row order. HANA has its own storage and index structures. Query correctness and explicit ORDER BY remain necessary regardless of which access path the optimizer selects.",
-      "pitfall": "Do not say HANA needs no indexes or that every primary key is a clustered index with a predictable physical row order.",
+      "answer": "HANA can scan compressed columns efficiently, but large joins and repeated lookups can still be expensive. A secondary index may help highly selective reads. I compare the measured gain with the extra memory and write costs.",
+      "detail": "A service repeatedly finds five records among millions using the same fields. I inspect the execution plan and compare read times with and without a supported index. I also measure insert and update costs for that workload.\n\nA report reading most of a column may gain little from the same index. The access path can change as the data distribution changes, so I test representative inputs.",
+      "pitfall": "A primary key enforces uniqueness. It does not promise a clustered storage layout or a query result order. Use ORDER BY when the order matters.",
       "level": "Advanced",
       "references": [
         {
@@ -233,9 +238,9 @@
     {
       "id": "SQL-12",
       "question": "When is table buffering appropriate?",
-      "answer": "The ABAP table buffer can help with small, rarely changing tables that are read often in supported ways. It is a poor default for constantly changing business data or reads that need immediate freshness across servers. I check the table setting and the actual SQL form, because some statements bypass the buffer. This buffer is separate from HANA caches and internal tables.",
-      "detail": "A small customizing table is read for nearly every document, while its values change only occasionally. Buffering may reduce repeated database access if the table and its reads qualify. I inspect both the configuration and the query forms instead of assuming the buffered setting benefits every SELECT.\n\nAn order status that changes continuously has different needs. A buffered value on another application server may not immediately reflect a change, so it may be unsuitable for a decision requiring the latest state. I test the expected consistency and workload before choosing buffering. An internal table used by one ABAP session is another mechanism again; it does not provide shared buffer synchronization.",
-      "pitfall": "Buffering is not universally faster, and reading buffered data does not guarantee immediate visibility of every change across application servers.",
+      "answer": "I consider buffering for data that is read often and changes rarely, such as small configuration tables. I check the buffering mode and actual SELECT statements. Reads that require immediate consistency across application servers are poor candidates.",
+      "detail": "A report reads one configuration row per document. Single-record buffering can help when each read uses the complete key. A join may bypass that buffer, so I check the actual access path.\n\nA constantly changing order status has different requirements. Another application server can still hold an older value. I test how quickly a change becomes visible and whether the business decision can tolerate that delay.",
+      "pitfall": "The ABAP table buffer, HANA caches and an internal table in one ABAP session have different scopes and lifetimes.",
       "level": "Advanced",
       "references": [
         {
@@ -248,9 +253,9 @@
     {
       "id": "SQL-13",
       "question": "What are normalization and denormalization, and how do they affect ABAP design?",
-      "answer": "Normalization stores facts where they belong so one change does not require repairing many copies. First normal form avoids repeating groups; second removes dependence on only part of a candidate key; third removes unsuitable indirect dependencies between non-key facts. Denormalization deliberately stores extra copies or calculated results. I use it for a clear need and define how those copies stay correct.",
-      "detail": "If a customer current address is copied onto every order and all copies are meant to stay current, an address change becomes difficult: some rows may be missed. Keeping that current fact with the customer avoids the repeated update. The order can refer to the customer when it needs the latest address.\n\nAn issued invoice may instead need the address exactly as it was when issued. Keeping that historical snapshot is an intentional business rule, not automatically a design error. I clarify which meaning is required before removing duplication. Similarly, a stored total may improve a measured read problem, but it needs a clear update rule so the total cannot silently become stale.",
-      "pitfall": "NoSQL is not automatically faster or better for large data, and normalization is not a rule against all intentionally stored business snapshots.",
+      "answer": "Normalization separates facts by their dependencies so a change can be made in one place. Denormalization stores extra copies or calculated values to simplify reads. I use it for a measured need and define how updates keep those values consistent.",
+      "detail": "A customer's current address belongs with the customer. Copying it into every order makes updates risky. An invoice may need the address on its issue date. That historical address is a separate fact and should not change when the customer moves.\n\nIn first normal form each field holds one value. In second normal form every non-key attribute depends on the whole of each candidate key. Third normal form also rules out indirect dependencies such as storing a department name against an employee solely because the employee has a department ID.\n\nA stored total is a deliberate duplicate of a calculation. I define which updates recalculate it, how to detect drift and how to rebuild it.",
+      "pitfall": "A historical snapshot and a cached current value have different update rules. Clarify which one the business needs.",
       "level": "Core",
       "references": [
         {
@@ -263,9 +268,9 @@
     {
       "id": "SQL-14",
       "question": "When is AMDP justified, and what risks must you address?",
-      "answer": "I consider AMDP when a required HANA operation is difficult to express with supported ABAP SQL or CDS, or measurements justify keeping a large calculation in the database. I check release support, dependencies, client handling and authorization. The team also needs SQLScript skills and suitable tests. AMDP should solve a real problem, not be a default replacement for a simple SELECT.",
-      "detail": "A complex analytical calculation repeatedly transfers a large dataset to ABAP and back. After trying simpler supported SQL and CDS options, I may compare an AMDP implementation that keeps the calculation on HANA. I measure the full operation and compare the actual result, including empty data and unusual values.\n\nI also inspect access rules. Reading an underlying table inside database logic does not automatically enforce the DCL attached to a CDS entity used elsewhere. Transaction ownership still matters: the procedure must not introduce an independent commit into the application operation. A short filtered selection normally gains little from an extra SQLScript layer and may become harder to maintain.\n\nIn ABAP for Cloud Development, AMDP procedures must be read-only and client-safe, with permitted dependencies. Standard ABAP has broader procedure options. CDS table functions remain read-only. Check the exact language version and release before reusing an example; AMDP does not allow its own COMMIT or ROLLBACK.",
-      "pitfall": "AMDP is not a universal performance upgrade, and an AMDP method should not introduce an independent commit into an application transaction.",
+      "answer": "I consider AMDP for a HANA calculation that supported ABAP SQL or CDS cannot express well, or when profiling shows a clear gain. I check client isolation, authorizations, dependencies and release restrictions. The team must be able to test and maintain SQLScript.",
+      "detail": "An allocation calculation moves a large data set between ABAP and HANA several times. I compare a database-side implementation against the simplest supported alternative, measuring end-to-end time and checking equal results for empty inputs, edge cases and normal volumes.\n\nDirect reads of underlying tables do not inherit another CDS entity's DCL. I check access separately and keep transaction control with the caller. AMDP does not allow an independent COMMIT or ROLLBACK.\n\nABAP for Cloud Development requires read-only, client-safe AMDP methods and permitted dependencies. Standard ABAP allows broader procedure capabilities. CDS table functions remain read-only.",
+      "pitfall": "A faster database step can still leave the complete request slower. Measure the full call, including data transfer.",
       "level": "Advanced",
       "references": [
         {
@@ -284,9 +289,9 @@
       "id": "SQL-15",
       "level": "Advanced",
       "question": "AMDP procedure or CDS table function: what is the difference, and when would you use each?",
-      "answer": "An AMDP procedure runs SQLScript on HANA and is called from ABAP as a method with input and output parameters. A CDS table function exposes a table-shaped result that ABAP SQL and other CDS entities can read. Its implementation is an AMDP database function. Choose a procedure for an operation your ABAP code calls; choose a CDS table function when a calculation must be a reusable query source. Try supported ABAP SQL or CDS first.",
-      "detail": "For example, an ABAP report passes rows to a multi-stage allocation calculation and receives the calculated rows back. A procedure can fit that calling style. If several CDS consumers need the calculated rows in further joins or filters, a CDS table function may fit better. These are design examples, not proof that SQLScript is faster; first check whether the target release already supports the calculation in ordinary SQL or CDS.\n\nThe declarations differ. A procedure uses IMPORTING/EXPORTING or CHANGING parameters passed by VALUE; it has no RETURNING parameter. A CDS table function declares its parameters and result columns in DEFINE TABLE FUNCTION. A public static method declared FOR TABLE FUNCTION implements that contract with BY DATABASE FUNCTION and OPTIONS READ-ONLY. Read the CDS entity with SELECT; do not call its implementation as an ordinary ABAP method. An AMDP table function intended only for other AMDP methods is another variant and is not directly callable from ABAP.\n\nA CDS table function cannot write a helper table. ABAP for Cloud Development also restricts AMDP procedures to read-only, client-safe access and permitted dependencies. Standard ABAP allows broader procedure capabilities, but not an independent COMMIT inside AMDP. Check client handling, authorization, numeric types and empty results explicitly. The small code examples show the different contracts using a trivial calculation; that calculation itself does not require AMDP.\n\nREAD-ONLY is not a third kind of AMDP; it restricts database changes. In Code, switch between three parts: a procedure with its ABAP call, the CDS table-function definition, and its implementation with a SELECT consumer. The procedure adds 40 and 60 to produce 100; the table function filters rows by an amount threshold.",
-      "pitfall": "AMDP is the framework, not a synonym for procedure. Not every AMDP function is a CDS table function, and read-only code is not automatically authorized or client-safe.",
+      "answer": "I call an AMDP procedure as an ABAP method with parameters. A CDS table function exposes a read-only result that ABAP SQL or another CDS entity can query. An AMDP database function implements it. The choice depends on how callers need the result.",
+      "detail": "A report passes rows for cost allocation and receives calculated rows back. A procedure fits that call. If several consumers need to filter or join the calculated rows in their own queries, a CDS table function is a better fit.\n\nA procedure takes VALUE parameters declared as IMPORTING, EXPORTING or CHANGING, with no RETURNING. DEFINE TABLE FUNCTION specifies input parameters and result columns. A public static FOR TABLE FUNCTION method implements it with BY DATABASE FUNCTION and OPTIONS READ-ONLY. Consumers use SELECT on the CDS entity.\n\nAMDP also supports functions for use by other AMDP methods. In ABAP for Cloud Development procedures must be read-only and client-safe with permitted dependencies. Standard ABAP has broader procedure options. Independent commits are forbidden.\n\nThe code examples separate the contracts. A procedure adds 40 and 60, while a CDS table function filters rows by an amount threshold. For simple calculations like these I would normally start with ABAP SQL or CDS.",
+      "pitfall": "READ-ONLY restricts database changes. It does not replace authorization or client isolation. Query the CDS table function through its entity instead of calling its implementation directly.",
       "references": [
         {
           "title": "SAP: AMDP procedures, functions and ABAP Cloud restrictions",
@@ -304,9 +309,9 @@
       "id": "SQL-16",
       "level": "Core",
       "question": "What do window functions do in ABAP SQL, and when are they useful?",
-      "answer": "A window function calculates a value across related result rows while keeping each detail row. Use it for a customer total beside each sale, a running total, or a rank. GROUP BY instead combines rows into one result per group. OVER defines the window; PARTITION BY separates groups, window ORDER BY orders calculations, and a frame selects which rows contribute.",
-      "detail": "Customer A has three sales with quantities 100, 100 and 50. SUM( quantity ) OVER( PARTITION BY customer_id ) adds 250 beside each of the three rows. GROUP BY customer_id with SUM returns just one row for A. A running ROWS frame ordered by the unique sale ID instead produces 100, 200, 250. Its final value matches the partition total, but the earlier values answer a different question.\n\nFor descending quantity, RANK gives 1, 1, 3 and DENSE_RANK gives 1, 1, 2. ROW_NUMBER gives a separate position to each row; add sale_id as a tie-breaker if that position must be repeatable. Do not add this unique tie-breaker to RANK when equal quantities should share a rank. The final SELECT ORDER BY controls displayed row order separately from the window ORDER BY.\n\nWHERE filters the input before the window calculation. To rank first and then keep only selected ranks, use a supported outer query or CTE instead of expecting a window alias to be available in the same WHERE. Check the ABAP release and permitted data source; ABAP SQL support does not prove that the same syntax is available in an ABAP CDS definition. A window can avoid extra ABAP aggregation loops, but it still needs measured database cost, especially for sorting and large partitions.",
-      "pitfall": "Do not replace GROUP BY with a window without checking the required row count, and do not leave tie ordering or a running-total frame implicit.",
+      "answer": "A window function calculates a total, rank or other value across related rows while keeping each row visible. OVER defines the window. PARTITION BY separates groups, ORDER BY inside OVER sets the calculation order, and a frame can limit which rows contribute.",
+      "detail": "A customer buys 100, 100 and 50 units. SUM( quantity ) OVER( PARTITION BY customer_id ) shows 250 beside each row. GROUP BY customer_id would return one total row. A running ROWS frame from the first sale to the current sale, ordered by unique sale ID, gives 100, 200, 250.\n\nRanking quantities descending gives RANK values 1, 1, 3 and DENSE_RANK values 1, 1, 2. Add sale_id to make ROW_NUMBER deterministic for ties. Keep it out of RANK if equal quantities should share a rank. The outer ORDER BY controls display order.\n\nWHERE filters before the calculation. To filter the calculated ranks, use a supported outer query or common table expression (CTE). Check release support separately for ABAP SQL and CDS, and measure the cost of sorting large partitions.",
+      "pitfall": "For a running total, state both the row order and frame. For a grouped summary, check whether you need one row per group or all detail rows.",
       "references": [
         {
           "title": "SAP ABAP SQL: window expressions and worked examples",
@@ -324,9 +329,9 @@
       "id": "SQL-17",
       "level": "Advanced",
       "question": "A large report still runs out of memory with PACKAGE SIZE. What do you check?",
-      "answer": "PACKAGE SIZE limits rows delivered to the target table per iteration; it does not guarantee bounded total memory. Check whether the program appends every package elsewhere, retains copies or references, or builds a large final result. With FOR ALL ENTRIES, the result can first be materialized in an internal system table, so small packages are not a reliable memory guard.",
-      "detail": "Suppose the report reads 1,000 rows per package but appends each package to lt_all. After a million source rows, lt_all still contains a million rows. Instead, process the current package and keep only the output actually needed: a bounded aggregate, streamed output, or an explicitly designed persisted result. A growing output table, cache, log or deep object graph can defeat an otherwise small package.\n\nStart from the dump or failing phase: use ST22 where available, then compare memory snapshots before and after representative processing steps. Find which internal tables or retained objects grow. Distinguish ABAP session memory from expensive database intermediates; a database plan and an ABAP memory snapshot answer different questions. Select fewer columns and rows, avoid retained duplicates, then measure peak memory and runtime on realistic volumes.\n\nUse INTO TABLE for the current package; APPENDING TABLE keeps adding rows. Do not COMMIT while a SELECT loop still needs its open cursor. If processing needs commits between chunks, design separate restartable reads with a stable continuation key and explicit consistency/transaction rules. Simply adding PACKAGE SIZE is not that design. FOR ALL ENTRIES requires particular care because packaging its target can happen after the full matching result is collected internally.",
-      "pitfall": "A small package count is not proof of small peak memory. Inspect retained data, database work and the selection variant.",
+      "answer": "PACKAGE SIZE limits the rows passed to the target per iteration. Total memory can still grow through retained tables, copies, logs or references. With FOR ALL ENTRIES the system can collect the entire result internally before handing it over in packages.",
+      "detail": "I read 1,000 rows at a time and append every package to lt_all. After 1,000 full packages I still hold one million rows. I process each package with INTO TABLE and retain only the needed aggregate or stream the output. APPENDING TABLE keeps prior rows.\n\nI inspect the dump in ST22 where available and compare ABAP memory snapshots before and after the same processing step. A database execution plan helps diagnose large database intermediates separately. Then I reduce columns, rows and retained copies and measure peak memory again.\n\nA COMMIT during a SELECT loop can close its cursor. If each chunk needs a commit, I design separate restartable reads with a stable continuation key and explicit consistency rules.",
+      "pitfall": "Measure peak memory after several packages. A small input package can feed an unbounded output table.",
       "references": [
         {
           "title": "SAP ABAP SQL: SELECT INTO and PACKAGE SIZE",

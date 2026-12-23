@@ -50,6 +50,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     values['__CALM_CSS__']+='\n'+(root/'scripts/learning.css').read_text(encoding='utf-8')
     values['__CALM_CSS__']+='\n'+(root/'scripts/job-preparation.css').read_text(encoding='utf-8')
     values['__LESSON_DATA__']=payload(lessons)
+    values['__LIBRARY_CSS__']=(root/'scripts/library.css').read_text(encoding='utf-8')
     values['__SIMPLIFY_CSS__']=(root/'scripts/simplify.css').read_text(encoding='utf-8')
     values['__SIMPLIFY_CSS__']+='\n'+(root/'scripts/diagrams.css').read_text(encoding='utf-8')+'\n'+diagram_theme_css()
     values['__SIMPLIFY_CSS__']+='\n'+(root/'scripts/selects.css').read_text(encoding='utf-8')

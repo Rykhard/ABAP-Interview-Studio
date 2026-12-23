@@ -1,0 +1,114 @@
+[
+  {
+    "id": "QUIZ-ARCH-02",
+    "questionId": "ARCH-02",
+    "prompt": "Fiori blocks orders without an export reference, but an import job still creates them. What should the architect check first?",
+    "correctOption": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": "The label of the required field.",
+        "explanation": "A visual label has no effect on a background import."
+      },
+      {
+        "id": "b",
+        "text": "The delivery delay of the post-save event.",
+        "explanation": "An event after commit cannot reject the original write."
+      },
+      {
+        "id": "c",
+        "text": "Which pre-save validation the two channels actually reach.",
+        "explanation": "An enforceable rule must run on every supported write path before acceptance."
+      },
+      {
+        "id": "d",
+        "text": "The number of application servers.",
+        "explanation": "Extra servers cannot make a missing check run."
+      }
+    ]
+  },
+  {
+    "id": "QUIZ-ARCH-06",
+    "questionId": "ARCH-06",
+    "prompt": "The broker accepts an event, but the sender crashes before marking it delivered. What protects the receiver on retry?",
+    "correctOption": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new event ID for every attempt.",
+        "explanation": "A new ID can disguise a duplicate as a new event."
+      },
+      {
+        "id": "b",
+        "text": "A stable event key and a durable record of the completed effect.",
+        "explanation": "Recording the key with the local effect allows a repeated event to return the same outcome."
+      },
+      {
+        "id": "c",
+        "text": "Removing pending events after a timeout.",
+        "explanation": "Deleting an event with an unknown outcome can lose required work."
+      },
+      {
+        "id": "d",
+        "text": "Sending every event twice by default.",
+        "explanation": "Increasing deliveries adds no duplicate protection."
+      }
+    ]
+  },
+  {
+    "id": "QUIZ-ARCH-09",
+    "questionId": "ARCH-09",
+    "prompt": "A sender has 1,000 order IDs. The receiver reports 1,000 rows. How can you detect one missing order and one duplicate?",
+    "correctOption": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare row counts again.",
+        "explanation": "One duplicate can cancel one missing row in the count."
+      },
+      {
+        "id": "b",
+        "text": "Check whether the integration service is online.",
+        "explanation": "Availability cannot establish that all earlier orders arrived."
+      },
+      {
+        "id": "c",
+        "text": "Compare only the most recent processing time.",
+        "explanation": "The latest arrival says nothing about older missing orders."
+      },
+      {
+        "id": "d",
+        "text": "Compare expected and received business keys and their occurrence counts.",
+        "explanation": "The missing key appears zero times and the duplicate appears twice."
+      }
+    ]
+  },
+  {
+    "id": "QUIZ-ARCH-12",
+    "questionId": "ARCH-12",
+    "prompt": "An outage starts at 10:00. Processing resumes at 10:50 with data recovered only to 09:48. Targets are RTO 60 minutes and RPO 5 minutes. Which target is missed?",
+    "correctOption": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": "RPO only.",
+        "explanation": "The data gap is 12 minutes. Processing recovered in 50 minutes, within the time target."
+      },
+      {
+        "id": "b",
+        "text": "RTO only.",
+        "explanation": "The downtime is 50 minutes, below the 60-minute target."
+      },
+      {
+        "id": "c",
+        "text": "Both targets.",
+        "explanation": "Recovery time meets its target even though too much data is missing."
+      },
+      {
+        "id": "d",
+        "text": "Neither target.",
+        "explanation": "The last recoverable point is 12 minutes before the outage, beyond the five-minute limit."
+      }
+    ]
+  }
+]

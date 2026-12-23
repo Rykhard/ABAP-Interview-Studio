@@ -1081,15 +1081,84 @@
     },
     "STORY-07": {
       "level": "Applied"
+    },
+    "FIORI-01": {
+      "level": "Core"
+    },
+    "FIORI-02": {
+      "level": "Applied"
+    },
+    "FIORI-03": {
+      "level": "Core"
+    },
+    "FIORI-04": {
+      "level": "Core"
+    },
+    "FIORI-05": {
+      "level": "Applied"
+    },
+    "FIORI-06": {
+      "level": "Applied"
+    },
+    "FIORI-07": {
+      "level": "Applied"
+    },
+    "FIORI-08": {
+      "level": "Core"
+    },
+    "FIORI-09": {
+      "level": "Applied"
+    },
+    "FIORI-10": {
+      "level": "Advanced"
+    },
+    "ODATA-13": {
+      "level": "Core"
+    },
+    "ARCH-01": {
+      "level": "Applied"
+    },
+    "ARCH-02": {
+      "level": "Advanced"
+    },
+    "ARCH-03": {
+      "level": "Applied"
+    },
+    "ARCH-04": {
+      "level": "Applied"
+    },
+    "ARCH-05": {
+      "level": "Advanced"
+    },
+    "ARCH-06": {
+      "level": "Advanced"
+    },
+    "ARCH-07": {
+      "level": "Advanced"
+    },
+    "ARCH-08": {
+      "level": "Advanced"
+    },
+    "ARCH-09": {
+      "level": "Applied"
+    },
+    "ARCH-10": {
+      "level": "Advanced"
+    },
+    "ARCH-11": {
+      "level": "Advanced"
+    },
+    "ARCH-12": {
+      "level": "Advanced"
     }
   },
   "paths": [
     {
       "topic": "cloud",
       "title": "ABAP Cloud: model, APIs and placement",
-      "titleRu": "ABAP Cloud: модель, API и размещение",
+      "titleRu": "ABAP Cloud и выбор места для расширения",
       "goal": "Explain the development model, distinguish read and write APIs, and justify where a small extension belongs.",
-      "goalRu": "Объяснить модель разработки, различать API для чтения и изменения и обосновать размещение небольшого расширения.",
+      "goalRu": "Сравните API для чтения и записи. Обоснуйте, где лучше разместить небольшое расширение.",
       "questionIds": [
         "CLOUD-02",
         "CLOUD-11",
@@ -1128,17 +1197,17 @@
       "checkpoint": {
         "questionId": "CLOUD-04",
         "prompt": "Two teams place their code in separate software components, but each uses the other's database row types. Can they now release independently?",
-        "promptRu": "Две команды разместили код в разных software components, но каждая использует типы строк БД другой команды. Теперь они могут выпускать изменения независимо?",
-        "answer": "Not just because the components are separate. Shared persistence types still couple changes. Define a narrow, owned interface and verify compatibility with existing consumers; coordinated releases may still be necessary.",
-        "answerRu": "Самого разделения компонентов недостаточно. Общие типы БД по-прежнему связывают изменения. Нужен небольшой интерфейс с владельцем и проверкой совместимости с существующими потребителями; согласованные релизы всё ещё могут быть необходимы."
+        "promptRu": "Две команды разделили код по программным компонентам, но используют типы таблиц друг друга. Могут ли они теперь выпускать изменения независимо?",
+        "answer": "Shared persistence types still tie the releases together. Give the boundary a small public interface and an owner. Check compatibility with existing consumers before scheduling independent releases.",
+        "answerRu": "Общие типы данных по-прежнему связывают компоненты. Выделите небольшой публичный интерфейс, назначьте владельца и проверьте совместимость со старыми клиентами. До этого выпуски может потребоваться согласовывать."
       }
     },
     {
       "topic": "rap",
       "title": "RAP: from working changes to safe saving",
-      "titleRu": "RAP: от изменений в буфере до сохранения",
+      "titleRu": "RAP от буфера до сохранения",
       "goal": "Trace a change through the RAP buffer and save sequence, then distinguish draft, version checks and operation permissions.",
-      "goalRu": "Проследить изменение через RAP buffer и save sequence, затем различать draft, проверку версии и права на операции.",
+      "goalRu": "Проследите изменение от буфера RAP до записи в базу. Разберите черновик, проверку версии и полномочия.",
       "questionIds": [
         "RAP-01",
         "RAP-03",
@@ -1176,17 +1245,17 @@
       "checkpoint": {
         "questionId": "ADV-02",
         "prompt": "Global authorization permits Update. The user may change projects in Company Code 1000, but the selected project belongs to 2000. Does the global result permit this update?",
-        "promptRu": "Global authorization разрешает Update. Пользователь может изменять проекты Company Code 1000, но выбранный проект относится к 2000. Разрешает ли общий результат это изменение?",
-        "answer": "No. The global result permits the operation in general. Instance authorization must check the selected record. Proposed changes to CompanyCode also need the appropriate incoming-value check; permission on the old record does not grant permission on the new value.",
-        "answerRu": "Нет. Global authorization разрешает операцию в целом. Instance authorization должна проверить выбранную запись. Изменение CompanyCode также требует соответствующей проверки нового значения: право на старую запись не даёт права на новое значение."
+        "promptRu": "Глобальная проверка разрешила изменение. Пользователь вправе менять проекты балансовой единицы 1000, но выбрал проект из 2000. Достаточно ли общего разрешения?",
+        "answer": "No. Check instance authorization for the selected project. If the caller changes CompanyCode, also check the proposed value. Permissions for the original record alone cannot authorize the move.",
+        "answerRu": "Нет. Для выбранной записи нужна проверка полномочий на уровне экземпляра. При изменении CompanyCode проверьте и новое значение. Доступ к прежней записи не даёт прав на новую балансовую единицу."
       }
     },
     {
       "topic": "clean-core",
       "title": "Clean Core: assess an extension choice",
-      "titleRu": "Clean Core: оценить вариант расширения",
+      "titleRu": "Как оценить расширение с точки зрения Clean Core",
       "goal": "Distinguish Clean Core levels from release contracts and explain how to assess an API gap without hiding dependencies.",
-      "goalRu": "Различать уровни Clean Core и release contracts и объяснить, как оценивать отсутствие нужного API, не скрывая зависимости.",
+      "goalRu": "Различайте уровни Clean Core и контракты использования API. Оцените варианты, когда нужного API нет.",
       "questionIds": [
         "CORE-01",
         "CORE-17",
@@ -1226,17 +1295,17 @@
       "checkpoint": {
         "questionId": "CORE-15",
         "prompt": "No released API appears to support a required write. Does an approved exception make any classic workaround available in Public Edition?",
-        "promptRu": "Кажется, released API для нужного изменения нет. Делает ли согласованное исключение любой классический обходной путь доступным в Public Edition?",
-        "answer": "No. First verify the missing operation and supported standard or extension alternatives. An exception does not override the product's language and API restrictions. Revisit the process or placement if necessary.",
-        "answerRu": "Нет. Сначала уточни, какой операции не хватает, и проверь стандартные возможности и поддерживаемые расширения. Исключение не отменяет ограничения продукта на язык и API. При необходимости пересмотри процесс или размещение."
+        "promptRu": "В Public Edition не нашли разрешённый API записи. Можно ли после внутреннего согласования воспользоваться любым классическим способом?",
+        "answer": "No. Verify the operation and supported extension points. An internal approval cannot change product restrictions. Revisit the business process or where the extension runs.",
+        "answerRu": "Нет. Уточните недостающую операцию и проверьте штатные функции и точки расширения. Согласование не снимает ограничений продукта. При необходимости измените процесс или место выполнения логики."
       }
     },
     {
       "topic": "cds",
       "title": "CDS: model rows, relationships and read access",
-      "titleRu": "CDS: записи, связи и доступ к чтению",
+      "titleRu": "Модель CDS, связи и доступ к данным",
       "goal": "Explain a CDS model's identity and relationships, then check read access at the entity a consumer actually uses.",
-      "goalRu": "Объяснить идентичность записей и связи CDS-модели, затем проверить доступ к сущности, которую действительно читает потребитель.",
+      "goalRu": "Разберите ключи и связи модели. Проверьте права на чтение той сущности, к которой обращается клиент.",
       "questionIds": [
         "CDS-01",
         "CDS-02",
@@ -1273,17 +1342,62 @@
       "checkpoint": {
         "questionId": "CDS-07",
         "prompt": "Lea may read sales organization A. A base CDS view has DCL, but the exposed consumption view also returns order B1 from organization B. Is the base DCL enough?",
-        "promptRu": "Лея может читать данные sales organization A. У базового CDS view есть DCL, но опубликованный consumption view возвращает и заказ B1 организации B. Достаточно ли DCL базового view?",
-        "answer": "No. Inspect the access rules on the actual read entry point and any supported inheritance and mappings. Test the exposed entity and value helps with restricted users. Read protection does not replace RAP operation authorization.",
-        "answerRu": "Нет. Проверь правила на фактической точке чтения, а также поддерживаемое наследование и сопоставление условий. Протестируй опубликованную сущность и value helps с ограниченными правами. Защита чтения не заменяет RAP authorization для операций."
+        "promptRu": "Лее разрешены только продажи сбытовой организации A. На базовом представлении есть DCL, но опубликованное представление возвращает и заказ организации B. Достаточно ли базового DCL?",
+        "answer": "No. Check access control on the exposed entity and any explicit inheritance and field mapping. Test the list and value helps with a restricted role. Check RAP operation permissions separately.",
+        "answerRu": "Нет. Проверьте правила для публикуемой сущности и явное наследование условий. Под ограниченной ролью протестируйте и список, и справку по значениям. Для операций RAP проверяйте полномочия отдельно."
+      }
+    },
+    {
+      "topic": "fiori",
+      "title": "Follow an order through SAP Fiori",
+      "titleRu": "Как заказ проходит через SAP Fiori",
+      "goal": "Explain how the launchpad opens an order, how the page reads it and how to verify an edit.",
+      "goalRu": "Разберите переход из панели запуска к заказу, отображение полей и проверку сохранения.",
+      "questionIds": [
+        "FIORI-01",
+        "FIORI-03",
+        "FIORI-04",
+        "FIORI-05",
+        "FIORI-08",
+        "FIORI-09",
+        "FIORI-07",
+        "FIORI-10"
+      ],
+      "prerequisites": {
+        "FIORI-03": [
+          "FIORI-01"
+        ],
+        "FIORI-05": [
+          "FIORI-04"
+        ],
+        "FIORI-08": [
+          "FIORI-01"
+        ],
+        "FIORI-09": [
+          "FIORI-08"
+        ],
+        "FIORI-07": [
+          "FIORI-03",
+          "FIORI-09"
+        ],
+        "FIORI-10": [
+          "FIORI-09"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "FIORI-10",
+        "prompt": "The order opens, but its total stays at 20 after an edit. The batch returned HTTP 200. How do you distinguish a rejected change from a stale field?",
+        "promptRu": "Заказ открылся, но после правки сумма осталась 20. Пакет вернул HTTP 200. Как отличить отклонённую правку от устаревшего значения на экране?",
+        "answer": "Check the individual update response, messages and pending changes. Read the correct draft or active order. If it already has the new total, follow the refresh request and binding. If it does not, check validation and the calculation trigger.",
+        "answerRu": "Проверьте ответ операции изменения, сообщения и несохранённые правки. Прочитайте нужный черновик или активный заказ. Если сумма уже изменилась, проверьте повторное чтение и привязку. Иначе выясните, прошла ли проверка и когда срабатывает расчёт."
       }
     },
     {
       "topic": "abap",
       "title": "ABAP foundations: values, tables and objects",
-      "titleRu": "Основы ABAP: значения, таблицы и объекты",
+      "titleRu": "Значения, таблицы и объекты в ABAP",
       "goal": "Choose a basic data representation, explain object initialization and distinguish the problems solved by Factory, Facade and Singleton.",
-      "goalRu": "Выбрать базовое представление данных, объяснить инициализацию объектов и различать задачи Factory, Facade и Singleton.",
+      "goalRu": "Выберите структуру данных, разберите создание объекта и сравните паттерны Factory, Facade и Singleton.",
       "questionIds": [
         "ABAP-05",
         "ABAP-04",
@@ -1318,17 +1432,17 @@
       "checkpoint": {
         "questionId": "OO-16",
         "prompt": "A delivery preview must choose a carrier calculator and coordinate reading the order, calculating package sizes and requesting a price. Which jobs suit Factory and Facade? Is Singleton required?",
-        "promptRu": "Для предварительного расчёта доставки нужно выбрать калькулятор перевозчика, прочитать заказ, рассчитать размеры посылки и запросить цену. Какие задачи подходят Factory и Facade? Обязателен ли Singleton?",
-        "answer": "A Factory can choose and create the calculator. A Facade can provide one entry point for the multi-step preview. Singleton is a separate lifetime choice and is not required by either job.",
-        "answerRu": "Factory может выбрать и создать калькулятор. Facade может дать одну точку входа для нескольких шагов расчёта. Singleton — отдельное решение о времени жизни объекта; для этих задач он не обязателен."
+        "promptRu": "Для расчёта доставки нужно выбрать перевозчика, прочитать заказ, определить размеры упаковки и получить цену. Какие задачи решат фабрика и фасад? Нужен ли одиночка?",
+        "answer": "A Factory selects and creates a carrier calculator. A Facade coordinates the preview through one call. Neither requires a Singleton. Choose object lifetime separately.",
+        "answerRu": "Фабрика выбирает и создаёт подходящий калькулятор. Фасад объединяет шаги расчёта в одной операции. Одиночка здесь не обязателен. Количество экземпляров и время их жизни выбирают отдельно."
       }
     },
     {
       "topic": "sql",
       "title": "SQL foundations: correct results before speed",
-      "titleRu": "Основы SQL: сначала результат, затем скорость",
+      "titleRu": "Корректность и скорость запроса SQL",
       "goal": "Reason about NULL, grouping and joins, then choose measurements before considering a more complex database implementation.",
-      "goalRu": "Разобраться с NULL, группировкой и joins, затем выбрать измерения перед переходом к более сложной реализации в БД.",
+      "goalRu": "Проверьте NULL, группировку и соединение таблиц. Определите, что измерить перед переносом расчёта в базу.",
       "questionIds": [
         "SQL-01",
         "SQL-05",
@@ -1367,17 +1481,17 @@
       "checkpoint": {
         "questionId": "SQL-14",
         "prompt": "A calculation transfers a large dataset to ABAP and back. Is rewriting it in AMDP enough to prove an improvement?",
-        "promptRu": "Расчёт передаёт большой набор данных из БД в ABAP и обратно. Достаточно ли переписать его на AMDP, чтобы доказать улучшение?",
-        "answer": "No. Compare simpler supported ABAP SQL or CDS options first, then measure the full operation and verify the same correct results. Check access rules, client handling and target support before choosing AMDP.",
-        "answerRu": "Нет. Сначала сравни более простые поддерживаемые варианты ABAP SQL или CDS, затем измерь всю операцию и проверь правильность результата. Перед выбором AMDP проверь права доступа, обработку клиента и поддержку целевой системой."
+        "promptRu": "При расчёте большой набор данных передаётся из базы в ABAP и обратно. Достаточно ли переписать его на AMDP, чтобы подтвердить ускорение?",
+        "answer": "No. Compare against ABAP SQL or CDS. Check identical results and measure the whole operation. Account for authorizations, client handling and support in the target release.",
+        "answerRu": "Нет. Сравните с простым вариантом на ABAP SQL или CDS. Проверьте совпадение результатов и измерьте всё время операции. Учтите полномочия, разделение по мандантам и поддержку в целевой системе."
       }
     },
     {
       "topic": "integration",
       "title": "HTTP foundations: from request to safe update",
-      "titleRu": "Основы HTTP: от запроса к безопасному изменению",
+      "titleRu": "От запроса HTTP до безопасного изменения",
       "goal": "Read an HTTP or OData request contract, explain a basic ABAP GET and reason about a failed or conflicting remote update.",
-      "goalRu": "Разобрать контракт HTTP- или OData-запроса, объяснить простой GET из ABAP и разобрать сбой или конфликт удалённого изменения.",
+      "goalRu": "Разберите GET из ABAP и контракт OData. Выясните, как поступить при ошибке или конфликте версий.",
       "questionIds": [
         "HTTP-01",
         "HTTP-02",
@@ -1415,17 +1529,17 @@
       "checkpoint": {
         "questionId": "HTTP-14",
         "prompt": "A PATCH of order 4711 sends the ETag read earlier and receives HTTP 412. Should the client retry with If-Match: *?",
-        "promptRu": "PATCH заказа 4711 отправляет ранее прочитанный ETag и получает HTTP 412. Нужно ли повторить запрос с If-Match: *?",
-        "answer": "No. Read the current version and resolve the conflict instead of bypassing the version check. If the response is lost rather than rejected, the outcome is unknown and must be reconciled before repeating a business change.",
-        "answerRu": "Нет. Прочитай текущую версию и разреши конфликт, вместо того чтобы обходить проверку версии. Если ответ потерян, а не отклонён, результат неизвестен: перед повторным изменением нужно выяснить, что произошло."
+        "promptRu": "В PATCH заказа 4711 передали ETag, полученный при чтении. В ответ пришёл HTTP 412. Стоит ли повторять запрос с If-Match: *?",
+        "answer": "No. Read the current version and resolve the conflict. A wildcard abandons the version check. If a response goes missing, find out whether the server saved the change before trying again.",
+        "answerRu": "Нет. Прочитайте актуальную версию и согласуйте изменения. Звёздочка убирает проверку конкретной версии. Если ответ потерялся, сначала выясните, успел ли сервер сохранить данные."
       }
     },
     {
       "topic": "quality",
       "title": "Testing foundations: claims and evidence",
-      "titleRu": "Основы тестирования: утверждения и доказательства",
+      "titleRu": "Что подтверждают тесты и проверки поставки",
       "goal": "Choose useful assertions and test boundaries, then describe which runtime and delivery checks still need real-system evidence.",
-      "goalRu": "Выбрать полезные проверки и границы тестов, затем назвать проверки работы и доставки, которым нужны результаты из реальной системы.",
+      "goalRu": "Выберите полезные проверки и границы тестов. Определите, для чего нужна работающая целевая система.",
       "questionIds": [
         "TEST-01",
         "TEST-10",
@@ -1464,17 +1578,17 @@
       "checkpoint": {
         "questionId": "TEST-08",
         "prompt": "A RAP transport imports successfully, but the intended user cannot open the service. What has the successful import proved, and what remains?",
-        "promptRu": "Transport с RAP успешно импортирован, но нужный пользователь не может открыть сервис. Что доказал успешный импорт и что ещё проверить?",
-        "answer": "Import success is only one delivery step. Verify target dependencies, roles, service and communication setup, then run the agreed business flow as a representative user. Record the revision, environment and checks actually run.",
-        "answerRu": "Успешный импорт — лишь один этап доставки. Проверь зависимости, роли, настройку сервиса и коммуникаций в целевой системе, затем выполни согласованный бизнес-сценарий с типичными правами пользователя. Запиши версию, окружение и реально выполненные проверки."
+        "promptRu": "Транспортный запрос с объектами RAP успешно импортирован, но пользователь не может открыть сервис. Что подтвердил импорт и что ещё нужно проверить?",
+        "answer": "Import only confirms delivery of the objects. Check dependencies, roles, service exposure and connectivity. Run the business flow under representative permissions and record the revision, environment and result.",
+        "answerRu": "Импорт подтверждает перенос объектов. Проверьте зависимости, роли, публикацию сервиса и подключение. Выполните сценарий с правами обычного пользователя. Запишите версию, среду и фактический результат."
       }
     },
     {
       "topic": "extensions",
       "title": "Enhancement and workflow foundations",
-      "titleRu": "Основы enhancements и workflow",
+      "titleRu": "Расширения и согласование заявок",
       "goal": "Distinguish extension mechanisms and workflow building blocks, then explain a reliable submission and a meaningful end-to-end test.",
-      "goalRu": "Различать механизмы расширения и элементы workflow, затем объяснить надёжную отправку на согласование и полезный end-to-end тест.",
+      "goalRu": "Сравните точки расширения и этапы согласования. Продумайте проверку всего процесса с повторной отправкой ответа.",
       "questionIds": [
         "RICEFW-01",
         "RICEFW-03",
@@ -1512,17 +1626,62 @@
       "checkpoint": {
         "questionId": "RICEFW-14",
         "prompt": "A request is submitted, then changed before the manager answers. The old approval callback arrives. What should an end-to-end test verify?",
-        "promptRu": "Заявку отправили на согласование, затем изменили до ответа руководителя. Приходит callback со старым решением. Что должен проверить end-to-end тест?",
-        "answer": "The old decision must not silently approve the new request version. Inspect the resulting business state and audit history, and cover safe callback retries. A mock response alone does not prove real identity, delivery or callback behavior.",
-        "answerRu": "Старое решение не должно незаметно согласовать новую версию заявки. Проверь итоговое бизнес-состояние и историю аудита, а также безопасные повторы callback. Ответ mock сам по себе не доказывает работу реальных прав, доставки и callback."
+        "promptRu": "Заявку изменили, пока она была у руководителя. Затем пришло согласование прежней версии. Что проверить в сквозном тесте?",
+        "answer": "An old decision must not approve a newer version. Verify the request state, audit history and repeat delivery of the same decision. Confirm permissions and delivery in the integrated system.",
+        "answerRu": "Старое решение не должно согласовать новую версию. Проверьте состояние заявки, историю и повторную доставку решения. Отдельно подтвердите полномочия и доставку в тестовой системе."
+      }
+    },
+    {
+      "topic": "architect",
+      "title": "Design a reliable order flow",
+      "titleRu": "Как спроектировать надёжную обработку заказов",
+      "goal": "Set targets, place validation, trace data and test recovery across systems.",
+      "goalRu": "Задайте цели, выберите место проверки, проследите передачу данных и проверьте восстановление.",
+      "questionIds": [
+        "ARCH-01",
+        "ARCH-02",
+        "ARCH-04",
+        "ARCH-05",
+        "ARCH-06",
+        "ARCH-07",
+        "ARCH-11",
+        "ARCH-12"
+      ],
+      "prerequisites": {
+        "ARCH-02": [
+          "ARCH-01"
+        ],
+        "ARCH-05": [
+          "ARCH-04"
+        ],
+        "ARCH-06": [
+          "ARCH-02"
+        ],
+        "ARCH-07": [
+          "ARCH-02"
+        ],
+        "ARCH-11": [
+          "ARCH-04"
+        ],
+        "ARCH-12": [
+          "ARCH-01",
+          "ARCH-11"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "ARCH-12",
+        "prompt": "Order entry is back after 40 minutes but the last 20 minutes of orders are missing. The targets were 60 minutes for RTO and 5 for RPO. What do you report?",
+        "promptRu": "Создание заказов восстановилось через 40 минут, но за последние 20 минут заказов нет. Целевые RTO и RPO — 60 и 5 минут. Что сообщить?",
+        "answer": "The service time is within target if order entry works end to end. The missing 20 minutes exceed the data-loss target. Reconcile orders from the gap and check for duplicates before declaring recovery complete.",
+        "answerRu": "Если весь процесс создания заказа работает, цель по времени достигнута. Пропуск в 20 минут превышает допустимую потерю данных. Сверьте заказы за этот период и исключите дубли до завершения восстановления."
       }
     },
     {
       "topic": "interview",
       "title": "Prepare an evidence-based interview story",
-      "titleRu": "Подготовить рассказ для интервью на основе своего опыта",
+      "titleRu": "Как рассказать о проекте на собеседовании",
       "goal": "Explain your own contribution, support one decision with evidence and ask focused questions about the role.",
-      "goalRu": "Объяснить свой вклад, подкрепить одно решение фактами и задать конкретные вопросы о роли.",
+      "goalRu": "Опишите свой вклад, подкрепите одно решение фактами и подготовьте вопросы о роли.",
       "questionIds": [
         "STORY-01",
         "STORY-02",
@@ -1549,9 +1708,9 @@
       "checkpoint": {
         "questionId": "STORY-06",
         "prompt": "The job title is ABAP Developer. What three questions would reveal the actual work better than asking for a list of technologies?",
-        "promptRu": "Вакансия называется ABAP Developer. Какие три вопроса лучше прояснят реальную работу, чем просьба перечислить технологии?",
-        "answer": "Ask which editions and releases the team supports, what you would build or maintain in the first months, and how changes reach production. Follow up on one answer with a real example of ownership, review or testing.",
-        "answerRu": "Спроси, какие editions и releases поддерживает команда, что предстоит создавать или сопровождать в первые месяцы и как изменения попадают в production. Уточни один ответ на реальном примере распределения ответственности, ревью или тестирования."
+        "promptRu": "Вакансия называется ABAP Developer. Какие три вопроса помогут понять, чем предстоит заниматься?",
+        "answer": "Ask which products and releases the team supports, what you would build or maintain in the first few months, and how changes reach production. Request an example of a recent review and release.",
+        "answerRu": "Какие продукты и версии поддерживает команда? Что нужно будет создать или сопровождать в первые месяцы? Как изменения доходят до рабочей системы? Попросите привести пример проверки и выпуска недавней доработки."
       }
     }
   ]

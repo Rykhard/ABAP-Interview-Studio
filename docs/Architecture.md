@@ -2,9 +2,10 @@
 
 ## Runtime
 
-The studio is a static, offline-first application. It has no application server,
-runtime npm dependency, login service or remote progress database. The same
-generated `START_HERE.html` works over HTTPS and directly through `file://`.
+Reading, search, saved lists and practice work in a static, offline-first app.
+The generated `START_HERE.html` works over HTTPS and directly through `file://`.
+An optional [Pages Function](Job_Preparation.md) can match a job description
+to published questions. Reading needs no API key or account.
 Question IDs are durable keys for bookmarks, progress, routing and translations.
 
 | Layer | Source of truth | Responsibility |
@@ -15,7 +16,7 @@ Question IDs are durable keys for bookmarks, progress, routing and translations.
 | Data access | `scripts/studio-data.js` | Parse each embedded payload once, select locale by reference, index question associations |
 | Navigation/state | `scripts/studio.js`, `studio-calm.js`, `studio-language.js` | Routes, filters, saved preferences and session handoff |
 | Features | `studio-search.js`, `studio-reading.js`, `studio-code.js`, `studio-lessons.js`, `studio-scenes.js`, `studio-quiz.js` | Search, learning formats and practice |
-| Presentation | `study-template.html`, CSS files, `studio-motion.js` | Semantic controls, responsive layout and reduced-motion support |
+| Presentation | `study-template.html`, `library.css` and component styles, `studio-motion.js` | Semantic controls, responsive layout and reduced-motion support |
 | Compilation | `scripts/build_web.py` | Validate translations and assemble the portable document |
 | Publication | `scripts/publication.py` | Validate allowlist/links, copy assets, hash manifest and deterministic ZIP |
 
@@ -32,7 +33,7 @@ performance improvements.
 - The data cache avoids repeated parse/stringify cycles during locale selection.
 - Diagram data is parsed when a diagram is first needed. It remains embedded for
   offline use; this defers CPU work rather than eliminating its download bytes.
-- The search index is built on the first nonempty search, then reused.
+- Global search and within-topic filtering share a lazy bilingual index. Both run locally.
 - Code and visual associations are indexed once by question ID rather than
   scanning all records on each rendered answer.
 - Motion updates existing scene objects and respects `prefers-reduced-motion`.
@@ -55,7 +56,7 @@ study guides as their source.
 The packager is importable without side effects. It rejects escaped source and
 destination paths, missing local links, hidden publication files and unexpected
 files in `dist`. It does not delete unexpected user files. The manifest records
-every published asset hash. With identical input bytes and the same Python/zlib
+every published asset hash. Publication checks text files for likely credentials before copying. The generated `_headers` contains hashes of the inline scripts and styles. With identical input bytes and the same Python/zlib
 toolchain, ZIP metadata and ordering are deterministic. PDF regeneration has its
 own toolchain and metadata; byte-identical PDFs are not claimed.
 

@@ -1,7 +1,7 @@
 {
   "id": "16-cloud-architecture-senior",
   "title": "Senior ABAP Cloud architecture decisions",
-  "intro": "Treat each question as a design review: state the business invariant, choose a boundary, explain the rejected alternative, and name the evidence that would validate the decision. ABAP Cloud is the main development model here; deployment, API scope, and operational constraints still differ across SAP products. These scenarios demand decisions and verification rather than memorized framework definitions.",
+  "intro": "For each design decision, identify the business rule, system owner, supported API and failure behavior. Explain which test would confirm your choice on the target release.",
   "sources": [
     {
       "title": "SAP ABAP Cloud development model",
@@ -40,9 +40,9 @@
     {
       "id": "CLOUD-01",
       "question": "A new approval extension needs immediate document validation and an external supplier portal. Would you put everything on-stack or on BTP?",
-      "answer": "Keep the document check where it can reject the document before saving, using a supported local extension point. The supplier portal can be a separate BTP app if its users and release cycle justify that. Connect them through released remote interfaces. Make pending and failed steps visible. Choose based on timing, APIs, permissions, and recovery rather than putting everything in one place.",
-      "detail": "Suppose every internal posting waits for a live response from the supplier portal. A network outage can now stop all postings, even when the core document itself is valid. If the business permits it, save a valid submission locally and let the portal interaction happen afterward through a reliable integration process.\n\nThe user then needs to see whether the request is waiting, accepted, or failed. Track retries with a stable request identity and decide what withdrawal means after submission. Some rules must still reject the local document immediately, so keep those at a suitable supported local point. A separate application does not make remote work part of the same database transaction.",
-      "pitfall": "Deploying side-by-side does not make synchronous cross-system validation atomic or automatically clean-core compliant.",
+      "answer": "Keep any check that must block a save at a supported local extension point. The supplier portal can run separately on BTP if it needs its own users or release cycle. Use released remote interfaces and define how to handle delays and failures.",
+      "detail": "If every posting waits for the portal, a network outage can block all postings. Where business rules allow, save the valid request locally and send it to the portal after commit.\n\nDisplay pending, accepted and failed states. Use a stable request ID for retries and define how withdrawals work if the portal has already accepted the request.",
+      "pitfall": "A synchronous request to a second system still has a separate transaction boundary.",
       "level": "Senior",
       "followups": [
         "Which business rule must be checked before the core document is committed?",
@@ -65,9 +65,9 @@
     {
       "id": "CLOUD-02",
       "question": "A stakeholder says ABAP Cloud means moving the existing application to SAP BTP ABAP environment. How would you correct the proposal?",
-      "answer": "ABAP Cloud is a development model, not just a place to run code. It uses restricted language versions, released APIs, and models such as RAP on supported S/4HANA systems and SAP BTP ABAP environment. Moving to BTP is a separate decision. Check the data, business APIs, connectivity, and operational responsibilities available there before promising that an existing app will move unchanged.",
-      "detail": "A class currently reads sales data through a local S/4HANA interface. In a BTP ABAP system, the same business data and local interface may not exist. The new application might need a remote service, a supported replication design, or a different owner for that information. Valid ABAP syntax alone does not solve that difference.\n\nList the application's dependencies and map each to an available target capability. Try the most important integration with realistic input before estimating the move. This separates two questions: can the code follow ABAP Cloud's rules, and is the proposed runtime the right place for the application? Both need evidence, even though they are often discussed together.",
-      "pitfall": "Cloud-compatible syntax does not establish identical application content, API availability, or deployment portability.",
+      "answer": "ABAP Cloud is a development model that uses restricted ABAP language versions and released APIs. It is available on supported S/4HANA systems and SAP BTP ABAP environment. Moving the app to BTP is a separate decision about runtime, data and operations.",
+      "detail": "A class reads sales data through a local S/4HANA interface. In BTP that interface and its data may be absent. The app might need a remote API or supported replication.\n\nMap each dependency to a target capability. Test the most important integration with realistic input and verify connectivity, data ownership and support responsibilities before estimating the move.",
+      "pitfall": "Passing an ABAP Cloud syntax check does not guarantee that the same business APIs exist on BTP.",
       "level": "Senior",
       "followups": [
         "Which dependencies become remote after the move?",
@@ -90,9 +90,9 @@
     {
       "id": "CLOUD-03",
       "question": "A developer proposes dynamic calls to an unreleased SAP class because static ABAP Cloud checks reject it. What do you do?",
-      "answer": "Do not hide an unsupported dependency behind a dynamic call. Check the object's actual release state and look for a released alternative, supported extension point, or remote API on the target version. Revisit standard functionality if needed. An allowed classic boundary may be an option in a suitable private-edition landscape. It must be explicit and governed, not disguised as ABAP Cloud compliance.",
-      "detail": "A dynamically named class call may escape a superficial scan but still fail after an upgrade. The language or runtime may also reject it. Demonstrating that the call worked once does not prove that SAP supports the dependency or will keep its behavior stable.\n\nWrite down the exact capability that is missing and test supported alternatives with representative input. Where a classic exception is permitted, isolate it, identify its risk and owner, and keep the implementation within the product's actual rules. Public-edition restrictions do not disappear because another landscape allows classic development. An ATC suppression changes what is reported; it does not create a release contract for the object.",
-      "pitfall": "An ATC suppression or dynamic name does not create a supported API contract.",
+      "answer": "Reject the dynamic workaround. Verify the object's API state and check standard functionality, a released extension point or a suitable remote API for the target release. If a classic exception is permitted, document and isolate the dependency with an owner and replacement plan.",
+      "detail": "A class name built at runtime may pass a superficial scan and still fail at runtime or after an upgrade. Identify the exact operation the app needs and test supported alternatives.\n\nAn option permitted in Private Edition may be unavailable in Public Edition. Record the missing capability and product constraints when requesting a released alternative.",
+      "pitfall": "An ATC exemption or dynamic name does not create an API release contract.",
       "level": "Senior",
       "followups": [
         "What options remain in Public Edition when no released extension exists?",
@@ -115,9 +115,9 @@
     {
       "id": "CLOUD-04",
       "question": "Two teams want independent releases but share pricing helpers and persistence types. How would you structure packages and software components?",
-      "answer": "Give shared code a clear owner and a small, stable interface. Packages organize code and access; software components also affect delivery and lifecycle dependencies. Keep private database types with their owning component. Avoid circular dependencies and define delivery order. Supported component relations can allow targeted access, but access permission alone does not promise that an interface will stay compatible.",
-      "detail": "Two teams say they can release independently, but each uses the other's database row types. A field change can then require both components to activate together. Replacing those types with a narrow pricing request and result reduces the number of changes that callers must follow. The shared pricing capability also needs an owner and compatibility tests.\n\nIf that interface is still changing frequently, coordinated releases may be the honest choice for now. Creating more components does not itself remove the dependency. Document the direction of calls, permitted component access, and import order. Check that a provider change still supports previously delivered consumers before describing the components as independently releasable.",
-      "pitfall": "More software components do not create independent lifecycles when their dependencies still require lockstep delivery.",
+      "answer": "Give pricing one owner and a stable interface. Use packages to organize code and restrict access. Align software components with actual release cycles. Keep database types private, avoid circular dependencies and test provider changes against earlier consumers.",
+      "detail": "If two teams exchange database row types, renaming a column may force both to activate together. A pricing request with explicit inputs and a result containing price and currency lets the provider change storage independently.\n\nDocument call direction, allowed component relations and import order. A relation permits access without guaranteeing compatibility. Coordinate releases until the shared interface is stable enough for independent delivery.",
+      "pitfall": "Separate components still need coordinated delivery if changing one breaks the other.",
       "level": "Senior",
       "followups": [
         "When would you choose a component relation instead of a C1 API?",
@@ -145,9 +145,9 @@
     {
       "id": "CLOUD-05",
       "question": "The same business capability is exposed through a local released API and a remote service. Which should an on-stack application consume?",
-      "answer": "Compare what the two APIs actually do. A suitable local API avoids network calls and may fit the supported local transaction. A remote API has its own identity, failures, and transaction boundary. They may expose different operations despite similar names. Choose the contract that fits permissions, timing, and saving; do not assume local and remote access are interchangeable.",
-      "detail": "Calling the same SAP system through HTTP from a save routine can open another session. That session may compete for locks or commit separately, which makes a simple-looking self-call difficult to reason about. Check whether a suitable released local operation can be used in the required RAP phase instead.\n\nOn the other hand, a local read interface does not replace a remote command just because both concern purchase orders. Compare the operation, authorization, and failure behavior, then test concurrent use. A C1 local-use contract and a C2 remote-use contract authorize different kinds of consumption. If the caller may later move to BTP, keep that future network boundary in mind without pretending it already has local transaction guarantees.",
-      "pitfall": "C1 local consumption and C2 remote consumption are different purposes; one release contract does not authorize the other.",
+      "answer": "I prefer the local released API if it supports the operation, permission model and RAP phase. It avoids a network call and may share the transaction. A remote API has separate authentication, failure modes and commit behavior.",
+      "detail": "An HTTP call back to the same SAP system can open another session. It may contend for the same lock or commit independently. Check whether a local operation can participate in the current transaction.\n\nCompare the actual operation first. A local purchase-order read cannot replace a remote approval command. Check concurrency, permissions and the effect of moving the caller to BTP.",
+      "pitfall": "C1 covers local use and C2 covers remote use. Verify each contract independently.",
       "level": "Senior",
       "followups": [
         "Can the chosen local command participate in this RAP save phase?",
@@ -170,9 +170,9 @@
     {
       "id": "CLOUD-06",
       "question": "A CDS object compiles in the development system but fails after delivery to an older supported release. How would you prevent recurrence?",
-      "answer": "Define the products and releases the application supports before choosing features. Check CDS syntax, provider contracts, bindings, language rules, and released APIs on those targets. Test the lowest supported release. When a feature is unavailable, choose a compatible design, raise the minimum supported version explicitly, or maintain a separate variant. Activation on the development system proves only that system works.",
-      "detail": "A developer copies a projection example from current documentation. It activates locally, but an older delivery target does not support its provider contract. The transport fails before anyone can test the screen. Checking only the ABAP class would not have caught the CDS and service dependency.\n\nBuild a small compatibility test containing the related CDS, behavior, and service artifacts and execute a representative request on the lowest target. Record which features and API releases are available there. Keep broadly reusable business contracts separate from newer delivery features where that helps. Do not silently change the supported release promise after development; the design and support policy need to agree.",
-      "pitfall": "An object being active in development does not prove compatibility with every product edition or supported transport target.",
+      "answer": "Define the supported releases before choosing CDS features. Test the full model, behavior, binding and APIs on the oldest supported target. If a feature is missing, choose a compatible design, maintain a separate version or explicitly revise the minimum release.",
+      "detail": "A projection activates in development, but its provider contract is unavailable on the oldest target. Import fails before the UI opens. An ABAP class check alone would miss this dependency.\n\nActivate a representative set of CDS, behavior and service objects on that release. Run an actual request and record the feature, language and API versions it uses.",
+      "pitfall": "A successful activation in development proves compatibility only with that environment.",
       "level": "Senior",
       "followups": [
         "Where would you document the minimum feature level?",
@@ -200,9 +200,9 @@
     {
       "id": "CLOUD-07",
       "question": "Should a request, its approval history, and an external purchase order be one RAP business object?",
-      "answer": "Put data in one RAP business object when it has shared ownership, lifecycle, and rules that must hold in one transaction. Request items may belong to their request. Approval history may need separate retention rules. An external purchase order has another owner and transaction, so usually reference it through an API. Screen layout alone should not decide the composition tree.",
-      "detail": "Deleting a request should not accidentally remove approval evidence that the business must retain. It also cannot safely cascade a database deletion into another system's purchase order as if both were local rows. Define cancellation, retention, and external failure outcomes before drawing the composition hierarchy.\n\nThe opposite mistake is separating request lines that must be checked and locked together. That can make a simple total rule difficult to enforce consistently. Write down which facts must always agree at save time and who owns each piece of data. Keep tightly related local data together where appropriate, and use an explicit workflow or reconciliation process for relationships that cross system boundaries.",
-      "pitfall": "A composition relationship is not a convenient visual grouping and cannot provide atomicity across an external system.",
+      "answer": "Group data that shares a lifecycle and must stay consistent in one transaction. Request items often belong to the request. Approval history may need independent retention. Reference an external purchase order through its owning system's API and handle remote failures separately.",
+      "detail": "Deleting a request may remove its items. If audit rules require keeping the approval history, a cascading delete of that history is wrong. Cancelling an external order also needs its own operation.\n\nList which changes must be checked and locked together, such as the items and their total. Define cancellation and reconciliation when the other system is unavailable.",
+      "pitfall": "A composition expresses lifecycle ownership. It cannot provide one atomic save across systems.",
       "level": "Senior",
       "followups": [
         "Which business rule requires the changes to commit together?",
@@ -225,9 +225,9 @@
     {
       "id": "CLOUD-08",
       "question": "A partner wants one ABAP solution to serve several customers. What isolation questions must be answered before calling it multitenant?",
-      "answer": "First verify the runtime's supported multitenancy model. Separate each customer's data and access across storage, configuration, caches, jobs, logs, and outbound connections. Automatic client handling covers only part of this. Define onboarding, upgrades, and offboarding too. Prove the boundary with tests where one tenant tries to read or affect another; a tenant column alone is not enough.",
-      "detail": "Two customers both have document number 100. If a shared cache uses only that number as its key, it may return the wrong customer's result where the runtime scope allows reuse. Database queries can be correctly restricted while the cache still leaks information. An outbound connection selected from the wrong tenant context can cause a similar problem.\n\nUse the supported tenant context throughout the design and separate provider administration from customer permissions. Test background jobs and resources that live longer than one request. During offboarding, confirm that access and the intended data are removed without affecting another customer. Calling the solution multitenant requires this broader isolation evidence, not only a successful two-client database query.",
-      "pitfall": "Adding a tenant field or relying on automatic client filtering alone does not establish complete multitenancy isolation.",
+      "answer": "Start with the runtime's supported tenant model. Isolate storage, access, configuration, caches, jobs, logs and outbound connections using tenant context. Test cross-tenant access denial and verify onboarding, upgrades and offboarding. Automatic client filtering covers only part of the design.",
+      "detail": "Two customers each have document 100. If a cache shared between tenants uses only that number as its key, it may serve the wrong document despite correct database filtering.\n\nUse the supported tenant context, separate provider administration from customer permissions and test long-running jobs. Revoke one customer's access and verify that the other keeps working and that data retention follows policy.",
+      "pitfall": "A tenant column and automatic client filtering cannot secure every shared resource.",
       "level": "Senior",
       "followups": [
         "Which caches or jobs outlive one request?",
@@ -250,9 +250,9 @@
     {
       "id": "CLOUD-09",
       "question": "A business team requests a new field, a rule, and a custom app. How do you decide between configuration, key-user, and developer extensibility?",
-      "answer": "Break the request into the field, rule, and application needs. Check standard configuration first, then supported key-user options. Use developer extensibility for requirements those options cannot meet safely. Verify where the field must appear and when the rule must run. Keep meaning, permissions, transport, and ownership consistent across the chosen mechanisms instead of rebuilding everything in custom code.",
-      "detail": "The new field must appear in a standard form, an API, and analytics. A supported key-user business context may already provide those publication paths. Creating a field in a separate custom table does not automatically connect it to them. Try the exact propagation on the target system before choosing the implementation.\n\nThe rule may fit a supported key-user hook if its data and execution limits match. Complex orchestration might need developer code instead. Assign an owner for changes to business-maintained rules and test their permissions and transport behavior. The right choice follows the requirement; key-user tooling is not inherently less serious, and developer tooling is not a reason to duplicate existing configuration.",
-      "pitfall": "Key-user extensibility is not inherently less serious engineering, and developer extensibility is not a reason to duplicate standard configuration.",
+      "answer": "Assess the field, rule and app separately. Check configuration and supported key-user tools first. Use developer extensibility where those tools lack the data, timing or behavior required. Verify propagation, permissions, transport and who will maintain each part.",
+      "detail": "A field must appear in a standard form, an API and analytics. A supported key-user context may already expose it in all three. Test each destination before designing a new table.\n\nCheck the rule's execution point and available data. If a custom app is still needed, reuse the same field definition and agree who may change the rule.",
+      "pitfall": "A custom table alone does not connect a field to standard forms or published APIs.",
       "level": "Senior",
       "followups": [
         "Who owns a rule that business users can change?",
@@ -275,9 +275,9 @@
     {
       "id": "CLOUD-10",
       "question": "Can you expose the same RAP projection to a Fiori UI and long-lived external consumers?",
-      "answer": "Reuse the business model where it makes sense, but protect external consumers from routine UI changes. A Fiori UI may need draft and feature controls; an integration needs a stable API, paging, retry rules, and communication setup. Separate projections or services can support those different needs. Check the available binding features and test both consumers against the same business rules.",
-      "detail": "A UI team removes a property it no longer displays. If a nightly integration uses the same uncontrolled service contract, that harmless screen change can break the job. A draft-based editing process may also be a poor fit for an external command that expects a final posting result.\n\nDefine which fields and operations each consumer can rely on, and keep shared business checks in the common implementation where appropriate. Record service metadata and run compatibility tests before changes. For a breaking external change, provide an explicit version or migration path and deprecation policy. Generating an OData endpoint for a UI is not the same as committing to a durable external API contract.",
-      "pitfall": "An OData endpoint generated for a UI is not automatically a released, durable integration contract for external systems.",
+      "answer": "Yes, if both clients can rely on the same contract over time. Otherwise keep common business rules in the base object and use separate projections or services. A Fiori UI needs editing features while an external API needs stable operations, paging and retry behavior.",
+      "detail": "The UI team removes a property it no longer displays. A nightly integration still reads it. Separate projections let the UI change without breaking that job.\n\nCheck draft behavior, binding support, communication setup and shared validations. Save a metadata baseline and test existing clients. For breaking changes, offer a new version or a migration path and a retirement date.",
+      "pitfall": "An OData UI endpoint alone carries no promise of long-term external compatibility.",
       "level": "Senior",
       "followups": [
         "Which behavior should be shared and which should be projected differently?",
@@ -300,9 +300,9 @@
     {
       "id": "CLOUD-11",
       "question": "A released CDS view contains all required fields. Why might it still be unsuitable for implementing a business command?",
-      "answer": "A released read view lets you read data; it does not automatically let you change that business object. Find the supported command API and check its permissions, locks, validation, and save rules. Do not update underlying tables because their fields are visible in a query. If no suitable command exists, revisit the process or record an API gap.",
-      "detail": "A view exposes a purchase order's approval status. Updating that status directly in the database may appear to approve the order, while skipping change history, outputs, follow-on checks, or related state. The field is part of a larger business operation, not simply a value that any reader may change.\n\nUse a supported command and test both acceptance and rejection. Also consider a change made after your initial read: the command needs the correct concurrency handling rather than trusting an earlier status forever. If the released interface does not provide the required command, document that limitation. A useful read model cannot grant write ownership over its provider's persistence.",
-      "pitfall": "A released read API does not release its underlying tables for mutation or guarantee that its fields form a write contract.",
+      "answer": "A released CDS read API exposes fields for queries. To change the object, find a supported operation that enforces permissions, locking, validation and save rules. If the required command is missing, document the gap or reconsider the process.",
+      "detail": "A CDS view exposes a purchase order's approval status. Directly changing the status in the table could skip approval history, outputs and follow-up checks. Use the supported approval operation.\n\nTest a request that succeeds, one that fails validation and one based on a stale read. Check which concurrency guarantee the command provides.",
+      "pitfall": "A read contract never grants write access to the underlying SAP tables.",
       "level": "Senior",
       "followups": [
         "How would you handle a query result that becomes stale before the command?",
@@ -325,9 +325,9 @@
     {
       "id": "CLOUD-12",
       "question": "A large classic application cannot be replaced in one release. How would you introduce ABAP Cloud without creating two inconsistent applications?",
-      "answer": "Move one clear business capability at a time and keep one authoritative owner for each business state. Define how old and new callers are routed, how identifiers stay consistent, and how results are reconciled. A governed classic boundary may support coexistence in a suitable landscape. Avoid uncontrolled writes from both paths. Give the temporary bridge explicit retirement criteria.",
-      "detail": "The old report and the new RAP app both update the same document through different rules. Users can now reach states that one application accepts and the other rejects. A safer first step may change the screen or read path while both versions still use the same approved posting owner.\n\nPlan when write ownership changes, how traffic is routed, and how you can reverse the cutover if needed. Compare results and reconcile records before retiring the old path. Set a measurable condition for removing the temporary adapter so it does not become an ownerless permanent platform. A RAP screen alone does not prove that the legacy posting transaction behind it now follows ABAP Cloud rules.",
-      "pitfall": "Using RAP for the new UI does not by itself modernize or validate the legacy posting transaction behind it.",
+      "answer": "Migrate one capability at a time. Keep a single owner for each write, even while old and new callers coexist. Define routing, shared identifiers and reconciliation. Plan how to switch back and when to remove the temporary adapter.",
+      "detail": "An old report and a new RAP app post the same document. Start by changing the UI or read path while both still call a single supported posting operation. Separate posting logic could allow inconsistent states.\n\nWhen the new implementation is ready, switch write ownership explicitly. Compare business results and reconcile outstanding documents before removing the old path. Use a classic adapter only if the product allows it.",
+      "pitfall": "A RAP screen alone cannot establish that the posting logic follows ABAP Cloud rules.",
       "level": "Senior",
       "followups": [
         "Which system owns writes during each transition phase?",
@@ -350,9 +350,9 @@
     {
       "id": "CLOUD-13",
       "question": "A shared custom API is widely used but has no named owner. What would you change before accepting another dependency on it?",
-      "answer": "Name an owner before adding more consumers. That owner must maintain the API's meaning, compatibility, security, operations, and support policy. Find existing callers and record current behavior. Choose an appropriate release or component-access mechanism and explain the limits to users of the API. A technically callable object is not a reliable shared service without those responsibilities.",
-      "detail": "A shared pricing helper changes its rounding rule without changing a parameter. Every caller still compiles, but invoice totals now differ. The API owner needs to treat that as a behavior change and assess it with consumers, not declare compatibility because the ABAP signature stayed the same.\n\nCapture examples for amounts, units, exceptions, and transaction assumptions, then use them as regression checks. Inventory remote or external consumers too; a local where-used list may not show them all. Set a change-notification and support process. If no team can sustain that responsibility, do not advertise the helper as independently reusable infrastructure merely by making it public or setting a release flag.",
-      "pitfall": "Public visibility or a C1 release flag does not replace accountable ownership and semantic compatibility testing.",
+      "answer": "Assign a team to maintain the contract, support and security. Inventory existing consumers and capture the behavior they rely on. Agree on access, change notification and compatibility tests before adding another caller.",
+      "detail": "A pricing API changes its rounding rule without changing its signature. All callers still compile, but invoice totals differ. The owner needs to assess the change with each affected consumer.\n\nCapture amounts, units, errors and transaction assumptions in executable tests. Include remote callers that a local where-used list can miss. Choose an appropriate API release contract or component relation.",
+      "pitfall": "Public visibility or a C1 release cannot replace ownership and behavior tests.",
       "level": "Senior",
       "followups": [
         "Who approves a behavioral change without a signature change?",
@@ -375,9 +375,9 @@
     {
       "id": "CLOUD-14",
       "question": "A released BAdI exists, but it runs after the point where the requirement must reject a transaction. Is it still the right extension?",
-      "answer": "A released extension point can still run at the wrong time for your rule. Check when it executes, what data it sees, what it may change, and how it can reject work. If the rule must prevent saving, use a supported point that can do that. Otherwise revise the process; reporting an error after commit cannot undo the document.",
-      "detail": "The business says that an invalid approval reference must prevent document creation. You find a released notification BAdI that runs after saving. Raising a message there cannot turn the already committed creation into a rejected save. A later reversal is a separate business operation, with its own history and possible downstream effects.\n\nMap the actual transaction phases and inspect the extension contract before choosing the hook. Test invalid input, rollback, and update failure on the target system. If no suitable preventive hook exists, discuss another supported design with the business. A familiar method name or released status proves neither the required timing nor permission to change the transaction's outcome.",
-      "pitfall": "A released extension point can still be the wrong place for a particular business rule.",
+      "answer": "No. A rule that must block a save needs a supported extension point that can reject the change in time. Check its phase, available data and allowed responses. If none fits, discuss a different process with the business.",
+      "detail": "An invalid approval reference must prevent document creation. A notification BAdI runs after commit. Its error message cannot undo the creation, and a later reversal creates its own history and downstream effects.\n\nTest invalid input, rollback and update failures on the target system. Distinguish the moment data is written from the moment the whole transaction commits.",
+      "pitfall": "A BAdI release contract tells you whether you may use it. Timing determines whether it can enforce the rule.",
       "level": "Senior",
       "followups": [
         "What data and modifications does the BAdI contract actually permit?",
@@ -400,9 +400,9 @@
     {
       "id": "CLOUD-15",
       "question": "Your domain classes depend on Gateway messages, SQL row types, and HTTP clients. How would you improve the architecture without a wholesale rewrite?",
-      "answer": "Extract one business decision behind a small, clear input and result. Keep HTTP, database, and framework-specific mapping in adapters around it. Preserve existing callers and transaction ownership while making the change. This lets you test the rule without rebuilding the whole application. Adding wrapper classes helps only if the business logic actually stops depending on infrastructure details.",
-      "detail": "An eligibility calculation currently reads an HTTP request and creates Gateway messages directly. Let it instead receive the needed business values and return an eligibility decision with a clear reason. An adapter can translate that result into RAP messages or an integration response. Persistence and communication remain separate collaborators rather than hidden work inside the rule.\n\nBefore extracting it, capture cases for rounding, missing data, and failures so existing behavior stays protected. Move one responsibility at a time and rerun the real integration acceptance tests. Do not move commits or change the caller's transaction expectations accidentally. A new class per framework object adds little value if every supposedly reusable method still exposes framework types.",
-      "pitfall": "Wrapping every framework call in another class adds layers without isolating business policy if framework types still dominate the contract.",
+      "answer": "Extract one business rule with clear inputs and a result. Put SQL, HTTP and framework-specific mapping in adapters. Keep existing callers and transaction ownership intact. Start with tests for the current behavior, then verify the integration after each step.",
+      "detail": "An eligibility check reads an HTTP request and creates Gateway messages. Change the rule to accept business values and return a decision and reason. Let adapters convert these to RAP messages or an HTTP response.\n\nCapture rounding, missing data and failure cases before extraction. Keep the commit in the same place and rerun acceptance tests through the existing caller.",
+      "pitfall": "If the rule's signature still needs Gateway and SQL types, its callers remain tied to those frameworks.",
       "level": "Senior",
       "followups": [
         "Which extraction has the lowest transaction risk?",
@@ -425,9 +425,9 @@
     {
       "id": "CLOUD-16",
       "question": "A side-by-side service needs to act for users and also run scheduled reconciliation. Would you use one technical identity for both?",
-      "answer": "Treat user requests and unattended jobs as different access needs. Choose supported communication scenarios, authentication, and permissions for each. Use separate identities or scopes when required by those needs. Record who initiated a business action and plan credential rotation and tenant selection. One broad technical identity can give interactive users more access than they should have.",
-      "detail": "A reconciliation job may legitimately read documents across many business areas. A person using the portal should see only their permitted documents. If the portal forwards every request using the job's broad identity without the required authorization design, the UI can accidentally expose that wider access to every user.\n\nUsing a person's short-lived credentials for a nightly job creates a different problem: the job may stop when those credentials expire. Define the supported user-delegation and machine-to-machine flows separately. Test denied access, audit attribution, rotation, and tenant offboarding. Successful authentication proves which identity connected; it does not prove that the requested operation or tenant is allowed for that identity.",
-      "pitfall": "Authentication success proves identity, not permission for the requested business operation or tenant.",
+      "answer": "Use delegated user access where supported for interactive operations, and a narrowly scoped machine identity for the scheduled job. Select the communication scenario and permissions for each. Record the initiating user, preserve tenant context and plan credential rotation.",
+      "detail": "A reconciliation job may need all company codes. A portal user may see only 1000. If the portal uses the job's identity without enforcing user permissions, it can expose other company codes.\n\nTest denied access, audit attribution, credential rotation and tenant offboarding. A scheduled job should not depend on a person's short-lived session.",
+      "pitfall": "Authentication identifies the caller. Check separately what that identity may do for the selected tenant.",
       "level": "Senior",
       "followups": [
         "Where is the initiating user recorded when a technical identity performs the command?",
@@ -450,9 +450,9 @@
     {
       "id": "CLOUD-17",
       "question": "A released dependency is deprecated but still works. How do you decide when and how to replace it?",
-      "answer": "Deprecated means an API should be replaced according to its lifecycle guidance, not necessarily that it has already stopped working. Check the successor, support limits, affected callers, and supported target releases. Compare behavior as well as names and parameters. Plan tests, rollout, and monitoring before switching. Avoid adding unnecessary new dependencies on an API already scheduled for replacement.",
-      "detail": "A successor serves the same business purpose but returns different keys and uses another paging model. A mechanical method-name replacement may miss records or duplicate work. It might also change permissions or return a pending result where the old API completed synchronously. Test those differences with representative consumers and failure cases.\n\nCheck whether the successor exists on the lowest supported release. If not, the transition may require a deliberate compatibility path or a support-policy decision. Roll out with clear success measures and a supported way to reverse the change if needed. Keep old and new behavior visible until migration is complete, then remove the old dependency and its maintenance burden.",
-      "pitfall": "A release contract does not mean an API never evolves, and deprecation is different from decommissioning.",
+      "answer": "Deprecation is a signal to plan migration. Check the support timeline, affected consumers and successor availability on every supported release. Compare behavior and permissions, then switch in stages with monitoring and a recovery plan.",
+      "detail": "The successor uses different keys and paging. A mechanical replacement could skip or duplicate records. Compare complete result sets and check whether an operation now returns a pending response instead of a final one.\n\nIf the successor is missing on an older target, define a compatibility path or revise the support policy. Avoid new dependencies on the old API and retire it after migration tests pass.",
+      "pitfall": "A deprecated API may still work. Check its published lifecycle before setting a deadline.",
       "level": "Senior",
       "followups": [
         "What if the successor is unavailable on your lowest supported release?",
@@ -475,9 +475,9 @@
     {
       "id": "CLOUD-18",
       "question": "What would you require before approving a senior team's ABAP Cloud architecture for production?",
-      "answer": "Require evidence that the main business rules, permissions, transaction boundaries, and recovery paths work on the intended runtime. Check released dependencies, realistic workload, monitoring, retention, and deployment order. Give important assumptions an owner and a test result. Distinguish a prototype from a production-tested solution. Remaining risk can be accepted deliberately, with practical controls and clear responsibility.",
-      "detail": "A Fiori demo using mocked data looks convincing, but it cannot prove real RAP locking or permissions. Walk through a concurrent update, a dependency outage, a failed deployment, and a recovery exercise on the relevant environment. Link each result to the actual release candidate so old evidence is not mistaken for proof of new code.\n\nFocus effort on failures that would harm the business rather than collecting diagrams alone. Confirm who monitors failures, who can retry safely, and how data remains consistent during recovery. A green syntax check or ATC run supports the review but cannot replace these checks. Production approval should state what was demonstrated and which controlled risks remain.",
-      "pitfall": "A clean syntax check, green ATC run, or attractive diagram is not an end-to-end production-readiness certificate.",
+      "answer": "I want evidence for the actual release candidate on the target runtime. Verify business rules, permissions, transaction boundaries, API contracts and recovery. Check realistic load, monitoring, retention and deployment order. Assign each remaining risk an owner and a mitigation.",
+      "detail": "A Fiori demo with simulated responses cannot prove RAP locking. Have two users update the same order and verify the outcome. Then test a dependency outage, a failed deployment and recovery.\n\nIdentify who watches for failures, who can retry safely and how to reconcile data. Record results against the release candidate and list the remaining risks before sign-off.",
+      "pitfall": "A green ATC run complements runtime tests. It cannot demonstrate how the system recovers from failure.",
       "level": "Senior",
       "followups": [
         "Which risk would you prove first with a technical spike?",

@@ -12,7 +12,7 @@ def write_readme(root, modules, questions, visuals, date, quizzes):
     rap_ids = {qid for topic in topics if topic['id'] == 'rap' for section in topic['sections'] for qid in section['questionIds']}
     text = f"""# ABAP Interview Studio
 
-An English/Russian interview preparation app focused on ABAP Cloud, RAP and Clean Core, with classic ABAP, OO patterns, CDS, SQL/HANA, integration and operations.
+An English/Russian interview preparation app focused on ABAP Cloud, RAP and Clean Core, with classic ABAP, OO patterns, CDS, SQL/HANA, SAP Fiori, SAPUI5, integration, operations and architecture decisions.
 
 **{len(questions)} study questions, {len(quizzes)} authored multiple-choice challenges, {len(visuals)} teaching visuals and {len(topics)} topics.** ABAP Cloud, RAP and Clean Core form the largest curriculum track: {cloud} questions. Content reviewed {date}.
 
@@ -22,18 +22,20 @@ Open the hosted app: **https://abap-interview-studio.pages.dev/**. Cloudflare Pa
 
 For offline use, download this repository, keep its folders together and open `START_HERE.html`. GitHub's file viewer does not execute the app.
 
-## Learn and practice
+[Browse SAP Fiori](https://abap-interview-studio.pages.dev/#topic=fiori) · [Explore architect scenarios](https://abap-interview-studio.pages.dev/#topic=architect) · [Compare OData and RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13)
+
+## Browse and review
 
 - Switch EN/RU in the top bar. Questions, explanations, practice choices, worked-example steps and interface text are authored in both languages. Technical identifiers and executable code stay unchanged. Language switching preserves the current question, lesson step and ongoing practice session. See [Localization](docs/Localization.md) for scope and maintenance.
-- Choose Learn the basics or Prepare for an interview. Filter the library by Core, Applied or Advanced learning level and choose recommended order or question ID. Ten optional topic paths provide goals, prerequisite links, named next steps and a final checkpoint. Opened questions are tracked separately from readiness. See [Learning design](docs/Learning.md).
+- Open a topic to scan its questions and short answers. Select a question for an example, common pitfalls and references. Filter by Core, Applied or Advanced and sort by recommended order or question ID. The {len(topics)} optional topic paths include prerequisites, named next steps and a final checkpoint. Opened questions are tracked separately from readiness. See [Learning design](docs/Learning.md).
 - Open a question's code example, select a step to highlight its lines, and read what happens. Use the larger code view or copy the excerpt. Explanation shows a compact diagram preview with an enlarged viewer. Teaching fragments state their prerequisites and link to primary sources.
 - Switch between light and dark with the animated sun/moon control. Reading preferences include system appearance, larger answer text and a focus mode that hides topic navigation. Theme and reading choices stay in this browser.
 - Save questions into a personal collection, resume the last opened question and move between neighboring questions in a subtopic.
 - Choose Explanation, Code or Step by step where available. The explanation starts with the short answer and one concrete example; extended material is in one optional details section. Visual references open directly in a readable diagram viewer, without tiny previews.
 - Open Guided lessons in the sidebar to browse {len(lessons)} authored examples linked to {len(lesson_questions)} questions, covering RAP/CDS/Clean Core, LUW/locks, RFC/workers, HTTP/JSON, IDoc/AIF, patterns, SQL and testing. Each step changes the current process stage and example data. Values illustrate scenarios; they are not a live SAP simulation.
 - Guided views are also available after revealing a practice answer. One step navigator follows changing example data, showing previous values when a state changes. Sources and scope remain available.
-- Question list / All answers has an explicit selected state and remembers your preference. Reading preferences provide a global Explanation/Code default; questions without code fall back to Explanation. Step by step remains a question-specific choice.
-- Search the whole library with Ctrl+K / Cmd+K. The separate text filter narrows the current view.
+- Choose questions, short answers or full answers. Your selection persists across visits. Reading preferences provide a global Explanation/Code default; questions without code fall back to Explanation. Step by step remains a question-specific choice.
+- Search the whole library with Ctrl+K / Cmd+K. The text filter narrows the current view. Both understand bilingual technical terms, common spellings, IDs and code fragments.
 - Interview practice covers every question: answer aloud, reveal the model and self-rate 0-3.
 - Multiple-choice practice has four authored options with explanations. First-correct-concept XP stays separate from spoken readiness. RAP contains {len(rap_ids)} study questions, of which {sum(q['questionId'] in rap_ids for q in quizzes)} have multiple-choice challenges.
 - Search during practice and use Resume practice to return to the same session within the page. Reload preserves saved progress, not an unfinished session queue.
@@ -51,7 +53,7 @@ For offline use, download this repository, keep its folders together and open `S
 | [Text Anki](flashcards/ABAP_Interview_Anki.tsv) | Full question bank |
 | [Illustrated Anki](flashcards/ABAP_Interview_Illustrated_Anki.tsv) | Same questions; copy PNGs from flashcards/media |
 | [Senior Anki](flashcards/ABAP_Cloud_Senior_Anki.tsv) | Focused Cloud senior subset |
-| [Study plan](study/Study_Plan.md) | Daily and interview-deadline routes |
+| [Study plan](study/Study_Plan.md) | Topic paths, decisions and example-based review |
 | [Topic map](study/Topic_Map.md) | Question-by-question curriculum |
 | [Worked code examples](study/Code_Examples.md) | Code excerpts, explanations, outcomes and sources |
 
@@ -67,13 +69,13 @@ Choose one full Anki edition; the senior deck is a subset rather than extra uniq
     text += """
 ## Evidence
 
-Technical questions carry primary references and release/context notes. Personal-story prompts require your own truthful project evidence. See the [window functions, memory and estimation review](review/Windows_Memory_Estimation_2026_10_13.md), [Core and Applied coverage review](review/Core_Applied_Coverage_2026_10_13.md), [180-prompt comparison](review/Attachment_Coverage_2026_10_13.md), [October content and reading review](review/Content_Review_2026_10.md), [plain-language revision](review/Plain_Language_Review.md), [earlier content review](review/Review_Findings.md), [source register](review/Sources.md), [market research](review/Market_Research.md) and [visual provenance](review/Visual_Provenance.md). Examples are study scenarios; no SAP runtime execution or production performance result is claimed.
+Technical questions carry primary references and release/context notes. Personal-story prompts require your own truthful project evidence. See the [bilingual content and interface review](review/Study_Review_2026_12.md), [window functions, memory and estimation review](review/Windows_Memory_Estimation_2026_10_13.md), [Core and Applied coverage review](review/Core_Applied_Coverage_2026_10_13.md), [180-prompt comparison](review/Attachment_Coverage_2026_10_13.md), [October content and reading review](review/Content_Review_2026_10.md), [plain-language revision](review/Plain_Language_Review.md), [earlier content review](review/Review_Findings.md), [source register](review/Sources.md), [market research](review/Market_Research.md) and [visual provenance](review/Visual_Provenance.md). Examples are study scenarios; no SAP runtime execution or production performance result is claimed.
 
 ## Build and deploy
 
 Run `python scripts/build_site.py` to create the static `dist` directory and `dist.zip`. The hosting build needs Python's standard library only. For Cloudflare Pages use project `abap-interview-studio`, production branch `main`, build command `python scripts/build_site.py` and output directory `dist`. See the [deployment guide](docs/Deployment.md).
 
-For content changes, edit `content/*.json` and `quiz/*.json`, install `requirements.txt`, regenerate with `python scripts/build.py`, and run `python scripts/validate.py` before building the site. Existing question IDs keep browser progress and Anki updates compatible. The app source is in `scripts/study-template.html`, `scripts/studio*.js`, `scripts/calm.css`, `scripts/lessons.css`, `lessons/*.json`, `scripts/practice.css` and `scripts/usability.css`.
+For content changes, edit `content/*.json` and `quiz/*.json`, install `requirements.txt`, regenerate with `python scripts/build.py`, and run `python scripts/validate.py` before building the site. Existing question IDs keep browser progress and Anki updates compatible. The app source is in `scripts/study-template.html`, `scripts/studio*.js`, `scripts/library.css`, `scripts/calm.css`, `scripts/lessons.css`, `lessons/*.json`, `scripts/practice.css` and `scripts/usability.css`.
 
 This public repository contains the reviewed app and publishable study materials. Personal source documents, old private Git history, credentials and learner progress exports are excluded.
 """

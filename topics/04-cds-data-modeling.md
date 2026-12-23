@@ -1,6 +1,6 @@
 # CDS data modeling
 
-Explain the data model before discussing annotations. A strong answer connects entity identity, association cardinality, authorization and the intended consumer. Distinguish a reusable CDS model from a transactional RAP projection and from an analytical query.
+Practice identifying one result row, explaining a relationship and checking who can read the data. Then choose a model for a transactional application or an analytical report.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,13 +8,13 @@ Explain the data model before discussing annotations. A strong answer connects e
 
 **Level:** Core
 
-**Short answer:** CDS turns a database query into a reusable ABAP data model. It can describe fields, relationships, currency meanings, annotations, and read-access rules. Several apps can use that model instead of rebuilding the same query. SQL still produces the database result. If users must create or change business objects, RAP behavior supplies those operations separately.
+**Short answer:** ABAP Core Data Services (CDS) lets applications share a data model. It describes the fields a query returns, their relationships and meanings, such as which currency belongs to an amount. You can define read restrictions separately in CDS access control.
 
-**Reasoning and example:** A sales-order list needs an order number, customer, and amount. A CDS model can expose these fields, connect the customer data, and identify the amount's currency. Appropriate access control can restrict which orders the caller reads. Another application can reuse this model instead of copying all the joins and rules.
+**Reasoning and example:** An order list and a sales report both need the customer and the order amount. They can read the same CDS view, follow its customer association and use the currency assigned to the amount.
 
-That reuse also means the exposed fields and meanings matter to callers. Changing a field's meaning can break an app even when the query still runs. And a readable order model does not automatically support creating an order. For that, define the supported business operations and their behavior rather than treating a CDS SELECT as a complete transaction implementation.
+If you change what the amount means, verify both consumers. The SQL may still run even though the report now shows a different total.
 
-**Avoid this mistake:** A CDS definition does not automatically implement create, update and delete operations.
+**Avoid this mistake:** To create or change orders through RAP, you also need to define the supported operations in the behavior definition.
 
 **Read and verify this answer:**
 
@@ -24,29 +24,29 @@ That reuse also means the exposed fields and meanings matter to callers. Changin
 
 **Level:** Core
 
-**Short answer:** A classic CDS view creates both a CDS entity and a separately named DDIC SQL view. A CDS view entity does not create that separate SQL-view object. For new development, prefer view entities where the target release and consumers support them. Migration needs care because existing programs may call the old SQL-view name directly.
+**Short answer:** A classic CDS view creates a CDS entity and a separately named SQL view in the ABAP Dictionary (DDIC). A CDS view entity has no separate DDIC SQL view. Check callers that rely on the old SQL view name before migrating.
 
-**Reasoning and example:** Suppose a classic view declares a SQL-view name that several reports use in SELECT statements. Replacing the CDS definition with a view entity changes more than the source syntax: those reports still expect the separately named object. Find the consumers and plan how they will use the replacement.
+**Reasoning and example:** A report selects from the name in @AbapCatalog.sqlViewName. Before switching to a view entity, check whether the report can read the CDS entity directly. Compare the rows and effective access restrictions for the same user.
 
-Check release support and the requirements of tools that consume the view before converting it. Test representative reads after changing the callers, including their fields and result identity. Do not copy AbapCatalog.sqlViewName into the view entity, because it belongs to the classic pattern. The useful interview distinction is which repository objects exist and who depends on them, rather than simply calling one syntax old and the other new.
+Prefer view entities for new models when your release and consumers support them.
 
-**Avoid this mistake:** Do not copy AbapCatalog.sqlViewName into a view entity or assume all older systems support view entities.
+**Avoid this mistake:** @AbapCatalog.sqlViewName belongs to the classic CDS view.
 
 **Read and verify this answer:**
 
 - [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
 
-## CDS-03 Association or join and how do you select cardinality?
+## CDS-03 When would you use an association or a join, and how do you choose cardinality?
 
 **Level:** Core
 
-**Short answer:** A join combines sources in the current query. An association defines a relationship that a consumer can follow, often producing a join when used. Cardinality describes how many related rows can really match the ON condition. It must match the data. Declaring a relationship to-one when several rows can match can lead to incorrect results.
+**Short answer:** A join combines rows in this query. An association defines a reusable relationship. Selecting a target field through it usually generates a join. Choose the cardinality from the matches the full ON condition allows, including missing and multiple matches.
 
-**Reasoning and example:** Order 4710 has amount 100 EUR and a status with English and German texts. Joining only on Status finds both texts, so the order appears twice and a sum can incorrectly show 200 EUR. Match Status and the requested Language. If the text source is truly unique for that pair, a to-one target cardinality may be correct. Test missing texts and unexpected duplicates too.
+**Reasoning and example:** Order 4710 is worth 100 EUR. Its status has an English text and a German text. Joining by status alone returns the order twice and can turn the total into 200 EUR.
 
-The order's own key is a separate issue. Declaring OrderUUID as a key does not remove rows duplicated by an incomplete join. Likewise, writing a to-one cardinality does not enforce uniqueness in the text source; the ON condition and actual target data must support it. Also measure performance where needed. An association is useful for modeling relationships, but is not automatically faster than writing a join.
+Include the language in the match. If each status and language has at most one text, and a translation can be missing, the target cardinality is zero or one. Check for both duplicates and missing texts.
 
-**Avoid this mistake:** Associations are not automatically faster than joins and do not enforce referential integrity.
+**Avoid this mistake:** Declaring a to-one relationship cannot make duplicate data unique. A wrong cardinality can give incorrect results.
 
 **Read and verify this answer:**
 
@@ -65,17 +65,17 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 </details>
 
-## CDS-04 Association versus composition in RAP?
+## CDS-04 How does a composition differ from an association in RAP?
 
 **Level:** Core
 
-**Short answer:** Use an association for a relationship between entities. Use a composition when a child belongs to a parent within one RAP business object, such as an order item belonging to its order. That ownership affects the object's lifecycle and modeled lock and authorization dependencies. When exposing projections, redirect these relationships to the matching projected entities.
+**Short answer:** An association links two entities. A composition is a special association in which a child belongs to its parent within one business object. Choose it when the two share a lifecycle, as an order and its items do.
 
-**Reasoning and example:** An order item has its own table row, but it normally exists as part of an order. A composition expresses that ownership and supports operations such as creating items through their parent. Review the modeled delete behavior and how children depend on the root for locking and authorization. Those choices must match the business object's lifecycle.
+**Reasoning and example:** An order item is created through its order and belongs to it. A customer exists independently and can have many orders, so the order links to the customer through an ordinary association.
 
-A customer linked to the order is different: deleting the order should not normally delete the customer. That relationship belongs as an association rather than a composition. In the app's projections, make sure navigation points to the projected order and item entities. A foreign key alone does not decide whether the target is an owned child.
+For a composition, check delete behavior, locks and authorization dependencies. In a projection, redirect the relationships to the matching projected entities.
 
-**Avoid this mistake:** Not every foreign key should become a composition; lifecycle ownership is the deciding factor.
+**Avoid this mistake:** A foreign key alone does not tell you who owns the child.
 
 **Read and verify this answer:**
 
@@ -94,17 +94,17 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 </details>
 
-## CDS-05 What do interface composite consumption and projection mean?
+## CDS-05 What do interface, composite, consumption and projection mean in CDS?
 
 **Level:** Core
 
-**Short answer:** These names describe different modeling jobs. Interface views aim at reuse, and consumption views serve particular consumers. VDM basic, composite, and consumption annotations describe a modeling convention. A RAP projection exposes a supported view of one underlying entity for a use case. Its provider contract limits what it can do. None of these labels publishes a service by itself.
+**Short answer:** An interface view provides reusable data. A composite view combines reusable views. A consumption view serves a particular consumer. In RAP, a projection adapts an underlying entity for a use case within the limits of its provider contract.
 
-**Reasoning and example:** Two apps may share the same request model but need different fields and operations. Keep common meanings in the reusable model. Give each app an appropriate projection, and redirect its relationships consistently so navigation reaches the intended projected entities. This avoids copying core business definitions for every screen.
+**Reasoning and example:** An approval app needs a request amount and an Approve action. A tracking app only needs the status. Both can share one request model, with their own projections of the data and behavior.
 
-Do not add an extra CDS layer just to satisfy a naming diagram if it adds no useful responsibility. Likewise, labeling a view composite does not make it eligible for every projection feature or create a service binding. Check the provider contract before adding joins or expressions. The key explanation is what each layer does for a consumer and what changes it protects that consumer from.
+The virtual data model (VDM) labels basic, composite and consumption describe modeling roles. Add a layer only if it serves a purpose. Check which expressions and associations the chosen provider contract permits.
 
-**Avoid this mistake:** A VDM composite annotation is neither a prerequisite for service binding nor permission to perform arbitrary joins in a RAP projection.
+**Avoid this mistake:** A VDM label does not publish an OData service or change the projection syntax.
 
 **Read and verify this answer:**
 
@@ -127,13 +127,13 @@ Read from the client down to storage, then explain what each artifact contribute
 
 **Level:** Advanced
 
-**Short answer:** An abstract entity defines a structured type, for example the input of an action. It does not produce a database query result. A custom entity defines query data that an ABAP provider supplies instead of generated SQL. Neither means an abstract ABAP superclass. Choose according to whether you need a data shape or an implemented query.
+**Short answer:** An abstract entity describes the shape of data, such as the parameters of an action. A custom entity describes the result of a query that an ABAP class implements. Neither creates a database view to select from.
 
-**Reasoning and example:** A Submit action might need a comment and requested approval date. An abstract entity can describe that input shape; the action is still declared in the behavior definition. There is no table of action parameters to read merely because this type exists.
+**Reasoning and example:** A Submit action takes a comment and an approval date. An abstract entity describes these fields. The behavior definition declares the action itself.
 
-For a supplier search backed by a remote service, a custom entity can describe the result fields while an ABAP query provider fetches the data. That provider must respect the requested filters, ordering, paging, count, and permissions as applicable. Returning the remote service's first page without honoring the caller's request can make the list misleading. The custom entity supplies the model, not an automatic implementation of those query rules.
+For a supplier search in a remote system, a custom entity describes the result rows. Its ABAP provider must enforce access rules and handle the requested filters, order, pages and count.
 
-**Avoid this mistake:** Do not describe an abstract entity as a BO that other CDS entities inherit and persist.
+**Avoid this mistake:** A custom entity alone cannot fetch or filter remote records.
 
 **Read and verify this answer:**
 
@@ -143,13 +143,13 @@ For a supplier search backed by a remote service, a custom entity can describe t
 
 **Level:** Core
 
-**Short answer:** No. Access control on a lower CDS view does not automatically protect every view built on it. Design the read rules for the entity that callers actually access. Supported DCL inheritance can reuse conditions with the required mappings. The #CHECK annotation alone creates no rule. RAP permissions for changing objects are a separate check.
+**Short answer:** No. CDS access control (DCL) applies to the entity the caller reads. Define rules on the exposed entity or explicitly inherit suitable conditions and map their fields. The #CHECK annotation alone does not define a rule.
 
-**Reasoning and example:** Assume the base order model restricts Lea to sales organization A, and a service exposes a higher consumption view. Test that exposed view through its actual read path. If order B1 from organization B appears alongside A1, the protected base view has not proved the service is protected. Check the customer value help separately so it does not reveal B-Customer either.
+**Reasoning and example:** Lea may read orders for sales organization A. Test the service she uses with orders A1 and B1. Only A1 should appear. Check that the customer value help also hides customers outside her permitted scope.
 
-Inspect the effective DCL on the accessed entity and any inherited conditions and field mappings. Include users with different permissions and realistic filters in the test. Then test update or approval permission separately in RAP. A correct read filter limits visible rows; it does not automatically decide whether the user may execute every action on those rows.
+Inspect the rules and inherited field mappings on the exposed entity. Repeat the test as a user with different permissions.
 
-**Avoid this mistake:** DCL on one layer does not automatically secure an arbitrary view-on-view stack.
+**Avoid this mistake:** Test permission to update or approve an order separately in RAP.
 
 **Read and verify this answer:**
 
@@ -172,13 +172,13 @@ Review security where consumers enter the model, rather than assuming that lower
 
 **Level:** Core
 
-**Short answer:** Put supported UI and value-help annotations in metadata extensions when the model allows it. Keep data meanings, such as the link between an amount and its currency, in the data model. Check which annotations and extension layers the release supports. A value help makes input easier, but the backend must still check submitted values and permissions.
+**Short answer:** I keep supported UI and value-help annotations in a metadata extension when the CDS entity permits it. The data model still defines business meaning, such as which currency belongs to an amount. The backend checks the submitted values and permissions.
 
-**Reasoning and example:** A Fiori elements list shows a request amount and offers a cost-center value help. A metadata extension can describe the list columns and the supported value-help setup. The CDS data model still needs to say which currency belongs to the amount so consumers interpret the value correctly.
+**Reasoning and example:** For a Fiori elements list, put the columns and supported cost-center value help in a metadata extension. The entity needs @Metadata.allowExtensions: true. Check the annotation's availability and layer priority on the target release.
 
-Now call the service directly and submit a cost center that the value help would never offer. The backend must reject it when it violates a business rule or permission. Hiding a field or narrowing a picker is not enough. Also check annotation layer precedence: a customer or partner extension may interact with existing metadata, so moving every annotation mechanically can change the resulting UI.
+Try submitting a forbidden cost center directly to the service. It must reject the change even if the picker never shows that value.
 
-**Avoid this mistake:** UI.hidden and a value help are not security or data-integrity controls.
+**Avoid this mistake:** Hiding fields with @UI.hidden or narrowing a value help cannot enforce authorization.
 
 **Read and verify this answer:**
 
@@ -201,13 +201,13 @@ Read from the client down to storage, then explain what each artifact contribute
 
 **Level:** Advanced
 
-**Short answer:** A virtual element is calculated in ABAP for a supported query scenario, often through a SADL calculation exit. It is not a stored database column. That matters when callers want to filter or sort by it. Those operations need explicit supported handling, and support varies by service and release. Use database-side modeling when efficient database filtering is essential.
+**Short answer:** A virtual element is a field calculated by ABAP when a supported query runs. The database has no stored value to filter or sort. Check whether the runtime can translate those requests into operations on the source fields.
 
-**Reasoning and example:** A list might display a status description calculated from data that is not stored in its main table. A virtual element can be suitable if the supported query flow calls the calculation and supplies the needed input fields. Request only the inputs required rather than fetching unrelated data for every row.
+**Reasoning and example:** A list calculates how many days each invoice is overdue. The calculation exit requests the due date. If the list must show the most overdue invoices first, sorting one page after the calculation gives the wrong order across pages.
 
-Now suppose users need to sort thousands of rows by that value before paging. A calculation performed after reading a page cannot automatically produce the correct global order. Check supported sorting or filtering handling, or choose a different model. A UI requestAtLeast hint can help a particular UI request fields, but it is not a guarantee for every possible consumer.
+Where supported, translate the sort to the due date before paging. Otherwise consider a database expression that produces the required order. Verify the behavior for the chosen service and release.
 
-**Avoid this mistake:** requestAtLeast is a UI request hint, not a universal guarantee that every consumer calculates a virtual element.
+**Avoid this mistake:** requestAtLeast is a hint for a particular UI. Other consumers may request different fields.
 
 **Read and verify this answer:**
 
@@ -230,13 +230,13 @@ Use the requirement to decide where a value must exist before filtering, orderin
 
 **Level:** Advanced
 
-**Short answer:** An analytical model answers questions such as totals by month or company. It organizes measures, dimensions, and supported aggregation rules. A transactional RAP model identifies individual objects and exposes operations such as Create or Approve. A model designed for one job is not automatically correct for the other. Always account for currencies, units, and the actual query engine.
+**Short answer:** Transactional RAP models identify individual objects and let users act on them, for example to approve an order. Analytical models summarize data. They define measures such as revenue, dimensions such as month, and how to aggregate the values.
 
-**Reasoning and example:** An order app may display individual orders and allow approval. A spending report instead groups values by supplier and month. If some orders are in EUR and others in USD, adding the raw amounts gives a number without a valid common currency. Group them appropriately or use the intended conversion before interpreting a total.
+**Reasoning and example:** A purchasing report groups spending by supplier and month. If one order is for 100 EUR and another for 80 USD, show separate totals by currency or convert both amounts to the reporting currency before adding them.
 
-Check what the selected analytical engine, service protocol, and client actually support. A cube or analytical query has responsibilities that an ordinary transactional list does not. Merely adding a VDM annotation or sending $apply does not prove that grouping, conversion, and aggregation have the intended meaning. Test a small dataset with known mixed currencies before trusting the totals.
+Test a small data set with known totals through the actual query engine and client. Check units as well as currencies.
 
-**Avoid this mistake:** A VDM annotation or an OData $apply request alone does not guarantee correct analytical semantics.
+**Avoid this mistake:** An OData $apply request can group rows even when the totals make no business sense.
 
 **Read and verify this answer:**
 
@@ -246,11 +246,11 @@ Check what the selected analytical engine, service protocol, and client actually
 
 **Level:** Core
 
-**Short answer:** A CDS key tells consumers which fields identify a row. It does not force the query result to be unique. A database key enforces uniqueness in a table, but joins and grouping can change the result. RAP and OData need a stable, truly unique identity. Check the complete result, not just the key declarations.
+**Short answer:** A database primary key enforces uniqueness in a table. A CDS key tells consumers which fields identify a result row. Joins can multiply rows, so check that the declared key is truly unique and stable in the final RAP or OData result.
 
-**Reasoning and example:** Imagine flight rows identified by carrier, connection, and flight date. If a CDS entity marks only carrier and connection as keys, two flights on different dates appear to have the same identity to the client. A list may confuse them or address the wrong row even though the database has two valid records.
+**Reasoning and example:** A flight runs every day. If only the airline and route are keys, flights on Monday and Tuesday have the same identity. Include the flight date to distinguish them.
 
-Include the fields needed to identify one result row and check what joins do to that uniqueness. Joining a flight to several related rows can multiply the result again. Marking another field as key does not remove duplicates or repair the underlying query. Test with realistic repeated business values, not just sample data where every connection happens to appear once.
+Now join each flight to its bookings. A flight can have several bookings, so decide whether the result represents flights or bookings before choosing the final key.
 
 **Avoid this mistake:** Marking an element key does not remove duplicate rows.
 
@@ -271,17 +271,17 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 </details>
 
-## CDS-12 Is a maintenance view a RAP view and how are defaults supplied?
+## CDS-12 Is a maintenance view a RAP view? How are default values supplied?
 
 **Level:** Core
 
-**Short answer:** A classic maintenance view belongs to DDIC table or view maintenance, often used through SM30. A RAP app uses a CDS model and behavior to provide a different kind of maintenance application. In RAP, determinations or supported defaulting functions can supply defaults. The chosen UI and metadata control presentation. First clarify which maintenance approach the question means.
+**Short answer:** A classic maintenance view is a Dictionary object used in table maintenance, often through SM30. A RAP maintenance app uses CDS entities and behavior. In RAP, a determination can fill initial values, or a supported default function can propose values to the client.
 
-**Reasoning and example:** A team asks for a small configuration maintenance screen. If it means an existing SM30 dialog, examine its maintenance events and supported classic setup. If it means a Fiori RAP app, design the CDS entities and behavior, including who may change entries and how default values are supplied. The word maintenance does not make these the same technology.
+**Reasoning and example:** When a new configuration entry needs a currency, first identify the application. In an SM30 dialog, check the maintenance events. In RAP, a determination can set the currency on creation if the user left it empty.
 
-For example, a RAP determination may fill an initial currency while backend checks still reject invalid input. UI annotations can help present the fields, but they do not replace that behavior. Do not invent generic Metadata.ignore or Metadata.defaultValue annotations as a shortcut: verify the actual supported defaulting and visibility mechanisms for the chosen app.
+Check whether the chosen release and consumer support a default function. Validate submitted values on the server even when the UI proposes them.
 
-**Avoid this mistake:** Metadata.ignore and Metadata.defaultValue are not generic annotations that implement maintenance behavior.
+**Avoid this mistake:** There is no general @Metadata.defaultValue or @Metadata.ignore shortcut for implementing this behavior.
 
 **Read and verify this answer:**
 

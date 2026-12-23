@@ -6,13 +6,13 @@ Use these questions for the final review. For deeper context, follow the questio
 
 **Level:** Senior
 
-**Short answer:** Keep the document check where it can reject the document before saving, using a supported local extension point. The supplier portal can be a separate BTP app if its users and release cycle justify that. Connect them through released remote interfaces. Make pending and failed steps visible. Choose based on timing, APIs, permissions, and recovery rather than putting everything in one place.
+**Short answer:** Keep any check that must block a save at a supported local extension point. The supplier portal can run separately on BTP if it needs its own users or release cycle. Use released remote interfaces and define how to handle delays and failures.
 
-**Reasoning and example:** Suppose every internal posting waits for a live response from the supplier portal. A network outage can now stop all postings, even when the core document itself is valid. If the business permits it, save a valid submission locally and let the portal interaction happen afterward through a reliable integration process.
+**Reasoning and example:** If every posting waits for the portal, a network outage can block all postings. Where business rules allow, save the valid request locally and send it to the portal after commit.
 
-The user then needs to see whether the request is waiting, accepted, or failed. Track retries with a stable request identity and decide what withdrawal means after submission. Some rules must still reject the local document immediately, so keep those at a suitable supported local point. A separate application does not make remote work part of the same database transaction.
+Display pending, accepted and failed states. Use a stable request ID for retries and define how withdrawals work if the portal has already accepted the request.
 
-**Avoid this mistake:** Deploying side-by-side does not make synchronous cross-system validation atomic or automatically clean-core compliant.
+**Avoid this mistake:** A synchronous request to a second system still has a separate transaction boundary.
 
 **Interviewer follow-ups:**
 
@@ -74,13 +74,13 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** ABAP Cloud is a development model, not just a place to run code. It uses restricted language versions, released APIs, and models such as RAP on supported S/4HANA systems and SAP BTP ABAP environment. Moving to BTP is a separate decision. Check the data, business APIs, connectivity, and operational responsibilities available there before promising that an existing app will move unchanged.
+**Short answer:** ABAP Cloud is a development model that uses restricted ABAP language versions and released APIs. It is available on supported S/4HANA systems and SAP BTP ABAP environment. Moving the app to BTP is a separate decision about runtime, data and operations.
 
-**Reasoning and example:** A class currently reads sales data through a local S/4HANA interface. In a BTP ABAP system, the same business data and local interface may not exist. The new application might need a remote service, a supported replication design, or a different owner for that information. Valid ABAP syntax alone does not solve that difference.
+**Reasoning and example:** A class reads sales data through a local S/4HANA interface. In BTP that interface and its data may be absent. The app might need a remote API or supported replication.
 
-List the application's dependencies and map each to an available target capability. Try the most important integration with realistic input before estimating the move. This separates two questions: can the code follow ABAP Cloud's rules, and is the proposed runtime the right place for the application? Both need evidence, even though they are often discussed together.
+Map each dependency to a target capability. Test the most important integration with realistic input and verify connectivity, data ownership and support responsibilities before estimating the move.
 
-**Avoid this mistake:** Cloud-compatible syntax does not establish identical application content, API availability, or deployment portability.
+**Avoid this mistake:** Passing an ABAP Cloud syntax check does not guarantee that the same business APIs exist on BTP.
 
 **Interviewer follow-ups:**
 
@@ -116,13 +116,13 @@ Read the nesting as an organizational example, then distinguish the application,
 
 **Level:** Senior
 
-**Short answer:** Give shared code a clear owner and a small, stable interface. Packages organize code and access; software components also affect delivery and lifecycle dependencies. Keep private database types with their owning component. Avoid circular dependencies and define delivery order. Supported component relations can allow targeted access, but access permission alone does not promise that an interface will stay compatible.
+**Short answer:** Give pricing one owner and a stable interface. Use packages to organize code and restrict access. Align software components with actual release cycles. Keep database types private, avoid circular dependencies and test provider changes against earlier consumers.
 
-**Reasoning and example:** Two teams say they can release independently, but each uses the other's database row types. A field change can then require both components to activate together. Replacing those types with a narrow pricing request and result reduces the number of changes that callers must follow. The shared pricing capability also needs an owner and compatibility tests.
+**Reasoning and example:** If two teams exchange database row types, renaming a column may force both to activate together. A pricing request with explicit inputs and a result containing price and currency lets the provider change storage independently.
 
-If that interface is still changing frequently, coordinated releases may be the honest choice for now. Creating more components does not itself remove the dependency. Document the direction of calls, permitted component access, and import order. Check that a provider change still supports previously delivered consumers before describing the components as independently releasable.
+Document call direction, allowed component relations and import order. A relation permits access without guaranteeing compatibility. Coordinate releases until the shared interface is stable enough for independent delivery.
 
-**Avoid this mistake:** More software components do not create independent lifecycles when their dependencies still require lockstep delivery.
+**Avoid this mistake:** Separate components still need coordinated delivery if changing one breaks the other.
 
 **Interviewer follow-ups:**
 
@@ -146,13 +146,13 @@ If that interface is still changing frequently, coordinated releases may be the 
 
 **Level:** Senior
 
-**Short answer:** Require evidence that the main business rules, permissions, transaction boundaries, and recovery paths work on the intended runtime. Check released dependencies, realistic workload, monitoring, retention, and deployment order. Give important assumptions an owner and a test result. Distinguish a prototype from a production-tested solution. Remaining risk can be accepted deliberately, with practical controls and clear responsibility.
+**Short answer:** I want evidence for the actual release candidate on the target runtime. Verify business rules, permissions, transaction boundaries, API contracts and recovery. Check realistic load, monitoring, retention and deployment order. Assign each remaining risk an owner and a mitigation.
 
-**Reasoning and example:** A Fiori demo using mocked data looks convincing, but it cannot prove real RAP locking or permissions. Walk through a concurrent update, a dependency outage, a failed deployment, and a recovery exercise on the relevant environment. Link each result to the actual release candidate so old evidence is not mistaken for proof of new code.
+**Reasoning and example:** A Fiori demo with simulated responses cannot prove RAP locking. Have two users update the same order and verify the outcome. Then test a dependency outage, a failed deployment and recovery.
 
-Focus effort on failures that would harm the business rather than collecting diagrams alone. Confirm who monitors failures, who can retry safely, and how data remains consistent during recovery. A green syntax check or ATC run supports the review but cannot replace these checks. Production approval should state what was demonstrated and which controlled risks remain.
+Identify who watches for failures, who can retry safely and how to reconcile data. Record results against the release candidate and list the remaining risks before sign-off.
 
-**Avoid this mistake:** A clean syntax check, green ATC run, or attractive diagram is not an end-to-end production-readiness certificate.
+**Avoid this mistake:** A green ATC run complements runtime tests. It cannot demonstrate how the system recovers from failure.
 
 **Interviewer follow-ups:**
 
@@ -188,13 +188,13 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Senior
 
-**Short answer:** Start with managed RAP for the new approval tables. If an eligible API must perform the actual writes while RAP can manage the pending changes, consider managed RAP with unmanaged save. Use fully unmanaged RAP when existing logic must also handle interaction. Check the API's locks, permissions, numbering, buffering, and commits. Calling it a BAPI does not prove it fits.
+**Short answer:** Use managed RAP for the approval tables. If a compatible API must replace persistence for an entity, consider managed interaction with unmanaged save. Use fully unmanaged RAP only when the application must also handle interaction and buffering. Treat remote posting as a separate transaction.
 
-**Reasoning and example:** Follow one successful approval and one rejected approval through the proposed design. Identify who holds pending changes and who writes each document. Additional save adds work alongside managed database writes; it is not a way to replace the owner of those writes. Make that choice explicit before implementing the handlers.
+**Reasoning and example:** An approval saves locally, but posting in another system is unavailable. Keep a pending status, queue the posting after a successful save and use a stable reference to avoid creating a second document on retry.
 
-If posting happens in another system, it has a separate transaction. A managed approval object with a pending-posting state and reliable asynchronous processing may fit better than a synchronous action that promises everything commits together. Test what happens when approval saves but posting is unavailable, and how a retry avoids creating a second document. Complexity alone is not a reason to choose unmanaged RAP.
+For a local API, check locks, permissions, numbering, buffering, update tasks and internal commits. Trace both a successful and a rejected approval. Additional save supplements managed persistence. Unmanaged save replaces it for the affected entity.
 
-**Avoid this mistake:** Choosing unmanaged merely because the application is complex, or assuming managed with unmanaged save removes RAP transaction rules.
+**Avoid this mistake:** Even unmanaged save must respect RAP transaction rules. An internal API commit can disqualify an otherwise suitable adapter.
 
 **Interviewer follow-ups:**
 
@@ -243,13 +243,13 @@ Trace the same request through three implementation choices and name the owner o
 
 **Level:** Senior
 
-**Short answer:** Move predictable business checks to the supported early save checks, after needed calculations and before late saving. Late save normally writes data that has already passed those checks. An error message is not a general rollback mechanism there. SAP does document special failure-capable saver options for some BAPI integrations. Verify that exact option and release instead of assuming all late failures work alike.
+**Short answer:** Complete final derivations in FINALIZE and reject predictable business errors in early save checks. Use managed validations or unmanaged CHECK_BEFORE_SAVE. SAVE normally persists consistent data. A failure-capable saver is a documented exception for specific integrations, including some BAPI scenarios.
 
-**Reasoning and example:** An approval amount exceeds the permitted limit. Detect that before database writes and return a message linked to the failing instance. The user can then correct the amount. Waiting until SAVE just because the final values are convenient there puts an ordinary business check at the wrong stage.
+**Reasoning and example:** An approval amount exceeds the limit. Return the instance in FAILED and explain the error in REPORTED during the consistency check. The user can correct the amount before any late numbering or writes.
 
-A database outage is a different technical failure and needs its supported recovery behavior. If a BAPI integration genuinely needs a documented failure-capable saver, inspect its generated signature and target-release guidance. That exception is not a reason to postpone checks that can run earlier, and it does not allow independently committed side effects. Avoid both absolutes: routine errors cannot all be returned from SAVE, but supported special cases do exist.
+For a technical failure, follow the runtime recovery contract. If a BAPI requires CL_ABAP_BEHAVIOR_SAVER_FAILED, verify its generated signature and support on the target release. It cannot undo independently committed effects.
 
-**Avoid this mistake:** Saying either 'all errors can be returned from SAVE' or 'no supported late-save failure mechanism exists anywhere'.
+**Avoid this mistake:** An error message in an ordinary SAVE implementation is no general rollback mechanism.
 
 **Interviewer follow-ups:**
 
@@ -312,13 +312,13 @@ Read each card as a separate design question; this is not an execution sequence.
 
 **Level:** Senior
 
-**Short answer:** Compatible local RAP objects can take part in the same RAP-controlled SAP transaction. A normal HTTP payment call cannot join that database transaction. If payment succeeds and local saving fails, local rollback will not undo payment. Model pending work and reliable delivery, or an explicit compensating process. Define timeout, retry, and reconciliation behavior instead of promising one atomic action.
+**Short answer:** Compatible local objects can share one RAP transaction. A remote HTTP payment has an independent outcome. Save a pending payment request with a stable reference and reconcile uncertain results. If payment has already succeeded, a local rollback cannot reverse it.
 
-**Reasoning and example:** Update the two local objects through supported behavior interfaces and check the permitted cross-object operations for the phase. Do not commit each object separately. Their shared local transaction can coordinate those compatible changes, but a remote payment has its own outcome and owner.
+**Reasoning and example:** The payment request times out. The bank may still have charged the customer. Check status by the original reference or reconcile before retrying. Reuse an idempotency key if the payment API supports one.
 
-Store a stable business reference for the payment request. If the remote response times out, payment may still have completed; treat the result as unknown until a status check or reconciliation establishes it. A blind retry can charge twice. Show users an honest pending or recovery status, and test failures before and after both local save and remote response so every saved state has a recovery path.
+Use permitted operations for both local objects and let RAP commit them together. Define reliable delivery, recovery states and any compensating transaction. Test failures on both sides of the local commit and the remote response.
 
-**Avoid this mistake:** Assuming that calling HTTP inside an action enrolls the remote system in the SAP database transaction.
+**Avoid this mistake:** A timeout means the result is unknown. A blind retry can charge the customer twice.
 
 **Interviewer follow-ups:**
 
@@ -331,7 +331,7 @@ Store a stable business reference for the payment request. If the remote respons
 - Models uncertain remote outcomes
 - Designs idempotency and reconciliation
 
-**Verification evidence:** Fault-inject before and after each local save and remote response boundary; verify that every persisted state has a documented recovery path.
+**Verification evidence:** Simulate failures around local save and remote replies. Show how to recover from each saved state.
 
 **Read and verify this answer:**
 
@@ -367,13 +367,15 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** Keep preliminary identities until the supported save process assigns final document keys. Map %pre to the final %key during number adjustment. SAP documents a BAPI pattern that calls creation in ADJUST_NUMBERS with a suitable failure-capable saver. Check its availability, API release status, and error rules on the target system. Do not present an earlier identifier as a committed document number.
+**Short answer:** If the API assigns the real entity key, use late numbering. In the supported BAPI pattern the create call runs in ADJUST_NUMBERS and maps %pre to %key. Verify the API, failure-capable saver and target release. Publish the final number only after successful save.
 
-**Reasoning and example:** Create several documents concurrently and include a rejected API call. Verify that items and returned mappings still identify the right final documents. Do not publish a number in an email or external event before the business change is durably saved. Late numbering alone also does not guarantee a gap-free sequence; number-range and posting-API behavior still matter.
+**Reasoning and example:** Two requests receive preliminary identifiers. The posting API assigns numbers 4711 and 4712. Verify each item's parent by mapping, even if responses arrive in a different order. An external EML consumer can retrieve final keys with CONVERT KEY OF inside COMMIT ENTITIES BEGIN and END.
 
-In the documented failure-capable late-save scenario, a late-save failure makes COMMIT ENTITIES return sy-subrc 8. An external EML consumer must issue ROLLBACK ENTITIES before continuing. Verify support for that exact pattern. This rule does not allow commit or rollback statements inside a behavior implementation, and ordinary ADJUST_NUMBERS must not be assumed to offer the special failure response.
+A reported late failure can return sy-subrc 8. The external transaction owner must issue ROLLBACK ENTITIES before continuing. A handler or saver never commits or rolls back on its own. Check availability of CL_ABAP_BEHAVIOR_SAVER_FAILED for the specific integration.
 
-**Avoid this mistake:** Do not use SELECT MAX plus one, lose the preliminary-to-final key mapping, or assume ordinary ADJUST_NUMBERS supports recoverable failures without the documented special saver.
+Number-range buffering and posting failures can affect gaps. A SELECT MAX plus one approach is unsafe with parallel requests.
+
+**Avoid this mistake:** Ordinary ADJUST_NUMBERS does not offer a general recovery mechanism. Late numbering alone cannot guarantee gap-free numbers.
 
 **Interviewer follow-ups:**
 
@@ -391,6 +393,7 @@ In the documented failure-capable late-save scenario, a late-save failure makes 
 **Read and verify this answer:**
 
 - [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP ABAP keyword documentation on key conversion](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html) - Check the COMMIT ENTITIES scope required for CONVERT KEY OF.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -422,13 +425,13 @@ Compare when the identity becomes final and when persistence is confirmed.
 
 **Level:** Senior
 
-**Short answer:** Use a supported precheck to reject a disallowed incoming company-code change before it enters the buffer. Use the appropriate validation to reject inconsistent final dates. Keep the complete RAP authorization design as well; neither mechanism replaces it. For partial updates, combine supplied fields with the existing values needed for the check. Do not assume the request contains every field.
+**Short answer:** Keep RAP authorization for the operation and existing instance. Check a proposed CompanyCode in a precheck before the update enters the buffer. A validation checks the final date range. For partial updates, combine supplied fields with current transaction state.
 
-**Reasoning and example:** A user may be allowed to edit a request in company 1000 but not move it to company 2000. Check the proposed target context at the allowed operation boundary, including any permissions needed for the original context. The precheck must not accidentally accept an unauthorized change because it only examines the old company.
+**Reasoning and example:** Editing a request in 1000 is allowed, but moving it to 2000 is forbidden. Reject the move in the precheck. In a separate allowed update that supplies only the end date, compare it with the current start date.
 
-Separately, check the resulting date range. If only the end date is supplied, read the current start date needed for comparison. Test through both EML and the service so the rule is not just a UI convenience. For unmanaged active instances, implement consistency in the suitable handler or save checks; declared draft validations do not automatically protect active database writes.
+Test both EML and the service. In unmanaged RAP, protect active instances with the appropriate operation and saver checks. BDEF validations on drafts alone cannot protect an active write.
 
-**Avoid this mistake:** Treating prechecks as a global security bypass or believing a UI mandatory marker enforces all backend invariants.
+**Avoid this mistake:** A precheck only handles the proposed change. Validate the final state independently.
 
 **Interviewer follow-ups:**
 
@@ -441,7 +444,7 @@ Separately, check the resulting date range. If only the end date is supplied, re
 - Keeps authorization explicit
 - Accounts for partial updates and unmanaged restrictions
 
-**Verification evidence:** Verify that a denied target context is rejected by the precheck before entering the transactional buffer. Separately verify that inconsistent dates are rejected by validation and cannot be persisted; test correction and successful retry through EML and the service.
+**Verification evidence:** Check that the precheck rejects a forbidden destination before buffering. Test that invalid dates cannot be saved. Correct them and retry through EML and the service.
 
 **Read and verify this answer:**
 
@@ -490,13 +493,13 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Level:** Senior
 
-**Short answer:** No. strict(2) adds modeling and implementation checks; it does not release the object as an API. Review base and projection behavior together, including locks, permissions, ETags, and composition relationships. Check derived-type changes and eligible dependencies. A released API also needs a stable supported interface and lifecycle plan. Syntax success alone proves neither compatibility nor secure operation.
+**Short answer:** No. The strict(2) mode adds modeling and implementation checks. API release requires a suitable contract, permitted dependencies and a compatibility policy. Review base and projection behavior together, including composition, locks, permissions, ETags and changes in generated EML types.
 
-**Reasoning and example:** Capture the existing service metadata and representative EML and OData calls before enabling strict mode. Previously implicit behavior may need to be declared explicitly, and changes can affect what existing callers may do. Activate and test the whole dependent model on the target release, not just the base behavior definition.
+**Reasoning and example:** Record existing $metadata and representative EML and OData calls. Enabling strict mode may require explicit declarations for previously implicit behavior. Activate the full model on the target release and run those same calls again.
 
-Decide what the future released interface promises and which implementation details remain private. Check consumption and extension permissions separately, and define how incompatible changes will be handled. Documentation for a newer product version may describe features unavailable on this target. Run appropriate ATC checks and real consumer regressions, but do not treat strict mode as a Clean Core grade or an automatic API-release switch.
+Decide which fields and operations form the stable public interface. Check use and extension contracts separately and define how breaking changes will be handled. Run the relevant ATC checks.
 
-**Avoid this mistake:** Treating strict(2) as a clean-core grade or API-release switch, or enabling it only on one layer and ignoring resulting contract changes.
+**Avoid this mistake:** strict(2) alone establishes neither an API release nor a Clean Core level.
 
 **Interviewer follow-ups:**
 
@@ -509,7 +512,7 @@ Decide what the future released interface promises and which implementation deta
 - Reviews all affected layers
 - Plans compatibility and consumer regression evidence
 
-**Verification evidence:** Record before/after metadata, activate the full dependency set, run ATC and execute representative old consumer calls on the target release.
+**Verification evidence:** Compare the metadata, activate all dependencies, run ATC and test requests from existing consumers on the target release.
 
 **Read and verify this answer:**
 
@@ -545,13 +548,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** Trace the entity that the service actually reads and its access rules. DCL on the base view does not automatically protect every higher view or navigation path. Define the required restrictions, using supported inheritance and mappings where appropriate. Test both allowed and denied data. A UI filter or #CHECK annotation alone cannot create the missing security rule.
+**Short answer:** Find the entity the service actually reads. A base CDS access rule does not automatically protect the views above it. Define DCL for the exposed entity or explicitly inherit suitable conditions and map the fields. Test navigation and direct access with restricted users.
 
-**Reasoning and example:** Create similar orders in sales organizations A and B, then use an identity allowed only for A. Compare direct base reads, the exposed projection, and association navigation. This reveals where the intended restriction stops being applied, rather than assuming the layer with DCL secures all later layers.
+**Reasoning and example:** A user may see orders only in sales organization A. Create comparable orders in A and B. Compare the base read, the exposed projection and association navigation to find where B becomes visible.
 
-Include counts, value helps, and alternative service paths. A hidden organization's key or count can still disclose information even when its rows are absent from the main list. Preserve legitimate access and any deliberate documented exceptions while fixing the rule. Keep RAP update and action permissions separate: proving which rows a user can read does not prove which operations that user may perform.
+Test counts, value helps and alternative services. A hidden key or count can still disclose information. Retest permitted access and check RAP update and action authorization separately.
 
-**Avoid this mistake:** Do not add #CHECK and assume it creates a missing rule.
+**Avoid this mistake:** A UI filter or @AccessControl.authorizationCheck: #CHECK alone cannot create a missing DCL rule.
 
 **Interviewer follow-ups:**
 
@@ -587,13 +590,13 @@ Review security where consumers enter the model, rather than assuming that lower
 
 **Level:** Senior
 
-**Short answer:** Permission to update an order in A does not automatically allow moving it into B. Check both the current object and the proposed target values at the appropriate operation boundary. Supported prechecks can help reject disallowed input before it enters the buffer. Cover creates, updates, and derived changes. Keep the complete authorization and business validation design, not just the existing-instance check.
+**Short answer:** No. Instance authorization checks the order's existing state in A. Check the proposed organization B separately in a supported precheck before the change enters the buffer. Also cover creation and changes produced by internal logic.
 
-**Reasoning and example:** An approver can edit an order in organization A, so the check against its current state succeeds. The update payload changes Organization to B, which the user is not allowed to choose. Without a target-value check, permission for A becomes an unintended route into B.
+**Reasoning and example:** An approver may correct the delivery date in A. The same user submits Organization = B. The first edit is allowed, but the second must be rejected if the user lacks permission for B.
 
-Test A-to-A changes, denied A-to-B changes, initial values, and several inputs in one request. If a determination derives the organization, that result must also remain within the intended rules. Internal local-mode updates should sit behind a properly checked public operation, not provide an indirect way to submit forbidden values. Creation needs its own checks because there is no existing instance whose authorization settles the question.
+Test missing and initial values, mixed requests and a determination that derives the organization. Preserve authorization on the public operation even if it uses IN LOCAL MODE internally. Creation needs its own checks because there is no existing order.
 
-**Avoid this mistake:** Do not equate authorization for the current object with authorization for any future object state.
+**Avoid this mistake:** An existing-instance check cannot decide whether every proposed change is permitted.
 
 **Interviewer follow-ups:**
 
@@ -642,13 +645,13 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Level:** Senior
 
-**Short answer:** No. The count must describe the same authorized, filtered result as the returned rows, before paging. A custom provider cannot assume remote or manually assembled data is protected automatically by database access control. Apply the same restrictions to data, count, and supported aggregates. If an operation cannot be answered securely and correctly, reject it clearly instead of returning misleading information.
+**Short answer:** No. Use the same access rules and filters for rows, counts and supported aggregates. Count the permitted matches before paging, including for count-only requests. A custom provider must enforce these restrictions for remote and manually assembled data too.
 
-**Reasoning and example:** A user can see five permitted orders, but the service returns a total count of 900 including hidden orders. The list has filtered the rows, yet the count still reveals information. Use one consistent definition of the permitted result before calculating its count or selecting a page. Do not simply fetch everything remotely and hide only the displayed rows.
+**Reasoning and example:** Only five of 900 orders are visible to the user. Returning five rows with a total of 900 reveals the existence of hidden orders. The filtered total must be five, even when the page contains just two.
 
-Test a user with no access, a count-only request, filters, ordering, and any navigation or aggregation the service supports. A count-only request must still apply permissions even when no rows are requested. If the remote source cannot support the required secure selection, choose a suitable safe implementation or explicitly reject the unsupported request.
+Test a user with no access and repeat with navigation, aggregation and count-only requests. If the provider cannot enforce the required restriction, reject the unsupported request explicitly.
 
-**Avoid this mistake:** Filtering only the displayed page leaves count, aggregates and existence checks exposed.
+**Avoid this mistake:** Filtering the displayed page alone can leave totals and existence checks exposed.
 
 **Interviewer follow-ups:**
 
@@ -697,13 +700,13 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Level:** Senior
 
-**Short answer:** Do not turn a filter-conversion failure into an unrestricted read. Preserve the original AND/OR grouping using a supported expression representation or another safe translation. If the provider cannot support the filter, reject it clearly. Keep mandatory authorization restrictions separate from user filters so neither disappears on an error. Handle dynamic field names and values through supported safe APIs.
+**Short answer:** Preserve the complete filter, including AND and OR grouping, using a supported representation. If a faithful translation is impossible, reject the request explicitly. Enforce mandatory access rules independently of user filters, including when parsing fails.
 
-**Reasoning and example:** The filter means either region A with amount above 100, or region B with Urgent true. Converting that into separate region and amount ranges can change which records match. A request that should return selected urgent B records may instead return too much or hide legitimate matches.
+**Reasoning and example:** The user wants (region A and amount above 100) or (region B and urgent). Separate lists of regions and amounts lose the relationship. An urgent B order for 50 must still match, while a nonurgent B order for 200 must not.
 
-Create test rows that distinguish the original grouped expression from the simplified one. Include an unsupported function and verify that its failure returns the documented error rather than all records. Authorization restrictions must remain in force regardless of filter parsing. If the backend cannot express the requested condition faithfully, an explicit unsupported-request response is safer and more useful than a successful-looking incorrect dataset.
+If get_as_ranges cannot represent the expression, check the supported filter tree or a safe target-specific translation. Validate field names and values. Test unsupported functions and confirm no error path broadens the result.
 
-**Avoid this mistake:** A swallowed filter exception must not become an unrestricted selection.
+**Avoid this mistake:** Never replace a failed filter conversion with an unrestricted read.
 
 **Interviewer follow-ups:**
 
@@ -752,13 +755,13 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Level:** Senior
 
-**Short answer:** Check whether the test actually evaluates access control. CDS doubles used to test joins may isolate or disable DCL, so a passing query test is not automatically a security test. Use supported access-control test setup with meaningful permission data where available. Add real service tests with restricted identities. Keep query correctness and deployed authorization evidence separate.
+**Short answer:** Check whether the test environment activates DCL and supplies meaningful authorization data. A test double can isolate a join from access control. Add positive and negative permission cases, then test the deployed service with restricted identities.
 
-**Reasoning and example:** A unit test proves that a join returns three expected rows from fixture data. That is useful, but it says nothing about whether a user should see all three. Add cases for no access and two different organizational scopes, and inspect the test configuration to confirm that DCL is enabled and exercised.
+**Reasoning and example:** A join test expects three orders. One belongs to A and two to B. Repeat with access only to A, only to B and to neither. Expect one, two and zero rows respectively.
 
-Finally call the real service with restricted users. That checks the consumed entity, binding, and identity propagation that the isolated test may not cover. Capture positive cases too, so a fix does not simply block everyone. A green double-based test and a passing restricted-user service test prove different things; neither result should be inferred from the other.
+Inspect which entity the service reads and which identity the binding passes on. Confirm that legitimate access still works. Record the isolated query test and the deployed service result separately.
 
-**Avoid this mistake:** A green database-double test does not prove deployed authorization.
+**Avoid this mistake:** Correct joins do not establish that deployed authorization works.
 
 **Interviewer follow-ups:**
 
@@ -771,7 +774,7 @@ Finally call the real service with restricted users. That checks the consumed en
 - Adds denied and scoped authorization cases
 - Separates unit and deployed evidence
 
-**Verification evidence:** Show test configuration plus restricted-user service results; do not infer one from the other.
+**Verification evidence:** Show the test configuration and the service results for a restricted user. Confirm each independently.
 
 **Read and verify this answer:**
 
@@ -807,13 +810,13 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** I run the real Submit action and keep the business rules I want to test. I replace only outside dependencies, such as another service or business object, with suitable test doubles. Then I call the action, often through EML, and check its results, errors and saved state. Mocking Submit itself would not test Submit.
+**Short answer:** Call the actual Submit implementation through EML. Replace only outside dependencies such as a separate credit service. Assert the resulting status, rejected instances and messages. Verify persistence in a separate save test with isolated storage.
 
-**Reasoning and example:** A purchase request may be submitted only when every item has an account assignment. I create one valid request and another with an assignment missing. Both tests execute the real Submit implementation. I check that the valid request reaches the intended state and that the invalid one is rejected with the correct message.
+**Reasoning and example:** A request needs an account assignment on every item. Submit one valid request and one with an assignment missing. Check the first status and verify that the second request fails with a message on the right item.
 
-If a different business object supplies a spending limit, I can replace that dependency with a supported double and choose its returned limit. That keeps this test focused on Submit. I also verify the saved outcome through the test framework's supported save boundary. A predefined successful response from a fake Submit would prove none of these rules.
+A test double can provide a fixed spending limit while the actual business rule still runs. Verify that every persistence path is isolated before testing a commit. Read the saved active instance by its final key.
 
-**Avoid this mistake:** Do not label a test of a mocked Submit response as a test of Submit.
+**Avoid this mistake:** A canned Submit response can test the caller but cannot exercise the Submit rule itself.
 
 **Interviewer follow-ups:**
 
@@ -862,13 +865,13 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** I use two independent clients that read the same version before either saves. The first update should succeed; the second should be rejected when it sends the old ETag. I check that the first user's data remains intact. Draft locks and the draft total ETag need separate tests because they protect different parts of the editing flow.
+**Short answer:** Have two independent clients read the same ETag. Let the first save a change. The second sends its original If-Match token and should receive a stale-version rejection. Read the final value to prove the first update survived.
 
-**Reasoning and example:** Alice and Ben both read one entity instance and keep its ETag. Alice changes it and saves. Ben then updates that same instance with his old token. The expected result is a stale-version rejection, not an overwrite. If Ben rereads first, he gets the new token and the test no longer exercises a stale writer.
+**Reasoning and example:** Both clients read V1. Alice saves quantity 3, producing V2. Ben tries to save quantity 4 with V1. Expect rejection and a stored quantity of 3. If Ben refreshes first, the test loses the stale token.
 
-For draft, I separately test editing while an exclusive lock is valid and resuming after it expires. A child-only change to active data should be considered by the configured draft total ETag check. That is different from the entity-level If-Match test. Two updates inside one shared transaction do not reproduce two users with independent versions.
+Test draft locking separately. Let the exclusive lock expire, change only an active child and resume the draft to check the total ETag.
 
-**Avoid this mistake:** Two updates in one shared transaction are not a realistic two-user concurrency test.
+**Avoid this mistake:** Two updates in one shared transaction cannot reproduce two independent readers holding the same old version.
 
 **Interviewer follow-ups:**
 
@@ -917,13 +920,13 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Senior
 
-**Short answer:** A timeout leaves the result unknown until I check it. I use the request's stable reference to find the remote approval before submitting again. If it exists, recovery should reuse that result. If it cannot be determined, the case needs a visible status and an owner. Local rollback cannot erase an approval already committed remotely.
+**Short answer:** Treat the timeout as an unknown outcome. Look up the original request by its stable reference. Reuse an existing approval if found. If its status is unavailable, keep a visible recovery case with a named owner and avoid a blind retry.
 
-**Reasoning and example:** The remote workflow creates approval 9001, but its response never reaches the RAP caller. A new creation request could start approval 9002 for the same submission. I query by the original reference or use the service's documented idempotency rule so a retry returns or reuses the first result. The local app records the resolved workflow link.
+**Reasoning and example:** The workflow created approval 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.
 
-If the remote outcome cannot be queried, I keep a durable recovery record and use the agreed operator or compensation procedure. I also test a late duplicate callback and a callback for a request version that has since changed. A delayed response must not approve stale local data or repeat an already completed decision.
+Record the resolved link locally. Handle duplicate callbacks and replies for an older version. If lookup is impossible, use the agreed operator or compensation procedure.
 
-**Avoid this mistake:** A timeout is not evidence that the other system performed no work.
+**Avoid this mistake:** A local rollback cannot reverse an approval already committed in another system.
 
 **Interviewer follow-ups:**
 
@@ -933,7 +936,7 @@ If the remote outcome cannot be queried, I keep a durable recovery record and us
 **Strong answer criteria:**
 
 - Distinguishes unknown from failed
-- Finds the original result before unsafe retry
+- Finds the original result before retrying
 - Handles duplicate and outdated callbacks
 
 **Verification evidence:** Simulate a lost response. Verify one intended business effect and a visible status from which recovery is possible.
@@ -985,18 +988,18 @@ The local application durably records intent before separately owned delivery. T
 
 **Level:** Senior
 
-**Short answer:** ATC is one check, not proof that the feature works. I also test the business rules, failures, permissions and integrations affected by the change. Changes involving saves or concurrency need matching rollback and conflict tests. I record the version and environment for each result, and clearly mark anything not run rather than count it as passed.
+**Short answer:** Use the change to decide what to test. Include affected business rules, permissions and existing callers. For changes to saving or concurrency, test rejection, rollback and conflicts. Record each result against its revision and environment, with owners for pending checks.
 
-**Reasoning and example:** A release changes an action parameter and publishes a new approval event. I test existing callers against the new action, verify the event after a successful save and check duplicate delivery. I also test a user who must not submit. These checks address the risks of this change; they are more useful than repeating an unrelated checklist.
+**Reasoning and example:** An approval action gains a parameter and emits an event. Call it from an unchanged client and from a user without permission. Verify event delivery after a successful save, absence after rollback and safe handling of duplicate deliveries.
 
-For a label-only adjustment, the required evidence would be much smaller. For this release, I also verify relevant performance, dependency compatibility and target configuration. ATC can find issues covered by its configured checks, but it cannot prove every business rule or external connection. The release record should show executed results, pending checks and their owners.
+ATC checks source against a configured set of rules. Add runtime tests for performance, integration or target configuration when the change affects them.
 
-**Avoid this mistake:** Choose tests for the failure risks this change creates; a generic checklist alone is not enough.
+**Avoid this mistake:** An ATC pass cannot show how an older client reacts to a changed action.
 
 **Interviewer follow-ups:**
 
 - Which new failure mode did this change introduce?
-- Which result is pending rather than passed?
+- Which checks have yet to run?
 
 **Strong answer criteria:**
 
@@ -1041,13 +1044,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 **Level:** Senior
 
-**Short answer:** Check the whole extension, including wrappers and the SAP objects they call. RAP and Fiori do not decide the Clean Core level. A depends on released contracts; B uses classified classic options; C uses internals; D uses non-recommended dependencies or techniques. Record the actual classification for each path on the target system. Do not call a mixed solution entirely Level A.
+**Short answer:** Trace the extension from the RAP service through wrappers to SAP dependencies. Check the target edition, release and language version. Level A relies on released APIs, B permits designated classic options, C uses internal objects and D involves explicitly discouraged dependencies or techniques.
 
-**Reasoning and example:** A RAP handler calls a custom wrapper, which then calls an internal SAP class. Looking only at the handler's released custom interface misses the underlying dependency. Assess the consumer and wrapper separately where appropriate, but include both in the delivered solution's dependency record. A customer namespace does not erase the risk.
+**Reasoning and example:** A RAP handler calls a released customer wrapper. The wrapper calls an internal SAP class. Its public contract can protect callers, but the solution still contains an internal dependency.
 
-Link each finding to the business capability it affects and the person responsible for maintaining it. Confirm the applicable API state, classification, and ATC result for the same source version. A passing UI test shows that a tested interaction worked, not that every call underneath uses Level A interfaces. State clearly what is included in any classification claim.
+Assess the caller and the wrapper separately. Record the scope of each claim, API states, classifications, business impact, owners and ATC results for the same revision.
 
-**Avoid this mistake:** RAP, BTP deployment, a customer namespace, or a green UI test is not proof that every underlying dependency is Level A.
+**Avoid this mistake:** Choosing RAP for the backend or Fiori for the frontend cannot establish the level of every dependency.
 
 **Interviewer follow-ups:**
 
@@ -1096,13 +1099,13 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Level:** Senior
 
-**Short answer:** These are two different naming systems. C0 means Extend, C1 means Use System-Internally, and C2 means Use as Remote API. They are release-contract purposes, not Clean Core levels A to D. Check the object's visibility for the intended caller too. A C1 release does not by itself authorize remote exposure or classify the dependency as Level C.
+**Short answer:** C1 covers use within the system. C0 covers extension and C2 covers remote API use. These are release contracts. Check visibility for the intended caller. C1 alone grants neither a remote contract nor a Clean Core Level C classification.
 
-**Reasoning and example:** A locally released class may be suitable for an on-stack application without being a remote API. If you build a custom remote service over it, you become the provider of a new interface. You must define authentication, business permissions, errors, transaction behavior, and how callers can rely on future versions.
+**Reasoning and example:** A local application uses a C1 class. If you expose a supported custom service that calls the class, you own the new remote interface. The original class keeps its local contract.
 
-The local API has not magically changed to C2, and your service does not inherit guarantees that its provider never made. Inspect API-state properties and documentation for the exact supported use. Keep the separate questions clear: what release purpose is allowed, who may consume it, and what Clean Core classification applies to the implementation's actual dependencies?
+In ADT, check API State for Extend (C0), Use System-Internally (C1) or Use as Remote API (C2) as applicable. Define authentication, authorizations, errors, transaction behavior and compatibility for your service.
 
-**Avoid this mistake:** C0/C1/C2 and Clean Core A/B/C/D are different classifications; release for one purpose does not release every possible usage.
+**Avoid this mistake:** The C in a release contract carries no Clean Core level information.
 
 **Interviewer follow-ups:**
 
@@ -1138,13 +1141,13 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Level:** Senior
 
-**Short answer:** Make the exception specific: business need, exact finding, source scope, target edition, alternatives, risk owner, and supporting tests. Give it an expiry or review trigger and a realistic fix plan. An ATC exemption changes how a finding is handled. It does not make forbidden code legal or turn the dependency into Level A. The release decision must accept the remaining risk explicitly.
+**Short answer:** Tie the exemption to the exact ATC finding, affected code and target release. Document the business need, alternatives, tests, risk owner and approval. Set a review date or trigger and a concrete fix plan. The API classification and language restrictions still apply.
 
-**Reasoning and example:** An approved exception covers one read-only adapter. A later change adds a write through another internal call. That new risk must not silently inherit the old approval. Tie the exception to the relevant objects and finding category, rerun checks after changes, and revisit it when the provider or target release changes.
+**Reasoning and example:** Approval covered one read-only adapter. A later change adds a write through a second internal call. That change needs a separate risk assessment even if it is in the same class.
 
-Keep security and transaction defects visible as separate decisions; they are not automatically accepted by a Clean Core waiver. State which tests reduce the risk and who will replace the dependency. An indefinite blanket exemption makes future changes hard to assess. A bounded exception lets the team deliver a justified need while preserving a clear limit on what was actually accepted.
+Rerun the relevant checks when the code, provider or release changes. Keep security and transaction defects visible. An exception for an internal dependency cannot settle those risks.
 
-**Avoid this mistake:** An approved exemption is not a reclassification to Level A and must not become a general permission to bypass ABAP Cloud restrictions.
+**Avoid this mistake:** An ATC exemption cannot enable an API forbidden by the ABAP language version.
 
 **Interviewer follow-ups:**
 
@@ -1180,13 +1183,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Senior
 
-**Short answer:** Check what the scan did not cover: indirect calls, dynamic selection, configured implementations, remote interfaces, and data assumptions. Verify its package scope, check version, and classification data too. Connect static findings with a dependency map and process tests. Clean direct references are useful evidence, but they do not prove that every runtime path will survive an upgrade.
+**Short answer:** Check scan scope, tool version and classification data. Map indirect calls, dynamic targets, implementations selected by configuration and remote services. Rehearse key processes in the upgraded system with realistic data. Verify assumptions about results as well as API availability.
 
-**Reasoning and example:** A custom facade chooses an internal implementation from configuration, so scanning only its direct references misses the actual dependency. A remote service can also change independently of the ABAP transport. Include these paths in the map and assign owners who can explain and test them.
+**Reasoning and example:** A facade reads an implementation class from configuration. Scanning the facade's direct references misses the selected class. Check the actual configuration and trace a representative call.
 
-Another upgrade failure may come from data behavior: a query expected one text row, but changed data now gives several and doubles a total. No forbidden direct call is needed for that defect. Rehearse representative configured processes on the target upgrade and document what the checks and tests covered. A green result is meaningful only within that stated scope; it is not proof that all hidden assumptions are safe.
+Even with unchanged APIs, a join expecting one text row may now match two and double a total. Test affected reports, independently deployed services and all relevant configurations. Record which paths the tests covered.
 
-**Avoid this mistake:** A green direct-reference check is not proof that the whole solution has no unsupported or semantically fragile dependencies.
+**Avoid this mistake:** A direct-reference scan can miss both a dynamic call and a change in data cardinality.
 
 **Interviewer follow-ups:**
 
@@ -1199,7 +1202,7 @@ Another upgrade failure may come from data behavior: a query expected one text r
 - Checks whether the scan covered the needed objects
 - Tests complete business processes
 
-**Verification evidence:** An expanded dependency graph, documented scan scope and tool versions, and upgrade regression evidence covering configured runtime paths.
+**Verification evidence:** Show the dependency map, scan scope and tool versions alongside regression results for the upgraded system.
 
 **Read and verify this answer:**
 
@@ -1209,13 +1212,13 @@ Another upgrade failure may come from data behavior: a query expected one text r
 
 **Level:** Senior
 
-**Short answer:** Explain that the A-D priority mapping belongs to particular Clean Core checks. Ask which variant, checks, classification data, object scope, and target release produced the results. Other ATC priorities can describe security or performance issues instead. Define what the release gate proves, which exemptions remain, and which runtime tests are still needed. Save enough run information to repeat the assessment.
+**Short answer:** Check the ATC variant, individual checks, classification data, object scope and target release. Only specific Clean Core checks map priorities to levels. Review exemptions, transport rules and runtime tests separately. Keep the settings and source revision so the assessment can be repeated.
 
-**Reasoning and example:** One project has fewer findings because its variant omitted an enhancement check or used different classification data. Comparing the raw count with another project can therefore reward missing checks rather than safer code. Store the configuration, source version, scope, and exemptions so the comparison is like for like.
+**Reasoning and example:** In the standard Clean Core Usage of APIs check, A produces no usage finding, B maps to priority 3, C to 2 and D to 1. A priority 1 security finding from another check has a different meaning.
 
-Even matching static checks do not prove that a posting transaction behaves correctly. Add the relevant runtime evidence and distinguish a resolved dependency from a finding that was merely exempted. Do not treat every priority 1 as Level D or every priority 2 as C across all ATC checks. Absence of findings also does not prove complete Level A coverage when assessment scope is incomplete.
+A project may show fewer findings because its variant omitted a check. Compare equal scopes and versions. Separate resolved dependencies from exemptions and test critical business operations in the target environment.
 
-**Avoid this mistake:** Do not interpret every priority 1 finding as Level D, every priority 2 as Level C, or absence of findings as proof of complete Level A coverage.
+**Avoid this mistake:** An empty result cannot establish Level A if the relevant check never ran.
 
 **Interviewer follow-ups:**
 
@@ -1224,7 +1227,7 @@ Even matching static checks do not prove that a posting transaction behaves corr
 
 **Strong answer criteria:**
 
-- Explains which check gives the priority mapping
+- Names the check with the priority mapping
 - Records enough information to repeat the assessment
 - Distinguishes static checks from runtime tests
 
@@ -1233,6 +1236,7 @@ Even matching static checks do not prove that a posting transaction behaves corr
 **Read and verify this answer:**
 
 - [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Learning on the Clean Core level concept](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the priority mapping in the context of the Clean Core checks and their configured variant.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -1277,13 +1281,13 @@ A concrete exception record limits one dependency, states its evidence and owner
 
 **Level:** Core
 
-**Short answer:** I choose the table by how I will read it. A standard table is useful for processing rows in sequence or by position. A sorted table keeps rows in key order and helps with key ranges. A hashed table is useful for finding one row by its complete unique key. I also consider how often rows change and how much memory the table needs.
+**Short answer:** I choose by how I read the rows. STANDARD works well for sequential or positional access. SORTED keeps rows in key order for ranges or groups. HASHED gives fast access to one row by its complete unique key.
 
-**Reasoning and example:** Imagine importing orders from a file. If I must report errors in file order, I can keep the rows in a standard table. If I repeatedly find one order by its unique ID, a hashed lookup table can avoid searching every row. If I process all orders for one customer together, a sorted key starting with customer is useful.
+**Reasoning and example:** I import orders into a standard table so I can report errors in file order. For frequent lookups by order ID, I can add a hashed key. For all orders of one customer, I use a sorted key that starts with customer ID.
 
-The important question is which lookup the program actually performs. Searching a hashed table by a different field does not receive the same benefit as using its complete hash key. I test realistic volumes and include the cost of inserting and changing rows, not only reading them.
+I measure reads and updates together. Extra keys need memory and take time to maintain as rows change.
 
-**Avoid this mistake:** A hashed primary key is unique; that does not mean every field value must be unique or that arbitrary partial-key searches are constant time.
+**Avoid this mistake:** A hash lookup needs every key field. If the key is customer and order ID, customer alone can still require a scan.
 
 **Read and verify this answer:**
 
@@ -1306,13 +1310,13 @@ A free-key linear search, an ordered lookup, and a complete hashed-key lookup fi
 
 **Level:** Advanced
 
-**Short answer:** A database LUW is one database transaction, ending with commit or rollback. An SAP LUW is the whole business change that the application treats as one unit. In classic dialog processing, it can span several database LUWs. SAP locks and the save process help keep that business change consistent. The application or framework that owns the transaction decides when to save.
+**Short answer:** A database LUW is one database transaction ending in commit or rollback. An SAP LUW groups the changes that must succeed or fail together. In classic dialog processing it can span several database LUWs.
 
-**Reasoning and example:** A user opens an order, changes several fields and then presses Save. Classic dialog steps can cause database transaction boundaries before that final business decision. The application cannot simply keep ordinary database locks open while the user thinks. It uses the appropriate SAP enqueue lock and save mechanism to protect the business operation.
+**Reasoning and example:** A user edits an order across several screens before choosing Save. Database transactions can end between screens. An SAP enqueue lock can protect the order throughout the edit while the application defers the business changes until save.
 
-This is why a helper method must not commit just because its own work is finished. The larger operation may still fail. In RAP, the framework controls the transaction and save sequence, so classic COMMIT WORK patterns cannot simply be inserted into behavior methods. I first identify who owns the complete save.
+The transaction owner decides when to commit. A helper might finish successfully while a later step still fails. In RAP the framework controls the save sequence, so behavior methods must leave the commit to it.
 
-**Avoid this mistake:** A database commit caused by a work-process boundary is not permission to split a business operation into independently committed fragments.
+**Avoid this mistake:** A later rollback cannot undo changes already committed in an earlier database LUW.
 
 **Read and verify this answer:**
 
@@ -1335,11 +1339,11 @@ Several database transactions can serve a single classic SAP business transactio
 
 **Level:** Advanced
 
-**Short answer:** The caller responsible for the complete business operation should commit. A helper must not save half the work unexpectedly. In classic update processing, COMMIT WORK AND WAIT waits for high-priority updates: sy-subrc is 0 for success and 4 for failure. Without AND WAIT, sy-subrc is 0 without confirming the asynchronous update result. Neither form waits for every external follow-up.
+**Short answer:** The owner of the business transaction decides when to commit. In classic update processing, COMMIT WORK AND WAIT waits for high-priority (V1) updates. Check sy-subrc immediately. A value of 0 means success and 4 means failure.
 
-**Reasoning and example:** Imagine a process that creates a document and then adds required accounting data. If the document helper commits immediately, a later accounting error can leave an incomplete business result. The helper should follow the agreed transaction rules and let the owner decide when the complete operation is ready to save.
+**Reasoning and example:** A helper creates a document, then another step adds required accounting data. If the helper commits and the second step fails, the document may remain incomplete. Both steps should follow the same transaction rules.
 
-AND WAIT is useful for checking the relevant classic update result, but it does not prove that an email, background job or remote system has finished. In a RAP behavior implementation, I do not add COMMIT WORK or BAPI_TRANSACTION_COMMIT. I check both RAP restrictions and any legacy API, because an internal commit hidden inside that API is also a problem.
+Without AND WAIT, sy-subrc is 0 even if a later asynchronous update fails. With AND WAIT, I still check V2 updates, jobs and remote work separately. In RAP behavior code I avoid COMMIT WORK, BAPI_TRANSACTION_COMMIT and APIs that commit internally.
 
 **Avoid this mistake:** COMMIT WORK AND WAIT is not a distributed transaction guarantee and does not authorize commits inside RAP handlers.
 
@@ -1365,13 +1369,13 @@ Several database transactions can serve a single classic SAP business transactio
 
 **Level:** Core
 
-**Short answer:** An ABAP interface describes what an implementing class provides. It can contain methods, types, constants, attributes and events, not just method names. I use a small interface when callers need one clear capability and different implementations can provide it. This also lets a test supply a controlled replacement. Specialized interfaces, such as BAdI interfaces, can have additional rules.
+**Short answer:** An ABAP interface can declare methods, types, constants, attributes and events. I use it when callers need one capability that different classes can provide. The contract should specify what happens on failure too.
 
-**Reasoning and example:** A checkout needs a price, so its price-provider interface can define how to request one and what happens when no price is available. One class reads local data; another calls an external service. The checkout uses the same operation, while the implementations keep their technical work private.
+**Reasoning and example:** A checkout asks a price provider for a quote. One class reads a local table, another calls a remote service, and a test double returns a known price. The checkout uses the same method for all three.
 
-The contract must include behavior as well as types. Returning an empty price on network failure is different from reporting that no price exists. I avoid putting unrelated operations into the interface simply because one concrete class already has them. A narrow interface makes both the caller and its test double easier to understand, and it reduces the effect of future changes.
+A missing price and a network outage need distinct outcomes. I keep the interface small enough to express that difference clearly. Specialized interfaces such as BAdI interfaces may have extra restrictions.
 
-**Avoid this mistake:** An interface is not an abstract class, and a collection of similarly named methods alone does not establish a meaningful common contract.
+**Avoid this mistake:** Two implementations can have identical signatures yet disagree about whether a missing price is an error.
 
 **Read and verify this answer:**
 
@@ -1394,13 +1398,13 @@ The service depends on a repository contract. Production and test implementation
 
 **Level:** Core
 
-**Short answer:** An abstract class cannot be created directly, but it may contain working shared code. It does not have to contain an abstract method. An abstract method leaves implementation to a subclass before that subclass can be concrete. FINAL on a class prevents subclasses. FINAL on a method prevents further redefinition of that method.
+**Short answer:** An ABSTRACT class cannot be instantiated directly, even if it has no abstract methods. An ABSTRACT method needs an implementation before a subclass can be concrete. A FINAL class blocks inheritance. A FINAL method blocks further redefinition.
 
-**Reasoning and example:** A document-processing base class could provide common logging while leaving a processing step abstract. A concrete subclass implements that step and can then be instantiated if no abstract methods remain. This is useful only when the shared process and the allowed variation are deliberate parts of the design.
+**Reasoning and example:** An abstract document processor can implement logging and leave process_document abstract. An invoice processor implements that step with REDEFINITION. Making the implementation FINAL prevents a further subclass from changing that step.
 
-For a service that should not be specialized through inheritance, FINAL makes that limit explicit. It can still implement interfaces and receive other objects as dependencies. I follow ABAP rules rather than copying assumptions from another language: redefining an inherited method preserves its interface, and ABAP does not solve this with same-name methods that have different parameter lists.
+A FINAL class can still implement interfaces and receive dependencies through its constructor. This keeps the class replaceable through an interface even when inheritance is closed.
 
-**Avoid this mistake:** Do not import another language's virtual keyword or method-overloading rules into ABAP; use ABAP's actual redefinition and signature rules.
+**Avoid this mistake:** REDEFINITION keeps the inherited signature. ABAP does not support overloading a method by changing its parameter list.
 
 **Read and verify this answer:**
 
@@ -1410,13 +1414,11 @@ For a service that should not be specialized through inheritance, FINAL makes th
 
 **Level:** Core
 
-**Short answer:** Dependency inversion means business code depends on the capability it needs, usually an interface, rather than one technical implementation. Dependency injection means someone else supplies that implementation, often through the constructor. The first is a design rule; the second is a way to connect objects. Together they make dependencies visible and easier to replace in tests.
+**Short answer:** Dependency inversion is a design principle. Business rules and technical implementations rely on a shared abstraction. Dependency injection is how an object receives a dependency from outside, often through the constructor. Either can be used without the other.
 
-**Reasoning and example:** An approval service needs to read a request. It accepts a repository interface in its constructor instead of creating a database repository inside approve. Production setup supplies the real repository; a unit test supplies a fake that returns a known request. The approval rule itself runs unchanged in both cases.
+**Reasoning and example:** An approval service accepts a repository interface in its constructor. Production code supplies a database repository. A test supplies one that returns a known request or simulates a read failure. The approval logic runs unchanged in both cases.
 
-Passing an object is not enough if the service ignores it and creates another dependency internally. Also, injecting a large concrete database class can still leave business code dependent on database details. I keep the required operations small and meaningful, and test both successful reads and failures through that interface. This reveals what the service really relies on.
-
-**Avoid this mistake:** Injecting a concrete class everywhere may aid construction while still leaving the business layer tightly coupled to infrastructure.
+**Avoid this mistake:** Passing a concrete database class into a constructor is injection. The service can still depend directly on database details.
 
 **Read and verify this answer:**
 
@@ -1439,13 +1441,13 @@ The service depends on a repository contract. Production and test implementation
 
 **Level:** Core
 
-**Short answer:** An empty FOR ALL ENTRIES driver is dangerous: the WHERE condition is ignored, so the query can read all rows in scope. I check that the driver is not empty before selecting. I also decide how duplicates should be handled. FOR ALL ENTRIES removes duplicate result rows, which can matter when selected columns do not uniquely identify records.
+**Short answer:** If the FOR ALL ENTRIES driver table is empty, the entire WHERE condition is ignored. I skip the SELECT when empty input means no results. I also check which columns I select, because identical result rows collapse into one.
 
-**Reasoning and example:** A report receives a list of customer IDs and should read their orders. If the list is empty, I normally return an empty result without running the selection. Adding another condition in the same WHERE clause is not a replacement for that guard: the empty-driver rule still applies.
+**Reasoning and example:** An order report receives no customer IDs. Even a date filter in the same WHERE cannot protect it from reading all rows in scope. I return an empty result before running the query.
 
-I can remove repeated driver keys to reduce unnecessary work, but I separately check the output. Two different orders may have the same selected customer and amount. If I omit the order identity, result duplicate elimination can collapse those rows. I test empty input, repeated IDs and distinct records with equal displayed values before deciding the query is correct.
+Two orders can have the same customer and amount. If I select only those fields, one row can disappear. I include the order ID when both orders matter. Removing repeated input IDs may save work but does not change the result's duplicate rules.
 
-**Avoid this mistake:** An empty FAE driver does not mean no rows; a separate filter in the same WHERE clause is not a safe replacement for the guard.
+**Avoid this mistake:** If you skip SELECT, clear any reused result table so old orders cannot leak into this run.
 
 **Read and verify this answer:**
 
@@ -1455,13 +1457,13 @@ I can remove repeated driver keys to reduce unnecessary work, but I separately c
 
 **Level:** Advanced
 
-**Short answer:** A LEFT OUTER JOIN keeps left-side rows even when no right-side row matches. The missing right side contains SQL NULL values. A WHERE condition demanding a right-side value can remove those rows again. I put a condition in ON when it defines which right rows may match. I use WHERE when I really want to filter the final result.
+**Short answer:** A LEFT OUTER JOIN fills unmatched right-side columns with NULL. A WHERE predicate such as right_status = 'A' then removes those rows. If the filter only defines which right-side rows qualify, I put it in ON to keep every left row.
 
-**Reasoning and example:** The report must show every order, with an English description where available. I join the description using the order key and language condition in ON. An order without English text remains in the list, with no matching description. The user can still see that the order exists.
+**Reasoning and example:** The report needs every order and its English description if available. I match on order ID and language in ON. Orders with only a German description, or no description at all, stay in the report.
 
-If I put the right-side language condition in WHERE instead, the unmatched row does not meet it and disappears. The report now hides some orders, even though the SQL still says LEFT OUTER JOIN. I test an order with English text, one with only another language and one with no text. That makes the intended behavior visible before tuning the query.
+If I filter for English in WHERE, both orders disappear. A useful test includes one order with English text, one with only another language and one without text.
 
-**Avoid this mistake:** Moving conditions between ON and WHERE is not always semantics-preserving for outer joins.
+**Avoid this mistake:** The key question is whether the WHERE condition rejects NULL. A condition such as right_id IS NULL specifically keeps unmatched rows when right_id is mandatory.
 
 **Read and verify this answer:**
 
@@ -1484,15 +1486,15 @@ Joining two order headers to three items repeats order 10's total, inflating a n
 
 **Level:** Advanced
 
-**Short answer:** Start with the slow business request and locate where its time or memory goes. Where available, ST03N/STAD help identify costly workloads or requests, SAT traces ABAP execution, and ST05 traces SQL. ST12 combines relevant traces. SQL Monitor helps prioritize SQL across a wider workload; a database plan explains one statement. Memory analysis needs its own evidence.
+**Short answer:** Where available, I use ST03N or STAD to find expensive requests, SAT for ABAP runtime and ST05 for SQL. ST12 combines traces. SQLM shows cumulative SQL costs. For memory issues I start with ST22 and compare Memory Inspector snapshots.
 
-**Reasoning and example:** A report is slow, but the longest individual SQL statement may not dominate total time. Use workload/request statistics to choose a representative case, then trace it. Compare call count, transferred rows and total time: a short statement called thousands of times may be the real problem. SQLM can collect a broader SQL profile; SWLT can combine runtime evidence and static findings where supported. Its low monitoring overhead is not zero or a guarantee for every workload: scope collection and permissions appropriately.
+**Reasoning and example:** A query taking 2 ms runs 5,000 times. Its total is about 10 seconds, more than a single 2-second query. I compare counts, total time and transferred rows, then inspect the database plan for expensive joins, sorts and intermediate results.
 
-For a memory dump, inspect ST22 and compare Memory Inspector snapshots at comparable phases. Look for growing internal tables, retained copies and objects. A database execution plan instead helps explain scans, joins, sorts and large database intermediates. Change one measured bottleneck, then verify the same result, runtime and peak memory again.
+For a memory dump, I compare snapshots at the same processing stage and look for growing tables or retained objects. Where supported, SWLT combines SQL Monitor data and static findings. I limit trace scope, duration and access.
 
-Tool access depends on the deployment. Do not promise classic transactions in every ABAP Cloud environment. Use supported ADT profiling/SQL analysis and the available monitoring apps. In SAP BTP ABAP environment, administrator SQL tracing can be started through Capture Request Statistics; detailed trace evaluation uses the Technical Monitoring Cockpit. The exact role, release and tool entry point must be checked.
+In ABAP Cloud I check available ADT profilers and monitoring apps. In SAP BTP ABAP environment an administrator can use Capture Request Statistics to start SQL tracing and Technical Monitoring Cockpit to analyze it, subject to release and role.
 
-**Avoid this mistake:** The slowest individual SQL statement may not be the largest total cost if another cheap statement is executed thousands of times.
+**Avoid this mistake:** A database plan explains execution inside the database. For memory retained by ABAP objects, inspect the ABAP session.
 
 **Read and verify this answer:**
 
@@ -1515,17 +1517,17 @@ Inspect database work, ABAP computation, transferred volume, and repeated calls 
 
 </details>
 
-## CDS-03 Association or join and how do you select cardinality?
+## CDS-03 When would you use an association or a join, and how do you choose cardinality?
 
 **Level:** Core
 
-**Short answer:** A join combines sources in the current query. An association defines a relationship that a consumer can follow, often producing a join when used. Cardinality describes how many related rows can really match the ON condition. It must match the data. Declaring a relationship to-one when several rows can match can lead to incorrect results.
+**Short answer:** A join combines rows in this query. An association defines a reusable relationship. Selecting a target field through it usually generates a join. Choose the cardinality from the matches the full ON condition allows, including missing and multiple matches.
 
-**Reasoning and example:** Order 4710 has amount 100 EUR and a status with English and German texts. Joining only on Status finds both texts, so the order appears twice and a sum can incorrectly show 200 EUR. Match Status and the requested Language. If the text source is truly unique for that pair, a to-one target cardinality may be correct. Test missing texts and unexpected duplicates too.
+**Reasoning and example:** Order 4710 is worth 100 EUR. Its status has an English text and a German text. Joining by status alone returns the order twice and can turn the total into 200 EUR.
 
-The order's own key is a separate issue. Declaring OrderUUID as a key does not remove rows duplicated by an incomplete join. Likewise, writing a to-one cardinality does not enforce uniqueness in the text source; the ON condition and actual target data must support it. Also measure performance where needed. An association is useful for modeling relationships, but is not automatically faster than writing a join.
+Include the language in the match. If each status and language has at most one text, and a translation can be missing, the target cardinality is zero or one. Check for both duplicates and missing texts.
 
-**Avoid this mistake:** Associations are not automatically faster than joins and do not enforce referential integrity.
+**Avoid this mistake:** Declaring a to-one relationship cannot make duplicate data unique. A wrong cardinality can give incorrect results.
 
 **Read and verify this answer:**
 
@@ -1548,13 +1550,13 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Level:** Core
 
-**Short answer:** No. Access control on a lower CDS view does not automatically protect every view built on it. Design the read rules for the entity that callers actually access. Supported DCL inheritance can reuse conditions with the required mappings. The #CHECK annotation alone creates no rule. RAP permissions for changing objects are a separate check.
+**Short answer:** No. CDS access control (DCL) applies to the entity the caller reads. Define rules on the exposed entity or explicitly inherit suitable conditions and map their fields. The #CHECK annotation alone does not define a rule.
 
-**Reasoning and example:** Assume the base order model restricts Lea to sales organization A, and a service exposes a higher consumption view. Test that exposed view through its actual read path. If order B1 from organization B appears alongside A1, the protected base view has not proved the service is protected. Check the customer value help separately so it does not reveal B-Customer either.
+**Reasoning and example:** Lea may read orders for sales organization A. Test the service she uses with orders A1 and B1. Only A1 should appear. Check that the customer value help also hides customers outside her permitted scope.
 
-Inspect the effective DCL on the accessed entity and any inherited conditions and field mappings. Include users with different permissions and realistic filters in the test. Then test update or approval permission separately in RAP. A correct read filter limits visible rows; it does not automatically decide whether the user may execute every action on those rows.
+Inspect the rules and inherited field mappings on the exposed entity. Repeat the test as a user with different permissions.
 
-**Avoid this mistake:** DCL on one layer does not automatically secure an arbitrary view-on-view stack.
+**Avoid this mistake:** Test permission to update or approve an order separately in RAP.
 
 **Read and verify this answer:**
 
@@ -1577,11 +1579,11 @@ Review security where consumers enter the model, rather than assuming that lower
 
 **Level:** Core
 
-**Short answer:** A CDS key tells consumers which fields identify a row. It does not force the query result to be unique. A database key enforces uniqueness in a table, but joins and grouping can change the result. RAP and OData need a stable, truly unique identity. Check the complete result, not just the key declarations.
+**Short answer:** A database primary key enforces uniqueness in a table. A CDS key tells consumers which fields identify a result row. Joins can multiply rows, so check that the declared key is truly unique and stable in the final RAP or OData result.
 
-**Reasoning and example:** Imagine flight rows identified by carrier, connection, and flight date. If a CDS entity marks only carrier and connection as keys, two flights on different dates appear to have the same identity to the client. A list may confuse them or address the wrong row even though the database has two valid records.
+**Reasoning and example:** A flight runs every day. If only the airline and route are keys, flights on Monday and Tuesday have the same identity. Include the flight date to distinguish them.
 
-Include the fields needed to identify one result row and check what joins do to that uniqueness. Joining a flight to several related rows can multiply the result again. Marking another field as key does not remove duplicates or repair the underlying query. Test with realistic repeated business values, not just sample data where every connection happens to appear once.
+Now join each flight to its bookings. A flight can have several bookings, so decide whether the result represents flights or bookings before choosing the final key.
 
 **Avoid this mistake:** Marking an element key does not remove duplicate rows.
 
@@ -1606,13 +1608,13 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Level:** Core
 
-**Short answer:** Use managed RAP when the framework can handle your object's changes and database writes. Use unmanaged RAP when your implementation must handle those jobs, often because an existing business API already owns them. Managed RAP with unmanaged save is a middle option: RAP handles changes, and your code handles persistence. In every option, RAP still controls the transaction.
+**Short answer:** Choose managed RAP for standard buffering and persistence. Use managed RAP with unmanaged save if only persistence needs custom code. Choose unmanaged RAP when you must also implement the interaction phase, including buffering. All three follow the RAP transaction rules.
 
-**Reasoning and example:** For a new travel-request app with your own tables, managed RAP usually avoids writing basic create, update, and delete handling yourself. You can focus on rules such as checking travel dates. For an existing application, a business API may already update several related tables correctly. Reusing it may justify unmanaged save or a fully unmanaged implementation.
+**Reasoning and example:** For a new travel request, managed RAP handles table updates. If an existing API must write several related tables, keep managed interaction and use unmanaged save, provided the API can participate in the RAP transaction.
 
-Before choosing, check whether that API commits by itself, uses update tasks, or requires its own locks. A commit inside local RAP processing violates its runtime rules and may be rejected. Moving the call to a separate transaction creates another problem: it can save independently, and a later local rollback cannot undo it. Choose based on the API's behavior, not the application's age.
+Check the API for internal commits, update tasks and locking. Calling it in a separate transaction means a local rollback cannot undo its independent commit.
 
-**Avoid this mistake:** Unmanaged does not permit arbitrary COMMIT WORK or database changes anywhere in a handler.
+**Avoid this mistake:** Even an unmanaged handler cannot issue COMMIT WORK or write active data during the interaction phase.
 
 **Read and verify this answer:**
 
@@ -1635,13 +1637,13 @@ Trace the same request through three implementation choices and name the owner o
 
 **Level:** Core
 
-**Short answer:** Call COMMIT ENTITIES from an external ABAP program that owns an EML transaction. Inside a RAP handler or saver, let the framework finish the transaction. Do not call COMMIT ENTITIES or COMMIT WORK there. This rule also applies to actions, validations, and determinations. The OData request framework owns the save boundary for its requests.
+**Short answer:** An external ABAP consumer that owns the transaction can call COMMIT ENTITIES. In an OData request, RAP controls the save. A handler or saver must never call COMMIT ENTITIES or COMMIT WORK, even indirectly through another method.
 
-**Reasoning and example:** A standalone ABAP program creates a request and its items with EML. It checks the modification responses, then calls COMMIT ENTITIES at the point where the complete business change should be saved. It must also check the save responses, because accepting a modification does not prove that saving succeeded.
+**Reasoning and example:** A standalone report creates a request and its items. It checks FAILED and REPORTED from MODIFY ENTITIES. If the change is complete, it calls COMMIT ENTITIES, captures sy-subrc immediately and checks the save responses too.
 
-Now put the same creation logic inside a RAP action. The action may make permitted changes, but it must not commit them itself. The framework still has other rules and changes to process. An early commit could split what should be one transaction, and violating the RAP contract can cause a runtime error. Moving the commit into a saver method does not fix that.
+Inside a RAP action, make only the permitted changes and return the operation response. The framework must still process other rules and save all participating objects together.
 
-**Avoid this mistake:** Moving the commit from validation into SAVE or CANCEL does not make it valid.
+**Avoid this mistake:** A successful MODIFY ENTITIES only confirms the interaction step. Save can still fail.
 
 **Read and verify this answer:**
 
@@ -1674,17 +1676,17 @@ During modification, the transactional view can show 120 EUR while saved data st
 
 </details>
 
-## RAP-07 How do FAILED REPORTED and MAPPED differ?
+## RAP-07 How do FAILED, REPORTED and MAPPED differ?
 
 **Level:** Core
 
-**Short answer:** FAILED says which instance or operation was rejected. REPORTED carries messages, including their severity and the field or instance they concern. MAPPED links a caller's creation identifier to the created object's identity where the operation supports it. These structures do different jobs. An error message in REPORTED alone does not necessarily make an operation fail.
+**Short answer:** FAILED identifies a rejected instance or operation. REPORTED carries messages and can point to the affected field. MAPPED links a create request to the assigned identity, which can still be preliminary with late numbering.
 
-**Reasoning and example:** A user saves two requests, and one has an invalid delivery date. A validation must identify the rejected request in FAILED and explain the problem in REPORTED. Adding a field reference lets the UI point to the date the user should fix. Reporting only an error-looking message is not a reliable way to reject the save.
+**Reasoning and example:** Two requests are being saved. One has an invalid delivery date. The validation puts its key in FAILED and a message linked to the date field in REPORTED. A single rejected request can block the whole save.
 
-For a successful create, the caller may have used a content ID before a final identity was available. MAPPED allows the caller to connect that input to the new object. Always use the response parameters actually provided by the handler contract. For example, a determination does not provide FAILED, so it is not a substitute for a rejecting validation.
+For a successful create, use MAPPED to find the new identity by %cid. Only use the parameters that the operation exposes. A determination has no FAILED parameter.
 
-**Avoid this mistake:** Error severity in REPORTED is not a substitute for FAILED; determinations do not expose FAILED.
+**Avoid this mistake:** An error message in REPORTED alone does not reject the operation.
 
 **Read and verify this answer:**
 
@@ -1716,17 +1718,17 @@ Follow the same child through an error and correction instead of treating a mess
 
 </details>
 
-## RAP-10 What do %cid %cid_ref %tky and %pid mean?
+## RAP-10 What do %cid, %cid_ref, %tky and %pid mean?
 
 **Level:** Core
 
-**Short answer:** These fields identify objects at different stages of a RAP request. %cid labels a new instance, and %cid_ref refers to that creation, for example when adding its items. %tky is the transactional key, including relevant context such as draft state. %pid is a preliminary identifier for late numbering. None of these names means they are interchangeable.
+**Short answer:** %cid labels a create request. %cid_ref points to that creation in the same request. %tky identifies the transactional instance, including draft context when relevant. %pid is a preliminary identifier used in late numbering.
 
-**Reasoning and example:** Create a header and one item in one request. The header may not yet have its final document number. Give its creation a content ID, then refer to that ID when creating the item by association. RAP can connect them without requiring the caller to guess a final key.
+**Reasoning and example:** Create a header with %cid = 'H1'. To create its items by association in the same request, set %cid_ref = 'H1'. The caller does not need to guess a future document number.
 
-Inside handlers, use the supplied transactional identity when returning results or messages. Rebuilding a key from only the document number can lose draft context. For late numbering, ADJUST_NUMBERS maps the preliminary identification in %pre to the final %key. A content ID belongs to request correlation; it is not a business number to store and show forever.
+Keep the supplied %tky in handler responses. Rebuilding it from the document number alone can lose draft context. In ADJUST_NUMBERS, the saver maps the preliminary identity in %pre to the final %key.
 
-**Avoid this mistake:** %tky means transactional key, not temporary key; %cid is not a persisted business document number.
+**Avoid this mistake:** The t in %tky means transactional. Use %cid to correlate operations within one request.
 
 **Read and verify this answer:**
 
@@ -1758,19 +1760,17 @@ Compare when the identity becomes final and when persistence is confirmed.
 
 </details>
 
-## RAP-11 Early numbering versus late numbering?
+## RAP-11 How do early and late numbering differ in RAP?
 
 **Level:** Advanced
 
-**Short answer:** Early numbering gives an instance its final key during interaction. Late numbering keeps a preliminary identity and assigns the final key late in saving. A technical UUID and a business document number can be separate fields with different rules. Late numbering can avoid consuming numbers for some rejected changes. It does not, by itself, promise a gap-free business sequence.
+**Short answer:** Early numbering assigns the final entity key during interaction. Late numbering keeps a preliminary identity until ADJUST_NUMBERS during save. A display number assigned later can be a separate field, so it need not dictate when the entity receives its key.
 
-**Reasoning and example:** A new request can receive a UUID immediately so its items have a stable technical parent. The business may want the visible approval number only when the request is accepted. That number can follow a separate supported numbering design rather than being used as the only technical identity.
+**Reasoning and example:** An order receives an OrderUUID on creation so items can refer to it. A separate OrderNumber becomes visible on approval. If OrderUUID is the entity key, the later display number alone does not require RAP late numbering.
 
-Now consider two users saving at the same time. Reading the highest number and adding one can give both users the same result. Use suitable number-range and transaction handling instead. If the business requires no gaps, also examine failed saves, cancellations, and the exact numbering guarantees. Choosing late numbering is only one part of that design, not proof that every possible gap has disappeared.
+Use a concurrency-safe number range. If numbers must have no gaps, check how the chosen mechanism handles failed saves, cancellations and buffering.
 
-Start by separating identity from the label a person sees. OrderUUID can be a stable technical key generated immediately, while OrderNumber is a later business number. Late numbering is needed when the actual entity key must be assigned late; a later display number alone does not automatically require it.
-
-**Avoid this mistake:** Late numbering alone does not guarantee a gap-free sequence, and SELECT MAX plus one is unsafe under concurrency.
+**Avoid this mistake:** Two sessions can both calculate the same MAX + 1. Late numbering alone does not guarantee a gap-free sequence.
 
 **Read and verify this answer:**
 
@@ -1807,13 +1807,13 @@ Compare when the identity becomes final and when persistence is confirmed.
 
 **Level:** Core
 
-**Short answer:** Draft saves unfinished editing work separately from active business data. It lets a user continue across HTTP requests or return after an interruption. RAP provides operations such as Edit, Resume, Activate, and Discard; Prepare can run selected checks and calculations. Activation moves valid draft changes into active processing. The request still needs its save sequence to finish.
+**Short answer:** A draft stores unfinished edits separately from active data across requests. Prepare can run selected rules. Activate transfers the changes to the active transactional buffer. The active database record changes only after a successful save.
 
-**Reasoning and example:** Maya edits order 4703 from 80 EUR to 120 EUR and closes the browser. The draft keeps her unfinished 120 EUR edit, while active business data stays at 80 EUR. When she returns, activation rejects 120 EUR because this example permits at most 100 EUR. She corrects the draft to 90 EUR; only successful activation and save make 90 EUR the active value.
+**Reasoning and example:** Maya saves a draft for 120 EUR and closes the app. The active order stays at 80 EUR. A 100 EUR limit blocks activation. Maya changes the draft to 90 EUR, activates it and saves. The active order now shows 90 EUR.
 
-When the user activates it, required checks can reject missing or invalid data. Successful activation is part of the processing that produces active data; it does not authorize a custom handler to commit on its own. Keep draft and active identities clear in reads, messages, and actions. A custom Submit action may represent a separate business step and is not automatically the same as draft activation.
+A draft-enabled object also supports operations such as Edit, Resume and Discard. Keep draft and active keys distinct in reads, messages and actions.
 
-**Avoid this mistake:** Every BO is not automatically draft-enabled, and a custom Submit action is not automatically draft activation.
+**Avoid this mistake:** A custom Submit action may start approval. It does not automatically activate a draft.
 
 **Read and verify this answer:**
 
@@ -1849,13 +1849,13 @@ The desk represents the current transactional buffer; the draft cabinet represen
 
 **Level:** Core
 
-**Short answer:** A lock stops conflicting processing while it is held. An ETag lets a write request check whether the data has changed since the client read it. They solve different problems and are often needed together. RAP declares the relevant lock and version handling in behavior. Draft scenarios also need total-ETag handling for relevant changes to active data.
+**Short answer:** A pessimistic lock prevents conflicting changes while it is held. An entity ETag detects a stale update when the client sends If-Match. The root total ETag helps detect changes to active data when a draft resumes after its exclusive lock expires.
 
-**Reasoning and example:** Ana and Ben read order 4704 at quantity 2 with ETag V1. Ana saves quantity 3, producing ETag V2. Ben tries to save quantity 4 with his older V1. The If-Match check rejects that stale update, leaving quantity 3 intact. Ben must refresh and decide whether quantity 4 is still the change he wants. The ETag did not reserve the order while he was reading it.
+**Reasoning and example:** Ana and Ben both read order 4704 at version V1. Ana saves a new quantity and the version becomes V2. Ben submits his change with If-Match V1. The service rejects the stale write, so he must reread the order.
 
-A pessimistic lock addresses conflicting processing during the period it is held. Draft editing and changes to active data require the matching draft lock and total-ETag design. Test stale updates and draft resume behavior separately. A lock is temporary coordination; an ETag is a version check, and neither is an audit log.
+Test a stale entity update separately from draft Resume. After the draft lock expires, change an active child and check that the root total ETag reflects that change.
 
-**Avoid this mistake:** Locking and logging are different concepts; an ETag is not a log and does not reserve the object.
+**Avoid this mistake:** An ETag detects a version conflict. It never reserves the record or records a change history.
 
 **Read and verify this answer:**
 
@@ -1904,17 +1904,15 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Level:** Advanced
 
-**Short answer:** Global authorization asks: may this user perform Update in general? Instance authorization asks: may this user update this particular record? Here, instance means a business-object record, not an ABAP class instance. DCL controls which rows a read returns. A precheck can reject incoming values before they enter the transactional buffer.
+**Short answer:** Global authorization checks the operation for the user. Instance authorization checks it against the existing record. A precheck can reject incoming values before they enter the buffer. CDS access control (DCL) filters reads.
 
-**Reasoning and example:** A user may change projects in Company Code 1000, but not 2000. The global check permits Update as an operation. The instance check permits project A in 1000 and rejects project B in 2000. A global pass is not permission to change every project.
+**Reasoning and example:** A user may edit projects in company code 1000 only. Instance authorization allows an edit to a project in 1000. A precheck must also consider a proposed move to 2000 if that move is forbidden.
 
-The BDEF can declare authorization master ( global, instance ). get_global_authorizations receives requested_authorizations without record keys. get_instance_authorizations also receives keys and returns decisions identified by %tky. AUTHORITY-CHECK with BUKRS DUMMY ignores that field; the instance check instead supplies the existing project's CompanyCode.
+For authorization master ( global, instance ), get_global_authorizations receives requested_authorizations. get_instance_authorizations also receives keys and returns decisions by %tky. In AUTHORITY-CHECK, BUKRS DUMMY skips that field. Use the actual company code when the check depends on it.
 
-Instance authorization checks existing data, not the new values submitted by the current request. For Create, or an Update that changes CompanyCode, check the proposed value in a precheck when that boundary needs protection. Otherwise, being allowed to edit a project in 1000 could be mistaken for permission to move it to 2000. CDS DCL remains responsible for read filtering.
+Test creation and updates with forbidden values through the service. Separately test an authorized user editing a closed project. Feature control can disable that operation for business reasons.
 
-Feature control has another job: availability under business rules. A closed project may be uneditable even for an authorized user. Test both an unauthorized user on an editable project and an authorized user on a closed project through the service, not only through disabled buttons.
-
-**Avoid this mistake:** Global authorization, instance authorization, DCL, prechecks and feature control solve different problems. A global pass or disabled button does not secure every record or incoming value.
+**Avoid this mistake:** A disabled button cannot protect a direct service call from an unauthorized user.
 
 **Read and verify this answer:**
 
@@ -1951,17 +1949,18 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Advanced
 
-**Short answer:** Augmentation changes or adds supported input at a RAP projection boundary before the underlying business object handles it. It helps adapt a particular consumer's input. Additional save performs extra persistence-related work in a suitable managed save scenario. These mechanisms run for different reasons. Neither is a general hook for arbitrary work before every save.
+**Short answer:** Augmentation adds fields or related operations to a projection request before the base object processes it. It must leave the caller's supplied fields intact. Additional save runs during managed persistence and can write extra data in the same transaction.
 
-**Reasoning and example:** A specialized projection may accept input that needs to be translated into fields understood by the shared business object. A supported augmentation can make that translation so the underlying behavior receives the right changes. Check the projection's supported modifying operations and keep the core business rules in the appropriate underlying implementation.
+**Reasoning and example:** A create request from a sales app omits the channel. Augmentation can supply a default channel for that projection. Recording the saved change in an audit table is a separate task for additional save.
 
-Writing an audit record alongside the managed object's persisted changes is a different concern. It may require an additional-save design that follows the transaction rules. Putting it into augmentation just because that code runs during a modification confuses input handling with saving. Similarly, a virtual display field does not become persistent simply because an augmentation exists; design its supported data flow explicitly.
+With MODIFY AUGMENTING ENTITIES, set %control only for added fields. Never flag the same field of the same instance in both the original and the augmenting request. Keep shared business rules in the underlying object.
 
-**Avoid this mistake:** Augmentation is not a generic before-save hook for copying every virtual element into a table.
+**Avoid this mistake:** Augmentation does not automatically persist a virtual UI field.
 
 **Read and verify this answer:**
 
 - [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - Check the %control restrictions on augmenting an input field.
 
 <details>
 <summary>Visual: Augmentation versus additional save</summary>
@@ -1980,19 +1979,20 @@ Locate the input transformation and persistence supplement on the same conceptua
 
 **Level:** Advanced
 
-**Short answer:** Static restrictions are declared in the behavior definition, such as a readonly field. Dynamic feature controls decide availability from current context, such as making approved requests uneditable. They describe business availability, not who has permission. Check the controls supported for the operation and release. For one operation, choose global or instance feature control; do not declare both.
+**Short answer:** Static field rules such as readonly are fixed in the behavior definition. Dynamic feature control evaluates availability at runtime. Choose global or instance control per operation and check user permissions separately.
 
-**Reasoning and example:** A generated UUID should not be freely edited by the caller, so a static readonly declaration fits. The request description may be editable while the request is open but readonly after approval, which needs a state-dependent rule. Use the applicable generated feature-control handler to express the supported restriction.
+**Reasoning and example:** A generated UUID is always read-only. An order description is editable while the order is open. Use instance feature control to make it read-only after approval.
 
-Now test an API call as well as the screen. Permission checks must still prevent an unauthorized user from changing an otherwise editable request. Also validate the business data: mandatory field metadata is not a complete substitute for backend consistency rules. Keeping static restrictions, dynamic availability, authorization, and validation separate makes it easier to explain why a request was rejected.
+With readonly:update alone, an external EML CREATE can supply CustomerID, but an external UPDATE cannot change it. SAP Fiori also treats this field as noneditable during creation. For required input during creation only, combine mandatory:create with readonly:update.
 
-Compare static field controls: readonly prevents consumer writes; readonly:update permits supplying the field on create but prevents later consumer updates; mandatory declares a required input for supporting consumers. Do not rely on a UI required marker alone to reject invalid persistence: implement the necessary backend validation. Dynamic features may make an operation unavailable for the current business state; authorization independently decides whether the caller is allowed.
+Test an empty value, a valid create and a later change through both channels. In a draft, check whether the field is locked after the first value. Validate business rules on the server.
 
-**Avoid this mistake:** A dynamic UI state does not prove security, and mandatory metadata does not replace all backend business validations.
+**Avoid this mistake:** An accepted EML CREATE says nothing about whether the Fiori screen lets a user enter the same value.
 
 **Read and verify this answer:**
 
 - [SAP feature control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP on static and instance feature control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) - Compare external EML requests with Fiori input for readonly:update alone and with mandatory:create.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -2011,19 +2011,15 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Core
 
-**Short answer:** Both let an app read and change business data over HTTP. V4 gives a clearer API contract: separate actions and functions, a date-only type, and more expressive queries. V2 is valuable when existing SAP apps or partners already depend on it. For a new RAP app, I normally choose V4 when the backend and UI support the required features. V4 is not an automatic speed upgrade, and a V2 client cannot simply switch its URL and become a V4 client.
+**Short answer:** Choose V2 for compatibility with existing clients. V4 adds Edm.Date, separate actions and functions, and richer queries inside $expand. For a new RAP app, check that the binding and SAPUI5 model support the required features.
 
-**Reasoning and example:** One example: a purchase-request app shows 20 orders and lets the user approve one. In V2, an inline count uses $inlinecount=allpages; its JSON collection is inside d.results with __count. In V4, use $count=true; the rows are in value with @odata.count. The screen can look identical, but the client must understand the different contract. Open the two Code examples to compare the same two orders.
+**Reasoning and example:** An order list shows 20 of 500 orders. With V2, $inlinecount=allpages puts the total in d.__count and rows in d.results. With V4, $count=true gives @odata.count and value.
 
-Dates and operations: V4 has Edm.Date for a calendar date such as a delivery day. V2 has no equivalent date-only primitive; SAP services commonly use Edm.DateTime with a date-display annotation. V4 also distinguishes a read/calculation function from a potentially modifying action called with POST; V2 exposes service operations through function imports. These differences make intent clearer, but the exact RAP exposure still depends on the supported binding.
+V2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. A V4 query such as $expand=Items($select=Quantity) limits the fields of related items if the provider supports it.
 
-Queries: V4 can place query options inside $expand, for example requesting only selected fields of related items. This can avoid unnecessary transferred data when the service supports it. V2 already has $filter, $select, $expand and $batch, so these are not all new V4 features. Both versions support batch changesets; putting requests in one batch does not by itself make the whole batch atomic.
+During migration, compare metadata, date handling, operation calls, errors, paging and concurrency. Keep the V2 endpoint available while existing consumers move.
 
-The practical benefit of V2 is compatibility: keep a working partner integration or older Fiori app without forcing a client rewrite. The benefit of V4 is its richer protocol and the matching modern SAPUI5/Fiori elements capabilities on supported releases. SAPUI5 V2 and V4 models have different programming APIs; changing only the service URL is not a migration.
-
-My decision: use a supported V4 binding for the new purchase-request UI, but keep the existing V2 partner endpoint while that consumer migrates. Test metadata, dates, action calls, errors, paging and concurrency. RAP and draft are available in supported V2 scenarios too. Measure real payload size, round trips and backend processing before claiming a performance benefit.
-
-**Avoid this mistake:** Do not claim that V2 only supports XML, V4 introduced $batch, or only V4 supports RAP/draft. Both can use JSON. Protocol support, SAP provider support and UI5 model capabilities are separate checks.
+**Avoid this mistake:** Both versions support JSON and $batch. Changing the URL alone leaves the client using the old model API and response format.
 
 **Read and verify this answer:**
 
@@ -2037,16 +2033,17 @@ My decision: use a supported V4 binding for the new purchase-request UI, but kee
 
 **Level:** Advanced
 
-**Short answer:** The total count tells the client how many rows match the filter, not how many fit on one page. Filter first, then count and page with a stable order. V2 commonly uses $inlinecount=allpages; V4 uses $count=true for an inline count. When the server returns a next link, the client should follow it.
+**Short answer:** The total counts all matching rows before paging. V2 uses $inlinecount=allpages and V4 uses $count=true to include it with the page. Follow the server’s next link when supplied.
 
-**Reasoning and example:** A filter finds 500 open orders, but the screen displays 20 at a time. The response can correctly contain 20 orders and a total of 500. Returning 20 as the total would make the screen think there are no more pages. The /$count resource is another way to request a count.
+**Reasoning and example:** Of 500 matching orders, only 20 fit on screen. Return 20 rows and a total of 500. A client that needs just the number can request /$count where supported.
 
-Sorting matters too. Without a stable order, rows may move between pages even when the underlying data has not changed. Concurrent inserts or deletes can still affect offset paging. In a custom provider, I use the actual response API for that framework; I do not assume every Gateway implementation has the same method for setting the count.
+For offset paging, add a unique key to $orderby to resolve ties. Concurrent inserts and deletes can still shift rows between pages.
 
-**Avoid this mistake:** Use the response API of the actual provider. Do not assume every Gateway implementation has one generic SET_COUNT method.
+**Avoid this mistake:** Counting the current page can hide all later pages. Use the actual provider’s count API.
 
 **Read and verify this answer:**
 
+- [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/) - Check how $inlinecount and $skip interact with filtering in V2.
 - [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
 
 <details>
@@ -2066,13 +2063,13 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 **Level:** Advanced
 
-**Short answer:** A batch is an envelope containing several requests. It does not automatically make them one transaction. Changesets provide atomic groups in multipart batches; OData 4.01 JSON batch has atomicity groups. I check what the service supports and inspect every inner result. An outer success response does not mean every operation succeeded.
+**Short answer:** No. $batch combines requests for transport. A changeset groups writes that must succeed or fail together. OData 4.01 JSON batches can use atomicity groups. Check each result inside the response.
 
-**Reasoning and example:** Suppose a batch contains an order creation and an unrelated address change. These may belong to different groups and finish differently. If creating an order and its items must succeed together, the requests need the supported atomic grouping, or a supported deep-create operation for that structure. Deep create still needs correct backend transaction handling.
+**Reasoning and example:** An order and its items must be created together, so put their writes in one supported changeset. A separate address update can fail independently.
 
-I test an invalid item and verify that the intended group leaves no partly created order. I also test a failure in a separate group and inspect each inner response. A service called V4 does not automatically implement every V4.01 JSON batch feature, so I verify its actual protocol and provider capabilities.
+Read the nested status codes and error messages. If a group fails, check whether later requests ran before considering a retry.
 
-**Avoid this mistake:** HTTP 200 for a batch does not mean every operation inside it succeeded.
+**Avoid this mistake:** A successful outer HTTP response only confirms processing of the envelope. Providers differ in the batch formats they accept.
 
 **Read and verify this answer:**
 
@@ -2092,19 +2089,17 @@ The outer envelope reduces HTTP packaging overhead; it does not establish one un
 
 </details>
 
-## CORE-02 What are Clean Core levels A B C and D?
+## CORE-02 What do Clean Core levels A, B, C and D mean?
 
 **Level:** Core
 
-**Short answer:** The levels describe which SAP dependencies and extension techniques custom code uses. A uses released APIs and extension points under their supported contracts. B uses SAP-designated classic APIs and supported classic options. C uses SAP internals that may change. D uses explicitly non-recommended objects or techniques. Check the actual classification for the product and use involved.
+**Short answer:** A uses released interfaces and extension points under their contracts. B uses SAP-designated classic APIs and supported classic techniques. C depends on internal SAP objects without a stability commitment. D uses objects or techniques SAP explicitly advises against.
 
-**Reasoning and example:** Imagine four ways to meet a requirement. A released API that supports the operation is the preferred A path. A designated classic API may provide a justified B path in a landscape where classic development is allowed. Calling an internal object introduces C risk, while an explicitly non-recommended technique belongs to D.
+**Reasoning and example:** An order read through a released CDS entity can qualify for A. A designated classic API may be B. A read of an unclassified internal SAP table can be C. An unsupported direct update to that table can be D.
 
-The response should match the risk: prefer A where suitable, assess B, give C a named owner and replacement plan, and prioritize fixing D. Do not classify by familiarity or naming. A function module everyone has used for years is not automatically B, and an unreleased object is not automatically D. Look up the actual dependency and supported operation.
+SAP treats A and B as Clean Core, C as conditional and D as outside Clean Core. Check the target product, development model and operation. Prefer A, assess B, control C exceptions and prioritize replacing D.
 
-Remember: B is a SAP-designated classic API; C is an internal mechanism without a stability promise; D is an explicitly non-recommended object or technique. SAP describes B as Clean Core, C as conditionally Clean Core, and D as not Clean Core. Reading an internal SAP database table and making an unsupported direct write are different uses and can have different levels. CORE-13 shows where to look up noAPI.
-
-**Avoid this mistake:** A familiar API is not automatically B, and every unreleased object is not automatically D.
+**Avoid this mistake:** An API without an ABAP Cloud release may still qualify for B or C. Verify the classification and the intended use.
 
 **Read and verify this answer:**
 
@@ -2127,20 +2122,19 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Level:** Core
 
-**Short answer:** For the configured Clean Core usage checks, A has no corresponding finding. B gives priority 3 information, C gives a priority 2 warning, and D gives a priority 1 error. This mapping applies to those checks. Other ATC checks may use priorities for different problems. A green run is useful only when the right checks and classification data actually ran.
+**Short answer:** For the standard Clean Core Usage of APIs check, A has no usage finding. B produces priority 3 information, C a priority 2 warning and D a priority 1 error. This mapping is specific to the check and its configured classification data.
 
-**Reasoning and example:** A team sees no Clean Core findings after an ATC run and calls the application Level A. Before accepting that, check the variant, check implementation, classification data, and target release. If the relevant usage check was not included, silence says nothing about those dependencies.
+**Reasoning and example:** ATC shows no findings. Before claiming A, verify that Usage of APIs actually ran with current data for the target release. A priority 2 security finding in a different check has a different meaning.
 
-When a priority 2 finding appears, inspect the object and the relevant Clean Core classification rather than treating the number as a universal description of every ATC issue. A security finding with the same priority needs its own interpretation. Use the findings to guide dependency review, and test the application separately for correctness and security. Clean Core classification is not a complete application quality certificate.
+SAP Note 3565942 covers the relevant checks. Also consider Allowed SAP enhancement technologies and Critical statements for techniques the API catalog cannot detect. Verify the variant and available updates in the ATC system.
 
-Look for Usage of APIs in the Clean Core check group. SAP points to SAP Note 3565942 for the relevant checks; availability depends on the ATC system's updates and configuration. Include applicable Allowed SAP enhancement technologies and Critical statements checks: an API catalog alone does not detect every non-recommended technique.
-
-**Avoid this mistake:** No ATC findings does not prove that the entire application is secure, correct or fully Level A.
+**Avoid this mistake:** An empty finding list cannot establish security or functional correctness.
 
 **Read and verify this answer:**
 
 - [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
 - [SAP: Clean Core classification catalog and ATC checks](https://github.com/SAP/abap-atc-cr-cv-s4hc/blob/main/README.md) - The README links objectClassifications_SAP.json to the checks introduced by SAP Note 3565942.
+- [SAP TechEd exercise on Clean Core findings](https://github.com/SAP-samples/teched2025-DT260/blob/main/exercises/ex3/README.md) - Compare ATC findings for released, classic, internal and discouraged dependencies.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -2159,13 +2153,13 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Level:** Advanced
 
-**Short answer:** No. A released custom wrapper can give its callers a controlled interface where the platform allows that design. The wrapper still calls the underlying SAP object, with that object's classification and upgrade risk. Review the full call chain. Releasing your own interface does not make an internal or non-recommended SAP dependency become Level A.
+**Short answer:** No. A released custom wrapper can isolate an unreleased dependency where the platform allows it. The underlying SAP object retains its own classification and upgrade risk. Assess the whole call chain, including the wrapper implementation.
 
-**Reasoning and example:** An ABAP Cloud class calls a released custom wrapper, and inspection finds an internal SAP function behind it. The consumer has a clear custom contract, but the internal dependency and its upgrade risk remain. Check the actual release and classification evidence; the wrapper alone cannot support a Level A claim.
+**Reasoning and example:** A cloud-language class calls a custom C1 interface. Behind it a Standard ABAP adapter calls an internal SAP function rated C. The caller has a controlled interface, but the solution still contains a C dependency.
 
-The same reasoning applies to a nominated classic B dependency, an internal C dependency or a D technique: hiding it behind one method does not remove it. Record the dependency, owner, and replacement condition. If a suitable released SAP API becomes available, assess moving to it and retiring the wrapper. The wrapper's useful job is to control and isolate access, not to change the facts about the code underneath.
+Track the owner, affected process and replacement condition. A suitable released alternative can let the team retire the adapter later.
 
-**Avoid this mistake:** A wrapper is not a mechanism for laundering an internal or prohibited dependency into an entirely Level A solution.
+**Avoid this mistake:** Releasing your own interface does not change the release state of an SAP object it calls.
 
 **Read and verify this answer:**
 
@@ -2184,17 +2178,17 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 </details>
 
-## CORE-10 How do you choose key-user on-stack and side-by-side extensibility?
+## CORE-10 How do you choose between key-user, on-stack developer and side-by-side extensibility?
 
 **Level:** Core
 
-**Short answer:** Choose the simplest supported option that meets the business need. Key-user tools fit supported field and process adaptations. On-stack developer extensibility fits logic that needs close access to local business data or the transaction. Side-by-side fits a more independent app or cross-system process. Use supported remote interfaces and plan how separate systems recover when one fails.
+**Short answer:** Choose key-user tools for supported adaptations to fields or processes. Choose on-stack development when logic must run inside the local transaction. Use side-by-side for an independent app or cross-system process with its own release cycle. Check available extension points first.
 
-**Reasoning and example:** An extra field may already be supported by a key-user business context, so writing a new application adds little value. A validation that must reject the current document before it saves may fit a released local BAdI. A supplier portal used across several systems may fit a separate BTP application with its own release cycle.
+**Reasoning and example:** Add an extra field with key-user tools if the business context allows it. A local BAdI can reject an invalid order before save. A supplier portal spanning several systems can run separately on BTP.
 
-Compare the required timing, users, data, and failure behavior. A remote portal cannot automatically share the local document's database transaction, so define pending and failed states where needed. These are placement choices, not automatic Clean Core grades. Each chosen implementation still needs a review of the APIs and extension technologies it actually uses.
+Confirm the timing, data access, user roles and failure behavior. A remote portal needs a recovery plan because it cannot automatically share the document's database transaction.
 
-**Avoid this mistake:** These are placement and development choices, not automatic A-D grades or fixed implementation times.
+**Avoid this mistake:** The deployment choice alone cannot determine a Clean Core level.
 
 **Read and verify this answer:**
 
@@ -2217,13 +2211,13 @@ Start from the business need and transaction boundary before choosing an extensi
 
 **Level:** Core
 
-**Short answer:** First recheck standard features, configuration, and supported extension points on the target release. Consider a different process or placement if it meets the requirement. Where classic development is allowed, assess designated classic APIs and any remaining internal dependency under the exception policy. Request a supported API when needed. Do not assume a classic workaround is possible in public edition.
+**Short answer:** Confirm the missing operation on the target release. Check configuration, extension points and alternative processes. Where classic development is allowed, assess designated classic APIs before considering an internal dependency. Request a released API and document any permitted temporary exception.
 
-**Reasoning and example:** A team cannot find a released API for a required write. Confirm the exact missing operation before declaring an API gap: a standard process or released extension point may achieve it another way. Compare alternatives with the business, including whether immediate completion is truly required or a different workflow would work.
+**Reasoning and example:** A read API shows a purchase document but cannot approve it. Before adding custom code, check whether a supported workflow can perform approval and whether the business accepts the timing.
 
-If an allowed temporary exception remains necessary, record its owner, rejected alternatives, test coverage, and replacement condition. Review it when SAP offers a successor. Do not start with a modification simply because it is technically convenient. And in a restricted environment, an exception document cannot enable a forbidden technique; the design must still fit what that product supports.
+For an allowed temporary dependency, record the alternatives, owner, tests and replacement trigger. Revisit the decision when SAP provides a successor.
 
-**Avoid this mistake:** Do not immediately choose a modification, and do not assume public edition permits a classic workaround.
+**Avoid this mistake:** An approved exception cannot enable a forbidden classic technique in Public Edition.
 
 **Read and verify this answer:**
 
@@ -2255,20 +2249,21 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 </details>
 
-## BTP-04 What are a service instance binding and service key?
+## BTP-04 How do a service instance, a binding and a service key differ?
 
 **Level:** Core
 
-**Short answer:** A service instance is a service resource you have created. A binding connects an application to that resource and gives it the required connection information. A service key supplies credentials for a supported external-client use case. These are different objects; creating a binding does not always create a separate service key.
+**Short answer:** A service instance is a provisioned resource. A binding supplies a connected app with access details. A service key provides credentials for a supported client that needs separate configuration.
 
-**Reasoning and example:** Suppose a Cloud Foundry app needs a database service. I create the supported service instance and bind the app to it. The app reads the supplied connection settings rather than keeping a password in source code. In Cloud Foundry, this information is commonly available through VCAP_SERVICES, though other delivery methods exist.
+**Reasoning and example:** Bind a Cloud Foundry application to its database instance. Use the supplied connection settings in the app. A separate administration tool may need a narrowly scoped service key if the service supports one.
 
-An external tool may instead need a service key if that service supports the use case. I protect and rotate those credentials too. When a binding changes, I check whether the app needs a restart or restage to use the new settings. A local default-env.json file is a development convention, not the universal way Cloud Foundry delivers credentials.
+Store credentials in an approved secret store. Plan rotation and revocation. Check whether a restart or restage is required for the running app to pick up a change.
 
-**Avoid this mistake:** default-env.json is a local development convention, not the universal Cloud Foundry credential transport.
+**Avoid this mistake:** A binding need not create a separate service key. Keep local credential files such as default-env.json out of Git.
 
 **Read and verify this answer:**
 
+- [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html) - Check whether the service plan supports keys or requires another access mechanism.
 - [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) - Check where the app runs, which user it calls as and how it connects.
 
 <details>
@@ -2288,13 +2283,13 @@ Read the nesting as an organizational example, then distinguish the application,
 
 **Level:** Advanced
 
-**Short answer:** A remote API usually saves data in a separate transaction. If my local RAP transaction rolls back, the remote system may still keep its change. I therefore plan how to find the original result, retry safely and handle partial success. A timeout means the outcome may be unknown; it does not prove the remote operation failed.
+**Short answer:** A remote service normally commits independently. Rolling back a local RAP transaction can leave the remote change in place. Treat timeouts as unknown outcomes and design a way to reconcile, retry or compensate.
 
-**Reasoning and example:** Our app asks a remote payment service to create a payment. The service creates it, but the response is lost. If we simply send a new creation request, we may pay twice. I use the service's documented idempotency mechanism, meaning the same request identifier reuses the original business effect, or query the payment by a stable reference.
+**Reasoning and example:** A payment service accepts a transfer, but the reply is lost. Look up the transfer using its original business reference. If the API supports idempotency, reuse the same request key for a retry.
 
-The local app keeps a recoverable pending or uncertain status until it knows the result. If one side succeeds and the other cannot complete, a supported cancellation or other compensating business step may be needed. Calling HTTP inside a RAP action does not make the two systems share one rollback.
+For work that can wait, record the intent with the local change and dispatch it after a successful commit using a supported mechanism. Define how to reconcile remote success with a local failure.
 
-**Avoid this mistake:** Calling HTTP inside an action does not make the remote change part of the local RAP database transaction.
+**Avoid this mistake:** An HTTP call inside a RAP action does not give the two systems a shared rollback.
 
 **Read and verify this answer:**
 
@@ -2330,16 +2325,17 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Level:** Advanced
 
-**Short answer:** Submit should check the request and change its state through RAP's transaction rules. The external approval process should start in a way coordinated with a successful save. I use the supported event or integration mechanism for that release. Stable identifiers and duplicate handling stop retries from starting several workflows for the same submission.
+**Short answer:** Submit validates the request and changes its state in the RAP transaction. I use a supported event or integration mechanism so external approval starts only for a successful save. A stable submission ID lets the receiver recognize retries.
 
-**Reasoning and example:** A request moves from Created to Submitted. Only after that change is successfully committed should the integration create its external approval process using the supported mechanism. If save fails, we must not leave an approval waiting for a request that never became submitted. If delivery is repeated, the receiver should find the existing process rather than create another.
+**Reasoning and example:** A request moves from Created to Submitted. If saving fails, no external process should remain. If the same event arrives twice, the receiver finds the existing process by submission ID and avoids creating a second approval.
 
-I link the request version and workflow instance so an authorized callback can later update the correct state. Draft activation is a separate RAP operation unless the application explicitly coordinates it with submission. I verify the target's event capabilities instead of assuming one universal implementation. Calling a workflow endpoint before save completes is not a reliable substitute.
+In managed RAP, a supported design can raise a business event in save_modified during additional save. Raising the event and delivering it externally are separate steps. I check the release and event setup. I also link the workflow to the request version and verify callback permissions. Draft activation and submission remain separate unless the application coordinates them.
 
-**Avoid this mistake:** Calling an external workflow endpoint before save succeeds can start approval for a document that never committed.
+**Avoid this mistake:** A premature call to the workflow service can leave an approval running even after the document save fails.
 
 **Read and verify this answer:**
 
+- [SAP: RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event) - Check the RAP save phase in which the provider raises an event. Delivery to a subscriber is a separate step.
 - [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
 
 <details>
@@ -2385,11 +2381,11 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Level:** Advanced
 
-**Short answer:** I check the simplification information and custom-code findings for the target S/4HANA release. Important areas can include MATDOC, ACDOCA, Business Partner and changed output or transactions. I trace how the existing application uses the affected objects. Replacing a table name mechanically is not enough; the business meaning and supported access may have changed.
+**Short answer:** I check the simplification items and custom-code findings for the target release. Changes can affect inventory (MATDOC), finance (ACDOCA), Business Partner, output and transactions. I trace each affected read or write and verify its business meaning and supported replacement.
 
-**Reasoning and example:** A report reads inventory data directly from old tables. Before changing it, I list its reads, writes and called transactions and check the target release's recommended access. I compare the old report's intended result with the new data model, then test totals, filters and runtime using representative business cases.
+**Reasoning and example:** An inventory report reads old stock tables. I list its reads, writes and called transactions, then check recommended access for the target release. I compare totals, filters and runtime on representative materials and plants.
 
-The same care applies to finance and Business Partner changes. Business Partner integration does not mean every customer and supplier table simply disappeared. Compatibility mechanisms and migration prerequisites vary. I use release-specific findings and functional tests to decide the change, rather than assume that replacing a reference with MATDOC or ACDOCA preserves the original behavior.
+I also check Business Partner integration prerequisites and compatibility mechanisms. Some customer and supplier data structures may still exist even though the supported business process has changed.
 
 **Avoid this mistake:** Replacing a legacy table name with MATDOC or ACDOCA mechanically is not a migration strategy.
 
@@ -2401,16 +2397,17 @@ The same care applies to finance and Business Partner changes. Business Partner 
 
 **Level:** Advanced
 
-**Short answer:** I test the real RAP business object with controlled data, using suitable EML tests where supported. I check successful changes, rejected changes, messages and what is saved. I also cover authorization and conflicting edits at the appropriate test level. Service and UI tests cover different behavior. Available RAP test frameworks depend on the target release.
+**Short answer:** I use EML to exercise the real RAP business object with isolated dependencies. I check FAILED, REPORTED and the buffered state, then test save separately and read back the persisted values. I cover rejected changes, permissions and concurrent updates at the appropriate level.
 
-**Reasoning and example:** For a Submit action, I create a request in the required initial state and call the real behavior. I check the resulting state and the FAILED and REPORTED responses. I verify persistence only after the intended save, because a change in the transaction buffer is not yet a committed database record.
+**Reasoning and example:** Submit changes a request to Submitted in the buffer, but a save validation can still reject it. I test both outcomes with controlled persistence. On success I read the final key and state in a fresh transaction. On rejection I verify that no unintended change remains.
 
-A second test submits an invalid request and checks that it is rejected without an unintended saved change. Separate tests cover the service protocol and real user permissions. A mocked Fiori success screen or a double replacing the BO cannot prove the implementation works. I state which dependencies were controlled and which real integration paths were actually executed.
+I clear the RAP buffer between tests and reset test data separately. ROLLBACK ENTITIES cannot undo a completed commit. I verify service behavior and actual user permissions separately because IN LOCAL MODE bypasses authorization checks.
 
-**Avoid this mistake:** A mock Fiori success or a doubled BO does not establish that the real RAP implementation works.
+**Avoid this mistake:** A simulated Fiori response or a BO double can hide a failing RAP save. Run an integration test against the real implementation.
 
 **Read and verify this answer:**
 
+- [SAP: RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-rap/common-response-parameters) - Compare the roles of FAILED, REPORTED and MAPPED for each operation.
 - [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
 
 <details>
@@ -2430,13 +2427,13 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Level:** Core
 
-**Short answer:** I test what a user may do and what they must be prevented from doing. That includes direct API reads and actions, not only visible buttons. I check realistic roles, company or organizational limits, bulk requests and sensitive fields. Login, CDS access control and operation authorization are separate checks. Error messages must also avoid revealing data the user may not see.
+**Short answer:** I test allowed and denied reads and actions with representative roles, including direct API calls and mixed bulk requests. I check authentication, CDS access control and RAP operation authorization separately. I also verify that errors cannot expose restricted fields.
 
-**Reasoning and example:** A user assigned to company A should see A records and be unable to read B records by editing a URL. I also try an action using a known B record key, because hiding B in a list does not prove that the action is protected. A mixed bulk request should behave according to the documented authorization rules.
+**Reasoning and example:** A user may access company A only. In an authorized test environment I check that A records are visible, B records cannot be read by key and an action on a B record is denied. A mixed request must follow the documented rules and leave B unchanged.
 
-I test with restricted users as well as an administrator. The UI may hide fields or disable buttons for convenience, but a client can still call the backend directly. I inspect error details too: a rejection must not return another company's sensitive data. These checks make the actual security boundary visible.
+I compare results for restricted and administrative roles. I inspect the response body and verify stored values after a rejected operation.
 
-**Avoid this mistake:** Feature control, UI.hidden and disabled buttons are not sufficient security boundaries.
+**Avoid this mistake:** Feature control, @UI.hidden and disabled buttons can guide the user. Protect the operation with a server-side authorization check.
 
 **Read and verify this answer:**
 
@@ -2472,13 +2469,13 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Level:** Core
 
-**Short answer:** HTTP defines how requests and responses work. REST is a set of design rules for an API. OData adds rules for data services, such as querying related records. JSON and XML are formats for the data you send. Using JSON over HTTP does not, by itself, make an API RESTful.
+**Short answer:** HTTP is the request and response protocol. REST is an architectural style. OData defines a data service protocol with metadata and query conventions. JSON and XML encode the content exchanged.
 
-**Reasoning and example:** An order app sends an HTTP GET request and receives a response with a status code. The response body might use JSON to describe order 4711. If the service uses OData, the client can use its supported query rules to request selected fields or related items. These choices describe different parts of the same call.
+**Reasoning and example:** A client sends GET /Orders(4711)?$select=Amount. GET is the HTTP method. The key syntax and $select come from OData. The returned amount can be encoded in JSON.
 
-REST adds architectural rules, including stateless requests. Here, stateless means the request carries the context the server needs to understand it. It does not mean the server cannot store orders in a database. Keeping these ideas separate makes it easier to explain why a payload problem differs from a protocol or API-design problem.
+REST includes a uniform interface, stateless requests and cache constraints. Stateless requests carry the context needed to process them. The service can still store orders in a database.
 
-**Avoid this mistake:** Do not use REST, HTTP and JSON as interchangeable names.
+**Avoid this mistake:** Seeing JSON over HTTP tells you the format and protocol. It does not establish that the API follows REST constraints.
 
 **Read and verify this answer:**
 
@@ -2502,15 +2499,13 @@ Read the method, target, status and headers before interpreting the body. The sa
 
 **Level:** Advanced
 
-**Short answer:** Safe means the requested operation is read-oriented. Idempotent means repeating the same request has the same intended effect as doing it once. PUT and DELETE are idempotent by HTTP semantics, although their responses may differ. POST and PATCH need a specific guarantee before I repeat a business change after a timeout.
+**Short answer:** A safe method requests no state change. An idempotent request has the same intended effect when repeated. GET is both. PUT and DELETE are idempotent. Retry POST or PATCH only if you know the repeat is safe.
 
-**Reasoning and example:** A client sends CreateOrder and times out before receiving a response. The server may already have saved the order. Sending a new request without checking could create a duplicate. I use a documented idempotency key, which identifies repeated attempts at the same request, or query the result using a stable business reference.
+**Reasoning and example:** CreateOrder times out after the server saves an order. Check the result using its business reference or reuse an idempotency key under the API’s documented rules.
 
-For DELETE, the first request might report success and the second might report that the resource is absent. That does not contradict idempotency: the intended final state is still that the resource is removed. Safe methods can also cause incidental logging; the key point is that the client did not request a business change.
+DELETE can return success first and 404 later while leaving the target absent in both cases. Limit retries to transient errors, increase the delay with jitter, and respect Retry-After when present.
 
-For retryable failures, use a maximum attempt count, a total time limit and increasing delays with jitter: a small random spread prevents many clients from retrying at once. Respect Retry-After when supplied. Set connection and response time limits using the APIs available on the target platform. A timeout limits waiting; it does not prove that the receiver cancelled its work.
-
-**Avoid this mistake:** Do not blindly retry a potentially committed business creation because the response was lost.
+**Avoid this mistake:** A timeout stops the client waiting. The receiver may still finish its work.
 
 **Read and verify this answer:**
 
@@ -2522,13 +2517,13 @@ For retryable failures, use a maximum attempt count, a total time limit and incr
 
 **Level:** Core
 
-**Short answer:** I preserve field names, data types and the meaning of missing values. JSON distinguishes an absent property, null and an empty string; an ABAP update may need to distinguish them too. Arrays keep their order, but object-property order is not a reliable contract. I also protect number precision and identifiers with leading zeros.
+**Short answer:** Preserve exact field names, types, decimal precision and array order. Track whether an update property was present. A missing property, null and an empty string can mean different things even when all map to an initial ABAP value.
 
-**Reasoning and example:** An external customer ID is "0004711". If I read it as a number, the leading zeros disappear, so the contract should treat it as a string. For an amount, I preserve the agreed decimal precision and currency. Whether that amount is sent as a JSON number or string depends on the API.
+**Reasoning and example:** Keep customer ID "0004711" as text so the zeros survive. For a price, preserve the agreed decimal scale and currency. For a patch, record supplied properties before applying values.
 
-A PATCH request with no Phone property might leave the phone unchanged, while Phone set to null might clear it. Mapping both to the same initial ABAP value can destroy that distinction. JSON itself has no native date type, comments, NaN or Infinity. I also avoid relying on duplicate object-property names because parsers may handle them differently.
+Define date and time formats explicitly. JSON has no date primitive. Avoid relying on object member order, duplicate names or nonstandard numeric values such as NaN.
 
-**Avoid this mistake:** Treating missing and null fields as the same initial ABAP value can accidentally change or clear data.
+**Avoid this mistake:** Blindly copying an initial structure into a saved record can clear fields the caller never supplied.
 
 **Read and verify this answer:**
 
@@ -2565,13 +2560,13 @@ The first two requests carry the same initial ABAP value but differ in update in
 
 **Level:** Core
 
-**Short answer:** XML represents data with elements, attributes and nested content. Well-formed XML follows syntax rules; schema validation checks further rules about its structure and values. Namespace prefixes are aliases, so I identify names using the namespace URI and local name. I use a real XML parser rather than splitting the text by hand.
+**Short answer:** XML uses nested elements and attributes. A well-formed document follows XML syntax. A schema constrains structure and types. Resolve each qualified name using its namespace URI and local name.
 
-**Reasoning and example:** One partner sends a:Order and another sends b:Order. If both prefixes refer to the same namespace URI, they can identify the same element name. A parser that only looks for the literal text a:Order would wrongly reject the second message. The namespace URI plus the local name Order identifies what the element means.
+**Reasoning and example:** One supplier sends a:Order and another sends b:Order. If both prefixes resolve to the same namespace URI, the expanded element name is the same.
 
-A default namespace applies to unprefixed elements, not unprefixed attributes. I also check how the contract distinguishes a missing element, an empty element and an explicit schema-defined nil value. Encoding, escaping and secure parser settings matter. Valid XML syntax alone does not prove that the order contains a valid customer or amount.
+Distinguish a missing element, an empty element and an allowed xsi:nil value. Use a configured XML parser with appropriate limits and encoding. Validate business rules separately.
 
-**Avoid this mistake:** String splitting is not an XML parser. Correct XML syntax also does not prove valid business data.
+**Avoid this mistake:** Splitting text by a literal prefix breaks when the prefix changes. Valid syntax alone says nothing about whether a customer exists.
 
 **Read and verify this answer:**
 
@@ -2596,13 +2591,13 @@ These are two explicitly designed representations of the same sample values, not
 
 **Level:** Core
 
-**Short answer:** sRFC waits for a reply; aRFC lets the caller continue and collect results later. tRFC records a unit for processing after commit, with durable retry. qRFC adds ordering through queues, while bgRFC supports transactional and queued units with newer infrastructure. I choose by response, retry and ordering needs, within the target system's supported options.
+**Short answer:** sRFC waits for a reply. aRFC starts work and can return results later. tRFC registers a durable unit for execution after commit. qRFC adds queue ordering. bgRFC supports transactional and queued units in the newer framework.
 
-**Reasoning and example:** A tRFC call is first registered in the current SAP LUW. COMMIT WORK triggers processing of that registered unit; ROLLBACK WORK removes the current registrations. The registration itself is not proof that the receiver has finished. sRFC and aRFC do not provide that same durable retry model.
+**Reasoning and example:** Use sRFC for an immediate lookup, aRFC for independent calculations and a queued unit when changes to one order must arrive in sequence.
 
-The documented unit guarantees are Exactly Once for tRFC and bgRFC type T, with ordering in the configured scope for qRFC and bgRFC type Q. That does not guarantee one business effect across an entire distributed process: two separate submissions may still create two orders. bgRFC is the successor technology. I let the runtime manage the unit's transaction and do not assume unrelated queues share one global order.
+In classic tRFC, COMMIT WORK releases registrations for processing. ROLLBACK WORK discards pending registrations in that SAP LUW. A transport guarantee for one unit still allows a caller to submit the same business request twice under different IDs.
 
-**Avoid this mistake:** STARTING NEW TASK does not provide durable message retry. Separate queues do not automatically have one shared processing order.
+**Avoid this mistake:** STARTING NEW TASK provides no durable retry queue. Ordering in one queue does not impose a global order across other queues.
 
 **Read and verify this answer:**
 
@@ -2627,13 +2622,13 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Advanced
 
-**Short answer:** The code that owns the BAPI transaction decides when to commit or roll back after checking the business results. For a remote BAPI, transaction control must reach the correct remote context. WAIT requests completion of high-priority updates; it does not wait for every later workflow or interface. I also check the specific BAPI's documented exceptions.
+**Short answer:** The caller owning the BAPI transaction checks business results, then calls BAPI_TRANSACTION_COMMIT on success or BAPI_TRANSACTION_ROLLBACK on failure in the same context. WAIT requests synchronous completion of high-priority updates. Check documented BAPI exceptions.
 
-**Reasoning and example:** A client calls two BAPIs that are meant to form one transaction. It checks their relevant return messages and exceptions before asking the correct transaction context to commit. If the operation fails, it follows the documented rollback path. A local COMMIT WORK is not a way to commit an unrelated remote session.
+**Reasoning and example:** Two compatible BAPIs form one unit of work. Check exceptions and RETURN messages for both before committing. For remote calls, keep the same transaction context until commit or rollback.
 
-After BAPI_TRANSACTION_COMMIT with WAIT, I check the commit result as well. Downstream messages, lower-priority work or workflows may still be pending. Some documented legacy BAPIs commit internally, so I verify the actual API behavior before combining calls. Inside RAP behavior code, inserting this commit function is not a permitted shortcut around framework transaction ownership.
+With WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.
 
-**Avoid this mistake:** Check the BAPI's actual success rules and return messages. Local COMMIT WORK cannot commit an unrelated remote BAPI context.
+**Avoid this mistake:** A local COMMIT WORK cannot commit an unrelated remote session. In a RAP behavior handler, leave transaction control to RAP.
 
 **Read and verify this answer:**
 
@@ -2656,13 +2651,13 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Level:** Advanced
 
-**Short answer:** I limit how many tasks can run at once and give each task a useful-sized package. In classic ABAP, DESTINATION IN GROUP can use a configured RFC server group. Resource availability can change, so I handle RESOURCE_FAILURE and reduce or delay dispatch. I measure the result: more parallel tasks can increase waiting and make the job slower.
+**Short answer:** Limit concurrent aRFC tasks, batch independent records and use an approved server group with DESTINATION IN GROUP. Handle RESOURCE_FAILURE by delaying dispatch or reducing concurrency. Measure throughput, database load and lock waits.
 
-**Reasoning and example:** A report needs to process 100,000 independent records. Starting one task per record wastes resources. I choose packages large enough to justify call overhead, use the agreed RFC group and cap outstanding tasks. RZ12 defines the relevant groups in classic systems, and SPBT_INITIALIZE can help inspect currently available resources.
+**Reasoning and example:** For 100,000 rows, compare several package sizes with a fixed limit on active tasks. Increase parallelism only while useful throughput improves and the system has spare capacity.
 
-That resource count is only a snapshot, not a reservation. If dispatch fails because capacity disappeared, the coordinator must throttle or retry within a limit. I also measure locks and database load. A background coordinator may start aRFC workers in dialog work processes, so its own job type does not mean every worker uses a background process.
+A background job can launch aRFC workers in dialog work processes. A resource check is a snapshot, so handle dispatch failures even after a successful check.
 
-**Avoid this mistake:** A resource count is a snapshot, not a reservation; hard-coded maximum concurrency can overload the system or increase lock contention.
+**Avoid this mistake:** One task per row can spend more time on scheduling and communication than on useful work.
 
 **Read and verify this answer:**
 
@@ -2685,13 +2680,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Core
 
-**Short answer:** In a classic system, I schedule job steps, variants, user and start conditions, commonly in SM36. In SM37, I inspect status, job log, steps and spool. I then follow application errors or dumps. Before restarting a canceled job, I check what it already saved; cancellation does not undo earlier commits.
+**Short answer:** In classic ABAP, define steps, variants, execution user and start conditions in SM36. Check status, job log, steps and spool in SM37. Before restarting, reconcile the records the job already saved.
 
-**Reasoning and example:** A nightly posting job is canceled halfway through its input. I inspect the job log and application records to find the last confirmed business results. The rerun must use a stable selection and avoid posting the completed records again. If the job is periodic, I also check whether the next run could overlap with recovery.
+**Reasoning and example:** A nightly posting job stops halfway through. Compare the job log with the posted documents. Locate the failed step, check its application log and any short dump, then restart only missing work.
 
-Job states such as scheduled, released, ready, active, finished and canceled describe execution progress. Finished only means the job completed technically; the report may still have rejected individual business records. I reconcile accepted and failed records and define who handles missed runs, authorization errors and unavailable external systems.
+If the job never started, inspect its release, start condition, scheduling user and available background capacity. For a finished job, reconcile rejected records separately.
 
-**Avoid this mistake:** SM37 Finished is not proof that every business record succeeded, and canceling a job does not reverse its earlier commits.
+**Avoid this mistake:** Finished in SM37 does not guarantee every record posted. Cancellation leaves previous commits intact.
 
 **Read and verify this answer:**
 
@@ -2714,13 +2709,13 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Core
 
-**Short answer:** An IDoc has control data, business data in segments and a processing-status history. The message type says what business message it represents. The basic type defines the standard structure, and an extension adds supported customer segments. Sender and receiver must agree on these parts; adding a segment definition does not automatically fill or process its values.
+**Short answer:** An IDoc has a control record, data records containing segments, and a status history. The message type describes the business purpose. The basic type defines the standard structure. An extension adds supported custom segments.
 
-**Reasoning and example:** An order message needs an extra customer reference. I check whether a supported IDoc extension is appropriate, then arrange for the sender to fill the new segment and the receiver to understand it. Middleware mappings may need an update too. Declaring the extension in configuration alone does not transfer the business value into the target order.
+**Reasoning and example:** For an order message, ORDERS describes the business message and ORDERS05 is one possible basic type. A customer reference may require a segment in an agreed extension.
 
-When diagnosing the message, the control record helps identify routing and structure, data records hold the actual values, and status records show processing progress. The technical IDoc number identifies that message. It is not automatically the number of the order created by the receiver, so I keep the business reference for correlation.
+Check that the sender populates the new segment, middleware preserves it and the receiver maps it. Use the control record to verify the partners and structure version.
 
-**Avoid this mistake:** Message type and basic type have different jobs. An IDoc number is also not automatically the target business document number.
+**Avoid this mistake:** The technical IDoc number identifies a message in a system. Retain the business reference to locate the resulting order.
 
 **Read and verify this answer:**
 
@@ -2743,16 +2738,17 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** AIF helps teams process, monitor and recover interface messages with useful business context. Depending on configuration, it can provide mappings, checks and actions. It does not replace the underlying transport or automatically cover every interface. I verify the target product's supported features and usage rights before proposing a custom AIF solution.
+**Short answer:** SAP Application Interface Framework (AIF) lets teams process, monitor and recover configured interface messages using business keys. It can provide mappings, checks and actions. Message delivery still relies on the underlying integration technology.
 
-**Reasoning and example:** A business operator needs to find failed messages by order number rather than decode a technical queue entry. A configured AIF interface can expose that business key, explain a mapping error and provide an authorized recovery path. The message may still travel through an underlying technology such as IDoc; AIF adds processing and operating support around the configured scenario.
+**Reasoning and example:** An operator finds a failed message by order number, sees a missing code mapping, corrects the cause and restarts the permitted step.
 
-Before designing custom interfaces, I confirm the current product scope and the customer's entitlement. SAP distinguishes full custom-interface use from limited runtime rights included in particular products. Seeing an AIF screen does not prove unrestricted custom-development rights or identical features in every cloud and on-premise edition.
+Check the product version, installed content and usage rights. Limited runtime rights for delivered interfaces may differ from the rights required for custom interfaces.
 
-**Avoid this mistake:** AIF does not replace the transport. Its presence does not prove unrestricted custom-use rights or the same features in every product.
+**Avoid this mistake:** Seeing an AIF monitor does not mean every interface is covered or that custom development is licensed.
 
 **Read and verify this answer:**
 
+- [SAP Application Interface Framework](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/1eb1380f367449b1a8bb08cec1dd7bc9.html?version=202310.002) - Confirm interface engines, mappings and processing features for your release.
 - [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
 - [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html) - Check the interface configuration and the actual business result, not just its technical message status.
 
@@ -2773,13 +2769,13 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Core
 
-**Short answer:** OData provides HTTP-based queries and business operations. IDoc provides structured messages for established application-integration scenarios. AIF adds processing, monitoring and recovery around supported interfaces. They can work together because they solve different needs. I choose the available business contract and delivery behavior first, then decide how operators will monitor it.
+**Short answer:** OData supports HTTP queries and operations. IDoc carries structured business messages between applications. AIF adds monitoring, processing and recovery to supported interfaces. Choose the business API and delivery model first, then the operational tools.
 
-**Reasoning and example:** A Fiori app needs to read the current status of one request, so a supported OData service can fit. An established partner already sends order messages through an IDoc scenario with asynchronous processing. Replacing that working contract just because OData sounds newer may add cost without improving the business process.
+**Reasoning and example:** A Fiori app reads the current order status through OData. A partner sends orders through an existing IDoc interface. AIF can help operators find and recover failed messages for that configured interface.
 
-AIF may help operators investigate and recover those messages if the interface is configured for it. It is not a third wire protocol competing with HTTP or IDoc transport. OData also supports system integration, not only UI screens, and IDocs need not wait for batch-only dispatch. The required response timing and supported application interface drive the choice.
+Check supported operations, expected response time, ordering, retries and available monitoring. OData also works between systems. IDoc dispatch can be immediate or deferred.
 
-**Avoid this mistake:** AIF is not a third wire protocol, OData is not limited to UI use, and IDoc is not restricted to batch-only dispatch.
+**Avoid this mistake:** AIF can work alongside IDoc. Treating them as mutually exclusive transport protocols hides their different roles.
 
 **Read and verify this answer:**
 
@@ -2802,11 +2798,11 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Level:** Senior
 
-**Short answer:** By reference, the method works on the caller's data directly. With VALUE on a CHANGING parameter, it works on a local value and copies it back when the method finishes normally. If an exception leaves the method, that normal copy-back does not happen. This can protect the caller's value, but it does not roll back database writes or changes to shared objects.
+**Short answer:** A CHANGING parameter passed by reference updates the caller's data immediately. With CHANGING VALUE, the method works on a local copy. ABAP copies it back on normal return. If an exception leaves the method, the caller keeps the original value.
 
-**Reasoning and example:** Start with a plain integer containing 10. A method changes its CHANGING parameter to 20 and then raises an exception that leaves the method. With reference passing, the caller can already see 20. With value passing, the caller retains 10 because the local result was not copied back. On normal completion, both forms can return the changed value.
+**Reasoning and example:** A method changes an integer from 10 to 20, then raises an exception caught by the caller. By reference, the caller sees 20. By value, the caller still sees 10. On normal return both forms deliver 20.
 
-That difference is important when changing an existing method signature. Tests must cover both successful completion and escaping exceptions. If the value contains an object reference, changing the referenced object is a separate effect: the copy still points to that object. VALUE is not a general undo mechanism for everything the method does.
+I test both exit paths before changing a signature. A copied reference still points to the same object, so a change to that object's state can remain visible even after an exception.
 
 **Avoid this mistake:** Pass-by-value is not a transaction rollback and does not clone objects behind reference parameters.
 
@@ -2844,13 +2840,13 @@ Compare the same assignment under two transfer modes. The final caller value is 
 
 **Level:** Advanced
 
-**Short answer:** The field symbol may still point to the previous successful target after a failed dynamic ASSIGN. IS ASSIGNED only says it points somewhere; it does not prove the latest lookup worked. I check the ASSIGN result immediately. Where supported, ELSE UNASSIGN makes failure clear. Otherwise I unassign before the lookup and handle failure before writing through the field symbol.
+**Short answer:** A failed dynamic ASSIGN can leave the field symbol pointing to its previous target. IS ASSIGNED reports that old binding too. I check sy-subrc immediately and use ELSE UNASSIGN where supported, or unassign the symbol before the lookup.
 
-**Reasoning and example:** A generic mapper first assigns component PRICE and writes an amount. It then tries the misspelled component PRCIE using the same field symbol. If that lookup fails but the old assignment remains, checking only IS ASSIGNED can allow the next write to change PRICE again. The program has updated a real field, but the wrong one.
+**Reasoning and example:** A mapper assigns PRICE, then looks for PRCIE by mistake. If the second lookup fails and the code checks only IS ASSIGNED, the next write may change PRICE again.
 
-I test the sequence of one successful lookup followed by one failed lookup. An isolated failure test can miss the stale assignment. The mapper should reject the unknown component or follow a clearly defined skip rule, and it must not write through the old alias. I verify release support before using ELSE UNASSIGN syntax.
+My regression test performs a successful lookup followed by a failed one. I check that the original field retains its value and that the unknown name is rejected or skipped according to the agreed rule.
 
-**Avoid this mistake:** An assigned field symbol is not evidence that the most recent dynamic ASSIGN succeeded.
+**Avoid this mistake:** A test that starts with an unassigned symbol can miss the stale binding.
 
 **Read and verify this answer:**
 
@@ -2873,13 +2869,13 @@ The first sequence can write to the previous target. The second takes a success 
 
 **Level:** Advanced
 
-**Short answer:** EXACT checks that an assignment or calculation can produce its target value without losing information. It raises an appropriate exception when that is impossible. CONV uses normal conversion rules and is not the same check. I catch conversion failures at the input boundary and explain them to the caller. I still validate business rules, because an exact value can still be forbidden.
+**Short answer:** I use EXACT when the input must fit the target type without information loss. It raises an exception if the required assignment or calculation cannot be exact. CONV applies normal conversion rules, which may allow rounding or truncation.
 
-**Reasoning and example:** An import receives a text value longer than the fixed-length target field. A normal conversion may discard characters, while a lossless conversion can reject that input. For a packed result with two decimals, a calculation such as one divided by three cannot be represented exactly, so EXACT is useful if rounding is prohibited.
+**Reasoning and example:** A five-character ID must fit a four-character field. A normal conversion could drop the last significant character. EXACT lets the import reject the row. Likewise, one third cannot fit exactly in a packed decimal field with two decimal places.
 
-If the business actually requires rounding, I apply the agreed rounding rule explicitly instead of treating every inexact result as invalid. I also check rules such as a positive amount, a known currency or an allowed identifier. EXACT can detect loss of technical information; it cannot decide whether a perfectly representable negative amount is acceptable for this document.
+I report the affected field and row when conversion fails. If rounding is part of the business rule, I apply it explicitly. I still check restrictions such as a positive amount and a valid currency.
 
-**Avoid this mistake:** EXACT does not prove that a technically representable value is an allowed business value.
+**Avoid this mistake:** A negative quantity can fit the target type exactly. Its business meaning still needs validation.
 
 **Read and verify this answer:**
 
@@ -2902,13 +2898,13 @@ A lost character, a one-cent difference, and a false maximum reveal three unrela
 
 **Level:** Senior
 
-**Short answer:** No. A filter value and a column name are different kinds of input. I pass values through host variables in static ABAP SQL where possible. For a configurable column or dynamic clause, I map approved choices to known SQL elements and reject anything else. Escaping quotes in a value does not make arbitrary SQL text safe or authorized.
+**Short answer:** No. I pass filter values as host variables in static ABAP SQL. For a dynamic sort column or direction, I map approved choices to known SQL elements and reject unknown options. Mandatory access checks apply independently of user filters.
 
-**Reasoning and example:** A customer name containing an apostrophe should be treated as a value, not assembled into executable SQL text. A requested sort option is different: I map an accepted choice such as newest to a known timestamp column and direction. I do not accept any string and insert it as ORDER BY syntax.
+**Reasoning and example:** A customer's name may contain an apostrophe. I pass it as data. For sorting, the choice “newest” maps to a known timestamp field in descending order. The client never supplies the ORDER BY clause itself.
 
-Mandatory authorization restrictions are built separately from optional user filters. The user must not be able to remove them by changing a filter or sort parameter. I test unknown columns, invalid directions and inputs containing SQL-like text, as well as ordinary names. Safe quoting protects one kind of value; it does not approve table names, operators, whole conditions or access to restricted data.
+I test unknown fields, invalid directions, ordinary names and restricted records. Adding or removing a search filter must leave the required authorization conditions in place.
 
-**Avoid this mistake:** Input that is safely quoted as a literal is not therefore safe as SQL syntax or an authorized data access.
+**Avoid this mistake:** Quoting a text value does not validate a column name or grant access to data. Check those separately.
 
 **Interviewer follow-ups:**
 
@@ -2944,13 +2940,13 @@ The apostrophe is intentionally harmless data on the left. The sort request on t
 
 **Level:** Senior
 
-**Short answer:** An empty ABAP selection range means no restriction for IN. It does not mean the user is allowed no values. If an authorization lookup returns no allowed plants, I return no data or reject the request before querying. I keep mandatory access restrictions separate from optional user filters. Nonempty ranges also have inclusion and exclusion rules, not just list membership.
+**Short answer:** An empty ABAP selection range places no restriction on IN. If the authorization lookup finds no permitted values, I deny access or return no data before the query. I keep this decision separate from optional search filters.
 
-**Reasoning and example:** A user has no permission for any plant. The helper returns an empty range, and a query uses WHERE plant IN that range as its only access check. The initial range does not narrow the selection, so the query can expose records the user should never see. The program must handle the no-permission result explicitly first.
+**Reasoning and example:** A user has access to no plants. Passing an empty range to WHERE plant IN @lt_plants would let every plant through that condition. I stop before querying and check that neither rows nor aggregate totals are returned.
 
-I test a user with no allowed plants, one allowed plant and relevant exclusions. I also test that adding or omitting a user search filter cannot remove the mandatory restriction. An empty optional filter may correctly mean show all permitted data; an empty authorization result means no permitted data. They must not share an ambiguous representation without an explicit check.
+A range containing only exclusions allows all values except those excluded. I test that separately from a range with one permitted plant. An empty optional search filter can still mean all permitted data.
 
-**Avoid this mistake:** An empty ABAP selection range is not the same as an SQL list containing zero allowed values.
+**Avoid this mistake:** Do not use the same empty range to represent both unrestricted access and no permission without a separate authorization result.
 
 **Interviewer follow-ups:**
 
@@ -2986,13 +2982,13 @@ A duplicate unique key preserves the original row for the specified insertion fo
 
 **Level:** Senior
 
-**Short answer:** I explain what inputs are accepted, what success means and what can change before a failure. The caller also needs to know whether the reservation is already saved, whether repeating the call is safe and who commits. Parameter types cannot answer those questions. I document these rules and test them so another implementation cannot quietly change the caller's expectations.
+**Short answer:** I document valid inputs, what a returned ID means and who commits the change. I also specify what may remain after a failure and how a retry is handled. I test those guarantees against each implementation.
 
-**Reasoning and example:** A caller needs to reserve two items together. The first implementation returns an ID but leaves saving to the caller. A replacement implementation returns an ID and commits immediately. Both can have the same ABAP signature, yet the second leaves the first reservation saved if reserving the second item fails.
+**Reasoning and example:** Two items must be reserved together. If reserve commits the first item immediately, a failure on the second can leave a partial reservation. If the caller owns the transaction, it can decide whether to save both changes or discard them.
 
-I therefore state whether reserve only prepares the change or makes it permanent. I also define repeated calls, invalid inputs and error results in ABAP Doc or the relevant API documentation. Tests include failure on the second item and inspect the first item afterward. Returning an ID is useful, but it is not proof that a save has happened or that rollback remains possible.
+I use ABAP Doc to explain whether the change is buffered or permanent. Tests cover invalid input, failure on the second item and a retry with the same business request ID.
 
-**Avoid this mistake:** RETURNING an identifier does not itself promise committed persistence, and a method name cannot replace a transaction contract.
+**Avoid this mistake:** An identifier can be assigned before the transaction commits. Check the persistence contract before treating it as confirmation.
 
 **Interviewer follow-ups:**
 
@@ -3028,13 +3024,13 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Level:** Senior
 
-**Short answer:** Usually no. Returning an empty result can make a technical failure look like a valid not-found result. I catch the failure where I can recover or turn it into a meaningful service error. If I wrap the exception, I keep PREVIOUS so the original cause remains available. Missing data, a rejected business request and an unavailable dependency should remain distinguishable.
+**Short answer:** Usually no. An empty result can hide a failed read as missing data. I catch the specific exception where I can recover or translate it into a meaningful service error. When wrapping it, I preserve the original cause in PREVIOUS.
 
-**Reasoning and example:** A pricing repository cannot be reached. If the service catches CX_ROOT and returns an empty price, the caller might assume no price exists and apply a default such as zero. A network problem has now become an apparently valid business result, which is more dangerous than a clear error.
+**Reasoning and example:** A pricing service cannot reach its repository. If it returns an empty price, checkout may assume the item costs zero. I distinguish an unavailable source, a confirmed missing price and a business rejection, then test all three outcomes.
 
-I define separate handling for a confirmed missing price and a failed attempt to read the price. The service can expose a useful unavailable message while preserving the low-level cause for diagnosis. Tests simulate both cases and verify that neither accidentally produces a successful free item. A broad catch can be appropriate at a final error-handling point, but not as permission to invent success data.
+A top-level handler may catch CX_ROOT to log a failure and return safe feedback. I keep technical diagnostics available for support without exposing sensitive details to the user.
 
-**Avoid this mistake:** Broad catch-and-default handling is not resilience when it changes an unknown outcome into valid-looking data.
+**Avoid this mistake:** A fallback value is safe only when the business contract explicitly allows it for that failure.
 
 **Interviewer follow-ups:**
 
@@ -3070,13 +3066,13 @@ The table names three exit paths that require separate reasoning. The exception 
 
 **Level:** Senior
 
-**Short answer:** I would use Strategy for country-specific approval rules. The coordinator keeps the workflow, and the selected strategy returns the rule decision. Template Method fits a shared sequence where subclasses intentionally fill in a few fixed steps. Here the rule can vary without changing the coordinator class. I would only choose inheritance if the shared sequence and permitted overrides are clear requirements.
+**Short answer:** I choose Strategy when each country supplies a different approval rule and the workflow stays the same. The coordinator asks the selected strategy for a decision. Template Method fits a shared algorithm whose base class delegates specific steps to subclasses.
 
-**Reasoning and example:** The application receives an order for 8,000 EUR and supplies the appropriate country rule. In this example, the DE rule requires a manager above 5,000 EUR, while the FR rule uses 10,000 EUR. The same amount therefore requires a manager for DE but not for FR. Each rule receives the required order data and returns a decision, such as the required approver. It should not secretly commit, send email or change global data. The coordinator stays responsible for applying the decision and continuing the workflow.
+**Reasoning and example:** Suppose the DE rule needs a manager above EUR 5,000 and the FR rule above EUR 10,000. For EUR 8,000 the DE strategy requests a manager and the FR strategy does not. These thresholds are illustrative.
 
-I test that coordinator with several rules and verify the same success and failure expectations. If countries later need different process sequences, I review the workflow itself instead of adding increasingly powerful subclass hooks. Strategy works best when the changing part is a replaceable rule. Template Method works when a stable base algorithm deliberately controls which steps subclasses may customize.
+I test each rule at its threshold and run both through the same coordinator. The coordinator applies the decision and controls the transaction. If the countries need different sequences of steps, I revisit the workflow itself.
 
-**Avoid this mistake:** Choosing inheritance solely to share code, or allowing a rule implementation to take over transaction ownership.
+**Avoid this mistake:** A rule that commits, sends mail or modifies global state can affect the workflow before the coordinator accepts its decision.
 
 **Interviewer follow-ups:**
 
@@ -3089,7 +3085,7 @@ I test that coordinator with several rules and verify the same success and failu
 - Explains why composition or inheritance fits this case
 - Keeps rules replaceable and separately testable
 
-**Verification evidence:** Run identical coordinator contract tests with two country rules and a test double; assert decision and side-effect boundaries.
+**Verification evidence:** Run the same workflow with two country rules and a test double. Check the decision and verify that no rule commits the transaction.
 
 **Read and verify this answer:**
 
@@ -3113,13 +3109,13 @@ The same 700 EUR request receives different policy decisions through the same St
 
 **Level:** Senior
 
-**Short answer:** An Adapter can translate the application request and errors into the legacy API format. A Facade can offer one posting operation over prepare, check and post. Both may be useful, but they must preserve failures, authorization and commit rules. I inspect the actual underlying calls. Neither wrapper makes an unreleased API available to ABAP Cloud or removes an internal commit.
+**Short answer:** I can use both. The Adapter maps the request to legacy parameters and translates results and errors back. The Facade coordinates prepare, check and post as one operation. I verify the underlying API's release, permissions and commit behavior before exposing it.
 
-**Reasoning and example:** The application sends a simple posting request. An adapter maps it into the required function-module structures and converts responses into meaningful results. A facade coordinates prepare, check and post, and stops before posting when the check fails. I test mapping separately from that sequence so errors are easy to locate.
+**Reasoning and example:** The adapter maps an explicit zero amount to the right function-module field. The facade calls prepare and check. If check rejects the document, the facade returns the rejection and never calls post. I test the mapping and sequence separately.
 
-Important cases include an explicit zero amount, a warning that must be handled according to the API rules and a remote timeout with an unknown outcome. A timeout is not always proof that nothing was posted. The caller needs enough information to reconcile rather than repeat the operation blindly. The wrapper must expose those facts instead of making the API look safer than it is.
+A warning may require action. A timeout after post leaves the outcome uncertain, so the caller needs a way to reconcile the document before retrying.
 
-**Avoid this mistake:** Treating any wrapper as both a supported API and a transaction adapter without inspecting its dependencies.
+**Avoid this mistake:** A wrapper cannot remove a hidden commit or change the release status of the underlying API.
 
 **Interviewer follow-ups:**
 
@@ -3132,7 +3128,7 @@ Important cases include an explicit zero amount, a warning that must be handled 
 - Preserves commit rules and API release restrictions
 - Tests important values and error mapping
 
-**Verification evidence:** Trace all three steps with injected failures and inspect dependency release state; assert no hidden commit or swallowed business rejection.
+**Verification evidence:** Check that the API is released for your use. Simulate a failure at each step and verify that no step commits early or hides a business rejection.
 
 **Read and verify this answer:**
 
@@ -3156,13 +3152,13 @@ Mapping, orchestration and added behavior are different responsibilities. The lo
 
 **Level:** Senior
 
-**Short answer:** A testable interface can still hide an incorrect implementation. Direct table reads can miss changes waiting in the RAP transaction buffer. I first define whether the repository should read saved data or the current transaction state. For BO logic that needs current changes, I use suitable EML access. I do not write managed tables directly and bypass the RAP behavior checks.
+**Short answer:** A direct SELECT can miss unsaved changes in RAP's transactional buffer. I specify whether callers need the last persisted data or current transaction state. For current BO state I use EML where permitted and leave managed persistence to RAP.
 
-**Reasoning and example:** An operation changes an item, and a validation then reads it through a repository before save. If the repository selects the database table, it can return the old value even though the current RAP transaction already contains the new one. Newly created or deleted instances make the difference even more obvious.
+**Reasoning and example:** An item quantity changes from 2 to 5. Before save, a validation reading the database directly can still see 2. A read of the current BO state through EML should see 5. I test this through the actual behavior implementation.
 
-A reporting read of persisted data may legitimately use a different approach. I give those needs distinct names or responsibilities so callers understand which state they receive. Tests should cover update-then-read, create-then-read and delete-then-read before save using the real BO path. A convenient fake returning expected rows will not reveal a production implementation that reads the wrong state, and a second home-made buffer adds more consistency problems.
+I also check unsaved creates and deletes, rollback and successful save. A report that explicitly needs persisted state can use a separate read path. I name the two operations clearly so callers know which state each returns.
 
-**Avoid this mistake:** Equating a mockable interface with correct behavior or recreating RAP's transactional buffer in a second general-purpose cache.
+**Avoid this mistake:** A fake repository that always returns 5 would hide the stale read. A second cache can introduce another inconsistent copy.
 
 **Interviewer follow-ups:**
 
@@ -3179,6 +3175,7 @@ A reporting read of persisted data may legitimately use a different approach. I 
 
 **Read and verify this answer:**
 
+- [SAP: Consuming RAP business objects with EML](https://help.sap.com/docs/abap-cloud/abap-keywords/abap-eml-consuming-rap-bos) - Compare the current transaction state with rows read directly from the database.
 - [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
 - [SAP RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Defines transaction rules; Repository is a scenario abstraction, not a claim that SAP requires this pattern.
 
@@ -3199,13 +3196,13 @@ A direct persistence read returns 100 while the transaction already sees 120. Th
 
 **Level:** Senior
 
-**Short answer:** I would remove the current approver from long-lived shared mutable state. I would pass the relevant context explicitly and use an operation-scoped service, or a cache with clear keys and refresh rules. An ABAP singleton normally belongs to an internal session, not the whole system. Its lifetime can still span several operations or tests. Forcing test order does not fix that design.
+**Short answer:** An ABAP Singleton can outlive several requests or tests in one internal session. I pass the approval context explicitly and scope the decision to one operation. If caching is justified, I define the complete key, expiry and invalidation rules.
 
-**Reasoning and example:** One test asks for an approver for company A and populates the singleton. A later test for company B reuses the cached value and gets the wrong approver. Similar trouble can occur when a job processes several contexts. The cache stored current approver without saying current for which request or policy.
+**Reasoning and example:** The first test caches the approver for company A. The second asks for company B but receives A's approver. The same error can affect a background job processing several companies in one session.
 
-I make that context explicit in the operation and, if caching is needed, include every relevant distinction in its key and invalidation rules. Tests get controlled service instances. A reset method may temporarily isolate legacy tests, but production must still have the correct lifetime. Clearing a cache between tests cannot repair an application that mixes request-specific decisions during normal use.
+I give each test a controlled provider and check that switching company or policy version produces the right decision. I also run both requests in one session to catch an incorrect production cache key.
 
-**Avoid this mistake:** Claiming singleton means one system-wide instance or solving hidden state solely by forcing test order.
+**Avoid this mistake:** A forced test order or a reset between tests can hide a cache lifetime bug that still affects production.
 
 **Interviewer follow-ups:**
 
@@ -3218,7 +3215,7 @@ I make that context explicit in the operation and, if caching is needed, include
 - Passes request-specific context explicitly
 - Separates isolated tests from a correct production cache
 
-**Verification evidence:** Run tests in multiple orders and reuse one session across different users or contexts; assert no stale decisions and deterministic dependency replacement.
+**Verification evidence:** Run tests in several orders. Simulate two user contexts in one session and ensure each decision uses the correct context.
 
 **Read and verify this answer:**
 
@@ -3242,13 +3239,13 @@ A registered local handler can update an ALV, while an external process needs tr
 
 **Level:** Senior
 
-**Short answer:** No. A CDS table function's AMDP database function must be read-only under its documented rules. I remove the write and check every source and join for correct client handling. Business authorization is a separate check: an outer CDS rule does not automatically protect every internal SQLScript read. I also verify target support and allowed dependencies.
+**Short answer:** No. A CDS table function must be read-only. I remove the write and verify client isolation in each data source and join. I check user permissions separately because an outer CDS access rule cannot protect every internal SQLScript read.
 
-**Reasoning and example:** Two clients contain purchase order 4711. If a SQLScript join matches only the order number, it can combine records from both clients and produce the wrong total or expose data. Filtering the final rows may not undo a total already contaminated by that join. I check client handling in the actual sources and joins, then test overlapping keys.
+**Reasoning and example:** Two clients each have purchase order 4711. If both clients' rows are visible to a join on order number alone, the total can include items from both orders. Filtering the final result cannot repair a total already calculated from the wrong rows.
 
-I separately test users with different purchasing permissions through the real supported read path. SQLScript does not automatically reproduce ABAP SQL or CDS access checks. I also review return types, intended rows and USING dependencies. If supported CDS or ABAP SQL already solves the task, it may be simpler. General AMDP capabilities are broader than this read-only table-function case.
+I test overlapping keys and allowed and denied purchasing roles through the actual read path. I inspect the client-handling options, USING dependencies and return types. If supported ABAP SQL or CDS can express the calculation, I compare that simpler option too.
 
-**Avoid this mistake:** The CDS table function is read-only. ABAP Cloud also restricts AMDP procedures to reads; Standard ABAP procedure capabilities are broader. None of these options grants permission to read any SAP table.
+**Avoid this mistake:** ABAP for Cloud Development also requires read-only, client-safe AMDP procedures. Standard ABAP allows broader procedure capabilities. Read-only access still needs authorization.
 
 **Interviewer follow-ups:**
 
@@ -3265,6 +3262,7 @@ I separately test users with different purchasing permissions through the real s
 
 **Read and verify this answer:**
 
+- [SAP: Client handling in AMDP](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABENAMDP_CLIENT_HDL_DEF.html) - Check the client-safety requirements for the actual method and its dependencies.
 - [SAP CDS table functions: SQLScript, read-only and client safety](https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html) - This source was reviewed for 2025 FPS01. Verify the same feature and rules in your actual target release.
 - [SAP ABAP data models and access-control concepts](https://help.sap.com/docs/abap-cloud/abap-data-models/learn) - Explains CDS models and authorization separately. The example tests across clients and user permissions are original study guidance.
 
@@ -3285,13 +3283,13 @@ A two-language text join duplicates both item amounts. Repair the relationship b
 
 **Level:** Senior
 
-**Short answer:** Git stores source history, and abapGit transfers supported development objects. Neither proves that the feature is deployed and usable. I choose the delivery route supported by the actual ABAP product, then verify the target version, activation, tests and configuration. A real service check must show that the intended user can work and a denied user cannot.
+**Short answer:** Git records source history and abapGit transfers supported objects. I still need the target product's delivery process, a successful import and activation, test results and configuration checks. I verify the real service with users who should be allowed and denied access.
 
-**Reasoning and example:** A pull request passes local lint, but the target system may still reject an object during activation or lack a required dependency. I link the source revision to the component versions, delivery identifiers and target import evidence. For BTP ABAP environment, supported transport/gCTS or add-on scenarios may apply; other ABAP Cloud products have their own delivery routes.
+**Reasoning and example:** The source passes lint, but a missing dependency prevents activation in the target system. I link the tested revision to component versions, delivery IDs and import logs. SAP BTP ABAP environment supports delivery scenarios such as gCTS or an add-on, depending on the landscape.
 
-The target checks include syntax, activation, ATC, meaningful ABAP Unit tests and relevant integration tests. I also verify service access, communication setup and recovery ownership. Local lint is not SAP activation, and mocks do not prove real permissions. Technical identities and secrets stay out of Git. A source export alone is not a complete application deployment.
+I verify syntax, activation, ATC, ABAP Unit and integration results for that revision. I check publication, roles, communication settings and recovery ownership. Credentials stay out of version control.
 
-**Avoid this mistake:** An abapGit push is not a transport release, and gCTS is not another name for abapGit. Delivery routes differ across ABAP Cloud products.
+**Avoid this mistake:** An abapGit push does not release a transport. gCTS is a separate delivery mechanism. Check which route the target product supports.
 
 **Interviewer follow-ups:**
 

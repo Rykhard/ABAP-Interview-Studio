@@ -1,6 +1,6 @@
 # Core development mechanisms
 
-Build reliable checks, tests and data flows with small examples. Shared Objects guidance is specific to classic Standard ABAP; verify the release and API contract before using any excerpt.
+Use these examples to review access checks, shared state, SQL ordering, test setup and diagnostics. The Shared Objects examples apply to classic Standard ABAP. Verify the release and API contract before using an excerpt.
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
@@ -8,20 +8,21 @@ Build reliable checks, tests and data flows with small examples. Shared Objects 
 
 **Level:** Core
 
-**Short answer:** An administrator assigns roles that give a user the required authorizations. An authorization object groups the fields to check, such as activity and company. AUTHORITY-CHECK compares the requested values with the current user's authorizations. Check sy-subrc immediately: zero means success; any other result must stop the protected operation. The statement reports the result; your code must enforce it.
+**Short answer:** Roles grant authorizations. An authorization object groups fields such as activity and company code. AUTHORITY-CHECK tests the requested values against the user's authorizations. I check sy-subrc immediately and stop the protected operation on every nonzero result.
 
-**Reasoning and example:** A user may display orders in company 1000 but cannot change them. Checking ACTVT 02 and BUKRS 1000 against the application authorization object fails for that user. The application must then reject the change before it writes anything. Checking display activity 03 would answer the wrong question.
+**Reasoning and example:** A user may display orders in company code 1000 but cannot change them. For an update I check ACTVT 02 with BUKRS 1000 on the appropriate object. A display check using ACTVT 03 would succeed while answering the wrong question.
 
-The object and its fields must already exist and match the application security design. Read the organizational value from trusted data, not an unchecked client claim. Do not run another statement that changes sy-subrc before evaluating it. Test an allowed user and a denied user; a hidden button is not the check.
+I take the company code from trusted data and test both allowed and denied users. In classic Standard ABAP, sy-subrc can also be zero if the check indicator disables a check or if the statement runs in update processing. I enforce the check before handing work to the update task.
 
-In classic AS ABAP, an administrator maintains authorizations in PFCG roles and generates authorization profiles for assigned users. SAP BTP ABAP environment uses IAM apps, business catalogs and business roles with appropriate restrictions. Administration depends on the product; PFCG is not a universal Cloud setup screen. A role named Approver does not by itself prove that the required field values are present.
+Classic PFCG roles use generated authorization profiles. SAP BTP ABAP environment uses IAM apps, business catalogs, business roles and restrictions. I verify the actual authorization values behind each role.
 
-In RAP, separately check service access, read restrictions through CDS DCL and operation permissions through global/instance authorization. These layers complement one another. An accessible Fiori tile does not automatically grant every order, and an allowed read does not permit Submit. ADV-02 and TEST-06 explain those boundaries further.
+In RAP I check service access, CDS DCL for reads and global or instance authorization for operations separately. Access to a Fiori tile or permission to read an order does not grant Submit. See ADV-02 and TEST-06.
 
-**Avoid this mistake:** AUTHORITY-CHECK only reports its result. Ignoring a nonzero sy-subrc leaves the protected operation open.
+**Avoid this mistake:** The statement reports a result. The application must enforce it before reading protected data or making changes.
 
 **Read and verify this answer:**
 
+- [SAP: AUTHORITY-CHECK OBJECT](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/authority-check-object?locale=en-US&state=PRODUCTION&version=classic_2025) - Check exceptions to normal authorization processing, including update tasks and check indicators.
 - [SAP Learning: AUTHORITY-CHECK](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-the-authority-check-statement_a60b8989-12c1-4764-89b2-e168feae035d) - Explains the object fields, immediate sy-subrc evaluation and the application responsibility to deny access. The custom object in the example is an explicit prerequisite.
 - [SAP Learning: roles and authorization profiles](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles) - Classic AS ABAP role administration; not a universal cloud procedure.
 - [SAP BTP ABAP environment: authorization basics](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/authorization-basics) - Business-user IAM apps, catalogs, roles and restrictions; read and operation checks remain distinct.
@@ -30,16 +31,19 @@ In RAP, separately check service access, read restrictions through CDS DCL and o
 
 **Level:** Advanced
 
-**Short answer:** In classic ABAP, Shared Objects can hold reusable objects in shared memory on an application server. They are useful for a read-heavy cache, not as a durable work queue. Define the area in SHMA, attach with the required access mode, and detach correctly. Plan rebuilding and invalidation so readers do not rely on stale data.
+**Short answer:** In classic Standard ABAP, Shared Objects can cache frequently read data across sessions on one application server. I define an area in SHMA, attach in the required mode and release the handle correctly. I plan how to invalidate and rebuild the cache.
 
-**Reasoning and example:** Suppose many sessions read the same tax configuration on server A. ATTACH_FOR_READ accesses an available area version. ATTACH_FOR_WRITE creates a new version; ATTACH_FOR_UPDATE copies the active version when versioning is enabled, or attaches to the active version without versioning. Release read handles with DETACH; finish changes using DETACH_COMMIT or discard them with DETACH_ROLLBACK. Handle missing versions and lock conflicts.
+**Reasoning and example:** Many sessions on server A read the same tax settings. I use ATTACH_FOR_READ for an available version and DETACH when finished. Server B has separate memory, so a change of rates needs a refresh policy on each relevant server.
 
-If configuration changes from version 4 to 5, readers need an invalidation and rebuild policy. Server B does not automatically share server A's memory contents. Restart or invalidation must not lose the only record of pending business work. DETACH_COMMIT concerns the area handle; it is not a general database COMMIT substitute, and transactional areas have additional rules. This is classic Standard ABAP guidance, not a promise of ABAP Cloud API availability.
+ATTACH_FOR_WRITE creates a new version. ATTACH_FOR_UPDATE copies the active version when versioning is enabled and modifies it in place otherwise. I handle missing versions and lock conflicts.
 
-**Avoid this mistake:** A cache is replaceable. Do not use application-server shared memory as the only durable record of messages or unfinished transactions.
+DETACH_COMMIT ends the change and DETACH_ROLLBACK discards it. After rollback of a change, the previous version remains available with versioning. Without versioning, there may be no active version left. Transactional areas have additional database commit rules.
+
+**Avoid this mistake:** A restart can clear the cache. Persist pending work elsewhere. DETACH_COMMIT does not replace a database commit.
 
 **Read and verify this answer:**
 
+- [SAP: CL_SHM_AREA](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/shared-objects-cl-shm-area?locale=en-US&state=PRODUCTION&version=classic_2025) - Compare lock acquisition, DETACH_COMMIT and DETACH_ROLLBACK with and without area versioning.
 - [SAP: Access to shared object area instances](https://help.sap.com/saphelp_ewm900/helpdata/en/4a/024f8fa216088ee10000000a421937/content.htm) - Describes read, write and update attachment and detachment. Versioning and transactional-area settings affect the lifecycle.
 - [SAP: Shared Objects example](https://help.sap.com/docs/SAP_NETWEAVER_731_BW_ABAP/82df8bac7dc8428bbc4c733e0de4ba60/4a0128aea23736eae10000000a421937.html) - Shows SHMA, the area root and a minimal create/read lifecycle in classic ABAP. Verify the target release and server scope.
 - [SAP: Shared Objects introduction](https://help.sap.com/saphelp_gbt10/helpdata/en/4a/0150f7a23736eae10000000a421937/content.htm?no_cache=true) - Defines shared memory on one application server and shared-memory-enabled classes.
@@ -48,13 +52,15 @@ If configuration changes from version 4 to 5, readers need an invalidation and r
 
 **Level:** Advanced
 
-**Short answer:** Use a stable order with a tie-breaker, such as changed_at plus a unique ID. Continue after the last complete pair, not after the timestamp alone. Limit each page and keep a fixed upper boundary for the run. This avoids one common paging gap, but timestamps alone do not guarantee a complete or consistent delta feed.
+**Short answer:** I order by changed_at and a unique ID, then resume after the last complete pair. The continuation condition and ORDER BY must use the same order. I fix an upper boundary for the run and separately handle late commits and deletions.
 
-**Reasoning and example:** Orders 7 and 9 both changed at 09:00; order 10 changed at 09:01. If a page ends at (09:00, 7), the next page must include (09:00, 9), then (09:01, 10). A condition changed_at > 09:00 would lose order 9. Use the same pair in the continuation condition and ORDER BY, and advance the extraction checkpoint after the page and continuation are durably staged atomically, or after downstream confirmation when no durable stage exists. Track staged delivery separately.
+**Reasoning and example:** Orders 7 and 9 changed at 09:00. Order 10 changed at 09:01. After (09:00, 7), the next page must include (09:00, 9) and then (09:01, 10). I select later timestamps or the same timestamp with a larger ID.
 
-A transaction can receive a timestamp before it commits and become visible after the reader has passed that position. Rows may also change between pages. A fixed upper time does not create a database snapshot or capture deletions. For reliable extraction, prefer a supported delta or change-log contract; otherwise define overlap, deduplication, deletion handling and reconciliation from the source guarantees. The accompanying example illustrates ordering on fixed in-memory data only.
+I advance the checkpoint only after saving the page and its continuation together in durable storage, or after the receiver confirms delivery if there is no staging area. I track delivery of staged records separately.
 
-**Avoid this mistake:** A timestamp plus ID fixes ties, not late commits. Do not describe keyset paging alone as exactly-once delivery or a consistent snapshot.
+A row can become visible after its timestamp has already been passed. A fixed upper time cannot freeze the database or capture deletions. I prefer a supported change log or delta mechanism. Otherwise I define overlap, deduplication, deletion handling and reconciliation. The code example uses fixed in-memory data.
+
+**Avoid this mistake:** The pair resolves ties. It cannot guarantee a consistent snapshot or exactly-once delivery on its own.
 
 **Read and verify this answer:**
 
@@ -64,16 +70,17 @@ A transaction can receive a timestamp before it commits and become visible after
 
 **Level:** Core
 
-**Short answer:** setup runs before each test method; teardown runs afterwards. class_setup runs once before the class tests, and class_teardown once after them. Use setup for fresh mutable test data. Keep tests independent of execution order. RISK LEVEL HARMLESS describes the intended risk; it does not turn unsafe code into a sandbox.
+**Short answer:** ABAP Unit runs class_setup once before the class's tests and class_teardown once after them. Each test method gets its own setup before execution and teardown afterwards. I reset mutable data in setup so tests can run in any order.
 
-**Reasoning and example:** Two tests check a total calculator. setup creates a new input table containing 40 and 60 before each test. One test expects 100. The other clears its input and expects 0. Because each gets fresh data, running the empty-input test first must not break the total test.
+**Reasoning and example:** Two tests use a table containing 40 and 60. One expects a total of 100. The other clears the table and expects 0. Because setup rebuilds the table for each test, running the empty case first cannot break the total test.
 
-Use class_setup for an expensive shared test environment when appropriate, then reset its mutable data in setup. Destroy that environment in class_teardown and release per-test resources in teardown. The example needs no external cleanup because it only uses local memory. A real database write or remote call still needs deliberate isolation; the HARMLESS label does not intercept it.
+I create an expensive shared test environment in class_setup when appropriate and destroy it in class_teardown. Per-test resources belong in teardown. Real database writes and remote calls need explicit isolation even for a test marked RISK LEVEL HARMLESS.
 
-**Avoid this mistake:** Do not make one test prepare data for another. Shared mutable fixtures and unsafe dependencies remain problems even with RISK LEVEL HARMLESS.
+**Avoid this mistake:** Set up each test independently. RISK LEVEL HARMLESS cannot prevent state leaking between tests or isolate a live dependency.
 
 **Read and verify this answer:**
 
+- [SAP: ABAP Unit execution sequence](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US) - Compare the lifetime of a class fixture with setup and teardown for each test.
 - [SAP: ABAP Unit fixtures and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/14_ABAP_Unit_Tests.md) - Describes the lifecycle methods and test isolation. The small total calculator is an original teaching fixture.
 - [SAP: Test attributes](https://help.sap.com/saphelp_gbt10/helpdata/EN/49/25667929ac16b7e10000000a42189d/content.htm?no_cache=true) - Risk declarations control which tests may run; they are not an automatic isolation mechanism.
 
@@ -81,13 +88,13 @@ Use class_setup for an expensive shared test environment when appropriate, then 
 
 **Level:** Core
 
-**Short answer:** Logs describe individual events. Metrics summarize measurements, such as request counts and duration. Traces connect the stages of one request across components. Use them together: a metric reveals a pattern, a trace locates a slow stage, and a log explains a specific failure. Correlation IDs connect evidence without recording entire business payloads.
+**Short answer:** Metrics show how often requests fail or slow down. A trace follows one request across components and shows where time was spent. Logs describe individual events and errors. A shared request ID helps connect a trace with the relevant log entries.
 
-**Reasoning and example:** Request Q7 reads the database quickly, then its HTTP call times out and retries once. A log records the timeout and correlation ID. A retry counter increases by one. A trace with database and HTTP spans shows where the time went. Together they distinguish a slow remote dependency from slow SQL.
+**Reasoning and example:** Request Q7 reads the database quickly, then an HTTP call times out and retries once. The retry counter increases by one. The trace shows most time in the HTTP spans, and the log gives the timeout details for Q7.
 
-Keep metric dimensions bounded, such as operation and outcome; avoid a new series for every request ID. Put suitable IDs in logs or traces instead, with access controls and redaction. Distinguish event time from the time telemetry was observed or collected: delayed delivery must not make yesterday's failure look like today's new event.
+I keep metric labels bounded, for example by operation and outcome. Individual IDs belong in controlled logs or traces with sensitive data removed. I distinguish the time an error occurred from the time monitoring received it so a delayed record does not look like a new incident.
 
-**Avoid this mistake:** Logging every payload creates noise and can expose secrets. A request ID is useful for correlation but usually a poor metric dimension.
+**Avoid this mistake:** A request ID used as a metric label can create one time series per request. Recording full payloads can expose sensitive data.
 
 **Read and verify this answer:**
 

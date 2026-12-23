@@ -6,11 +6,11 @@
     ],
     "language": "ABAP",
     "code": "CONSTANTS co_object TYPE c LENGTH 10 VALUE 'ZORDER'.\nCONSTANTS co_change TYPE c LENGTH 2 VALUE '02'.\nallowed = abap_false.\nAUTHORITY-CHECK OBJECT co_object\n  ID 'ACTVT' FIELD co_change\n  ID 'BUKRS' FIELD company_code.\nIF sy-subrc <> 0.\n  RETURN.\nENDIF.\nallowed = abap_true.",
-    "title": "Проверь право на изменение до выполнения операции",
-    "intro": "При отказе результат остаётся false.",
-    "context": "Тело метода проверки авторизации с IMPORTING company_code TYPE bukrs и RETURNING VALUE(allowed) TYPE abap_bool. Предпосылка: пользовательский объект авторизации ZORDER уже существует, содержит ровно ACTVT и BUKRS, а роли настроены. Вызывающий код обязан отклонить false до защищаемой операции.",
-    "outcome": "При company_code 1000 пользователь с правом только на просмотр получает отказ. Пользователь с разрешённой активностью 02 для компании 1000 проходит эту проверку.",
-    "caveat": "Метод только проверяет разрешение и не изменяет бизнес-данные. Определи компанию по защищаемому объекту, не доверяя входному значению без проверки. Операции фреймворка по-прежнему требуют своего контракта ответа об авторизации.",
+    "title": "Проверка права на изменение до выполнения операции",
+    "intro": "Метод возвращает abap_true только при нулевом коде возврата. При отказе результат остаётся abap_false.",
+    "context": "Метод принимает company_code типа bukrs и возвращает allowed типа abap_bool. Нужны объект полномочий ZORDER ровно с двумя полями ACTVT и BUKRS и настроенные роли. При abap_false вызывающий код обязан остановиться до выполнения защищённой операции.",
+    "outcome": "При активной проверке для балансовой единицы 1000 права на просмотр недостаточно. Доступ получит пользователь с полномочием на действие 02 в этой единице.",
+    "caveat": "Метод только проверяет полномочия. Балансовую единицу определяйте по защищаемому объекту и сверяйте с входным значением. Если операцией управляет фреймворк, передайте ему результат проверки в предусмотренном формате.",
     "highlights": [
       {
         "lines": [
@@ -19,8 +19,8 @@
           5,
           6
         ],
-        "label": "Проверь нужную операцию",
-        "explanation": "Начальное значение результата — false. ACTVT 02 проверяет право на изменение, а не на просмотр."
+        "label": "Проверить нужное действие",
+        "explanation": "Изначально операция запрещена. Значение 02 поля ACTVT соответствует изменению. Одного права на просмотр для этого недостаточно."
       },
       {
         "lines": [
@@ -29,8 +29,8 @@
           9,
           10
         ],
-        "label": "Сразу используй результат",
-        "explanation": "Между проверкой и IF нет инструкции, способной перезаписать sy-subrc. Любой ненулевой результат возвращает false."
+        "label": "Сразу проверить код возврата",
+        "explanation": "IF идёт сразу после AUTHORITY-CHECK, поэтому результат в sy-subrc не успеет измениться. При любом ненулевом коде метод вернёт abap_false."
       }
     ],
     "references": [
@@ -47,11 +47,11 @@
     ],
     "language": "ABAP",
     "code": "TYPES: BEGIN OF ty_change,\n         changed_at TYPE timestamp,\n         order_id   TYPE i,\n       END OF ty_change.\nDATA lt_changes TYPE SORTED TABLE OF ty_change\n  WITH UNIQUE KEY changed_at order_id.\nlt_changes = VALUE #(\n  ( changed_at = '20261013090000' order_id = 7 )\n  ( changed_at = '20261013090000' order_id = 9 )\n  ( changed_at = '20261013090100' order_id = 10 ) ).\nCONSTANTS co_after_time TYPE timestamp VALUE '20261013090000'.\nCONSTANTS co_after_id TYPE i VALUE 7.\nCONSTANTS co_upper_time TYPE timestamp VALUE '20261013090100'.\nCONSTANTS co_page_size TYPE i VALUE 2.\nDATA lt_page TYPE STANDARD TABLE OF ty_change WITH EMPTY KEY.\nLOOP AT lt_changes INTO DATA(ls_change)\n  WHERE ( changed_at > co_after_time OR\n        ( changed_at = co_after_time AND order_id > co_after_id ) )\n    AND changed_at <= co_upper_time.\n  APPEND ls_change TO lt_page.\n  IF lines( lt_page ) = co_page_size.\n    EXIT.\n  ENDIF.\nENDLOOP.",
-    "title": "Не потеряй вторую запись с тем же timestamp",
-    "intro": "Продолжай после пары timestamp и ID.",
-    "context": "Самодостаточный фрагмент метода с неизменяемыми учебными UTC timestamp во внутренней таблице. Показывает условие продолжения и страницу из двух строк, а не выгрузку из БД или реальный cursor.",
-    "outcome": "lt_page содержит заказы 9 и 10 именно в этом порядке. Заказ 9 не теряется, хотя его timestamp совпадает с timestamp в checkpoint.",
-    "caveat": "Источник зафиксирован в памяти. Для SQL нужны такой же однозначный ORDER BY, ограничение числа строк, подходящие индексы и delta-контракт источника. Пример не решает проблему поздних COMMIT, удалений или параллельных изменений.",
+    "title": "Как не пропустить запись с той же меткой времени",
+    "intro": "Чтобы продолжить чтение со следующей строки, сохраните и метку времени, и идентификатор последней записи.",
+    "context": "Метод выбирает страницу из двух строк по фиксированным меткам времени UTC. Данные находятся во внутренней таблице. Чтения из базы и курсора здесь нет.",
+    "outcome": "В lt_page попадут заказы 9 и 10 в указанном порядке. Заказ 9 не потеряется, хотя время его изменения совпадает с меткой контрольной точки.",
+    "caveat": "Для SQL нужны тот же порядок в ORDER BY, лимит строк, подходящие индексы и правила выгрузки изменений. Здесь данные неизменны. Позднюю фиксацию, удаления и параллельные изменения учитывайте отдельно.",
     "highlights": [
       {
         "lines": [
@@ -62,8 +62,8 @@
           9,
           10
         ],
-        "label": "Задай стабильный порядок",
-        "explanation": "Ключ сортирует по changed_at, затем по order_id. У заказов 7 и 9 одинаковый timestamp."
+        "label": "Задать однозначный порядок",
+        "explanation": "Ключ сортирует записи по changed_at, затем по order_id. У заказов 7 и 9 время изменения одинаковое."
       },
       {
         "lines": [
@@ -72,8 +72,8 @@
           18,
           19
         ],
-        "label": "Продолжай после полной пары",
-        "explanation": "При равном timestamp выбираются ID больше 7. Фиксированное верхнее время ограничивает текущий запуск."
+        "label": "Продолжить после последней пары значений",
+        "explanation": "При совпадении времени выбираются заказы с ID больше 7. Записи позже границы co_upper_time в эту выгрузку не попадут."
       },
       {
         "lines": [
@@ -83,8 +83,8 @@
           23,
           24
         ],
-        "label": "Ограничь страницу",
-        "explanation": "После двух строк — 9 и 10 — цикл заканчивается. Сдвигай checkpoint после атомарного надёжного сохранения страницы и точки продолжения в staging либо после подтверждения получателя, если staging нет. У доставки отдельное состояние."
+        "label": "Ограничить размер страницы",
+        "explanation": "Цикл завершится после заказов 9 и 10. Страницу и контрольную точку сохраняйте одной транзакцией. Без промежуточного хранилища обновляйте точку после подтверждения получателя. Доставку отслеживайте отдельно."
       }
     ],
     "references": [
@@ -101,11 +101,11 @@
     ],
     "language": "ABAP",
     "code": "CLASS lcl_total DEFINITION FINAL.\n  PUBLIC SECTION.\n    TYPES ty_values TYPE STANDARD TABLE OF i WITH EMPTY KEY.\n    CLASS-METHODS calculate IMPORTING lt_values TYPE ty_values\n      RETURNING VALUE(total) TYPE i.\nENDCLASS.\nCLASS lcl_total IMPLEMENTATION.\n  METHOD calculate.\n    total = REDUCE i( INIT sum = 0\n      FOR number IN lt_values NEXT sum = sum + number ).\n  ENDMETHOD.\nENDCLASS.\nCLASS ltc_total DEFINITION FINAL FOR TESTING\n  DURATION SHORT RISK LEVEL HARMLESS.\n  PRIVATE SECTION.\n    DATA lt_values TYPE lcl_total=>ty_values.\n    METHODS setup.\n    METHODS adds_values FOR TESTING.\n    METHODS empty_is_zero FOR TESTING.\nENDCLASS.\nCLASS ltc_total IMPLEMENTATION.\n  METHOD setup.\n    lt_values = VALUE #( ( 40 ) ( 60 ) ).\n  ENDMETHOD.\n  METHOD adds_values.\n    cl_abap_unit_assert=>assert_equals(\n      act = lcl_total=>calculate( lt_values ) exp = 100 ).\n  ENDMETHOD.\n  METHOD empty_is_zero.\n    CLEAR lt_values.\n    cl_abap_unit_assert=>assert_equals(\n      act = lcl_total=>calculate( lt_values ) exp = 0 ).\n  ENDMETHOD.\nENDCLASS.",
-    "title": "Свежие входные данные для каждого теста суммы",
-    "intro": "Результаты должны совпадать при любом порядке тестов.",
-    "context": "Полный учебный локальный класс и класс ABAP Unit для подходящего include локальных классов и тестов. Нужна версия с поддержкой REDUCE и constructor expressions. Целые числа — небольшие учебные значения без единиц измерения.",
-    "outcome": "adds_values ожидает 100, empty_is_zero — 0. setup восстанавливает 40 и 60 перед каждым тестом, поэтому очистка входа одного теста не влияет на другой.",
-    "caveat": "Код не обращается к БД и удалённым системам. Для локальных данных teardown не нужен. HARMLESS описывает этот выбор; если проверяемый код начнёт писать реальные данные, нужно заново оценить изоляцию и риск.",
+    "title": "Исходные данные для каждого теста суммы",
+    "intro": "Каждый тест должен давать ожидаемый результат при любом порядке запуска.",
+    "context": "Локальный класс и тестовый класс ABAP Unit размещают в соответствующих включаемых программах. Нужен релиз с поддержкой REDUCE и выражений-конструкторов. В примере используются небольшие целые числа без единиц измерения.",
+    "outcome": "Тест adds_values ожидает 100, а empty_is_zero — 0. Метод setup восстанавливает 40 и 60 перед каждым тестом, поэтому очистка таблицы в одном тесте не влияет на другой.",
+    "caveat": "Для локальных данных без обращений к базе и внешним системам teardown не нужен. Если тест начнёт записывать реальные данные, пересмотрите изоляцию и уровень риска HARMLESS.",
     "highlights": [
       {
         "lines": [
@@ -114,8 +114,8 @@
           10,
           11
         ],
-        "label": "Проверь реальное вычисление",
-        "explanation": "Для пустого ввода возвращается начальная сумма 0; иначе складываются фактические значения."
+        "label": "Проверить сам расчёт",
+        "explanation": "REDUCE складывает переданные числа. Для пустой таблицы результат равен начальному значению суммы, то есть 0."
       },
       {
         "lines": [
@@ -123,8 +123,8 @@
           23,
           24
         ],
-        "label": "Сбрасывай данные перед каждым тестом",
-        "explanation": "Тестовый фреймворк отдельно вызывает setup перед обоими тестовыми методами."
+        "label": "Подготовить данные перед каждым тестом",
+        "explanation": "ABAP Unit вызывает setup перед каждым тестовым методом. Оба раза таблица получает числа 40 и 60."
       },
       {
         "lines": [
@@ -138,8 +138,8 @@
           32,
           33
         ],
-        "label": "Проверь обычный и пустой ввод",
-        "explanation": "Assertions проверяют 100 и 0. Ни один тест не требует предварительного запуска другого."
+        "label": "Сравнить результаты для двух наборов",
+        "explanation": "Методы проверяют сумму 100 для заполненной таблицы и 0 для пустой. Ни один тест не зависит от предварительного выполнения другого."
       }
     ],
     "references": [

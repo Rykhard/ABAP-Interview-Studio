@@ -7,7 +7,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 2 : undefined,
   retries: 0,
   timeout: 30_000,
-  globalTimeout: 180_000,
+  globalTimeout: 480_000,
   use: {
     baseURL: 'http://127.0.0.1:8794',
     headless: true,

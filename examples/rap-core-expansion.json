@@ -313,32 +313,36 @@
     ],
     "language": "BDEF",
     "code": "field ( readonly ) OrderUUID;\nfield ( readonly : update ) CustomerID;\nfield ( mandatory ) DeliveryDate;",
-    "title": "Three static controls, three different meanings",
-    "intro": "Do not treat every field annotation as the same validation rule.",
-    "context": "Selected field declarations inside an existing base Order BDEF with OrderUUID, CustomerID and DeliveryDate. Key numbering and business validations are declared elsewhere.",
-    "outcome": "OrderUUID is not consumer-written; CustomerID can be supplied on create; DeliveryDate is declared required.",
-    "caveat": "The application still needs backend validation for required or invalid dates. Static controls do not replace authorization or dynamic business availability.",
+    "title": "Compare three static field rules",
+    "intro": "Which fields can the caller supply through EML, and which can the user edit in SAP Fiori?",
+    "context": "Selected declarations from an Order base BDEF containing OrderUUID, CustomerID and DeliveryDate. Key numbering and business validations are defined separately.",
+    "outcome": "With these declarations CustomerID can be supplied on EML CREATE. A Fiori user cannot enter it manually.",
+    "caveat": "For required Fiori input on creation only, combine mandatory:create with readonly:update on CustomerID. In a draft, check that the field locks after the first value. Check business rules and permissions separately.",
     "highlights": [
       {
         "lines": [
           1,
           2
         ],
-        "label": "Compare write restrictions",
-        "explanation": "readonly differs from readonly:update: the latter still allows create input."
+        "label": "Compare readonly with readonly:update",
+        "explanation": "The caller cannot set OrderUUID. An external EML CREATE can supply CustomerID, but an external UPDATE cannot change it. With readonly:update alone, Fiori also disables input during creation."
       },
       {
         "lines": [
           3
         ],
-        "label": "Validate business consistency",
-        "explanation": "A required-field hint alone must not be the only safeguard against invalid persisted data."
+        "label": "Validate the delivery date",
+        "explanation": "Here mandatory marks required input. Check for a missing or invalid date on the server."
       }
     ],
     "references": [
       {
-        "title": "SAP Learning: RAP implementation lesson",
+        "title": "SAP Learning on RAP implementation",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps"
+      },
+      {
+        "title": "SAP on field control in EML and Fiori",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control"
       }
     ]
   },
