@@ -54,8 +54,23 @@ for (const locale of ['en', 'ru']) {
     await page.locator('#findJobQuestions').click();
     await expect(page.locator('.job-match')).toHaveCount(2);
     await expect(page.locator('.job-match blockquote').first()).toHaveText(matches[0].requirement_evidence);
-    await expect(page.locator('.job-match-meta').last()).toContainText(locale === 'ru' ? 'Желательно' : 'Preferred');
+    await expect(page.locator('.job-match-meta').last()).toContainText(locale === 'ru' ? 'Желательно · Основы' : 'Preferred · Core');
     await expect(page.locator('#jobPreviewTitle')).toBeFocused();
+    await expect(page.locator('#jobPreviewTitle')).toBeInViewport({ratio:0.99});
+    // Return from the last result by keyboard. The dialog heading must never cover the name field.
+    await page.locator('#applyJob').focus();
+    await page.locator('#applyJob').evaluate(el=>el.scrollIntoView({block:'end'}));
+    const name=page.locator('#jobCollectionName');
+    for (let i=0; i<7 && !(await name.evaluate(el=>el===document.activeElement)); i++) {
+      await page.keyboard.press('Shift+Tab');
+    }
+    await expect(name).toBeFocused();
+    const title=page.locator('#jobDialog .dialog-heading');
+    await expect.poll(async()=>{
+      const [header,input]=await Promise.all([title.boundingBox(),name.boundingBox()]);
+      return input.y-header.y-header.height;
+    }).toBeGreaterThanOrEqual(4);
+    await expect(name).toBeInViewport({ratio:0.99});
     await page.locator('#jobMatches input[value="ABAP-01"]').uncheck();
     await page.locator('#applyJob').click();
     await expect(page.locator('#jobDialog')).not.toBeVisible();

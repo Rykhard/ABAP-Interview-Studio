@@ -95,7 +95,9 @@
    const card=document.createElement('li');card.className='job-match';
    const label=document.createElement('label'),checkbox=document.createElement('input'),content=document.createElement('span');
    checkbox.type='checkbox';checkbox.checked=true;checkbox.value=row.id;checkbox.id=`job-match-${index}`;checkbox.addEventListener('change',updateSelection);
-   const meta=document.createElement('span');meta.className='job-match-meta';const basis=row.relationship==='foundation'?(ru?'База для подготовки':'Preparation foundation'):(ru?'По требованию вакансии':'Directly related');const priority=row.relationship==='foundation'?(row.requirement_type==='required'?(ru?'для обязательного навыка':'for a required skill'):(ru?'для желательного навыка':'for a preferred skill')):t[row.requirement_type];meta.textContent=`${row.id} · ${basis} · ${priority} · ${learningLevel(byId.get(row.id))}`;
+   const meta=document.createElement('span');meta.className='job-match-meta';const basis=row.relationship==='foundation'?(ru?'База для подготовки':'Preparation foundation'):(ru?'По требованию вакансии':'Directly related');const priority=row.relationship==='foundation'?(row.requirement_type==='required'?(ru?'для обязательного навыка':'for a required skill'):(ru?'для желательного навыка':'for a preferred skill')):t[row.requirement_type];
+   const level=learningLevels.get(learningLevel(byId.get(row.id)));
+   meta.textContent=`${row.id} · ${basis} · ${priority} · ${learningText(level,'title')}`;
    const title=document.createElement('strong');title.textContent=byId.get(row.id).question;
    content.append(meta,title);label.append(checkbox,content);
    const reason=document.createElement('p');reason.className='job-match-reason';reason.textContent=byId.get(row.id).sectionTitle;
@@ -103,13 +105,27 @@
    card.append(label,reason,quote);list.append(card);
   });
   $('jobCollectionName').value=t.session+' · '+new Intl.DateTimeFormat(ru?'ru':'en',{dateStyle:'short'}).format(new Date());
-  replace.hidden=!activeSession;preview.hidden=false;notify('');updateSelection();$('jobPreviewTitle').focus();
+  replace.hidden=!activeSession;preview.hidden=false;notify('');updateSelection();
+  const heading=$('jobPreviewTitle');
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
  }
  function buildDialog(){
   dialog=document.createElement('dialog');dialog.id='jobDialog';dialog.setAttribute('aria-labelledby','jobTitle');
-  dialog.innerHTML=`<div class="dialog-heading"><h2 id="jobTitle">${esc(t.entry)}</h2><button type="button" id="closeJob">${esc(t.close)}</button></div><p class="job-intro">${esc(t.intro)}</p><form id="jobForm"><label for="jobDescription">${esc(t.description)}</label><textarea id="jobDescription" rows="7" maxlength="6000" required aria-describedby="jobPrivacy" autocomplete="off" spellcheck="false"></textarea><p id="jobPrivacy" class="subtle">${esc(t.privacy)}</p><div class="job-form-actions"><div class="job-count-settings"><label class="job-limit-toggle"><input id="jobLimitEnabled" type="checkbox" role="switch"><span>${ru?'Ограничить количество':'Limit question count'}</span></label><label for="jobCount" id="jobCountLabel" hidden>${esc(t.count)}<input id="jobCount" type="number" min="1" max="60" value="5" required disabled inputmode="numeric"></label><p id="jobLimitHint" class="subtle">${ru?'План подготовки: ориентир 40–50 полезных вопросов, до 60 при широком наборе навыков. Для узкой вакансии — меньше. Без повторов ради количества; полнота покрытия не гарантируется.':'Preparation plan: aim for 40–50 useful questions, up to 60 for a broad skill set. Narrow roles get fewer. No padding; complete coverage is not guaranteed.'}</p></div><button id="findJobQuestions" class="primary" type="submit">${esc(t.find)}</button></div></form><p id="jobStatus" role="status" aria-live="polite" aria-atomic="true"></p><section id="jobPreview" hidden aria-labelledby="jobPreviewTitle"><h3 id="jobPreviewTitle" tabindex="-1">${esc(t.preview)}</h3><p class="subtle">${esc(t.review)}</p><ul id="jobMatches"></ul><div class="job-apply"><p id="jobSelection" role="status"></p><p id="jobReplace" class="subtle" hidden>${esc(t.replace)}</p><button id="applyJob" type="button" class="primary">${esc(t.apply)}</button></div></section>`;
+  dialog.innerHTML=`<div class="dialog-heading"><h2 id="jobTitle">${esc(t.entry)}</h2><button type="button" id="closeJob">${esc(t.close)}</button></div><div class="job-body"><p class="job-intro">${esc(t.intro)}</p><form id="jobForm"><label for="jobDescription">${esc(t.description)}</label><textarea id="jobDescription" rows="7" maxlength="6000" required aria-describedby="jobPrivacy" autocomplete="off" spellcheck="false"></textarea><p id="jobPrivacy" class="subtle">${esc(t.privacy)}</p><div class="job-form-actions"><div class="job-count-settings"><label class="job-limit-toggle"><input id="jobLimitEnabled" type="checkbox" role="switch"><span>${ru?'Ограничить количество':'Limit question count'}</span></label><label for="jobCount" id="jobCountLabel" hidden>${esc(t.count)}<input id="jobCount" type="number" min="1" max="60" value="5" required disabled inputmode="numeric"></label><p id="jobLimitHint" class="subtle">${ru?'План подготовки: ориентир 40–50 полезных вопросов, до 60 при широком наборе навыков. Для узкой вакансии — меньше. Без повторов ради количества; полнота покрытия не гарантируется.':'Preparation plan: aim for 40–50 useful questions, up to 60 for a broad skill set. Narrow roles get fewer. No padding; complete coverage is not guaranteed.'}</p></div><button id="findJobQuestions" class="primary" type="submit">${esc(t.find)}</button></div></form><p id="jobStatus" role="status" aria-live="polite" aria-atomic="true"></p><section id="jobPreview" hidden aria-labelledby="jobPreviewTitle"><h3 id="jobPreviewTitle" tabindex="-1">${esc(t.preview)}</h3><p class="subtle">${esc(t.review)}</p><ul id="jobMatches"></ul><div class="job-apply"><p id="jobSelection" role="status"></p><p id="jobReplace" class="subtle" hidden>${esc(t.replace)}</p><button id="applyJob" type="button" class="primary">${esc(t.apply)}</button></div></section></div>`;
   document.body.append(dialog);
   $('jobTitle').textContent=extra.entry;
+  // Keep the focus outline visible when reverse tabbing reaches a scroll boundary.
+  const body=dialog.querySelector('.job-body');
+  body.addEventListener('focusin',({target})=>{
+   requestAnimationFrame(()=>{
+    if(!dialog.open || target!==document.activeElement || !target.matches(':focus-visible'))return;
+    const viewport=body.getBoundingClientRect(),field=target.getBoundingClientRect(),gap=8;
+    if(field.height+2*gap>viewport.height)return;
+    if(field.top<viewport.top+gap)body.scrollTop+=field.top-viewport.top-gap;
+    else if(field.bottom>viewport.bottom-gap)body.scrollTop+=field.bottom-viewport.bottom+gap;
+   });
+  });
   const feedback=document.createElement('div');feedback.innerHTML=`<div id="jobProgress" role="progressbar" aria-label="${esc(t.loading)}" hidden><span></span></div><details id="jobQuotaInfo" hidden><summary id="jobQuota"></summary><p>${esc(extra.quotaNote)}</p></details><details id="jobUsage" hidden><summary>${esc(extra.details)}</summary><p id="jobUsageText"></p></details>`;
   $('jobStatus').after(feedback);
   const saveArea=document.createElement('div');saveArea.className='job-save';saveArea.innerHTML=`<label for="jobCollectionName">${esc(extra.name)}</label><input id="jobCollectionName" maxlength="80" autocomplete="off"><p class="subtle">${esc(extra.local)}</p><div class="collection-actions"><button type="button" id="saveJobCollection">${esc(extra.save)}</button><button type="button" id="openJobCollections">${esc(extra.open)}</button></div><p id="jobSaveStatus" role="status"></p>`;
@@ -139,7 +155,9 @@
  entry.onclick=sessionEntry.onclick=async event=>{
   // Native dialog return focus needs a focused trigger even on pointer-only activation.
   event.currentTarget.focus({preventScroll:true});
-  if(!dialog)buildDialog();available=false;find.disabled=true;discardPreview();$('jobQuotaInfo').hidden=true;dialog.showModal();description.focus();notify(t.checking);
+  if(!dialog)buildDialog();available=false;find.disabled=true;discardPreview();$('jobQuotaInfo').hidden=true;dialog.showModal();
+  dialog.querySelector('.job-body').scrollTop=0;
+  description.focus();notify(t.checking);
   const result=await request('GET');
   if(result){available=result.available===true||result.enabled===true;find.disabled=!available;notify(available?'':t.disabled,!available);}
  };
