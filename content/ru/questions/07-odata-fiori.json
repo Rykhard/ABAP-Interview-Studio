@@ -56,27 +56,27 @@
         {
           "title": "OData V2: JSON format",
           "url": "https://www.odata.org/documentation/odata-version-2-0/json-format/",
-          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
+          "note": "Сравните обёртку коллекции и запись дат в ответах V2 и V4."
         },
         {
           "title": "OASIS: OData V4 JSON format",
           "url": "https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html",
-          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
+          "note": "Найдите в JSON V4 массив value, число записей и ссылку на следующую страницу."
         },
         {
           "title": "OASIS: OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
+          "note": "Посмотрите, как в V4 описаны операции, параметры запросов и пакеты."
         },
         {
           "title": "SAP: RAP service binding",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding",
-          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
+          "note": "Уточните, какие типы привязки сервиса доступны для нужного клиента в вашей системе SAP."
         },
         {
           "title": "SAPUI5: changes compared to the V2 model",
           "url": "https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74",
-          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
+          "note": "Перед переносом кода сравните методы моделей OData V2 и V4 в SAPUI5."
         }
       ]
     },
@@ -91,22 +91,22 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Найдите документ метаданных и сверьте типы сущностей, ключи и навигационные свойства с ответом сервиса."
         }
       ]
     },
     {
       "id": "ODATA-03",
       "level": "Core",
-      "question": "Какие параметры запроса чаще всего используют в OData?",
-      "answer": "$filter отбирает строки, $select задаёт поля, $orderby сортирует результат. $top ограничивает число строк, $skip пропускает указанное количество, а $expand добавляет связанные сущности.",
+      "question": "Как в OData работают $filter, $select, $expand и разбиение на страницы?",
+      "answer": "$filter отбирает строки, $select задаёт поля, $orderby сортирует результат. $top=20 запрашивает до 20 строк, $skip=10 пропускает первые десять. $expand добавляет связанные сущности.",
       "detail": "Для первых 20 открытых заказов отберите записи по статусу, запросите ID и Amount, отсортируйте по ID и задайте $top=20. Позиции можно загрузить при открытии заказа.\n\nЕсли позиции нужны сразу, сравните $expand с отдельным запросом. Полнотекстовый поиск через $search доступен только при поддержке со стороны сервиса.",
       "pitfall": "Уточните, какие параметры реализует конкретный сервис.",
       "references": [
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Уточните, для каких ресурсов допустимы $select, $expand, $filter и $orderby."
         }
       ]
     },
@@ -126,7 +126,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Различайте запрос числа записей через $count=true и переход по ссылке на следующую страницу."
         }
       ]
     },
@@ -141,7 +141,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Сравните, могут ли действия и функции менять данные и какими методами их вызывают."
         }
       ]
     },
@@ -156,7 +156,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Проследите, как ETag из ответа на чтение попадает в If-Match при изменении записи."
         }
       ]
     },
@@ -171,7 +171,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Проверьте, какие изменения в пакете multipart входят в один changeset."
         },
         {
           "title": "OASIS OData 4.01 JSON Format: batch requests",
@@ -196,7 +196,7 @@
         {
           "title": "SAP Learning: OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Проследите связь между описанием сервиса OData и реализацией операций на сервере."
         }
       ]
     },
@@ -216,7 +216,7 @@
         {
           "title": "SAP Learning: OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Определите сервис и операцию, для которых нужно проверить права пользователя и сеанс."
         }
       ]
     },
@@ -231,7 +231,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Сверьте с контрактом сервиса работу с файлами, значениями полей и ответами об ошибках."
         }
       ]
     },
@@ -251,7 +251,7 @@
         {
           "title": "SAP Learning: OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Повторите медленный запрос вне приложения с теми же параметрами OData."
         }
       ]
     },
@@ -266,7 +266,7 @@
         {
           "title": "SAP Learning: UI service bindings",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service",
-          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
+          "note": "Уточните тип привязки и версию сервиса, с которой работают существующие клиенты."
         }
       ]
     },
@@ -274,7 +274,7 @@
       "id": "ODATA-13",
       "level": "Core",
       "question": "Чем OData отличается от RFC и когда что выбрать?",
-      "answer": "OData предоставляет сущности и операции через HTTP. RFC вызывает функциональный модуль с поддержкой удалённого вызова через его параметры. Для списка Fiori с фильтрами и постраничной загрузкой удобен OData. Для прямого вызова доступного и поддерживаемого BAPI подходит RFC.",
+      "answer": "OData предоставляет доступ к сущностям и операциям через HTTP. Клиент RFC передаёт имя функционального модуля и параметры. Модуль должен поддерживать удалённый вызов. Для списка Fiori с фильтрами и постраничной загрузкой удобен OData. Для прямого вызова поддерживаемого BAPI подходит RFC.",
       "detail": "Закупщик открывает в Fiori список заказов. Через OData приложение запрашивает нужные поля с помощью $select и отбирает строки через $filter. А фоновое задание может вызвать готовый BAPI заказа через RFC, передать параметры и проверить возвращённые сообщения.\n\nУ OData контракт описан в $metadata. Клиент проверяет статус HTTP и ошибки сервиса. В RFC он работает с параметрами модуля, исключениями и бизнес-сообщениями. При записи уточните, кто фиксирует изменения и как проверить результат, если ответ потерялся.",
       "pitfall": "Оба механизма позволяют читать и менять данные. RFC бывает синхронным и асинхронным. Перед выбором проверьте доступность API, полномочия и правила фиксации изменений.",
       "references": [

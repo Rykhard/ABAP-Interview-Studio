@@ -16,7 +16,7 @@ Compare extension choices using the actual SAP edition, API and business process
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look at the upgrade risks behind the levels. Which API or extension point does your code depend on?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -45,7 +45,7 @@ SAP treats A and B as Clean Core, C as conditional and D as outside Clean Core. 
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the four levels. Which dependencies are released, classic, internal or explicitly discouraged?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -74,7 +74,7 @@ SAP Note 3565942 covers the relevant checks. Also consider Allowed SAP enhanceme
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the ATC priorities under Clean Core Usage of APIs. Which levels produce information, a warning or an error?
 - [SAP: Clean Core classification catalog and ATC checks](https://github.com/SAP/abap-atc-cr-cv-s4hc/blob/main/README.md) - The README links objectClassifications_SAP.json to the checks introduced by SAP Note 3565942.
 - [SAP TechEd exercise on Clean Core findings](https://github.com/SAP-samples/teched2025-DT260/blob/main/exercises/ex3/README.md) - Compare ATC findings for released, classic, internal and discouraged dependencies.
 
@@ -105,8 +105,8 @@ Check the exact object, consumer, product and operation. If a custom wrapper is 
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
-- [SAP Cloudification Repository](https://github.com/SAP/abap-atc-cr-cv-s4hc) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Check the release contract and visibility required for local use in ABAP for Cloud Development.
+- [SAP Cloudification Repository](https://github.com/SAP/abap-atc-cr-cv-s4hc) - Find the SAP object by name and type. Does the classification catalog list it as a Classic API?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -146,7 +146,7 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Check what the readiness variant flags for internal calls. Assess whether your product and policy allow an exception separately.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -186,7 +186,7 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Review the Level D examples, including unsupported writes to SAP tables. Which change would you replace first?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -213,7 +213,7 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the former three tiers with levels A–D. Which model describes how an extension is built and which evaluates its dependencies?
 
 <details>
 <summary>Visual: Clean Core wrapper dependency</summary>
@@ -242,7 +242,7 @@ Track the owner, affected process and replacement condition. A suitable released
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Check the API state of the wrapper separately from that of the SAP object it calls.
 
 <details>
 <summary>Visual: Clean Core wrapper dependency</summary>
@@ -269,8 +269,8 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
-- [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the Level A guidance on portability between Private and Public Edition, especially differences in available APIs.
+- [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq) - Check which products support ABAP Cloud and where classic ABAP remains an option.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -299,7 +299,7 @@ Confirm the timing, data access, user roles and failure behavior. A remote porta
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the Level A requirements for key-user tools, local developer extensions and separate applications on SAP BTP.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -328,7 +328,7 @@ For event-driven workflows, retry failed deliveries without creating duplicate t
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Find which APIs an extension on SAP BTP must use to meet Level A. Check each remote dependency against that rule.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -370,7 +370,7 @@ To extend the model, check which extensions C0 allows on the exact object. Verif
 
 **Read and verify this answer:**
 
-- [SAP API release contracts](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis?locale=en-us) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP API release contracts](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis?locale=en-us) - Match C0, C1 and C2 to extension, local consumption and remote use. Check visibility separately for C0 and C1.
 
 ## CORE-13 Where do you find Classic API, Not Recommended and noAPI classifications, and how do you verify an API choice?
 
@@ -418,7 +418,7 @@ Show the distribution of levels and the impact of individual dependencies. A sin
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Study the Level B wrapper example. Which dependency remains classic even when a Level A application calls the wrapper?
 
 <details>
 <summary>Visual: Clean Core wrapper dependency</summary>
@@ -447,7 +447,7 @@ For an allowed temporary dependency, record the alternatives, owner, tests and r
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Where classic development is allowed, compare SAP-designated classic APIs with internal objects that lack a stability guarantee.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -489,7 +489,7 @@ Review the architecture as well as the findings. Before the next upgrade, verify
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Compare ABAP_CLOUD_DEVELOPMENT_DEFAULT with ABAP_CLOUD_READINESS. Which checks belong in your regular ATC run?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -516,7 +516,7 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Find what the levels measure about extension technology and upgrade stability. Would a readability review reveal the same risks?
 
 ## CORE-18 How would you modernize a large custom-code portfolio?
 
@@ -532,7 +532,7 @@ Include infrequent activities such as year-end close when checking usage. Confir
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the change risks of internal objects with the replacement priority for Level D dependencies. Apply this to code still in use.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>

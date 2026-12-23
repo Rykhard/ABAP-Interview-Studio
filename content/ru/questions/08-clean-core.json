@@ -40,7 +40,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Сравните риски при обновлении для разных уровней. От какого API или точки расширения зависит ваш код?"
         }
       ]
     },
@@ -53,9 +53,9 @@
       "pitfall": "Отсутствие выпуска для ABAP Cloud ещё не означает уровень D. Возможны B и C.",
       "references": [
         {
-          "title": "SAP: уровни Clean Core в ATC и настройка",
-          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "title": "SAP: рекомендации Clean Core",
+          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
+          "note": "Сопоставьте уровни A–D с четырьмя видами зависимостей. Какие объекты SAP разрешает использовать по контракту, а какие не рекомендует?"
         }
       ]
     },
@@ -68,9 +68,9 @@
       "pitfall": "Даже при отсутствии замечаний ATC нужно проверить безопасность и работу приложения.",
       "references": [
         {
-          "title": "SAP: уровни Clean Core в ATC и настройка",
-          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "title": "SAP: рекомендации Clean Core",
+          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
+          "note": "Найдите приоритеты проверки Clean Core Usage of APIs. Для каких уровней ATC выдаёт информацию, предупреждение или ошибку?"
         },
         {
           "title": "SAP: каталог Clean Core и проверки ATC",
@@ -95,12 +95,12 @@
         {
           "title": "SAP: уровни Clean Core в ATC и настройка",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Уточните, какой контракт выпуска и какая видимость нужны для локального вызова из ABAP for Cloud Development."
         },
         {
           "title": "SAP Cloudification Repository",
           "url": "https://github.com/SAP/abap-atc-cr-cv-s4hc",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Найдите объект SAP по имени и типу. Отнесён ли он в каталоге к категории Classic API?"
         }
       ]
     },
@@ -115,7 +115,7 @@
         {
           "title": "SAP: уровни Clean Core в ATC и настройка",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Посмотрите, как проверка готовности к ABAP Cloud выявляет внутренние вызовы. Отдельно уточните, допускают ли продукт и правила компании исключение."
         }
       ]
     },
@@ -128,9 +128,9 @@
       "pitfall": "Успешное выполнение SQL не подтверждает согласованность документа.",
       "references": [
         {
-          "title": "SAP: уровни Clean Core в ATC и настройка",
-          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "title": "SAP: рекомендации Clean Core",
+          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
+          "note": "Посмотрите примеры уровня D, включая неподдерживаемую запись в таблицы SAP. Какое изменение стоит заменить в первую очередь?"
         }
       ]
     },
@@ -143,9 +143,9 @@
       "pitfall": "Перевести номер слоя в букву Clean Core по одной таблице соответствий нельзя.",
       "references": [
         {
-          "title": "SAP: уровни Clean Core в ATC и настройка",
-          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "title": "SAP: рекомендации Clean Core",
+          "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
+          "note": "Сравните прежние три слоя с уровнями A–D. Какая модель описывает организацию разработки, а какая оценивает зависимости расширения?"
         }
       ]
     },
@@ -160,7 +160,7 @@
         {
           "title": "SAP: уровни Clean Core в ATC и настройка",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Проверьте статус выпуска отдельно для обёртки и для объекта SAP, который она вызывает."
         }
       ]
     },
@@ -175,12 +175,12 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "В разделе об уровне A найдите ограничения переноса между Private Edition и Public Edition, особенно различия в доступных API."
         },
         {
           "title": "SAP: вопросы и ответы об ABAP Cloud",
           "url": "https://pages.community.sap.com/topics/abap/abap-cloud-faq",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Уточните, в каких продуктах поддерживается ABAP Cloud и где также доступна классическая разработка ABAP."
         }
       ]
     },
@@ -195,7 +195,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Сравните требования уровня A для инструментов ключевого пользователя, локальных расширений и отдельных приложений на SAP BTP."
         }
       ]
     },
@@ -210,7 +210,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Найдите требования уровня A к API приложения на SAP BTP. Сверьте с ними каждую удалённую зависимость."
         }
       ]
     },
@@ -225,7 +225,7 @@
         {
           "title": "SAP: контракты выпуска API",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis?locale=en-us",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Сопоставьте C0, C1 и C2 с расширением, локальным и удалённым использованием. Для C0 и C1 отдельно проверьте видимость."
         }
       ]
     },
@@ -260,7 +260,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Разберите пример обёртки уровня B. Какая зависимость остаётся классической, даже если обёртку вызывает приложение уровня A?"
         }
       ]
     },
@@ -275,7 +275,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Если разрешена классическая разработка, сравните API из категории Classic API с внутренними объектами без гарантии стабильности."
         }
       ]
     },
@@ -290,7 +290,7 @@
         {
           "title": "SAP: уровни Clean Core в ATC и настройка",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Сравните ABAP_CLOUD_DEVELOPMENT_DEFAULT и ABAP_CLOUD_READINESS. Какие проверки включить в регулярный запуск ATC?"
         }
       ]
     },
@@ -305,7 +305,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Разберите, как уровень зависит от технологии расширения и устойчивости к обновлениям. Какие риски не видны при проверке читаемости кода?"
         }
       ]
     },
@@ -320,7 +320,7 @@
         {
           "title": "SAP: рекомендации Clean Core",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Найдите реальную классификацию зависимости и проверьте разрешённые возможности целевой редакции."
+          "note": "Сравните риск изменения внутренних объектов с приоритетом замены зависимостей уровня D. Примените эти критерии к действующему коду."
         }
       ]
     }

@@ -52,7 +52,7 @@
         {
           "title": "SAP draft concept",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?"
         }
       ]
     },
@@ -87,7 +87,7 @@
         {
           "title": "SAP Learning on authorization",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Review the usual authorization checks for operations before deciding whether an action can safely skip them."
         },
         {
           "title": "SAP RAP action authorization",
@@ -107,7 +107,7 @@
         {
           "title": "SAP action definitions",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/action-definition",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Compare the instance and static factory examples. Find where MAPPED links the new instance to the request."
         }
       ]
     },
@@ -122,7 +122,7 @@
         {
           "title": "SAP action definitions",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/action-definition",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Find the input parameter and optional result declaration for an ordinary action. What limits the number of results?"
         }
       ]
     },
@@ -137,7 +137,7 @@
         {
           "title": "SAP operation augmentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Trace how a projection adds data to a request before the base object processes it."
         },
         {
           "title": "SAP RAP implementation rules",
@@ -187,7 +187,7 @@
         {
           "title": "SAP service binding documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Compare UI and Web API bindings for the same service definition. Which settings select the protocol and service type?"
         }
       ]
     },
@@ -202,7 +202,7 @@
         {
           "title": "SAP: Implementing an Unmanaged Query",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query",
-          "note": "Check which query requests the target release supports. Test bulk reads and caching separately to prove their results are correct and their performance is acceptable."
+          "note": "Check which filters, sorting and field selections the provider supports. Test bulk reads and caching for correctness, access and speed."
         },
         {
           "title": "SAP: Requesting and Setting Data or Count",
@@ -257,7 +257,7 @@
         {
           "title": "SAP feature control",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/feature-control",
-          "note": "Check which RAP behavior is supported by the target release and the client that calls it."
+          "note": "Compare fixed BDEF restrictions with availability calculated for an operation globally or per instance."
         },
         {
           "title": "SAP on static and instance feature control",
@@ -277,17 +277,17 @@
         {
           "title": "SAP: RAP function definition",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/function-definition",
-          "note": "Read-only behavior, instance versus static, authorization and result support."
+          "note": "Compare instance and static functions. Check what each can return and how RAP controls read access."
         },
         {
           "title": "SAP: FOR READ handler method",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method",
-          "note": "FOR FUNCTION input, result and FAILED/REPORTED response contracts."
+          "note": "Match the FOR FUNCTION inputs to the result and the FAILED and REPORTED responses."
         },
         {
           "title": "SAP RAP function implementation contract",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html",
-          "note": "Check visibility for action defaults and map failed function inputs and their messages correctly."
+          "note": "For a failed function input, check its ID, cause and function marker in FAILED. A related REPORTED error is required except for not_found."
         }
       ]
     },
@@ -302,17 +302,17 @@
         {
           "title": "SAP: defaulting input parameters for operations",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations",
-          "note": "Default function declaration and handler. Check availability in the target release."
+          "note": "Find where the action declares its default values function. Check whether the target release supports these parameters."
         },
         {
           "title": "SAP sample: default values functions for Fiori elements",
           "url": "https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/blob/main/01_general_features.md#default-values-function",
-          "note": "Shows BDEF, projection exposure and filling %param."
+          "note": "Trace the default values function from the BDEF to the projection and see how the handler fills %param."
         },
         {
           "title": "SAP RAP function implementation contract",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html",
-          "note": "Check visibility for action defaults and map failed function inputs and their messages correctly."
+          "note": "For authority-like-read defaults, check why READ must enforce visibility and how to report denied inputs."
         }
       ]
     }

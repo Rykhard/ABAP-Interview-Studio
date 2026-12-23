@@ -29,8 +29,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [Requirements, risks and decisions](https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management) - The figures are sample requirements. Agree on real targets with the process owner.
-- [SAP Cloud ALM scenario statistics](https://help.sap.com/docs/cloud-alm/applicationhelp/statistics) - The figures are sample requirements. Agree on real targets with the process owner.
+- [Requirements, risks and decisions](https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management) - Turn each business priority into a measurable requirement with an owner and an acceptance test.
+- [SAP Cloud ALM scenario statistics](https://help.sap.com/docs/cloud-alm/applicationhelp/statistics) - Check what the scenario statistics measure before choosing them as evidence for a target.
 
 ## ARCH-02 Where should a rule live if it must reject an invalid S/4HANA order from every channel?
 
@@ -57,8 +57,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP ABAP Cloud extensibility](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility?locale=en-US) - Confirm the extension point, product edition and actual call paths. This scenario assumes the rule is mandatory before posting.
-- [SAP side-by-side extensibility](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/12354e1b9ec04cfd97b99e1402a741f6.html) - Confirm the extension point, product edition and actual call paths. This scenario assumes the rule is mandatory before posting.
+- [SAP ABAP Cloud extensibility](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility?locale=en-US) - Confirm that the target edition offers an extension point before posting on every required write path.
+- [SAP side-by-side extensibility](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/12354e1b9ec04cfd97b99e1402a741f6.html) - Identify which parts can run outside the ERP transaction and where a rejection must take effect.
 
 ## ARCH-03 Two teams prefer different platforms for a new extension. How do you make a reviewable architecture decision?
 
@@ -85,8 +85,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [AWS architecture decision records](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) - An ADR records the decision context. Its options and costs must come from the project.
-- [Requirements, risks and decisions](https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management) - An ADR records the decision context. Its options and costs must come from the project.
+- [AWS architecture decision records](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) - Review the context, decision and consequences in an architecture decision record.
+- [Requirements, risks and decisions](https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management) - Relate the choice to project risks and agree on the condition for reviewing it.
 
 ## ARCH-04 CRM and S/4HANA both update a customer’s address. How do you prevent conflicting master data?
 
@@ -113,8 +113,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP Master Data Governance](https://learning.sap.com/courses/sap-master-data-governance-on-sap-s-4hana/introducing-sap-master-data-governance) - Use the ownership and replication rules of your actual master data landscape.
-- [SAP Integration Solution Advisory Methodology](https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270) - Use the ownership and replication rules of your actual master data landscape.
+- [SAP Master Data Governance](https://learning.sap.com/courses/sap-master-data-governance-on-sap-s-4hana/introducing-sap-master-data-governance) - Identify the system and process responsible for approving changes to master data.
+- [SAP Integration Solution Advisory Methodology](https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270) - Choose a synchronization pattern that respects the owners of the individual fields.
 
 ## ARCH-05 Should the same OData service feed a Fiori screen and a nightly export of five million rows?
 
@@ -141,8 +141,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP Integration Solution Advisory Methodology](https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270) - CDS extraction support varies by product, release, entity and permitted consumer. Confirm all four before choosing it.
-- [SAP CDS extraction and delta transfer](https://help.sap.com/docs/SAP_NETWEAVER_750/ccc9cdbdc6cd4eceaf1e5485b1bf8f4b/af11a5cb6d2e4d4f90d344f58fa0fb1d.html) - CDS extraction support varies by product, release, entity and permitted consumer. Confirm all four before choosing it.
+- [SAP Integration Solution Advisory Methodology](https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270) - Separate interactive calls from bulk data movement when selecting an integration approach.
+- [SAP CDS extraction and delta transfer](https://help.sap.com/docs/SAP_NETWEAVER_750/ccc9cdbdc6cd4eceaf1e5485b1bf8f4b/af11a5cb6d2e4d4f90d344f58fa0fb1d.html) - Verify delta and deletion support for the specific CDS entity, release and permitted consumer.
 
 ## ARCH-06 The order commits, then the service crashes before publishing its event. How do you close this gap?
 
@@ -169,8 +169,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP event-driven architecture](https://architecture.learning.sap.com/docs/ref-arch/ee6233) - SAP CAP event queues illustrate this pattern. In RAP, verify the supported business event mechanism and transaction rules for the target release.
-- [SAP CAP transactional event queues](https://cap.cloud.sap/docs/guides/events/event-queues) - SAP CAP event queues illustrate this pattern. In RAP, verify the supported business event mechanism and transaction rules for the target release.
+- [SAP event-driven architecture](https://architecture.learning.sap.com/docs/ref-arch/ee6233) - Identify the event producer, consumer and responsibility for recovering a missed delivery.
+- [SAP CAP transactional event queues](https://cap.cloud.sap/docs/guides/events/event-queues) - SAP CAP illustrates a transactional event queue. Confirm RAP event and save rules separately.
 
 ## ARCH-07 S/4HANA logs every approval under the same technical account. How can you prove who approved each order?
 
@@ -197,8 +197,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP principal propagation](https://help.sap.com/docs/CP_CONNECTIVITY/cca91383641e40ffbe03bdc78f00f681/e2cbb48def4342048362039cc157b12e.html) - Identity propagation depends on the connection type, trust setup and supported target. Confirm the effective identity at the receiver.
-- [End-to-end integration monitoring](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring) - Identity propagation depends on the connection type, trust setup and supported target. Confirm the effective identity at the receiver.
+- [SAP principal propagation](https://help.sap.com/docs/CP_CONNECTIVITY/cca91383641e40ffbe03bdc78f00f681/e2cbb48def4342048362039cc157b12e.html) - Check trust configuration, connection type and the identity that reaches the target system.
+- [End-to-end integration monitoring](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring) - Determine which request identifiers let support trace the same approval across systems.
 
 ## ARCH-08 A tax service sometimes takes 30 seconds. How do you keep a two-second order preview responsive?
 
@@ -225,8 +225,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [Timeouts on SAP BTP](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/timeout?locale=en-US) - The timing and tax rule belong to this scenario. Choose deadlines and fallback behavior from actual requirements.
-- [SAP BTP circuit breaker pattern](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/circuit-breaker?locale=en-US&state=PRODUCTION&version=Cloud) - The timing and tax rule belong to this scenario. Choose deadlines and fallback behavior from actual requirements.
+- [Timeouts on SAP BTP](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/timeout?locale=en-US) - Compare the timeouts along the actual call chain with the end-to-end response target.
+- [SAP BTP circuit breaker pattern](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/circuit-breaker?locale=en-US&state=PRODUCTION&version=Cloud) - Check when calls stop after failures and how the application tests recovery.
 
 ## ARCH-09 All technical monitors are green, but some orders never reach the warehouse. What should you monitor?
 
@@ -253,8 +253,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [End-to-end integration monitoring](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring) - Available identifiers and monitoring integrations depend on each connected product.
-- [SAP Cloud ALM scenario statistics](https://help.sap.com/docs/cloud-alm/applicationhelp/statistics) - Available identifiers and monitoring integrations depend on each connected product.
+- [End-to-end integration monitoring](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring) - Trace a single business message across products using the identifiers each one exposes.
+- [SAP Cloud ALM scenario statistics](https://help.sap.com/docs/cloud-alm/applicationhelp/statistics) - Decide which measures reveal delays and which failures require separate reconciliation.
 
 ## ARCH-10 How would you choose between system conversion, a new S/4HANA implementation and selective data transition?
 
@@ -281,8 +281,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP migration approaches](https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/explaining-data-migration) - Verify available migration tools, edition constraints and supported source releases before planning a transition.
-- [SAP S/4HANA conversion](https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/introducing-an-overview-of-an-sap-s-4hana-conversion_af68bb97-472f-4b8d-aea6-26e8e3c9bd5b) - Verify available migration tools, edition constraints and supported source releases before planning a transition.
+- [SAP migration approaches](https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/explaining-data-migration) - Compare the transition approaches against the changes in business processes and required history.
+- [SAP S/4HANA conversion](https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/introducing-an-overview-of-an-sap-s-4hana-conversion_af68bb97-472f-4b8d-aea6-26e8e3c9bd5b) - Confirm that the source release and target edition permit the proposed conversion path.
 
 ## ARCH-11 A dress rehearsal takes three hours, but go-live allows two. What must change before cutover?
 
@@ -309,8 +309,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP migration planning and rehearsals](https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/examining-the-necessary-prerequisites-and-preparation) - Use only preparation and parallelization steps supported by the selected migration tool and target release.
-- [SAP S/4HANA migration process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html) - Use only preparation and parallelization steps supported by the selected migration tool and target release.
+- [SAP migration planning and rehearsals](https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/examining-the-necessary-prerequisites-and-preparation) - Measure each rehearsal step and identify which sequence determines the downtime.
+- [SAP S/4HANA migration process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html) - Verify which steps the chosen migration tool permits before cutover or in parallel.
 
 ## ARCH-12 A portal has a 60-minute RTO and a 5-minute RPO. What would prove that the SAP process can recover?
 
@@ -337,8 +337,8 @@ Explore decisions an architect owns. Each case sets out a constraint, a short an
 
 **Read and verify this answer:**
 
-- [SAP workload availability goals on AWS](https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-1.html) - The sources illustrate recovery design for SAP workloads on AWS. Verify the actual service commitments on your platform.
-- [SAP recovery design on AWS](https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-4.html) - The sources illustrate recovery design for SAP workloads on AWS. Verify the actual service commitments on your platform.
+- [SAP workload availability goals on AWS](https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-1.html) - Compare availability and recovery objectives. The source illustrates SAP workloads on AWS.
+- [SAP recovery design on AWS](https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-4.html) - Review the AWS recovery design, then verify the commitments of your actual platform.
 
 ## Official references
 

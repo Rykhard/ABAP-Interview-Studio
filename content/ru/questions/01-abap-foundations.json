@@ -36,7 +36,7 @@
         {
           "title": "SAP: справочник и примеры внутренних таблиц",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Сравните доступ по индексу, по первым полям сортированного ключа и по полному хешированному ключу."
         }
       ]
     },
@@ -51,7 +51,7 @@
         {
           "title": "SAP: справочник и примеры внутренних таблиц",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Уточните, какие поля входят в DEFAULT KEY и как указать вторичный ключ при чтении строки."
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "title": "SAP: справочник и примеры внутренних таблиц",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Уточните порядок сортировки для BINARY SEARCH и поведение табличных выражений при отсутствии строки."
         }
       ]
     },
@@ -81,12 +81,12 @@
         {
           "title": "SAP: справочник и примеры внутренних таблиц",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Сравните INTO, ASSIGNING и REFERENCE INTO для одной строки. В каких случаях можно изменить саму строку?"
         },
         {
           "title": "SAP: документация по ключевым словам ABAP",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Найдите разделы о полевых символах и ссылках на данные. Чем различаются IS ASSIGNED и IS BOUND?"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "title": "SAP: документация по ключевым словам ABAP",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "По определениям DDIC уточните, откуда поле получает тип и подписи, а таблица — ключи."
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "title": "Проверочные таблицы DDIC",
           "url": "https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "Как таблица значений домена становится предложением для внешнего ключа."
+          "note": "Когда при создании внешнего ключа DDIC предлагает таблицу значений домена в качестве проверочной?"
         }
       ]
     },
@@ -131,7 +131,7 @@
         {
           "title": "SAP: справочник и примеры LUW",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Проследите, как одна диалоговая транзакция в классическом ABAP может охватывать несколько LUW базы данных."
         }
       ]
     },
@@ -146,7 +146,7 @@
         {
           "title": "SAP: справочник и примеры LUW",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Разберите, какие отложенные изменения вызывающей программы затронет COMMIT WORK во вспомогательном методе."
         },
         {
           "title": "SAP: COMMIT WORK и результат обновления",
@@ -166,12 +166,12 @@
         {
           "title": "SAP: справочник и примеры LUW",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Сравните, как долго действуют блокировки базы данных и SAP при переходе между шагами диалога."
         },
         {
           "title": "SAP: функциональные модули запросов блокировки",
           "url": "https://help.sap.com/saphelp_snc70/helpdata/EN/cf/21eebf446011d189700000e8322d00/content.htm?no_cache=true",
-          "note": "Документирует _SCOPE, обобщённые ключи и флаги X_<field>. Единый порядок захвата — проектная рекомендация для приложения."
+          "note": "Уточните, как _SCOPE задаёт владельца блокировки, а X_<field> влияет на обобщённый ключ. Порядок захвата определяет приложение."
         }
       ]
     },
@@ -186,7 +186,7 @@
         {
           "title": "SAP: категории исключений и правила их распространения",
           "url": "https://help.sap.com/saphelp_snc70/helpdata/EN/97/16934258a5c76ae10000000a155106/content.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Сравните, когда для каждой категории исключений нужен RAISING и что произойдёт без обработки исключения."
         }
       ]
     },
@@ -201,12 +201,12 @@
         {
           "title": "SAP: справочник и примеры внутренних таблиц",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Сравните, как VALUE создаёт строки таблицы, а CORRESPONDING сопоставляет их поля."
         },
         {
           "title": "SAP: документация по ключевым словам ABAP",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "В описаниях COND и CONV проверьте, как ожидаемый тип результата влияет на выражение."
         }
       ]
     },
@@ -221,7 +221,7 @@
         {
           "title": "SAP: документация по ключевым словам ABAP",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Уточните, как QUAN и CURR связаны с единицей измерения и валютой и как TIME ZONE применяется в CONVERT TIME STAMP."
         }
       ]
     },
@@ -236,7 +236,7 @@
         {
           "title": "SAP: документация по ключевым словам ABAP",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Сравните RTTI и RTTC, затем уточните, как CREATE DATA использует описание типа с дополнением TYPE HANDLE."
         }
       ]
     },
@@ -251,7 +251,7 @@
         {
           "title": "SAP: документация по ключевым словам ABAP",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "note": "Найдите в справочнике инструкцию из дампа. При каких входных данных или условиях возникает это исключение?"
         }
       ]
     }

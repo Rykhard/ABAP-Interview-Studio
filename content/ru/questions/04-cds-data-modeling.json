@@ -48,7 +48,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Сравните, какие данные выбирает представление и что сообщают о них аннотации."
         }
       ]
     },
@@ -63,7 +63,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Сравните DEFINE VIEW и DEFINE VIEW ENTITY. В каком случае появляется отдельное представление DDIC?"
         }
       ]
     },
@@ -78,7 +78,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "В разделах об ассоциациях и путевых выражениях проследите, когда для чтения связанного поля нужен JOIN."
         }
       ]
     },
@@ -93,7 +93,7 @@
         {
           "title": "SAP Learning: compositions",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Проследите путь от заказа к позициям по композиции и обратно по ассоциации to parent."
         }
       ]
     },
@@ -108,7 +108,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Найдите определение проекционного представления. Чем тип сущности CDS отличается от её роли в модели?"
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "title": "SAP: CDS abstract entities",
           "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Разберите, как абстрактная сущность описывает поля операции без создания представления в базе."
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "title": "SAP Learning: наследование DCL",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Найдите сущность, которую защищает правило доступа, и посмотрите, как проекция явно наследует условия."
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Посмотрите, как вынести аннотации в расширение метаданных. Отдельно уточните, разрешено ли это для нужной аннотации."
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "title": "SAP RAP: реализация сортировки virtual elements",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements",
-          "note": "Сортировку по виртуальному полю нужно преобразовать до чтения данных. Проверьте поддержку в проекции, протоколе, доступном API и клиенте."
+          "note": "Уточните, как преобразовать сортировку до чтения данных. Поддерживают ли этот механизм выбранные проекция, протокол, API и клиент в вашей версии?"
         }
       ]
     },
@@ -183,7 +183,7 @@
         {
           "title": "SAP: аналитические projection views",
           "url": "https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Проследите, как аналитическая проекция задаёт запрос к базовой модели для приложения отчётности."
         }
       ]
     },
@@ -198,7 +198,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
+          "note": "Сравните определения таблицы и представления CDS. Затем проверьте, осталась ли после JOIN одна строка на каждый ключ CDS."
         }
       ]
     },

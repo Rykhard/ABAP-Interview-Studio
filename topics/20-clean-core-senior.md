@@ -31,7 +31,7 @@ Assess the caller and the wrapper separately. Record the scope of each claim, AP
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the criteria for levels A through D. Which SAP dependencies does the RAP service reach through wrappers?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -86,7 +86,7 @@ In ADT, check API State for Extend (C0), Use System-Internally (C1) or Use as Re
 
 **Read and verify this answer:**
 
-- [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare the intended use of contracts C1 and C2. Who can consume a C1 API under each visibility setting?
 
 <details>
 <summary>Visual: Release contracts versus Clean Core levels</summary>
@@ -128,7 +128,7 @@ A wrapper over a designated classic API may qualify for Level B where that model
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the Level B wrapper example with the Level C rules for internal function modules. What risk remains behind the wrapper?
 
 <details>
 <summary>Visual: Clean Core wrapper dependency</summary>
@@ -183,7 +183,7 @@ Rerun the relevant checks when the code, provider or release changes. Keep secur
 
 **Read and verify this answer:**
 
-- [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) - Check which ATC findings can block an add-on transport. Then match the requested exemption to the exact finding and local approval rules.
 
 <details>
 <summary>Visual: Exception governance and review lifecycle</summary>
@@ -225,7 +225,7 @@ List reusable parts and features that need a different implementation. Even an a
 
 **Read and verify this answer:**
 
-- [SAP extensibility options by environment and language version](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP extensibility options by environment and language version](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Compare the extension tools, ABAP language versions and released objects available for the intended deployment in Public Edition.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -280,7 +280,7 @@ Compare this with a daily posting API changing in the target release. Estimate r
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the Level D examples with the upgrade warnings for Level C objects. Which dependencies threaten a critical process?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -322,7 +322,7 @@ The provider can then assess a supported capability. While waiting, keep the cur
 
 **Read and verify this answer:**
 
-- [SAP extensibility options by environment and language version](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP extensibility options by environment and language version](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Use the extensibility table to list the local extension points and remote options you ruled out for the missing operation.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -390,7 +390,7 @@ Include delegation, withdrawal and rejection in the fit-to-standard workshop. Re
 
 **Read and verify this answer:**
 
-- [SAP Clean Core dimensions beyond extensions](https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core dimensions beyond extensions](https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae) - See how the review board documents deviations from standard processes. What business need justifies keeping this customization?
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -432,8 +432,8 @@ Preserve the previous snapshot when evaluating a change. If a change breaks call
 
 **Read and verify this answer:**
 
-- [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
-- [SAP software component dependencies and compatibility snapshots](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Check which contract and visibility fit all three teams. How would they learn that an API has been deprecated?
+- [SAP software component dependencies and compatibility snapshots](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies) - Check which API snapshot represents the last delivery. Why is comparison with a prior snapshot impossible on the first release?
 
 ## GOV-10 The direct dependency scan is clean, but an upgrade still breaks the extension. What could the governance model be missing?
 
@@ -462,7 +462,7 @@ Even with unchanged APIs, a join expecting one text row may now match two and do
 
 **Read and verify this answer:**
 
-- [SAP software component relations and consistency checks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/e9bd731abe1b424d8e6f25f47a2868a8.html) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP software component relations and consistency checks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/e9bd731abe1b424d8e6f25f47a2868a8.html) - Check which undeclared dependencies SCR_CONSISTENCY detects. Which runtime paths still need a separate upgrade test?
 
 ## GOV-11 How would you enforce Clean Core in delivery without blocking every legacy transport immediately?
 
@@ -491,7 +491,7 @@ Protect shared check settings. Include appropriate checks for APIs, language, se
 
 **Read and verify this answer:**
 
-- [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) - Compare SAP’s recommended add-on check variant with the settings that block transport release for high-priority findings.
 
 <details>
 <summary>Visual: Exception governance and review lifecycle</summary>
@@ -533,7 +533,7 @@ Record both vendor and customer revisions. Review whether the approved exception
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Find the changelog for SAP objects under Level C. How could it help identify an incompatible change before an upgrade?
 
 <details>
 <summary>Visual: Exception governance and review lifecycle</summary>
@@ -575,7 +575,7 @@ Choose ABAP Cloud where it fits new work. Track unsupported writes removed, upgr
 
 **Read and verify this answer:**
 
-- [SAP Clean Core dimensions beyond extensions](https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core dimensions beyond extensions](https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae) - Review when SAP recommends revisiting a customization. Which extensions could you retire once the standard product covers the requirement?
 
 ## GOV-14 A classified classic API meets the need, while a released API covers only half the operation. Would you accept Level B?
 
@@ -604,7 +604,7 @@ Check the allowed access path for ABAP for Cloud Development separately. Revisit
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the Level B criteria and the BAPI_PO_CREATE1 example. What evidence makes a classic API eligible?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -659,7 +659,7 @@ Keep baseline filters, expected totals and denied-access cases. Compare them on 
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Find the read-only example under Level C. What support and compatibility risks remain even when the report only reads data?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -727,7 +727,7 @@ For each dependency record the object, operation, classification evidence, targe
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Match each dependency to the examples for levels A–D. Where does SAP place a modification to standard code?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -769,7 +769,7 @@ Agree on a response time and measure unresolved orders. Plan further cleanup by 
 
 **Read and verify this answer:**
 
-- [SAP Clean Core dimensions beyond extensions](https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core dimensions beyond extensions](https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae) - Find data, integration and operations among the Clean Core dimensions. How does a failed interface affect each one?
 
 ## GOV-18 An interview panel shows an A-D chart with ATC priorities. What would you clarify before treating it as a release gate?
 
@@ -798,7 +798,7 @@ A project may show fewer findings because its variant omitted a check. Compare e
 
 **Read and verify this answer:**
 
-- [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Find ABAP_CLEAN_CORE_READINESS in the ADT release notes. Which systems can it analyze and which API check does it include?
 - [SAP Learning on the Clean Core level concept](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the priority mapping in the context of the Clean Core checks and their configured variant.
 
 <details>

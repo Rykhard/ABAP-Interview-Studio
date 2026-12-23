@@ -31,8 +31,8 @@ I test each rule at its threshold and run both through the same coordinator. The
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP ABAP pattern examples: Template Method](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
+- [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) - Find the interface that lets the caller swap algorithms. Which part would change with the country rule?
+- [SAP ABAP pattern examples: Template Method](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method) - Trace the sequence fixed by the base class. Which steps can a subclass specialize?
 
 <details>
 <summary>Visual: Strategy versus Template Method in approval rules</summary>
@@ -74,8 +74,8 @@ As the provider family grows, I can introduce one factory interface with a creat
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Abstract Factory](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#abstract-factory) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP Factory Method pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524416.html) - Supports subclass-controlled creation; the simple-factory comparison is explanatory analysis.
+- [SAP ABAP pattern examples: Abstract Factory](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#abstract-factory) - Check how a factory groups related products. Apply that to a serializer and sender for one provider.
+- [SAP Factory Method pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524416.html) - Compare creation by a subclass with the exercise's static factory.
 
 <details>
 <summary>Visual: Three factory choices and a concrete family constraint</summary>
@@ -117,8 +117,8 @@ A warning may require action. A timeout after post leaves the outcome uncertain,
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Adapter](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP ABAP pattern examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
+- [SAP ABAP pattern examples: Adapter](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter) - Trace the adapter call to the existing API. Where would you translate parameters and errors?
+- [SAP ABAP pattern examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) - Check how a facade coordinates several calls. Verify the posting API's commit rules separately.
 
 <details>
 <summary>Visual: Adapter, Facade and Decorator with observable outcomes</summary>
@@ -160,8 +160,8 @@ I test errors and results through the whole chain. Logs should omit sensitive da
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Decorator](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#decorator) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP Clean ABAP: explicit failure flow](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#focus-on-the-happy-path-or-error-handling-but-not-both) - Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations.
+- [SAP ABAP pattern examples: Decorator](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#decorator) - Follow the order of wrapped calls. Where would a logger see one request and where would it see every attempt?
+- [SAP Clean ABAP: explicit failure flow](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#focus-on-the-happy-path-or-error-handling-but-not-both) - Separate the main call from error handling. Which failures allow a safe retry here?
 
 <details>
 <summary>Visual: Adapter, Facade and Decorator with observable outcomes</summary>
@@ -203,7 +203,7 @@ I test overlapping matches, no match, a handler error and a change of priority. 
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Chain of Responsibility](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#chain-of-responsibility) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
+- [SAP ABAP pattern examples: Chain of Responsibility](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#chain-of-responsibility) - Where does a handler pass control to the next one? When must routing stop?
 
 <details>
 <summary>Visual: First-match routing and idempotent command execution</summary>
@@ -246,8 +246,8 @@ I also manage local handler lifetimes. Repeating the same SET HANDLER registrati
 **Read and verify this answer:**
 
 - [SAP: SET HANDLER](https://help.sap.com/docs/abap-cloud/abap-keyword/set-handler?locale=en-US&state=PRODUCTION&version=latest) - Check sy-subrc when the same handler is already registered for an event.
-- [SAP Observer pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524082.html) - Describes ABAP event-based observation; it does not claim durable messaging.
-- [SAP RAP business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Supports the separate RAP business-event mechanism and its lifecycle.
+- [SAP Observer pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524082.html) - Check how a local observer receives an ABAP event. Durable delivery needs a separate mechanism.
+- [SAP RAP business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Compare the RAP business event lifecycle with a local handler call. When can publication follow the save?
 
 <details>
 <summary>Visual: Observer delivery and hidden singleton state</summary>
@@ -289,8 +289,8 @@ For a durable queue I store a versioned data record and reconstruct an allowed c
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Command](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#command) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Provides the transaction boundary; command replay and compensation are design decisions in this scenario.
+- [SAP ABAP pattern examples: Command](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#command) - Which object holds the request and which executes it? Where could you check for duplicates?
+- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Find where rollback stops being possible. Which posted changes would need a separate reversal?
 
 <details>
 <summary>Visual: First-match routing and idempotent command execution</summary>
@@ -333,8 +333,8 @@ I also check unsaved creates and deletes, rollback and successful save. A report
 **Read and verify this answer:**
 
 - [SAP: Consuming RAP business objects with EML](https://help.sap.com/docs/abap-cloud/abap-keywords/abap-eml-consuming-rap-bos) - Compare the current transaction state with rows read directly from the database.
-- [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Defines transaction rules; Repository is a scenario abstraction, not a claim that SAP requires this pattern.
+- [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) - Find the query behind the data access object. What state does it return before save?
+- [SAP RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Who may persist changes under the RAP rules? A repository is optional here.
 
 <details>
 <summary>Visual: Repository read semantics and proportional abstraction</summary>
@@ -376,8 +376,8 @@ I give each test a controlled provider and check that switching company or polic
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Singleton](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP Clean ABAP: state lifetime](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#dont-mix-stateful-and-stateless-in-the-same-class) - Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations.
+- [SAP ABAP pattern examples: Singleton](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton) - Locate the shared reference. What approver data could a later test inherit from the same instance?
+- [SAP Clean ABAP: state lifetime](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#dont-mix-stateful-and-stateless-in-the-same-class) - Compare stored state with explicit inputs. Where should the current approver come from?
 
 <details>
 <summary>Visual: Observer delivery and hidden singleton state</summary>
@@ -419,8 +419,8 @@ I verify production assembly separately. In a RAP handler I respect framework co
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP: dependency injection](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#use-dependency-inversion-to-inject-test-doubles) - Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations.
-- [SAP ABAP test isolation examples](https://github.com/SAP-samples/abap-test-isolation-examples) - Provides primary examples of isolation techniques; select tools supported on the target release.
+- [SAP Clean ABAP: dependency injection](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#use-dependency-inversion-to-inject-test-doubles) - Trace which dependencies enter through the constructor and how a test supplies replacements.
+- [SAP ABAP test isolation examples](https://github.com/SAP-samples/abap-test-isolation-examples) - Check which test framework lets you replace a dependency and run the real service.
 
 <details>
 <summary>Visual: Strategy versus Template Method in approval rules</summary>
@@ -475,8 +475,8 @@ If tax rates later come from a remote provider, an interface lets tests supply r
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP: abstraction level](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#descend-one-level-of-abstraction) - Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations.
-- [SAP Clean ABAP: focused responsibilities](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#keep-methods-small) - Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations.
+- [SAP Clean ABAP: abstraction level](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#descend-one-level-of-abstraction) - Check whether all statements in the calculation operate at the same level of abstraction.
+- [SAP Clean ABAP: focused responsibilities](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#keep-methods-small) - Compare the small-method examples with the calculation. Which step, if any, deserves a separate method?
 
 <details>
 <summary>Visual: Three factory choices and a concrete family constraint</summary>
@@ -531,8 +531,8 @@ I test each configuration, an unsupported country and an ordinary rejection by a
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP ABAP pattern examples: object creation alternatives](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
+- [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) - Identify the common operation all strategies implement. Which contract tests should every country rule pass?
+- [SAP ABAP pattern examples: object creation alternatives](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method) - Find where the factory selects a class. Country and version checks belong to this exercise.
 
 <details>
 <summary>Visual: Strategy versus Template Method in approval rules</summary>

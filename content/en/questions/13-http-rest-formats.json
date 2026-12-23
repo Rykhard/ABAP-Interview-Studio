@@ -46,6 +46,10 @@
     {
       "title": "SAP Gateway CSRF protection",
       "url": "https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html"
+    },
+    {
+      "title": "W3C SOAP 1.2 messaging framework",
+      "url": "https://www.w3.org/TR/soap12-part1/"
     }
   ],
   "questions": [
@@ -53,19 +57,24 @@
       "id": "HTTP-01",
       "question": "What is the difference between HTTP, REST, OData and a payload format?",
       "answer": "HTTP is the request and response protocol. REST is an architectural style. OData defines a data service protocol with metadata and query conventions. JSON and XML encode the content exchanged.",
-      "detail": "A client sends GET /Orders(4711)?$select=Amount. GET is the HTTP method. The key syntax and $select come from OData. The returned amount can be encoded in JSON.\n\nREST includes a uniform interface, stateless requests and cache constraints. Stateless requests carry the context needed to process them. The service can still store orders in a database.",
+      "detail": "A client sends GET /Orders(4711)?$select=Amount. GET is the HTTP method. The key syntax and $select come from OData. The returned amount can be encoded in JSON.\n\nREST calls for a uniform interface, stateless requests and defined caching rules. Each request carries the context it needs. SOAP instead specifies an XML message envelope. Both can use HTTP.",
       "pitfall": "Seeing JSON over HTTP tells you the format and protocol. It does not establish that the API follows REST constraints.",
       "level": "Core",
       "references": [
         {
           "title": "HTTP semantics: IETF RFC 9110",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Identify the HTTP request method, response status and representation metadata."
         },
         {
           "title": "REST constraints: Fielding dissertation",
           "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Compare stateless requests, cache constraints and the uniform interface."
+        },
+        {
+          "title": "W3C SOAP 1.2 messaging framework",
+          "url": "https://www.w3.org/TR/soap12-part1/",
+          "note": "Compare the SOAP envelope, optional header and body with the transport binding."
         }
       ]
     },
@@ -80,7 +89,7 @@
         {
           "title": "HTTP semantics: IETF RFC 9110",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Trace the request target and headers, then the response status, headers and content."
         }
       ]
     },
@@ -95,7 +104,7 @@
         {
           "title": "HTTP semantics: IETF RFC 9110",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Compare the semantics of GET, POST, PUT and DELETE for the target resource."
         },
         {
           "title": "PATCH method: IETF RFC 5789",
@@ -115,17 +124,17 @@
         {
           "title": "HTTP semantics: IETF RFC 9110",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Distinguish a safe method from an idempotent one before retrying a request."
         },
         {
           "title": "PATCH method: IETF RFC 5789",
           "url": "https://www.rfc-editor.org/rfc/rfc5789.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Check how a conditional PATCH can prevent applying a change to an outdated version."
         },
         {
           "title": "AWS Builders Library: timeouts, retries and jitter",
           "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
-          "note": "Use bounded retries and explicit timeouts; jitter does not make an unsafe operation idempotent."
+          "note": "Review retry limits, deadlines and jitter. An operation still needs a safe retry contract."
         }
       ]
     },
@@ -140,7 +149,7 @@
         {
           "title": "HTTP status reference: MDN",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Compare status codes that look similar, especially 401 and 403 or 409 and 412."
         },
         {
           "title": "IETF RFC 9110: 413 Content Too Large",
@@ -160,7 +169,7 @@
         {
           "title": "HTTP semantics: IETF RFC 9110",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Look up the roles of Accept in negotiation and Content-Type in describing a representation."
         }
       ]
     },
@@ -175,12 +184,12 @@
         {
           "title": "JSON format: IETF RFC 8259",
           "url": "https://www.rfc-editor.org/rfc/rfc8259",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Check how JSON distinguishes numbers, strings, null and object members."
         },
         {
           "title": "SAP JSON transformations",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Check the transformation mapping for ABAP field names, initial values and numbers."
         }
       ]
     },
@@ -195,12 +204,12 @@
         {
           "title": "XML specification: W3C",
           "url": "https://www.w3.org/TR/xml/",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Review the rules for well-formed documents, attributes and escaping reserved characters."
         },
         {
           "title": "SAP sXML parsing",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Follow how the reader traverses opening tags, text values and closing tags."
         },
         {
           "title": "W3C Namespaces in XML",
@@ -220,12 +229,12 @@
         {
           "title": "SAP JSON transformations",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa",
-          "note": "Explains SAP transformations and parsing. Check API release status in ADT for the target language version; a documentation page alone does not prove the API is allowed."
+          "note": "Compare the JSON transformation with the ABAP structure. Verify release status in ADT."
         },
         {
           "title": "SAP sXML parsing",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing",
-          "note": "Explains SAP transformations and parsing. Check API release status in ADT for the target language version; a documentation page alone does not prove the API is allowed."
+          "note": "Check when incremental parsing is useful and whether the reader API is released in ADT."
         }
       ]
     },
@@ -240,7 +249,7 @@
         {
           "title": "SAP ABAP integration and connectivity",
           "url": "https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Identify the supported destination and client API for the outbound connection."
         },
         {
           "title": "OWASP: server-side request forgery prevention",
@@ -265,7 +274,7 @@
         {
           "title": "CORS: MDN",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Review when the browser sends a preflight request and which response headers allow access."
         }
       ]
     },
@@ -280,7 +289,7 @@
         {
           "title": "HTTP semantics: IETF RFC 9110",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "note": "Check the protocol or format rules here, separately from how the ABAP code implements them."
+          "note": "Use method, status, headers and content as separate assertions in a contract test."
         }
       ]
     },
@@ -295,12 +304,12 @@
         {
           "title": "SAP: Outbound HTTP and released client APIs",
           "url": "https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161",
-          "note": "Communication setup, arrangement-based destination creation, HTTP client methods and cleanup. Verify release availability in your target."
+          "note": "Follow the communication arrangement, destination, client creation and cleanup for a GET request."
         },
         {
           "title": "IETF: HTTP conditional requests and If-Match",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1",
-          "note": "Explains version preconditions; the actual API defines the allowed methods and success statuses."
+          "note": "Check how a received ETag can become a precondition for a later request."
         }
       ]
     },
@@ -315,12 +324,12 @@
         {
           "title": "SAP: Outbound HTTP and released client APIs",
           "url": "https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161",
-          "note": "Communication setup, arrangement-based destination creation, HTTP client methods and cleanup. Verify release availability in your target."
+          "note": "Confirm the released client supports the write method and body required by the service."
         },
         {
           "title": "IETF: HTTP conditional requests and If-Match",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1",
-          "note": "Explains version preconditions; the actual API defines the allowed methods and success statuses."
+          "note": "Check the If-Match precondition and how to handle a version conflict before retrying."
         },
         {
           "title": "IETF: JSON Merge Patch",

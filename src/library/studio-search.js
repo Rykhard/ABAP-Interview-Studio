@@ -4,7 +4,9 @@ let searchQuery='',searchLimit=20,searchOpener=null,searchDestination=null,quest
 const {searchTokens} = StudyTerms;
 // Prefer a section's own questions for broad topic names.
 const searchSubjects=new Map(Object.entries({
- architecture:'ARCH',architect:'ARCH',ui5:'FIORI',draft:'RAP',oop:'OO',hana:'SQL',s4hana:'ARCH'
+ architecture:'ARCH',architect:'ARCH',ui5:'FIORI',draft:'RAP',oop:'OO',hana:'SQL',s4hana:'ARCH',
+ eml:'RAP',badi:'RICEFW',gateway:'ODATA',pattern:'PAT',save:'RAP',optimization:'SQL',
+ performance:'SQL',trace:'SQL',testing:'TEST'
 }));
 const alternateSearchQuestions=new Map((studioLocale==='ru'?englishStudyModules:otherLocalePayloads['study-data']).flatMap(module=>module.questions.map(q=>[q.id,q])));
 let searchIndex,previousSearch;
@@ -17,14 +19,22 @@ function makeSearchField(label,text,weight,substantive=true,codeExample=''){
 function getSearchIndex(){
  if(searchIndex)return searchIndex;
  const codeFields=new Map();
+ const alternateTopics=studioLocale==='ru'?englishTopicData:otherLocalePayloads['topic-data'];
+ const alternatePlacement=new Map((alternateTopics||[]).flatMap(topic=>topic.sections.flatMap(section=>
+  section.questionIds.map(id=>[id,topic.title+' '+section.title]))));
  return searchIndex=all.map(q=>{
   const alternate=alternateSearchQuestions.get(q.id)||{};
+  const subject=q.id.split('-')[0];
+  const category={ARCH:'architecture architect',OO:'oop',PAT:'pattern',SQL:'query запрос',TEST:'testing'}[subject]||'';
   const fields=[
    ['Question',q.question,160],['Answer',q.answer,112],['Example',q.detail,94],['Common mistake',q.pitfall,66],
-   ...['question','answer','detail','pitfall'].map((key,i)=>['EN / RU',alternate[key]||'',[153,106,88,60][i]]),
-   ['Topic',[q.moduleTitle,q.topicTitle,q.sectionTitle,q.id.split('-')[0],q.id.startsWith('ARCH-')?'architecture architect':'',q.id.startsWith('OO-')?'oop':''].join(' '),22,false],
+   ...['question','answer','detail','pitfall'].map((key,i)=>['EN / RU',alternate[key]||'',[160,112,94,66][i]]),
+   ['Topic',[q.topicTitle,q.sectionTitle,subject,category].join(' '),22,false],
+   ['EN / RU',alternatePlacement.get(q.id)||'',22,false],
    ['Follow-up',[...q.followups||[],...q.signals||[],q.evidence||''].join(' '),55],
+   ['EN / RU',[...alternate.followups||[],...alternate.signals||[],alternate.evidence||''].join(' '),55],
    ['Reference',(q.references||[]).map(r=>r.title+' '+r.note).join(' '),10,false],
+   ['EN / RU',(alternate.references||[]).map(r=>r.title+' '+r.note).join(' '),10,false],
    ['Guided lesson',(lessonsByQuestion.get(q.id)||[]).map(lesson=>[lesson.title,lesson.scenario,lesson.goal,...lesson.steps.map(step=>step.title+' '+step.explanation)].join(' ')).join(' '),80],
    ['Diagram',(visualsByQuestion.get(q.id)||[]).map(v=>v.title+' '+v.caption).join(' '),64]
   ].map(args=>makeSearchField(...args));
@@ -36,11 +46,13 @@ function getSearchIndex(){
  });
 }
 function globalMatches(query){
- const words=searchTokens(String(query).slice(0,160));
+ const input=String(query).slice(0,160);
+ const words=searchTokens(input);
  if(!words.length)return [];
- const key=words.join(' ');
+ const symbols=input.toLowerCase().match(/[%$][a-z_]\w*/g)||[];
+ const key=words.join(' ')+'|'+symbols.join(' ');
  if(previousSearch?.key===key)return previousSearch.matches;
- const id=StudyTerms.identifier(key);
+ const id=StudyTerms.identifier(words.join(' '));
  if(id){
   const prefix=id.split('-')[0]+'-';
   const exact=all.find(q=>q.id===id);
@@ -62,15 +74,37 @@ function globalMatches(query){
    if(!count)continue;
    const together=count===terms.length,exact=together&&field.phrase.includes(phrase);
    const level=field.substantive?(exact?0:together?1:2):2;
-   const value=field.weight+count*35+(together?100:0)+(exact?60:0);
+   const symbolMatch=symbols.length&&symbols.every(symbol=>field.text.toLowerCase().includes(symbol));
+   const value=field.weight+count*35+(together?100:0)+(exact?60:0)+(symbolMatch?75:0);
    if(level<tier||level===tier&&value>score){best=field;score=value;tier=level;}
   }
   const subject=entry.q.id.split('-')[0];
+  // A subject is often implicit in its own questions. For example, a reader
+  // asking for "OData $expand" needs the query option even if the answer
+  // does not spell out "OData" a second time.
+  const focus=variants.filter(term=>term.word.toUpperCase()!==subject &&
+    !(subject==='SQL'&&['query','запрос'].includes(term.word)));
+  if(focus.length&&focus.length<variants.length){
+   for(const field of [entry.fields[0],entry.fields[4],entry.fields[1],entry.fields[5]]){
+    if(!focus.every(term=>covers(field.keys,term)))continue;
+    if(symbols.length&&!symbols.every(token=>field.text.toLowerCase().includes(token)))continue;
+    const contiguous=field.phrase.includes(' '+focus.map(term=>term.word).join(' ')+' ');
+    const focusedTier=contiguous?0:1;
+    const focusedScore=field.weight+focus.length*35+100+(symbols.length?75:0)+(contiguous?60:0);
+    if(tier>focusedTier||tier===focusedTier&&focusedScore>score){
+     tier=focusedTier;score=focusedScore;best=field;
+    }
+    break;
+   }
+  }
+  if(subject==='TEST'&&terms.includes('abap')&&terms.includes('unit'))score+=38;
   if(subjects.includes(subject)&&subject.length>1){
    score+=38;
-   if(terms.length===1&&['architect','architecture','oop'].includes(terms[0])){tier=0;best=entry.fields[1];}
+   if(terms.length===1&&['architect','architecture','oop','pattern','testing'].includes(terms[0])){
+    tier=0;score=500;best=entry.fields[1];
+   }
   }
-  if(best===entry.fields[0])best=entry.fields[1];
+  if(best===entry.fields[0]||best===entry.fields[4])best=entry.fields[1];
   matches.push({q:entry.q,match:best,score,tier,terms,corrected});
  }
  matches.sort((a,b)=>a.tier-b.tier||b.score-a.score||a.q.id.localeCompare(b.q.id,'en',{numeric:true}));

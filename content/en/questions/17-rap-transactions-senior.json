@@ -8,8 +8,8 @@
       "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract"
     },
     {
-      "title": "SAP: Save options",
-      "url": "https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002"
+      "title": "SAP Learning on save options for managed RAP objects",
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects"
     },
     {
       "title": "SAP: BAPI consumption, late numbering and save sequence",
@@ -88,9 +88,9 @@
       "evidence": "Prepare a decision table and trace a create, failed update and rollback against the selected API on the target release.",
       "references": [
         {
-          "title": "SAP: Save options",
-          "url": "https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "title": "SAP Learning on save options for managed RAP objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects",
+          "note": "Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?"
         }
       ]
     },
@@ -113,14 +113,14 @@
       "evidence": "Test creation, update, deletion and a rejected save. Compare saved order and audit values, including fields cleared on purpose.",
       "references": [
         {
-          "title": "SAP: Save options",
-          "url": "https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "title": "SAP Learning on save options for managed RAP objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects",
+          "note": "Compare additional and unmanaged save. Which option preserves standard order persistence and lets you add an audit entry?"
         },
         {
           "title": "SAP: integrated BAPI action and late save",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic",
-          "note": "A save extension still follows RAP transaction restrictions."
+          "note": "Trace the handoff from the action to save_modified and see who commits the transaction in SAP’s example."
         }
       ]
     },
@@ -145,12 +145,12 @@
         {
           "title": "SAP: General RAP BO implementation contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Review the restrictions on late save. Which errors must the BO resolve before it reaches SAVE?"
         },
         {
           "title": "SAP: BAPI consumption, late numbering and save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Compare the BAPI test run with the actual posting. When can ADJUST_NUMBERS return FAILED in this example?"
         }
       ]
     },
@@ -175,7 +175,7 @@
         {
           "title": "SAP: General RAP BO implementation contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Identify who controls commit and rollback for the local BOs. Consider separately what happens to an HTTP payment."
         }
       ]
     },
@@ -200,7 +200,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Follow MODIFY ENTITIES to its response parameters. Match each FAILED key to any related messages in REPORTED."
         }
       ]
     },
@@ -225,7 +225,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Check how UPDATE identifies supplied fields. How would you use FIELDS or %control to send an empty Comment?"
         }
       ]
     },
@@ -250,7 +250,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "For a deep create, trace how an item’s %cid_ref refers to the order’s %cid in CREATE BY ASSOCIATION."
         }
       ]
     },
@@ -275,7 +275,7 @@
         {
           "title": "SAP: BAPI consumption, late numbering and save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Follow the create BAPI call in ADJUST_NUMBERS. At what point does the final document number become available?"
         },
         {
           "title": "SAP ABAP keyword documentation on key conversion",
@@ -305,7 +305,7 @@
         {
           "title": "SAP: Draft runtime",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime",
-          "note": "Check draft and active instance transitions for the target release."
+          "note": "Trace the draft through ACTIVATE and DISCARD. Which changes reach the active instance after a successful save?"
         },
         {
           "title": "SAP on preparing draft instances for activation",
@@ -365,7 +365,7 @@
         {
           "title": "SAP: Determinations",
           "url": "https://help.sap.com/docs/ABAP_Cloud/c22b59d4c9314104b4a448f3d30ee2e3/6edb0438d3e14d18b3c403c406fbe209.html?version=sap_btp",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Check whether RAP guarantees an execution order and how a determination should behave when triggered twice."
         }
       ]
     },
@@ -390,7 +390,7 @@
         {
           "title": "SAP RAP operation prechecks",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html",
-          "note": "Check that prechecks inspect proposed changes before they enter the buffer. Validations reject invalid final data at their supported point in processing."
+          "note": "Check when an update precheck sees the proposed CompanyCode and how it can reject the change before buffering."
         }
       ]
     },
@@ -415,7 +415,7 @@
         {
           "title": "SAP: Action definition",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/action-definition",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Compare an instance factory action with an ordinary action. Where does the caller find the key of the copy?"
         }
       ]
     },
@@ -440,7 +440,7 @@
         {
           "title": "SAP: Operation augmentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Trace a create request from projection to base BO. Which extra values or operations can augmentation add along the way?"
         },
         {
           "title": "SAP RAP implementation rules",
@@ -470,12 +470,12 @@
         {
           "title": "SAP: General RAP BO implementation contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Find COMMIT WORK in the prohibited statements. Apply the same restriction to code called by the handler or saver."
         },
         {
           "title": "SAP: BAPI consumption, late numbering and save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "In the BAPI example, identify where posting fits into RAP’s save sequence and who still controls the commit."
         }
       ]
     },
@@ -500,7 +500,7 @@
         {
           "title": "SAP: Strict mode implementation requirements",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Compare the strict(2) requirements for base and projection behavior definitions, including the prerequisites for C0 and C1."
         }
       ]
     },
@@ -525,7 +525,7 @@
         {
           "title": "SAP: Cleanup after early save failure",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Check which failures trigger CLEANUP_FINALIZE and what must be undone if a different BO in the transaction fails."
         }
       ]
     },
@@ -550,7 +550,7 @@
         {
           "title": "SAP: Business events",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Find the save phase in which RAP raises a business event and trace the path to a remote consumer."
         }
       ]
     },
@@ -575,7 +575,7 @@
         {
           "title": "SAP: Validations",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/171e26c36cca42699976887b4c8a83bf.html",
-          "note": "Check when validation runs, its draft Prepare assignment, and managed versus unmanaged behavior. The proposed credit reservation and concurrency design is an example; validation alone does not guarantee it."
+          "note": "Compare validation triggers for active data and draft PREPARE in managed and unmanaged RAP. A check alone cannot reserve credit."
         }
       ]
     },
@@ -600,7 +600,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Compare a single rejection in MODIFY ENTITIES with the scope of COMMIT ENTITIES. Which objects share the save?"
         }
       ]
     },
@@ -625,7 +625,7 @@
         {
           "title": "SAP RAP side effects",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/side-effects",
-          "note": "Check which field change or action triggers a refresh and what should be reread. Verify that the actual UI supports it."
+          "note": "Identify the side-effect source and target for Quantity and Total. Check whether the UI requests the total again."
         }
       ]
     },
@@ -650,7 +650,7 @@
         {
           "title": "SAP: Business object interface",
           "url": "https://help.sap.com/docs/ABAP_Cloud/abap-rap/business-object-interface",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Compare the fields and actions a BO interface exposes with those of the base BO. Which operations are released for your caller?"
         }
       ]
     },
@@ -675,12 +675,12 @@
         {
           "title": "SAP: General RAP BO implementation contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Check the scope of %cid and %cid_ref. What would let the application recognize a retry in a new request?"
         },
         {
           "title": "SAP: Business events",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html",
-          "note": "Read what this operation is allowed to do in this RAP phase, and check support on the target release."
+          "note": "Follow the event from producer to consumer. Where would you detect a second notification for the same submission?"
         }
       ]
     },
@@ -705,7 +705,7 @@
         {
           "title": "SAP RAP state messages",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/state-messages",
-          "note": "Compare messages about the current object state with messages about one operation. Check which instance each message belongs to and how old state messages are cleared."
+          "note": "Check how %state_area and the instance key identify the state messages to clear after correcting a child record."
         }
       ]
     }

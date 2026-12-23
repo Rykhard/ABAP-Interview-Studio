@@ -34,7 +34,7 @@ In a mixed design I keep standard pages and isolate the custom part. I check the
 
 **Read and verify this answer:**
 
-- [SAP Learning on SAP Fiori development](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6) - Compare the user experience, the UI toolkit and metadata-driven floorplans.
+- [SAP Learning on SAP Fiori development](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6) - Compare the requested interaction with the supported Fiori elements floorplans.
 - [SAPUI5 extension guidelines](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/d9c146a4e0f049108cf8231bfca5585b.html) - Use only public extension points supported by the deployed SAPUI5 version.
 
 ## FIORI-03 How do a List Report and an Object Page use CDS UI annotations?
@@ -102,7 +102,7 @@ I also try typing a location directly and changing the plant after a location wa
 **Read and verify this answer:**
 
 - [CDS consumption annotations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002) - See valueHelpDefinition and its additionalBinding options for the target release.
-- [CDS annotations for metadata-driven UIs](https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud) - Compare the annotations on the service projection with the effective OData metadata.
+- [CDS annotations for metadata-driven UIs](https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud) - Compare the exposed value help and its filter parameters with the service metadata.
 
 ## FIORI-07 A total is correct after reopening. Why is it stale in SAP Fiori elements?
 

@@ -90,7 +90,7 @@
         {
           "title": "SAP: Pass by value",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value",
-          "note": "Formal parameters are local copies; parameter direction controls transfer."
+          "note": "When does ABAP copy a CHANGING VALUE parameter back? Check what happens if an exception leaves the method."
         }
       ]
     },
@@ -115,7 +115,7 @@
         {
           "title": "SAP: Sharing between dynamic data objects",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sharing-between-dynamic-data-objects?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "Distinguishes copying reference values from internal sharing of strings and tables."
+          "note": "Compare copying an object reference with the internal memory sharing used for strings and tables."
         }
       ]
     },
@@ -145,7 +145,7 @@
         {
           "title": "SAP: CLEAR",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "CLEAR releases table rows but retains the initial memory requirement; FREE releases that too."
+          "note": "Check which memory CLEAR retains for a table without a header line."
         }
       ]
     },
@@ -170,7 +170,7 @@
         {
           "title": "SAP: ASSIGN, ELSE UNASSIGN",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign",
-          "note": "Failed assignments may preserve an earlier alias unless explicitly unassigned."
+          "note": "Check what a field symbol still points to after a failed dynamic ASSIGN with and without ELSE UNASSIGN."
         }
       ]
     },
@@ -220,7 +220,7 @@
         {
           "title": "SAP: EXACT examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact",
-          "note": "Official executable illustrations of lossless assignments and calculations."
+          "note": "Compare the EXACT examples for assignment and calculation. Which conversions would lose precision?"
         }
       ]
     },
@@ -300,7 +300,7 @@
         {
           "title": "SAP: LOOP AT itab, GROUP BY",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-group-by?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "Grouping and group iteration are separate phases; prior sorting is not required."
+          "note": "Compare grouping with iteration over groups. Why can you use unsorted input?"
         }
       ]
     },
@@ -325,7 +325,7 @@
         {
           "title": "SAP: FILTER, basic form",
           "url": "https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenconstructor_expr_filter_basic.htm",
-          "note": "Defines sorted/hash key requirements and supported predicate forms."
+          "note": "Compare the key fields required in WHERE for a sorted key and a hashed key in the basic form of FILTER."
         }
       ]
     },
@@ -350,7 +350,7 @@
         {
           "title": "SAP: Table reductions, structured result",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/itab-table-reductions-structured-result",
-          "note": "Shows explicit initialization and iterative accumulator updates."
+          "note": "Follow INIT and NEXT in the REDUCE example. What value does the accumulator have before the first row?"
         }
       ]
     },
@@ -375,7 +375,7 @@
         {
           "title": "SAP: Prevent SQL injection",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html",
-          "note": "Prefer static SQL; validate and escape dynamic content using supported facilities."
+          "note": "Compare passing a filter value in static SQL with validating a dynamic column name for ORDER BY."
         }
       ]
     },
@@ -430,7 +430,7 @@
         {
           "title": "SAP: UP TO and OFFSET",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-up-to-offset?locale=en-US&state=PRODUCTION&version=classic_2025",
-          "note": "The value zero in UP TO n ROWS has a special meaning in ABAP SQL."
+          "note": "Compare a variable set to zero with a literal zero in UP TO n ROWS under strict syntax checking."
         },
         {
           "title": "SAP: IS SUPPLIED",
@@ -490,7 +490,7 @@
         {
           "title": "SAP: Comparison with selection tables",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html",
-          "note": "Defines inclusion/exclusion semantics and the initial selection-table case."
+          "note": "Compare IN with an empty selection table and one containing only exclusion rows."
         }
       ]
     }

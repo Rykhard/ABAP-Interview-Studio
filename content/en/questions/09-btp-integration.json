@@ -16,10 +16,6 @@
       "url": "https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html"
     },
     {
-      "title": "SAP BTP documentation",
-      "url": "https://help.sap.com/docs/btp"
-    },
-    {
       "title": "SAP BTP entitlements and quotas",
       "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts"
     },
@@ -46,6 +42,34 @@
     {
       "title": "Cloud Foundry: Configuring routes and domains",
       "url": "https://docs.cloudfoundry.org/devguide/deploy-apps/routes-domains.html"
+    },
+    {
+      "title": "SAP BTP account model",
+      "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/account-model"
+    },
+    {
+      "title": "SAP Learning on shared cloud responsibilities",
+      "url": "https://learning.sap.com/courses/architecting-security-for-sap-business-technology-platform/explaining-the-security-responsibilities-across-various-delivery-models"
+    },
+    {
+      "title": "SAP BTP Connectivity",
+      "url": "https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity"
+    },
+    {
+      "title": "SAP BTP retry pattern",
+      "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry"
+    },
+    {
+      "title": "SAP Integration Suite queues and subscriptions",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions"
+    },
+    {
+      "title": "SAP Fiori tools and ABAP Development Tools",
+      "url": "https://help.sap.com/docs/SAP_FIORI_tools/17d50220bcd848aa854c9c182d65b699/20da2fd6cec64fc38d6d50641a4cf8d5.html"
+    },
+    {
+      "title": "SAP Monitoring service for SAP BTP",
+      "url": "https://help.sap.com/docs/monitoring-service/sap-monitoring-service-for-sap-btp/2dacf6f12dd047efad9bc8929ff1759d.html"
     }
   ],
   "questions": [
@@ -60,7 +84,7 @@
         {
           "title": "SAP ABAP Cloud FAQ",
           "url": "https://pages.community.sap.com/topics/abap/abap-cloud-faq",
-          "note": "Check where the app runs, which user it calls as and how it connects."
+          "note": "Distinguish the ABAP Cloud development model from the runtime that hosts an application."
         }
       ]
     },
@@ -78,9 +102,9 @@
           "note": "Check how a subaccount receives a plan and quota."
         },
         {
-          "title": "SAP BTP documentation",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance."
+          "title": "SAP BTP account model",
+          "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/account-model",
+          "note": "Find the account hierarchy and the environments available in the selected region."
         }
       ]
     },
@@ -93,9 +117,9 @@
       "pitfall": "A managed database such as SAP HANA Cloud still needs an application to implement the approval process.",
       "references": [
         {
-          "title": "SAP BTP documentation",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance."
+          "title": "SAP Learning on shared cloud responsibilities",
+          "url": "https://learning.sap.com/courses/architecting-security-for-sap-business-technology-platform/explaining-the-security-responsibilities-across-various-delivery-models",
+          "note": "For the chosen BTP service, identify who operates the runtime, application and data."
         }
       ]
     },
@@ -115,7 +139,7 @@
         {
           "title": "Cloud Foundry service bindings",
           "url": "https://docs.cloudfoundry.org/devguide/services/application-binding.html",
-          "note": "Check where the app runs, which user it calls as and how it connects."
+          "note": "See how the application receives connection information from a bound service instance."
         }
       ]
     },
@@ -153,9 +177,9 @@
       "pitfall": "A successful connection test says little about permission to read a specific order or use an internal SAP API.",
       "references": [
         {
-          "title": "SAP BTP documentation",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance."
+          "title": "SAP BTP Connectivity",
+          "url": "https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity",
+          "note": "Check the destination's authentication method and the resources exposed through Cloud Connector."
         }
       ]
     },
@@ -168,9 +192,9 @@
       "pitfall": "An HTTP call inside a RAP action does not give the two systems a shared rollback.",
       "references": [
         {
-          "title": "SAP BTP documentation",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance."
+          "title": "SAP BTP retry pattern",
+          "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry",
+          "note": "Check which failures permit a retry. The remote API defines its own commit and duplicate handling."
         },
         {
           "title": "SAP LUWs in ABAP",
@@ -193,9 +217,9 @@
           "note": "Check the selected messaging protocol and delivery settings."
         },
         {
-          "title": "SAP BTP documentation",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance."
+          "title": "SAP Integration Suite queues and subscriptions",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions",
+          "note": "Follow how a subscription routes events to a queue and check the consumer's delivery settings."
         }
       ]
     },
@@ -210,7 +234,12 @@
         {
           "title": "SAP ABAP Cloud FAQ",
           "url": "https://pages.community.sap.com/topics/abap/abap-cloud-faq",
-          "note": "Check where the app runs, which user it calls as and how it connects."
+          "note": "Check the ABAP development environment and released language scope of the chosen product."
+        },
+        {
+          "title": "SAP Fiori tools and ABAP Development Tools",
+          "url": "https://help.sap.com/docs/SAP_FIORI_tools/17d50220bcd848aa854c9c182d65b699/20da2fd6cec64fc38d6d50641a4cf8d5.html",
+          "note": "Check how to continue UI development from ADT using SAP Fiori tools."
         }
       ]
     },
@@ -223,9 +252,9 @@
       "pitfall": "Separate login to the portal from authorization to read an individual business document in the backend.",
       "references": [
         {
-          "title": "SAP BTP documentation",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance."
+          "title": "SAP Monitoring service for SAP BTP",
+          "url": "https://help.sap.com/docs/monitoring-service/sap-monitoring-service-for-sap-btp/2dacf6f12dd047efad9bc8929ff1759d.html",
+          "note": "Check which application metrics and alerts the chosen runtime supports."
         }
       ]
     }

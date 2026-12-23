@@ -78,7 +78,7 @@
         {
           "title": "SAP Learning: Documenting ABAP code",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/documenting-abap-code_ad565c7e-6ac5-4a49-95e2-e4c33268dac6",
-          "note": "ABAP Doc documents methods, parameters, and exceptions; the scenario applies this to behavioral contracts."
+          "note": "Review ABAP Doc for parameters and exceptions. How would you document a reservation on failure?"
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "title": "SAP Learning: Using interfaces",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-interfaces_e45af9bb-46e5-457b-88ef-d5ad6b0d38d7",
-          "note": "Interface references provide the common call surface for different implementations."
+          "note": "Trace the same interface call to two implementations. What happens when each receives a quantity of one?"
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "title": "SAP Learning: Defining interfaces",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/defining-interfaces_ab3c7c07-bb66-424b-ba06-6cfa7cc39439",
-          "note": "Interfaces support common capabilities across unrelated classes and restrict the client's view."
+          "note": "Check which operations a caller can use through an interface shared by unrelated classes."
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "title": "SAP: CLASS-METHODS",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/class-methods",
-          "note": "Static members and initialization have class semantics, separate from instance state."
+          "note": "Check which class data a static method can access without an instance. What could persist across two tests?"
         }
       ]
     },
@@ -283,7 +283,7 @@
         {
           "title": "SAP Learning: Working with exception classes",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e",
-          "note": "Exception propagation and previous preserve a technical cause during translation."
+          "note": "Trace how PREVIOUS keeps the original exception available after the service raises a new one."
         }
       ]
     },
@@ -338,7 +338,7 @@
         {
           "title": "SAP: Interfaces in ABAP Objects",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md#interfaces",
-          "note": "Interface components and implementation syntax underpin capability evolution."
+          "note": "Check how a class implements a second interface without changing its original one."
         }
       ]
     },
@@ -363,7 +363,7 @@
         {
           "title": "SAP: Adding test doubles",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/add-test-doubles",
-          "note": "Doubles isolate dependencies; the application scenario distinguishes a dependency from the behavior being tested."
+          "note": "Identify the dependency the double replaces. Which calculation must still run?"
         }
       ]
     }

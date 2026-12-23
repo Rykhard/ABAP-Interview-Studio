@@ -18,7 +18,7 @@ A function module may need special attributes for RFC or the update task. A meth
 
 **Read and verify this answer:**
 
-- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - Distinguish a local call from an RFC call to a remote-enabled function module.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -47,7 +47,7 @@ In classic tRFC, COMMIT WORK releases registrations for processing. ROLLBACK WOR
 
 **Read and verify this answer:**
 
-- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - Compare when the caller resumes, how delivery is tracked and which variants preserve order.
 - [SAP: CALL FUNCTION IN BACKGROUND TASK](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/8f/53b67ad30be445b0ccc968d69bc6ff/content.htm) - Explains classic tRFC registration and what COMMIT WORK and ROLLBACK WORK do. Registering a call does not prove it ran remotely.
 - [SAP: CALL FUNCTION IN BACKGROUND UNIT](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcall_function_background_unit.htm) - Explains classic bgRFC units and its role as the successor technology. Check target availability; these rules do not permit commits inside RAP handlers.
 
@@ -78,7 +78,7 @@ Before using either, check transaction ownership, documented errors and whether 
 
 **Read and verify this answer:**
 
-- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - Find the transaction contract of the specific BAPI. RFC enablement alone says nothing about commit ownership.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -107,7 +107,7 @@ With WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or do
 
 **Read and verify this answer:**
 
-- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - Check the documented commit and rollback calls and any BAPI that handles its own commit.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -136,8 +136,8 @@ Distinguish a tRFC registration in the caller’s SAP LUW from later execution a
 
 **Read and verify this answer:**
 
-- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
-- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - Identify the unit of work and delivery guarantees of the selected RFC variant.
+- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - For a remote BAPI, establish which session owns the updates and how the transaction ends.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -167,7 +167,7 @@ Wait only for tasks that started. Use a bounded wait where appropriate. Reconcil
 **Read and verify this answer:**
 
 - [SAP asynchronous RFC callbacks](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPCALL_FUNCTION_STARTING.html) - For classic ABAP, check the task ID, destination group and callback restrictions.
-- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - Follow task startup, callback execution and result retrieval in the parallel processing example.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -196,7 +196,7 @@ A background job can launch aRFC workers in dialog work processes. A resource ch
 
 **Read and verify this answer:**
 
-- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - Review the resource group, worker availability and handling of RESOURCE_FAILURE.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -226,7 +226,7 @@ Give workers self-contained input. WAIT FOR ASYNCHRONOUS TASKS coordinates repli
 **Read and verify this answer:**
 
 - [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Distinguish implicit database commits from the SAP LUW and RAP transaction rules.
-- [SAP WAIT UNTIL and database commit implications](https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP WAIT UNTIL and database commit implications](https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm) - Check when WAIT switches work processes and ends the current database transaction.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -268,9 +268,9 @@ Where possible, commit the local result and its checkpoint together. Protect cla
 
 **Read and verify this answer:**
 
-- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
-- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
-- [SAP: lock ownership](https://help.sap.com/docs/ABAP_PLATFORM/d0739d980ecf42ae9f3b4c19e21a4b6e/47d8bbf7d68c3c86e10000000a42189c.html) - Lock ownership is documented by SAP; the custom queue claim example is an application design, not a built-in exactly-once guarantee.
+- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - Check how a failed worker reports its status to the coordinating program.
+- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - Use the job log to identify which run stopped before resuming unfinished packages.
+- [SAP: lock ownership](https://help.sap.com/docs/ABAP_PLATFORM/d0739d980ecf42ae9f3b4c19e21a4b6e/47d8bbf7d68c3c86e10000000a42189c.html) - Check which owner holds the lock. The custom queue example also needs its own duplicate protection.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -299,7 +299,7 @@ If the job never started, inspect its release, start condition, scheduling user 
 
 **Read and verify this answer:**
 
-- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - Trace the job definition, start condition, actual run and diagnostic log.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -329,7 +329,7 @@ Verify the execution interface, parameter definitions, access roles and scheduli
 **Read and verify this answer:**
 
 - [SAP Application Job templates](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/editing-application-job-templates) - Check the job template and catalog entry supported in ADT.
-- [SAP application job implementation, catalog entries, and templates](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP application job implementation, catalog entries, and templates](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt) - Compare the executable class, the job catalog entry and the template used for scheduling.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -358,8 +358,8 @@ Log a correlation key and sanitized error, restrict the recovery role and define
 
 **Read and verify this answer:**
 
-- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
-- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - Match the RFC variant to the required ordering, delivery and recovery behavior.
+- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - Check the scheduled user, start condition and how support will investigate a failed run.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>

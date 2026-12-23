@@ -56,7 +56,7 @@
         {
           "title": "SAP migration cockpit: objects, mapping, simulation and monitoring",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html",
-          "note": "Provides background for the migration example. The planning questions are original study guidance, not a prescribed SAP checklist. Check the product edition and supported migration object."
+          "note": "Use the migration object and field mappings to scope the sample supplier load."
         }
       ]
     },
@@ -71,12 +71,12 @@
         {
           "title": "SAP migration cockpit: objects, mapping, simulation and monitoring",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html",
-          "note": "Provides background for the migration example. The planning questions are original study guidance, not a prescribed SAP checklist. Check the product edition and supported migration object."
+          "note": "Check whether your edition offers a migration object for this one-time load and which data it covers."
         },
         {
           "title": "SAP IDoc control record, message type, basic type, and extension",
           "url": "https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm",
-          "note": "Describes the IDoc structure. The example compares possible choices; it does not rank one technology as best for every integration."
+          "note": "Compare the message type, basic type and extension with the data the recurring interface must send."
         }
       ]
     },
@@ -91,7 +91,7 @@
         {
           "title": "SAP explicit and implicit enhancement options",
           "url": "https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Locate the classic extension points. Which ones does your product support before save?"
         },
         {
           "title": "SAP BAdI filters",
@@ -111,7 +111,7 @@
         {
           "title": "SAP explicit and implicit enhancement options",
           "url": "https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "In classic ABAP, compare implicit options, explicit points and replaceable sections."
         }
       ]
     },
@@ -126,7 +126,7 @@
         {
           "title": "SAP IDoc communication status and application outcome",
           "url": "https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html",
-          "note": "Separates message delivery from the business result. The retry and recovery example is original study guidance; follow the actual interface rules."
+          "note": "Compare status 03 at the ALE sender with 53 at the receiver. Check the business outcome before retrying."
         }
       ]
     },
@@ -161,7 +161,7 @@
         {
           "title": "SAP migration cockpit: objects, mapping, simulation and monitoring",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html",
-          "note": "Provides background for the migration example. The planning questions are original study guidance, not a prescribed SAP checklist. Check the product edition and supported migration object."
+          "note": "Trace mapping, simulation and monitoring. What totals would you reconcile after loading?"
         }
       ]
     },
@@ -176,7 +176,7 @@
         {
           "title": "SAP S/4HANA output control and framework coexistence",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/21aead0c98bd4755abdacd91c99e3393/d736578415a340cba84b944798a699b5.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Can this application use S/4HANA output control? Which other output frameworks can coexist with it?"
         }
       ]
     },
@@ -191,12 +191,12 @@
         {
           "title": "SAP workflow solution overview",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Compare where each workflow is modeled or runs, from SAP GUI and the launchpad to SAP BTP."
         },
         {
           "title": "SAP flexible workflow scenario and configuration concepts",
           "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Find the predefined procurement scenario, start conditions and approver rules."
         }
       ]
     },
@@ -211,7 +211,7 @@
         {
           "title": "SAP workflow solution overview",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Choose SAP Business Workflow, then look up containers, tasks and work items in its documentation."
         }
       ]
     },
@@ -231,7 +231,7 @@
         {
           "title": "SAP flexible workflow scenario and configuration concepts",
           "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Check which start conditions a procurement workflow can use. Verify the link to your RAP event separately."
         }
       ]
     },
@@ -246,7 +246,7 @@
         {
           "title": "SAP flexible workflow scenario and configuration concepts",
           "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Review approval steps and exceptions. Define duplicate and stale callback handling separately."
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "title": "SAP workflow solution overview",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Use the overview to identify the workflow engine, then check its own logs for the last completed step."
         }
       ]
     },
@@ -276,7 +276,7 @@
         {
           "title": "SAP flexible workflow scenario and configuration concepts",
           "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "Review simulation, substitutes and deadlines in the procurement scenario. Which checks still need a real run?"
         }
       ]
     },
@@ -291,7 +291,7 @@
         {
           "title": "SAP S/4HANA 2025 upgrade guide",
           "url": "https://help.sap.com/doc/760ce610a2af4174a329d2d8315378e2",
-          "note": "Describes classic systems. Check which alternatives your target product supports."
+          "note": "See sections 3.3 and 3.4 on simplification items and custom code analysis for S/4HANA 2025."
         }
       ]
     }

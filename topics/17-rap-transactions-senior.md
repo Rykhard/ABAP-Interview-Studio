@@ -31,7 +31,7 @@ For a local API, check locks, permissions, numbering, buffering, update tasks an
 
 **Read and verify this answer:**
 
-- [SAP: Save options](https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects) - Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -88,8 +88,8 @@ Technical diagnostics may need to survive a rejected transaction and require a d
 
 **Read and verify this answer:**
 
-- [SAP: Save options](https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
-- [SAP: integrated BAPI action and late save](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic) - A save extension still follows RAP transaction restrictions.
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects) - Compare additional and unmanaged save. Which option preserves standard order persistence and lets you add an audit entry?
+- [SAP: integrated BAPI action and late save](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic) - Trace the handoff from the action to save_modified and see who commits the transaction in SAP’s example.
 
 <details>
 <summary>Visual: Save options: who writes the data and which method runs?</summary>
@@ -183,8 +183,8 @@ For a technical failure, follow the runtime recovery contract. If a BAPI require
 
 **Read and verify this answer:**
 
-- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
-- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Review the restrictions on late save. Which errors must the BO resolve before it reaches SAVE?
+- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Compare the BAPI test run with the actual posting. When can ADJUST_NUMBERS return FAILED in this example?
 
 <details>
 <summary>Visual: RAP save sequence and early failure path</summary>
@@ -252,7 +252,7 @@ Use permitted operations for both local objects and let RAP commit them together
 
 **Read and verify this answer:**
 
-- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Identify who controls commit and rollback for the local BOs. Consider separately what happens to an HTTP payment.
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -307,7 +307,7 @@ Read current state in bulk. If partial success is allowed, only accepted changes
 
 **Read and verify this answer:**
 
-- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Follow MODIFY ENTITIES to its response parameters. Match each FAILED key to any related messages in REPORTED.
 
 <details>
 <summary>Visual: FAILED, REPORTED, and MAPPED in a worked create</summary>
@@ -349,7 +349,7 @@ Test an omitted comment, an explicit empty comment and new text. Apply the same 
 
 **Read and verify this answer:**
 
-- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Check how UPDATE identifies supplied fields. How would you use FIELDS or %control to send an empty Comment?
 
 <details>
 <summary>Visual: EML update intent: absent versus clear</summary>
@@ -391,7 +391,7 @@ Use BDEF-derived types. Verify the parent-child links after final numbering. The
 
 **Read and verify this answer:**
 
-- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - For a deep create, trace how an item’s %cid_ref refers to the order’s %cid in CREATE BY ASSOCIATION.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -461,7 +461,7 @@ Number-range buffering and posting failures can affect gaps. A SELECT MAX plus o
 
 **Read and verify this answer:**
 
-- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Follow the create BAPI call in ADJUST_NUMBERS. At what point does the final document number become available?
 - [SAP ABAP keyword documentation on key conversion](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html) - Check the COMMIT ENTITIES scope required for CONVERT KEY OF.
 
 <details>
@@ -519,7 +519,7 @@ ACTIVATE, DISCARD and PREPARE skip the usual RAP authorization methods. If revok
 
 **Read and verify this answer:**
 
-- [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime) - Check draft and active instance transitions for the target release.
+- [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime) - Trace the draft through ACTIVATE and DISCARD. Which changes reach the active instance after a successful save?
 - [SAP on preparing draft instances for activation](https://help.sap.com/docs/abap-cloud/abap-rap/preparing-draft-instances-for-activation) - Compare the explicit PREPARE response with state messages returned on draft READ and the later ACTIVATE result.
 - [SAP on RAP authorization for draft actions](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-authorization?locale=en-US&state=PRODUCTION&version=latest) - Verify which draft actions skip authorization methods and where to prevent unauthorized activation.
 
@@ -644,7 +644,7 @@ Compare combined and separate edits, repeat the update and activate a draft. Kee
 
 **Read and verify this answer:**
 
-- [SAP: Determinations](https://help.sap.com/docs/ABAP_Cloud/c22b59d4c9314104b4a448f3d30ee2e3/6edb0438d3e14d18b3c403c406fbe209.html?version=sap_btp) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Determinations](https://help.sap.com/docs/ABAP_Cloud/c22b59d4c9314104b4a448f3d30ee2e3/6edb0438d3e14d18b3c403c406fbe209.html?version=sap_btp) - Check whether RAP guarantees an execution order and how a determination should behave when triggered twice.
 
 <details>
 <summary>Visual: RAP hook responsibilities</summary>
@@ -686,7 +686,7 @@ Test both EML and the service. In unmanaged RAP, protect active instances with t
 
 **Read and verify this answer:**
 
-- [SAP RAP operation prechecks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html) - Check that prechecks inspect proposed changes before they enter the buffer. Validations reject invalid final data at their supported point in processing.
+- [SAP RAP operation prechecks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html) - Check when an update precheck sees the proposed CompanyCode and how it can reject the change before buffering.
 
 <details>
 <summary>Visual: RAP hook responsibilities</summary>
@@ -754,7 +754,7 @@ Test several source requests through EML and the UI. For multiple targets per so
 
 **Read and verify this answer:**
 
-- [SAP: Action definition](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Action definition](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition) - Compare an instance factory action with an ordinary action. Where does the caller find the key of the copy?
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -796,7 +796,7 @@ Use unique content IDs and the supported RELATING mechanism to link errors to th
 
 **Read and verify this answer:**
 
-- [SAP: Operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Trace a create request from projection to base BO. Which extra values or operations can augmentation add along the way?
 - [SAP RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - Check the %control restrictions on supplied fields.
 
 <details>
@@ -839,8 +839,8 @@ Inspect the full call chain for explicit and implicit commits. Verify the API re
 
 **Read and verify this answer:**
 
-- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
-- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Find COMMIT WORK in the prohibited statements. Apply the same restriction to code called by the handler or saver.
+- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - In the BAPI example, identify where posting fits into RAP’s save sequence and who still controls the commit.
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -895,7 +895,7 @@ Decide which fields and operations form the stable public interface. Check use a
 
 **Read and verify this answer:**
 
-- [SAP: Strict mode implementation requirements](https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Strict mode implementation requirements](https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements) - Compare the strict(2) requirements for base and projection behavior definitions, including the prerequisites for C0 and C1.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -950,7 +950,7 @@ In one session, test correction after early rejection as well as rollback follow
 
 **Read and verify this answer:**
 
-- [SAP: Cleanup after early save failure](https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Cleanup after early save failure](https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html) - Check which failures trigger CLEANUP_FINALIZE and what must be undone if a different BO in the transaction fails.
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -992,7 +992,7 @@ Give each approval transition a stable identity and version. If the event arrive
 
 **Read and verify this answer:**
 
-- [SAP: Business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Find the save phase in which RAP raises a business event and trace the path to a remote consumer.
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -1060,7 +1060,7 @@ Test activation and direct active writes. If the credit service cannot reserve s
 
 **Read and verify this answer:**
 
-- [SAP: Validations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/171e26c36cca42699976887b4c8a83bf.html) - Check when validation runs, its draft Prepare assignment, and managed versus unmanaged behavior. The proposed credit reservation and concurrency design is an example; validation alone does not guarantee it.
+- [SAP: Validations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/171e26c36cca42699976887b4c8a83bf.html) - Compare validation triggers for active data and draft PREPARE in managed and unmanaged RAP. A check alone cannot reserve credit.
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -1115,7 +1115,7 @@ Test the actual EML consumer and OData request layout. Within one changeset, a f
 
 **Read and verify this answer:**
 
-- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Compare a single rejection in MODIFY ENTITIES with the scope of COMMIT ENTITIES. Which objects share the save?
 
 <details>
 <summary>Visual: OData batch envelope and atomic groups</summary>
@@ -1170,7 +1170,7 @@ Confirm the metadata includes the affected fields and operation availability. Me
 
 **Read and verify this answer:**
 
-- [SAP RAP side effects](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects) - Check which field change or action triggers a refresh and what should be reread. Verify that the actual UI supports it.
+- [SAP RAP side effects](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects) - Identify the side-effect source and target for Quantity and Total. Check whether the UI requests the total again.
 
 <details>
 <summary>Visual: Side effects and stale UI diagnosis</summary>
@@ -1212,7 +1212,7 @@ Review cross-component access, authorization and failure responses on the target
 
 **Read and verify this answer:**
 
-- [SAP: Business object interface](https://help.sap.com/docs/ABAP_Cloud/abap-rap/business-object-interface) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Business object interface](https://help.sap.com/docs/ABAP_Cloud/abap-rap/business-object-interface) - Compare the fields and actions a BO interface exposes with those of the base BO. Which operations are released for your caller?
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -1267,8 +1267,8 @@ Scope an idempotency key to the operation, tenant and business context. Detect r
 
 **Read and verify this answer:**
 
-- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
-- [SAP: Business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Check the scope of %cid and %cid_ref. What would let the application recognize a retry in a new request?
+- [SAP: Business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html) - Follow the event from producer to consumer. Where would you detect a second notification for the same submission?
 
 <details>
 <summary>Visual: Duplicate events and stale approvals</summary>
@@ -1323,7 +1323,7 @@ Verify the parent path. Test invalid, valid and invalid values in sequence, then
 
 **Read and verify this answer:**
 
-- [SAP RAP state messages](https://help.sap.com/docs/abap-cloud/abap-rap/state-messages) - Compare messages about the current object state with messages about one operation. Check which instance each message belongs to and how old state messages are cleared.
+- [SAP RAP state messages](https://help.sap.com/docs/abap-cloud/abap-rap/state-messages) - Check how %state_area and the instance key identify the state messages to clear after correcting a child record.
 
 <details>
 <summary>Visual: RAP message lifecycle and correction</summary>
@@ -1341,7 +1341,7 @@ Follow the same child through an error and correction instead of treating a mess
 ## Official references
 
 - [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract)
-- [SAP: Save options](https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002)
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects)
 - [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap)
 - [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml)
 - [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)

@@ -52,7 +52,7 @@
         {
           "title": "SAP Learning on behavior implementation options",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Separate the operations declared in the BDEF from the work RAP performs and the code you supply in handlers."
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "title": "SAP Learning on behavior implementation options",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "For each implementation option, identify who maintains the buffer and who writes the database rows."
         }
       ]
     },
@@ -82,7 +82,7 @@
         {
           "title": "SAP Learning on EML and transaction ownership",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Follow one change from MODIFY ENTITIES to COMMIT ENTITIES. Where does it live between those calls?"
         }
       ]
     },
@@ -97,12 +97,12 @@
         {
           "title": "SAP Learning on EML and transaction ownership",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Find where the external EML caller checks the response before requesting a save."
         },
         {
           "title": "SAP RAP BO contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Use the contract to distinguish the transaction owner’s responsibilities from those of a behavior implementation."
         }
       ]
     },
@@ -117,7 +117,7 @@
         {
           "title": "SAP: Save Sequence Runtime",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime",
-          "note": "Phase order, the last buffer-change phase, the point of no return and early failure handling."
+          "note": "Trace the save sequence. When can RAP still change the buffer, and which failures can it handle before the point of no return?"
         },
         {
           "title": "SAP: Save options",
@@ -137,7 +137,7 @@
         {
           "title": "SAP: CLEANUP_FINALIZE",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f030096abe1d41f9ac7549f0290b9c09.html?locale=en-US",
-          "note": "CLEANUP_FINALIZE is an early-failure hook; the buffer lifecycle differs from normal end-of-LUW cleanup."
+          "note": "Compare CLEANUP_FINALIZE after early failure with buffer cleanup at the end of the transaction."
         },
         {
           "title": "SAP: BAPI integration and late numbering",
@@ -158,12 +158,12 @@
         {
           "title": "SAP Learning on numbering and determinations",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "In determineStatus, identify the trigger and the initial status it supplies for a new trip."
         },
         {
           "title": "SAP RAP determinations and unmanaged scope",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/determinations",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Check when a determination can run and which instances it can handle in unmanaged RAP."
         }
       ]
     },
@@ -178,7 +178,7 @@
         {
           "title": "SAP Learning on EML and transaction ownership",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?"
         }
       ]
     },
@@ -193,7 +193,7 @@
         {
           "title": "SAP Learning on EML and transaction ownership",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Compare READ ENTITIES with the variants of MODIFY ENTITIES. Identify which business operation each call requests."
         }
       ]
     },
@@ -208,7 +208,7 @@
         {
           "title": "SAP Learning on EML and transaction ownership",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Distinguish an external EML call from a call inside a behavior pool. Check which context permits IN LOCAL MODE."
         }
       ]
     },
@@ -223,7 +223,7 @@
         {
           "title": "SAP Learning on EML and transaction ownership",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Trace %cid through creation, then look at the extra draft information carried in %tky."
         }
       ]
     },
@@ -238,12 +238,12 @@
         {
           "title": "SAP Learning on numbering and determinations",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Compare when the final key becomes available in early and late numbering and who assigns it."
         },
         {
           "title": "SAP RAP late-numbering mapping",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Follow the mapping from the preliminary identity to the final key in ADJUST_NUMBERS."
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "title": "SAP Learning on draft",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Follow the draft through editing, activation and discard. Which changes survive a new request?"
         }
       ]
     },
@@ -273,7 +273,7 @@
         {
           "title": "SAP RAP determinations and unmanaged scope",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/determinations",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Check the trigger conditions and the ordering guarantees for independent determinations."
         }
       ]
     },
@@ -288,7 +288,7 @@
         {
           "title": "SAP Learning on behavior implementation options",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Identify the table that managed RAP writes to, then compare its column names with the CDS elements in your BDEF mapping."
         }
       ]
     },
@@ -303,17 +303,17 @@
         {
           "title": "SAP BAPI consumption in RAP: late numbering and save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US",
-          "note": "Check the RAP implementation type and what is allowed at this point in the transaction."
+          "note": "Check where the BAPI obtains the final key and which save phase permits its database changes."
         },
         {
           "title": "SAP BAPI consumption in RAP: Authorizations",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-authorizations",
-          "note": "Read the authorization-context pattern together with RAP authorization handling. If a repeated check must be suppressed in a restricted phase, the real permission check must still happen at the allowed boundary."
+          "note": "If an authorization context suppresses a repeated check, verify where RAP must first check the user’s permissions."
         },
         {
           "title": "SAP: RAP action with integrated BAPI business logic",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic",
-          "note": "Compare collecting action intent with calling the compatible BAPI in late save."
+          "note": "Compare what the action records with the work the BAPI performs during late save."
         },
         {
           "title": "SAP exercise RAP640: implement unmanaged save",
@@ -338,7 +338,7 @@
         {
           "title": "SAP: UI.lineItem.invocationGrouping",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ui-lineitem-invocationgrouping?locale=en-US",
-          "note": "Annotation values, default and intended multi-instance grouping."
+          "note": "Compare the InvocationGrouping values. How are multiple calls grouped if you omit the annotation?"
         },
         {
           "title": "SAPUI5: action invocation grouping",
@@ -398,7 +398,7 @@
         {
           "title": "SAP Learning: enable modifying operations",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Compare update in the base behavior with use update in the projection. Which declaration makes the operation available to the service?"
         }
       ]
     },
@@ -413,7 +413,7 @@
         {
           "title": "SAP Learning: composite business objects",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Trace the composition tree from a single root to its child instances and locate each child’s link to its parent."
         }
       ]
     },
@@ -428,7 +428,7 @@
         {
           "title": "SAP Learning: expose behavior in a service",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Check how the projection exposes the object hierarchy and which operations the service reuses."
         }
       ]
     },
@@ -443,7 +443,7 @@
         {
           "title": "SAP Learning: read by association and links",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Compare item data in RESULT with the parent and child key pairs in LINK. When can you omit RESULT?"
         }
       ]
     },
@@ -458,7 +458,7 @@
         {
           "title": "SAP Learning: EML derived types and flags",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Inspect the derived update type. How do the flags in %control tell RAP which fields the caller supplied?"
         },
         {
           "title": "SAP: RAP implementation rules",
@@ -478,7 +478,7 @@
         {
           "title": "SAP Learning: draft behavior implementation",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-draft-enabled-business-objects",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Trace the Save and Discard Draft paths in Fiori elements. When do PREPARE and ACTIVATE run?"
         }
       ]
     },
@@ -493,7 +493,7 @@
         {
           "title": "SAP Learning: determine actions",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect",
-          "note": "Follow the linked lesson and verify the feature set in your target ABAP release."
+          "note": "Check which rules a determine action can group and why on modify determinations are excluded."
         }
       ]
     }

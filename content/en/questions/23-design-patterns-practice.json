@@ -6,17 +6,17 @@
     {
       "title": "SAP ABAP pattern examples: Strategy",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Identify the common operation all strategies implement. Which contract tests should every country rule pass?"
     },
     {
       "title": "SAP ABAP pattern examples: Template Method",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Trace the sequence fixed by the base class. Which steps can a subclass specialize?"
     },
     {
       "title": "SAP ABAP pattern examples: Abstract Factory",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#abstract-factory",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Check how a factory groups related products. Apply that to a serializer and sender for one provider."
     },
     {
       "title": "SAP Factory Method pattern",
@@ -26,27 +26,27 @@
     {
       "title": "SAP ABAP pattern examples: Adapter",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Trace the adapter call to the existing API. Where would you translate parameters and errors?"
     },
     {
       "title": "SAP ABAP pattern examples: Facade",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Check how a facade coordinates several calls. Verify the posting API's commit rules separately."
     },
     {
       "title": "SAP ABAP pattern examples: Decorator",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#decorator",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Follow the order of wrapped calls. Where would a logger see one request and where would it see every attempt?"
     },
     {
       "title": "SAP Clean ABAP: explicit failure flow",
       "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#focus-on-the-happy-path-or-error-handling-but-not-both",
-      "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+      "note": "Separate the main call from error handling. Which failures allow a safe retry here?"
     },
     {
       "title": "SAP ABAP pattern examples: Chain of Responsibility",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#chain-of-responsibility",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Where does a handler pass control to the next one? When must routing stop?"
     },
     {
       "title": "SAP Observer pattern",
@@ -61,7 +61,7 @@
     {
       "title": "SAP ABAP pattern examples: Command",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#command",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Which object holds the request and which executes it? Where could you check for duplicates?"
     },
     {
       "title": "SAP LUWs in ABAP",
@@ -71,7 +71,7 @@
     {
       "title": "SAP ABAP pattern examples: data-access isolation examples",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Find the query behind the data access object. What state does it return before save?"
     },
     {
       "title": "SAP RAP implementation contract",
@@ -81,17 +81,17 @@
     {
       "title": "SAP ABAP pattern examples: Singleton",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Locate the shared reference. What approver data could a later test inherit from the same instance?"
     },
     {
       "title": "SAP Clean ABAP: state lifetime",
       "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#dont-mix-stateful-and-stateless-in-the-same-class",
-      "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+      "note": "Compare stored state with explicit inputs. Where should the current approver come from?"
     },
     {
       "title": "SAP Clean ABAP: dependency injection",
       "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#use-dependency-inversion-to-inject-test-doubles",
-      "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+      "note": "Trace which dependencies enter through the constructor and how a test supplies replacements."
     },
     {
       "title": "SAP ABAP test isolation examples",
@@ -101,17 +101,17 @@
     {
       "title": "SAP Clean ABAP: abstraction level",
       "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#descend-one-level-of-abstraction",
-      "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+      "note": "Check whether all statements in the calculation operate at the same level of abstraction."
     },
     {
       "title": "SAP Clean ABAP: focused responsibilities",
       "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#keep-methods-small",
-      "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+      "note": "Compare the small-method examples with the calculation. Which step, if any, deserves a separate method?"
     },
     {
       "title": "SAP ABAP pattern examples: object creation alternatives",
       "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method",
-      "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+      "note": "Find where the factory selects a class. Country and version checks belong to this exercise."
     }
   ],
   "questions": [
@@ -136,12 +136,12 @@
         {
           "title": "SAP ABAP pattern examples: Strategy",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Find the interface that lets the caller swap algorithms. Which part would change with the country rule?"
         },
         {
           "title": "SAP ABAP pattern examples: Template Method",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Trace the sequence fixed by the base class. Which steps can a subclass specialize?"
         }
       ]
     },
@@ -166,12 +166,12 @@
         {
           "title": "SAP ABAP pattern examples: Abstract Factory",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#abstract-factory",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Check how a factory groups related products. Apply that to a serializer and sender for one provider."
         },
         {
           "title": "SAP Factory Method pattern",
           "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524416.html",
-          "note": "Supports subclass-controlled creation; the simple-factory comparison is explanatory analysis."
+          "note": "Compare creation by a subclass with the exercise's static factory."
         }
       ]
     },
@@ -196,12 +196,12 @@
         {
           "title": "SAP ABAP pattern examples: Adapter",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Trace the adapter call to the existing API. Where would you translate parameters and errors?"
         },
         {
           "title": "SAP ABAP pattern examples: Facade",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Check how a facade coordinates several calls. Verify the posting API's commit rules separately."
         }
       ]
     },
@@ -226,12 +226,12 @@
         {
           "title": "SAP ABAP pattern examples: Decorator",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#decorator",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Follow the order of wrapped calls. Where would a logger see one request and where would it see every attempt?"
         },
         {
           "title": "SAP Clean ABAP: explicit failure flow",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#focus-on-the-happy-path-or-error-handling-but-not-both",
-          "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+          "note": "Separate the main call from error handling. Which failures allow a safe retry here?"
         }
       ]
     },
@@ -256,7 +256,7 @@
         {
           "title": "SAP ABAP pattern examples: Chain of Responsibility",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#chain-of-responsibility",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Where does a handler pass control to the next one? When must routing stop?"
         }
       ]
     },
@@ -286,12 +286,12 @@
         {
           "title": "SAP Observer pattern",
           "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524082.html",
-          "note": "Describes ABAP event-based observation; it does not claim durable messaging."
+          "note": "Check how a local observer receives an ABAP event. Durable delivery needs a separate mechanism."
         },
         {
           "title": "SAP RAP business events",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html",
-          "note": "Supports the separate RAP business-event mechanism and its lifecycle."
+          "note": "Compare the RAP business event lifecycle with a local handler call. When can publication follow the save?"
         }
       ]
     },
@@ -316,12 +316,12 @@
         {
           "title": "SAP ABAP pattern examples: Command",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#command",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Which object holds the request and which executes it? Where could you check for duplicates?"
         },
         {
           "title": "SAP LUWs in ABAP",
           "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap",
-          "note": "Provides the transaction boundary; command replay and compensation are design decisions in this scenario."
+          "note": "Find where rollback stops being possible. Which posted changes would need a separate reversal?"
         }
       ]
     },
@@ -351,12 +351,12 @@
         {
           "title": "SAP ABAP pattern examples: data-access isolation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Find the query behind the data access object. What state does it return before save?"
         },
         {
           "title": "SAP RAP implementation contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Defines transaction rules; Repository is a scenario abstraction, not a claim that SAP requires this pattern."
+          "note": "Who may persist changes under the RAP rules? A repository is optional here."
         }
       ]
     },
@@ -381,12 +381,12 @@
         {
           "title": "SAP ABAP pattern examples: Singleton",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Locate the shared reference. What approver data could a later test inherit from the same instance?"
         },
         {
           "title": "SAP Clean ABAP: state lifetime",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#dont-mix-stateful-and-stateless-in-the-same-class",
-          "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+          "note": "Compare stored state with explicit inputs. Where should the current approver come from?"
         }
       ]
     },
@@ -411,12 +411,12 @@
         {
           "title": "SAP Clean ABAP: dependency injection",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#use-dependency-inversion-to-inject-test-doubles",
-          "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+          "note": "Trace which dependencies enter through the constructor and how a test supplies replacements."
         },
         {
           "title": "SAP ABAP test isolation examples",
           "url": "https://github.com/SAP-samples/abap-test-isolation-examples",
-          "note": "Provides primary examples of isolation techniques; select tools supported on the target release."
+          "note": "Check which test framework lets you replace a dependency and run the real service."
         }
       ]
     },
@@ -441,12 +441,12 @@
         {
           "title": "SAP Clean ABAP: abstraction level",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#descend-one-level-of-abstraction",
-          "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+          "note": "Check whether all statements in the calculation operate at the same level of abstraction."
         },
         {
           "title": "SAP Clean ABAP: focused responsibilities",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#keep-methods-small",
-          "note": "Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations."
+          "note": "Compare the small-method examples with the calculation. Which step, if any, deserves a separate method?"
         }
       ]
     },
@@ -471,12 +471,12 @@
         {
           "title": "SAP ABAP pattern examples: Strategy",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Identify the common operation all strategies implement. Which contract tests should every country rule pass?"
         },
         {
           "title": "SAP ABAP pattern examples: object creation alternatives",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method",
-          "note": "Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates."
+          "note": "Find where the factory selects a class. Country and version checks belong to this exercise."
         }
       ]
     }

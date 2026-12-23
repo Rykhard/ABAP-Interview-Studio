@@ -61,12 +61,12 @@
         {
           "title": "SAP CDS table functions: SQLScript, read-only и защита манданта",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html",
-          "note": "Источник проверен для 2025 FPS01. Сверьте возможность и правила в своём целевом релизе."
+          "note": "В примере для 2025 FPS01 проверьте OPTIONS READ-ONLY, зависимости в USING и требование об изоляции мандантов."
         },
         {
           "title": "SAP ABAP: модели данных и управление доступом",
           "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/learn",
-          "note": "Отдельно объясняет CDS-модели и полномочия. Тесты мандантов и прав пользователей — авторский учебный материал."
+          "note": "Уточните, где действует контроль доступа CDS. Отдельно проверьте, какие строки доступны вычислению в SQLScript."
         }
       ]
     },
@@ -91,12 +91,12 @@
         {
           "title": "SAP Learning: code pushdown с ABAP SQL и CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/implementing-sql-expressions-in-cds-views_a9962c08-c5df-46a6-ba30-a74acf5c86b2",
-          "note": "Объясняет выполнение выражений SQL/CDS в базе. Сравнение реализаций и числовой пример — авторский учебный материал."
+          "note": "Какие выражения SQL выполняет база? До сравнения итогов посчитайте, сколько текстов у каждой позиции."
         },
         {
           "title": "SAP: анализ SQL trace",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/6d9d967c861d4f78b5b90a4fe9b7d2e7/fcee1d4c512b48c281593c862858e983.html",
-          "note": "Объясняет анализ времени, прочитанных записей и плана базы. Интерпретируйте результаты для реально проверенной системы."
+          "note": "На одних и тех же данных сравните планы выполнения запросов, число прочитанных записей и время работы."
         }
       ]
     },
@@ -126,7 +126,7 @@
         {
           "title": "SAP BTP ABAP environment: поставка через add-on или gCTS",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/delivery-via-add-on-or-gcts?locale=en-US",
-          "note": "Объясняет эти варианты поставки и проверки BTP ABAP environment. Другие продукты ABAP Cloud могут использовать иные пути."
+          "note": "Сравните поставку через дополнение и через gCTS в SAP BTP ABAP environment. Для других продуктов порядок может отличаться."
         }
       ]
     }

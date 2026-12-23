@@ -18,7 +18,7 @@ At cutover I reconcile source and target supplier counts, record rejected rows a
 
 **Read and verify this answer:**
 
-- [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html) - Provides background for the migration example. The planning questions are original study guidance, not a prescribed SAP checklist. Check the product edition and supported migration object.
+- [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html) - Use the migration object and field mappings to scope the sample supplier load.
 
 ## RICEFW-02 How do you choose between a standard API, IDoc, migration tooling, and BDC?
 
@@ -34,8 +34,8 @@ A screen or configuration change can break a BDC recording. In ABAP Cloud I chec
 
 **Read and verify this answer:**
 
-- [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html) - Provides background for the migration example. The planning questions are original study guidance, not a prescribed SAP checklist. Check the product edition and supported migration object.
-- [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Describes the IDoc structure. The example compares possible choices; it does not rank one technology as best for every integration.
+- [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html) - Check whether your edition offers a migration object for this one-time load and which data it covers.
+- [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Compare the message type, basic type and extension with the data the recurring interface must send.
 
 ## RICEFW-03 How do BAdIs, customer exits, and user exits differ?
 
@@ -51,7 +51,7 @@ In classic systems SMOD lists the supplied customer enhancements, and CMOD manag
 
 **Read and verify this answer:**
 
-- [SAP explicit and implicit enhancement options](https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP explicit and implicit enhancement options](https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm) - Locate the classic extension points. Which ones does your product support before save?
 - [SAP BAdI filters](https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353523884.html) - Check how filter values determine which implementations are selected.
 
 ## RICEFW-04 What is the difference between implicit and explicit enhancement options?
@@ -68,7 +68,7 @@ An enhancement spot groups explicit options. The enhancement implementation hold
 
 **Read and verify this answer:**
 
-- [SAP explicit and implicit enhancement options](https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP explicit and implicit enhancement options](https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm) - In classic ABAP, compare implicit options, explicit points and replaceable sections.
 
 ## RICEFW-05 How would you design a reliable interface?
 
@@ -84,7 +84,7 @@ A temporary outage may justify a delayed retry. An invalid company code needs co
 
 **Read and verify this answer:**
 
-- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Separates message delivery from the business result. The retry and recovery example is original study guidance; follow the actual interface rules.
+- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Compare status 03 at the ALE sender with 53 at the receiver. Check the business outcome before retrying.
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -143,7 +143,7 @@ If one package fails, I use the source IDs to find already posted documents befo
 
 **Read and verify this answer:**
 
-- [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html) - Provides background for the migration example. The planning questions are original study guidance, not a prescribed SAP checklist. Check the product edition and supported migration object.
+- [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html) - Trace mapping, simulation and monitoring. What totals would you reconcile after loading?
 
 ## RICEFW-08 How do you choose between SAPscript, Smart Forms, and Adobe output forms?
 
@@ -159,7 +159,7 @@ I test long item lists, page breaks, totals, fonts, languages, attachments and r
 
 **Read and verify this answer:**
 
-- [SAP S/4HANA output control and framework coexistence](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/21aead0c98bd4755abdacd91c99e3393/d736578415a340cba84b944798a699b5.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP S/4HANA output control and framework coexistence](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/21aead0c98bd4755abdacd91c99e3393/d736578415a340cba84b944798a699b5.html) - Can this application use S/4HANA output control? Which other output frameworks can coexist with it?
 
 ## RICEFW-09 How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?
 
@@ -175,8 +175,8 @@ A custom RAP Submit action can initiate a request. The workflow still needs a pr
 
 **Read and verify this answer:**
 
-- [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Describes classic systems. Check which alternatives your target product supports.
-- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Compare where each workflow is modeled or runs, from SAP GUI and the launchpad to SAP BTP.
+- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Find the predefined procurement scenario, start conditions and approver rules.
 
 ## RICEFW-10 What are a workflow container, task, work item, and agent?
 
@@ -192,7 +192,7 @@ I check which values should be captured at submission and which must be reread b
 
 **Read and verify this answer:**
 
-- [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Choose SAP Business Workflow, then look up containers, tasks and work items in its documentation.
 
 ## RICEFW-11 How should a RAP submit action start an approval process reliably?
 
@@ -209,7 +209,7 @@ In managed RAP, a supported design can raise a business event in save_modified d
 **Read and verify this answer:**
 
 - [SAP: RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event) - Check the RAP save phase in which the provider raises an event. Delivery to a subscriber is a separate step.
-- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Check which start conditions a procurement workflow can use. Verify the link to your RAP event separately.
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -264,7 +264,7 @@ I test concurrent callbacks and a deadline escalation racing with the original a
 
 **Read and verify this answer:**
 
-- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Review approval steps and exceptions. Define duplicate and stale callback handling separately.
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -306,7 +306,7 @@ In classic systems SWEL shows events recorded while tracing was enabled, and SWI
 
 **Read and verify this answer:**
 
-- [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Use the overview to identify the workflow engine, then check its own logs for the last completed step.
 
 <details>
 <summary>Visual: Duplicate events and stale approvals</summary>
@@ -335,7 +335,7 @@ For an enhancement, I compare a successful save with a rejected save. A simulate
 
 **Read and verify this answer:**
 
-- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Review simulation, substitutes and deadlines in the procurement scenario. Which checks still need a real run?
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -364,7 +364,7 @@ I also check Business Partner integration prerequisites and compatibility mechan
 
 **Read and verify this answer:**
 
-- [SAP S/4HANA 2025 upgrade guide](https://help.sap.com/doc/760ce610a2af4174a329d2d8315378e2) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP S/4HANA 2025 upgrade guide](https://help.sap.com/doc/760ce610a2af4174a329d2d8315378e2) - See sections 3.3 and 3.4 on simplification items and custom code analysis for S/4HANA 2025.
 
 ## Official references
 

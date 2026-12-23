@@ -18,7 +18,7 @@ I measure reads and updates together. Extra keys need memory and take time to ma
 
 **Read and verify this answer:**
 
-- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Compare index access, a sorted key prefix and a complete hash key.
 
 <details>
 <summary>Visual: Internal table lookup</summary>
@@ -49,7 +49,7 @@ DELETE ADJACENT DUPLICATES removes neighboring matches. To keep the latest row p
 
 **Read and verify this answer:**
 
-- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check which fields DEFAULT KEY selects and how to name a secondary key when reading rows.
 
 <details>
 <summary>Visual: Internal table lookup</summary>
@@ -78,7 +78,7 @@ VALUE with OPTIONAL gives an initial value for a missing optional description. I
 
 **Read and verify this answer:**
 
-- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check the sort order for BINARY SEARCH and how table expressions handle a missing row.
 
 <details>
 <summary>Visual: Internal table lookup</summary>
@@ -107,8 +107,8 @@ If access can fail, I check the result of the assignment or read immediately. IS
 
 **Read and verify this answer:**
 
-- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Compare INTO, ASSIGNING and REFERENCE INTO on the same row. Which forms let you change the original?
+- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Look up field symbols and data references. How do IS ASSIGNED and IS BOUND differ?
 
 ## ABAP-05 What is the difference between a domain, data element, structure, and table type?
 
@@ -124,7 +124,7 @@ A variable of that table type holds rows in memory. Saving them requires a separ
 
 **Read and verify this answer:**
 
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - In the DDIC glossary, trace where a field gets its type and labels and where a table gets its keys.
 
 <details>
 <summary>Visual: DDIC technical and semantic layers</summary>
@@ -151,7 +151,7 @@ A ten-character domain acts like a technical mold; data elements give two fields
 
 **Read and verify this answer:**
 
-- [DDIC check tables](https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest) - How a domain value table proposes a check table for a foreign key.
+- [DDIC check tables](https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest) - Check how the domain's value table becomes the suggested check table for a foreign key.
 
 <details>
 <summary>Visual: DDIC technical and semantic layers</summary>
@@ -180,7 +180,7 @@ The transaction owner decides when to commit. A helper might finish successfully
 
 **Read and verify this answer:**
 
-- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Trace how one classic SAP dialog transaction can span several database LUWs.
 
 <details>
 <summary>Visual: SAP LUW and database LUW</summary>
@@ -209,7 +209,7 @@ Without AND WAIT, sy-subrc is 0 even if a later asynchronous update fails. With 
 
 **Read and verify this answer:**
 
-- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Identify which changes from the calling code a helper's COMMIT WORK would finalize.
 - [SAP: COMMIT WORK and update result](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000) - Classic ABAP reference for AND WAIT and sy-subrc. It does not authorize COMMIT WORK inside RAP behavior implementations.
 
 <details>
@@ -241,8 +241,8 @@ If both a key field and its X_<field> flag are initial, the lock can cover sever
 
 **Read and verify this answer:**
 
-- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
-- [SAP: Function modules for lock requests](https://help.sap.com/saphelp_snc70/helpdata/EN/cf/21eebf446011d189700000e8322d00/content.htm?no_cache=true) - Documents _SCOPE, generic key fields and X_<field> flags. Consistent acquisition order is an application design recommendation.
+- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Compare the lifetime of a database lock with that of an SAP lock across dialog steps.
+- [SAP: Function modules for lock requests](https://help.sap.com/saphelp_snc70/helpdata/EN/cf/21eebf446011d189700000e8322d00/content.htm?no_cache=true) - Check lock ownership with _SCOPE and generic keys with X_<field>. Lock order is an application decision.
 
 <details>
 <summary>Visual: SAP LUW and database LUW</summary>
@@ -271,7 +271,7 @@ If an unhandled CX_DYNAMIC_CHECK exception leaves a method without a matching RA
 
 **Read and verify this answer:**
 
-- [SAP exception category and propagation rules](https://help.sap.com/saphelp_snc70/helpdata/EN/97/16934258a5c76ae10000000a155106/content.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP exception category and propagation rules](https://help.sap.com/saphelp_snc70/helpdata/EN/97/16934258a5c76ae10000000a155106/content.htm) - Compare when each exception category needs RAISING and what happens if a caller leaves it unhandled.
 
 ## ABAP-11 Which modern ABAP expressions are useful, and when should you avoid them?
 
@@ -287,8 +287,8 @@ Inline declarations and string templates can simplify small steps. For a complex
 
 **Read and verify this answer:**
 
-- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Compare how VALUE builds table rows and CORRESPONDING maps their fields.
+- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Look up COND and CONV to see how the expected result type affects each expression.
 
 ## ABAP-12 How do you handle amounts, quantities, dates, and timestamps correctly?
 
@@ -304,7 +304,7 @@ The same deadline can fall on Monday for one user and Sunday for another. I chec
 
 **Read and verify this answer:**
 
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Look up unit and currency references for QUAN and CURR, then check TIME ZONE in CONVERT TIME STAMP.
 
 <details>
 <summary>Visual: JSON and XML: values and mapping</summary>
@@ -331,7 +331,7 @@ These are two explicitly designed representations of the same sample values, not
 
 **Read and verify this answer:**
 
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Compare RTTI and RTTC, then check how CREATE DATA uses a type description with TYPE HANDLE.
 
 ## ABAP-14 How would you investigate an ABAP failure without changing production behavior?
 
@@ -347,7 +347,7 @@ I add a regression test for the cause I can reproduce. I also check that the cha
 
 **Read and verify this answer:**
 
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Look up the failing statement from the dump. Which input or runtime condition can raise that exception?
 
 ## Official references
 

@@ -18,7 +18,7 @@ If you change what the amount means, verify both consumers. The SQL may still ru
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Compare what the view selects with the meaning its annotations add for consumers.
 
 ## CDS-02 What is the difference between a classic CDS view and a CDS view entity?
 
@@ -34,7 +34,7 @@ Prefer view entities for new models when your release and consumers support them
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Compare DEFINE VIEW and DEFINE VIEW ENTITY. Which one generates a separate DDIC view?
 
 ## CDS-03 When would you use an association or a join, and how do you choose cardinality?
 
@@ -50,7 +50,7 @@ Include the language in the match. If each status and language has at most one t
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - In the course sections on associations and path expressions, trace when a target field requires a join.
 
 <details>
 <summary>Visual: CDS links and ownership</summary>
@@ -79,7 +79,7 @@ For a composition, check delete behavior, locks and authorization dependencies. 
 
 **Read and verify this answer:**
 
-- [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services) - Follow the composition from parent to child and the to-parent association back to that parent.
 
 <details>
 <summary>Visual: CDS links and ownership</summary>
@@ -108,7 +108,7 @@ The virtual data model (VDM) labels basic, composite and consumption describe mo
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Find the definition of a projection view. Distinguish a CDS entity type from the role a view plays in a model.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -137,7 +137,7 @@ For a supplier search in a remote system, a custom entity describes the result r
 
 **Read and verify this answer:**
 
-- [SAP CDS abstract entities](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP CDS abstract entities](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities) - Check how an abstract entity describes fields for an operation without creating a database view.
 
 ## CDS-07 Does DCL on a base view automatically protect every higher view?
 
@@ -153,7 +153,7 @@ Inspect the rules and inherited field mappings on the exposed entity. Repeat the
 
 **Read and verify this answer:**
 
-- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Trace which entity the access rule protects and how a projection inherits conditions explicitly.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -182,7 +182,7 @@ Try submitting a forbidden cost center directly to the service. It must reject t
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - See how a metadata extension holds annotations outside the data definition. Which annotations may you move there?
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -211,7 +211,7 @@ Where supported, translate the sort to the due date before paging. Otherwise con
 
 **Read and verify this answer:**
 
-- [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements) - Explains supported ways to translate sorting by a virtual element before reading the data. Check support for the projection, protocol, released interface, and actual client on the target release.
+- [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements) - Check how sorting is translated before the query runs. Verify support in your release for the API, projection, protocol and client.
 
 <details>
 <summary>Visual: Calculation placement and query semantics</summary>
@@ -240,7 +240,7 @@ Test a small data set with known totals through the actual query engine and clie
 
 **Read and verify this answer:**
 
-- [SAP analytical projection views](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP analytical projection views](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view) - Trace how an analytical projection turns the underlying model into a query for a reporting application.
 
 ## CDS-11 How do CDS keys and database keys relate?
 
@@ -256,7 +256,7 @@ Now join each flight to its bookings. A flight can have several bookings, so dec
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Compare a table definition with a view entity. Then check whether your joins preserve one row per declared CDS key.
 
 <details>
 <summary>Visual: CDS links and ownership</summary>

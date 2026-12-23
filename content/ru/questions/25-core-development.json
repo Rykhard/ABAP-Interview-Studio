@@ -78,7 +78,7 @@
         {
           "title": "SAP Learning: roles and authorization profiles",
           "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles",
-          "note": "Эти правила управления ролями относятся к классическому AS ABAP. Для облачной системы уточните её порядок настройки."
+          "note": "Уточните связь ролей и профилей полномочий в классическом AS ABAP. В облаке настройка может отличаться."
         },
         {
           "title": "SAP BTP ABAP environment: authorization basics",
@@ -128,7 +128,7 @@
         {
           "title": "SAP: ABAP SQL selection and ordering",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Документирует сортировку и ограничение количества строк. Условие продолжения и разбор позднего COMMIT — учебный проектный пример, а не универсальный SAP delta API."
+          "note": "Проверьте ORDER BY и лимит строк. При чтении по метке времени и ID можно пропустить поздно зафиксированные изменения."
         }
       ]
     },

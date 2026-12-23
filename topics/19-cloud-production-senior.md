@@ -31,7 +31,7 @@ A test double can provide a fixed spending limit while the actual business rule 
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Review which EML calls a RAP BO double intercepts. How can you isolate a dependency while running the real Submit action?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -86,8 +86,8 @@ Use the appropriate supported framework and verify which reads and writes are re
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [SAP transactional buffer double support](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Compare a SQL table double with a RAP BO double. Which database access or provider logic does each replace?
+- [SAP transactional buffer double support](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support) - Find the CRUD operations the buffer double supports and the custom logic it leaves out, including validations and actions.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -142,8 +142,8 @@ For independent changes, verify the accepted rows after save. For an all-or-noth
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter) - Identify the purpose of failed keys and reported messages.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the EML integration test row to choose a double that leaves the bulk action and its rejection logic intact.
+- [RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter) - Compare the keys in FAILED with the instance and field references in REPORTED for the two rejected inputs.
 
 <details>
 <summary>Visual: FAILED, REPORTED, and MAPPED in a worked create</summary>
@@ -198,8 +198,8 @@ ABAP Unit leaves the order of test methods undefined. If necessary, reproduce bo
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [ABAP Unit execution sequence](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US) - Test methods must run independently of their order.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Find the draft scenario in the framework table. Which test tables could still contain another test’s draft data?
+- [ABAP Unit execution sequence](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US) - Compare setup and teardown with their class-level counterparts. Which run between tests whose execution order is undefined?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -254,8 +254,8 @@ Test draft locking separately. Let the exclusive lock expire, change only an act
 
 **Read and verify this answer:**
 
-- [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) - Compare the original ETag with the current state when updating an active entity.
+- [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html) - Check when resuming a draft requires a total ETag comparison. Keep this case separate from two clients updating an active record.
+- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) - Follow the ETag comparison on an OData update. What should happen when the second client sends the original version?
 
 <details>
 <summary>Visual: Two ETag boundaries</summary>
@@ -310,7 +310,7 @@ Retest with the deployed metadata. Keep the calculation on the server. Confirm t
 
 **Read and verify this answer:**
 
-- [SAP RAP side effects](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects) - Check which field or action triggers a refresh, what gets refreshed and whether the actual UI supports it.
+- [SAP RAP side effects](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects) - Check whether the action names the total as a side-effect target. Verify that the client actually requests it again.
 
 <details>
 <summary>Visual: Side effects and stale UI diagnosis</summary>
@@ -352,7 +352,7 @@ Test both broad and restricted roles. Compare traces before and after the change
 
 **Read and verify this answer:**
 
-- [SAP SQL analysis in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP SQL analysis in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements) - Use the ADT SQL trace to compare statements and parameters for one page, adding $count and $expand separately.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -407,7 +407,7 @@ Use page keys only for display enrichment. If a remote field affects filtering o
 
 **Read and verify this answer:**
 
-- [SAP: Implementing an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query) - Check the supported request options and target release. Test bulk reads and caching for correct results, access control and speed in your own scenario.
+- [SAP: Implementing an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query) - Locate the provider’s SELECT method. Where can you batch remote reads? Check results, permissions and speed when caching.
 
 <details>
 <summary>Visual: Calculation placement and query semantics</summary>
@@ -449,7 +449,7 @@ Separate transportable source objects from environment-specific setup. Include t
 
 **Read and verify this answer:**
 
-- [SAP RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check which system local publication enables and where to find the service URL to test after import.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -504,7 +504,7 @@ Test generated clients, metadata-driven screens and direct API requests. Monitor
 
 **Read and verify this answer:**
 
-- [SAP RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check how adding a service definition to a binding exposes a new service version. Which version will existing clients use?
 
 <details>
 <summary>Visual: RAP release and consumption gates</summary>
@@ -546,7 +546,7 @@ Record the resolved link locally. Handle duplicate callbacks and replies for an 
 
 **Read and verify this answer:**
 
-- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Compare the key or failure expected from CREATE with a timeout. How will you confirm the remote outcome independently?
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -614,7 +614,7 @@ Test both success and rollback. Verify which records remain, who can read them a
 
 **Read and verify this answer:**
 
-- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Check how the BO reports failure to its caller. Separately verify which diagnostics remain available after rollback.
 
 ## OPS-13 A production incident starts after a release. How do you contain it without making the data worse?
 
@@ -643,7 +643,7 @@ Reverting code leaves committed approvals in place. Resolve duplicates through s
 
 **Read and verify this answer:**
 
-- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Find the contract for the failed operation. Compare its expected outcome with the recorded result before replaying any requests.
 
 ## OPS-14 What belongs in a RAP release gate beyond a passing ATC run?
 
@@ -672,8 +672,8 @@ ATC checks source against a configured set of rules. Add runtime tests for perfo
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Compare the EML and OData integration test rows. Which dependencies are isolated at each level, and which need a separate check?
+- [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new) - Find the feature you rely on in the release history. Does your target support the proposed test, such as checking an event payload?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -728,8 +728,8 @@ Restore the original code and rerun. Also verify the accepted case, including un
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [SAP transactional buffer double support](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Compare predefined EML responses with the buffer double. Which assertions actually exercise the business rule under test?
+- [SAP transactional buffer double support](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support) - Check how READ verifies the double’s state after a change. What evidence would you still need for database persistence?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -784,7 +784,7 @@ Check affected metadata, draft handling, permissions, performance and configurat
 
 **Read and verify this answer:**
 
-- [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new) - Compare RAP changes between the installed and target versions. Which existing operations and clients need regression tests?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -828,7 +828,7 @@ Restrict both the selection and the data kept in memory. SQL-17 explains when ea
 
 **Read and verify this answer:**
 
-- [SAP application job catalog and template](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt) - Check how supported jobs run, then split the work into limited-size packages with clear restart points.
+- [SAP application job catalog and template](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt) - Trace the link from job template to catalog entry to ABAP class. Where will the class record progress between packages?
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -870,7 +870,7 @@ Ask the person with target access to retain activation results, ATC findings, te
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Check how to run and evaluate ABAP Unit tests in ADT. Which results are still missing from the local review?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>

@@ -1561,8 +1561,8 @@
   },
   {
     "id": "ODATA-03",
-    "title": "Which OData query options control fields, rows, order and related data?",
-    "title_ru": "Какие параметры запроса чаще всего используют в OData?",
+    "title": "How do $filter, $select, $expand and paging work in OData?",
+    "title_ru": "Как в OData работают $filter, $select, $expand и разбиение на страницы?",
     "topic": "Protocols & integration",
     "section": "OData & SAP Gateway",
     "level": "Core"

@@ -28,7 +28,7 @@
         {
           "title": "SAP ABAP object orientation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Follow a call through an interface reference. Which implementation runs and what stays private?"
         }
       ]
     },
@@ -43,7 +43,7 @@
         {
           "title": "SAP interfaces and implementation semantics",
           "url": "https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Check which components an interface can declare and how a class implements its methods."
         }
       ]
     },
@@ -58,7 +58,7 @@
         {
           "title": "SAP ABAP object orientation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Compare the restrictions ABSTRACT and FINAL place on classes and on individual methods."
         }
       ]
     },
@@ -73,7 +73,7 @@
         {
           "title": "SAP ABAP object orientation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Check which casts require a runtime check on the actual object type."
         }
       ]
     },
@@ -88,7 +88,7 @@
         {
           "title": "SAP ABAP object orientation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Compare METHODS and CLASS-METHODS, then check when each constructor runs."
         }
       ]
     },
@@ -103,12 +103,12 @@
         {
           "title": "SAP Clean ABAP style guide",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Review the recommendation to use composition when an object delegates work to another object."
         },
         {
           "title": "SAP ABAP object orientation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Check what a subclass inherits and which methods it can redefine."
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "title": "SAP Clean ABAP style guide",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "In the test-double example, identify the interface and the point where the caller supplies an implementation."
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "title": "SAP Clean ABAP style guide",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Review the advice on focused methods and replaceable dependencies. Which change would simplify this design?"
         }
       ]
     },
@@ -153,12 +153,12 @@
         {
           "title": "SAP Learning: Implementing Factory Methods",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa",
-          "note": "Read the documented mechanism, then try the small example in your own development system."
+          "note": "Trace how a public factory method creates objects of a class declared with CREATE PRIVATE."
         },
         {
           "title": "SAP examples: Factory Method and Abstract Factory",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method",
-          "note": "Read the documented mechanism, then try the small example in your own development system."
+          "note": "Who chooses the product in Factory Method? When do you need a whole family of products?"
         }
       ]
     },
@@ -173,12 +173,12 @@
         {
           "title": "SAP examples: Facade",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade",
-          "note": "Read the documented mechanism, then try the small example in your own development system."
+          "note": "Follow a single facade call and list the subsystem calls the client no longer makes itself."
         },
         {
           "title": "SAP: a RAP facade over existing BAPIs",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/reference-scenario-material-classification",
-          "note": "This is a larger RAP integration example. A facade interface does not remove the underlying BAPI transaction requirements."
+          "note": "Check which BAPI calls the RAP facade wraps. The underlying transaction requirements still apply."
         }
       ]
     },
@@ -193,12 +193,12 @@
         {
           "title": "SAP: implementing a Singleton buffer",
           "url": "https://help.sap.com/docs/CP/c0d02c4330c34b3abca88bdd57eaccfc/71c0abf0e9bc4e3c84f82183890bd792.html?locale=en-US",
-          "note": "Study the instance access mechanism. A transaction buffer additionally needs its documented cleanup lifecycle."
+          "note": "Trace how callers share the buffer instance. Check separately when the transaction buffer must be cleared."
         },
         {
           "title": "SAP Learning: controlling object creation",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa",
-          "note": "Read the documented mechanism, then try the small example in your own development system."
+          "note": "Call GET_INSTANCE twice for one carrier. Is the shared object unique per ID or per class?"
         }
       ]
     },
@@ -213,7 +213,7 @@
         {
           "title": "SAP ABAP object orientation examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Trace SET HANDLER and RAISE EVENT to see which local handlers run during the call."
         }
       ]
     },
@@ -228,7 +228,7 @@
         {
           "title": "SAP Clean ABAP style guide",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Review how to extract a small method that does one job. Apply that to the discount calculation."
         }
       ]
     },
@@ -243,7 +243,7 @@
         {
           "title": "SAP Clean ABAP style guide",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations."
+          "note": "Compare examples of replacing dependencies and testing observable behavior through a public interface."
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "title": "SAPUI5: Use the MVC Concept",
           "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/07afcf400eb344c2916e4eb3a400ff7b.html?version=1.148",
-          "note": "SAPUI5 example of the responsibility split. Select the documentation version matching the target application; MVC does not relocate backend business rules into the browser."
+          "note": "Check the MVC roles in SAPUI5 1.148. The server still enforces the business rules."
         }
       ]
     },
@@ -273,12 +273,12 @@
         {
           "title": "SAP Learning: Factory Methods",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa",
-          "note": "Read the documented mechanism, then try the small example in your own development system."
+          "note": "Check when the factory returns an existing carrier object and when it creates a new one."
         },
         {
           "title": "SAP examples: OO design patterns",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md",
-          "note": "Read the documented mechanism, then try the small example in your own development system."
+          "note": "Compare Singleton and Facade. Which shares an object and which simplifies a series of calls?"
         }
       ]
     },

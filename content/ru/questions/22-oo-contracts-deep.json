@@ -78,7 +78,7 @@
         {
           "title": "SAP Learning: документирование ABAP-кода",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/documenting-abap-code_ad565c7e-6ac5-4a49-95e2-e4c33268dac6",
-          "note": "ABAP Doc описывает методы, параметры и исключения; сценарий применяет это к поведенческим контрактам."
+          "note": "Изучите описание параметров и исключений в ABAP Doc. Как указать, останется ли резерв после ошибки?"
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "title": "SAP Learning: использование интерфейсов",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-interfaces_e45af9bb-46e5-457b-88ef-d5ad6b0d38d7",
-          "note": "Ссылки на интерфейс дают общую точку вызова разных реализаций."
+          "note": "Проследите один вызов через интерфейс для двух реализаций. Как каждая обработает запрос цены одной единицы?"
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "title": "SAP Learning: определение интерфейсов",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/defining-interfaces_ab3c7c07-bb66-424b-ba06-6cfa7cc39439",
-          "note": "Интерфейсы задают общие возможности несвязанных классов и ограничивают доступное потребителю представление."
+          "note": "Какие методы доступны через общий интерфейс двух классов, которые не наследуют друг друга?"
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "title": "SAP: расширение подкласса",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/2f/8bbf7bbb4111d2958600a0c94260a5/content.htm?no_cache=true",
-          "note": "REDEFINITION сохраняет сигнатуру унаследованного метода и применяется к подходящим методам экземпляра."
+          "note": "Уточните, какие методы экземпляра можно переопределять и почему REDEFINITION сохраняет исходную сигнатуру."
         },
         {
           "title": "SAP: пример ABAP Doc и уникальность методов",
@@ -258,7 +258,7 @@
         {
           "title": "SAP: CLASS-METHODS",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/class-methods",
-          "note": "Статические компоненты и их инициализация относятся к классу, отдельно от состояния экземпляра."
+          "note": "Какие данные класса доступны статическому методу без экземпляра? Что может сохраниться между двумя тестами?"
         }
       ]
     },
@@ -283,7 +283,7 @@
         {
           "title": "SAP Learning: работа с классами исключений",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e",
-          "note": "Распространение исключения и PREVIOUS сохраняют техническую первопричину при преобразовании ошибки."
+          "note": "Проследите, как PREVIOUS сохраняет доступ к исходному исключению, когда сервис выбрасывает новое."
         }
       ]
     },
@@ -338,7 +338,7 @@
         {
           "title": "SAP: интерфейсы в ABAP Objects",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md#interfaces",
-          "note": "Компоненты интерфейса и синтаксис реализации определяют возможности развития контракта."
+          "note": "Посмотрите, как класс может реализовать второй интерфейс, не меняя первый."
         }
       ]
     },
@@ -363,7 +363,7 @@
         {
           "title": "SAP: добавление тестовых подмен",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/add-test-doubles",
-          "note": "Тестовые подмены изолируют зависимости; сценарий различает зависимость и само проверяемое поведение."
+          "note": "Какую зависимость заменяет тестовый двойник? Какой расчёт должен по-прежнему выполняться?"
         }
       ]
     }

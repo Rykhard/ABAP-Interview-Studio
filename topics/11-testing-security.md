@@ -18,7 +18,7 @@ If the rule depends on today's date, I supply a fixed date. I create mutable tes
 
 **Read and verify this answer:**
 
-- [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
+- [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Find the ABAP Unit guidance on writing and running a test. What result should the assertion compare?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -47,7 +47,7 @@ A business rejection should stop immediately. Two timeouts should produce a fina
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP testing guidance](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
+- [SAP Clean ABAP testing guidance](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Follow the constructor injection example. Identify the test double and the real method the test exercises.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -77,7 +77,7 @@ I clear the RAP buffer between tests and reset test data separately. ROLLBACK EN
 **Read and verify this answer:**
 
 - [SAP: RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-rap/common-response-parameters) - Compare the roles of FAILED, REPORTED and MAPPED for each operation.
-- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Look up READ ENTITIES and the save sequence. Compare a buffered read with a read after save.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -113,7 +113,7 @@ The CDS test framework disables access control on the entity under test by defau
 - [SAP: RAP test classes and SQL redirection](https://help.sap.com/docs/ABAP_PLATFORM_2021/fc4c71aa50014fd1b43721701471913d/4338feeef5c444e3be05f5e672e1a954.html?locale=en-US&state=PRODUCTION&version=202110.002) - See how direct SQL and CDS can read the same test table. Check the creation method and target release.
 - [SAP: ABAP SQL Test Double Framework](https://help.sap.com/docs/ABAP_Cloud/bbcee501b99848bdadecd4e290db3ae4/abap-sql-test-double-framework?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Access control on a CDS dependency replaced by an SQL double is disabled.
 - [SAP: Testing access control on a CDS entity](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - The CDS testing environment can enable access control and supply authorization data for a test.
-- [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
+- [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Compare setup and class_teardown. When should you clear rows and when should you destroy the test environment?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -143,7 +143,7 @@ I record the variant, objects checked, tests actually executed and the reason an
 **Read and verify this answer:**
 
 - [SAP: ABAP Test Cockpit and ABAP Unit](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/ensuring-quality-of-abap-code?locale=en-US&version=sap_btp) - Check whether the chosen ATC variant includes ABAP Unit and which tests it runs.
-- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Which RAP permissions and service binding settings still need a check after ATC?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -172,7 +172,7 @@ I compare results for restricted and administrative roles. I inspect the respons
 
 **Read and verify this answer:**
 
-- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
+- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Compare global and instance authorization in RAP. Which denials would you test for each?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -214,7 +214,7 @@ For rollback I trigger an item failure and check both header and items. If an ex
 
 **Read and verify this answer:**
 
-- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Check locks, ETags and ROLLBACK ENTITIES. What should the other client see after rollback?
 
 <details>
 <summary>Visual: OData batch envelope and atomic groups</summary>
@@ -269,7 +269,7 @@ After import, a representative user should open the actual endpoint and complete
 
 **Read and verify this answer:**
 
-- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Look up service definitions and bindings. How will you verify publication and endpoint access after import?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -298,7 +298,7 @@ I reproduce the retry in a test and verify that it returns the first result with
 
 **Read and verify this answer:**
 
-- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Compare the RAP save sequence with the request log. Could the first attempt have committed?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -327,7 +327,7 @@ Record local file or browser checks separately. A screen with simulated response
 
 **Read and verify this answer:**
 
-- [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
+- [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) - Look up ABAP Unit results. How can you tell which tests actually ran?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>

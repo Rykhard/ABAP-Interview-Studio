@@ -10,6 +10,9 @@ function localeCount(count,kind){
  return count+' '+forms[index];
 }
 const englishStudyModules=readStudioData('study-data');
+// Retain the small topic map before selecting the translated records. A query
+// in the other language should still find a section by its original title.
+const englishTopicData=readStudioData('topic-data');
 const otherLocalePayloads=readStudioData('ru-data');
 if(studioLocale==='ru'){
  selectStudioData(otherLocalePayloads);

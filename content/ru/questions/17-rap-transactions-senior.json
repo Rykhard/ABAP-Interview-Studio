@@ -8,8 +8,8 @@
       "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract"
     },
     {
-      "title": "SAP: варианты save",
-      "url": "https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002"
+      "title": "SAP Learning о вариантах сохранения в managed RAP",
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects"
     },
     {
       "title": "SAP: использование BAPI, late numbering и save sequence",
@@ -88,9 +88,9 @@
       "evidence": "Таблица решений и трассировка создания, неудачного обновления и отката выбранного API в целевой версии.",
       "references": [
         {
-          "title": "SAP: варианты save",
-          "url": "https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "title": "SAP Learning о вариантах сохранения в managed RAP",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects",
+          "note": "Сравните варианты сохранения в managed RAP. Когда запись можно поручить API, оставив управление буфером за RAP?"
         }
       ]
     },
@@ -113,14 +113,14 @@
       "evidence": "Тесты успешного создания, изменения, удаления и отклонённого сохранения со сверкой заказа и аудита, включая явное очищение полей.",
       "references": [
         {
-          "title": "SAP: варианты save",
-          "url": "https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "title": "SAP Learning о вариантах сохранения в managed RAP",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects",
+          "note": "Сравните additional save и unmanaged save. Как добавить запись в журнал, оставив сохранение заказа за RAP?"
         },
         {
           "title": "SAP: action с BAPI и late save",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic",
-          "note": "Save-расширение также соблюдает транзакционные ограничения RAP."
+          "note": "Проследите, как действие передаёт данные в save_modified и кто в примере SAP завершает транзакцию."
         }
       ]
     },
@@ -145,12 +145,12 @@
         {
           "title": "SAP: общий контракт реализации RAP BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Изучите ограничения поздней фазы сохранения. Какие ошибки нужно выявить до вызова SAVE?"
         },
         {
           "title": "SAP: использование BAPI, late numbering и save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Сравните пробный запуск BAPI с самой проводкой. При каком условии ADJUST_NUMBERS в этом примере может вернуть FAILED?"
         }
       ]
     },
@@ -175,7 +175,7 @@
         {
           "title": "SAP: общий контракт реализации RAP BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Выясните, кто управляет фиксацией и откатом локальных изменений. Может ли этот откат отменить платёж по HTTP?"
         }
       ]
     },
@@ -200,7 +200,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Откройте описание выходных параметров MODIFY ENTITIES. Для каждого ключа из FAILED найдите связанные с ним сообщения в REPORTED."
         }
       ]
     },
@@ -225,7 +225,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Как в UPDATE отмечают переданные поля? Проверьте, как явно передать пустое значение Comment через FIELDS или %control."
         }
       ]
     },
@@ -250,7 +250,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "При создании заказа с позициями (deep create) проследите, как в CREATE BY ASSOCIATION поле %cid_ref позиции ссылается на %cid заказа."
         }
       ]
     },
@@ -275,7 +275,7 @@
         {
           "title": "SAP: использование BAPI, late numbering и save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Проследите вызов BAPI создания документа в ADJUST_NUMBERS. В какой момент становится известен окончательный номер документа?"
         },
         {
           "title": "Документация SAP о преобразовании ключей",
@@ -305,7 +305,7 @@
         {
           "title": "SAP о работе с черновиками RAP",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime",
-          "note": "Сверьте допустимые переходы между черновиком и активной записью для своего релиза."
+          "note": "Сравните ACTIVATE и DISCARD. Какие изменения из черновика попадут в активную запись после успешного сохранения?"
         },
         {
           "title": "SAP о подготовке черновиков к активации",
@@ -365,7 +365,7 @@
         {
           "title": "SAP: determinations",
           "url": "https://help.sap.com/docs/ABAP_Cloud/c22b59d4c9314104b4a448f3d30ee2e3/6edb0438d3e14d18b3c403c406fbe209.html?version=sap_btp",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Уточните, гарантирует ли RAP порядок запуска расчётов. Должен ли измениться итог при повторном расчёте с теми же данными?"
         }
       ]
     },
@@ -390,7 +390,7 @@
         {
           "title": "SAP RAP: prechecks операций",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html",
-          "note": "Предварительные проверки (prechecks) выполняются до изменения буфера. Валидации проверяют результат изменений на предусмотренном этапе."
+          "note": "Проверьте, когда предварительная проверка UPDATE получает новое значение CompanyCode и как отклонить изменение до записи в буфер."
         }
       ]
     },
@@ -415,7 +415,7 @@
         {
           "title": "SAP: определение action",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/action-definition",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Сравните фабричное действие для экземпляра с обычным действием. Где вызывающий код получит ключ копии?"
         }
       ]
     },
@@ -440,7 +440,7 @@
         {
           "title": "SAP: дополнение операций (augmentation)",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Проследите путь запроса CREATE от проекции к базовому объекту. Какие поля и операции можно добавить с помощью augmentation?"
         },
         {
           "title": "Правила реализации RAP в документации SAP",
@@ -470,12 +470,12 @@
         {
           "title": "SAP: общий контракт реализации RAP BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Найдите COMMIT WORK среди запрещённых операторов. Проверьте также код, который вызывают обработчик и класс сохранения."
         },
         {
           "title": "SAP: использование BAPI, late numbering и save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Посмотрите, на каком этапе сохранения RAP вызывает BAPI для проводки и за кем остаётся фиксация транзакции."
         }
       ]
     },
@@ -500,7 +500,7 @@
         {
           "title": "SAP: требования реализации strict mode",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Сравните требования strict(2) к базовому определению поведения и его проекции. Отдельно проверьте условия для контрактов C0 и C1."
         }
       ]
     },
@@ -525,7 +525,7 @@
         {
           "title": "SAP: очистка после ошибки early save",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Уточните, какие ошибки вызывают CLEANUP_FINALIZE и что отменять при сбое другого бизнес-объекта в той же транзакции."
         }
       ]
     },
@@ -550,7 +550,7 @@
         {
           "title": "SAP: бизнес-события",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Найдите фазу сохранения, в которой RAP создаёт бизнес-событие, и проследите его путь к внешнему получателю."
         }
       ]
     },
@@ -575,7 +575,7 @@
         {
           "title": "SAP: validations",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/171e26c36cca42699976887b4c8a83bf.html",
-          "note": "Уточните момент валидации, назначение Prepare для черновика и различия managed и unmanaged RAP. Для резервирования кредита при параллельной работе одной проверки недостаточно."
+          "note": "Сравните запуск валидаций для активных данных и при PREPARE в managed и unmanaged RAP. Проверка лимита сама по себе не резервирует сумму."
         }
       ]
     },
@@ -600,7 +600,7 @@
         {
           "title": "SAP: Entity Manipulation Language",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Сравните отказ по отдельной записи при MODIFY ENTITIES с результатом COMMIT ENTITIES. Какие объекты сохраняются вместе?"
         }
       ]
     },
@@ -625,7 +625,7 @@
         {
           "title": "SAP RAP: side effects",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/side-effects",
-          "note": "Определите, какое поле или действие вызывает обновление, какие данные перечитываются и поддерживает ли это клиент."
+          "note": "Найдите в описании побочных эффектов, как связать изменение количества с обновлением суммы. Проверьте, запрашивает ли интерфейс сумму повторно."
         }
       ]
     },
@@ -650,7 +650,7 @@
         {
           "title": "SAP: интерфейс business object",
           "url": "https://help.sap.com/docs/ABAP_Cloud/abap-rap/business-object-interface",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Сравните поля и действия интерфейса с возможностями базового объекта. Какие операции разрешены вашему приложению по контракту?"
         }
       ]
     },
@@ -675,12 +675,12 @@
         {
           "title": "SAP: общий контракт реализации RAP BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Уточните область действия %cid и %cid_ref. Как приложение распознает повторную отправку в новом запросе?"
         },
         {
           "title": "SAP: бизнес-события",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html",
-          "note": "Проверьте допустимые действия операции в этой фазе RAP и поддержку в целевой версии."
+          "note": "Проследите путь события от отправителя к получателю. Где можно распознать повторное уведомление об одной и той же операции?"
         }
       ]
     },
@@ -705,7 +705,7 @@
         {
           "title": "SAP RAP: сообщения состояния",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/state-messages",
-          "note": "Сравните сообщения состояния и сообщения об операции. Проверьте привязку к экземпляру и очистку старых сообщений состояния."
+          "note": "Проверьте, как по %state_area и ключу экземпляра определить, какие сообщения состояния снять после исправления позиции."
         }
       ]
     }

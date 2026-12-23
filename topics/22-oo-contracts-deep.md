@@ -31,7 +31,7 @@ I use ABAP Doc to explain whether the change is buffered or permanent. Tests cov
 
 **Read and verify this answer:**
 
-- [SAP Learning: Documenting ABAP code](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/documenting-abap-code_ad565c7e-6ac5-4a49-95e2-e4c33268dac6) - ABAP Doc documents methods, parameters, and exceptions; the scenario applies this to behavioral contracts.
+- [SAP Learning: Documenting ABAP code](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/documenting-abap-code_ad565c7e-6ac5-4a49-95e2-e4c33268dac6) - Review ABAP Doc for parameters and exceptions. How would you document a reservation on failure?
 
 <details>
 <summary>Visual: A concrete counterexample to substitutability</summary>
@@ -73,7 +73,7 @@ I run the same contract tests against every provider, including the smallest all
 
 **Read and verify this answer:**
 
-- [SAP Learning: Using interfaces](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-interfaces_e45af9bb-46e5-457b-88ef-d5ad6b0d38d7) - Interface references provide the common call surface for different implementations.
+- [SAP Learning: Using interfaces](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-interfaces_e45af9bb-46e5-457b-88ef-d5ad6b0d38d7) - Trace the same interface call to two implementations. What happens when each receives a quantity of one?
 
 <details>
 <summary>Visual: A concrete counterexample to substitutability</summary>
@@ -115,7 +115,7 @@ A family of parsers might share an entire processing sequence with a few variabl
 
 **Read and verify this answer:**
 
-- [SAP Learning: Defining interfaces](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/defining-interfaces_ab3c7c07-bb66-424b-ba06-6cfa7cc39439) - Interfaces support common capabilities across unrelated classes and restrict the client's view.
+- [SAP Learning: Defining interfaces](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/defining-interfaces_ab3c7c07-bb66-424b-ba06-6cfa7cc39439) - Check which operations a caller can use through an interface shared by unrelated classes.
 
 <details>
 <summary>Visual: A concrete counterexample to substitutability</summary>
@@ -300,7 +300,7 @@ I can inject a new limit provider for each test. If the application needs a cach
 
 **Read and verify this answer:**
 
-- [SAP: CLASS-METHODS](https://help.sap.com/docs/abap-cloud/abap-keyword/class-methods) - Static members and initialization have class semantics, separate from instance state.
+- [SAP: CLASS-METHODS](https://help.sap.com/docs/abap-cloud/abap-keyword/class-methods) - Check which class data a static method can access without an instance. What could persist across two tests?
 
 <details>
 <summary>Visual: Three distinct state and memory lifetimes</summary>
@@ -342,7 +342,7 @@ A top-level handler may catch CX_ROOT to log a failure and return safe feedback.
 
 **Read and verify this answer:**
 
-- [SAP Learning: Working with exception classes](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e) - Exception propagation and previous preserve a technical cause during translation.
+- [SAP Learning: Working with exception classes](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e) - Trace how PREVIOUS keeps the original exception available after the service raises a new one.
 
 <details>
 <summary>Visual: Exceptional exits and preserved causes</summary>
@@ -427,7 +427,7 @@ On releases supporting optional interface methods, DEFAULT FAIL raises CX_SY_DYN
 **Read and verify this answer:**
 
 - [SAP: Optional interface methods](https://help.sap.com/docs/abap-cloud/abap-keywords/methods-default?version=latest) - Compare DEFAULT IGNORE and DEFAULT FAIL when a class omits the implementation.
-- [SAP: Interfaces in ABAP Objects](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md#interfaces) - Interface components and implementation syntax underpin capability evolution.
+- [SAP: Interfaces in ABAP Objects](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md#interfaces) - Check how a class implements a second interface without changing its original one.
 
 <details>
 <summary>Visual: A concrete counterexample to substitutability</summary>
@@ -469,7 +469,7 @@ In a checkout test, I can make the calculator fail and verify that posting stops
 
 **Read and verify this answer:**
 
-- [SAP: Adding test doubles](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/add-test-doubles) - Doubles isolate dependencies; the application scenario distinguishes a dependency from the behavior being tested.
+- [SAP: Adding test doubles](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/add-test-doubles) - Identify the dependency the double replaces. Which calculation must still run?
 
 <details>
 <summary>Visual: Construction invariants and meaningful test boundaries</summary>

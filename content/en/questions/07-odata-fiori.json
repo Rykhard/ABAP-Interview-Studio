@@ -56,27 +56,27 @@
         {
           "title": "OData V2: JSON format",
           "url": "https://www.odata.org/documentation/odata-version-2-0/json-format/",
-          "note": "Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support."
+          "note": "Compare the V2 collection wrapper and date representation with a V4 response."
         },
         {
           "title": "OASIS: OData V4 JSON format",
           "url": "https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html",
-          "note": "Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support."
+          "note": "Look at the value array, count annotation and next link in V4 JSON."
         },
         {
           "title": "OASIS: OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support."
+          "note": "Check how V4 defines operations, query options and batch requests."
         },
         {
           "title": "SAP: RAP service binding",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding",
-          "note": "Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support."
+          "note": "Check which service binding types the SAP system offers for the intended consumer."
         },
         {
           "title": "SAPUI5: changes compared to the V2 model",
           "url": "https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74",
-          "note": "Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support."
+          "note": "Compare the APIs of the SAPUI5 V2 and V4 models before porting application code."
         }
       ]
     },
@@ -91,22 +91,22 @@
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Locate the metadata document and compare its entity types, keys and navigation properties with a response."
         }
       ]
     },
     {
       "id": "ODATA-03",
       "level": "Core",
-      "question": "Which OData query options control fields, rows, order and related data?",
-      "answer": "$filter selects rows, $select chooses fields and $orderby sorts the result. $top limits the rows and $skip skips a number of them. $expand includes related entities.",
+      "question": "How do $filter, $select, $expand and paging work in OData?",
+      "answer": "$filter selects rows, $select chooses fields and $orderby sorts the result. $top=20 requests up to 20 rows and $skip=10 skips the first ten. $expand includes related entities.",
       "detail": "To show the first 20 open orders, filter by status, select ID and Amount, order by ID and request $top=20. Load items when someone opens an order.\n\nFor a screen that needs items immediately, compare one supported $expand with a separate request. Use $search only when the service implements free-text search.",
       "pitfall": "Check service capabilities before relying on an optional query feature.",
       "references": [
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Check which resources accept $select, $expand, $filter and $orderby."
         }
       ]
     },
@@ -126,7 +126,7 @@
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Compare $count=true with following a server-provided next link."
         }
       ]
     },
@@ -141,7 +141,7 @@
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Compare what actions and functions may change and how a client invokes them."
         }
       ]
     },
@@ -156,7 +156,7 @@
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Follow the version from the ETag in a read response to If-Match in an update."
         }
       ]
     },
@@ -171,7 +171,7 @@
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Check which changes in a multipart batch belong to one changeset."
         },
         {
           "title": "OASIS OData 4.01 JSON Format: Batch Requests",
@@ -196,7 +196,7 @@
         {
           "title": "SAP Learning on OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Follow the route from the OData service definition to the implementation used by its provider."
         }
       ]
     },
@@ -216,7 +216,7 @@
         {
           "title": "SAP Learning on OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Identify the service and operation before checking the user's grants and session."
         }
       ]
     },
@@ -231,7 +231,7 @@
         {
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Check the service contract for media streams, values and error responses."
         }
       ]
     },
@@ -251,7 +251,7 @@
         {
           "title": "SAP Learning on OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Reproduce the slow request outside the app with the same OData query options."
         }
       ]
     },
@@ -266,7 +266,7 @@
         {
           "title": "SAP Learning on UI service bindings",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service",
-          "note": "Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service."
+          "note": "Verify the binding type and the service version used by existing clients."
         }
       ]
     },
@@ -274,7 +274,7 @@
       "id": "ODATA-13",
       "level": "Core",
       "question": "How do OData and RFC differ, and when would you choose each?",
-      "answer": "OData exposes entities and operations over HTTP. RFC invokes a remote-enabled function module using its parameter interface. Choose OData for an SAP Fiori list with filtering and paging. Choose RFC when the caller can use an existing, supported BAPI directly.",
+      "answer": "OData exposes entities and operations over HTTP. With RFC, a client calls a remote-enabled function module by name and passes parameters. Use OData for a Fiori list with filtering and paging. Use RFC to call an existing, supported BAPI directly.",
       "detail": "A buyer filters open orders in Fiori. OData lets the app request just the required fields with $select and filter rows with $filter. A backend job that needs an existing order BAPI can pass its parameters through RFC and check the returned messages.\n\nOData describes the service through $metadata and returns HTTP statuses and service errors. An RFC client works with parameters, exceptions and any business messages defined by the function. For writes, check who commits the change and how the client handles a lost response.",
       "pitfall": "Both can read and change data. RFC can be synchronous or asynchronous. Check release status, permissions and transaction handling for the chosen API.",
       "references": [

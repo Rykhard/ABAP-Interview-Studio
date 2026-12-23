@@ -24,7 +24,7 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Review which EML calls a RAP BO double intercepts. How can you isolate a dependency while running the real Submit action?"
         }
       ]
     },
@@ -49,12 +49,12 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Compare a SQL table double with a RAP BO double. Which database access or provider logic does each replace?"
         },
         {
           "title": "SAP transactional buffer double support",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Find the CRUD operations the buffer double supports and the custom logic it leaves out, including validations and actions."
         }
       ]
     },
@@ -79,12 +79,12 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Use the EML integration test row to choose a double that leaves the bulk action and its rejection logic intact."
         },
         {
           "title": "RAP response parameters",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter",
-          "note": "Identify the purpose of failed keys and reported messages."
+          "note": "Compare the keys in FAILED with the instance and field references in REPORTED for the two rejected inputs."
         }
       ]
     },
@@ -109,12 +109,12 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Find the draft scenario in the framework table. Which test tables could still contain another test’s draft data?"
         },
         {
           "title": "ABAP Unit execution sequence",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US",
-          "note": "Test methods must run independently of their order."
+          "note": "Compare setup and teardown with their class-level counterparts. Which run between tests whose execution order is undefined?"
         }
       ]
     },
@@ -139,12 +139,12 @@
         {
           "title": "SAP total ETag and draft concurrency",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Check when resuming a draft requires a total ETag comparison. Keep this case separate from two clients updating an active record."
         },
         {
           "title": "RAP optimistic concurrency control",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control",
-          "note": "Compare the original ETag with the current state when updating an active entity."
+          "note": "Follow the ETag comparison on an OData update. What should happen when the second client sends the original version?"
         }
       ]
     },
@@ -169,7 +169,7 @@
         {
           "title": "SAP RAP side effects",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/side-effects",
-          "note": "Check which field or action triggers a refresh, what gets refreshed and whether the actual UI supports it."
+          "note": "Check whether the action names the total as a side-effect target. Verify that the client actually requests it again."
         }
       ]
     },
@@ -194,7 +194,7 @@
         {
           "title": "SAP SQL analysis in ADT",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Use the ADT SQL trace to compare statements and parameters for one page, adding $count and $expand separately."
         }
       ]
     },
@@ -219,7 +219,7 @@
         {
           "title": "SAP: Implementing an Unmanaged Query",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query",
-          "note": "Check the supported request options and target release. Test bulk reads and caching for correct results, access control and speed in your own scenario."
+          "note": "Locate the provider’s SELECT method. Where can you batch remote reads? Check results, permissions and speed when caching."
         }
       ]
     },
@@ -244,7 +244,7 @@
         {
           "title": "SAP RAP service binding",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Check which system local publication enables and where to find the service URL to test after import."
         }
       ]
     },
@@ -269,7 +269,7 @@
         {
           "title": "SAP RAP service binding",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Check how adding a service definition to a binding exposes a new service version. Which version will existing clients use?"
         }
       ]
     },
@@ -294,7 +294,7 @@
         {
           "title": "SAP RAP business-object contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Compare the key or failure expected from CREATE with a timeout. How will you confirm the remote outcome independently?"
         }
       ]
     },
@@ -319,7 +319,7 @@
         {
           "title": "SAP RAP business-object contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Check how the BO reports failure to its caller. Separately verify which diagnostics remain available after rollback."
         }
       ]
     },
@@ -344,7 +344,7 @@
         {
           "title": "SAP RAP business-object contract",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Find the contract for the failed operation. Compare its expected outcome with the recorded result before replaying any requests."
         }
       ]
     },
@@ -369,12 +369,12 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Compare the EML and OData integration test rows. Which dependencies are isolated at each level, and which need a separate check?"
         },
         {
           "title": "SAP RAP feature and release overview",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Find the feature you rely on in the release history. Does your target support the proposed test, such as checking an event payload?"
         }
       ]
     },
@@ -399,12 +399,12 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Compare predefined EML responses with the buffer double. Which assertions actually exercise the business rule under test?"
         },
         {
           "title": "SAP transactional buffer double support",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Check how READ verifies the double’s state after a change. What evidence would you still need for database persistence?"
         }
       ]
     },
@@ -429,7 +429,7 @@
         {
           "title": "SAP RAP feature and release overview",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Compare RAP changes between the installed and target versions. Which existing operations and clients need regression tests?"
         }
       ]
     },
@@ -454,7 +454,7 @@
         {
           "title": "SAP application job catalog and template",
           "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt",
-          "note": "Check how supported jobs run, then split the work into limited-size packages with clear restart points."
+          "note": "Trace the link from job template to catalog entry to ABAP class. Where will the class record progress between packages?"
         }
       ]
     },
@@ -479,7 +479,7 @@
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
-          "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+          "note": "Check how to run and evaluate ABAP Unit tests in ADT. Which results are still missing from the local review?"
         }
       ]
     }

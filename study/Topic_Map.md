@@ -463,7 +463,7 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | --- | --- |
 | [ODATA-01 - OData V2 vs V4: what really changes, and what are the benefits of each?](../topics/07-odata-fiori.md#odata-01-odata-v2-vs-v4-what-really-changes-and-what-are-the-benefits-of-each) | Core |
 | [ODATA-02 - What does $metadata describe?](../topics/07-odata-fiori.md#odata-02-what-does-metadata-describe) | Core |
-| [ODATA-03 - Which OData query options control fields, rows, order and related data?](../topics/07-odata-fiori.md#odata-03-which-odata-query-options-control-fields-rows-order-and-related-data) | Core |
+| [ODATA-03 - How do $filter, $select, $expand and paging work in OData?](../topics/07-odata-fiori.md#odata-03-how-do-filter-select-expand-and-paging-work-in-odata) | Core |
 | [ODATA-05 - What is the difference between actions and functions?](../topics/07-odata-fiori.md#odata-05-what-is-the-difference-between-actions-and-functions) | Core |
 | [ODATA-06 - How do ETags prevent lost updates?](../topics/07-odata-fiori.md#odata-06-how-do-etags-prevent-lost-updates) | Applied |
 | [ODATA-08 - What are MPC_EXT and DPC_EXT in classic Gateway?](../topics/07-odata-fiori.md#odata-08-what-are-mpc_ext-and-dpc_ext-in-classic-gateway) | Core |

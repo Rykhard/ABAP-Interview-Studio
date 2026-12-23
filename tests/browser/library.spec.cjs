@@ -65,6 +65,12 @@ for (const locale of ['en', 'ru']) {
       'CDS view entity':'CDS-02', 'внутренних таблиц':'ABAP-01', 'таблицы внутренние':'ABAP-01',
       'SELECT SINGLE':'SQL-08', 'FAE':'SQL-02', '@UI.lineItem':'FIORI-03', 'submitBatch':'FIORI-10',
       'RFC vs OData':'ODATA-13', 'OData и РФЦ':'ODATA-13', 'разница одата с рфс':'ODATA-13',
+      'OData $expand':'ODATA-03', '$select':'ODATA-03',
+      'вопрос ODATA-13':'ODATA-13', 'о дата и рфс':'ODATA-13', 'REST vs SOAP':'HTTP-01',
+      'чистое ядро':'CORE-01', 'синглтон':'OO-11', 'сап уи5':'FIORI-01', 'фьори элементы':'FIORI-01',
+      'ABAP Unit':'TEST-01', '%control':'RAP-22', 'EML':'RAP-08', 'rap draft':'RAP-12',
+      'оптимизация запросов':'SQL-09', 'SQL trace':'SQL-10', 'оптимизация SQL':'SQL-09',
+      'вопросы для архитектора':'ARCH-01', 'архитектро':'ARCH-01', 'фоиори':'FIORI-01',
       'чем OData отличается от RFC':'ODATA-13', 'fiorri':'FIORI-01',
     })) {
       await input.fill(query);

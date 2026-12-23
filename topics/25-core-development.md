@@ -24,7 +24,7 @@ In RAP I check service access, CDS DCL for reads and global or instance authoriz
 
 - [SAP: AUTHORITY-CHECK OBJECT](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/authority-check-object?locale=en-US&state=PRODUCTION&version=classic_2025) - Check exceptions to normal authorization processing, including update tasks and check indicators.
 - [SAP Learning: AUTHORITY-CHECK](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-the-authority-check-statement_a60b8989-12c1-4764-89b2-e168feae035d) - Explains the object fields, immediate sy-subrc evaluation and the application responsibility to deny access. The custom object in the example is an explicit prerequisite.
-- [SAP Learning: roles and authorization profiles](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles) - Classic AS ABAP role administration; not a universal cloud procedure.
+- [SAP Learning: roles and authorization profiles](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles) - Check how a role supplies authorization profiles in classic AS ABAP. Cloud roles can differ.
 - [SAP BTP ABAP environment: authorization basics](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/authorization-basics) - Business-user IAM apps, catalogs, roles and restrictions; read and operation checks remain distinct.
 
 ## DEVCORE-02 When are ABAP Shared Objects useful, and how do you access them safely?
@@ -64,7 +64,7 @@ A row can become visible after its timestamp has already been passed. A fixed up
 
 **Read and verify this answer:**
 
-- [SAP: ABAP SQL selection and ordering](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Documents ordered selection and row limits. The continuation example and late-commit analysis are a design exercise, not a documented universal SAP delta API.
+- [SAP: ABAP SQL selection and ordering](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check ORDER BY and row limits. Paging by timestamp and ID can miss late commits.
 
 ## DEVCORE-04 When do setup, class_setup and teardown run in ABAP Unit?
 

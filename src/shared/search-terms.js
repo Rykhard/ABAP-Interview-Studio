@@ -10,7 +10,12 @@ const StudyTerms = (() => {
    'сап':'sap','оо':'oo','ооп':'oop','скл':'sql','бтп':'btp','хaна':'hana','хана':'hana',
    'apis':'api','bapis':'bapi','badis':'badi','idocs':'idoc','rfcs':'rfc','etags':'etag',
    'drafts':'draft','черновик':'draft','драфт':'draft','locks':'lock','блокировка':'lock',
-   'архитектор':'architect','архитектура':'architecture','индексы':'индекс'
+   'архитектор':'architect','архитектура':'architecture','индексы':'индекс',
+   'синглтон':'singleton','синглетон':'singleton','одиночка':'singleton','сейв':'save',
+   'patterns':'pattern','паттерн':'pattern','паттерны':'pattern','паттернов':'pattern',
+   'транзакции':'транзакция','tests':'test','шлюз':'gateway',
+   'тестирование':'testing','тестирования':'testing','tracing':'trace','traces':'trace',
+   'tuning':'optimization','optimisation':'optimization','queries':'query'
   }));
   const searchWord=word=>{
    const known=searchAliases.get(word);
@@ -23,14 +28,24 @@ const StudyTerms = (() => {
     if(/^блокиров(к[ауие]|ок|кой|ках|ками|кам)$/.test(word))return 'lock';
     if(/^архитектор(а|у|ом|е|ы|ов|ами|ам|ах)$/.test(word))return 'architect';
     if(/^архитектур(ы|у|е|ой|ные|ный|ных)$/.test(word))return 'architecture';
+    if(/^облак(о|а|е|у|ом)$/.test(word))return 'cloud';
+    if(/^оптимизаци(я|ю|и|ей)$/.test(word))return 'optimization';
+    if(/^производительност(ь|и|ью)$/.test(word))return 'performance';
+    if(/^трассиров(к[ауие]|ок|кой|ках|ками|кам)$/.test(word))return 'trace';
+    if(/^запрос(ы|а|ам|ов|ах|ами|е|ом|у)?$/.test(word))return 'запрос';
+    if(/^поиск(а|е|ом|у)?$/.test(word))return 'поиск';
    }
    return word;
   };
   const searchTokens=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е')
-   .replace(/\bs\s*\/?\s*4\s*hana\b/g,'s4hana').replace(/\bsap\s*ui\s*5\b/g,'ui5')
+   .replace(/\bs\s*\/?\s*4\s*hana\b/g,'s4hana').replace(/\b(?:sap\s*)?ui\s*5\b/g,'ui5')
+   .replace(/(?<!\p{L})(?:сап\s*)?(?:уи|юай)\s*5(?![\p{L}\d])/gu,'ui5')
+   .replace(/(?<!\p{L})о[\s-]+дата(?!\p{L})/gu,'odata')
+   .replace(/(?<!\p{L})(?:фь?и?ори|fiori)\s+(?:элементы|элементс)(?!\p{L})/gu,'fiori elements')
+   .replace(/(?<!\p{L})(?:чи[сc]т(?:ое|ого|ом|ому)\s+ядр[оаеу]|клин\s+кор)(?!\p{L})/gu,'clean core')
    .replace(/\bo[\s-]+data\b/g,'odata').replace(/\bfae\b/g,'for all entries')
    .match(/[\p{L}\p{N}]+/gu)?.map(searchWord)||[];
-  const searchFillers=new Set('разница различие отличия отличие сравнение сравнить отличается отличаются чем в между от с и или как что такое по для на vs versus difference differences between and or compare with what is the'.split(' '));
+  const searchFillers=new Set('разница различие отличия отличие сравнение сравнить отличается отличаются чем в во между от с и или как что такое по про для на вопрос вопросы vs versus difference differences between and or compare with what is the question questions'.split(' '));
   // One insertion, deletion, substitution or adjacent transposition. Only suggest
   // known longer words if no exact spelling or prefix exists in the catalogue.
   function searchNear(a,b){
@@ -43,13 +58,20 @@ const StudyTerms = (() => {
   function searchVariants(word,vocabulary){
    const prefix=word.length>=4&&!/^(?:rest|bapi|badi|abap|html|json|http|soap|core|oo|data|view|read|save|test|loop|type|form|open)$/.test(word)?[...vocabulary.keys()].filter(key=>key!==word&&key.startsWith(word)):[];
    if(vocabulary.has(word)||prefix.length||word.length<5||word.length>32||/\d/.test(word))return {word,keys:[word,...prefix]};
-   const guess=[...vocabulary.keys()].filter(key=>key.length>=4&&searchNear(key,word))
-    .sort((a,b)=>vocabulary.get(b)-vocabulary.get(a)||a.localeCompare(b,'en'))[0];
+   // A typo can be one edit from a localized alias even when only its English
+   // canonical spelling occurs in the normalized index.
+   const candidates=[...vocabulary.keys()].filter(key=>key.length>=4&&searchNear(key,word));
+   if (/^[а-я]+$/.test(word)) {
+    for (const [alias,canonical] of searchAliases) {
+     if (alias.length>=4&&vocabulary.has(canonical)&&searchNear(alias,word)) candidates.push(canonical);
+    }
+   }
+   const guess=candidates.sort((a,b)=>vocabulary.get(b)-vocabulary.get(a)||a.localeCompare(b,'en'))[0];
    return guess?{word:guess,keys:[guess],corrected:true}:{word,keys:[word]};
   }
 
   function identifier(key) {
-    const id=key.match(/^([a-zа-я]+)\s*0*(\d{1,3})$/);
+    const id=key.match(/^(?:(?:вопрос|question|номер|id)\s+)?([a-zа-я]+)\s*0*(\d{1,3})$/);
     if (!id) return;
     return searchWord(id[1]).toUpperCase()+'-'+id[2].padStart(2,'0');
   }

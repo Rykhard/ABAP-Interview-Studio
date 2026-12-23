@@ -106,12 +106,12 @@
         {
           "title": "Requirements, risks and decisions",
           "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management",
-          "note": "The figures are sample requirements. Agree on real targets with the process owner."
+          "note": "Turn each business priority into a measurable requirement with an owner and an acceptance test."
         },
         {
           "title": "SAP Cloud ALM scenario statistics",
           "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/statistics",
-          "note": "The figures are sample requirements. Agree on real targets with the process owner."
+          "note": "Check what the scenario statistics measure before choosing them as evidence for a target."
         }
       ]
     },
@@ -136,12 +136,12 @@
         {
           "title": "SAP ABAP Cloud extensibility",
           "url": "https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility?locale=en-US",
-          "note": "Confirm the extension point, product edition and actual call paths. This scenario assumes the rule is mandatory before posting."
+          "note": "Confirm that the target edition offers an extension point before posting on every required write path."
         },
         {
           "title": "SAP side-by-side extensibility",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/12354e1b9ec04cfd97b99e1402a741f6.html",
-          "note": "Confirm the extension point, product edition and actual call paths. This scenario assumes the rule is mandatory before posting."
+          "note": "Identify which parts can run outside the ERP transaction and where a rejection must take effect."
         }
       ]
     },
@@ -166,12 +166,12 @@
         {
           "title": "AWS architecture decision records",
           "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
-          "note": "An ADR records the decision context. Its options and costs must come from the project."
+          "note": "Review the context, decision and consequences in an architecture decision record."
         },
         {
           "title": "Requirements, risks and decisions",
           "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management",
-          "note": "An ADR records the decision context. Its options and costs must come from the project."
+          "note": "Relate the choice to project risks and agree on the condition for reviewing it."
         }
       ]
     },
@@ -196,12 +196,12 @@
         {
           "title": "SAP Master Data Governance",
           "url": "https://learning.sap.com/courses/sap-master-data-governance-on-sap-s-4hana/introducing-sap-master-data-governance",
-          "note": "Use the ownership and replication rules of your actual master data landscape."
+          "note": "Identify the system and process responsible for approving changes to master data."
         },
         {
           "title": "SAP Integration Solution Advisory Methodology",
           "url": "https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270",
-          "note": "Use the ownership and replication rules of your actual master data landscape."
+          "note": "Choose a synchronization pattern that respects the owners of the individual fields."
         }
       ]
     },
@@ -226,12 +226,12 @@
         {
           "title": "SAP Integration Solution Advisory Methodology",
           "url": "https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270",
-          "note": "CDS extraction support varies by product, release, entity and permitted consumer. Confirm all four before choosing it."
+          "note": "Separate interactive calls from bulk data movement when selecting an integration approach."
         },
         {
           "title": "SAP CDS extraction and delta transfer",
           "url": "https://help.sap.com/docs/SAP_NETWEAVER_750/ccc9cdbdc6cd4eceaf1e5485b1bf8f4b/af11a5cb6d2e4d4f90d344f58fa0fb1d.html",
-          "note": "CDS extraction support varies by product, release, entity and permitted consumer. Confirm all four before choosing it."
+          "note": "Verify delta and deletion support for the specific CDS entity, release and permitted consumer."
         }
       ]
     },
@@ -256,12 +256,12 @@
         {
           "title": "SAP event-driven architecture",
           "url": "https://architecture.learning.sap.com/docs/ref-arch/ee6233",
-          "note": "SAP CAP event queues illustrate this pattern. In RAP, verify the supported business event mechanism and transaction rules for the target release."
+          "note": "Identify the event producer, consumer and responsibility for recovering a missed delivery."
         },
         {
           "title": "SAP CAP transactional event queues",
           "url": "https://cap.cloud.sap/docs/guides/events/event-queues",
-          "note": "SAP CAP event queues illustrate this pattern. In RAP, verify the supported business event mechanism and transaction rules for the target release."
+          "note": "SAP CAP illustrates a transactional event queue. Confirm RAP event and save rules separately."
         }
       ]
     },
@@ -286,12 +286,12 @@
         {
           "title": "SAP principal propagation",
           "url": "https://help.sap.com/docs/CP_CONNECTIVITY/cca91383641e40ffbe03bdc78f00f681/e2cbb48def4342048362039cc157b12e.html",
-          "note": "Identity propagation depends on the connection type, trust setup and supported target. Confirm the effective identity at the receiver."
+          "note": "Check trust configuration, connection type and the identity that reaches the target system."
         },
         {
           "title": "End-to-end integration monitoring",
           "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring",
-          "note": "Identity propagation depends on the connection type, trust setup and supported target. Confirm the effective identity at the receiver."
+          "note": "Determine which request identifiers let support trace the same approval across systems."
         }
       ]
     },
@@ -316,12 +316,12 @@
         {
           "title": "Timeouts on SAP BTP",
           "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/timeout?locale=en-US",
-          "note": "The timing and tax rule belong to this scenario. Choose deadlines and fallback behavior from actual requirements."
+          "note": "Compare the timeouts along the actual call chain with the end-to-end response target."
         },
         {
           "title": "SAP BTP circuit breaker pattern",
           "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/circuit-breaker?locale=en-US&state=PRODUCTION&version=Cloud",
-          "note": "The timing and tax rule belong to this scenario. Choose deadlines and fallback behavior from actual requirements."
+          "note": "Check when calls stop after failures and how the application tests recovery."
         }
       ]
     },
@@ -346,12 +346,12 @@
         {
           "title": "End-to-end integration monitoring",
           "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring",
-          "note": "Available identifiers and monitoring integrations depend on each connected product."
+          "note": "Trace a single business message across products using the identifiers each one exposes."
         },
         {
           "title": "SAP Cloud ALM scenario statistics",
           "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/statistics",
-          "note": "Available identifiers and monitoring integrations depend on each connected product."
+          "note": "Decide which measures reveal delays and which failures require separate reconciliation."
         }
       ]
     },
@@ -376,12 +376,12 @@
         {
           "title": "SAP migration approaches",
           "url": "https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/explaining-data-migration",
-          "note": "Verify available migration tools, edition constraints and supported source releases before planning a transition."
+          "note": "Compare the transition approaches against the changes in business processes and required history."
         },
         {
           "title": "SAP S/4HANA conversion",
           "url": "https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/introducing-an-overview-of-an-sap-s-4hana-conversion_af68bb97-472f-4b8d-aea6-26e8e3c9bd5b",
-          "note": "Verify available migration tools, edition constraints and supported source releases before planning a transition."
+          "note": "Confirm that the source release and target edition permit the proposed conversion path."
         }
       ]
     },
@@ -406,12 +406,12 @@
         {
           "title": "SAP migration planning and rehearsals",
           "url": "https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/examining-the-necessary-prerequisites-and-preparation",
-          "note": "Use only preparation and parallelization steps supported by the selected migration tool and target release."
+          "note": "Measure each rehearsal step and identify which sequence determines the downtime."
         },
         {
           "title": "SAP S/4HANA migration process",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html",
-          "note": "Use only preparation and parallelization steps supported by the selected migration tool and target release."
+          "note": "Verify which steps the chosen migration tool permits before cutover or in parallel."
         }
       ]
     },
@@ -436,12 +436,12 @@
         {
           "title": "SAP workload availability goals on AWS",
           "url": "https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-1.html",
-          "note": "The sources illustrate recovery design for SAP workloads on AWS. Verify the actual service commitments on your platform."
+          "note": "Compare availability and recovery objectives. The source illustrates SAP workloads on AWS."
         },
         {
           "title": "SAP recovery design on AWS",
           "url": "https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-4.html",
-          "note": "The sources illustrate recovery design for SAP workloads on AWS. Verify the actual service commitments on your platform."
+          "note": "Review the AWS recovery design, then verify the commitments of your actual platform."
         }
       ]
     }

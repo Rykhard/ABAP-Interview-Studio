@@ -72,6 +72,13 @@ class StudyCopyTests(unittest.TestCase):
         for ident, path, anchor in links:
             self.assertEqual(headings.get((path, anchor)), ident, (ident, path))
 
+    def test_multiple_sources_on_one_card_have_distinct_guidance(self):
+        for lang, questions in self.questions.items():
+            for item in questions:
+                notes = [normalize(ref['note']) for ref in item.get('references', [])]
+                self.assertNotIn('', notes, (lang, item['id']))
+                self.assertEqual(len(notes), len(set(notes)), (lang, item['id']))
+
 
 if __name__ == '__main__':
     unittest.main()

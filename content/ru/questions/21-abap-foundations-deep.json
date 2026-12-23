@@ -90,7 +90,7 @@
         {
           "title": "SAP: передача по значению",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value",
-          "note": "Формальные параметры являются локальными копиями; направление параметра определяет передачу данных."
+          "note": "Когда ABAP возвращает значение параметра CHANGING VALUE? Проверьте случай выхода из метода по исключению."
         }
       ]
     },
@@ -115,7 +115,7 @@
         {
           "title": "SAP: разделение памяти динамическими объектами данных",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sharing-between-dynamic-data-objects?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "Различает копирование ссылок и внутреннее разделение памяти строками и таблицами."
+          "note": "Сравните копирование ссылки на объект и совместное использование памяти при копировании строк и таблиц."
         }
       ]
     },
@@ -145,7 +145,7 @@
         {
           "title": "SAP: CLEAR",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "CLEAR освобождает строки, сохраняя начальное выделение памяти; FREE освобождает и его."
+          "note": "Уточните, какую память сохраняет CLEAR для таблицы без заголовочной строки."
         }
       ]
     },
@@ -170,7 +170,7 @@
         {
           "title": "SAP: ASSIGN, ELSE UNASSIGN",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign",
-          "note": "Ошибочное назначение может сохранить прежнюю ссылку, если её явно не сбросить."
+          "note": "Сравните состояние полевого символа после неудачного динамического ASSIGN с ELSE UNASSIGN и без него."
         }
       ]
     },
@@ -220,7 +220,7 @@
         {
           "title": "SAP: примеры EXACT",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact",
-          "note": "Официальные запускаемые примеры присваиваний и расчётов без потерь."
+          "note": "Сравните примеры EXACT для присваивания и вычисления. При каких преобразованиях теряется точность?"
         }
       ]
     },
@@ -300,7 +300,7 @@
         {
           "title": "SAP: LOOP AT itab, GROUP BY",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-group-by?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "Группировка и обход групп — отдельные фазы; предварительная сортировка не требуется."
+          "note": "Сравните этапы группировки и обхода групп. Почему можно обойтись без предварительной сортировки?"
         }
       ]
     },
@@ -325,7 +325,7 @@
         {
           "title": "SAP: основная форма FILTER",
           "url": "https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenconstructor_expr_filter_basic.htm",
-          "note": "Определяет требования к сортированным и хешированным ключам и поддерживаемые формы условий."
+          "note": "Сравните требования к полям в WHERE для сортированного и хешированного ключей в основной форме FILTER."
         }
       ]
     },
@@ -350,7 +350,7 @@
         {
           "title": "SAP: REDUCE таблиц со структурированным результатом",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/itab-table-reductions-structured-result",
-          "note": "Показывает явную инициализацию и последовательное обновление накопителя."
+          "note": "Проследите работу INIT и NEXT в примере REDUCE. Какое значение у накопителя до первой строки?"
         }
       ]
     },
@@ -375,7 +375,7 @@
         {
           "title": "SAP: защита от SQL-инъекций",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html",
-          "note": "Предпочитайте статический SQL; проверяйте и экранируйте динамический ввод поддерживаемыми средствами."
+          "note": "Сравните передачу значения фильтра в статическом SQL с проверкой динамического имени столбца для ORDER BY."
         }
       ]
     },
@@ -430,7 +430,7 @@
         {
           "title": "SAP: UP TO и OFFSET",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-up-to-offset?locale=en-US&state=PRODUCTION&version=classic_2025",
-          "note": "В ABAP SQL нулевое значение n в UP TO n ROWS имеет особый смысл."
+          "note": "Сравните переменную со значением ноль и литерал 0 в UP TO n ROWS при строгой проверке синтаксиса."
         },
         {
           "title": "SAP: IS SUPPLIED",
@@ -490,7 +490,7 @@
         {
           "title": "SAP: сравнение с таблицами диапазонов",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html",
-          "note": "Определяет правила включения, исключения и поведение пустой таблицы диапазонов."
+          "note": "Сравните результат IN для пустой таблицы диапазонов и таблицы, где есть только исключающие условия."
         }
       ]
     }

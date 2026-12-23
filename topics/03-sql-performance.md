@@ -21,8 +21,8 @@ In every case I check authorizations, client handling and release restrictions. 
 **Read and verify this answer:**
 
 - [SAP: ABAP Database Connectivity](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/abenadbc_intf.html) - ADBC is one way of using Native SQL in Standard ABAP.
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
-- [SAP AMDP use and selection guidance](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Follow a SELECT from the source and field list to the ABAP target after INTO.
+- [SAP example of an AMDP procedure](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations) - Compare the ABAP method parameters with the SQLScript body of test_amdp_proc.
 - [SAP: client handling guidelines](https://help.sap.com/doc/abapdocu_816_index_htm/8.16/en-US/ABENCLIENT_HANDLING_GUIDL.html) - Native SQL requires explicit client handling; database access and business authorization are separate concerns.
 
 ## SQL-02 What is the empty-table trap in FOR ALL ENTRIES?
@@ -39,7 +39,7 @@ Two orders can have the same customer and amount. If I select only those fields,
 
 **Read and verify this answer:**
 
-- [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm) - What happens to WHERE with an empty driver table? Which duplicate rows disappear?
 
 ## SQL-03 When would you use a join instead of FOR ALL ENTRIES?
 
@@ -55,8 +55,8 @@ FOR ALL ENTRIES removes identical result rows and ignores WHERE for an empty dri
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
-- [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Count result rows when a single row on the left matches several rows on the right.
+- [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm) - Check how FOR ALL ENTRIES treats identical rows after the SELECT list has been applied.
 
 ## SQL-04 How can a LEFT OUTER JOIN accidentally behave like an inner join?
 
@@ -72,7 +72,7 @@ If I filter for English in WHERE, both orders disappear. A useful test includes 
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Follow a left row with no match. Would a test on the right table in WHERE keep that row?
 
 <details>
 <summary>Visual: SQL join multiplication</summary>
@@ -101,7 +101,7 @@ COALESCE can supply a default amount for a missing payment. If the report still 
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Find the null indicator example. How can you tell a missing right-side value from a stored zero?
 
 ## SQL-06 How do GROUP BY, WHERE, and HAVING work together?
 
@@ -117,7 +117,7 @@ I test a sale of 100 linked to three partners. If a join repeats the sale three 
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Compare the rows selected by WHERE with the groups that pass HAVING after aggregation.
 
 <details>
 <summary>Visual: SQL join multiplication</summary>
@@ -146,7 +146,7 @@ I test zero, one and several matches before declaring cardinality. A false to-on
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check which fields in ON make a match unique. What happens to SUM if a second row matches?
 
 <details>
 <summary>Visual: SQL join multiplication</summary>
@@ -188,7 +188,7 @@ I also test an order with no events. Without explicit ordering, an index or plan
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Compare SELECT SINGLE with an ordered query using UP TO 1 ROWS. What breaks a tie between equal timestamps?
 
 ## SQL-09 What do you optimize first in a slow data selection?
 
@@ -204,8 +204,8 @@ If the trace shows most time in ABAP, a lock wait or a remote call, a database i
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
-- [SAP HANA secondary indexes](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Identify which fields and filters the query needs before measuring the cost of transferring extra data.
+- [SAP HANA secondary indexes](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html) - Compare single-column and multicolumn indexes against the fields used by the slow query.
 
 <details>
 <summary>Visual: Performance diagnosis</summary>
@@ -236,11 +236,11 @@ In ABAP Cloud I check available ADT profilers and monitoring apps. In SAP BTP AB
 
 **Read and verify this answer:**
 
-- [SAP analyzing SQL statements in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements) - Cloud-tool reference for SQL investigation; classic ST05/SAT access depends on the target landscape.
-- [SAP BTP ABAP environment: tracing SQL activities](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/tracing-sql-activities-for-administrators) - Cloud tool entry points and administrator role requirements.
-- [SAP SQL Monitor](https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html) - Understand workload collection and monitoring overhead.
-- [SAP Memory Inspector concepts](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html) - Snapshots describe retained memory of the ABAP internal session.
-- [SAP analysis tools overview](https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0) - Classic tools apply only where available and authorized.
+- [SAP analyzing SQL statements in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements) - Check how the ADT trace shows the SQL sent to the database and its parameter values.
+- [SAP BTP ABAP environment: tracing SQL activities](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/tracing-sql-activities-for-administrators) - Check the administrator role and SQL trace filters in Capture Request Statistics.
+- [SAP SQL Monitor](https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html) - Check how SQL Monitor collects workload over time and what overhead monitoring adds.
+- [SAP Memory Inspector concepts](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html) - Check which objects in an internal session appear in a Memory Inspector snapshot.
+- [SAP analysis tools overview](https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0) - Compare SAT for ABAP, ST05 for SQL and ST12 for both. Check access to these classic tools.
 
 <details>
 <summary>Visual: Performance diagnosis</summary>
@@ -269,7 +269,7 @@ A report reading most of a column may gain little from the same index. The acces
 
 **Read and verify this answer:**
 
-- [SAP HANA secondary indexes](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP HANA secondary indexes](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html) - Check how a column-store index finds rows. Measure read time and upkeep costs separately.
 
 <details>
 <summary>Visual: Performance diagnosis</summary>
@@ -298,7 +298,7 @@ A constantly changing order status has different requirements. Another applicati
 
 **Read and verify this answer:**
 
-- [SAP table buffering and synchronization](https://help.sap.com/saphelp_gbt10/helpdata/EN/44/ed4afdc85b67d6e10000000a155369/content.htm?no_cache=true) - Explains application-server buffers, loading and synchronization. Check target-release buffering eligibility and statement behavior.
+- [SAP table buffering and synchronization](https://help.sap.com/saphelp_gbt10/helpdata/EN/44/ed4afdc85b67d6e10000000a155369/content.htm?no_cache=true) - Trace buffer synchronization across servers. Can your SELECT use the table buffer?
 
 <details>
 <summary>Visual: Performance diagnosis</summary>
@@ -329,7 +329,7 @@ A stored total is a deliberate duplicate of a calculation. I define which update
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Which totals can a join and an aggregate calculate on demand without storing a copy?
 
 ## SQL-14 When is AMDP justified, and what risks must you address?
 
@@ -347,8 +347,8 @@ ABAP for Cloud Development requires read-only, client-safe AMDP methods and perm
 
 **Read and verify this answer:**
 
-- [SAP AMDP use and selection guidance](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations) - Check what the query returns and measure it in the target system before choosing a performance change.
-- [SAP: AMDP language versions and restrictions](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/12_AMDP.md) - Distinguish Standard ABAP from ABAP for Cloud Development.
+- [SAP example of an AMDP procedure](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations) - Check the AMDP criteria below the example. Do you need a database feature or fewer large transfers?
+- [SAP: AMDP language versions and restrictions](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/12_AMDP.md) - Compare the AMDP restrictions in Standard ABAP and ABAP for Cloud Development, especially client handling.
 
 ## SQL-15 AMDP procedure or CDS table function: what is the difference, and when would you use each?
 
@@ -387,8 +387,8 @@ WHERE filters before the calculation. To filter the calculated ranks, use a supp
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL: window expressions and worked examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md#window-expressions) - ABAP SQL syntax; check the supported functions and additions in your target release.
-- [SAP ABAP Keyword Documentation: window functions](https://help.sap.com/docs/abap-cloud/abap-keyword/window-function) - Use the ABAP SQL documentation, not a HANA SQLScript syntax assumption.
+- [SAP ABAP SQL: window expressions and worked examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md#window-expressions) - How do PARTITION BY and ORDER BY inside OVER change a running total?
+- [SAP ABAP Keyword Documentation: window functions](https://help.sap.com/docs/abap-cloud/abap-keyword/window-function) - Look up the function and window frame supported by your ABAP SQL version. SQLScript syntax can differ.
 
 ## SQL-17 A large report still runs out of memory with PACKAGE SIZE. What do you check?
 
@@ -407,7 +407,7 @@ A COMMIT during a SELECT loop can close its cursor. If each chunk needs a commit
 **Read and verify this answer:**
 
 - [SAP ABAP SQL: SELECT INTO and PACKAGE SIZE](https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending) - Read the PACKAGE SIZE restrictions, including FOR ALL ENTRIES and INTO versus APPENDING.
-- [SAP Memory Inspector: compare memory snapshots](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/49255f4629ac16b7e10000000a42189d.html?version=latest) - Inspect retained ABAP memory in comparable program phases; tool availability depends on the environment.
+- [SAP Memory Inspector: compare memory snapshots](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/49255f4629ac16b7e10000000a42189d.html?version=latest) - If available, use Memory Inspector to compare snapshots after each package. What keeps growing?
 - [SAP ABAP COMMIT WORK and open cursors](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000) - COMMIT WORK closes database cursors; a later fetch from that cursor can fail.
 
 ## Official references
@@ -415,5 +415,5 @@ A COMMIT during a SELECT loop can close its cursor. If each chunk needs a commit
 - [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md)
 - [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm)
 - [SAP HANA secondary indexes](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html)
-- [SAP AMDP use and selection guidance](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations)
+- [SAP example of an AMDP procedure](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations)
 - [SAP analyzing SQL statements in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements)

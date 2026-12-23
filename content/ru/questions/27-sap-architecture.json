@@ -106,12 +106,12 @@
         {
           "title": "Требования, риски и выбор решения",
           "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management",
-          "note": "Числа в примере условные. Согласуйте фактические цели с владельцем процесса."
+          "note": "Для каждого приоритета определите измеримое требование, ответственного и способ проверки."
         },
         {
           "title": "Статистика сценариев SAP Cloud ALM",
           "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/statistics",
-          "note": "Числа в примере условные. Согласуйте фактические цели с владельцем процесса."
+          "note": "Выясните, что именно измеряет статистика сценария и можно ли по ней оценить достижение цели."
         }
       ]
     },
@@ -136,12 +136,12 @@
         {
           "title": "Расширяемость ABAP Cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility?locale=en-US",
-          "note": "Проверьте точку расширения, редакцию продукта и фактические пути вызова. В примере правило обязательно до проведения."
+          "note": "Проверьте, доступна ли точка расширения до фиксации для всех способов записи в целевой редакции."
         },
         {
           "title": "Расширения SAP на отдельной платформе",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/12354e1b9ec04cfd97b99e1402a741f6.html",
-          "note": "Проверьте точку расширения, редакцию продукта и фактические пути вызова. В примере правило обязательно до проведения."
+          "note": "Определите, что можно вынести за пределы транзакции ERP и где отказ должен остановить запись."
         }
       ]
     },
@@ -166,12 +166,12 @@
         {
           "title": "Как фиксировать архитектурные решения",
           "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
-          "note": "ADR фиксирует контекст решения. Сравниваемые варианты и стоимость определяются проектом."
+          "note": "Посмотрите, как в записи архитектурного решения описаны условия, выбор и последствия."
         },
         {
           "title": "Требования, риски и выбор решения",
           "url": "https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management",
-          "note": "ADR фиксирует контекст решения. Сравниваемые варианты и стоимость определяются проектом."
+          "note": "Свяжите выбор с рисками проекта и согласуйте условие пересмотра решения."
         }
       ]
     },
@@ -196,12 +196,12 @@
         {
           "title": "Управление основными данными SAP",
           "url": "https://learning.sap.com/courses/sap-master-data-governance-on-sap-s-4hana/introducing-sap-master-data-governance",
-          "note": "Сверьте владельцев данных и правила передачи между системами проекта."
+          "note": "Определите, где и по каким правилам утверждают изменения основных данных."
         },
         {
           "title": "Методика выбора интеграции SAP ISA-M",
           "url": "https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270",
-          "note": "Сверьте владельцев данных и правила передачи между системами проекта."
+          "note": "Подберите способ синхронизации, который учитывает владельца каждого поля."
         }
       ]
     },
@@ -226,12 +226,12 @@
         {
           "title": "Методика выбора интеграции SAP ISA-M",
           "url": "https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270",
-          "note": "Уточните поддержку извлечения CDS для продукта, версии, сущности и конкретного потребителя."
+          "note": "При выборе способа интеграции разделите интерактивные вызовы и массовую передачу данных."
         },
         {
           "title": "Извлечение данных CDS и передача изменений",
           "url": "https://help.sap.com/docs/SAP_NETWEAVER_750/ccc9cdbdc6cd4eceaf1e5485b1bf8f4b/af11a5cb6d2e4d4f90d344f58fa0fb1d.html",
-          "note": "Уточните поддержку извлечения CDS для продукта, версии, сущности и конкретного потребителя."
+          "note": "Уточните, как конкретная сущность CDS передаёт изменения и удаления в нужной версии и для выбранного получателя."
         }
       ]
     },
@@ -256,12 +256,12 @@
         {
           "title": "Событийная архитектура SAP",
           "url": "https://architecture.learning.sap.com/docs/ref-arch/ee6233",
-          "note": "Очереди событий SAP CAP показывают этот подход. Для RAP отдельно проверьте механизм бизнес-событий и правила транзакции своей версии."
+          "note": "Определите отправителя, получателя и того, кто отвечает за восстановление пропущенного события."
         },
         {
           "title": "Транзакционные очереди событий в SAP CAP",
           "url": "https://cap.cloud.sap/docs/guides/events/event-queues",
-          "note": "Очереди событий SAP CAP показывают этот подход. Для RAP отдельно проверьте механизм бизнес-событий и правила транзакции своей версии."
+          "note": "SAP CAP показывает пример транзакционной очереди событий. Для RAP отдельно проверьте правила событий и сохранения."
         }
       ]
     },
@@ -286,12 +286,12 @@
         {
           "title": "Передача идентичности пользователя в SAP",
           "url": "https://help.sap.com/docs/CP_CONNECTIVITY/cca91383641e40ffbe03bdc78f00f681/e2cbb48def4342048362039cc157b12e.html",
-          "note": "Передача пользователя зависит от подключения, настроек доверия и целевой системы. Проверяйте фактическую учётную запись у получателя."
+          "note": "Сверьте настройки доверия, тип соединения и пользователя, от имени которого выполняется операция в целевой системе."
         },
         {
           "title": "Сквозной мониторинг интеграции",
           "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring",
-          "note": "Передача пользователя зависит от подключения, настроек доверия и целевой системы. Проверяйте фактическую учётную запись у получателя."
+          "note": "Уточните, по каким идентификаторам поддержка проследит одно согласование в разных системах."
         }
       ]
     },
@@ -316,12 +316,12 @@
         {
           "title": "Тайм-ауты на SAP BTP",
           "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/timeout?locale=en-US",
-          "note": "Лимиты и правило налога заданы для примера. На проекте их определяет владелец процесса."
+          "note": "Сравните тайм-ауты всех вызовов с допустимым временем ответа всего процесса."
         },
         {
           "title": "Временное отключение сбойного сервиса на SAP BTP",
           "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/circuit-breaker?locale=en-US&state=PRODUCTION&version=Cloud",
-          "note": "Лимиты и правило налога заданы для примера. На проекте их определяет владелец процесса."
+          "note": "Посмотрите, когда приложение прекращает вызовы после сбоев и как проверяет восстановление."
         }
       ]
     },
@@ -346,12 +346,12 @@
         {
           "title": "Сквозной мониторинг интеграции",
           "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring",
-          "note": "Состав идентификаторов и возможности мониторинга зависят от подключённых продуктов."
+          "note": "Проследите одно бизнес-сообщение по идентификаторам, доступным в каждой системе."
         },
         {
           "title": "Статистика сценариев SAP Cloud ALM",
           "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/statistics",
-          "note": "Состав идентификаторов и возможности мониторинга зависят от подключённых продуктов."
+          "note": "Определите, какие показатели отражают задержки и для каких сбоев нужна отдельная сверка."
         }
       ]
     },
@@ -376,12 +376,12 @@
         {
           "title": "Варианты перехода на SAP S/4HANA",
           "url": "https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/explaining-data-migration",
-          "note": "Проверьте инструменты миграции, ограничения редакции и поддерживаемые исходные версии."
+          "note": "Сопоставьте способы перехода с изменениями процессов и объёмом нужных исторических данных."
         },
         {
           "title": "Переход на SAP S/4HANA",
           "url": "https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/introducing-an-overview-of-an-sap-s-4hana-conversion_af68bb97-472f-4b8d-aea6-26e8e3c9bd5b",
-          "note": "Проверьте инструменты миграции, ограничения редакции и поддерживаемые исходные версии."
+          "note": "Убедитесь, что исходная версия и целевая редакция допускают выбранный способ конверсии."
         }
       ]
     },
@@ -406,12 +406,12 @@
         {
           "title": "Подготовка и репетиции миграции SAP",
           "url": "https://learning.sap.com/courses/unlocking-change-with-sap-business-transformation-center/examining-the-necessary-prerequisites-and-preparation",
-          "note": "Переносите и распараллеливайте только шаги, которые это допускают в выбранном инструменте и версии."
+          "note": "Измерьте длительность шагов репетиции и найдите цепочку, от которой зависит время простоя."
         },
         {
           "title": "Процесс миграции в SAP S/4HANA",
           "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html",
-          "note": "Переносите и распараллеливайте только шаги, которые это допускают в выбранном инструменте и версии."
+          "note": "Проверьте, какие операции выбранное средство миграции разрешает выполнить заранее или параллельно."
         }
       ]
     },
@@ -436,12 +436,12 @@
         {
           "title": "Цели доступности SAP на AWS",
           "url": "https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-1.html",
-          "note": "Источники описывают восстановление SAP на AWS. Уточните фактические гарантии сервисов на своей платформе."
+          "note": "Сопоставьте цели доступности и восстановления. В источнике рассматривают системы SAP на AWS."
         },
         {
           "title": "Проверка восстановления SAP на AWS",
           "url": "https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-4.html",
-          "note": "Источники описывают восстановление SAP на AWS. Уточните фактические гарантии сервисов на своей платформе."
+          "note": "Изучите пример восстановления на AWS и сверьте гарантии платформы вашего проекта."
         }
       ]
     }

@@ -52,7 +52,7 @@
         {
           "title": "SAP RFC variants and their quality-of-service scope",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Distinguish a local call from an RFC call to a remote-enabled function module."
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "title": "SAP RFC variants and their quality-of-service scope",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Compare when the caller resumes, how delivery is tracked and which variants preserve order."
         },
         {
           "title": "SAP: CALL FUNCTION IN BACKGROUND TASK",
@@ -92,7 +92,7 @@
         {
           "title": "SAP BAPI transaction model and documented exceptions",
           "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Find the transaction contract of the specific BAPI. RFC enablement alone says nothing about commit ownership."
         }
       ]
     },
@@ -107,7 +107,7 @@
         {
           "title": "SAP BAPI transaction model and documented exceptions",
           "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Check the documented commit and rollback calls and any BAPI that handles its own commit."
         }
       ]
     },
@@ -122,12 +122,12 @@
         {
           "title": "SAP RFC variants and their quality-of-service scope",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Identify the unit of work and delivery guarantees of the selected RFC variant."
         },
         {
           "title": "SAP BAPI transaction model and documented exceptions",
           "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "For a remote BAPI, establish which session owns the updates and how the transaction ends."
         }
       ]
     },
@@ -147,7 +147,7 @@
         {
           "title": "SAP parallel processing, callbacks, and resource groups",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Follow task startup, callback execution and result retrieval in the parallel processing example."
         }
       ]
     },
@@ -162,7 +162,7 @@
         {
           "title": "SAP parallel processing, callbacks, and resource groups",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Review the resource group, worker availability and handling of RESOURCE_FAILURE."
         }
       ]
     },
@@ -182,7 +182,7 @@
         {
           "title": "SAP WAIT UNTIL and database commit implications",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Check when WAIT switches work processes and ends the current database transaction."
         }
       ]
     },
@@ -197,17 +197,17 @@
         {
           "title": "SAP parallel processing, callbacks, and resource groups",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Check how a failed worker reports its status to the coordinating program."
         },
         {
           "title": "SAP classic background scheduling and monitoring",
           "url": "https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Use the job log to identify which run stopped before resuming unfinished packages."
         },
         {
           "title": "SAP: lock ownership",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM/d0739d980ecf42ae9f3b4c19e21a4b6e/47d8bbf7d68c3c86e10000000a42189c.html",
-          "note": "Lock ownership is documented by SAP; the custom queue claim example is an application design, not a built-in exactly-once guarantee."
+          "note": "Check which owner holds the lock. The custom queue example also needs its own duplicate protection."
         }
       ]
     },
@@ -222,7 +222,7 @@
         {
           "title": "SAP classic background scheduling and monitoring",
           "url": "https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Trace the job definition, start condition, actual run and diagnostic log."
         }
       ]
     },
@@ -242,7 +242,7 @@
         {
           "title": "SAP application job implementation, catalog entries, and templates",
           "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Compare the executable class, the job catalog entry and the template used for scheduling."
         }
       ]
     },
@@ -257,12 +257,12 @@
         {
           "title": "SAP RFC variants and their quality-of-service scope",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Match the RFC variant to the required ordering, delivery and recovery behavior."
         },
         {
           "title": "SAP classic background scheduling and monitoring",
           "url": "https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm",
-          "note": "These are classic ABAP runtime rules unless the source specifically describes a cloud application job."
+          "note": "Check the scheduled user, start condition and how support will investigate a failed run."
         }
       ]
     }

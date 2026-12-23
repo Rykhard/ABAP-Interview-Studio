@@ -29,7 +29,7 @@ Display pending, accepted and failed states. Use a stable request ID for retries
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Compare on-stack and side-by-side options separately for the save check and the supplier portal.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -97,7 +97,7 @@ Map each dependency to a target capability. Test the most important integration 
 
 **Read and verify this answer:**
 
-- [SAP ABAP Cloud development model](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP ABAP Cloud development model](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model) - Identify the language and API rules that define ABAP Cloud. Then distinguish those rules from the choice of runtime.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -139,8 +139,8 @@ Document call direction, allowed component relations and import order. A relatio
 
 **Read and verify this answer:**
 
-- [SAP software component dependencies and API snapshots](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
-- [SAP software component organization and lifecycle boundaries](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-components) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP software component dependencies and API snapshots](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies) - Find which snapshot represents the last delivered API and use it to assess compatibility of pricing changes.
+- [SAP software component organization and lifecycle boundaries](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-components) - Review how packages form a software component and when components can have independent release cycles.
 
 ## CLOUD-18 What would you require before approving a senior team's ABAP Cloud architecture for production?
 
@@ -169,7 +169,7 @@ Identify who watches for failures, who can retry safely and how to reconcile dat
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the extension guide to review placement and integration choices. Confirm readiness with tests on the actual target.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -211,7 +211,7 @@ For a local API, check locks, permissions, numbering, buffering, update tasks an
 
 **Read and verify this answer:**
 
-- [SAP: Save options](https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/11e2c9d9a2c8420f88d1cf2d6c015c2b.html?version=202310.002) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects) - Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -266,8 +266,8 @@ For a technical failure, follow the runtime recovery contract. If a BAPI require
 
 **Read and verify this answer:**
 
-- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
-- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Review the restrictions on late save. Which errors must the BO resolve before it reaches SAVE?
+- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Compare the BAPI test run with the actual posting. When can ADJUST_NUMBERS return FAILED in this example?
 
 <details>
 <summary>Visual: RAP save sequence and early failure path</summary>
@@ -335,7 +335,7 @@ Use permitted operations for both local objects and let RAP commit them together
 
 **Read and verify this answer:**
 
-- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Identify who controls commit and rollback for the local BOs. Consider separately what happens to an HTTP payment.
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -392,7 +392,7 @@ Number-range buffering and posting failures can affect gaps. A SELECT MAX plus o
 
 **Read and verify this answer:**
 
-- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) - Follow the create BAPI call in ADJUST_NUMBERS. At what point does the final document number become available?
 - [SAP ABAP keyword documentation on key conversion](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html) - Check the COMMIT ENTITIES scope required for CONVERT KEY OF.
 
 <details>
@@ -448,7 +448,7 @@ Test both EML and the service. In unmanaged RAP, protect active instances with t
 
 **Read and verify this answer:**
 
-- [SAP RAP operation prechecks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html) - Check that prechecks inspect proposed changes before they enter the buffer. Validations reject invalid final data at their supported point in processing.
+- [SAP RAP operation prechecks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html) - Check when an update precheck sees the proposed CompanyCode and how it can reject the change before buffering.
 
 <details>
 <summary>Visual: RAP hook responsibilities</summary>
@@ -516,7 +516,7 @@ Decide which fields and operations form the stable public interface. Check use a
 
 **Read and verify this answer:**
 
-- [SAP: Strict mode implementation requirements](https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements) - Read what this operation is allowed to do in this RAP phase, and check support on the target release.
+- [SAP: Strict mode implementation requirements](https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements) - Compare the strict(2) requirements for base and projection behavior definitions, including the prerequisites for C0 and C1.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -571,7 +571,7 @@ Test counts, value helps and alternative services. A hidden key or count can sti
 
 **Read and verify this answer:**
 
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -613,8 +613,8 @@ Test missing and initial values, mixed requests and a determination that derives
 
 **Read and verify this answer:**
 
-- [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
-- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) - Which state the authorization handler can access during a modification.
+- [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Compare the order before the change with the incoming values. Which checks can see organization B?
+- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) - Trace the instance authorization example. Which organization would READ ENTITIES return before the move from A to B?
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -669,7 +669,7 @@ Test a user with no access and repeat with navigation, aggregation and count-onl
 
 **Read and verify this answer:**
 
-- [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) - Handle requests for rows and requests for a count independently. Apply the same permissions and filters to both, and test a request that asks only for the count.
+- [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) - Find the count-only request path. Check for the same permissions and filters as in a data request before paging.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -724,7 +724,7 @@ If get_as_ranges cannot represent the expression, check the supported filter tre
 
 **Read and verify this answer:**
 
-- [SAP: Implementing Filtering in an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query) - Check which filter expressions can be translated correctly. An unsupported filter must not cause the provider to drop the requested filter or required access restrictions.
+- [SAP: Implementing Filtering in an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query) - Compare the filter tree and SQL string when get_as_ranges fails. Which preserves the original AND and OR groups?
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -779,7 +779,7 @@ Inspect which entity the service reads and which identity the binding passes on.
 
 **Read and verify this answer:**
 
-- [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control) - Compare the default CDS test environment with the example that enables access control and supplies user authorization data.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -834,7 +834,7 @@ A test double can provide a fixed spending limit while the actual business rule 
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Review which EML calls a RAP BO double intercepts. How can you isolate a dependency while running the real Submit action?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -889,8 +889,8 @@ Test draft locking separately. Let the exclusive lock expire, change only an act
 
 **Read and verify this answer:**
 
-- [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) - Compare the original ETag with the current state when updating an active entity.
+- [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html) - Check when resuming a draft requires a total ETag comparison. Keep this case separate from two clients updating an active record.
+- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) - Follow the ETag comparison on an OData update. What should happen when the second client sends the original version?
 
 <details>
 <summary>Visual: Two ETag boundaries</summary>
@@ -945,7 +945,7 @@ Record the resolved link locally. Handle duplicate callbacks and replies for an 
 
 **Read and verify this answer:**
 
-- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP business-object contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Compare the key or failure expected from CREATE with a timeout. How will you confirm the remote outcome independently?
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -1013,8 +1013,8 @@ ATC checks source against a configured set of rules. Add runtime tests for perfo
 
 **Read and verify this answer:**
 
-- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
-- [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Compare the EML and OData integration test rows. Which dependencies are isolated at each level, and which need a separate check?
+- [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new) - Find the feature you rely on in the release history. Does your target support the proposed test, such as checking an event payload?
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -1069,7 +1069,7 @@ Assess the caller and the wrapper separately. Record the scope of each claim, AP
 
 **Read and verify this answer:**
 
-- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the criteria for levels A through D. Which SAP dependencies does the RAP service reach through wrappers?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -1124,7 +1124,7 @@ In ADT, check API State for Extend (C0), Use System-Internally (C1) or Use as Re
 
 **Read and verify this answer:**
 
-- [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare the intended use of contracts C1 and C2. Who can consume a C1 API under each visibility setting?
 
 <details>
 <summary>Visual: Release contracts versus Clean Core levels</summary>
@@ -1166,7 +1166,7 @@ Rerun the relevant checks when the code, provider or release changes. Keep secur
 
 **Read and verify this answer:**
 
-- [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) - Check which ATC findings can block an add-on transport. Then match the requested exemption to the exact finding and local approval rules.
 
 <details>
 <summary>Visual: Exception governance and review lifecycle</summary>
@@ -1208,7 +1208,7 @@ Even with unchanged APIs, a join expecting one text row may now match two and do
 
 **Read and verify this answer:**
 
-- [SAP software component relations and consistency checks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/e9bd731abe1b424d8e6f25f47a2868a8.html) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP software component relations and consistency checks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/e9bd731abe1b424d8e6f25f47a2868a8.html) - Check which undeclared dependencies SCR_CONSISTENCY detects. Which runtime paths still need a separate upgrade test?
 
 ## GOV-18 An interview panel shows an A-D chart with ATC priorities. What would you clarify before treating it as a release gate?
 
@@ -1237,7 +1237,7 @@ A project may show fewer findings because its variant omitted a check. Compare e
 
 **Read and verify this answer:**
 
-- [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception.
+- [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Find ABAP_CLEAN_CORE_READINESS in the ADT release notes. Which systems can it analyze and which API check does it include?
 - [SAP Learning on the Clean Core level concept](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the priority mapping in the context of the Clean Core checks and their configured variant.
 
 <details>
@@ -1293,7 +1293,7 @@ I measure reads and updates together. Extra keys need memory and take time to ma
 
 **Read and verify this answer:**
 
-- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md) - Compare index access, a sorted key prefix and a complete hash key.
 
 <details>
 <summary>Visual: Internal table lookup</summary>
@@ -1322,7 +1322,7 @@ The transaction owner decides when to commit. A helper might finish successfully
 
 **Read and verify this answer:**
 
-- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Trace how one classic SAP dialog transaction can span several database LUWs.
 
 <details>
 <summary>Visual: SAP LUW and database LUW</summary>
@@ -1351,7 +1351,7 @@ Without AND WAIT, sy-subrc is 0 even if a later asynchronous update fails. With 
 
 **Read and verify this answer:**
 
-- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md) - Identify which changes from the calling code a helper's COMMIT WORK would finalize.
 - [SAP: COMMIT WORK and update result](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000) - Classic ABAP reference for AND WAIT and sy-subrc. It does not authorize COMMIT WORK inside RAP behavior implementations.
 
 <details>
@@ -1381,7 +1381,7 @@ A missing price and a network outage need distinct outcomes. I keep the interfac
 
 **Read and verify this answer:**
 
-- [SAP interfaces and implementation semantics](https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP interfaces and implementation semantics](https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm) - Check which components an interface can declare and how a class implements its methods.
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -1410,7 +1410,7 @@ A FINAL class can still implement interfaces and receive dependencies through it
 
 **Read and verify this answer:**
 
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the restrictions ABSTRACT and FINAL place on classes and on individual methods.
 
 ## OO-07 How do dependency injection and dependency inversion differ?
 
@@ -1424,7 +1424,7 @@ A FINAL class can still implement interfaces and receive dependencies through it
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - In the test-double example, identify the interface and the point where the caller supplies an implementation.
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -1453,7 +1453,7 @@ Two orders can have the same customer and amount. If I select only those fields,
 
 **Read and verify this answer:**
 
-- [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP FOR ALL ENTRIES selection semantics](https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm) - What happens to WHERE with an empty driver table? Which duplicate rows disappear?
 
 ## SQL-04 How can a LEFT OUTER JOIN accidentally behave like an inner join?
 
@@ -1469,7 +1469,7 @@ If I filter for English in WHERE, both orders disappear. A useful test includes 
 
 **Read and verify this answer:**
 
-- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Check what the query returns and measure it in the target system before choosing a performance change.
+- [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) - Follow a left row with no match. Would a test on the right table in WHERE keep that row?
 
 <details>
 <summary>Visual: SQL join multiplication</summary>
@@ -1500,11 +1500,11 @@ In ABAP Cloud I check available ADT profilers and monitoring apps. In SAP BTP AB
 
 **Read and verify this answer:**
 
-- [SAP analyzing SQL statements in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements) - Cloud-tool reference for SQL investigation; classic ST05/SAT access depends on the target landscape.
-- [SAP BTP ABAP environment: tracing SQL activities](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/tracing-sql-activities-for-administrators) - Cloud tool entry points and administrator role requirements.
-- [SAP SQL Monitor](https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html) - Understand workload collection and monitoring overhead.
-- [SAP Memory Inspector concepts](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html) - Snapshots describe retained memory of the ABAP internal session.
-- [SAP analysis tools overview](https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0) - Classic tools apply only where available and authorized.
+- [SAP analyzing SQL statements in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements) - Check how the ADT trace shows the SQL sent to the database and its parameter values.
+- [SAP BTP ABAP environment: tracing SQL activities](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/tracing-sql-activities-for-administrators) - Check the administrator role and SQL trace filters in Capture Request Statistics.
+- [SAP SQL Monitor](https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html) - Check how SQL Monitor collects workload over time and what overhead monitoring adds.
+- [SAP Memory Inspector concepts](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html) - Check which objects in an internal session appear in a Memory Inspector snapshot.
+- [SAP analysis tools overview](https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0) - Compare SAT for ABAP, ST05 for SQL and ST12 for both. Check access to these classic tools.
 
 <details>
 <summary>Visual: Performance diagnosis</summary>
@@ -1533,7 +1533,7 @@ Include the language in the match. If each status and language has at most one t
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - In the course sections on associations and path expressions, trace when a target field requires a join.
 
 <details>
 <summary>Visual: CDS links and ownership</summary>
@@ -1562,7 +1562,7 @@ Inspect the rules and inherited field mappings on the exposed entity. Repeat the
 
 **Read and verify this answer:**
 
-- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Trace which entity the access rule protects and how a projection inherits conditions explicitly.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -1591,7 +1591,7 @@ Now join each flight to its bookings. A flight can have several bookings, so dec
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Compare a table definition with a view entity. Then check whether your joins preserve one row per declared CDS key.
 
 <details>
 <summary>Visual: CDS links and ownership</summary>
@@ -1620,7 +1620,7 @@ Check the API for internal commits, update tasks and locking. Calling it in a se
 
 **Read and verify this answer:**
 
-- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options) - Check the RAP implementation type and what is allowed at this point in the transaction.
+- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options) - For each implementation option, identify who maintains the buffer and who writes the database rows.
 
 <details>
 <summary>Visual: RAP implementation ownership matrix</summary>
@@ -1649,8 +1649,8 @@ Inside a RAP action, make only the permitted changes and return the operation re
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Check the RAP implementation type and what is allowed at this point in the transaction.
-- [SAP RAP BO contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Check the RAP implementation type and what is allowed at this point in the transaction.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Find where the external EML caller checks the response before requesting a save.
+- [SAP RAP BO contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the contract to distinguish the transaction owner’s responsibilities from those of a behavior implementation.
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -1692,7 +1692,7 @@ For a successful create, use MAPPED to find the new identity by %cid. Only use t
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Check the RAP implementation type and what is allowed at this point in the transaction.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -1734,7 +1734,7 @@ Keep the supplied %tky in handler responses. Rebuilding it from the document num
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Check the RAP implementation type and what is allowed at this point in the transaction.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Trace %cid through creation, then look at the extra draft information carried in %tky.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -1776,8 +1776,8 @@ Use a concurrency-safe number range. If numbers must have no gaps, check how the
 
 **Read and verify this answer:**
 
-- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations) - Check the RAP implementation type and what is allowed at this point in the transaction.
-- [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers) - Check the RAP implementation type and what is allowed at this point in the transaction.
+- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations) - Compare when the final key becomes available in early and late numbering and who assigns it.
+- [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers) - Follow the mapping from the preliminary identity to the final key in ADJUST_NUMBERS.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -1819,7 +1819,7 @@ A draft-enabled object also supports operations such as Edit, Resume and Discard
 
 **Read and verify this answer:**
 
-- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Check the RAP implementation type and what is allowed at this point in the transaction.
+- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Follow the draft through editing, activation and discard. Which changes survive a new request?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -1861,7 +1861,7 @@ Test a stale entity update separately from draft Resume. After the draft lock ex
 
 **Read and verify this answer:**
 
-- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -1961,7 +1961,7 @@ With MODIFY AUGMENTING ENTITIES, set %control only for added fields. Never flag 
 
 **Read and verify this answer:**
 
-- [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Trace how a projection adds data to a request before the base object processes it.
 - [SAP RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - Check the %control restrictions on augmenting an input field.
 
 <details>
@@ -1993,7 +1993,7 @@ Test an empty value, a valid create and a later change through both channels. In
 
 **Read and verify this answer:**
 
-- [SAP feature control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP feature control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) - Compare fixed BDEF restrictions with availability calculated for an operation globally or per instance.
 - [SAP on static and instance feature control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) - Compare external EML requests with Fiori input for readonly:update alone and with mandatory:create.
 
 <details>
@@ -2025,11 +2025,11 @@ During migration, compare metadata, date handling, operation calls, errors, pagi
 
 **Read and verify this answer:**
 
-- [OData V2: JSON format](https://www.odata.org/documentation/odata-version-2-0/json-format/) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [OASIS: OData V4 JSON format](https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [OASIS: OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [SAP: RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [SAPUI5: changes compared to the V2 model](https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
+- [OData V2: JSON format](https://www.odata.org/documentation/odata-version-2-0/json-format/) - Compare the V2 collection wrapper and date representation with a V4 response.
+- [OASIS: OData V4 JSON format](https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html) - Look at the value array, count annotation and next link in V4 JSON.
+- [OASIS: OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check how V4 defines operations, query options and batch requests.
+- [SAP: RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check which service binding types the SAP system offers for the intended consumer.
+- [SAPUI5: changes compared to the V2 model](https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74) - Compare the APIs of the SAPUI5 V2 and V4 models before porting application code.
 
 ## ODATA-04 How do paging and total count work in V2 and V4?
 
@@ -2046,7 +2046,7 @@ For offset paging, add a unique key to $orderby to resolve ties. Concurrent inse
 **Read and verify this answer:**
 
 - [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/) - Check how $inlinecount and $skip interact with filtering in V2.
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Compare $count=true with following a server-provided next link.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -2075,7 +2075,7 @@ Read the nested status codes and error messages. If a group fails, check whether
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check which changes in a multipart batch belong to one changeset.
 - [OASIS OData 4.01 JSON Format: Batch Requests](https://docs.oasis-open.org/odata/odata-json-format/v4.01/odata-json-format-v4.01.html) - Explains atomicityGroup in JSON batch. Check that the SAP service supports this protocol version and format.
 
 <details>
@@ -2105,7 +2105,7 @@ SAP treats A and B as Clean Core, C as conditional and D as outside Clean Core. 
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the four levels. Which dependencies are released, classic, internal or explicitly discouraged?
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -2134,7 +2134,7 @@ SAP Note 3565942 covers the relevant checks. Also consider Allowed SAP enhanceme
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Check the ATC priorities under Clean Core Usage of APIs. Which levels produce information, a warning or an error?
 - [SAP: Clean Core classification catalog and ATC checks](https://github.com/SAP/abap-atc-cr-cv-s4hc/blob/main/README.md) - The README links objectClassifications_SAP.json to the checks introduced by SAP Note 3565942.
 - [SAP TechEd exercise on Clean Core findings](https://github.com/SAP-samples/teched2025-DT260/blob/main/exercises/ex3/README.md) - Compare ATC findings for released, classic, internal and discouraged dependencies.
 
@@ -2165,7 +2165,7 @@ Track the owner, affected process and replacement condition. A suitable released
 
 **Read and verify this answer:**
 
-- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Check the API state of the wrapper separately from that of the SAP object it calls.
 
 <details>
 <summary>Visual: Clean Core wrapper dependency</summary>
@@ -2194,7 +2194,7 @@ Confirm the timing, data access, user roles and failure behavior. A remote porta
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Compare the Level A requirements for key-user tools, local developer extensions and separate applications on SAP BTP.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -2223,7 +2223,7 @@ For an allowed temporary dependency, record the alternatives, owner, tests and r
 
 **Read and verify this answer:**
 
-- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Look up the actual dependency classification and check what the target edition permits.
+- [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) - Where classic development is allowed, compare SAP-designated classic APIs with internal objects that lack a stability guarantee.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -2266,7 +2266,7 @@ Store credentials in an approved secret store. Plan rotation and revocation. Che
 **Read and verify this answer:**
 
 - [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html) - Check whether the service plan supports keys or requires another access mechanism.
-- [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) - Check where the app runs, which user it calls as and how it connects.
+- [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) - See how the application receives connection information from a bound service instance.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -2295,7 +2295,7 @@ For work that can wait, record the intent with the local change and dispatch it 
 
 **Read and verify this answer:**
 
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP BTP retry pattern](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry) - Check which failures permit a retry. The remote API defines its own commit and duplicate handling.
 - [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Identify transaction boundaries and implicit commit restrictions before integrating a remote call.
 
 <details>
@@ -2339,7 +2339,7 @@ In managed RAP, a supported design can raise a business event in save_modified d
 **Read and verify this answer:**
 
 - [SAP: RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event) - Check the RAP save phase in which the provider raises an event. Delivery to a subscriber is a separate step.
-- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) - Check which start conditions a procurement workflow can use. Verify the link to your RAP event separately.
 
 <details>
 <summary>Visual: RAP transaction and workflow boundary</summary>
@@ -2394,7 +2394,7 @@ I also check Business Partner integration prerequisites and compatibility mechan
 
 **Read and verify this answer:**
 
-- [SAP S/4HANA 2025 upgrade guide](https://help.sap.com/doc/760ce610a2af4174a329d2d8315378e2) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP S/4HANA 2025 upgrade guide](https://help.sap.com/doc/760ce610a2af4174a329d2d8315378e2) - See sections 3.3 and 3.4 on simplification items and custom code analysis for S/4HANA 2025.
 
 ## TEST-03 How would you test a RAP business object?
 
@@ -2411,7 +2411,7 @@ I clear the RAP buffer between tests and reset test data separately. ROLLBACK EN
 **Read and verify this answer:**
 
 - [SAP: RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-rap/common-response-parameters) - Compare the roles of FAILED, REPORTED and MAPPED for each operation.
-- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis.
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap) - Look up READ ENTITIES and the save sequence. Compare a buffered read with a read after save.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>
@@ -2440,7 +2440,7 @@ I compare results for restricted and administrative roles. I inspect the respons
 
 **Read and verify this answer:**
 
-- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Verify what the test or check proves, and which runtime behavior still needs separate evidence.
+- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Compare global and instance authorization in RAP. Which denials would you test for each?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -2476,14 +2476,15 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Reasoning and example:** A client sends GET /Orders(4711)?$select=Amount. GET is the HTTP method. The key syntax and $select come from OData. The returned amount can be encoded in JSON.
 
-REST includes a uniform interface, stateless requests and cache constraints. Stateless requests carry the context needed to process them. The service can still store orders in a database.
+REST calls for a uniform interface, stateless requests and defined caching rules. Each request carries the context it needs. SOAP instead specifies an XML message envelope. Both can use HTTP.
 
 **Avoid this mistake:** Seeing JSON over HTTP tells you the format and protocol. It does not establish that the API follows REST constraints.
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [REST constraints: Fielding dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Identify the HTTP request method, response status and representation metadata.
+- [REST constraints: Fielding dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) - Compare stateless requests, cache constraints and the uniform interface.
+- [W3C SOAP 1.2 messaging framework](https://www.w3.org/TR/soap12-part1/) - Compare the SOAP envelope, optional header and body with the transport binding.
 
 <details>
 <summary>Visual: HTTP request and response anatomy</summary>
@@ -2512,9 +2513,9 @@ DELETE can return success first and 404 later while leaving the target absent in
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [PATCH method: IETF RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [AWS Builders Library: timeouts, retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) - Use bounded retries and explicit timeouts; jitter does not make an unsafe operation idempotent.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Distinguish a safe method from an idempotent one before retrying a request.
+- [PATCH method: IETF RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html) - Check how a conditional PATCH can prevent applying a change to an outdated version.
+- [AWS Builders Library: timeouts, retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) - Review retry limits, deadlines and jitter. An operation still needs a safe retry contract.
 
 ## HTTP-07 What must you preserve when mapping JSON to ABAP?
 
@@ -2530,8 +2531,8 @@ Define date and time formats explicitly. JSON has no date primitive. Avoid relyi
 
 **Read and verify this answer:**
 
-- [JSON format: IETF RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [SAP JSON transformations](https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [JSON format: IETF RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) - Check how JSON distinguishes numbers, strings, null and object members.
+- [SAP JSON transformations](https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa) - Check the transformation mapping for ABAP field names, initial values and numbers.
 
 <details>
 <summary>Visual: JSON and XML: values and mapping</summary>
@@ -2573,8 +2574,8 @@ Distinguish a missing element, an empty element and an allowed xsi:nil value. Us
 
 **Read and verify this answer:**
 
-- [XML specification: W3C](https://www.w3.org/TR/xml/) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [XML specification: W3C](https://www.w3.org/TR/xml/) - Review the rules for well-formed documents, attributes and escaping reserved characters.
+- [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing) - Follow how the reader traverses opening tags, text values and closing tags.
 - [W3C Namespaces in XML](https://www.w3.org/TR/xml-names/) - Sections 2.1 and 6.2 explain namespace URIs, full element names and how default namespaces apply differently to elements and attributes.
 
 <details>
@@ -2604,7 +2605,7 @@ In classic tRFC, COMMIT WORK releases registrations for processing. ROLLBACK WOR
 
 **Read and verify this answer:**
 
-- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) - Compare when the caller resumes, how delivery is tracked and which variants preserve order.
 - [SAP: CALL FUNCTION IN BACKGROUND TASK](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/8f/53b67ad30be445b0ccc968d69bc6ff/content.htm) - Explains classic tRFC registration and what COMMIT WORK and ROLLBACK WORK do. Registering a call does not prove it ran remotely.
 - [SAP: CALL FUNCTION IN BACKGROUND UNIT](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcall_function_background_unit.htm) - Explains classic bgRFC units and its role as the successor technology. Check target availability; these rules do not permit commits inside RAP handlers.
 
@@ -2635,7 +2636,7 @@ With WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or do
 
 **Read and verify this answer:**
 
-- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - Check the documented commit and rollback calls and any BAPI that handles its own commit.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -2664,7 +2665,7 @@ A background job can launch aRFC workers in dialog work processes. A resource ch
 
 **Read and verify this answer:**
 
-- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) - Review the resource group, worker availability and handling of RESOURCE_FAILURE.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -2693,7 +2694,7 @@ If the job never started, inspect its release, start condition, scheduling user 
 
 **Read and verify this answer:**
 
-- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - These are classic ABAP runtime rules unless the source specifically describes a cloud application job.
+- [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm) - Trace the job definition, start condition, actual run and diagnostic log.
 
 <details>
 <summary>Visual: Parallel processing inside a job</summary>
@@ -2722,7 +2723,7 @@ Check that the sender populates the new segment, middleware preserves it and the
 
 **Read and verify this answer:**
 
-- [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Locate the message type, basic type and extension in the control record.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -2752,8 +2753,8 @@ Check the product version, installed content and usage rights. Limited runtime r
 **Read and verify this answer:**
 
 - [SAP Application Interface Framework](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/1eb1380f367449b1a8bb08cec1dd7bc9.html?version=202310.002) - Confirm interface engines, mappings and processing features for your release.
-- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
-- [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Identify which interface errors the monitor can show and who can act on them.
+- [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html) - Check whether the planned scenario falls within the permitted AIF runtime usage.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -2782,7 +2783,7 @@ Check supported operations, expected response time, ordering, retries and availa
 
 **Read and verify this answer:**
 
-- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Identify what AIF adds to the interface's own transport and processing logic.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -2824,7 +2825,7 @@ I test both exit paths before changing a signature. A copied reference still poi
 
 **Read and verify this answer:**
 
-- [SAP: Pass by value](https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value) - Formal parameters are local copies; parameter direction controls transfer.
+- [SAP: Pass by value](https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value) - When does ABAP copy a CHANGING VALUE parameter back? Check what happens if an exception leaves the method.
 
 <details>
 <summary>Visual: Parameter values after exceptional exit</summary>
@@ -2853,7 +2854,7 @@ My regression test performs a successful lookup followed by a failed one. I chec
 
 **Read and verify this answer:**
 
-- [SAP: ASSIGN, ELSE UNASSIGN](https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign) - Failed assignments may preserve an earlier alias unless explicitly unassigned.
+- [SAP: ASSIGN, ELSE UNASSIGN](https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign) - Check what a field symbol still points to after a failed dynamic ASSIGN with and without ELSE UNASSIGN.
 
 <details>
 <summary>Visual: Stale aliases and overwritten return codes</summary>
@@ -2882,7 +2883,7 @@ I report the affected field and row when conversion fails. If rounding is part o
 
 **Read and verify this answer:**
 
-- [SAP: EXACT examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact) - Official executable illustrations of lossless assignments and calculations.
+- [SAP: EXACT examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact) - Compare the EXACT examples for assignment and calculation. Which conversions would lose precision?
 
 <details>
 <summary>Visual: Conversion, rounding, and reduction counterexamples</summary>
@@ -2924,7 +2925,7 @@ I test unknown fields, invalid directions, ordinary names and restricted records
 
 **Read and verify this answer:**
 
-- [SAP: Prevent SQL injection](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html) - Prefer static SQL; validate and escape dynamic content using supported facilities.
+- [SAP: Prevent SQL injection](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html) - Compare passing a filter value in static SQL with validating a dynamic column name for ORDER BY.
 
 <details>
 <summary>Visual: Two input kinds and two safe handling paths</summary>
@@ -2966,7 +2967,7 @@ A range containing only exclusions allows all values except those excluded. I te
 
 **Read and verify this answer:**
 
-- [SAP: Comparison with selection tables](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html) - Defines inclusion/exclusion semantics and the initial selection-table case.
+- [SAP: Comparison with selection tables](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html) - Compare IN with an empty selection table and one containing only exclusion rows.
 
 <details>
 <summary>Visual: Duplicate insertion and empty authorization boundaries</summary>
@@ -3008,7 +3009,7 @@ I use ABAP Doc to explain whether the change is buffered or permanent. Tests cov
 
 **Read and verify this answer:**
 
-- [SAP Learning: Documenting ABAP code](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/documenting-abap-code_ad565c7e-6ac5-4a49-95e2-e4c33268dac6) - ABAP Doc documents methods, parameters, and exceptions; the scenario applies this to behavioral contracts.
+- [SAP Learning: Documenting ABAP code](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/documenting-abap-code_ad565c7e-6ac5-4a49-95e2-e4c33268dac6) - Review ABAP Doc for parameters and exceptions. How would you document a reservation on failure?
 
 <details>
 <summary>Visual: A concrete counterexample to substitutability</summary>
@@ -3050,7 +3051,7 @@ A top-level handler may catch CX_ROOT to log a failure and return safe feedback.
 
 **Read and verify this answer:**
 
-- [SAP Learning: Working with exception classes](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e) - Exception propagation and previous preserve a technical cause during translation.
+- [SAP Learning: Working with exception classes](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e) - Trace how PREVIOUS keeps the original exception available after the service raises a new one.
 
 <details>
 <summary>Visual: Exceptional exits and preserved causes</summary>
@@ -3092,8 +3093,8 @@ I test each rule at its threshold and run both through the same coordinator. The
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP ABAP pattern examples: Template Method](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
+- [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) - Find the interface that lets the caller swap algorithms. Which part would change with the country rule?
+- [SAP ABAP pattern examples: Template Method](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method) - Trace the sequence fixed by the base class. Which steps can a subclass specialize?
 
 <details>
 <summary>Visual: Strategy versus Template Method in approval rules</summary>
@@ -3135,8 +3136,8 @@ A warning may require action. A timeout after post leaves the outcome uncertain,
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Adapter](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP ABAP pattern examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
+- [SAP ABAP pattern examples: Adapter](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter) - Trace the adapter call to the existing API. Where would you translate parameters and errors?
+- [SAP ABAP pattern examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) - Check how a facade coordinates several calls. Verify the posting API's commit rules separately.
 
 <details>
 <summary>Visual: Adapter, Facade and Decorator with observable outcomes</summary>
@@ -3179,8 +3180,8 @@ I also check unsaved creates and deletes, rollback and successful save. A report
 **Read and verify this answer:**
 
 - [SAP: Consuming RAP business objects with EML](https://help.sap.com/docs/abap-cloud/abap-keywords/abap-eml-consuming-rap-bos) - Compare the current transaction state with rows read directly from the database.
-- [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Defines transaction rules; Repository is a scenario abstraction, not a claim that SAP requires this pattern.
+- [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) - Find the query behind the data access object. What state does it return before save?
+- [SAP RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) - Who may persist changes under the RAP rules? A repository is optional here.
 
 <details>
 <summary>Visual: Repository read semantics and proportional abstraction</summary>
@@ -3222,8 +3223,8 @@ I give each test a controlled provider and check that switching company or polic
 
 **Read and verify this answer:**
 
-- [SAP ABAP pattern examples: Singleton](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton) - Primary SAP demonstration of the mechanism; the interview scenario and trade-off analysis here are original. Examples require target-release review and are not production templates.
-- [SAP Clean ABAP: state lifetime](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#dont-mix-stateful-and-stateless-in-the-same-class) - Supports the stated design or testability principle; concrete scenario decisions are contextual recommendations.
+- [SAP ABAP pattern examples: Singleton](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton) - Locate the shared reference. What approver data could a later test inherit from the same instance?
+- [SAP Clean ABAP: state lifetime](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#dont-mix-stateful-and-stateless-in-the-same-class) - Compare stored state with explicit inputs. Where should the current approver come from?
 
 <details>
 <summary>Visual: Observer delivery and hidden singleton state</summary>
@@ -3266,8 +3267,8 @@ I test overlapping keys and allowed and denied purchasing roles through the actu
 **Read and verify this answer:**
 
 - [SAP: Client handling in AMDP](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABENAMDP_CLIENT_HDL_DEF.html) - Check the client-safety requirements for the actual method and its dependencies.
-- [SAP CDS table functions: SQLScript, read-only and client safety](https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html) - This source was reviewed for 2025 FPS01. Verify the same feature and rules in your actual target release.
-- [SAP ABAP data models and access-control concepts](https://help.sap.com/docs/abap-cloud/abap-data-models/learn) - Explains CDS models and authorization separately. The example tests across clients and user permissions are original study guidance.
+- [SAP CDS table functions: SQLScript, read-only and client safety](https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html) - In the 2025 FPS01 example, check OPTIONS READ-ONLY, the USING list and the client-safety requirement.
+- [SAP ABAP data models and access-control concepts](https://help.sap.com/docs/abap-cloud/abap-data-models/learn) - Look up where CDS access control applies. Test separately which rows the SQLScript calculation can read.
 
 <details>
 <summary>Visual: HANA pushdown: result grain and table-function review</summary>
@@ -3310,7 +3311,7 @@ I verify syntax, activation, ATC, ABAP Unit and integration results for that rev
 **Read and verify this answer:**
 
 - [SAP: working with abapGit](https://help.sap.com/docs/btp/sap-business-technology-platform/working-with-abapgit?ai=true) - Explains source transfer, supported object types and activation after import. Transferring source alone does not prove deployment.
-- [SAP BTP ABAP environment: delivery via add-on or gCTS](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/delivery-via-add-on-or-gcts?locale=en-US) - Explains these BTP ABAP environment delivery options and checks. Other ABAP Cloud products may use different routes.
+- [SAP BTP ABAP environment: delivery via add-on or gCTS](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/delivery-via-add-on-or-gcts?locale=en-US) - Compare add-on and gCTS delivery in SAP BTP ABAP environment. Other cloud products can differ.
 
 <details>
 <summary>Visual: Source transfer, delivery and verified runtime evidence</summary>

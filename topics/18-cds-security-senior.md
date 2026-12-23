@@ -31,7 +31,7 @@ Test counts, value helps and alternative services. A hidden key or count can sti
 
 **Read and verify this answer:**
 
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -73,8 +73,8 @@ Test missing and initial values, mixed requests and a determination that derives
 
 **Read and verify this answer:**
 
-- [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
-- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) - Which state the authorization handler can access during a modification.
+- [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Compare the order before the change with the incoming values. Which checks can see organization B?
+- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) - Trace the instance authorization example. Which organization would READ ENTITIES return before the move from A to B?
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -129,7 +129,7 @@ Test a user with no access and repeat with navigation, aggregation and count-onl
 
 **Read and verify this answer:**
 
-- [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) - Handle requests for rows and requests for a count independently. Apply the same permissions and filters to both, and test a request that asks only for the count.
+- [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) - Find the count-only request path. Check for the same permissions and filters as in a data request before paging.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -184,7 +184,7 @@ If get_as_ranges cannot represent the expression, check the supported filter tre
 
 **Read and verify this answer:**
 
-- [SAP: Implementing Filtering in an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query) - Check which filter expressions can be translated correctly. An unsupported filter must not cause the provider to drop the requested filter or required access restrictions.
+- [SAP: Implementing Filtering in an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query) - Compare the filter tree and SQL string when get_as_ranges fails. Which preserves the original AND and OR groups?
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -239,7 +239,7 @@ Test descending order, equal dates, inserts, deletes, empty pages and count chan
 
 **Read and verify this answer:**
 
-- [SAP: Interface IF_RAP_QUERY_PAGING](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us) - Check offset, zero rows requested, and PAGE_SIZE_UNLIMITED separately. This interface does not by itself freeze the dataset across several requests.
+- [SAP: Interface IF_RAP_QUERY_PAGING](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us) - Compare a page size of zero with PAGE_SIZE_UNLIMITED. If someone inserts a row, which record now falls at the same offset?
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -294,7 +294,7 @@ Test missing translations and overlapping validity intervals. If several rows ar
 
 **Read and verify this answer:**
 
-- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - In the course section on associations, check how many text rows can match one order when the language is omitted.
 
 <details>
 <summary>Visual: SQL join multiplication</summary>
@@ -391,7 +391,7 @@ Test read, filter, sort and update through the intended binding. Verify recalcul
 
 **Read and verify this answer:**
 
-- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Compare a projection with its underlying CDS view. Where could you calculate the field before exposing it?
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -446,7 +446,7 @@ Agree how old a score may be and what to show during an outage. Compare request 
 
 **Read and verify this answer:**
 
-- [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements) - Explains supported ways to translate sorting by a virtual element before reading the data. Check support for the projection, protocol, released interface, and actual client on the target release.
+- [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements) - See how map_element redirects sorting to CDS fields before retrieval. Verify support for the interface, projection, protocol and client in your release.
 
 <details>
 <summary>Visual: Calculation placement and query semantics</summary>
@@ -488,7 +488,7 @@ Test reads by key, navigation, caching and updates with multiple children and di
 
 **Read and verify this answer:**
 
-- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Use the association examples to check whether joining a target can produce several rows for one declared key.
 
 <details>
 <summary>Visual: SQL join multiplication</summary>
@@ -541,7 +541,7 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Read and verify this answer:**
 
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Apply the lesson’s DCL rules to the value-help entity. What can a restricted user read when searching it directly?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -596,8 +596,8 @@ Check the release-specific contract for with privileged mode and its authorizati
 
 **Read and verify this answer:**
 
-- [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
-- [SAP ABAP keyword documentation on PRIVILEGED](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-eml-privileged) - Check the business object's privilege configuration.
+- [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Compare IN LOCAL MODE and PRIVILEGED. Which can a job use as an external consumer of the BO?
+- [SAP ABAP keyword documentation on PRIVILEGED](https://help.sap.com/docs/abap-cloud/abap-keyword/abap-eml-privileged) - Find the required BDEF setting. Does PRIVILEGED apply to one operation or to the whole EML request?
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -639,8 +639,8 @@ Test attempts to supply a protected value. Local mode keeps the current transact
 
 **Read and verify this answer:**
 
-- [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
-- [SAP RAP cross-BO associations](https://help.sap.com/docs/abap-cloud/abap-rap/cross-bo-transactional-enablement-and-orchestration) - Verify whether the target has a privileged context and check release support.
+- [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - Compare the checks IN LOCAL MODE bypasses for READ and UPDATE in the BO’s own behavior pool.
+- [SAP RAP cross-BO associations](https://help.sap.com/docs/abap-cloud/abap-rap/cross-bo-transactional-enablement-and-orchestration) - For a cross-BO association, check when IN LOCAL MODE on the source triggers privileged access to the target in your release.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -695,7 +695,7 @@ Inspect which entity the service reads and which identity the binding passes on.
 
 **Read and verify this answer:**
 
-- [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control) - Compare the default CDS test environment with the example that enables access control and supplies user authorization data.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -750,7 +750,7 @@ Verify the selected destination, downstream identity and actual document content
 
 **Read and verify this answer:**
 
-- [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Check which reads RAP protects through DCL. Where must your provider restrict access to data from a remote system?
 
 ## MODEL-16 A projection hides an operation, but another consumer can still call the base BO. Is hiding sufficient?
 
@@ -779,7 +779,7 @@ List consumers, operations and permitted identities. Check direct local and remo
 
 **Read and verify this answer:**
 
-- [SAP BO interfaces](https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP BO interfaces](https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface) - Compare the operations exposed by a BO interface with those still available on the base BO to other callers.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -860,7 +860,7 @@ Compare payloads, permissions and latency before and after the change. Include m
 
 **Read and verify this answer:**
 
-- [SAP BO interfaces](https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP BO interfaces](https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface) - Review the stability rules for released BO interfaces. Does the new field need to reach every existing consumer?
 
 ## MODEL-18 An analytical requirement is added to a transactional BO. Would you put every aggregate into its projection?
 
@@ -889,7 +889,7 @@ Reconcile totals with authorized source rows, including mixed currencies and lat
 
 **Read and verify this answer:**
 
-- [SAP analytical projection modeling](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP analytical projection modeling](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view) - Follow the analytical projection back to its cube. How does one aggregated result row differ from an editable order?
 
 <details>
 <summary>Visual: SQL join multiplication</summary>

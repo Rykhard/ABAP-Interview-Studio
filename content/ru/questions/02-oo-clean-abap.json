@@ -28,7 +28,7 @@
         {
           "title": "SAP: примеры объектно-ориентированного ABAP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Проследите вызов через ссылку на интерфейс. Какую реализацию выберет система и что останется закрытым для клиента?"
         }
       ]
     },
@@ -43,7 +43,7 @@
         {
           "title": "SAP: интерфейсы и правила их реализации",
           "url": "https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Уточните, какие компоненты можно объявить в интерфейсе и как класс реализует его методы."
         }
       ]
     },
@@ -58,7 +58,7 @@
         {
           "title": "SAP: примеры объектно-ориентированного ABAP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Сравните, какие ограничения ABSTRACT и FINAL задают для класса и для отдельного метода."
         }
       ]
     },
@@ -73,7 +73,7 @@
         {
           "title": "SAP: примеры объектно-ориентированного ABAP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "В каких случаях при приведении ссылки нужно проверить фактический тип объекта во время выполнения?"
         }
       ]
     },
@@ -88,7 +88,7 @@
         {
           "title": "SAP: примеры объектно-ориентированного ABAP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Сравните METHODS и CLASS-METHODS и уточните, когда вызывается каждый из двух конструкторов."
         }
       ]
     },
@@ -103,12 +103,12 @@
         {
           "title": "SAP: руководство по стилю Clean ABAP",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Разберите рекомендацию по композиции для случая, когда один объект передаёт работу другому."
         },
         {
           "title": "SAP: примеры объектно-ориентированного ABAP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Уточните, какие компоненты получает подкласс и какие методы он может переопределить."
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "title": "SAP: руководство по стилю Clean ABAP",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "В примере с тестовым двойником найдите интерфейс и место, где вызывающий код передаёт реализацию."
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "title": "SAP: руководство по стилю Clean ABAP",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Изучите рекомендации о методах с одной задачей и замене зависимостей. Какое изменение упростило бы этот код?"
         }
       ]
     },
@@ -153,12 +153,12 @@
         {
           "title": "SAP Learning: реализация Factory Methods",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa",
-          "note": "Изучите документированный механизм, затем выполните небольшой пример в своей системе разработки."
+          "note": "Проследите, как открытый фабричный метод создаёт объекты класса с объявлением CREATE PRIVATE."
         },
         {
           "title": "Примеры SAP: Factory Method и Abstract Factory",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method",
-          "note": "Изучите документированный механизм, затем выполните небольшой пример в своей системе разработки."
+          "note": "Кто выбирает класс в Factory Method? Когда нужно целое семейство совместимых объектов?"
         }
       ]
     },
@@ -173,12 +173,12 @@
         {
           "title": "Примеры SAP: Facade",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade",
-          "note": "Изучите документированный механизм, затем выполните небольшой пример в своей системе разработки."
+          "note": "Проследите один вызов фасада. Какие обращения к подсистеме клиенту больше не нужно выполнять самому?"
         },
         {
           "title": "SAP: RAP Facade над существующими BAPI",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/reference-scenario-material-classification",
-          "note": "Это более крупный пример RAP-интеграции. Интерфейс Facade не отменяет транзакционные требования исходного BAPI."
+          "note": "Уточните, какие вызовы BAPI скрывает фасад RAP. Требования BAPI к транзакции остаются в силе."
         }
       ]
     },
@@ -193,12 +193,12 @@
         {
           "title": "SAP: реализация буфера Singleton",
           "url": "https://help.sap.com/docs/CP/c0d02c4330c34b3abca88bdd57eaccfc/71c0abf0e9bc4e3c84f82183890bd792.html?locale=en-US",
-          "note": "Изучите доступ к экземпляру. Транзакционному буферу дополнительно нужен документированный цикл очистки."
+          "note": "Проследите, как код получает общий экземпляр буфера. Отдельно уточните, когда нужно очистить буфер транзакции."
         },
         {
           "title": "SAP Learning: управление созданием объектов",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa",
-          "note": "Изучите документированный механизм, затем выполните небольшой пример в своей системе разработки."
+          "note": "Сравните два вызова GET_INSTANCE для одного перевозчика. Здесь один объект на каждый ID или на весь класс?"
         }
       ]
     },
@@ -213,7 +213,7 @@
         {
           "title": "SAP: примеры объектно-ориентированного ABAP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "По SET HANDLER и RAISE EVENT определите, какие локальные обработчики сработают во время вызова."
         }
       ]
     },
@@ -228,7 +228,7 @@
         {
           "title": "SAP: руководство по стилю Clean ABAP",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Сверьте рекомендации по выделению метода с одной задачей. Примените их к расчёту скидки."
         }
       ]
     },
@@ -243,7 +243,7 @@
         {
           "title": "SAP: руководство по стилю Clean ABAP",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Сравните правила языка с рекомендациями Clean ABAP. Соглашения проекта могут отличаться от рекомендаций по стилю."
+          "note": "Сравните, как в примерах подменяют зависимости и проверяют результат через открытый интерфейс."
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "title": "SAPUI5: применение MVC",
           "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/07afcf400eb344c2916e4eb3a400ff7b.html?version=1.148",
-          "note": "Пример SAPUI5 по разделению обязанностей. Выбирайте версию документации целевого приложения. MVC не переносит серверные бизнес-правила в браузер."
+          "note": "Сравните роли компонентов MVC в SAPUI5 1.148. Бизнес-правила по-прежнему проверяет сервер."
         }
       ]
     },
@@ -273,12 +273,12 @@
         {
           "title": "SAP Learning: Factory Methods",
           "url": "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa",
-          "note": "Изучите документированный механизм, затем выполните небольшой пример в своей системе разработки."
+          "note": "В каком случае фабрика возвращает уже созданный объект перевозчика, а в каком создаёт новый?"
         },
         {
           "title": "Примеры SAP: паттерны объектно-ориентированного проектирования",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md",
-          "note": "Изучите документированный механизм, затем выполните небольшой пример в своей системе разработки."
+          "note": "Сравните Singleton и Facade. Какой из них даёт общий экземпляр, а какой упрощает цепочку вызовов?"
         }
       ]
     },

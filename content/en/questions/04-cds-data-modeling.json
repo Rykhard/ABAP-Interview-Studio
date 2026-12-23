@@ -48,7 +48,7 @@
         {
           "title": "SAP Learning on CDS concepts",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Compare what the view selects with the meaning its annotations add for consumers."
         }
       ]
     },
@@ -63,7 +63,7 @@
         {
           "title": "SAP Learning on CDS concepts",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Compare DEFINE VIEW and DEFINE VIEW ENTITY. Which one generates a separate DDIC view?"
         }
       ]
     },
@@ -78,7 +78,7 @@
         {
           "title": "SAP Learning on CDS concepts",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "In the course sections on associations and path expressions, trace when a target field requires a join."
         }
       ]
     },
@@ -93,7 +93,7 @@
         {
           "title": "SAP Learning on compositions",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Follow the composition from parent to child and the to-parent association back to that parent."
         }
       ]
     },
@@ -108,7 +108,7 @@
         {
           "title": "SAP Learning on CDS concepts",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Find the definition of a projection view. Distinguish a CDS entity type from the role a view plays in a model."
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "title": "SAP CDS abstract entities",
           "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Check how an abstract entity describes fields for an operation without creating a database view."
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "title": "SAP Learning on DCL inheritance",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Trace which entity the access rule protects and how a projection inherits conditions explicitly."
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "title": "SAP Learning on CDS concepts",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "See how a metadata extension holds annotations outside the data definition. Which annotations may you move there?"
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "title": "SAP RAP: implementing sorting of virtual elements",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements",
-          "note": "Explains supported ways to translate sorting by a virtual element before reading the data. Check support for the projection, protocol, released interface, and actual client on the target release."
+          "note": "Check how sorting is translated before the query runs. Verify support in your release for the API, projection, protocol and client."
         }
       ]
     },
@@ -183,7 +183,7 @@
         {
           "title": "SAP analytical projection views",
           "url": "https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Trace how an analytical projection turns the underlying model into a query for a reporting application."
         }
       ]
     },
@@ -198,7 +198,7 @@
         {
           "title": "SAP Learning on CDS concepts",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "note": "Compare a table definition with a view entity. Then check whether your joins preserve one row per declared CDS key."
         }
       ]
     },

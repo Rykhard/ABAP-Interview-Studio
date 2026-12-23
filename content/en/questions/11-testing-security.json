@@ -32,7 +32,7 @@
         {
           "title": "SAP ABAP Unit documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit",
-          "note": "Verify what the test or check proves, and which runtime behavior still needs separate evidence."
+          "note": "Find the ABAP Unit guidance on writing and running a test. What result should the assertion compare?"
         }
       ]
     },
@@ -47,7 +47,7 @@
         {
           "title": "SAP Clean ABAP testing guidance",
           "url": "https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md",
-          "note": "Verify what the test or check proves, and which runtime behavior still needs separate evidence."
+          "note": "Follow the constructor injection example. Identify the test double and the real method the test exercises."
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "title": "SAP RAP documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap",
-          "note": "Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis."
+          "note": "Look up READ ENTITIES and the save sequence. Compare a buffered read with a read after save."
         }
       ]
     },
@@ -97,7 +97,7 @@
         {
           "title": "SAP ABAP Unit documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit",
-          "note": "Verify what the test or check proves, and which runtime behavior still needs separate evidence."
+          "note": "Compare setup and class_teardown. When should you clear rows and when should you destroy the test environment?"
         }
       ]
     },
@@ -117,7 +117,7 @@
         {
           "title": "SAP RAP documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap",
-          "note": "Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis."
+          "note": "Which RAP permissions and service binding settings still need a check after ATC?"
         }
       ]
     },
@@ -132,7 +132,7 @@
         {
           "title": "SAP Learning on RAP authorization",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Verify what the test or check proves, and which runtime behavior still needs separate evidence."
+          "note": "Compare global and instance authorization in RAP. Which denials would you test for each?"
         }
       ]
     },
@@ -147,7 +147,7 @@
         {
           "title": "SAP RAP documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap",
-          "note": "Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis."
+          "note": "Check locks, ETags and ROLLBACK ENTITIES. What should the other client see after rollback?"
         }
       ]
     },
@@ -162,7 +162,7 @@
         {
           "title": "SAP RAP documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap",
-          "note": "Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis."
+          "note": "Look up service definitions and bindings. How will you verify publication and endpoint access after import?"
         }
       ]
     },
@@ -177,7 +177,7 @@
         {
           "title": "SAP RAP documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap",
-          "note": "Documentation navigation starting point, not direct evidence for every statement. Find the named feature and target release; the scenario decision and verification plan are original analysis."
+          "note": "Compare the RAP save sequence with the request log. Could the first attempt have committed?"
         }
       ]
     },
@@ -192,7 +192,7 @@
         {
           "title": "SAP ABAP Unit documentation",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit",
-          "note": "Verify what the test or check proves, and which runtime behavior still needs separate evidence."
+          "note": "Look up ABAP Unit results. How can you tell which tests actually ran?"
         }
       ]
     }

@@ -18,7 +18,7 @@ Test a stale entity update separately from draft Resume. After the draft lock ex
 
 **Read and verify this answer:**
 
-- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -118,7 +118,7 @@ Test as someone who can access the service but cannot approve an order. For stat
 
 **Read and verify this answer:**
 
-- [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Review the usual authorization checks for operations before deciding whether an action can safely skip them.
 - [SAP RAP action authorization](https://help.sap.com/docs/abap-cloud/abap-keyword/ABENBDL_ACTION_NONFACTORY.html) - Check the supported authorization options for instance and static actions.
 
 <details>
@@ -146,7 +146,7 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Read and verify this answer:**
 
-- [SAP action definitions](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP action definitions](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition) - Compare the instance and static factory examples. Find where MAPPED links the new instance to the request.
 
 <details>
 <summary>Visual: RAP hook responsibilities</summary>
@@ -175,7 +175,7 @@ Test missing or invalid parameters and a mixed set of keys. A parameter dialog d
 
 **Read and verify this answer:**
 
-- [SAP action definitions](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP action definitions](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition) - Find the input parameter and optional result declaration for an ordinary action. What limits the number of results?
 
 <details>
 <summary>Visual: RAP hook responsibilities</summary>
@@ -204,7 +204,7 @@ With MODIFY AUGMENTING ENTITIES, set %control only for added fields. Never flag 
 
 **Read and verify this answer:**
 
-- [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) - Trace how a projection adds data to a request before the base object processes it.
 - [SAP RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - Check the %control restrictions on augmenting an input field.
 
 <details>
@@ -305,7 +305,7 @@ An ADT preview only tests the development endpoint. Verify deployment, communica
 
 **Read and verify this answer:**
 
-- [SAP service binding documentation](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP service binding documentation](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Compare UI and Web API bindings for the same service definition. Which settings select the protocol and service type?
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -334,7 +334,7 @@ In IF_RAP_QUERY_PROVIDER, check data and count requests independently. A page si
 
 **Read and verify this answer:**
 
-- [SAP: Implementing an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query) - Check which query requests the target release supports. Test bulk reads and caching separately to prove their results are correct and their performance is acceptable.
+- [SAP: Implementing an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query) - Check which filters, sorting and field selections the provider supports. Test bulk reads and caching for correctness, access and speed.
 - [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) - Handle requests for rows and requests for a count independently. Apply the same permissions and filters to both, and test a request that asks only for the count.
 - [SAP: Interface IF_RAP_QUERY_PAGING](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us) - Check offset, zero rows requested, and PAGE_SIZE_UNLIMITED separately. This interface does not by itself freeze the dataset across several requests.
 
@@ -412,7 +412,7 @@ Test an empty value, a valid create and a later change through both channels. In
 
 **Read and verify this answer:**
 
-- [SAP feature control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) - Check which RAP behavior is supported by the target release and the client that calls it.
+- [SAP feature control](https://help.sap.com/docs/abap-cloud/abap-rap/feature-control) - Compare fixed BDEF restrictions with availability calculated for an operation globally or per instance.
 - [SAP on static and instance feature control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control) - Compare external EML requests with Fiori input for readonly:update alone and with mandatory:create.
 
 <details>
@@ -444,9 +444,9 @@ Declare the function in the BDEF and expose it with use function where needed. C
 
 **Read and verify this answer:**
 
-- [SAP: RAP function definition](https://help.sap.com/docs/abap-cloud/abap-rap/function-definition) - Read-only behavior, instance versus static, authorization and result support.
-- [SAP: FOR READ handler method](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method) - FOR FUNCTION input, result and FAILED/REPORTED response contracts.
-- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html) - Check visibility for action defaults and map failed function inputs and their messages correctly.
+- [SAP: RAP function definition](https://help.sap.com/docs/abap-cloud/abap-rap/function-definition) - Compare instance and static functions. Check what each can return and how RAP controls read access.
+- [SAP: FOR READ handler method](https://help.sap.com/docs/abap-cloud/abap-keyword/for-read-rap-handler-method) - Match the FOR FUNCTION inputs to the result and the FAILED and REPORTED responses.
+- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html) - For a failed function input, check its ID, cause and function marker in FAILED. A related REPORTED error is required except for not_found.
 
 ## ADV-15 How does a default function suggest values for RAP action parameters?
 
@@ -464,9 +464,9 @@ For action parameter defaults with authority-like-read, use a regular EML READ s
 
 **Read and verify this answer:**
 
-- [SAP: defaulting input parameters for operations](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations) - Default function declaration and handler. Check availability in the target release.
-- [SAP sample: default values functions for Fiori elements](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/blob/main/01_general_features.md#default-values-function) - Shows BDEF, projection exposure and filling %param.
-- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html) - Check visibility for action defaults and map failed function inputs and their messages correctly.
+- [SAP: defaulting input parameters for operations](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations) - Find where the action declares its default values function. Check whether the target release supports these parameters.
+- [SAP sample: default values functions for Fiori elements](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/blob/main/01_general_features.md#default-values-function) - Trace the default values function from the BDEF to the projection and see how the handler fills %param.
+- [SAP RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html) - For authority-like-read defaults, check why READ must enforce visibility and how to report denied inputs.
 
 ## Official references
 

@@ -12,14 +12,15 @@ Read a request and its response, check the data format and trace common failures
 
 **Reasoning and example:** A client sends GET /Orders(4711)?$select=Amount. GET is the HTTP method. The key syntax and $select come from OData. The returned amount can be encoded in JSON.
 
-REST includes a uniform interface, stateless requests and cache constraints. Stateless requests carry the context needed to process them. The service can still store orders in a database.
+REST calls for a uniform interface, stateless requests and defined caching rules. Each request carries the context it needs. SOAP instead specifies an XML message envelope. Both can use HTTP.
 
 **Avoid this mistake:** Seeing JSON over HTTP tells you the format and protocol. It does not establish that the API follows REST constraints.
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [REST constraints: Fielding dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Identify the HTTP request method, response status and representation metadata.
+- [REST constraints: Fielding dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) - Compare stateless requests, cache constraints and the uniform interface.
+- [W3C SOAP 1.2 messaging framework](https://www.w3.org/TR/soap12-part1/) - Compare the SOAP envelope, optional header and body with the transport binding.
 
 <details>
 <summary>Visual: HTTP request and response anatomy</summary>
@@ -48,7 +49,7 @@ HTTP/1.1 examples use text lines. HTTP/2 and HTTP/3 use different framing while 
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Trace the request target and headers, then the response status, headers and content.
 
 <details>
 <summary>Visual: HTTP request and response anatomy</summary>
@@ -77,7 +78,7 @@ POST can start approval or submit an order. DELETE may lead to archival or a log
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Compare the semantics of GET, POST, PUT and DELETE for the target resource.
 - [PATCH method: IETF RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html) - Explains PATCH, how it differs from PUT and when repeating a particular patch can have the same intended effect.
 
 <details>
@@ -107,9 +108,9 @@ DELETE can return success first and 404 later while leaving the target absent in
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [PATCH method: IETF RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [AWS Builders Library: timeouts, retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) - Use bounded retries and explicit timeouts; jitter does not make an unsafe operation idempotent.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Distinguish a safe method from an idempotent one before retrying a request.
+- [PATCH method: IETF RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html) - Check how a conditional PATCH can prevent applying a change to an outdated version.
+- [AWS Builders Library: timeouts, retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) - Review retry limits, deadlines and jitter. An operation still needs a safe retry contract.
 
 ## HTTP-05 Which HTTP statuses should an ABAP API developer explain?
 
@@ -127,7 +128,7 @@ DELETE can return success first and 404 later while leaving the target absent in
 
 **Read and verify this answer:**
 
-- [HTTP status reference: MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP status reference: MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) - Compare status codes that look similar, especially 401 and 403 or 409 and 412.
 - [IETF RFC 9110: 413 Content Too Large](https://www.rfc-editor.org/rfc/rfc9110.html#name-413-content-too-large) - Interpret 413 using the service payload contract and any Retry-After information.
 
 <details>
@@ -157,7 +158,7 @@ A server may respond with 415 for an unsupported request format or 406 if it can
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Look up the roles of Accept in negotiation and Content-Type in describing a representation.
 
 <details>
 <summary>Visual: HTTP request and response anatomy</summary>
@@ -186,8 +187,8 @@ Define date and time formats explicitly. JSON has no date primitive. Avoid relyi
 
 **Read and verify this answer:**
 
-- [JSON format: IETF RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [SAP JSON transformations](https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [JSON format: IETF RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) - Check how JSON distinguishes numbers, strings, null and object members.
+- [SAP JSON transformations](https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa) - Check the transformation mapping for ABAP field names, initial values and numbers.
 
 <details>
 <summary>Visual: JSON and XML: values and mapping</summary>
@@ -229,8 +230,8 @@ Distinguish a missing element, an empty element and an allowed xsi:nil value. Us
 
 **Read and verify this answer:**
 
-- [XML specification: W3C](https://www.w3.org/TR/xml/) - Check the protocol or format rules here, separately from how the ABAP code implements them.
-- [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [XML specification: W3C](https://www.w3.org/TR/xml/) - Review the rules for well-formed documents, attributes and escaping reserved characters.
+- [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing) - Follow how the reader traverses opening tags, text values and closing tags.
 - [W3C Namespaces in XML](https://www.w3.org/TR/xml-names/) - Sections 2.1 and 6.2 explain namespace URIs, full element names and how default namespaces apply differently to elements and attributes.
 
 <details>
@@ -260,8 +261,8 @@ The identity transformation uses canonical ABAP formats such as asXML or asJSON.
 
 **Read and verify this answer:**
 
-- [SAP JSON transformations](https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa) - Explains SAP transformations and parsing. Check API release status in ADT for the target language version; a documentation page alone does not prove the API is allowed.
-- [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing) - Explains SAP transformations and parsing. Check API release status in ADT for the target language version; a documentation page alone does not prove the API is allowed.
+- [SAP JSON transformations](https://help.sap.com/docs/abap-cloud/abap-keyword/json-transformations-abencall_trafo_json_abexa) - Compare the JSON transformation with the ABAP structure. Verify release status in ADT.
+- [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing) - Check when incremental parsing is useful and whether the reader API is released in ADT.
 
 <details>
 <summary>Visual: JSON and XML: values and mapping</summary>
@@ -303,7 +304,7 @@ Use approved targets, restrict redirects and keep credentials in configuration. 
 
 **Read and verify this answer:**
 
-- [SAP ABAP integration and connectivity](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [SAP ABAP integration and connectivity](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf) - Identify the supported destination and client API for the outbound connection.
 - [OWASP: server-side request forgery prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) - Apply destination allowlisting and redirect controls to configurable outbound connections.
 
 <details>
@@ -334,7 +335,7 @@ An origin is defined by the scheme, host and port. A backend HTTP client does no
 **Read and verify this answer:**
 
 - [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) - Compare CSRF token handling in Gateway with browser CORS rules.
-- [CORS: MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [CORS: MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) - Review when the browser sends a preflight request and which response headers allow access.
 
 ## HTTP-12 How would you test an HTTP integration contract?
 
@@ -350,7 +351,7 @@ Include missing fields, null values, decimal precision and unexpected response t
 
 **Read and verify this answer:**
 
-- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Check the protocol or format rules here, separately from how the ABAP code implements them.
+- [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) - Use method, status, headers and content as separate assertions in a contract test.
 
 <details>
 <summary>Visual: JSON and XML: values and mapping</summary>
@@ -379,8 +380,8 @@ In a communication scenario, the communication arrangement supplies the configur
 
 **Read and verify this answer:**
 
-- [SAP: Outbound HTTP and released client APIs](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161) - Communication setup, arrangement-based destination creation, HTTP client methods and cleanup. Verify release availability in your target.
-- [IETF: HTTP conditional requests and If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) - Explains version preconditions; the actual API defines the allowed methods and success statuses.
+- [SAP: Outbound HTTP and released client APIs](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161) - Follow the communication arrangement, destination, client creation and cleanup for a GET request.
+- [IETF: HTTP conditional requests and If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) - Check how a received ETag can become a precondition for a later request.
 
 ## HTTP-14 How do you change remote data safely with PATCH or POST from ABAP?
 
@@ -396,8 +397,8 @@ If the service returns 412, reload and resolve the conflict. For a creation thro
 
 **Read and verify this answer:**
 
-- [SAP: Outbound HTTP and released client APIs](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161) - Communication setup, arrangement-based destination creation, HTTP client methods and cleanup. Verify release availability in your target.
-- [IETF: HTTP conditional requests and If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) - Explains version preconditions; the actual API defines the allowed methods and success statuses.
+- [SAP: Outbound HTTP and released client APIs](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161) - Confirm the released client supports the write method and body required by the service.
+- [IETF: HTTP conditional requests and If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) - Check the If-Match precondition and how to handle a version conflict before retrying.
 - [IETF: JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html#section-2) - The modifying code example deliberately uses this specific patch format; do not assume the same null rules for all APIs.
 
 ## Official references
@@ -413,3 +414,4 @@ If the service returns 412, reload and resolve the conflict. For a creation thro
 - [SAP sXML parsing](https://help.sap.com/docs/abap-cloud/abap-keyword/sxml-parsing)
 - [SAP ABAP integration and connectivity](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf)
 - [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html)
+- [W3C SOAP 1.2 messaging framework](https://www.w3.org/TR/soap12-part1/)

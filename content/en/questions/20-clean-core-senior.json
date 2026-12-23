@@ -58,7 +58,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Compare the criteria for levels A through D. Which SAP dependencies does the RAP service reach through wrappers?"
         }
       ]
     },
@@ -83,7 +83,7 @@
         {
           "title": "SAP release contracts, visibility, and API lifecycle states",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Compare the intended use of contracts C1 and C2. Who can consume a C1 API under each visibility setting?"
         }
       ]
     },
@@ -108,7 +108,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Compare the Level B wrapper example with the Level C rules for internal function modules. What risk remains behind the wrapper?"
         }
       ]
     },
@@ -133,7 +133,7 @@
         {
           "title": "SAP ATC configuration and transport-release governance",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Check which ATC findings can block an add-on transport. Then match the requested exemption to the exact finding and local approval rules."
         }
       ]
     },
@@ -158,7 +158,7 @@
         {
           "title": "SAP extensibility options by environment and language version",
           "url": "https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Compare the extension tools, ABAP language versions and released objects available for the intended deployment in Public Edition."
         }
       ]
     },
@@ -183,7 +183,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Compare the Level D examples with the upgrade warnings for Level C objects. Which dependencies threaten a critical process?"
         }
       ]
     },
@@ -208,7 +208,7 @@
         {
           "title": "SAP extensibility options by environment and language version",
           "url": "https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Use the extensibility table to list the local extension points and remote options you ruled out for the missing operation."
         }
       ]
     },
@@ -233,7 +233,7 @@
         {
           "title": "SAP Clean Core dimensions beyond extensions",
           "url": "https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "See how the review board documents deviations from standard processes. What business need justifies keeping this customization?"
         }
       ]
     },
@@ -258,12 +258,12 @@
         {
           "title": "SAP release contracts, visibility, and API lifecycle states",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Check which contract and visibility fit all three teams. How would they learn that an API has been deprecated?"
         },
         {
           "title": "SAP software component dependencies and compatibility snapshots",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Check which API snapshot represents the last delivery. Why is comparison with a prior snapshot impossible on the first release?"
         }
       ]
     },
@@ -288,7 +288,7 @@
         {
           "title": "SAP software component relations and consistency checks",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/e9bd731abe1b424d8e6f25f47a2868a8.html",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Check which undeclared dependencies SCR_CONSISTENCY detects. Which runtime paths still need a separate upgrade test?"
         }
       ]
     },
@@ -313,7 +313,7 @@
         {
           "title": "SAP ATC configuration and transport-release governance",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Compare SAP’s recommended add-on check variant with the settings that block transport release for high-priority findings."
         }
       ]
     },
@@ -338,7 +338,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Find the changelog for SAP objects under Level C. How could it help identify an incompatible change before an upgrade?"
         }
       ]
     },
@@ -363,7 +363,7 @@
         {
           "title": "SAP Clean Core dimensions beyond extensions",
           "url": "https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Review when SAP recommends revisiting a customization. Which extensions could you retire once the standard product covers the requirement?"
         }
       ]
     },
@@ -388,7 +388,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Check the Level B criteria and the BAPI_PO_CREATE1 example. What evidence makes a classic API eligible?"
         }
       ]
     },
@@ -413,7 +413,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Find the read-only example under Level C. What support and compatibility risks remain even when the report only reads data?"
         }
       ]
     },
@@ -438,7 +438,7 @@
         {
           "title": "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Match each dependency to the examples for levels A–D. Where does SAP place a modification to standard code?"
         }
       ]
     },
@@ -463,7 +463,7 @@
         {
           "title": "SAP Clean Core dimensions beyond extensions",
           "url": "https://learning.sap.com/courses/exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Find data, integration and operations among the Clean Core dimensions. How does a failed interface affect each one?"
         }
       ]
     },
@@ -488,7 +488,7 @@
         {
           "title": "SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58",
-          "note": "Check three things separately: the dependency classification, its supported released use, and who approves and maintains any exception."
+          "note": "Find ABAP_CLEAN_CORE_READINESS in the ADT release notes. Which systems can it analyze and which API check does it include?"
         },
         {
           "title": "SAP Learning on the Clean Core level concept",

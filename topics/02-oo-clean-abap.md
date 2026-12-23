@@ -18,7 +18,7 @@ Both senders can implement the interface directly. They only need a shared base 
 
 **Read and verify this answer:**
 
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Follow a call through an interface reference. Which implementation runs and what stays private?
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -47,7 +47,7 @@ A missing price and a network outage need distinct outcomes. I keep the interfac
 
 **Read and verify this answer:**
 
-- [SAP interfaces and implementation semantics](https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP interfaces and implementation semantics](https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm) - Check which components an interface can declare and how a class implements its methods.
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -76,7 +76,7 @@ A FINAL class can still implement interfaces and receive dependencies through it
 
 **Read and verify this answer:**
 
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the restrictions ABSTRACT and FINAL place on classes and on individual methods.
 
 ## OO-04 How do upcasting and downcasting work in ABAP Objects?
 
@@ -92,7 +92,7 @@ If every caller needs the same type check, I look for a common operation that be
 
 **Read and verify this answer:**
 
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Check which casts require a runtime check on the actual object type.
 
 ## OO-05 What is the difference between instance and static methods and constructors?
 
@@ -108,7 +108,7 @@ I keep the class constructor predictable. A large data load or remote call there
 
 **Read and verify this answer:**
 
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare METHODS and CLASS-METHODS, then check when each constructor runs.
 
 ## OO-06 When do you prefer composition over inheritance?
 
@@ -124,8 +124,8 @@ A shared base report works when the processing steps are stable and each subclas
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Review the recommendation to use composition when an object delegates work to another object.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Check what a subclass inherits and which methods it can redefine.
 
 ## OO-07 How do dependency injection and dependency inversion differ?
 
@@ -139,7 +139,7 @@ A shared base report works when the processing steps are stable and each subclas
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - In the test-double example, identify the interface and the point where the caller supplies an implementation.
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -168,7 +168,7 @@ This applies single responsibility to the calculation and open/closed to new pro
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Review the advice on focused methods and replaceable dependencies. Which change would simplify this design?
 
 ## OO-09 What is a Factory, when do you use it, and how does it work with Strategy?
 
@@ -186,8 +186,8 @@ A factory can create a fresh object on every call. For one fixed implementation,
 
 **Read and verify this answer:**
 
-- [SAP Learning: Implementing Factory Methods](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa) - Read the documented mechanism, then try the small example in your own development system.
-- [SAP examples: Factory Method and Abstract Factory](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method) - Read the documented mechanism, then try the small example in your own development system.
+- [SAP Learning: Implementing Factory Methods](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa) - Trace how a public factory method creates objects of a class declared with CREATE PRIVATE.
+- [SAP examples: Factory Method and Abstract Factory](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method) - Who chooses the product in Factory Method? When do you need a whole family of products?
 
 ## OO-10 What is a Facade, when is it useful, and how does it differ from Adapter?
 
@@ -203,8 +203,8 @@ In a test I replace the carrier and check that a failed packaging step stops the
 
 **Read and verify this answer:**
 
-- [SAP examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) - Read the documented mechanism, then try the small example in your own development system.
-- [SAP: a RAP facade over existing BAPIs](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/reference-scenario-material-classification) - This is a larger RAP integration example. A facade interface does not remove the underlying BAPI transaction requirements.
+- [SAP examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) - Follow a single facade call and list the subsystem calls the client no longer makes itself.
+- [SAP: a RAP facade over existing BAPIs](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/reference-scenario-material-classification) - Check which BAPI calls the RAP facade wraps. The underlying transaction requirements still apply.
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -246,8 +246,8 @@ A current order or approver belongs to one operation. Putting it in a long-lived
 
 **Read and verify this answer:**
 
-- [SAP: implementing a Singleton buffer](https://help.sap.com/docs/CP/c0d02c4330c34b3abca88bdd57eaccfc/71c0abf0e9bc4e3c84f82183890bd792.html?locale=en-US) - Study the instance access mechanism. A transaction buffer additionally needs its documented cleanup lifecycle.
-- [SAP Learning: controlling object creation](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa) - Read the documented mechanism, then try the small example in your own development system.
+- [SAP: implementing a Singleton buffer](https://help.sap.com/docs/CP/c0d02c4330c34b3abca88bdd57eaccfc/71c0abf0e9bc4e3c84f82183890bd792.html?locale=en-US) - Trace how callers share the buffer instance. Check separately when the transaction buffer must be cleared.
+- [SAP Learning: controlling object creation](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa) - Call GET_INSTANCE twice for one carrier. Is the shared object unique per ID or per class?
 
 ## OO-12 How do ABAP OO events differ from durable business events?
 
@@ -263,7 +263,7 @@ An external approval workflow should start only for a saved order. I check how t
 
 **Read and verify this answer:**
 
-- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md) - Trace SET HANDLER and RAISE EVENT to see which local handlers run during the call.
 
 <details>
 <summary>Visual: Duplicate events and stale approvals</summary>
@@ -292,7 +292,7 @@ I review naming separately from behavior. Prefixes such as lt_ for tables, ls_ f
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Review how to extract a small method that does one job. Apply that to the discount calculation.
 
 ## OO-14 How do you make an OO design testable, and what should ABAP Unit assert?
 
@@ -308,7 +308,7 @@ A repository double supplies the data. A separate integration test checks the ac
 
 **Read and verify this answer:**
 
-- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare the language contract with the Clean ABAP design guidance. Project conventions can differ from style recommendations.
+- [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) - Compare examples of replacing dependencies and testing observable behavior through a public interface.
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -350,7 +350,7 @@ I test the controller's response to a rejection and separately call the service 
 
 **Read and verify this answer:**
 
-- [SAPUI5: Use the MVC Concept](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/07afcf400eb344c2916e4eb3a400ff7b.html?version=1.148) - SAPUI5 example of the responsibility split. Select the documentation version matching the target application; MVC does not relocate backend business rules into the browser.
+- [SAPUI5: Use the MVC Concept](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/07afcf400eb344c2916e4eb3a400ff7b.html?version=1.148) - Check the MVC roles in SAPUI5 1.148. The server still enforces the business rules.
 
 ## OO-16 Singleton, Factory or Facade: how do you choose with a simple example?
 
@@ -366,8 +366,8 @@ The three decisions are independent. If the report has one fixed calculation and
 
 **Read and verify this answer:**
 
-- [SAP Learning: Factory Methods](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa) - Read the documented mechanism, then try the small example in your own development system.
-- [SAP examples: OO design patterns](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md) - Read the documented mechanism, then try the small example in your own development system.
+- [SAP Learning: Factory Methods](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/implementing-factory-methods_ff885b1e-5e7c-4d73-b9df-b4be5112e1fa) - Check when the factory returns an existing carrier object and when it creates a new one.
+- [SAP examples: OO design patterns](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md) - Compare Singleton and Facade. Which shares an object and which simplifies a series of calls?
 
 ## OO-17 Two NEW calls create two objects. How often do constructor and class_constructor run, and in what order?
 

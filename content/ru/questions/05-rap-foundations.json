@@ -52,7 +52,7 @@
         {
           "title": "SAP Learning: варианты реализации behavior",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Сравните операции, объявленные в BDEF, с тем, что выполняет сам RAP и что нужно написать в обработчиках."
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "title": "SAP Learning: варианты реализации behavior",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Для каждого варианта определите, кто ведёт буфер и кто записывает данные в базу."
         }
       ]
     },
@@ -82,7 +82,7 @@
         {
           "title": "SAP Learning: EML и владение транзакцией",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Проследите путь изменения от MODIFY ENTITIES до COMMIT ENTITIES. Где оно хранится между вызовами?"
         }
       ]
     },
@@ -97,12 +97,12 @@
         {
           "title": "SAP Learning: EML и владение транзакцией",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Найдите, где внешний код проверяет ответ EML перед вызовом сохранения."
         },
         {
           "title": "SAP: контракт RAP BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "По контракту RAP определите, за что отвечает владелец транзакции и за что отвечает реализация поведения."
         }
       ]
     },
@@ -137,7 +137,7 @@
         {
           "title": "SAP: CLEANUP_FINALIZE",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f030096abe1d41f9ac7549f0290b9c09.html?locale=en-US",
-          "note": "CLEANUP_FINALIZE вызывается при раннем сбое. Жизненный цикл буфера отличается от обычной очистки в конце LUW."
+          "note": "Сравните CLEANUP_FINALIZE после ранней ошибки с очисткой буфера при завершении транзакции."
         },
         {
           "title": "SAP: интеграция BAPI и late numbering",
@@ -158,12 +158,12 @@
         {
           "title": "SAP Learning: numbering и determinations",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "В примере determineStatus найдите условие запуска и начальный статус, который получает новая поездка."
         },
         {
           "title": "SAP RAP: determinations и область их действия в unmanaged",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/determinations",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Уточните, когда запускается determination и к каким экземплярам она применима в unmanaged RAP."
         }
       ]
     },
@@ -178,7 +178,7 @@
         {
           "title": "SAP Learning: EML и владение транзакцией",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Сравните три структуры ответа EML. В какой из них %cid новой записи связан с назначенным ключом?"
         }
       ]
     },
@@ -193,7 +193,7 @@
         {
           "title": "SAP Learning: EML и владение транзакцией",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Сравните READ ENTITIES с вариантами MODIFY ENTITIES. Какую операцию бизнес-объекта запрашивает каждый вызов?"
         }
       ]
     },
@@ -208,7 +208,7 @@
         {
           "title": "SAP Learning: EML и владение транзакцией",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Сравните внешний вызов EML и вызов внутри пула поведения. В каком контексте допустим IN LOCAL MODE?"
         }
       ]
     },
@@ -223,7 +223,7 @@
         {
           "title": "SAP Learning: EML и владение транзакцией",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Проследите, как используется %cid при создании и какие сведения о черновике входят в %tky."
         }
       ]
     },
@@ -238,12 +238,12 @@
         {
           "title": "SAP Learning: numbering и determinations",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Сравните, кто присваивает окончательный ключ и в какой момент он известен при ранней и поздней нумерации."
         },
         {
           "title": "SAP RAP: mapping при late numbering",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Посмотрите, как в ADJUST_NUMBERS предварительный идентификатор связывают с итоговым ключом."
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "title": "SAP Learning: draft",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Сравните редактирование, активацию и удаление черновика. Какие изменения сохраняются между запросами?"
         }
       ]
     },
@@ -273,7 +273,7 @@
         {
           "title": "SAP RAP: determinations и область их действия в unmanaged",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/determinations",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Уточните условия запуска и выясните, гарантирован ли порядок независимых расчётов."
         }
       ]
     },
@@ -288,7 +288,7 @@
         {
           "title": "SAP Learning: варианты реализации behavior",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Определите, в какую таблицу пишет managed RAP. Сверьте имена её полей с элементами CDS в секции mapping вашего BDEF."
         }
       ]
     },
@@ -303,17 +303,17 @@
         {
           "title": "SAP: BAPI в RAP — late numbering и save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US",
-          "note": "Проверьте тип реализации RAP и допустимые действия в этой точке транзакции."
+          "note": "Уточните, когда BAPI получает итоговый ключ и на каком этапе сохранения допустима его запись в базу."
         },
         {
           "title": "SAP: полномочия при использовании BAPI в RAP",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-authorizations",
-          "note": "Сопоставьте контекст полномочий с проверками RAP. Если повторная проверка в определённой фазе запрещена, проверьте права заранее на допустимом этапе."
+          "note": "Если контекст полномочий отключает повторную проверку, выясните, на каком этапе нужно впервые проверить права пользователя."
         },
         {
           "title": "SAP: RAP action со встроенной бизнес-логикой BAPI",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic",
-          "note": "Сравните регистрацию намерения при выполнении действия с вызовом совместимого BAPI на поздней фазе сохранения."
+          "note": "Сравните, что запоминает обработчик действия и какую работу выполняет BAPI на поздней фазе сохранения."
         },
         {
           "title": "Практикум SAP RAP640: реализация unmanaged save",
@@ -323,7 +323,7 @@
         {
           "title": "SAP: транзакционная модель BAPI",
           "url": "https://help.sap.com/docs/PRODUCT_ID/fe1c8e016c551014ba0ec92da35a91ee/4d5b102ba1483d8fe10000000a42189e.html",
-          "note": "Обычно BAPI оставляет завершение транзакции вызывающей стороне, но есть документированные исторические исключения. Проверяй конкретный API."
+          "note": "Обычно транзакцию завершает вызывающий код. Проверьте, не относится ли ваш BAPI к документированным историческим исключениям."
         }
       ]
     },
@@ -338,7 +338,7 @@
         {
           "title": "SAP: UI.lineItem.invocationGrouping",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ui-lineitem-invocationgrouping?locale=en-US",
-          "note": "Значения аннотации, значение по умолчанию и группировка вызовов для нескольких экземпляров."
+          "note": "Сравните значения InvocationGrouping. Как группируются вызовы для нескольких записей, если аннотацию не задать?"
         },
         {
           "title": "SAPUI5: группировка вызовов action",
@@ -378,7 +378,7 @@
         {
           "title": "SAP: варианты операций bgPF — controlled и uncontrolled",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/8132142fd1a144a59303663a03a7c2d4/54886371defd410498df76d2c980c9ab.html",
-          "note": "В документации по трассировке перечислены оба интерфейса операций. Полные правила их работы проверяй в документации своей версии."
+          "note": "В разделе о трассировке указаны оба интерфейса операций. Полные правила их работы уточните в документации своей версии."
         },
         {
           "title": "Пример SAP: выполнение bgPF controlled и uncontrolled",
@@ -398,7 +398,7 @@
         {
           "title": "SAP Learning: enable modifying operations",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Сравните update в базовом поведении с use update в проекции. Какое объявление открывает операцию для сервиса?"
         }
       ]
     },
@@ -413,7 +413,7 @@
         {
           "title": "SAP Learning: composite business objects",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Проследите путь от корня к дочерним записям в дереве композиций. Найдите у каждой обратную связь с родителем."
         }
       ]
     },
@@ -428,7 +428,7 @@
         {
           "title": "SAP Learning: expose behavior in a service",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Уточните, как проекция передаёт структуру объекта в сервис и какие операции становятся в нём доступны."
         }
       ]
     },
@@ -443,7 +443,7 @@
         {
           "title": "SAP Learning: read by association and links",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Сравните данные позиций в RESULT с парами ключей родителя и позиции в LINK. Когда можно обойтись без RESULT?"
         }
       ]
     },
@@ -458,7 +458,7 @@
         {
           "title": "SAP Learning: EML derived types and flags",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Посмотрите на производный тип для UPDATE. Как по флагам %control RAP определяет, какие поля передал клиент?"
         },
         {
           "title": "SAP: RAP implementation rules",
@@ -478,7 +478,7 @@
         {
           "title": "SAP Learning: draft behavior implementation",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-draft-enabled-business-objects",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Сравните сохранение и удаление черновика в Fiori elements. Когда выполняются PREPARE и ACTIVATE?"
         }
       ]
     },
@@ -493,7 +493,7 @@
         {
           "title": "SAP Learning: determine actions",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect",
-          "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+          "note": "Уточните, какие правила можно объединить в determine action и почему туда нельзя включить расчёты on modify."
         }
       ]
     }

@@ -31,7 +31,7 @@ I test both exit paths before changing a signature. A copied reference still poi
 
 **Read and verify this answer:**
 
-- [SAP: Pass by value](https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value) - Formal parameters are local copies; parameter direction controls transfer.
+- [SAP: Pass by value](https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value) - When does ABAP copy a CHANGING VALUE parameter back? Check what happens if an exception leaves the method.
 
 <details>
 <summary>Visual: Parameter values after exceptional exit</summary>
@@ -73,7 +73,7 @@ For an audit snapshot I store the calculated price as a value, use an immutable 
 
 **Read and verify this answer:**
 
-- [SAP: Sharing between dynamic data objects](https://help.sap.com/docs/abap-cloud/abap-keyword/sharing-between-dynamic-data-objects?locale=en-US&state=PRODUCTION&version=latest) - Distinguishes copying reference values from internal sharing of strings and tables.
+- [SAP: Sharing between dynamic data objects](https://help.sap.com/docs/abap-cloud/abap-keyword/sharing-between-dynamic-data-objects?locale=en-US&state=PRODUCTION&version=latest) - Compare copying an object reference with the internal memory sharing used for strings and tables.
 
 <details>
 <summary>Visual: Value components versus a shared referent</summary>
@@ -103,7 +103,7 @@ In obsolete code with a header line, CLEAR on the table name clears the header. 
 **Read and verify this answer:**
 
 - [SAP: FREE](https://help.sap.com/docs/abap-cloud/abap-keyword/free) - Compare the memory retained after CLEAR with the memory released by FREE.
-- [SAP: CLEAR](https://help.sap.com/docs/abap-cloud/abap-keyword/clear?locale=en-US&state=PRODUCTION&version=latest) - CLEAR releases table rows but retains the initial memory requirement; FREE releases that too.
+- [SAP: CLEAR](https://help.sap.com/docs/abap-cloud/abap-keyword/clear?locale=en-US&state=PRODUCTION&version=latest) - Check which memory CLEAR retains for a table without a header line.
 
 <details>
 <summary>Visual: Three distinct state and memory lifetimes</summary>
@@ -132,7 +132,7 @@ My regression test performs a successful lookup followed by a failed one. I chec
 
 **Read and verify this answer:**
 
-- [SAP: ASSIGN, ELSE UNASSIGN](https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign) - Failed assignments may preserve an earlier alias unless explicitly unassigned.
+- [SAP: ASSIGN, ELSE UNASSIGN](https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign) - Check what a field symbol still points to after a failed dynamic ASSIGN with and without ELSE UNASSIGN.
 
 <details>
 <summary>Visual: Stale aliases and overwritten return codes</summary>
@@ -190,7 +190,7 @@ I report the affected field and row when conversion fails. If rounding is part o
 
 **Read and verify this answer:**
 
-- [SAP: EXACT examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact) - Official executable illustrations of lossless assignments and calculations.
+- [SAP: EXACT examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact) - Compare the EXACT examples for assignment and calculation. Which conversions would lose precision?
 
 <details>
 <summary>Visual: Conversion, rounding, and reduction counterexamples</summary>
@@ -291,7 +291,7 @@ WITHOUT MEMBERS works when I only need distinct keys, but then I cannot loop ove
 
 **Read and verify this answer:**
 
-- [SAP: LOOP AT itab, GROUP BY](https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-group-by?locale=en-US&state=PRODUCTION&version=latest) - Grouping and group iteration are separate phases; prior sorting is not required.
+- [SAP: LOOP AT itab, GROUP BY](https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-group-by?locale=en-US&state=PRODUCTION&version=latest) - Compare grouping with iteration over groups. Why can you use unsorted input?
 
 <details>
 <summary>Visual: Unsorted group membership and explicit filter keys</summary>
@@ -320,7 +320,7 @@ The basic FILTER condition combines key comparisons with AND. For an OR across u
 
 **Read and verify this answer:**
 
-- [SAP: FILTER, basic form](https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenconstructor_expr_filter_basic.htm) - Defines sorted/hash key requirements and supported predicate forms.
+- [SAP: FILTER, basic form](https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenconstructor_expr_filter_basic.htm) - Compare the key fields required in WHERE for a sorted key and a hashed key in the basic form of FILTER.
 
 <details>
 <summary>Visual: Unsorted group membership and explicit filter keys</summary>
@@ -349,7 +349,7 @@ For an empty table I return an explicit absence or raise an exception, depending
 
 **Read and verify this answer:**
 
-- [SAP: Table reductions, structured result](https://help.sap.com/docs/abap-cloud/abap-keyword/itab-table-reductions-structured-result) - Shows explicit initialization and iterative accumulator updates.
+- [SAP: Table reductions, structured result](https://help.sap.com/docs/abap-cloud/abap-keyword/itab-table-reductions-structured-result) - Follow INIT and NEXT in the REDUCE example. What value does the accumulator have before the first row?
 
 <details>
 <summary>Visual: Conversion, rounding, and reduction counterexamples</summary>
@@ -391,7 +391,7 @@ I test unknown fields, invalid directions, ordinary names and restricted records
 
 **Read and verify this answer:**
 
-- [SAP: Prevent SQL injection](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html) - Prefer static SQL; validate and escape dynamic content using supported facilities.
+- [SAP: Prevent SQL injection](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html) - Compare passing a filter value in static SQL with validating a dynamic column name for ORDER BY.
 
 <details>
 <summary>Visual: Two input kinds and two safe handling paths</summary>
@@ -463,7 +463,7 @@ I test omission, zero and a positive limit both directly and through a wrapper. 
 
 **Read and verify this answer:**
 
-- [SAP: UP TO and OFFSET](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-up-to-offset?locale=en-US&state=PRODUCTION&version=classic_2025) - The value zero in UP TO n ROWS has a special meaning in ABAP SQL.
+- [SAP: UP TO and OFFSET](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-up-to-offset?locale=en-US&state=PRODUCTION&version=classic_2025) - Compare a variable set to zero with a literal zero in UP TO n ROWS under strict syntax checking.
 - [SAP: IS SUPPLIED](https://help.sap.com/docs/abap-cloud/abap-keyword/rel-exp-is-supplied) - Presence of an actual argument is independent of its initial value.
 
 <details>
@@ -536,7 +536,7 @@ A range containing only exclusions allows all values except those excluded. I te
 
 **Read and verify this answer:**
 
-- [SAP: Comparison with selection tables](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html) - Defines inclusion/exclusion semantics and the initial selection-table case.
+- [SAP: Comparison with selection tables](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html) - Compare IN with an empty selection table and one containing only exclusion rows.
 
 <details>
 <summary>Visual: Duplicate insertion and empty authorization boundaries</summary>

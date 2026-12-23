@@ -91,7 +91,7 @@
         {
           "title": "Разработка приложений SAP Fiori",
           "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6",
-          "note": "Сравните принципы интерфейса, библиотеку компонентов и шаблоны страниц."
+          "note": "Сопоставьте пользовательский сценарий с возможностями стандартных страниц Fiori elements."
         },
         {
           "title": "Правила расширения приложений SAPUI5",
@@ -171,7 +171,7 @@
         {
           "title": "Аннотации CDS для интерфейса",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud",
-          "note": "Сопоставьте аннотации проекции с фактическими метаданными OData."
+          "note": "Сверьте опубликованную справку по значениям и её фильтры с метаданными сервиса."
         }
       ]
     },

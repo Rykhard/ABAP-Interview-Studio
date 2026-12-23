@@ -16,7 +16,7 @@
       "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html"
     },
     {
-      "title": "SAP: применение и выбор AMDP",
+      "title": "SAP: пример процедуры AMDP",
       "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations"
     },
     {
@@ -41,12 +41,12 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Проследите, как SELECT выбирает поля источника и записывает результат в объект ABAP после INTO."
         },
         {
-          "title": "SAP: применение и выбор AMDP",
+          "title": "SAP: пример процедуры AMDP",
           "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Сопоставьте параметры ABAP-метода test_amdp_proc с его реализацией на SQLScript."
         },
         {
           "title": "SAP: client handling guidelines",
@@ -66,7 +66,7 @@
         {
           "title": "SAP: правила выборки FOR ALL ENTRIES",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Что происходит с WHERE при пустой входной таблице? Какие повторяющиеся строки исчезнут?"
         }
       ]
     },
@@ -81,12 +81,12 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Посчитайте строки результата, если одной строке слева соответствуют несколько строк справа."
         },
         {
           "title": "SAP: правила выборки FOR ALL ENTRIES",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Проверьте, как FOR ALL ENTRIES обрабатывает строки, совпадающие по всем выбранным полям."
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Проследите строку левой таблицы без пары. Сохранится ли она при проверке поля правой таблицы в WHERE?"
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "В примере с индикаторами NULL разберите, как отличить отсутствие значения справа от сохранённого нуля."
         }
       ]
     },
@@ -131,7 +131,7 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Сравните, какие строки отбирает WHERE и какие группы проходят условие HAVING после агрегирования."
         }
       ]
     },
@@ -146,7 +146,7 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Какие поля в ON обеспечивают единственное совпадение? Как изменится SUM, если подойдёт ещё одна строка?"
         }
       ]
     },
@@ -161,7 +161,7 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Сравните SELECT SINGLE и выборку с ORDER BY и UP TO 1 ROWS. Как выбрать одну запись, если метки времени совпали?"
         }
       ]
     },
@@ -176,12 +176,12 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Определите, какие поля и фильтры нужны запросу, затем измерьте затраты на передачу лишних данных."
         },
         {
           "title": "SAP HANA: вторичные индексы",
           "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Сопоставьте поля медленного запроса с вариантами индекса по одному или нескольким столбцам."
         }
       ]
     },
@@ -196,27 +196,27 @@
         {
           "title": "SAP: анализ SQL в ADT",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements",
-          "note": "Проверьте, какие инструменты анализа SQL доступны в вашей среде, включая классические транзакции ST05 и SAT."
+          "note": "Найдите в трассировке ADT запрос, который получила база данных, и значения его параметров."
         },
         {
           "title": "SAP BTP ABAP environment: tracing SQL activities",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/tracing-sql-activities-for-administrators",
-          "note": "Уточните доступность инструмента, роль и ограничения в целевой среде."
+          "note": "Уточните роль администратора и фильтры трассировки SQL в Capture Request Statistics."
         },
         {
           "title": "SAP SQL Monitor",
           "url": "https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html",
-          "note": "Уточните доступность инструмента, роль и ограничения в целевой среде."
+          "note": "Уточните, как SQL Monitor собирает статистику за период и какую дополнительную нагрузку создаёт."
         },
         {
           "title": "SAP Memory Inspector concepts",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html",
-          "note": "Уточните доступность инструмента, роль и ограничения в целевой среде."
+          "note": "Проверьте, какие объекты внутреннего сеанса видны на снимке памяти в Memory Inspector."
         },
         {
           "title": "SAP analysis tools overview",
           "url": "https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0",
-          "note": "Уточните доступность инструмента, роль и ограничения в целевой среде."
+          "note": "Сравните SAT для ABAP, ST05 для SQL и ST12 для обоих видов трассировки. Уточните права доступа."
         }
       ]
     },
@@ -231,7 +231,7 @@
         {
           "title": "SAP HANA: вторичные индексы",
           "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Разберите поиск по индексу в колоночной таблице. Отдельно измерьте время чтения и затраты на индекс."
         }
       ]
     },
@@ -246,7 +246,7 @@
         {
           "title": "SAP: буферизация таблиц и синхронизация",
           "url": "https://help.sap.com/saphelp_gbt10/helpdata/EN/44/ed4afdc85b67d6e10000000a155369/content.htm?no_cache=true",
-          "note": "Описаны буферы серверов приложений, загрузка и синхронизация. Проверьте допустимость буферизации и поведение SQL в целевом релизе."
+          "note": "Уточните, как синхронизируются буферы серверов. Может ли ваш SELECT читать из буфера?"
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "title": "SAP: примеры и правила ABAP SQL",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Какие итоги можно вычислять при чтении с помощью соединения и агрегирования?"
         }
       ]
     },
@@ -274,14 +274,14 @@
       "level": "Advanced",
       "references": [
         {
-          "title": "SAP: применение и выбор AMDP",
+          "title": "SAP: пример процедуры AMDP",
           "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations",
-          "note": "Проверьте результат запроса и измерьте его в целевой системе до выбора оптимизации."
+          "note": "Сверьте критерии выбора AMDP. Нужна ли функция конкретной СУБД? Сократится ли объём передачи данных?"
         },
         {
           "title": "SAP: версии языка и ограничения AMDP",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/12_AMDP.md",
-          "note": "Различайте Standard ABAP и ABAP for Cloud Development."
+          "note": "Сравните ограничения AMDP в Standard ABAP и ABAP for Cloud Development, особенно правила работы с мандантами."
         }
       ]
     },
@@ -316,12 +316,12 @@
         {
           "title": "SAP ABAP SQL: window expressions and worked examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md#window-expressions",
-          "note": "Сверьте синтаксис ABAP SQL и поддержку функций в вашей версии. Правила HANA SQLScript могут отличаться."
+          "note": "Как PARTITION BY и ORDER BY внутри OVER влияют на нарастающий итог?"
         },
         {
           "title": "SAP ABAP Keyword Documentation: window functions",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/window-function",
-          "note": "Сверьте синтаксис ABAP SQL и поддержку функций в вашей версии. Правила HANA SQLScript могут отличаться."
+          "note": "Уточните, какие функции и границы окна поддерживает ваша версия ABAP SQL. Синтаксис SQLScript может отличаться."
         }
       ]
     },
@@ -336,12 +336,12 @@
         {
           "title": "SAP ABAP SQL: SELECT INTO and PACKAGE SIZE",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
-          "note": "Уточните ограничения PACKAGE SIZE, доступность инструмента и правила работы с открытым курсором в вашей версии."
+          "note": "Проверьте ограничения PACKAGE SIZE в сочетании с FOR ALL ENTRIES и сравните INTO с APPENDING."
         },
         {
           "title": "SAP Memory Inspector: compare memory snapshots",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/49255f4629ac16b7e10000000a42189d.html?version=latest",
-          "note": "Уточните ограничения PACKAGE SIZE, доступность инструмента и правила работы с открытым курсором в вашей версии."
+          "note": "Если доступен Memory Inspector, сравните снимки после каждого пакета. Какие объекты растут в памяти?"
         },
         {
           "title": "SAP ABAP COMMIT WORK and open cursors",

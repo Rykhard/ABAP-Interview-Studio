@@ -78,7 +78,7 @@
         {
           "title": "SAP Learning: roles and authorization profiles",
           "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles",
-          "note": "Classic AS ABAP role administration; not a universal cloud procedure."
+          "note": "Check how a role supplies authorization profiles in classic AS ABAP. Cloud roles can differ."
         },
         {
           "title": "SAP BTP ABAP environment: authorization basics",
@@ -128,7 +128,7 @@
         {
           "title": "SAP: ABAP SQL selection and ordering",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Documents ordered selection and row limits. The continuation example and late-commit analysis are a design exercise, not a documented universal SAP delta API."
+          "note": "Check ORDER BY and row limits. Paging by timestamp and ID can miss late commits."
         }
       ]
     },

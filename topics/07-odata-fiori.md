@@ -20,11 +20,11 @@ During migration, compare metadata, date handling, operation calls, errors, pagi
 
 **Read and verify this answer:**
 
-- [OData V2: JSON format](https://www.odata.org/documentation/odata-version-2-0/json-format/) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [OASIS: OData V4 JSON format](https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [OASIS: OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [SAP: RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
-- [SAPUI5: changes compared to the V2 model](https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74) - Check the format and capabilities against the service version. For SAP, also verify the release, binding and UI5 support.
+- [OData V2: JSON format](https://www.odata.org/documentation/odata-version-2-0/json-format/) - Compare the V2 collection wrapper and date representation with a V4 response.
+- [OASIS: OData V4 JSON format](https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html) - Look at the value array, count annotation and next link in V4 JSON.
+- [OASIS: OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check how V4 defines operations, query options and batch requests.
+- [SAP: RAP service binding](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding) - Check which service binding types the SAP system offers for the intended consumer.
+- [SAPUI5: changes compared to the V2 model](https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74) - Compare the APIs of the SAPUI5 V2 and V4 models before porting application code.
 
 ## ODATA-02 What does $metadata describe?
 
@@ -40,7 +40,7 @@ If the action is present, inspect the UI annotations, page template and loaded m
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Locate the metadata document and compare its entity types, keys and navigation properties with a response.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -68,11 +68,11 @@ Read the method, target, status and headers before interpreting the body. The sa
 
 </details>
 
-## ODATA-03 Which OData query options control fields, rows, order and related data?
+## ODATA-03 How do $filter, $select, $expand and paging work in OData?
 
 **Level:** Core
 
-**Short answer:** $filter selects rows, $select chooses fields and $orderby sorts the result. $top limits the rows and $skip skips a number of them. $expand includes related entities.
+**Short answer:** $filter selects rows, $select chooses fields and $orderby sorts the result. $top=20 requests up to 20 rows and $skip=10 skips the first ten. $expand includes related entities.
 
 **Reasoning and example:** To show the first 20 open orders, filter by status, select ID and Amount, order by ID and request $top=20. Load items when someone opens an order.
 
@@ -82,7 +82,7 @@ For a screen that needs items immediately, compare one supported $expand with a 
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check which resources accept $select, $expand, $filter and $orderby.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -112,7 +112,7 @@ For offset paging, add a unique key to $orderby to resolve ties. Concurrent inse
 **Read and verify this answer:**
 
 - [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/) - Check how $inlinecount and $skip interact with filtering in V2.
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Compare $count=true with following a server-provided next link.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -141,7 +141,7 @@ In V2, check the function import and the HTTP method declared by the service. It
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Compare what actions and functions may change and how a client invokes them.
 
 ## ODATA-06 How do ETags prevent lost updates?
 
@@ -157,7 +157,7 @@ Test with two independent sessions and check the stored value. In RAP, verify th
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Follow the version from the ETag in a read response to If-Match in an update.
 
 <details>
 <summary>Visual: Two editors and one version: an illustrated story</summary>
@@ -186,7 +186,7 @@ Read the nested status codes and error messages. If a group fails, check whether
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check which changes in a multipart batch belong to one changeset.
 - [OASIS OData 4.01 JSON Format: Batch Requests](https://docs.oasis-open.org/odata/odata-json-format/v4.01/odata-json-format-v4.01.html) - Explains atomicityGroup in JSON batch. Check that the SAP service supports this protocol version and format.
 
 <details>
@@ -217,7 +217,7 @@ Keep reusable order rules in a separate class. Test the rules independently, the
 **Read and verify this answer:**
 
 - [SAP Gateway reading operations](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations) - Follow the implementation of a collection read in classic SAP Gateway.
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Follow the route from the OData service definition to the implementation used by its provider.
 
 ## ODATA-09 How do authentication, authorization and CSRF protection differ?
 
@@ -234,7 +234,7 @@ In a typical Gateway flow the client requests X-CSRF-Token with the value Fetch 
 **Read and verify this answer:**
 
 - [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) - Verify token handling for your SAP Gateway version and session setup.
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Identify the service and operation before checking the user's grants and session.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -263,7 +263,7 @@ Serve the PDF through the supported media resource with Content-Type application
 
 **Read and verify this answer:**
 
-- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Check the service contract for media streams, values and error responses.
 
 ## ODATA-11 How do you troubleshoot a slow or failing Fiori request?
 
@@ -280,7 +280,7 @@ For classic Gateway errors, check /IWFND/ERROR_LOG and the applicable backend lo
 **Read and verify this answer:**
 
 - [SAP Gateway error logs](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079375.html) - Use the relevant log for your Gateway deployment and backend.
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Reproduce the slow request outside the app with the same OData query options.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -309,13 +309,13 @@ Run contract tests with old payloads, stored URLs, filters, actions and errors. 
 
 **Read and verify this answer:**
 
-- [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service) - Check the protocol version and what the SAP service actually supports. A feature in the standard is not automatically available in every service.
+- [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service) - Verify the binding type and the service version used by existing clients.
 
 ## ODATA-13 How do OData and RFC differ, and when would you choose each?
 
 **Level:** Core
 
-**Short answer:** OData exposes entities and operations over HTTP. RFC invokes a remote-enabled function module using its parameter interface. Choose OData for an SAP Fiori list with filtering and paging. Choose RFC when the caller can use an existing, supported BAPI directly.
+**Short answer:** OData exposes entities and operations over HTTP. With RFC, a client calls a remote-enabled function module by name and passes parameters. Use OData for a Fiori list with filtering and paging. Use RFC to call an existing, supported BAPI directly.
 
 **Reasoning and example:** A buyer filters open orders in Fiori. OData lets the app request just the required fields with $select and filter rows with $filter. A backend job that needs an existing order BAPI can pass its parameters through RFC and check the returned messages.
 

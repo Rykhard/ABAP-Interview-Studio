@@ -18,7 +18,7 @@ Check that the sender populates the new segment, middleware preserves it and the
 
 **Read and verify this answer:**
 
-- [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Locate the message type, basic type and extension in the control record.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -47,7 +47,7 @@ Where available, inspect the distribution model in BD64, partner profile in WE20
 
 **Read and verify this answer:**
 
-- [SAP IDoc partner and port configuration](https://help.sap.com/saphelp_em92/helpdata/en/ab/de498318194eedab42bca77226ebc3/content.htm) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc partner and port configuration](https://help.sap.com/saphelp_em92/helpdata/en/ab/de498318194eedab42bca77226ebc3/content.htm) - Follow the partner profile to its port or inbound process code.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -76,7 +76,7 @@ Depending on configuration, application output, change pointers or an API can tr
 
 **Read and verify this answer:**
 
-- [SAP IDoc partner and port configuration](https://help.sap.com/saphelp_em92/helpdata/en/ab/de498318194eedab42bca77226ebc3/content.htm) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc partner and port configuration](https://help.sap.com/saphelp_em92/helpdata/en/ab/de498318194eedab42bca77226ebc3/content.htm) - Compare the outbound settings of the sender with the inbound settings of the receiver.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -105,7 +105,7 @@ With 53, verify the linked document and any required later steps such as approva
 
 **Read and verify this answer:**
 
-- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Check which system records each status and whether it confirms application posting.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -134,8 +134,8 @@ In classic systems use WE02 or WE05 for the IDoc, SM58 for tRFC or SMQ1 and SMQ2
 
 **Read and verify this answer:**
 
-- [SAP IDoc partner and port configuration](https://help.sap.com/saphelp_em92/helpdata/en/ab/de498318194eedab42bca77226ebc3/content.htm) - Check the interface configuration and the actual business result, not just its technical message status.
-- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc partner and port configuration](https://help.sap.com/saphelp_em92/helpdata/en/ab/de498318194eedab42bca77226ebc3/content.htm) - Verify the partner, message type, direction and port on the route that failed.
+- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Read the status history to find the last confirmed processing step.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -164,7 +164,7 @@ Preserve the status history and record what was corrected. A new copy receives a
 
 **Read and verify this answer:**
 
-- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) - Use the status history together with the target document before deciding to reprocess.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -194,8 +194,8 @@ Check the product version, installed content and usage rights. Limited runtime r
 **Read and verify this answer:**
 
 - [SAP Application Interface Framework](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/1eb1380f367449b1a8bb08cec1dd7bc9.html?version=202310.002) - Confirm interface engines, mappings and processing features for your release.
-- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
-- [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Identify which interface errors the monitor can show and who can act on them.
+- [SAP AIF licensing and limited runtime usage distinction](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/0742ccdcf7ca41919972b5349ce018fa.html) - Check whether the planned scenario falls within the permitted AIF runtime usage.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -224,7 +224,7 @@ Inspect the configured sequence. The application still controls its business val
 
 **Read and verify this answer:**
 
-- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Find where a failed check or mapping is reported to the person correcting the message.
 - [SAP AIF: Interface Creation](https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/f0d1b60ff43c45efad71398b1214db04.html?locale=en-US&state=PRODUCTION&version=202110.latest) - Explains mappings, checks and actions for this release. Check the actual interface configuration and processing engine.
 
 <details>
@@ -255,7 +255,7 @@ In classic AIF, check namespace, interface, version, activity and field restrict
 **Read and verify this answer:**
 
 - [SAP AIF business users](https://help.sap.com/docs/ABAP_PLATFORM_NEW/621bb4e3951b4a8ca633ca7ed1c0aba2/81a480552efc662de10000000a441470.html?locale=en-US&state=PRODUCTION&version=202110.latest) - Check the configured recipients and business user responsibilities.
-- [SAP AIF error-handling authorization](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/15191356b594612de10000000a441470.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF error-handling authorization](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/15191356b594612de10000000a441470.html) - Check the authorizations for displaying, editing and restarting messages separately.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -284,7 +284,7 @@ Record the original value, authorized change and reason. Verify the final messag
 
 **Read and verify this answer:**
 
-- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check what a restart reprocesses and which corrections remain visible in the monitor.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -313,7 +313,7 @@ Check supported operations, expected response time, ordering, retries and availa
 
 **Read and verify this answer:**
 
-- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html) - Identify what AIF adds to the interface's own transport and processing logic.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -342,7 +342,7 @@ Include missing mappings, invalid master data and unavailable receivers. Confirm
 
 **Read and verify this answer:**
 
-- [SAP AIF error-handling authorization](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/15191356b594612de10000000a441470.html) - Check the interface configuration and the actual business result, not just its technical message status.
+- [SAP AIF error-handling authorization](https://help.sap.com/docs/SAP_APPLICATION_INTERFACE_FRAMEWORK/2af43ee5f65347c0bedf7901497ad5d1/15191356b594612de10000000a441470.html) - Test the minimum permissions for viewing sensitive fields and correcting or restarting messages.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>

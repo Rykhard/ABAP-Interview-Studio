@@ -18,7 +18,7 @@ Choose the deployment location based on data ownership, transaction boundaries a
 
 **Read and verify this answer:**
 
-- [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq) - Check where the app runs, which user it calls as and how it connects.
+- [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq) - Distinguish the ABAP Cloud development model from the runtime that hosts an application.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -61,7 +61,7 @@ Entitlements describe what you may consume. Provisioning creates the actual serv
 **Read and verify this answer:**
 
 - [SAP BTP entitlements and quotas](https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts) - Check how a subaccount receives a plan and quota.
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP BTP account model](https://help.sap.com/docs/btp/sap-business-technology-platform/account-model) - Find the account hierarchy and the environments available in the selected region.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -90,7 +90,7 @@ In each model, identify who patches each layer, controls access, retains data an
 
 **Read and verify this answer:**
 
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP Learning on shared cloud responsibilities](https://learning.sap.com/courses/architecting-security-for-sap-business-technology-platform/explaining-the-security-responsibilities-across-various-delivery-models) - For the chosen BTP service, identify who operates the runtime, application and data.
 
 ## BTP-04 How do a service instance, a binding and a service key differ?
 
@@ -107,7 +107,7 @@ Store credentials in an approved secret store. Plan rotation and revocation. Che
 **Read and verify this answer:**
 
 - [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html) - Check whether the service plan supports keys or requires another access mechanism.
-- [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) - Check where the app runs, which user it calls as and how it connects.
+- [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) - See how the application receives connection information from a bound service instance.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -167,7 +167,7 @@ For a failed call, separate network reachability, certificate trust, authenticat
 
 **Read and verify this answer:**
 
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP BTP Connectivity](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity) - Check the destination's authentication method and the resources exposed through Cloud Connector.
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -196,7 +196,7 @@ For work that can wait, record the intent with the local change and dispatch it 
 
 **Read and verify this answer:**
 
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP BTP retry pattern](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry) - Check which failures permit a retry. The remote API defines its own commit and duplicate handling.
 - [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Identify transaction boundaries and implicit commit restrictions before integrating a remote call.
 
 <details>
@@ -240,7 +240,7 @@ Acknowledge after durable processing. Set retry limits, isolate persistent failu
 **Read and verify this answer:**
 
 - [SAP Event Mesh delivery](https://help.sap.com/docs/integration-suite/isuite-event-mesh/publish-and-consume-events) - Check the selected messaging protocol and delivery settings.
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP Integration Suite queues and subscriptions](https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions) - Follow how a subscription routes events to a queue and check the consumer's delivery settings.
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -282,7 +282,8 @@ For connectivity issues, identify the actual destination, communication arrangem
 
 **Read and verify this answer:**
 
-- [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq) - Check where the app runs, which user it calls as and how it connects.
+- [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq) - Check the ABAP development environment and released language scope of the chosen product.
+- [SAP Fiori tools and ABAP Development Tools](https://help.sap.com/docs/SAP_FIORI_tools/17d50220bcd848aa854c9c182d65b699/20da2fd6cec64fc38d6d50641a4cf8d5.html) - Check how to continue UI development from ADT using SAP Fiori tools.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -311,7 +312,7 @@ Use a correlation ID to follow failures. Alert on error rates, latency and stall
 
 **Read and verify this answer:**
 
-- [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP Monitoring service for SAP BTP](https://help.sap.com/docs/monitoring-service/sap-monitoring-service-for-sap-btp/2dacf6f12dd047efad9bc8929ff1759d.html) - Check which application metrics and alerts the chosen runtime supports.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -331,7 +332,6 @@ Read the nesting as an organizational example, then distinguish the application,
 - [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq)
 - [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html)
 - [Cloud Foundry environment variables](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html)
-- [SAP BTP documentation](https://help.sap.com/docs/btp)
 - [SAP BTP entitlements and quotas](https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts)
 - [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html)
 - [SAP Event Mesh delivery](https://help.sap.com/docs/integration-suite/isuite-event-mesh/publish-and-consume-events)
@@ -339,3 +339,10 @@ Read the nesting as an organizational example, then distinguish the application,
 - [Cloud Foundry: Working with buildpacks](https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html)
 - [Cloud Foundry: Starting, restarting and restaging apps](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html)
 - [Cloud Foundry: Configuring routes and domains](https://docs.cloudfoundry.org/devguide/deploy-apps/routes-domains.html)
+- [SAP BTP account model](https://help.sap.com/docs/btp/sap-business-technology-platform/account-model)
+- [SAP Learning on shared cloud responsibilities](https://learning.sap.com/courses/architecting-security-for-sap-business-technology-platform/explaining-the-security-responsibilities-across-various-delivery-models)
+- [SAP BTP Connectivity](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity)
+- [SAP BTP retry pattern](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry)
+- [SAP Integration Suite queues and subscriptions](https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions)
+- [SAP Fiori tools and ABAP Development Tools](https://help.sap.com/docs/SAP_FIORI_tools/17d50220bcd848aa854c9c182d65b699/20da2fd6cec64fc38d6d50641a4cf8d5.html)
+- [SAP Monitoring service for SAP BTP](https://help.sap.com/docs/monitoring-service/sap-monitoring-service-for-sap-btp/2dacf6f12dd047efad9bc8929ff1759d.html)

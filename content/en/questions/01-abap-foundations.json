@@ -36,7 +36,7 @@
         {
           "title": "SAP internal table reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Compare index access, a sorted key prefix and a complete hash key."
         }
       ]
     },
@@ -51,7 +51,7 @@
         {
           "title": "SAP internal table reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Check which fields DEFAULT KEY selects and how to name a secondary key when reading rows."
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "title": "SAP internal table reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Check the sort order for BINARY SEARCH and how table expressions handle a missing row."
         }
       ]
     },
@@ -81,12 +81,12 @@
         {
           "title": "SAP internal table reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Compare INTO, ASSIGNING and REFERENCE INTO on the same row. Which forms let you change the original?"
         },
         {
           "title": "SAP ABAP Keyword Documentation",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Look up field symbols and data references. How do IS ASSIGNED and IS BOUND differ?"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "title": "SAP ABAP Keyword Documentation",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "In the DDIC glossary, trace where a field gets its type and labels and where a table gets its keys."
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "title": "DDIC check tables",
           "url": "https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest",
-          "note": "How a domain value table proposes a check table for a foreign key."
+          "note": "Check how the domain's value table becomes the suggested check table for a foreign key."
         }
       ]
     },
@@ -131,7 +131,7 @@
         {
           "title": "SAP LUW reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Trace how one classic SAP dialog transaction can span several database LUWs."
         }
       ]
     },
@@ -146,7 +146,7 @@
         {
           "title": "SAP LUW reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Identify which changes from the calling code a helper's COMMIT WORK would finalize."
         },
         {
           "title": "SAP: COMMIT WORK and update result",
@@ -166,12 +166,12 @@
         {
           "title": "SAP LUW reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Compare the lifetime of a database lock with that of an SAP lock across dialog steps."
         },
         {
           "title": "SAP: Function modules for lock requests",
           "url": "https://help.sap.com/saphelp_snc70/helpdata/EN/cf/21eebf446011d189700000e8322d00/content.htm?no_cache=true",
-          "note": "Documents _SCOPE, generic key fields and X_<field> flags. Consistent acquisition order is an application design recommendation."
+          "note": "Check lock ownership with _SCOPE and generic keys with X_<field>. Lock order is an application decision."
         }
       ]
     },
@@ -186,7 +186,7 @@
         {
           "title": "SAP exception category and propagation rules",
           "url": "https://help.sap.com/saphelp_snc70/helpdata/EN/97/16934258a5c76ae10000000a155106/content.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Compare when each exception category needs RAISING and what happens if a caller leaves it unhandled."
         }
       ]
     },
@@ -201,12 +201,12 @@
         {
           "title": "SAP internal table reference and examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Compare how VALUE builds table rows and CORRESPONDING maps their fields."
         },
         {
           "title": "SAP ABAP Keyword Documentation",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Look up COND and CONV to see how the expected result type affects each expression."
         }
       ]
     },
@@ -221,7 +221,7 @@
         {
           "title": "SAP ABAP Keyword Documentation",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Look up unit and currency references for QUAN and CURR, then check TIME ZONE in CONVERT TIME STAMP."
         }
       ]
     },
@@ -236,7 +236,7 @@
         {
           "title": "SAP ABAP Keyword Documentation",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Compare RTTI and RTTC, then check how CREATE DATA uses a type description with TYPE HANDLE."
         }
       ]
     },
@@ -251,7 +251,7 @@
         {
           "title": "SAP ABAP Keyword Documentation",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "note": "Look up the failing statement from the dump. Which input or runtime condition can raise that exception?"
         }
       ]
     }

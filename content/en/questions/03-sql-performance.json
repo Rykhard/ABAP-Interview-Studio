@@ -16,7 +16,7 @@
       "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html"
     },
     {
-      "title": "SAP AMDP use and selection guidance",
+      "title": "SAP example of an AMDP procedure",
       "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations"
     },
     {
@@ -41,12 +41,12 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Follow a SELECT from the source and field list to the ABAP target after INTO."
         },
         {
-          "title": "SAP AMDP use and selection guidance",
+          "title": "SAP example of an AMDP procedure",
           "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Compare the ABAP method parameters with the SQLScript body of test_amdp_proc."
         },
         {
           "title": "SAP: client handling guidelines",
@@ -66,7 +66,7 @@
         {
           "title": "SAP FOR ALL ENTRIES selection semantics",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "What happens to WHERE with an empty driver table? Which duplicate rows disappear?"
         }
       ]
     },
@@ -81,12 +81,12 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Count result rows when a single row on the left matches several rows on the right."
         },
         {
           "title": "SAP FOR ALL ENTRIES selection semantics",
           "url": "https://help.sap.com/saphelp_em900/helpdata/en/fc/eb3a1f358411d1829f0000e829fbfe/content.htm",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Check how FOR ALL ENTRIES treats identical rows after the SELECT list has been applied."
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Follow a left row with no match. Would a test on the right table in WHERE keep that row?"
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Find the null indicator example. How can you tell a missing right-side value from a stored zero?"
         }
       ]
     },
@@ -131,7 +131,7 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Compare the rows selected by WHERE with the groups that pass HAVING after aggregation."
         }
       ]
     },
@@ -146,7 +146,7 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Check which fields in ON make a match unique. What happens to SUM if a second row matches?"
         }
       ]
     },
@@ -161,7 +161,7 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Compare SELECT SINGLE with an ordered query using UP TO 1 ROWS. What breaks a tie between equal timestamps?"
         }
       ]
     },
@@ -176,12 +176,12 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Identify which fields and filters the query needs before measuring the cost of transferring extra data."
         },
         {
           "title": "SAP HANA secondary indexes",
           "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Compare single-column and multicolumn indexes against the fields used by the slow query."
         }
       ]
     },
@@ -196,27 +196,27 @@
         {
           "title": "SAP analyzing SQL statements in ADT",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements",
-          "note": "Cloud-tool reference for SQL investigation; classic ST05/SAT access depends on the target landscape."
+          "note": "Check how the ADT trace shows the SQL sent to the database and its parameter values."
         },
         {
           "title": "SAP BTP ABAP environment: tracing SQL activities",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/tracing-sql-activities-for-administrators",
-          "note": "Cloud tool entry points and administrator role requirements."
+          "note": "Check the administrator role and SQL trace filters in Capture Request Statistics."
         },
         {
           "title": "SAP SQL Monitor",
           "url": "https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html",
-          "note": "Understand workload collection and monitoring overhead."
+          "note": "Check how SQL Monitor collects workload over time and what overhead monitoring adds."
         },
         {
           "title": "SAP Memory Inspector concepts",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html",
-          "note": "Snapshots describe retained memory of the ABAP internal session."
+          "note": "Check which objects in an internal session appear in a Memory Inspector snapshot."
         },
         {
           "title": "SAP analysis tools overview",
           "url": "https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0",
-          "note": "Classic tools apply only where available and authorized."
+          "note": "Compare SAT for ABAP, ST05 for SQL and ST12 for both. Check access to these classic tools."
         }
       ]
     },
@@ -231,7 +231,7 @@
         {
           "title": "SAP HANA secondary indexes",
           "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-performance-guide-for-developers/3441acf7dcf64e169ba94121acaf2350.html",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Check how a column-store index finds rows. Measure read time and upkeep costs separately."
         }
       ]
     },
@@ -246,7 +246,7 @@
         {
           "title": "SAP table buffering and synchronization",
           "url": "https://help.sap.com/saphelp_gbt10/helpdata/EN/44/ed4afdc85b67d6e10000000a155369/content.htm?no_cache=true",
-          "note": "Explains application-server buffers, loading and synchronization. Check target-release buffering eligibility and statement behavior."
+          "note": "Trace buffer synchronization across servers. Can your SELECT use the table buffer?"
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "title": "SAP ABAP SQL examples and semantics",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Which totals can a join and an aggregate calculate on demand without storing a copy?"
         }
       ]
     },
@@ -274,14 +274,14 @@
       "level": "Advanced",
       "references": [
         {
-          "title": "SAP AMDP use and selection guidance",
+          "title": "SAP example of an AMDP procedure",
           "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/example-amdp-procedure-implementations",
-          "note": "Check what the query returns and measure it in the target system before choosing a performance change."
+          "note": "Check the AMDP criteria below the example. Do you need a database feature or fewer large transfers?"
         },
         {
           "title": "SAP: AMDP language versions and restrictions",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/12_AMDP.md",
-          "note": "Distinguish Standard ABAP from ABAP for Cloud Development."
+          "note": "Compare the AMDP restrictions in Standard ABAP and ABAP for Cloud Development, especially client handling."
         }
       ]
     },
@@ -316,12 +316,12 @@
         {
           "title": "SAP ABAP SQL: window expressions and worked examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md#window-expressions",
-          "note": "ABAP SQL syntax; check the supported functions and additions in your target release."
+          "note": "How do PARTITION BY and ORDER BY inside OVER change a running total?"
         },
         {
           "title": "SAP ABAP Keyword Documentation: window functions",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/window-function",
-          "note": "Use the ABAP SQL documentation, not a HANA SQLScript syntax assumption."
+          "note": "Look up the function and window frame supported by your ABAP SQL version. SQLScript syntax can differ."
         }
       ]
     },
@@ -341,7 +341,7 @@
         {
           "title": "SAP Memory Inspector: compare memory snapshots",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/49255f4629ac16b7e10000000a42189d.html?version=latest",
-          "note": "Inspect retained ABAP memory in comparable program phases; tool availability depends on the environment."
+          "note": "If available, use Memory Inspector to compare snapshots after each package. What keeps growing?"
         },
         {
           "title": "SAP ABAP COMMIT WORK and open cursors",

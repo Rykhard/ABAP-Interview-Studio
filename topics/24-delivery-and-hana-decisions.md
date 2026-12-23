@@ -32,8 +32,8 @@ I test overlapping keys and allowed and denied purchasing roles through the actu
 **Read and verify this answer:**
 
 - [SAP: Client handling in AMDP](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABENAMDP_CLIENT_HDL_DEF.html) - Check the client-safety requirements for the actual method and its dependencies.
-- [SAP CDS table functions: SQLScript, read-only and client safety](https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html) - This source was reviewed for 2025 FPS01. Verify the same feature and rules in your actual target release.
-- [SAP ABAP data models and access-control concepts](https://help.sap.com/docs/abap-cloud/abap-data-models/learn) - Explains CDS models and authorization separately. The example tests across clients and user permissions are original study guidance.
+- [SAP CDS table functions: SQLScript, read-only and client safety](https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html) - In the 2025 FPS01 example, check OPTIONS READ-ONLY, the USING list and the client-safety requirement.
+- [SAP ABAP data models and access-control concepts](https://help.sap.com/docs/abap-cloud/abap-data-models/learn) - Look up where CDS access control applies. Test separately which rows the SQLScript calculation can read.
 
 <details>
 <summary>Visual: HANA pushdown: result grain and table-function review</summary>
@@ -75,8 +75,8 @@ I check missing and duplicate texts, multiple currencies and NULL values. Then I
 
 **Read and verify this answer:**
 
-- [SAP Learning: code pushdown with ABAP SQL and CDS](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/implementing-sql-expressions-in-cds-views_a9962c08-c5df-46a6-ba30-a74acf5c86b2) - Explains SQL/CDS expressions run in the database. The implementation comparison and numeric example are original study guidance.
-- [SAP SQL trace analysis](https://help.sap.com/docs/ABAP_PLATFORM_NEW/6d9d967c861d4f78b5b90a4fe9b7d2e7/fcee1d4c512b48c281593c862858e983.html) - Explains how to inspect runtime, accessed records and the database plan. Interpret measurements for the system you actually tested.
+- [SAP Learning: code pushdown with ABAP SQL and CDS](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/implementing-sql-expressions-in-cds-views_a9962c08-c5df-46a6-ba30-a74acf5c86b2) - Check which SQL expressions run in the database. Count matching texts before comparing totals.
+- [SAP SQL trace analysis](https://help.sap.com/docs/ABAP_PLATFORM_NEW/6d9d967c861d4f78b5b90a4fe9b7d2e7/fcee1d4c512b48c281593c862858e983.html) - Compare the execution plan, record counts and runtime for both queries on the same data.
 
 <details>
 <summary>Visual: HANA pushdown: result grain and table-function review</summary>
@@ -119,7 +119,7 @@ I verify syntax, activation, ATC, ABAP Unit and integration results for that rev
 **Read and verify this answer:**
 
 - [SAP: working with abapGit](https://help.sap.com/docs/btp/sap-business-technology-platform/working-with-abapgit?ai=true) - Explains source transfer, supported object types and activation after import. Transferring source alone does not prove deployment.
-- [SAP BTP ABAP environment: delivery via add-on or gCTS](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/delivery-via-add-on-or-gcts?locale=en-US) - Explains these BTP ABAP environment delivery options and checks. Other ABAP Cloud products may use different routes.
+- [SAP BTP ABAP environment: delivery via add-on or gCTS](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/delivery-via-add-on-or-gcts?locale=en-US) - Compare add-on and gCTS delivery in SAP BTP ABAP environment. Other cloud products can differ.
 
 <details>
 <summary>Visual: Source transfer, delivery and verified runtime evidence</summary>

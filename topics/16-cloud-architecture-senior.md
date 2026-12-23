@@ -31,7 +31,7 @@ Display pending, accepted and failed states. Use a stable request ID for retries
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Compare on-stack and side-by-side options separately for the save check and the supplier portal.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -99,7 +99,7 @@ Map each dependency to a target capability. Test the most important integration 
 
 **Read and verify this answer:**
 
-- [SAP ABAP Cloud development model](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP ABAP Cloud development model](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model) - Identify the language and API rules that define ABAP Cloud. Then distinguish those rules from the choice of runtime.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -141,7 +141,7 @@ An option permitted in Private Edition may be unavailable in Public Edition. Rec
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Inspect the class’s API State in ADT. Does its contract permit this use in cloud development?
 
 <details>
 <summary>Visual: Clean Core wrapper dependency</summary>
@@ -183,8 +183,8 @@ Document call direction, allowed component relations and import order. A relatio
 
 **Read and verify this answer:**
 
-- [SAP software component dependencies and API snapshots](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
-- [SAP software component organization and lifecycle boundaries](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-components) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP software component dependencies and API snapshots](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-component-dependencies) - Find which snapshot represents the last delivered API and use it to assess compatibility of pricing changes.
+- [SAP software component organization and lifecycle boundaries](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-components) - Review how packages form a software component and when components can have independent release cycles.
 
 ## CLOUD-05 The same business capability is exposed through a local released API and a remote service. Which should an on-stack application consume?
 
@@ -213,7 +213,7 @@ Compare the actual operation first. A local purchase-order read cannot replace a
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare the permitted uses under C1 and C2. Check transaction behavior separately for the chosen operation.
 
 <details>
 <summary>Visual: Local and remote transaction boundaries</summary>
@@ -268,8 +268,8 @@ Activate a representative set of CDS, behavior and service objects on that relea
 
 **Read and verify this answer:**
 
-- [SAP ABAP Cloud development model](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP ABAP Cloud development model](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model) - Identify the ABAP Cloud features your model relies on, then verify them on the oldest supported system.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare the release state, contract and visibility of each required API on both systems.
 
 <details>
 <summary>Visual: RAP release and consumption gates</summary>
@@ -311,7 +311,7 @@ List which changes must be checked and locked together, such as the items and th
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Compare local and remote APIs. Which data belongs to the request, and which stays in the purchasing system?
 
 <details>
 <summary>Visual: CDS links and ownership</summary>
@@ -353,7 +353,7 @@ Use the supported tenant context, separate provider administration from customer
 
 **Read and verify this answer:**
 
-- [SAP ABAP development and multitenancy guidance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP ABAP development and multitenancy guidance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development) - In Multitenancy, check the prerequisites for tenant_mode = multi. Then test isolation between two consumers.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -395,7 +395,7 @@ Check the rule's execution point and available data. If a custom app is still ne
 
 **Read and verify this answer:**
 
-- [SAP extensibility approaches and target environments](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extensibility approaches and target environments](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Compare the key-user and developer use cases. Where would you implement each field, rule and application?
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -437,7 +437,7 @@ Check draft behavior, binding support, communication setup and shared validation
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Review what a remote API contract guarantees. Decide which UI changes could affect existing integration clients.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -492,7 +492,7 @@ Test a request that succeeds, one that fails validation and one based on a stale
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Check the purpose covered by the CDS object’s release contract. Locate a supported write operation separately.
 
 ## CLOUD-12 A large classic application cannot be replaced in one release. How would you introduce ABAP Cloud without creating two inconsistent applications?
 
@@ -521,7 +521,7 @@ When the new implementation is ready, switch write ownership explicitly. Compare
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Compare an on-stack extension with an application on SAP BTP. Which application writes the data at each migration step?
 
 ## CLOUD-13 A shared custom API is widely used but has no named owner. What would you change before accepting another dependency on it?
 
@@ -550,7 +550,7 @@ Capture amounts, units, errors and transaction assumptions in executable tests. 
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Review how release and deprecation affect consumers. Agree who will maintain the API and communicate changes.
 
 <details>
 <summary>Visual: RAP release and consumption gates</summary>
@@ -592,7 +592,7 @@ Test invalid input, rollback and update failures on the target system. Distingui
 
 **Read and verify this answer:**
 
-- [SAP extensibility approaches and target environments](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extensibility approaches and target environments](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) - Identify the supported extension type, then check the BAdI’s own contract for timing and rejection options.
 
 <details>
 <summary>Visual: Extension placement decision</summary>
@@ -634,7 +634,7 @@ Capture rounding, missing data and failure cases before extraction. Keep the com
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Identify local and remote API dependencies. Which of them could you isolate from the business rule first?
 
 <details>
 <summary>Visual: OO interfaces and dependency injection</summary>
@@ -676,7 +676,7 @@ Test denied access, audit attribution, credential rotation and tenant offboardin
 
 **Read and verify this answer:**
 
-- [SAP communication arrangements and scenarios](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/communication-arrangements) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP communication arrangements and scenarios](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/communication-arrangements) - Check which services, authentication methods and permissions the communication scenario supports for each caller.
 
 ## CLOUD-17 A released dependency is deprecated but still works. How do you decide when and how to replace it?
 
@@ -705,7 +705,7 @@ If the successor is missing on an older target, define a compatibility path or r
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare Deprecated and Decommissioned. Which state still permits use while you move to a successor?
 
 <details>
 <summary>Visual: RAP release and consumption gates</summary>
@@ -747,7 +747,7 @@ Identify who watches for failures, who can retry safely and how to reconcile dat
 
 **Read and verify this answer:**
 
-- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the documented rules to check the design choice. Confirm that the required option exists on the target product.
+- [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) - Use the extension guide to review placement and integration choices. Confirm readiness with tests on the actual target.
 
 <details>
 <summary>Visual: Testing scope and evidence</summary>

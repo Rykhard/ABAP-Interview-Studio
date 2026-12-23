@@ -16,10 +16,6 @@
       "url": "https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html"
     },
     {
-      "title": "SAP: документация BTP",
-      "url": "https://help.sap.com/docs/btp"
-    },
-    {
       "title": "SAP BTP entitlements and quotas",
       "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts"
     },
@@ -46,6 +42,34 @@
     {
       "title": "Cloud Foundry: Configuring routes and domains",
       "url": "https://docs.cloudfoundry.org/devguide/deploy-apps/routes-domains.html"
+    },
+    {
+      "title": "Структура учётных записей SAP BTP",
+      "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/account-model"
+    },
+    {
+      "title": "SAP Learning о распределении ответственности в облаке",
+      "url": "https://learning.sap.com/courses/architecting-security-for-sap-business-technology-platform/explaining-the-security-responsibilities-across-various-delivery-models"
+    },
+    {
+      "title": "Подключения в SAP BTP",
+      "url": "https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity"
+    },
+    {
+      "title": "Повтор вызовов в SAP BTP",
+      "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry"
+    },
+    {
+      "title": "Очереди и подписки в SAP Integration Suite",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions"
+    },
+    {
+      "title": "SAP Fiori tools и ABAP Development Tools",
+      "url": "https://help.sap.com/docs/SAP_FIORI_tools/17d50220bcd848aa854c9c182d65b699/20da2fd6cec64fc38d6d50641a4cf8d5.html"
+    },
+    {
+      "title": "Сервис мониторинга SAP BTP",
+      "url": "https://help.sap.com/docs/monitoring-service/sap-monitoring-service-for-sap-btp/2dacf6f12dd047efad9bc8929ff1759d.html"
     }
   ],
   "questions": [
@@ -60,7 +84,7 @@
         {
           "title": "SAP: вопросы и ответы об ABAP Cloud",
           "url": "https://pages.community.sap.com/topics/abap/abap-cloud-faq",
-          "note": "Проверьте место запуска приложения, используемого при вызове пользователя и способ подключения."
+          "note": "Разделите модель разработки ABAP Cloud и среду, в которой запускают приложение."
         }
       ]
     },
@@ -78,9 +102,9 @@
           "note": "Уточните, как субаккаунту назначают план и квоту."
         },
         {
-          "title": "SAP: документация BTP",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "Это отправная точка документации, а не доказательство каждого утверждения. Найдите нужную возможность для своего релиза. Выбор решения и план тестирования в примере — авторский учебный материал."
+          "title": "Структура учётных записей SAP BTP",
+          "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/account-model",
+          "note": "Найдите в документации структуру учётных записей и среды, доступные в выбранном регионе."
         }
       ]
     },
@@ -93,9 +117,9 @@
       "pitfall": "Управляемая база данных SAP HANA Cloud сама по себе не реализует процесс согласования.",
       "references": [
         {
-          "title": "SAP: документация BTP",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "Это отправная точка документации, а не доказательство каждого утверждения. Найдите нужную возможность для своего релиза. Выбор решения и план тестирования в примере — авторский учебный материал."
+          "title": "SAP Learning о распределении ответственности в облаке",
+          "url": "https://learning.sap.com/courses/architecting-security-for-sap-business-technology-platform/explaining-the-security-responsibilities-across-various-delivery-models",
+          "note": "Для выбранного сервиса BTP выясните, кто отвечает за среду выполнения, приложение и данные."
         }
       ]
     },
@@ -115,7 +139,7 @@
         {
           "title": "Cloud Foundry: привязки сервисов",
           "url": "https://docs.cloudfoundry.org/devguide/services/application-binding.html",
-          "note": "Проверьте место запуска приложения, используемого при вызове пользователя и способ подключения."
+          "note": "Посмотрите, как приложение получает параметры подключения от привязанного экземпляра сервиса."
         }
       ]
     },
@@ -153,9 +177,9 @@
       "pitfall": "Успешное соединение ещё не подтверждает право прочитать конкретный заказ или использовать внутренний API SAP.",
       "references": [
         {
-          "title": "SAP: документация BTP",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "Это отправная точка документации, а не доказательство каждого утверждения. Найдите нужную возможность для своего релиза. Выбор решения и план тестирования в примере — авторский учебный материал."
+          "title": "Подключения в SAP BTP",
+          "url": "https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity",
+          "note": "Сверьте способ аутентификации в destination и список ресурсов, открытых через Cloud Connector."
         }
       ]
     },
@@ -168,9 +192,9 @@
       "pitfall": "Вызов HTTP из действия RAP не даёт двум системам общего отката.",
       "references": [
         {
-          "title": "SAP: документация BTP",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "Это отправная точка документации, а не доказательство каждого утверждения. Найдите нужную возможность для своего релиза. Выбор решения и план тестирования в примере — авторский учебный материал."
+          "title": "Повтор вызовов в SAP BTP",
+          "url": "https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry",
+          "note": "Уточните, при каких сбоях допустим повтор. Правила фиксации и обработки дублей определяет удалённый сервис."
         },
         {
           "title": "SAP LUW в ABAP",
@@ -193,9 +217,9 @@
           "note": "Проверьте протокол передачи сообщений и настройки доставки."
         },
         {
-          "title": "SAP: документация BTP",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "Это отправная точка документации, а не доказательство каждого утверждения. Найдите нужную возможность для своего релиза. Выбор решения и план тестирования в примере — авторский учебный материал."
+          "title": "Очереди и подписки в SAP Integration Suite",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions",
+          "note": "Проследите, как события по подписке попадают в очередь. Сверьте настройки доставки получателю."
         }
       ]
     },
@@ -210,7 +234,12 @@
         {
           "title": "SAP: вопросы и ответы об ABAP Cloud",
           "url": "https://pages.community.sap.com/topics/abap/abap-cloud-faq",
-          "note": "Проверьте место запуска приложения, используемого при вызове пользователя и способ подключения."
+          "note": "Уточните, какая среда разработки и какая версия языка ABAP доступны для выбранного продукта."
+        },
+        {
+          "title": "SAP Fiori tools и ABAP Development Tools",
+          "url": "https://help.sap.com/docs/SAP_FIORI_tools/17d50220bcd848aa854c9c182d65b699/20da2fd6cec64fc38d6d50641a4cf8d5.html",
+          "note": "Посмотрите, как перейти от работы в ADT к созданию интерфейса в SAP Fiori tools."
         }
       ]
     },
@@ -223,9 +252,9 @@
       "pitfall": "Успешный вход на портал ещё не даёт права читать любой документ в целевой системе.",
       "references": [
         {
-          "title": "SAP: документация BTP",
-          "url": "https://help.sap.com/docs/btp",
-          "note": "Это отправная точка документации, а не доказательство каждого утверждения. Найдите нужную возможность для своего релиза. Выбор решения и план тестирования в примере — авторский учебный материал."
+          "title": "Сервис мониторинга SAP BTP",
+          "url": "https://help.sap.com/docs/monitoring-service/sap-monitoring-service-for-sap-btp/2dacf6f12dd047efad9bc8929ff1759d.html",
+          "note": "Уточните, какие метрики приложения и оповещения доступны в выбранной среде."
         }
       ]
     }

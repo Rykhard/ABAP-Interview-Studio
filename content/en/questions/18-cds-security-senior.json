@@ -24,7 +24,7 @@
         {
           "title": "SAP Learning: authority checks and DCL",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?"
         }
       ]
     },
@@ -49,12 +49,12 @@
         {
           "title": "SAP RAP authorization control",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Compare the order before the change with the incoming values. Which checks can see organization B?"
         },
         {
           "title": "RAP instance authorization",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization",
-          "note": "Which state the authorization handler can access during a modification."
+          "note": "Trace the instance authorization example. Which organization would READ ENTITIES return before the move from A to B?"
         }
       ]
     },
@@ -79,7 +79,7 @@
         {
           "title": "SAP: Requesting and Setting Data or Count",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query",
-          "note": "Handle requests for rows and requests for a count independently. Apply the same permissions and filters to both, and test a request that asks only for the count."
+          "note": "Find the count-only request path. Check for the same permissions and filters as in a data request before paging."
         }
       ]
     },
@@ -104,7 +104,7 @@
         {
           "title": "SAP: Implementing Filtering in an Unmanaged Query",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query",
-          "note": "Check which filter expressions can be translated correctly. An unsupported filter must not cause the provider to drop the requested filter or required access restrictions."
+          "note": "Compare the filter tree and SQL string when get_as_ranges fails. Which preserves the original AND and OR groups?"
         }
       ]
     },
@@ -129,7 +129,7 @@
         {
           "title": "SAP: Interface IF_RAP_QUERY_PAGING",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us",
-          "note": "Check offset, zero rows requested, and PAGE_SIZE_UNLIMITED separately. This interface does not by itself freeze the dataset across several requests."
+          "note": "Compare a page size of zero with PAGE_SIZE_UNLIMITED. If someone inserts a row, which record now falls at the same offset?"
         }
       ]
     },
@@ -154,7 +154,7 @@
         {
           "title": "SAP CDS modeling course",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "In the course section on associations, check how many text rows can match one order when the language is omitted."
         }
       ]
     },
@@ -204,7 +204,7 @@
         {
           "title": "SAP CDS modeling course",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Compare a projection with its underlying CDS view. Where could you calculate the field before exposing it?"
         }
       ]
     },
@@ -229,7 +229,7 @@
         {
           "title": "SAP RAP: implementing sorting of virtual elements",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements",
-          "note": "Explains supported ways to translate sorting by a virtual element before reading the data. Check support for the projection, protocol, released interface, and actual client on the target release."
+          "note": "See how map_element redirects sorting to CDS fields before retrieval. Verify support for the interface, projection, protocol and client in your release."
         }
       ]
     },
@@ -254,7 +254,7 @@
         {
           "title": "SAP CDS modeling course",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Use the association examples to check whether joining a target can produce several rows for one declared key."
         }
       ]
     },
@@ -279,7 +279,7 @@
         {
           "title": "SAP Learning: authority checks and DCL",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Apply the lesson’s DCL rules to the value-help entity. What can a restricted user read when searching it directly?"
         }
       ]
     },
@@ -304,12 +304,12 @@
         {
           "title": "SAP EML local and privileged modes",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Compare IN LOCAL MODE and PRIVILEGED. Which can a job use as an external consumer of the BO?"
         },
         {
           "title": "SAP ABAP keyword documentation on PRIVILEGED",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-eml-privileged",
-          "note": "Check the business object's privilege configuration."
+          "note": "Find the required BDEF setting. Does PRIVILEGED apply to one operation or to the whole EML request?"
         }
       ]
     },
@@ -334,12 +334,12 @@
         {
           "title": "SAP EML local and privileged modes",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Compare the checks IN LOCAL MODE bypasses for READ and UPDATE in the BO’s own behavior pool."
         },
         {
           "title": "SAP RAP cross-BO associations",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/cross-bo-transactional-enablement-and-orchestration",
-          "note": "Verify whether the target has a privileged context and check release support."
+          "note": "For a cross-BO association, check when IN LOCAL MODE on the source triggers privileged access to the target in your release."
         }
       ]
     },
@@ -364,7 +364,7 @@
         {
           "title": "SAP CDS access-control tests",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Compare the default CDS test environment with the example that enables access control and supplies user authorization data."
         }
       ]
     },
@@ -389,7 +389,7 @@
         {
           "title": "SAP RAP authorization control",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Check which reads RAP protects through DCL. Where must your provider restrict access to data from a remote system?"
         }
       ]
     },
@@ -414,7 +414,7 @@
         {
           "title": "SAP BO interfaces",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Compare the operations exposed by a BO interface with those still available on the base BO to other callers."
         }
       ]
     },
@@ -439,7 +439,7 @@
         {
           "title": "SAP BO interfaces",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Review the stability rules for released BO interfaces. Does the new field need to reach every existing consumer?"
         }
       ]
     },
@@ -464,7 +464,7 @@
         {
           "title": "SAP analytical projection modeling",
           "url": "https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "note": "Follow the analytical projection back to its cube. How does one aggregated result row differ from an editable order?"
         }
       ]
     }

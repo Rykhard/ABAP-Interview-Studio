@@ -91,7 +91,7 @@
         {
           "title": "SAP Learning on SAP Fiori development",
           "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6",
-          "note": "Compare the user experience, the UI toolkit and metadata-driven floorplans."
+          "note": "Compare the requested interaction with the supported Fiori elements floorplans."
         },
         {
           "title": "SAPUI5 extension guidelines",
@@ -171,7 +171,7 @@
         {
           "title": "CDS annotations for metadata-driven UIs",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud",
-          "note": "Compare the annotations on the service projection with the effective OData metadata."
+          "note": "Compare the exposed value help and its filter parameters with the service metadata."
         }
       ]
     },
