@@ -20,3 +20,9 @@ Keep `JOB_RATE_SECRET` in a Pages secret and bind Workers AI on the server. Keep
 Run `python scripts/public_safety.py` after staging changes, then review the diff. This filter checks tracked file names and recognizable credential patterns in text. It cannot recognize every credential or inspect arbitrary binary content. Run `npm audit` for the pinned development toolchain. Follow the [deployment checks](docs/Deployment.md) after publication.
 
 The site build allowlists published assets, hashes inline scripts and style sheets, and limits worker and network origins. Function responses set their own security headers. These controls cover the application code and its deployment artifacts. They cannot establish that an external account or device is uncompromised.
+
+## Publishing tools
+
+The web build uses the Python standard library. The quality workflow installs only PyMuPDF to inspect the checked-in PDF files. Use a separate environment with the full requirements to regenerate the printable material and icons. Use trusted repository assets and review changes before running the build.
+
+On 23 December 2026 the full build was tested with Pillow 13.0.0. The [Pillow ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) still covered this version. The project does not call ImageMath or accept uploads for these tools. The dependency range allows subsequent 13.x fixes. Check for an updated release before rebuilding locally.

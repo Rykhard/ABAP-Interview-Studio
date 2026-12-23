@@ -1,0 +1,2 @@
+# The quality workflow reads existing PDF files and never renders illustrations.
+PyMuPDF==1.28.2

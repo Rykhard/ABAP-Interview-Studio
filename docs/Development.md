@@ -7,12 +7,14 @@ The web build uses Python's standard library. Use Python 3.12 and Node.js 22.13 
 ```sh
 python -m venv .venv
 # Activate the virtual environment in your shell.
-python -m pip install -r requirements.txt
+python -m pip install --only-binary=:all: -r requirements.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 ```
 
 Use `npm.cmd` and `npx.cmd` on Windows if script execution policy blocks PowerShell launchers. Set `CHROME_PATH` to an installed Chrome executable for local diagnostics.
+
+The full requirements include the offline publishing toolchain. For the same Python checks as CI, install only `scripts/requirements-checks.txt` in a fresh environment. That set reads the existing PDF files. The [security guide](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/SECURITY.md) documents the separate publishing environment.
 
 ## Choose a source
 
