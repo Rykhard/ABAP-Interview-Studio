@@ -74,7 +74,9 @@ for (const [locale,width] of [['ru',320],['en',1440]]) {
     await source.fill('result = 2.');
     const check=page.waitForEvent('worker');
     await source.press('Control+Enter');
-    expect((await check).url()).toMatch(/\/assets\/abap-simulator\.js$/);
+    // Firefox reports the worker's relative URL. Resolve it and check the complete same-origin asset.
+    const workerUrl=new URL((await check).url(),page.url());
+    expect(workerUrl.href).toBe(new URL('/assets/abap-simulator.js',page.url()).href);
     await expect(status.locator('.warn')).toBeVisible();
     await expect(page.locator('[data-case][aria-pressed=true]')).toHaveClass('warn');
     await page.locator('[data-case="0"]').click();
