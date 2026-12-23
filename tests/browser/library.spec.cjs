@@ -144,6 +144,26 @@ for (const locale of ['en', 'ru']) {
   });
 }
 
+test('skill groups fit one, two or three columns with no isolated fourth column', async ({page})=>{
+  await page.goto('/?lang=ru');
+  const groups=page.locator('.subject-group');
+  await expect(groups).toHaveCount(modules.skills.length);
+  for(const [width,columns] of [[320,1],[768,2],[1366,3],[1600,3],[1920,3]]){
+    await page.setViewportSize({width,height:900});
+    const rows=await groups.evaluateAll(nodes=>nodes.map(el=>({
+      top:Math.round(el.getBoundingClientRect().top),
+      links:Math.round(el.querySelector('.topic-index').getBoundingClientRect().top),
+      min:Math.min(...Array.from(el.querySelectorAll('.topic-card'),a=>a.getBoundingClientRect().height))
+    })));
+    expect(rows.filter(row=>row.top===rows[0].top),String(width)).toHaveLength(columns);
+    expect(rows.every(row=>row.min>=44),String(width)).toBe(true);
+    for(let i=0;i<rows.length;i+=columns){
+      expect(new Set(rows.slice(i,i+columns).map(row=>row.links)).size).toBe(1);
+    }
+    await fits(page);
+  }
+});
+
 for (const [locale,width] of [['ru',320],['en',1440]]) {
   test(locale + ' topic families, sorting, subtopics and inline reading preserve context', async ({page}) => {
     const issues = listen(page);

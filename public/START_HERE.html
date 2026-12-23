@@ -1833,7 +1833,8 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 #topicOrder:hover { border-color: var(--green) }
 .subject-index {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr));
+  /* The 30% minimum caps the overview at three columns on wide screens. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(288px, 30%)), 1fr));
   gap: 18px;
 }
 .subject-group {
@@ -1885,7 +1886,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 .subject-group .topic-index {
   flex: 1;
   display: grid;
-  grid-auto-rows: 1fr;
   border: 0;
   border-top: 1px solid var(--line);
   border-radius: 0;
@@ -1933,8 +1933,17 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 }
 .subject-group .topic-index > li:last-child .topic-card { border-radius: 0 0 13px 13px }
 .subject-group:focus-within { border-color: var(--green) }
-@media (min-width: 1640px) {
-  .subject-index { grid-template-columns: repeat(3,minmax(0,1fr)) }
+/* Align topic links within a row even when a translated title or summary wraps. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 701px) {
+    .subject-index { row-gap: 0; margin-bottom: -18px }
+    .subject-group {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      margin-bottom: 18px;
+    }
+  }
 }
 @media (max-width: 700px) {
   .subject-index { gap: 13px }
