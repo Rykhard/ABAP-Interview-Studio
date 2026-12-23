@@ -45,7 +45,7 @@ Start with the [topic map](study/Topic_Map.md) or press `Ctrl/Cmd + K` in the ap
 | [OData or RFC]({site}/#q-ODATA-13) | Service contracts, messages and transaction boundaries |
 | [SAP architecture]({site}/#topic=architect) | Integration choices, migrations, recovery and trade-offs |
 
-The [study plan](study/Study_Plan.md) helps navigate {sections} sections. Explore {len(examples)} [code walkthroughs](study/Code_Examples.md), {len(lessons)} [guided lessons](study/Guided_Lessons.md), {len(visuals)} [visuals](visuals/README.md) and {len(quizzes)} optional multiple-choice scenarios. The [bilingual review](review/Study_Review_2026_12.md) describes the checks and open limits. Study content reviewed {date}.
+The [study plan](study/Study_Plan.md) helps navigate {sections} sections. Explore {len(examples)} [code walkthroughs](study/Code_Examples.md), {len(lessons)} [guided lessons](study/Guided_Lessons.md), {len(visuals)} [visuals](visuals/README.md) and {len(quizzes)} optional multiple-choice scenarios. Find [sources by topic](review/Sources.md) or see the [bilingual review](review/Study_Review_2026_12.md) for checks and limitations. Study content reviewed {date}.
 
 ## Practice and interviews
 

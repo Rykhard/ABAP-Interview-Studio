@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 
+from build_sources import question_path, write_sources
 from build_tools import build_tools
 from code_examples import load_examples, write_example_guide
 from diagram_assets import build_diagram_assets, diagram_theme_css
@@ -108,6 +109,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     (root / 'START_HERE.html').write_text(template, encoding='utf-8', newline='\n')
     build_tools(root, modules, russian, topics, learning)
     write_topic_map(root, modules, topics, learning)
+    return write_sources(root, modules, topics, examples, lessons)
 
 
 def write_topic_map(root, modules, topics, learning):
@@ -127,10 +129,8 @@ def write_topic_map(root, modules, topics, learning):
                 module, question = questions[ident]
                 title = ident + ' - ' + question['question']
                 label = title.replace('|', r'\|')
-                heading = ident + ' ' + question['question']
-                anchor = re.sub(r'[^\w -]', '', heading).lower().replace(' ', '-')
                 level = learning['questions'][ident]['level']
-                lines.append(f"| [{label}](../topics/{module['id']}.md#{anchor}) | {level} |")
+                lines.append(f"| [{label}]({question_path(module, question)}) | {level} |")
             lines.append('')
     (root / 'study/Topic_Map.md').write_text('\n'.join(lines), encoding='utf-8')
 

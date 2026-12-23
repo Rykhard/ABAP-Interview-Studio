@@ -79,6 +79,45 @@ class StudyCopyTests(unittest.TestCase):
                 self.assertNotIn('', notes, (lang, item['id']))
                 self.assertEqual(len(notes), len(set(notes)), (lang, item['id']))
 
+    def test_source_register_covers_the_library_with_working_backlinks(self):
+        register = (ROOT / 'review/Sources.md').read_text(encoding='utf-8')
+        destinations = set()
+        expected = set()
+        for path in (LANGUAGES['en'] / 'questions').glob('*.json'):
+            module = read(path)
+            destinations.update(source['url'] for source in module['sources'])
+            for question in module['questions']:
+                expected.update((ref['url'], question['id']) for ref in question.get('references', []))
+        for folder, label in [('examples', 'Code'), ('lessons', 'Lesson')]:
+            for path in (LANGUAGES['en'] / folder).glob('*.json'):
+                for item in read(path):
+                    citation = f"{label} · {item['title']}"
+                    expected.update((ref['url'], citation) for ref in item['references'])
+        actual = set()
+        urls = set()
+        for url, row in re.findall(r'^\| \[.*?\]\((https?://[^)]+)\) \| (.+) \|$', register, re.M):
+            urls.add(url)
+            for title, target in re.findall(r'\[([^]]+)\]\(([^)]+)\)', row):
+                if '#' in target:
+                    actual.add((url, title))
+        self.assertSetEqual(actual, expected)
+        self.assertSetEqual(urls, destinations | {url for url, _ in expected})
+
+        files = {}
+        for label, target in re.findall(r'\[([^]]+)\]\((?!https?://)([^)]+)\)', register):
+            relative, _, fragment = target.partition('#')
+            path = ROOT / 'review' / (relative or 'Sources.md')
+            if path not in files:
+                headings = re.findall(r'^#{1,2} (.+)$', path.read_text(encoding='utf-8'), re.M)
+                files[path] = {re.sub(r'[^\w -]', '', h).lower().replace(' ', '-'): h for h in headings}
+            if fragment:
+                heading = files[path].get(fragment)
+                self.assertIsNotNone(heading, (label, target))
+                if re.fullmatch(r'[A-Z]+-\d+', label):
+                    self.assertTrue(heading.startswith(label + ' '), (label, heading))
+                elif label.startswith(('Code · ', 'Lesson · ')):
+                    self.assertEqual(heading, label.partition(' · ')[2])
+
 
 if __name__ == '__main__':
     unittest.main()

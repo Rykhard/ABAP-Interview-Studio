@@ -217,7 +217,7 @@ for v in visual_items:
         doc.close()
 
 # The offline app embeds the current drawings and validates their translated labels.
-write_studio(ROOT,modules,visual_metadata,quiz_items)
+source_count = write_studio(ROOT, modules, visual_metadata, quiz_items)
 
 def scaled(d):
     # A fresh drawing avoids shared scale transforms between PDF builds.
@@ -368,14 +368,6 @@ styles['SectionTitle'].fontSize=19;styles['SectionTitle'].leading=23
 story+=markdown_story((ROOT/'study'/'Senior_Mock_Interview.md').read_text(encoding='utf-8'),compact=True)
 build_pdf('ABAP_Cloud_Senior_Mock.pdf',story)
 
-sources=[];seen=set()
-for m in modules:
-    for s in m['sources']+[ref for q in m['questions'] for ref in q.get('references',[])]:
-        if s['url'] not in seen:sources.append(s);seen.add(s['url'])
-register='# Official source register\n\nMaintained on 23 December 2026. See the dated review reports for the scope of each content pass. Use the target product and version in SAP Help before applying exact syntax or API classifications. References include primary SAP, SAP samples, standards documentation and publisher engineering guidance such as AWS, OWASP and OpenTelemetry. Older SAP library pages are retained only for stable classic concepts; they do not establish cloud availability. SAP Notes mentioned in the material may require a customer login and were not treated as publicly inspected full text.\n\n'
-register+=''.join(f'- [{s["title"]}]({s["url"]})\n' for s in sources)
-(ROOT/'review'/'Sources.md').write_text(register,encoding='utf-8')
-
 from build_readme import write_readme
 write_readme(ROOT, modules, questions, visual_items, DATE, quiz_items)
-print(json.dumps({'modules':len(modules),'questions':len(questions),'sources':len(sources),'pdfs':[{'name':p.name,'pages':len(fitz.open(p))} for p in sorted((ROOT/'pdf').glob('*.pdf'))]},indent=2))
+print(json.dumps({'modules':len(modules),'questions':len(questions),'sources':source_count,'pdfs':[{'name':p.name,'pages':len(fitz.open(p))} for p in sorted((ROOT/'pdf').glob('*.pdf'))]},indent=2))
