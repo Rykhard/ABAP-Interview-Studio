@@ -17,11 +17,14 @@ class PublicationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
+        self.public = self.root / 'public'
+        self.public.mkdir()
         for name in ('START_HERE.html', 'README.md', '404.html', '_headers'):
-            (self.root / name).write_text('Public fixture', encoding='utf-8')
+            (self.public / name).write_text('Public fixture', encoding='utf-8')
 
     def test_private_sources_are_not_selected(self):
-        for name in ('tasks/note.md', 'content/en/questions/module.json', 'src/library/template.html', '.env', 'tests/test.js'):
+        for name in ('README.md', 'coding.html', 'assets/old.svg', 'public/config.json',
+                     'public/assets/other.js', 'tasks/note.md', 'content/en/questions/module.json', 'src/library/template.html', '.env', 'tests/test.js'):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('Private fixture', encoding='utf-8')
@@ -29,7 +32,7 @@ class PublicationTests(unittest.TestCase):
                          {'index.html', 'START_HERE.html', 'README.md', '404.html', '_headers'})
 
     def test_nested_hidden_assets_are_rejected(self):
-        path = self.root / 'assets/.private/secret.svg'
+        path = self.root / 'public/assets/.private/secret.svg'
         path.parent.mkdir(parents=True)
         path.write_text('<svg/>', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Non-public'):
@@ -44,14 +47,14 @@ class PublicationTests(unittest.TestCase):
         ]
         for marker in private_markers:
             with self.subTest(kind=marker[:3]):
-                (self.root / 'README.md').write_text(marker, encoding='utf-8')
+                (self.public / 'README.md').write_text(marker, encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'credential.*README.md') as failure:
                     package_site(self.root)
                 self.assertNotIn(marker, str(failure.exception))
                 self.assertFalse((self.root / 'dist').exists())
 
     def test_secret_binding_names_and_instructions_are_safe(self):
-        (self.root / 'README.md').write_text(
+        (self.public / 'README.md').write_text(
             'Configure JOB_RATE_SECRET in Pages. Use env.JOB_RATE_SECRET in the function.',
             encoding='utf-8')
         package_site(self.root)
@@ -75,7 +78,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIsNone(local_target(self.root, Path(), 'https://example.com/'))
 
     def test_unpublished_link_fails_before_output(self):
-        (self.root / 'README.md').write_text('[Private](tasks/private.md)', encoding='utf-8')
+        (self.public / 'README.md').write_text('[Private](tasks/private.md)', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'unpublished'):
             package_site(self.root)
         self.assertFalse((self.root / 'dist').exists())
@@ -99,12 +102,12 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(item['bytes'], len(data))
 
     def test_hashes_cover_local_scripts_and_styles_only(self):
-        source = (Path(__file__).resolve().parents[1] / '_headers').read_bytes()
-        (self.root / '_headers').write_bytes(source)
-        (self.root / 'START_HERE.html').write_bytes(
+        source = (Path(__file__).resolve().parents[1] / 'public/_headers').read_bytes()
+        (self.public / '_headers').write_bytes(source)
+        (self.public / 'START_HERE.html').write_bytes(
             b'<script>first\r\nline</script><script type="application/json">{}</script>'
             b'<style>h1{color:navy}</style><script>next()</script>')
-        (self.root / '404.html').write_bytes(b'<style>p{margin:0}</style>')
+        (self.public / '404.html').write_bytes(b'<style>p{margin:0}</style>')
         headers = static_headers(publication_files(self.root)).decode()
         policy = next(line for line in headers.splitlines() if 'Content-Security-Policy:' in line)
         rules = {rule.split()[0]: rule.split()[1:] for rule in policy.split(':', 1)[1].split(';')}
@@ -121,7 +124,7 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn('unsafe-eval', policy)
 
     def test_unexpected_executable_script_fails_the_build(self):
-        (self.root / 'START_HERE.html').write_text('<script src="https://example.org/a.js"></script>', encoding='utf-8')
+        (self.public / 'START_HERE.html').write_text('<script src="https://example.org/a.js"></script>', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Unexpected script'):
             package_site(self.root)
 

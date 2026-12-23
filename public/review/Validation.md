@@ -10,7 +10,7 @@
 
 The public repository preserves the reviewed study content: 329 questions, 103 multiple-choice challenges, 68 teaching visuals, 10 topics and 41 subtopics. The deployment preparation changes packaging and documentation rather than technical answers.
 
-Run `python scripts/validate.py` with the dependencies in `requirements.txt` installed to check canonical IDs, question references, quiz option contracts, generated web data, Anki exports, PDF bounds and local links. Run `python scripts/build_site.py` to check the deployment allowlist, local links and Cloudflare asset limits using only the Python standard library.
+Run `python scripts/validate.py` with the dependencies in `scripts/requirements-checks.txt` installed to check canonical IDs, question references, quiz option contracts, generated web data, Anki exports, PDF bounds and local links. Run `python scripts/build_site.py` to check the deployment allowlist, local links and Cloudflare asset limits using only the Python standard library.
 
 The prior local application review exercised global search, answer visibility states, topic navigation, practice continuity and progress import/export. These checks establish browser behavior, not SAP runtime correctness. Proposed SAP exercises still require execution in an appropriate SAP environment.
 

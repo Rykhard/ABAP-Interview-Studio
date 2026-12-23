@@ -18,7 +18,7 @@ class CurriculumTests(unittest.TestCase):
                          for module in cls.modules for question in module['questions']}
         cls.topics = {topic['id']: topic for topic in topic_catalog(cls.modules)}
         cls.curriculum = json.loads(
-            (ROOT / 'curriculum' / 'learning.json').read_text(encoding='utf-8'))
+            (ROOT / 'content/curriculum.json').read_text(encoding='utf-8'))
 
     def test_every_question_has_exactly_one_learning_level(self):
         definitions = self.curriculum['levels']

@@ -1,4 +1,4 @@
--r scripts/requirements-checks.txt
+-r requirements-checks.txt
 reportlab==5.0.1
 Pillow>=13.0.0,<14
 charset-normalizer==3.5.2

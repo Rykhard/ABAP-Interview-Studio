@@ -80,6 +80,7 @@ def story_svg(story, title, description):
 
 
 def build_diagram_assets(root, visuals, write_files=True):
+    public = root / 'public'
     translations = [record for file in sorted((root/'content/ru/diagram-labels').glob('*.json'))
                     for record in load_json(file)]
     lookup = {item['id']: item for item in translations}
@@ -88,7 +89,7 @@ def build_diagram_assets(root, visuals, write_files=True):
     svg_ids = {v['id'] for v in visuals if v['image'].endswith('.svg')}
     if set(lookup) != svg_ids:
         raise ValueError('Missing or extra diagram translations: ' + str(set(lookup) ^ svg_ids))
-    stories = {item['id']: item for item in load_json(root/'visuals/accessible-stories.json')}
+    stories = {item['id']: item for item in load_json(public/'visuals/accessible-stories.json')}
     if set(stories) != {v['id'] for v in visuals if not v['image'].endswith('.svg')}:
         raise ValueError('Missing accessible illustration replacement')
     ru_visuals = {v['id']: v for v in load_json(root/'content/ru/visuals.json')}
@@ -105,7 +106,7 @@ def build_diagram_assets(root, visuals, write_files=True):
                 panels = story['panels']
             else:
                 record = lookup[ident]
-                tree = ET.parse(root/visual['image']).getroot()
+                tree = ET.parse(public/visual['image']).getroot()
                 labels = list(tree.iter('{' + NS + '}text'))
                 if [node.text or '' for node in labels] != [entry['en'] for entry in record['labels']]:
                     raise ValueError('Stale diagram label translation: ' + ident)
@@ -146,8 +147,8 @@ def build_diagram_assets(root, visuals, write_files=True):
                 path = Path('assets/localized-diagrams')/locale/theme/(ident+'.svg')
                 paths[theme] = path.as_posix()
                 if write_files:
-                    (root/path).parent.mkdir(parents=True, exist_ok=True)
-                    (root/path).write_text(exported, encoding='utf-8')
+                    (public/path).parent.mkdir(parents=True, exist_ok=True)
+                    (public/path).write_text(exported, encoding='utf-8')
             result[locale][ident] = {'svg': inline, 'description': description,
                                     'panels': panels, 'kind': stories[ident]['kind'] if panels else 'svg',
                                     'downloads': paths}

@@ -7,14 +7,20 @@ The web build uses Python's standard library. Use Python 3.12 and Node.js 22.13 
 ```sh
 python -m venv .venv
 # Activate the virtual environment in your shell.
-python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip install --only-binary=:all: -r scripts/requirements-publishing.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 ```
 
 Use `npm.cmd` and `npx.cmd` on Windows if script execution policy blocks PowerShell launchers. Set `CHROME_PATH` to an installed Chrome executable for local diagnostics.
 
-The full requirements include the offline publishing toolchain. For the same Python checks as CI, install only `scripts/requirements-checks.txt` in a fresh environment. That set reads the existing PDF files. The [security guide](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/SECURITY.md) documents the separate publishing environment.
+The full requirements include the offline publishing toolchain. For the same Python checks as CI, install only `scripts/requirements-checks.txt` in a fresh environment. That set reads the existing PDF files. The [security guide](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/.github/SECURITY.md) documents the separate publishing environment.
+
+## Folders and outputs
+
+Use `src/` and `content/` for browser behavior and learning material. The portable edition lives in `public/`. The web builder regenerates its three HTML pages and selected guides. Its `docs/` and `review/` directories include the public maintenance notes and the source register. The root README and portable start guide come from `scripts/build_readme.py`.
+
+Local checks and Pages use `dist/`. This ignored build includes the runtime worker and generated headers. Run browser tests through `npm run test:browser` to load `tests/playwright.config.cjs`.
 
 ## Choose a source
 
@@ -25,14 +31,14 @@ The full requirements include the offline publishing toolchain. For the same Pyt
 
 ## Build and preview
 
-Run `python scripts/build.py` after editing teaching material, illustrations or the README generator. This refreshes the committed guides, diagrams, Anki decks, PDF files and HTML pages. The reviewed date in the builder controls the default PDF metadata.
+Run `python scripts/build.py` after editing teaching material or illustrations. This refreshes the committed guides, diagrams, Anki decks, PDF files and HTML pages. The review date in `scripts/study_catalog.py` controls the default PDF metadata. The web build below also refreshes both README files without the PDF toolchain.
 
 ```sh
 python scripts/build_site.py
 node tests/serve.cjs
 ```
 
-Open [the local preview](http://127.0.0.1:8794/). It uses the generated response headers. Stop it with Ctrl+C before the Playwright run, which starts its own server. To check the portable edition, open `START_HERE.html` directly and follow both tool links.
+Open [the local preview](http://127.0.0.1:8794/). It uses the generated response headers. Stop it with Ctrl+C before the Playwright run, which starts its own server. To check the portable edition, open `public/START_HERE.html` directly and follow both tool links.
 
 ## Verify the change
 

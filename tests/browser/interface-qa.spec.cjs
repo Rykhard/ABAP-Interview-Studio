@@ -1,5 +1,5 @@
 const {test, expect} = require('@playwright/test');
-const curriculum = require('../../curriculum/learning.json');
+const curriculum = require('../../content/curriculum.json');
 
 test('answer batches retain the full navigation set and loaded count across language changes', async ({page}) => {
   await page.goto('/?lang=en#view=list');

@@ -67,18 +67,18 @@ class ToolPublicationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ('src/coding', 'src/shared', 'assets'):
+        for directory in ('src/coding', 'src/shared', 'public/assets'):
             (self.root / directory).mkdir(parents=True)
         for name in ('README.md', 'START_HERE.html', '404.html'):
-            (self.root / name).write_text('Reading page', encoding='utf-8')
-        (self.root / '_headers').write_bytes((ROOT / '_headers').read_bytes())
+            (self.root / 'public' / name).write_text('Reading page', encoding='utf-8')
+        (self.root / 'public/_headers').write_bytes((ROOT / 'public/_headers').read_bytes())
 
     def test_worker_is_explicit_and_other_scripts_stay_private(self):
-        for name in ('src/coding/abap-simulator.js', 'src/shared/other.js', 'assets/other.js'):
+        for name in ('src/coding/abap-simulator.js', 'src/shared/other.js', 'public/assets/other.js'):
             (self.root / name).write_text('/* test */', encoding='utf-8')
         self.assertFalse(any(k.endswith('.js') for k in publication_files(self.root)))
         for page in ('coding', 'interview'):
-            (self.root / f'{page}.html').write_text(
+            (self.root / 'public' / f'{page}.html').write_text(
                 f'<style>.{page}{{display:block}}</style><script>{page}()</script>', encoding='utf-8')
         files = publication_files(self.root)
         self.assertEqual([k for k in files if k.endswith('.js')], ['assets/abap-simulator.js'])
@@ -91,7 +91,7 @@ class ToolPublicationTests(unittest.TestCase):
                 self.assertIn("'sha256-" + digest + "'", policy)
 
     def test_coding_page_needs_the_local_worker(self):
-        (self.root / 'coding.html').write_text('Exercise', encoding='utf-8')
+        (self.root / 'public/coding.html').write_text('Exercise', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Missing publication asset'):
             publication_files(self.root)
 
@@ -102,7 +102,7 @@ class ToolPublicationTests(unittest.TestCase):
             (self.root / folder / name).write_bytes((ROOT / folder / name).read_bytes())
         payload = {'tasks': ['</script><em>sample</em>']}
         build_tools.page(self.root, 'coding', 'Live coding', 'live-coding', payload, ['live-coding.js'])
-        page = (self.root / 'coding.html').read_text(encoding='utf-8')
+        page = (self.root / 'public/coding.html').read_text(encoding='utf-8')
         self.assertNotIn(payload['tasks'][0], page)
         self.assertIn(json.dumps(payload['tasks'][0]).replace('<', '\\u003c'), page)
 

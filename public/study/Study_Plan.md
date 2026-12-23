@@ -48,4 +48,4 @@ Use **Questions only** if you prefer to answer aloud before reading. Optional pr
 
 ## Other formats
 
-The repository includes printable guides, a [visual gallery](../visuals/README.md) and Anki decks in `flashcards/`. The [editorial guide](../docs/Learning.md) describes the reviewed sources and [reading paths](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/curriculum/learning.json).
+The repository includes printable guides, a [visual gallery](../visuals/README.md) and Anki decks in `public/flashcards/`. The [editorial guide](../docs/Learning.md) describes the reviewed sources and [reading paths](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/content/curriculum.json).

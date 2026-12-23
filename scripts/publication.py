@@ -66,24 +66,24 @@ def static_headers(files):
 def publication_files(root):
     """Select public assets and reject escaped paths before writing any output."""
     root = root.resolve()
-    files = {'index.html': root / 'START_HERE.html',
-             'START_HERE.html': root / 'START_HERE.html'}
-    files.update({name: root / name for name in ('README.md', '404.html', '_headers')})
-    for name in ('coding.html', 'interview.html'):
-        if (root / name).is_file():
-            files[name] = root / name
-    # Keep worker publication explicit. No arbitrary scripts or source trees.
+    public = root / 'public'
+    files = {'index.html': public / 'START_HERE.html'}
+    for name in ('START_HERE.html', 'README.md', '404.html', '_headers'):
+        files[name] = public / name
+    for name in ('coding.html', 'interview.html', '_routes.json'):
+        if (public / name).is_file():
+            files[name] = public / name
+    for directory, extensions in PUBLIC_DIRECTORIES.items():
+        for path in (public / directory).rglob('*'):
+            if path.is_file() and path.suffix.lower() in extensions:
+                files[path.relative_to(public).as_posix()] = path
+
+    # Only the interpreter is served from outside the portable edition.
     if 'coding.html' in files:
         files['assets/abap-simulator.js'] = root / 'src/coding/abap-simulator.js'
-    if (root / '_routes.json').is_file():
-        files['_routes.json'] = root / '_routes.json'
-    for directory, extensions in PUBLIC_DIRECTORIES.items():
-        for path in (root / directory).rglob('*'):
-            if path.is_file() and path.suffix.lower() in extensions:
-                files[path.relative_to(root).as_posix()] = path
     for name, source in files.items():
-        if not source.resolve().is_relative_to(root):
-            raise ValueError('Publication source escapes repository: ' + name)
+        if source.resolve() != source:
+            raise ValueError('Publication source must be a regular path: ' + name)
         if not source.is_file():
             raise ValueError('Missing publication asset: ' + name)
         if source.stat().st_size > 25 * 1024 * 1024:

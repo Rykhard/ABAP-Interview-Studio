@@ -10,7 +10,7 @@ def make_catalog(root, modules):
     placements = {ident: (topic['title'], section['title'])
                   for topic in topic_catalog(modules) for section in topic['sections']
                   for ident in section['questionIds']}
-    learning = json.loads((root / 'curriculum/learning.json').read_text(encoding='utf-8'))
+    learning = json.loads((root / 'content/curriculum.json').read_text(encoding='utf-8'))
     result = []
     for module in modules:
         russian = json.loads((root / 'content/ru/questions' / (module['id'] + '.json')).read_text(encoding='utf-8-sig'))

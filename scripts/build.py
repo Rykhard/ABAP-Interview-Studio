@@ -1,11 +1,10 @@
 """Build portable study artifacts from the reviewed English question bank.
 
-Run from any directory with the dependencies in requirements.txt installed.
+Run from any directory with the dependencies in scripts/requirements-publishing.txt installed.
 The content JSON files and study Markdown files are the editable sources.
 """
 import csv
 import os
-from datetime import datetime, timezone
 import html
 import json
 import re
@@ -29,11 +28,10 @@ from illustrations.foundations_deep import build_foundations_deep_visuals
 from illustrations.patterns import build_pattern_visuals
 from illustrations.delivery_hana import build_delivery_hana_visuals
 from illustrations.save_sequence import build_save_sequence_visuals
-from study_catalog import anki_front, ordered_modules, is_cloud, catalog
+from study_catalog import REVIEWED, REVIEW_DATE as DATE, anki_front, ordered_modules, is_cloud, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEWED = datetime(2026, 12, 23, tzinfo=timezone.utc)
-DATE = REVIEWED.strftime('%d %B %Y').lstrip('0')
+PUBLIC = ROOT / 'public'
 # Keep PDF timestamps and document IDs stable when rebuilding the same edition.
 os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(REVIEWED.timestamp())))
 INK = colors.HexColor('#122b3e')
@@ -42,7 +40,7 @@ TEAL = colors.HexColor('#126554')
 ORANGE = colors.HexColor('#bf531f')
 LINE = colors.HexColor('#d9e0df')
 for folder in ['topics','pdf','flashcards','visuals','review','study']:
-    (ROOT/folder).mkdir(exist_ok=True)
+    (PUBLIC/folder).mkdir(exist_ok=True)
 modules = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'content/en/questions').glob('*.json'))]
 modules = ordered_modules(modules)
 questions = [dict(q, module=m['id'], moduleTitle=m['title']) for m in modules for q in m['questions']]
@@ -67,7 +65,7 @@ for v in visual_items:
     v['image']='visuals/'+v['id']+('.png' if v.get('raster') else '.svg')
     assert all(ident in lookup for ident in v['questions']), v['id']
 visual_metadata=[{k:value for k,value in v.items() if k!='drawing'} for v in visual_items]
-(ROOT/'visuals'/'catalog.json').write_text(json.dumps(visual_metadata,indent=2),encoding='utf-8')
+(PUBLIC/'visuals'/'catalog.json').write_text(json.dumps(visual_metadata,indent=2),encoding='utf-8')
 def related_visuals(q):
     return [v for v in visual_items if q['id'] in v['questions']]
 
@@ -88,7 +86,7 @@ for m in modules:
     text+=''.join(md_question(q) for q in m['questions'])
     text+='## Official references\n\n'+''.join(f"- [{s['title']}]({s['url']})\n" for s in m['sources'])
     if not m['sources']: text+='These are rehearsal structures. Populate them with your own truthful experience.\n'
-    (ROOT/'topics'/(m['id']+'.md')).write_text(text,encoding='utf-8')
+    (PUBLIC/'topics'/(m['id']+'.md')).write_text(text,encoding='utf-8')
 
 def reference_back(q):
     return '<br><br><b>Read and verify</b><ul>'+''.join('<li><a href="'+html.escape(ref['url'],quote=True)+'">'+html.escape(ref['title'])+'</a><br>'+html.escape(ref.get('note',''))+'</li>' for ref in q.get('references',[]))+'</ul>' if q.get('references') else ''
@@ -100,14 +98,14 @@ def senior_back(q):
     if q['level']!='Senior':return ''
     return '<br><br><b>Interviewer follow-ups</b><ul>'+''.join('<li>'+html.escape(x)+'</li>' for x in q['followups'])+'</ul><b>Strong answer criteria</b><ul>'+''.join('<li>'+html.escape(x)+'</li>' for x in q['signals'])+'</ul><b>Verification evidence</b><br>'+html.escape(q['evidence'])
 
-with (ROOT/'flashcards'/'ABAP_Interview_Anki.tsv').open('w',encoding='utf-8',newline='') as f:
+with (PUBLIC/'flashcards'/'ABAP_Interview_Anki.tsv').open('w',encoding='utf-8',newline='') as f:
     writer=csv.writer(f,delimiter='\t',lineterminator='\n')
     for q in questions:
         front=html.escape(anki_front(q))
         back='<b>Short answer</b><br>'+anki_paragraphs(q['answer'])+'<br><br><b>Reasoning and example</b><br>'+anki_paragraphs(q['detail'])+'<br><br><b>Avoid this mistake</b><br>'+html.escape(q['pitfall'])
         writer.writerow([front,back+senior_back(q)+reference_back(q),'ABAP_Interview '+q['module'].replace('-','_')+' '+q['level']])
 
-with (ROOT/'flashcards'/'ABAP_Interview_Anki.tsv').open(encoding='utf-8',newline='') as source, (ROOT/'flashcards'/'ABAP_Cloud_Senior_Anki.tsv').open('w',encoding='utf-8',newline='') as target:
+with (PUBLIC/'flashcards'/'ABAP_Interview_Anki.tsv').open(encoding='utf-8',newline='') as source, (PUBLIC/'flashcards'/'ABAP_Cloud_Senior_Anki.tsv').open('w',encoding='utf-8',newline='') as target:
     writer=csv.writer(target,delimiter='\t',lineterminator='\n')
     writer.writerows(row for row in csv.reader(source,delimiter='\t') if row[2].endswith(' Senior') and any(m['id'].replace('-','_') in row[2] for m in modules if is_cloud(m)))
 
@@ -149,12 +147,12 @@ def page_chrome(canvas,doc):
     canvas.drawRightString(w-46,24,str(doc.page))
     canvas.restoreState()
 def build_pdf(name,story):
-    doc=StudyDoc(str(ROOT/'pdf'/name),pagesize=A4,rightMargin=46,leftMargin=46,topMargin=54,bottomMargin=50,title=name.replace('_',' ').replace('.pdf',''),author='ABAP Interview Preparation',pageCompression=1)
+    doc=StudyDoc(str(PUBLIC/'pdf'/name),pagesize=A4,rightMargin=46,leftMargin=46,topMargin=54,bottomMargin=50,title=name.replace('_',' ').replace('.pdf',''),author='ABAP Interview Preparation',pageCompression=1)
     doc.build(story,onFirstPage=page_chrome,onLaterPages=page_chrome)
 def heading(text,bookmark):
     obj=p(text,'SectionTitle');obj.bookmark=bookmark;return obj
 def cover(title,subtitle):
-    return [Spacer(1,65),p('ABAP INTERVIEW PREPARATION','LabelStudy'),p(title,'CoverTitle'),p(subtitle,'SubTitle'),Spacer(1,18),p(f'{len(questions)} questions across {len(modules)} study segments. Reviewed {DATE}.'),p('Use the short answers for oral rehearsal. The examples and pitfalls prepare you for follow-up questions. Choose the target SAP edition and release before applying an implementation detail.'),Spacer(1,20),p('Open abap-interview-studio.pages.dev online, or download the repository and open START_HERE.html for offline study. The PDF is a portable reading and printing edition.','SmallStudy'),PageBreak()]
+    return [Spacer(1,65),p('ABAP INTERVIEW PREPARATION','LabelStudy'),p(title,'CoverTitle'),p(subtitle,'SubTitle'),Spacer(1,18),p(f'{len(questions)} questions across {len(modules)} study segments. Reviewed {DATE}.'),p('Use the short answers for oral rehearsal. The examples and pitfalls prepare you for follow-up questions. Choose the target SAP edition and release before applying an implementation detail.'),Spacer(1,20),p('Open abap-interview-studio.pages.dev online, or download the repository and open public/START_HERE.html for offline study. The PDF is a portable reading and printing edition.','SmallStudy'),PageBreak()]
 
 def text(d,x,y,s,size=12,color=INK,bold=False):
     d.add(String(x,y,clean(s),fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,fillColor=color))
@@ -203,17 +201,17 @@ def diagrams():
     text(d,30,37,'Placement does not determine the Clean Core level. Check dependencies separately.',12,INK,True)
     output['extensibility-decision']=d
     for name,d in output.items():
-        renderSVG.drawToFile(d,str(ROOT/'visuals'/(name+'.svg')))
-        doc=fitz.open(stream=renderPDF.drawToString(d),filetype='pdf');doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(ROOT/'visuals'/(name+'.png'));doc.close()
+        renderSVG.drawToFile(d,str(PUBLIC/'visuals'/(name+'.svg')))
+        doc=fitz.open(stream=renderPDF.drawToString(d),filetype='pdf');doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(PUBLIC/'visuals'/(name+'.png'));doc.close()
     return output
 
 figures=diagrams()
 for v in visual_items:
     if 'drawing' in v:
         d=v['drawing'];figures[v['id']]=d
-        renderSVG.drawToFile(d,str(ROOT/'visuals'/(v['id']+'.svg')))
+        renderSVG.drawToFile(d,str(PUBLIC/'visuals'/(v['id']+'.svg')))
         doc=fitz.open(stream=renderPDF.drawToString(d),filetype='pdf')
-        doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(ROOT/'visuals'/(v['id']+'.png'))
+        doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(PUBLIC/'visuals'/(v['id']+'.png'))
         doc.close()
 
 # The offline app embeds the current drawings and validates their translated labels.
@@ -226,7 +224,7 @@ def scaled(d):
 
 def visual_flow(v):
     if v.get('raster'):
-        img=Image(str(ROOT/v['image']));ratio=503/img.imageWidth
+        img=Image(str(PUBLIC/v['image']));ratio=503/img.imageWidth
         img.drawWidth=503;img.drawHeight=img.imageHeight*ratio
         return img
     return scaled(figures[v['id']])
@@ -245,13 +243,13 @@ for v in visual_items:
     gallery+=f"## {v['title']}\n\n![{v['title']}]({v['id']+'.png'})\n\n{v['caption']}\n\n**Explain it:** {v['recall']}\n\n**Limit:** {v['limit']}\n\n**Questions:** "+', '.join(v['questions'])+'\n\n'
     gallery+=f"[Full-size PNG]({v['id']}.png)"+(f" | [Editable SVG]({v['id']}.svg)" if not v.get('raster') else '')+'\n\n'
 atlas.pop();build_pdf('ABAP_Visual_Atlas.pdf',atlas)
-(ROOT/'visuals'/'README.md').write_text(gallery.rstrip()+'\n',encoding='utf-8')
+(PUBLIC/'visuals'/'README.md').write_text(gallery.rstrip()+'\n',encoding='utf-8')
 
 # The illustrated Anki option deliberately uses flat media names, as Anki expects.
 import shutil
-media_dir=ROOT/'flashcards'/'media';media_dir.mkdir(exist_ok=True)
-for v in visual_items:shutil.copy2(ROOT/'visuals'/(v['id']+'.png'),media_dir/(v['id']+'.png'))
-with (ROOT/'flashcards'/'ABAP_Interview_Illustrated_Anki.tsv').open('w',encoding='utf-8',newline='') as f:
+media_dir=PUBLIC/'flashcards'/'media';media_dir.mkdir(exist_ok=True)
+for v in visual_items:shutil.copy2(PUBLIC/'visuals'/(v['id']+'.png'),media_dir/(v['id']+'.png'))
+with (PUBLIC/'flashcards'/'ABAP_Interview_Illustrated_Anki.tsv').open('w',encoding='utf-8',newline='') as f:
     writer=csv.writer(f,delimiter='\t',lineterminator='\n')
     for q in questions:
         front=html.escape(anki_front(q))
@@ -292,7 +290,7 @@ quick_ids += ['BASE-01','BASE-04','BASE-06','BASE-12','BASE-16','OODEEP-01','OOD
 assert all(x in lookup for x in quick_ids)
 quick='# ABAP quick revision\n\nUse these questions for the final review. For deeper context, follow the question ID in the complete topic guide.\n\n'
 quick+=''.join(md_question(lookup[x]) for x in quick_ids)
-(ROOT/'study'/'Quick_Revision.md').write_text(quick.rstrip()+'\n',encoding='utf-8')
+(PUBLIC/'study'/'Quick_Revision.md').write_text(quick.rstrip()+'\n',encoding='utf-8')
 story=cover('ABAP quick revision','Senior Cloud decisions first, followed by essential concepts and common traps')
 story.extend([heading('Clean Core at a glance','quick-levels'),scaled(figures['clean-core-levels']),Spacer(1,16),p('Use the correct scope','Question'),p('These levels describe extension dependency choices. The ATC mapping is for the configured Clean Core usage checks. Public edition and ABAP for Cloud Development do not become unrestricted simply because a classic option exists in another edition.'),PageBreak()])
 current=None
@@ -356,18 +354,16 @@ def markdown_story(content,compact=False):
         flow.append(rich(md_inline(paragraph)))
     return flow
 story=cover('ABAP practice workbook','Thirteen interview scenarios with model answers, a mock interview and a study plan')
-story+=markdown_story((ROOT/'study'/'Practice_Workbook.md').read_text(encoding='utf-8'))
+story+=markdown_story((PUBLIC/'study'/'Practice_Workbook.md').read_text(encoding='utf-8'))
 story.extend([PageBreak(),heading('Extension placement reference','placement'),scaled(figures['extensibility-decision']),PageBreak(),heading('Study plan','study-plan')])
-story+=markdown_story((ROOT/'study'/'Study_Plan.md').read_text(encoding='utf-8'))
+story+=markdown_story((PUBLIC/'study'/'Study_Plan.md').read_text(encoding='utf-8'))
 build_pdf('ABAP_Practice_Workbook.pdf',story)
 
 story=cover('Senior ABAP Cloud mock interview','Six connected cases, code diagnosis, model reasoning and a 75-minute self-check')
 styles['BodyStudy'].fontSize=9.5;styles['BodyStudy'].leading=13.2;styles['BodyStudy'].spaceAfter=6
 styles['Question'].spaceBefore=9;styles['Question'].spaceAfter=5
 styles['SectionTitle'].fontSize=19;styles['SectionTitle'].leading=23
-story+=markdown_story((ROOT/'study'/'Senior_Mock_Interview.md').read_text(encoding='utf-8'),compact=True)
+story+=markdown_story((PUBLIC/'study'/'Senior_Mock_Interview.md').read_text(encoding='utf-8'),compact=True)
 build_pdf('ABAP_Cloud_Senior_Mock.pdf',story)
 
-from build_readme import write_readme
-write_readme(ROOT, modules, questions, visual_items, DATE, quiz_items)
-print(json.dumps({'modules':len(modules),'questions':len(questions),'sources':source_count,'pdfs':[{'name':p.name,'pages':len(fitz.open(p))} for p in sorted((ROOT/'pdf').glob('*.pdf'))]},indent=2))
+print(json.dumps({'modules':len(modules),'questions':len(questions),'sources':source_count,'pdfs':[{'name':p.name,'pages':len(fitz.open(p))} for p in sorted((PUBLIC/'pdf').glob('*.pdf'))]},indent=2))

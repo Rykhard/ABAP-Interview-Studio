@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 
+from build_readme import write_readme
 from build_sources import question_path, write_sources
 from build_tools import build_tools
 from code_examples import load_examples, write_example_guide
@@ -69,17 +70,18 @@ def library_styles(root):
 
 
 def write_studio(root, modules, visual_metadata, quiz_items):
+    public = root / 'public'
     write_catalog(root, modules)
-    build_dark_visuals(root, visual_metadata)
+    build_dark_visuals(public, visual_metadata)
     diagrams = build_diagram_assets(root, visual_metadata)
     questions = {q['id'] for module in modules for q in module['questions']}
     lessons = load_lessons(root, questions)
     examples = load_examples(root, questions)
-    write_lesson_guide(root, lessons)
-    write_example_guide(root, examples)
+    write_lesson_guide(public, lessons)
+    write_example_guide(public, examples)
 
     topics = topic_catalog(modules)
-    learning = read_json(root / 'curriculum/learning.json')
+    learning = read_json(root / 'content/curriculum.json')
     russian = localized_payloads(root, modules, topics, examples, lessons, quiz_items, visual_metadata)
     translations = read_json(root / 'content/ru/ui.json')
     template = (root / 'src/library/template.html').read_text(encoding='utf-8-sig')
@@ -98,7 +100,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
         '__LESSON_DATA__': payload(lessons),
         '__QUIZ__': payload(quiz_items),
         '__INTERACTIVE_DATA__': payload({
-            'en': read_json(root / 'visuals/interactive-scenes.json'),
+            'en': read_json(public / 'visuals/interactive-scenes.json'),
             'ru': read_json(root / 'content/ru/interactive-scenes.json'),
         }),
     }
@@ -106,10 +108,11 @@ def write_studio(root, modules, visual_metadata, quiz_items):
         template = template.replace(token, value)
     if re.search(r'__(?!INSTANCE__)[A-Z][A-Z_]+__', template):
         raise ValueError('Unresolved application template token')
-    (root / 'START_HERE.html').write_text(template, encoding='utf-8', newline='\n')
+    (public / 'START_HERE.html').write_text(template, encoding='utf-8', newline='\n')
     build_tools(root, modules, russian, topics, learning)
-    write_topic_map(root, modules, topics, learning)
-    return write_sources(root, modules, topics, examples, lessons)
+    write_topic_map(public, modules, topics, learning)
+    write_readme(root, topics, questions, visual_metadata, quiz_items, lessons, examples)
+    return write_sources(public, modules, topics, examples, lessons)
 
 
 def write_topic_map(root, modules, topics, learning):
@@ -139,7 +142,7 @@ if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     english = root / 'content/en'
     modules = ordered_modules([read_json(path) for path in sorted((english / 'questions').glob('*.json'))])
-    visuals = read_json(root / 'visuals/catalog.json')
+    visuals = read_json(root / 'public/visuals/catalog.json')
     quizzes = [item for path in sorted((english / 'quiz').glob('*.json')) for item in read_json(path)]
     write_studio(root, modules, visuals, quizzes)
     print(f'Built offline studio: {len(topic_catalog(modules))} topics, '

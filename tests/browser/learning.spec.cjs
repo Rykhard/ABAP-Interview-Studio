@@ -1,5 +1,5 @@
 const {test, expect} = require('@playwright/test');
-const curriculum = require('../../curriculum/learning.json');
+const curriculum = require('../../content/curriculum.json');
 
 for (const locale of ['en', 'ru']) {
   test(`${locale}: learning filters persist and transfer to practice`, async ({page}) => {

@@ -11,18 +11,18 @@ If a credential may have been published, revoke or rotate it at the provider, re
 - Reading, search and ordinary practice work locally. Saved lists, preferences and progress belong to the browser. People who share a browser profile may see them. Treat progress exports as private.
 - Live coding uses a bounded parser and interpreter. On the hosted site the browser runs it in a dedicated Web Worker. Portable files use the embedded interpreter. Stay within the published subset and use synthetic examples.
 - The interviewer matches keywords locally. Notes and source drafts live in page memory. Presentation mode hides guidance for screen sharing. The solution bank remains public.
-- The optional job assistant sends text to a Pages Function and Workers AI after submission. Use anonymous requirements. The [service guide](docs/Job_Preparation.md) describes the request, provider boundary, pseudonymous rate limits, logging and retention.
+- The optional job assistant sends text to a Pages Function and Workers AI after submission. Use anonymous requirements. The [service guide](../public/docs/Job_Preparation.md) describes the request, provider boundary, pseudonymous rate limits, logging and retention.
 
 ## Before publishing
 
 Keep `JOB_RATE_SECRET` in a Pages secret and bind Workers AI on the server. Keep production and preview separate. Never put access keys in HTML, browser JavaScript, example configuration or build logs.
 
-Run `python scripts/public_safety.py` after staging changes, then review the diff. This filter checks tracked file names and recognizable credential patterns in text. It cannot recognize every credential or inspect arbitrary binary content. Run `npm audit` for the pinned development toolchain. Follow the [deployment checks](docs/Deployment.md) after publication.
+Run `python scripts/public_safety.py` after staging changes, then review the diff. This filter checks tracked file names and recognizable credential patterns in text. It cannot recognize every credential or inspect arbitrary binary content. Run `npm audit` for the pinned development toolchain. Follow the [deployment checks](../public/docs/Deployment.md) after publication.
 
 The site build allowlists published assets, hashes inline scripts and style sheets, and limits worker and network origins. Function responses set their own security headers. These controls cover the application code and its deployment artifacts. They cannot establish that an external account or device is uncompromised.
 
 ## Publishing tools
 
-The web build uses the Python standard library. The quality workflow installs only PyMuPDF to inspect the checked-in PDF files. Use a separate environment with the full requirements to regenerate the printable material and icons. Use trusted repository assets and review changes before running the build.
+The web build uses the Python standard library. The quality workflow installs only PyMuPDF to inspect the checked-in PDF files. Use a separate environment with [the publishing requirements](../scripts/requirements-publishing.txt) to regenerate the printable material and icons. Use trusted repository assets and review changes before running the build.
 
 On 23 December 2026 the full build was tested with Pillow 13.0.0. The [Pillow ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) still covered this version. The project does not call ImageMath or accept uploads for these tools. The dependency range allows subsequent 13.x fixes. Check for an updated release before rebuilding locally.

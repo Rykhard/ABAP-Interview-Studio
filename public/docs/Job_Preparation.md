@@ -19,7 +19,7 @@ The portable `dist.zip` is **static only**. Uploading that archive through the d
 5. Set `JOB_AI_MODEL` to `@cf/meta/llama-3.3-70b-instruct-fp8-fast` and `JOB_DAILY_LIMIT` to a value from 1 to 50 (default 50). Set `JOB_PREP_ENABLED=true` only for an authorized environment after validation.
 6. Verify the account's actual plan and Workers AI usage in the Cloudflare dashboard. This code does not change billing, select a paid fallback, or upgrade a plan. Other applications may consume the same account allowance. The local guard is not an account-wide billing control.
 
-`wrangler.example.jsonc` is secret-free and disabled. Its database ID is a placeholder: it is **not** an active production configuration. Set bindings through the Pages dashboard, or copy it to ignored `wrangler.local.jsonc` and replace the database ID. A binding/configuration change requires an authorized redeployment before it affects the hosted site.
+The template at `server/wrangler.example.jsonc` uses a placeholder database ID and disables the service by default. Configure bindings in the Pages dashboard. For a local copy, place the template at `wrangler.local.jsonc` in the repository root so its relative paths resolve correctly. The local file is ignored by Git. Keep credentials outside both files. Deploy binding changes to the intended environment.
 
 ## Local development and checks
 

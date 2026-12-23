@@ -1,5 +1,5 @@
 const {test, expect} = require('@playwright/test');
-const modules = require('../../curriculum/learning.json');
+const modules = require('../../content/curriculum.json');
 
 const listen = page => {
   const issues = [];

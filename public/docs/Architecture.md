@@ -7,21 +7,22 @@ The [library](../START_HERE.html), [coding workspace](../coding.html) and [inter
 | Area | Source | Responsibility |
 | --- | --- | --- |
 | Reading | `content/en/`, `content/ru/` | Paired question modules, quizzes, lessons and code walkthroughs |
-| Curriculum | `curriculum/learning.json`, `scripts/study_topics.py` | Topic membership, levels, prerequisites and optional paths |
+| Curriculum | `content/curriculum.json`, `scripts/study_topics.py` | Topic membership, levels, prerequisites and optional paths |
 | Library | `src/library/` | Reading modes, navigation, diagrams, practice and saved collections |
 | Styles | `src/library/styles/` | Theme, responsive layout, code, diagrams and reduced motion |
 | Shared code | `src/shared/` | Term normalization and bilingual search, common tool markup and interaction |
 | Live coding | `content/coding/`, `src/coding/` | Exercise data, editor and bounded ABAP interpreter |
 | Interviewer | `content/interview/`, `src/interview/` | Local ranking, editable plans and rapid rounds |
-| Diagrams | `scripts/illustrations/`, `visuals/`, `scripts/diagram_assets.py` | Original examples, accessible descriptions, SVG validation and language variants |
+| Diagrams | `scripts/illustrations/`, `public/visuals/`, `scripts/diagram_assets.py` | Original examples, accessible descriptions, SVG validation and language variants |
 | Optional service | `functions/api/`, `server/` | Match an anonymous role description to existing question IDs |
+| Offline edition | `public/` | All portable pages, guides, illustrations, downloads and public documentation |
 | Tests | `tests/` | Browser and unit checks, local preview and synthetic evaluation fixtures |
 
 ## Build sequence
 
 1. `scripts/build.py` loads the English bank, rebuilds illustrations and writes the English study and print exports. It builds the browser pages after rendering diagrams so the localized labels match the current images.
-2. `scripts/build_web.py` loads the curriculum, validates translations, indexes code and lesson associations, and assembles `START_HERE.html`. Feature scripts share the library's page scope. The compiler joins them in a defined order and translates reviewed expressions before adding bilingual components. Both language branches receive syntax checks.
-3. `scripts/build_tools.py` assembles `coding.html` and `interview.html`. The latter gets the current study answers and evaluation criteria by ID. The [tool guide](Interview_Tools.md) describes the two local workflows.
+2. `scripts/build_web.py` loads the curriculum, validates translations, indexes code and lesson associations, and assembles `public/START_HERE.html`. Feature scripts share the library's page scope. The compiler joins them in a defined order and translates reviewed expressions before adding bilingual components. Both language branches receive syntax checks.
+3. `scripts/build_tools.py` assembles `public/coding.html` and `public/interview.html`. The latter gets the current study answers and evaluation criteria by ID. The [tool guide](Interview_Tools.md) describes the two local workflows.
 4. `scripts/build_site.py` rebuilds the web layer with the standard library, then runs `scripts/publication.py`. The packager selects public files, checks local links, scans for recognizable credential patterns, generates the content security policy, and writes the manifest and ZIP. Cloudflare publishes only the generated `dist/` directory and the configured Pages Function.
 
 ## Client behavior

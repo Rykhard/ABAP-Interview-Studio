@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const planner = require('../src/interview/interview-planner.js');
 
-const html=fs.readFileSync('interview.html','utf8');
+const html=fs.readFileSync('public/interview.html','utf8');
 const bank=JSON.parse(html.match(/<script id="toolData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const byId=new Map(bank.questions.map(q=>[q.id,q]));
 
@@ -123,7 +123,7 @@ test('all canonical IDs resolve exactly before a title containing the same token
 
 test('both task pickers share a bilingual ID and title index',()=>{
   const terms=require('../src/shared/search-terms.js');
-  const tasks=JSON.parse(fs.readFileSync('coding.html','utf8')
+  const tasks=JSON.parse(fs.readFileSync('public/coding.html','utf8')
     .match(/<script id="toolData" type="application\/json">([\s\S]*?)<\/script>/)[1]).tasks;
   for (const list of [tasks,bank.exercises]) for (const item of list) {
     assert.deepEqual(terms.search(list,item.id.toLowerCase().replace('-',' ')).map(x=>x.id),[item.id]);

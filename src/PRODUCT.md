@@ -32,7 +32,7 @@ Readers switch between English and Russian, a desktop at work and a phone betwee
 
 ## Evidence on hand
 
-The authored question bank lives in `content/en/questions/`, with its Russian counterpart in `content/ru/questions/`. Paths live in `curriculum/learning.json`. Quizzes, worked examples and illustrations have separate reviewed sources. The app explains SAP behavior through examples. It has no connection to a learner's SAP system.
+The authored question bank lives in `content/en/questions/`, with its Russian counterpart in `content/ru/questions/`. Paths live in `content/curriculum.json`. Quizzes, worked examples and illustrations have separate reviewed sources. The app explains SAP behavior through examples. It has no connection to a learner's SAP system.
 
 ## Accessibility and inclusion
 

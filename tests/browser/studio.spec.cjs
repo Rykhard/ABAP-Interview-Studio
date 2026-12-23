@@ -8,7 +8,7 @@ for (const locale of ['en', 'ru']) for (const width of [390, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({width, height: 950});
     await page.goto(`/?lang=${locale}`);
-    await expect(page.locator('.topic-card')).toHaveCount(require('../../curriculum/learning.json').paths.length);
+    await expect(page.locator('.topic-card')).toHaveCount(require('../../content/curriculum.json').paths.length);
     // Instrumentation confirms diagrams are not parsed on the catalog screen.
     expect(await page.evaluate(() => studioDataCache.has('diagram-data'))).toBe(false);
     await page.locator('.topic-card[data-open=rap]').click();
@@ -56,7 +56,7 @@ test('quiz session survives locale switching and saves the selected answer', asy
 test('offline file works without network and reduced motion disables navigation animation', async ({page, context}) => {
   await context.setOffline(true);
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto(pathToFileURL(path.resolve('START_HERE.html')).href + '?lang=ru#q-ADV-02');
+  await page.goto(pathToFileURL(path.resolve('public/START_HERE.html')).href + '?lang=ru#q-ADV-02');
   const summary = page.locator('#q-ADV-02 .answer-summary');
   await expect(summary).toContainText('Глобальная проверка');
   await expect(summary).toContainText('DCL');

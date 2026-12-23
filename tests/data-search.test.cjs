@@ -37,7 +37,7 @@ test('search stays lazy, ranks related answers first and respects acronym bounda
 
 test('portable payload stays within explicit uncompressed and gzip budgets', () => {
   const {gzipSync} = require('node:zlib');
-  const html = fs.readFileSync('START_HERE.html');
+  const html = fs.readFileSync('public/START_HERE.html');
   // Keep the entire bilingual library within its original size budget.
   assert.ok(html.length < 5_400_000, `HTML: ${html.length} bytes`);
   assert.ok(gzipSync(html).length < 1_080_000, 'Compressed HTML exceeds 1.08 MB');

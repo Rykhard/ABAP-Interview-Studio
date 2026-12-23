@@ -3,8 +3,8 @@ const {pathToFileURL} = require('node:url');
 const path = require('node:path');
 const fs = require('node:fs');
 
-const curriculum=require('../../curriculum/learning.json');
-const taskData=JSON.parse(fs.readFileSync('coding.html','utf8')
+const curriculum=require('../../content/curriculum.json');
+const taskData=JSON.parse(fs.readFileSync('public/coding.html','utf8')
   .match(/<script id="toolData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const byId=new Map(taskData.tasks.map(item=>[item.id,item]));
 const storage = page=>page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
@@ -364,24 +364,27 @@ test('timer is optional, pausable, and has no scoring side effects',async({page}
   expect(issues).toEqual([]);
 });
 
-test('portable files work with storage unavailable, without network or a worker',async({page})=>{
-  const issues=observe(page);
-  await page.addInitScript(()=>{
-    Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');}});
-    Object.defineProperty(window,'Worker',{value:undefined});
+for (const folder of ['public','dist']) {
+  test(folder+' tool pages work offline with storage and workers disabled',async({page,context})=>{
+    await context.setOffline(true);
+    const issues=observe(page);
+    await page.addInitScript(()=>{
+      Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');}});
+      Object.defineProperty(window,'Worker',{value:undefined});
+    });
+    await page.goto(pathToFileURL(path.resolve(folder,'coding.html')).href+'?lang=ru#AGG-01');
+    await page.locator('#source').fill(byId.get('AGG-01').solution);
+    await page.locator('#checkCode').click();
+    await expect(page.locator('#runSummary .good')).toBeVisible();
+    await expect(page.locator('#progressNote')).toBeVisible();
+    await page.locator('nav a[href^=interview]').click();
+    await expect(page.locator('#vacancy')).toBeVisible();
+    await page.locator('[data-role=junior]').click();
+    await page.locator('#build').click();
+    await expect(page.locator('#currentRole')).toHaveText('Junior');
+    await page.locator('nav a').first().click();
+    await expect(page.locator('.topic-card')).toHaveCount(curriculum.paths.length);
+    await expect(page.locator('html')).toHaveAttribute('lang','ru');
+    expect(issues).toEqual([]);
   });
-  await page.goto(pathToFileURL(path.resolve('dist/coding.html')).href+'?lang=ru#AGG-01');
-  await page.locator('#source').fill(byId.get('AGG-01').solution);
-  await page.locator('#checkCode').click();
-  await expect(page.locator('#runSummary .good')).toBeVisible();
-  await expect(page.locator('#progressNote')).toBeVisible();
-  await page.locator('nav a[href^=interview]').click();
-  await expect(page.locator('#vacancy')).toBeVisible();
-  await page.locator('[data-role=junior]').click();
-  await page.locator('#build').click();
-  await expect(page.locator('#currentRole')).toHaveText('Junior');
-  await page.locator('nav a').first().click();
-  await expect(page.locator('.topic-card')).toHaveCount(curriculum.paths.length);
-  await expect(page.locator('html')).toHaveAttribute('lang','ru');
-  expect(issues).toEqual([]);
-});
+}

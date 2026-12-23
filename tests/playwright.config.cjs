@@ -1,8 +1,9 @@
 const {defineConfig} = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: './tests/browser',
-  globalSetup: './tests/serve.cjs',
+  testDir: './browser',
+  outputDir: '../test-results',
+  globalSetup: './serve.cjs',
   fullyParallel: true,
   workers: process.env.CI ? 2 : undefined,
   retries: 0,

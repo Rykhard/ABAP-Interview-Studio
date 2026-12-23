@@ -59,11 +59,11 @@ class StudyCopyTests(unittest.TestCase):
                         self.assertNotEqual(normalize(option['text']), normalize(option['explanation']))
 
     def test_topic_map_links_resolve_to_the_correct_exported_heading(self):
-        index = (ROOT / 'study/Topic_Map.md').read_text(encoding='utf-8')
+        index = (ROOT / 'public/study/Topic_Map.md').read_text(encoding='utf-8')
         links = re.findall(r'^\| \[([\w-]+) - .*?\]\(\.\./topics/([^/#]+\.md)#([^)]+)\)', index, re.M)
         self.assertCountEqual([row[0] for row in links], [q['id'] for q in self.questions['en']])
         headings = {}
-        for path in (ROOT / 'topics').glob('*.md'):
+        for path in (ROOT / 'public/topics').glob('*.md'):
             for line in path.read_text(encoding='utf-8').splitlines():
                 if line.startswith('## '):
                     title = line[3:]
@@ -80,7 +80,7 @@ class StudyCopyTests(unittest.TestCase):
                 self.assertEqual(len(notes), len(set(notes)), (lang, item['id']))
 
     def test_source_register_covers_the_library_with_working_backlinks(self):
-        register = (ROOT / 'review/Sources.md').read_text(encoding='utf-8')
+        register = (ROOT / 'public/review/Sources.md').read_text(encoding='utf-8')
         destinations = set()
         expected = set()
         for path in (LANGUAGES['en'] / 'questions').glob('*.json'):
@@ -106,7 +106,7 @@ class StudyCopyTests(unittest.TestCase):
         files = {}
         for label, target in re.findall(r'\[([^]]+)\]\((?!https?://)([^)]+)\)', register):
             relative, _, fragment = target.partition('#')
-            path = ROOT / 'review' / (relative or 'Sources.md')
+            path = ROOT / 'public/review' / (relative or 'Sources.md')
             if path not in files:
                 headings = re.findall(r'^#{1,2} (.+)$', path.read_text(encoding='utf-8'), re.M)
                 files[path] = {re.sub(r'[^\w -]', '', h).lower().replace(' ', '-'): h for h in headings}

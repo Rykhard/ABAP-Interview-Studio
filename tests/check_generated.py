@@ -3,8 +3,9 @@ import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-paths = ('START_HERE.html', 'coding.html', 'interview.html', 'study/Code_Examples.md', 'study/Guided_Lessons.md',
-         'study/Topic_Map.md', 'review/Sources.md', 'server/catalog.json')
+pages = ('README.md', 'START_HERE.html', 'coding.html', 'interview.html', 'study/Code_Examples.md', 'study/Guided_Lessons.md',
+         'study/Topic_Map.md', 'review/Sources.md')
+paths = ['public/' + name for name in pages] + ['README.md', 'server/catalog.json']
 for name in paths:
     committed = subprocess.check_output(['git', 'show', 'HEAD:' + name], cwd=root)
     current = (root / name).read_bytes()

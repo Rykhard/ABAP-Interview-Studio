@@ -10,7 +10,7 @@ for (const source of sources) {
 }
 // Check both compiled locale branches, including source-expression translations.
 for (const filename of ['START_HERE.html', 'coding.html', 'interview.html']) {
-  const html = fs.readFileSync(filename, 'utf8');
+  const html = fs.readFileSync('public/' + filename, 'utf8');
   for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (!match[1].includes('application/json')) new vm.Script(match[2], {filename});
   }

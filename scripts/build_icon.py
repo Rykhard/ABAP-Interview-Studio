@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[1] / 'public'
 scale = 8
 background = '#122b3e'
 # Broad pages and a single bookmark remain recognizable at browser-tab size.

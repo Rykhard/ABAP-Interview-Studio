@@ -25,7 +25,7 @@ class JobCatalogTests(unittest.TestCase):
         files = publication_files(ROOT)
         self.assertIn('_routes.json', files)
         self.assertFalse(any(name.startswith(('server/', 'functions/', 'tests/', 'src/', 'content/')) for name in files))
-        self.assertEqual(json.loads((ROOT / '_routes.json').read_text())['include'], ['/api/prepare-job'])
+        self.assertEqual(json.loads((ROOT / 'public/_routes.json').read_text())['include'], ['/api/prepare-job'])
 
 
 if __name__ == '__main__':

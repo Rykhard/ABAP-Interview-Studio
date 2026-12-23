@@ -13,6 +13,7 @@ from localization import localized_payloads
 from publication import publication_files
 
 root=Path(__file__).resolve().parents[1]
+public=root/'public'
 errors=[]
 modules=[json.loads(p.read_text(encoding='utf-8')) for p in sorted((root/'content/en/questions').glob('*.json'))]
 modules=ordered_modules(modules)
@@ -28,7 +29,7 @@ for q in questions:
         if len(q.get('followups',[]))!=2 or len(q.get('signals',[]))!=3 or not q.get('evidence'):errors.append('Incomplete senior rubric '+q['id'])
 track_counts={key:sum(len(m['questions']) for m in modules if track_key(m)==key) for key in ['cloud','foundation','integration']}
 if track_counts['cloud']<=max(track_counts['foundation'],track_counts['integration']):errors.append('Cloud is not the largest curriculum track')
-senior_rows=list(csv.reader((root/'flashcards'/'ABAP_Cloud_Senior_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
+senior_rows=list(csv.reader((public/'flashcards'/'ABAP_Cloud_Senior_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
 if len(senior_rows)!=sum(q['level']=='Senior' for m in modules if is_cloud(m) for q in m['questions']):errors.append('Senior flashcard count mismatch')
 quiz_items=[item for path in sorted((root/'content/en/quiz').glob('*.json')) for item in json.loads(path.read_text(encoding='utf-8-sig'))]
 if len({q['id'] for q in quiz_items})!=len(quiz_items):errors.append('Duplicate quiz IDs')
@@ -45,7 +46,7 @@ for m in modules:
             if not ref.get('title') or not ref.get('url','').startswith('https://') or not ref.get('note'):errors.append('Invalid reference '+q['id'])
 if len({item['questionId'] for item in quiz_items})!=len(quiz_items):errors.append('Duplicate quiz question mapping')
 if (root/'originals').exists():errors.append('Personal original documents must stay outside the public repository')
-rows=list(csv.reader((root/'flashcards'/'ABAP_Interview_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
+rows=list(csv.reader((public/'flashcards'/'ABAP_Interview_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
 if len(rows)!=len(questions) or any(len(r)!=3 for r in rows):errors.append('Flashcard shape/count mismatch')
 
 def check_flashcard_content(deck, label):
@@ -61,8 +62,8 @@ def check_flashcard_content(deck, label):
             if expected not in row[1]:errors.append(label+' stale '+field+' '+q['id'])
 
 check_flashcard_content(rows,'Anki')
-html=(root/'START_HERE.html').read_text(encoding='utf-8')
-localized_visuals=json.loads((root/'visuals/catalog.json').read_text(encoding='utf-8'))
+html=(public/'START_HERE.html').read_text(encoding='utf-8')
+localized_visuals=json.loads((public/'visuals/catalog.json').read_text(encoding='utf-8'))
 for visual in localized_visuals:
     if Path(visual['image']).suffix == '.svg':
         visual['darkImage']='assets/dark-diagrams/'+Path(visual['image']).name
@@ -74,13 +75,13 @@ code_match=re.search(r'<script id="code-data" type="application/json">(.*?)</scr
 if not code_match or json.loads(code_match.group(1))!=examples:errors.append('Code example payload mismatch')
 if any(token in html for token in ['__CODE_DATA__','__CODE_CSS__','__CODE_APP__']):errors.append('Unresolved code example template')
 for example in examples:
-    if example['code'] not in (root/'study/Code_Examples.md').read_text(encoding='utf-8'):errors.append('Code guide missing excerpt '+example['id'])
+    if example['code'] not in (public/'study/Code_Examples.md').read_text(encoding='utf-8'):errors.append('Code guide missing excerpt '+example['id'])
 match=re.search(r'<script id="study-data" type="application/json">(.*?)</script>',html,re.S)
 if not match or json.loads(match.group(1))!=modules:errors.append('HTML data does not match content')
 track_match=re.search(r'<script id="track-data" type="application/json">(.*?)</script>',html,re.S)
 if not track_match or json.loads(track_match.group(1))!=catalog(modules):errors.append('Track configuration mismatch')
 learning_match=re.search(r'<script id="learning-data" type="application/json">(.*?)</script>',html,re.S)
-learning=json.loads((root/'curriculum/learning.json').read_text(encoding='utf-8'))
+learning=json.loads((root/'content/curriculum.json').read_text(encoding='utf-8'))
 if not learning_match or json.loads(learning_match.group(1))!=learning:errors.append('Learning curriculum payload mismatch')
 if set(learning['questions'])!=set(ids):errors.append('Learning levels must cover every question')
 
@@ -103,7 +104,7 @@ if any(token in html for token in ['__QUIZ__','__APP__','__QUIZ_APP__','__READIN
 if '__DATA__' in html:errors.append('HTML template placeholder remains')
 # Interactive lessons are shipped offline with complete bilingual copy.
 interactive_copy={locale:json.loads((root/path).read_text(encoding='utf-8')) for locale,path in
-                  [('en','visuals/interactive-scenes.json'),('ru','content/ru/interactive-scenes.json')]}
+                  [('en','public/visuals/interactive-scenes.json'),('ru','content/ru/interactive-scenes.json')]}
 interactive_match=re.search(r'<script id="interactive-data" type="application/json">(.*?)</script>',html,re.S)
 if not interactive_match or json.loads(interactive_match.group(1))!=interactive_copy:
     errors.append('Interactive lesson payload mismatch')
@@ -128,7 +129,7 @@ lessons=load_lessons(root,set(ids))
 lesson_match=re.search(r'<script id="lesson-data" type="application/json">(.*?)</script>',html,re.S)
 if not lesson_match or json.loads(lesson_match.group(1))!=lessons:errors.append('Guided lesson payload mismatch')
 if any(token in html for token in ['__LESSON_APP__','__LESSON_DATA__','__LESSON_CSS__']):errors.append('Unresolved lesson template')
-catalog=json.loads((root/'visuals'/'catalog.json').read_text(encoding='utf-8'))
+catalog=json.loads((public/'visuals'/'catalog.json').read_text(encoding='utf-8'))
 from diagram_assets import build_diagram_assets
 diagram_match=re.search(r'<script id="diagram-data" type="application/json">(.*?)</script>',html,re.S)
 expected_diagrams=build_diagram_assets(root,catalog,write_files=False)
@@ -136,7 +137,7 @@ if not diagram_match or json.loads(diagram_match.group(1))!=expected_diagrams:er
 for locale,items in expected_diagrams.items():
     for ident,item in items.items():
         for theme,path in item['downloads'].items():
-            if not (root/path).is_file():errors.append('Missing localized SVG: '+path)
+            if not (public/path).is_file():errors.append('Missing localized SVG: '+path)
 visual_match=re.search(r'<script id="visual-data" type="application/json">(.*?)</script>',html,re.S)
 embedded_visuals=json.loads(visual_match.group(1)) if visual_match else []
 if [{key:value for key,value in visual.items() if key!='darkImage'} for visual in embedded_visuals]!=catalog:errors.append('HTML visual catalog mismatch')
@@ -144,12 +145,12 @@ from theme_visuals import PALETTE
 for visual in embedded_visuals:
     if visual['image'].endswith('.svg'):
         expected='assets/dark-diagrams/'+Path(visual['image']).name
-        if visual.get('darkImage')!=expected or not (root/expected).is_file():
+        if visual.get('darkImage')!=expected or not (public/expected).is_file():
             errors.append('Missing themed diagram: '+visual['id'])
         else:
-            source=(root/visual['image']).read_text(encoding='utf-8')
+            source=(public/visual['image']).read_text(encoding='utf-8')
             themed=re.sub(r'rgb\([^)]*\)',lambda match:PALETTE.get(match[0],match[0]),source)
-            if (root/expected).read_text(encoding='utf-8')!=themed:errors.append('Themed diagram content mismatch: '+visual['id'])
+            if (public/expected).read_text(encoding='utf-8')!=themed:errors.append('Themed diagram content mismatch: '+visual['id'])
 if '__VISUALS__' in html:errors.append('Visual template placeholder remains')
 if len({v['id'] for v in catalog})!=len(catalog):errors.append('Duplicate visual IDs')
 visual_questions=set()
@@ -159,33 +160,33 @@ for v in catalog:
     for ident in v['questions']:
         if ident not in ids:errors.append('Unknown visual question '+ident)
         visual_questions.add(ident)
-    for path in [root/v['image'],root/'visuals'/(v['id']+'.png'),root/'flashcards'/'media'/(v['id']+'.png')]:
+    for path in [public/v['image'],public/'visuals'/(v['id']+'.png'),public/'flashcards'/'media'/(v['id']+'.png')]:
         if not path.exists():errors.append('Missing visual file '+str(path))
-    original=root/'visuals'/(v['id']+'.png');media=root/'flashcards'/'media'/(v['id']+'.png')
+    original=public/'visuals'/(v['id']+'.png');media=public/'flashcards'/'media'/(v['id']+'.png')
     if original.exists() and media.exists() and original.read_bytes()!=media.read_bytes():errors.append('Anki media mismatch '+v['id'])
 # Modules 21-24 explicitly promise a diagram and quiz for every question.
 # Later conceptual questions may use textual examples (see docs/Learning.md).
 new_ids={q['id'] for m in modules if m['id'][:2] in {'21','22','23','24'} for q in m['questions']}
 if new_ids-visual_questions:errors.append('New questions missing meaningful visuals: '+str(sorted(new_ids-visual_questions)))
 if new_ids-{item['questionId'] for item in quiz_items}:errors.append('New questions missing curated quizzes')
-illustrated=list(csv.reader((root/'flashcards'/'ABAP_Interview_Illustrated_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
+illustrated=list(csv.reader((public/'flashcards'/'ABAP_Interview_Illustrated_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
 if len(illustrated)!=len(questions) or any(len(r)!=3 for r in illustrated):errors.append('Illustrated flashcard shape/count mismatch')
 if [r[0] for r in illustrated]!=[r[0] for r in rows]:errors.append('Anki front fields differ between deck options')
 check_flashcard_content(illustrated,'Illustrated Anki')
 for row in illustrated:
     for img in re.findall(r'<img src="([^"]+)"',row[1]):
-        if not (root/'flashcards'/'media'/img).exists():errors.append('Missing Anki image '+img)
+        if not (public/'flashcards'/'media'/img).exists():errors.append('Missing Anki image '+img)
 def check_link(base,target):
     if target.startswith(('http:','https:','mailto:','#','data:')):return
     target=unquote(target.split('#')[0].split('?')[0])
     if target and not (base/target).exists():errors.append(f'Broken local link {base}: {target}')
-for path in set(publication_files(root).values()):
+for path in set(publication_files(root).values()) | {root/'README.md',root/'.github/SECURITY.md',root/'src/PRODUCT.md'}:
     if path.suffix != '.md':continue
     for target in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf-8')):check_link(path.parent,target)
 for target in re.findall(r'(?:href|src)="([^"{}]+)"',html):
-    if '${' not in target:check_link(root,target)
+    if '${' not in target:check_link(public,target)
 pdf_results=[]
-for path in sorted((root/'pdf').glob('*.pdf')):
+for path in sorted((public/'pdf').glob('*.pdf')):
     doc=fitz.open(path)
     text=''.join(page.get_text() for page in doc)
     if not len(doc) or len(text)<100:errors.append('Empty PDF '+path.name)

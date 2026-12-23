@@ -15,9 +15,9 @@ The SAP Fiori topic connects UI behavior to metadata, SAPUI5 and backend access.
 
 - `content/en/questions/` contains the English questions, short answers, details, pitfalls and sources.
 - `content/ru/` mirrors the English records and adds translated visual and interface text.
-- `curriculum/learning.json` holds learning levels, optional prerequisites and one reading path per topic.
+- `content/curriculum.json` holds learning levels, optional prerequisites and one reading path per topic.
 - `scripts/study_topics.py` assigns questions to topics and subtopics.
-- Each language has `examples/`, `lessons/` and `quiz/` folders under `content/`. The `visuals/` directory holds illustrations and descriptions.
+- Each language has `examples/`, `lessons/` and `quiz/` folders under `content/`. The `public/visuals/` directory holds illustrations and descriptions.
 - `content/coding/` and `content/interview/` contain the bilingual exercise and rapid question banks. See the [tool guide](Interview_Tools.md).
 
 Keep stable question IDs and existing interview metadata. A learning-level change

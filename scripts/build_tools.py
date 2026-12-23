@@ -107,7 +107,7 @@ def page(root, name, title, source_name, data, programs):
             .replace('__TOOL_CSS__', css)
             .replace('__PROGRAM__', script)
             .replace('__TOOL_DATA__', payload))
-    (root / (name + '.html')).write_text(html, encoding='utf-8', newline='\n')
+    (root / 'public' / (name + '.html')).write_text(html, encoding='utf-8', newline='\n')
 
 
 def interview_data(root, topics, russian, en, ru, learning, tasks):

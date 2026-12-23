@@ -27,7 +27,7 @@ The build also produces `dist.zip` for dashboard upload. Choose Git integration 
 
 ## Publication boundary
 
-The allowlist in `scripts/publication.py` publishes the entry pages, the single ABAP simulator worker at `assets/abap-simulator.js`, visuals, PDFs, flashcards, study/topic guides, public review notes and deployment guide. The site does not publish original personal documents, previous private Git history, task records, credentials or local progress exports. `deployment-manifest.json` records the published paths and hashes.
+Use `dist/` as the deployment output. The portable `public/` tree supplies the pages, `_headers` template and `_routes.json` settings. The allowlist in `scripts/publication.py` preserves their public URLs and includes the single ABAP simulator worker at `assets/abap-simulator.js`, visuals, PDFs, flashcards, study/topic guides, public review notes and deployment guide. The site does not publish original personal documents, previous private Git history, task records, credentials or local progress exports. `deployment-manifest.json` records the published paths and hashes.
 
 This repository and a normal Pages deployment are public. Learner progress is stored in that browser on the site's origin, not sent to a server. The app has no progress import/export interface. Local HTML, different browsers and different devices keep separate progress until an account/synchronization feature is implemented.
 
