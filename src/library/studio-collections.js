@@ -17,7 +17,7 @@ const jobCollections=(()=>{
   $('collectionsList').innerHTML=items.length?items.map(x=>`<article class="collection-card" data-id="${esc(x.id)}"><h3>${esc(x.title)}</h3><div class="collection-actions"><button type="button" class="primary" data-action="learn">${ru?'Изучать подборку':'Study collection'}</button><button type="button" data-action="practice">${ru?'Практика всей подборки':'Practice collection'}</button><button type="button" data-action="rename">${t.rename}</button><button type="button" data-action="delete">${t.remove}</button></div><p class="subtle">${t.questions}: ${x.questionIds.length}</p>${groups(x.questionIds).map(group=>`<details class="collection-topic"><summary>${esc(group.topic.title)} (${group.ids.length})</summary><ul>${group.ids.map(id=>`<li><button type="button" data-question="${esc(id)}">${esc(id)} · ${esc(byId.get(id).question)}</button></li>`).join('')}</ul><button type="button" data-action="practice-topic" data-topic="${esc(group.topic.id)}">${ru?'Практика по теме':'Practice this topic'}</button></details>`).join('')}</article>`).join(''):`<p>${t.empty}</p>`;
   $('collectionsUndo').hidden=!deleted;$('collectionsReplace').hidden=!activeSession;
  }
- function open(){
+ function open(opener){
   if(!dialog){
    dialog=document.createElement('dialog');dialog.id='collectionsDialog';dialog.setAttribute('aria-labelledby','collectionsTitle');
    dialog.innerHTML=`<div class="dialog-heading"><h2 id="collectionsTitle">${t.title}</h2><button id="collectionsClose" type="button">${t.close}</button></div><p class="subtle">${t.privacy}</p><p id="collectionsReplace" class="subtle">${t.replace}</p><div id="collectionsList"></div><p id="collectionsStatus" role="status"></p><button id="collectionsUndo" type="button" hidden>${t.undo}</button>`;
@@ -37,9 +37,11 @@ const jobCollections=(()=>{
     }
    };
   }
-  items=read();deleted=null;renderLibrary();message('');dialog.showModal();$('collectionsClose').focus();
+  items=read();deleted=null;renderLibrary();message('');
+  opener?.focus({preventScroll:true});
+  dialog.showModal();$('collectionsClose').focus();
  }
- document.addEventListener('click',event=>{if(event.target.closest('#jobCollectionsNav'))open();const back=event.target.closest('[data-study-collection]');if(back)study(back.dataset.studyCollection);});
+ document.addEventListener('click',event=>{const opener=event.target.closest('#jobCollectionsNav');if(opener)open(opener);const back=event.target.closest('[data-study-collection]');if(back)study(back.dataset.studyCollection);});
  function find(id){return read().find(x=>x.id===id)||null;}
  function sequence(item){return topics.flatMap(topic=>topic.sections.flatMap(section=>orderedLearningQuestions(section.questionIds.filter(id=>item.questionIds.includes(id)).map(id=>byId.get(id))).map(q=>q.id)));}
  function study(id,reset=true){const item=find(id);if(!item)return;learningCollection=item;activeLearningPath='';questionReturn=null;questionFromSearch=false;storeFilters();mode='learn';savedOnly=false;lessonLibrary=false;libraryList=true;prefs.learn={search:'',topic:'',section:'',scope:'all',selection:'all'};if(reset)answerOverrides.clear();document.querySelector('aside').classList.remove('nav-open');$('menuToggle').setAttribute('aria-expanded','false');restoreFilters();render();routeSelection();focusDestination();}

@@ -1,6 +1,6 @@
 // Code and drafts stay in memory. Persist only compact completion records.
 (() => {
-  const {data,$,esc,read,save,t,icon,label,link,header,dialog,confirmAction,level} = Tool;
+  const {data,$,esc,read,save,t,icon,label,link,header,bindDialog,dialog,confirmAction,level} = Tool;
   const {tasks,topics} = data;
   // Presentation mode hides study aids. It is not a secure exam environment.
   const presenting = new URLSearchParams(location.search).get('mode') === 'interview';
@@ -104,7 +104,7 @@
     const q = active[Tool.lang];
     document.title = q.title+' · Live coding · ABAP Interview Studio';
     $('workspace').innerHTML = `<div class="task-nav flex spread">
-      ${presenting ? `<span class="badge">${t('Interview task','Задача на интервью')}</span>` : `<div class="flex"><button id="browseTasks" aria-haspopup="dialog">${icon('list')}${t('All tasks','Все задачи')} <span>${tasks.length}</span></button>
+      ${presenting ? `<span class="badge">${t('Interview task','Задача на интервью')}</span>` : `<div class="flex"><button id="browseTasks">${icon('list')}${t('All tasks','Все задачи')} <span>${tasks.length}</span></button>
         <span class="muted" id="progressCount"></span></div>
       <div class="flex pager">${label('previousTask',t('Previous task','Предыдущая задача'),'left',at===0?'disabled':'')}
         <span class="muted">${at+1} / ${tasks.length}</span>
@@ -116,18 +116,18 @@
     editor.value = state.source;
     editor.placeholder = '" '+t('Set result here','Ответ в result');
     if (!presenting) {
-      $('browseTasks').onclick = taskPicker;
+      bindDialog($('browseTasks'),taskPicker);
       $('previousTask').onclick = () => navigate(tasks[at-1].id);
       $('nextTask').onclick = () => navigate(tasks[at+1].id);
     }
-    $('syntax').onclick = syntax;
+    bindDialog($('syntax'),syntax);
     if (!presenting) $('taskHint').ontoggle = event => { if (event.target.isConnected) state.hint = event.target.open; };
     $('contract').ontoggle = event => { if (event.target.isConnected) state.types = event.target.open; };
     $('resetCode').onclick = () => {
       if (!editor.value) { editor.focus(); return; }
       confirmAction(t('Clear this draft?','Очистить черновик?'),t('Only this solution will be cleared.','Будет удалён только текст текущего решения.'),t('Clear','Очистить'),() => {
         editor.value = ''; input(); editor.focus();
-      });
+      },$('resetCode'));
     };
     $('expandCode').onclick = () => setExpanded(!expanded);
     $('checkCode').onclick = () => run(false);

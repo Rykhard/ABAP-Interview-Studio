@@ -1,6 +1,6 @@
 // The interview belongs to this tab. Never persist vacancies, notes or responses.
 (() => {
-  const {data,$,esc,t,icon,label,link,header,dialog,confirmAction,level}=Tool;
+  const {data,$,esc,t,icon,label,link,header,bindDialog,dialog,confirmAction,level}=Tool;
   const planner=InterviewPlanner;
   const byId=new Map(data.questions.map(q=>[q.id,q]));
   const topics=new Map(data.topics.map(topic=>[topic.id,topic]));
@@ -102,7 +102,7 @@
     if (slot.dataset.pending!==String(dirty)) {
       slot.dataset.pending=String(dirty);
       slot.innerHTML=challenge();
-      if ($('replaceTask')) $('replaceTask').onclick=exercisePicker;
+      if ($('replaceTask')) bindDialog($('replaceTask'),exercisePicker);
     }
     $('planHeading').textContent=dirty?t('Current plan','Текущий план'):t('Interview plan','План интервью');
   }
@@ -143,7 +143,7 @@
     });
     if ($('timed')) $('timed').onchange=e=>{ timed=e.target.checked; };
     if ($('startRapid')) $('startRapid').onclick=startQuick;
-    $('guide').onclick=guide;
+    bindDialog($('guide'),guide);
     function jump(id) {
       $(id).focus({preventScroll:true}); $(id).scrollIntoView({block:'center'});
     }
@@ -163,7 +163,7 @@
       if (edited || notes.size || revisit.size) {
         confirmAction(t('Replace this interview plan?','Заменить этот план интервью?'),
           t('Manual selections, marks and notes for this plan will be cleared.','Ручной подбор, отметки и заметки к текущему плану будут удалены.'),
-          t('Replace plan','Заменить план'),next);
+          t('Replace plan','Заменить план'),next,$(openTask?'updateTask':'build'));
       } else next();
     }
     $('plan').onclick=e=>{
@@ -232,9 +232,10 @@
       $('startInterview').onclick=()=>{ current=0;mode='interview';showQuestion(); };
       $('copyPlan').onclick=copyQuestions;
     }
-    const picker=i=>questionPicker(i);
     const buttons=(name,action)=>document.querySelectorAll('[data-'+name+']').forEach(button=>{
-      button.onclick=()=>action(Number(button.dataset[name]));
+      const activate=()=>action(Number(button.dataset[name]),button);
+      if (name==='replace') bindDialog(button,activate);
+      else button.onclick=activate;
     });
     const move=(i,d)=>{
       [list[i],list[i+d]]=[list[i+d],list[i]];
@@ -243,18 +244,18 @@
       const target=document.querySelector('[data-'+direction+'="'+(i+d)+'"]');
       (target.disabled?document.querySelector('[data-replace="'+(i+d)+'"]'):target).focus();
     };
-    buttons('up',i=>move(i,-1));buttons('down',i=>move(i,1));buttons('replace',picker);
-    buttons('remove',i=>{
+    buttons('up',i=>move(i,-1));buttons('down',i=>move(i,1));buttons('replace',questionPicker);
+    buttons('remove',(i,button)=>{
       const id=list[i].id;
       const remove=()=>{
         list.splice(i,1); notes.delete(id);revisit.delete(id); edited=true;planView();
         (document.querySelector('[data-remove="'+Math.min(i,list.length-1)+'"]')||$('addQuestion')).focus();
       };
       if (notes.has(id)) confirmAction(t('Remove question?','Удалить вопрос?'),
-        t('This will also remove your notes for this question.','Заметки к этому вопросу также будут удалены.'),t('Remove','Удалить'),remove);
+        t('This will also remove your notes for this question.','Заметки к этому вопросу также будут удалены.'),t('Remove','Удалить'),remove,button);
       else remove();
     });
-    $('addQuestion').onclick=()=>picker(-1);
+    bindDialog($('addQuestion'),()=>questionPicker(-1));
     dirtyNotice();
   }
   async function copyQuestions() {
@@ -265,6 +266,7 @@
       if (button.isConnected) $('copyResult').textContent=t('Questions copied. Answers and notes are excluded.','Вопросы скопированы без ответов и заметок.');
     } catch {
       if (!button.isConnected) return;
+      button.focus({preventScroll:true});
       dialog('picker',t('Copy questions','Копировать вопросы'),`<div class="dialog-copy"><textarea id="copyText" aria-label="${t('Questions','Вопросы')}" readonly rows="10"></textarea>
         <p class="muted">${t('Select and copy the text with your device’s Copy command.','Скопируйте выделенный текст через меню устройства.')}</p></div>`);
       $('copyText').value=plain; $('copyText').focus(); $('copyText').select();
@@ -389,7 +391,7 @@
       confirmAction(t('Return to the plan?','Вернуться к плану?'),
         t('Stop screen sharing first. The plan shows the job description and your marks.',
           'Сначала остановите показ экрана. В плане видны описание вакансии и ваши отметки.'),
-        t('Back to plan','К плану'),backToPlan);
+        t('Back to plan','К плану'),backToPlan,$('backPlan'));
     };
     $('prev').onclick=()=>{ if (current) { current--;showQuestion(); } };
     $('next').onclick=()=>{
@@ -434,7 +436,7 @@
     $('backPlan').onclick=backToPlan;
     $('clearNotes').disabled=!notes.size&&!revisit.size;
     $('clearNotes').onclick=()=>confirmAction(t('Clear all notes and marks?','Очистить все заметки и отметки?'),
-      t('Questions stay in the plan.','Вопросы останутся в плане.'),t('Clear','Очистить'),()=>{notes.clear();revisit.clear();summary();});
+      t('Questions stay in the plan.','Вопросы останутся в плане.'),t('Clear','Очистить'),()=>{notes.clear();revisit.clear();summary();},$('clearNotes'));
     document.querySelectorAll('[data-review]').forEach(button=>button.onclick=()=>{
       mode='interview'; current=Number(button.dataset.review);showQuestion();
     });
@@ -499,7 +501,7 @@
     </div>`;
     $('backPlan').onclick=()=>{
       if (!answers.length) backToPlan();
-      else confirmAction(t('Leave quick round?','Выйти из блица?'),t('This round’s answers will be cleared.','Ответы этого раунда будут удалены.'),t('Leave','Выйти'),()=>{answers=[];round=[];backToPlan();});
+      else confirmAction(t('Leave quick round?','Выйти из блица?'),t('This round’s answers will be cleared.','Ответы этого раунда будут удалены.'),t('Leave','Выйти'),()=>{answers=[];round=[];backToPlan();},$('backPlan'));
     };
     if (answered) $('nextRapid').onclick=()=>{
       if (last) { quickResult();return; }

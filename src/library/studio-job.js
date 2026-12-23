@@ -136,7 +136,9 @@
    dialog.close();storeFilters();mode='train';savedOnly=false;lessonLibrary=false;restoreFilters();beginPractice(selected,'recall',t.session,'job');
   };
  }
- entry.onclick=sessionEntry.onclick=async()=>{
+ entry.onclick=sessionEntry.onclick=async event=>{
+  // Native dialog return focus needs a focused trigger even on pointer-only activation.
+  event.currentTarget.focus({preventScroll:true});
   if(!dialog)buildDialog();available=false;find.disabled=true;discardPreview();$('jobQuotaInfo').hidden=true;dialog.showModal();description.focus();notify(t.checking);
   const result=await request('GET');
   if(result){available=result.available===true||result.enabled===true;find.disabled=!available;notify(available?'':t.disabled,!available);}

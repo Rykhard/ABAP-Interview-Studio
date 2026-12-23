@@ -27,14 +27,34 @@ test('modified question links keep native tab behavior', async ({page}) => {
   await page.goto('/?lang=en#topic=rap');
   const link = page.locator('.question-row-link').first();
   const handled = await link.evaluate(node => {
-    const event = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0, ctrlKey: true});
-    node.dispatchEvent(event);
-    return event.defaultPrevented;
+    // Observe the application first. Engines differ on navigation for synthetic modified clicks.
+    let intercepted;
+    window.addEventListener('click', event => {
+      intercepted = event.defaultPrevented;
+      event.preventDefault();
+    }, {once: true});
+    node.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, button: 0, ctrlKey: true}));
+    return intercepted;
   });
   expect(handled).toBe(false);
   await expect(page).toHaveURL(/#topic=rap$/);
   await link.click();
   await expect(page).toHaveURL(/#q-/);
+});
+
+test('library dialogs return focus when the activating button did not have it', async ({page}) => {
+  await page.setViewportSize({width: 1366, height: 900});
+  await page.route('**/api/prepare-job', route => route.fulfill({json: {available: true}}));
+  await page.goto('/?lang=en#q-ODATA-13');
+  for (const [id, modal] of [['jobCollectionsNav', 'collectionsDialog'], ['prepareJob', 'jobDialog']]) {
+    const trigger = page.locator('#'+id);
+    await page.locator('#openSearch').focus();
+    await trigger.dispatchEvent('click');
+    await expect(page.locator('#'+modal)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(page).toHaveURL(/#q-ODATA-13$/);
+  }
 });
 
 test('irrelevant content updates preserve sidebar nodes and malformed links remain usable', async ({page}) => {

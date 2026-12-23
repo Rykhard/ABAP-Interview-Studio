@@ -173,10 +173,36 @@ test('the published interpreter serves all reference solutions in one isolated w
   expect(issues).toEqual([]);
 });
 
+test('tool dialogs return focus to their trigger after pointer activation and Escape', async ({page}) => {
+  for (const [tool, ids] of [['coding', ['browseTasks', 'syntax']], ['interview', ['guide', 'addQuestion', '[data-replace="0"]']]]) {
+    await page.goto('/'+tool+'?lang=en');
+    for (const id of ids) {
+      const trigger = page.locator(id.startsWith('[') ? id : '#'+id);
+      await expect(trigger).toBeVisible();
+      // A click can open a dialog without the browser first focusing its button.
+      await trigger.dispatchEvent('click');
+      await expect(page.locator('dialog[open]')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(trigger).toBeFocused();
+    }
+  }
+  await page.locator('#startInterview').click();
+  await page.locator('#present').click();
+  await page.locator('#backPlan').dispatchEvent('click');
+  await expect(page.locator('#confirm')).toBeVisible();
+  await page.locator('#cancelAction').click();
+  await expect(page.locator('#backPlan')).toBeFocused();
+});
+
 for (const [locale,width] of [['ru',360],['en',1366]]) {
-  test(locale+' editable shortlists, private notes and candidate presentation at '+width+'px',async({page,context})=>{
+  test(locale+' editable shortlists, private notes and candidate presentation at '+width+'px',async({page,context,browserName})=>{
     const issues=observe(page);
-    await context.grantPermissions(['clipboard-write','clipboard-read']);
+    if (browserName==='chromium') {
+      await context.grantPermissions(['clipboard-write','clipboard-read']);
+    } else {
+      // Exercise manual copying on engines without Playwright clipboard permissions.
+      await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+    }
     await page.setViewportSize({width,height:800});
     await page.goto('/interview?lang='+locale);
     const list=page.locator('.plan-list li');
@@ -207,7 +233,16 @@ for (const [locale,width] of [['ru',360],['en',1366]]) {
     await fits(page);
     const labels=await list.locator('.line-text p').allTextContents();
     await page.locator('#copyPlan').click();
-    const copied=await page.evaluate(()=>navigator.clipboard.readText());
+    let copied;
+    if (browserName==='chromium') {
+      copied=await page.evaluate(()=>navigator.clipboard.readText());
+    } else {
+      const field=page.locator('#copyText');
+      await expect(field).toBeFocused();
+      copied=await field.inputValue();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#copyPlan')).toBeFocused();
+    }
     expect(copied.replaceAll('\r','')).toEqual(labels.map((label,i)=>(i+1)+'. '+label).join('\n\n'));
     await page.locator('#startInterview').click();
     await expect(page.locator('#answer')).toBeHidden();

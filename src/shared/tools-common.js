@@ -82,6 +82,15 @@ const Tool = (() => {
       document.querySelector('[data-lang="'+locale+'"]')?.focus({preventScroll:true});
     });
   }
+  // Some engines leave focus on the document when a button is clicked.
+  // Focus the trigger before showModal so native dismissal returns to it.
+  function bindDialog(button,open) {
+    button.setAttribute('aria-haspopup','dialog');
+    button.onclick = () => {
+      button.focus({preventScroll:true});
+      open();
+    };
+  }
   function dialog(id,title,content) {
     const el = $(id);
     el.setAttribute('aria-labelledby',id+'Title');
@@ -90,12 +99,13 @@ const Tool = (() => {
     el.showModal();
     return el;
   }
-  function confirmAction(title,message,action,accept) {
+  function confirmAction(title,message,action,accept,trigger) {
+    trigger?.focus({preventScroll:true});
     const el = dialog('confirm',title,`<div class="dialog-copy"><p>${esc(message)}</p>
       <div class="actions"><button id="cancelAction" autofocus>${t('Cancel','Отмена')}</button><button class="primary" id="acceptAction">${esc(action)}</button></div></div>`);
     $('cancelAction').onclick = () => el.close();
     $('acceptAction').onclick = () => { el.close(); accept(); };
   }
   const level = name => ({core:t('Core','Основы'),applied:t('Applied','Применение'),advanced:t('Advanced','Сложные')})[name];
-  return {data, $, esc, read, save, t, icon, label, link, header, dialog, confirmAction, level, get lang(){ return locale; }};
+  return {data, $, esc, read, save, t, icon, label, link, header, bindDialog, dialog, confirmAction, level, get lang(){ return locale; }};
 })();
