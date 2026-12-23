@@ -6,6 +6,7 @@ try{
  const saved=JSON.parse(localStorage.getItem('abap-studio-bookmarks-v1')||'[]');
  if(Array.isArray(saved))saved.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
  lastQuestion=localStorage.getItem('abap-studio-last-question-v1')||'';
+ if(!byId.has(lastQuestion))lastQuestion='';
  const options=JSON.parse(localStorage.getItem('abap-studio-reading-v1')||'{}');
  if(options&&typeof options==='object'){if(['17','19','21'].includes(options.size))readingPreference.size=options.size;readingPreference.focus=options.focus===true;if(options.layout==='workspace')readingPreference.layout='workspace';if(options.format==='developer')readingPreference.format='developer';}
 }catch{/* Use defaults when optional local preferences are unavailable. */}

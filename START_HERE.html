@@ -777,7 +777,25 @@ main.in-session header h2 { font-size: 25px; }
 #codeDialog{width:min(1000px,calc(100% - 32px));max-height:90dvh;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--surface);color:var(--ink);overflow:auto}
 #codeDialog::backdrop{background:#071a2bc4}#codeDialog .dialog-heading{align-items:start}#codeDialog h2{font-size:22px}#codeDialog .code-window{font-size:15px;line-height:1.75}#codeDialog .code-worked .code-intro{font-size:16px}#codeDialog .code-steps{flex-direction:row;flex-wrap:wrap}#codeDialog .code-steps button{flex:1;min-width:150px}#codeDialog .code-explanation,#codeDialog .code-outcome{font-size:15px}
 @media(min-width:1250px){.reading-layout.has-visual{grid-template-rows:min-content 1fr}}
-@media(max-width:570px){#codeDialog{padding:14px;width:calc(100% - 16px)}#codeDialog .code-window{font-size:12px}#codeDialog h2{font-size:18px}}
+@media (max-width: 700px) {
+  html:has(#codeDialog[open]) { overflow: hidden; scrollbar-gutter: auto }
+  .code-enlarge { width: calc(100% - 54px); scroll-margin-bottom: 72px }
+  #codeDialog {
+    margin: 0;
+    width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+    padding: 0; border: 0; border-radius: 0; overscroll-behavior: contain;
+  }
+  #codeDialog .dialog-heading {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--surface); padding: max(10px,env(safe-area-inset-top)) 14px 10px;
+    border-bottom: 1px solid var(--line); margin-bottom: 12px;
+  }
+  #codeDialog h2 { font-size: 18px }
+  #codeDialogBody { padding-bottom: max(20px,env(safe-area-inset-bottom)) }
+  #codeDialog .code-worked > :not(.code-window,.code-filebar) { margin-inline: 14px }
+  #codeDialog .code-window { font-size: 13px; max-height: none; overflow: visible }
+  #codeDialog .code-line { grid-template-columns: 2.3em minmax(0,1fr); padding-right: 6px }
+}
 @media print{.code-steps,.code-copy,.code-enlarge,.explanation-picker,#codeDialog{display:none}.code-window{overflow:visible;max-height:none}.code-window,.code-outcome{break-inside:avoid}}
 
 /* Short, local feedback. Reading surfaces never move while being scrolled. */
@@ -1454,6 +1472,7 @@ aside .brand-mark { width: 34px; height: 34px; flex: none; margin: 0; display: b
 #segments .nav-tool:hover { color: var(--green); background: var(--hover) }
 #segments .nav-tool .topic-icon:last-child { width: 15px; height: 15px; justify-self: end }
 #segments .nav-library .topic-icon { width: 19px; height: 19px; color: inherit }
+#segments .nav-level { margin: 0 10px 6px; font-size: 13px; font-weight: 600; color: var(--green) }
 #segments .nav-topic-row .nav-topic { font-size: 13px !important; padding-block: 8px; line-height: 1.35 }
 #segments .nav-topic .nav-count, #segments .nav-library .nav-count { font-size: 12px; color: var(--muted) }
 #segments .nav-topic .topic-icon { width: 19px; height: 19px }
@@ -1823,7 +1842,7 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   letter-spacing: -.025em;
   line-height: 1.4;
 }
-.subject-group .topic-index { display: grid; grid-auto-rows: 1fr; flex: 1 }
+.subject-group .topic-index { display: grid; grid-auto-rows: 1fr }
 .subject-group .topic-card {
   box-sizing: border-box;
   min-height: 86px;
@@ -2231,7 +2250,7 @@ function bindLearningControls(){
  document.querySelectorAll('[data-prerequisite]').forEach(link=>link.onclick=event=>{if(!isPlainLinkClick(event))return;event.preventDefault();activeLearningPath='';openQuestion(link.dataset.openQuestion);});
  document.querySelector('[data-exit-path]')?.addEventListener('click',()=>{activeLearningPath='';openTopic($('topic').value);});
  document.querySelector('[data-learning-entry=basics]')?.addEventListener('click',()=>{
-  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap');
+  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap','','Core');
  });
  document.querySelector('[data-practice-path]')?.addEventListener('click',event=>{
   const path=learningPaths.get(event.currentTarget.dataset.practicePath);
@@ -2269,7 +2288,7 @@ function focusDestination(id){
 function setMode(next,resume=false){if(next==='learn'&&mode==='train'&&jobCollections.find(activeSession?.collectionId)){jobCollections.study(activeSession.collectionId);return;}if(next==='train'&&learningCollection&&!resume){const item=learningCollection;learningCollection=null;mode='train';savedOnly=false;lessonLibrary=false;beginPractice(item.questionIds,'recall',item.title,'collection',item.id);return;}storeFilters();if(next==='train'&&mode==='learn'&&!resume){prefs.train={...prefs.learn};activeSession=null;}mode=next;if(next==='train'){savedOnly=false;lessonLibrary=false;}restoreFilters();render();routeSelection();focusDestination();}
 function route(hash,replace=false){if(restoringRoute)return;const next=hash||location.pathname+location.search;if((hash&&location.hash===hash)||(!hash&&!location.hash))return;try{history[replace?'replaceState':'pushState'](null,'',next);}catch{/* Local file contexts may restrict history updates. */}}
 function routeSelection(replace=false){const params=new URLSearchParams();if(mode==='learn'&&learningCollection)params.set('collection',learningCollection.id);if(mode==='train'){params.set('mode','train');params.set('kind',practiceKind);params.set('size',$('sessionLength').value);}else if(lessonLibrary)params.set('view','lessons');else if(savedOnly)params.set('view','saved');else if(libraryList&&!$('topic').value)params.set('view','list');for(const key of (mode==='train'?['topic','section','scope','selection','search']:['topic','section','scope','search'])){const value=$(key).value;if(value&&(value!=='all'||key==='scope'&&learningSettings.level!=='all'))params.set(key,value);}route(params.size?'#'+params:'',replace);}
-function openTopic(id,section=''){learningCollection=null;expandSelectedTopic(id);activeLearningPath='';lessonLibrary=false;savedOnly=false;if(!topicById.has(id))id='';storeFilters();questionFromSearch=false;mode='learn';prefs.learn={search:'',topic:id,section,scope:learningSettings.level,selection:'all'};restoreFilters();libraryList=!!id;render();routeSelection();focusDestination();}
+function openTopic(id,section='',scope=mode==='learn'?topicScope():learningSettings.level){learningCollection=null;expandSelectedTopic(id);activeLearningPath='';lessonLibrary=false;savedOnly=false;if(!topicById.has(id))id='';storeFilters();questionFromSearch=false;mode='learn';prefs.learn={search:'',topic:id,section,scope,selection:'all'};restoreFilters();libraryList=!!id;render();routeSelection();focusDestination();}
 function selectTopic(id,section=''){expandSelectedTopic(id);if(mode==='learn'){openTopic(id,section);return;}storeFilters();prefs.train={...prefs.train,search:'',topic:id,section};activeSession=null;restoreFilters();render();routeSelection();focusDestination();}
 function openQuestion(id,fromSearch=false){if(!byId.has(id))return;if(fromSearch||!learningCollection?.questionIds.includes(id))learningCollection=null;if(fromSearch||!learningPaths.get(activeLearningPath)?.questionIds.includes(id))activeLearningPath='';markQuestionVisited(id);captureQuestionReturn();lessonLibrary=false;savedOnly=false;rememberQuestion(id);const q=byId.get(id);storeFilters();questionFromSearch=fromSearch;mode='learn';prefs.learn={search:id,topic:q.topic,section:q.section,scope:'all',selection:'all'};answerOverrides.set(id,true);restoreFilters();libraryList=true;render();route('#q-'+id+(activeLearningPath?'&path='+activeLearningPath:'')+(learningCollection?'&collection='+encodeURIComponent(learningCollection.id):''));focusDestination(id);}
 // Keep study groups distinct from training tracks and topic IDs used by saved links.
@@ -2288,11 +2307,32 @@ try {
   if (['title','count'].includes(preference)) catalogOrder = preference;
 } catch { /* The subject index also works without storage. */ }
 
-function orderTopics(){
+// Match the level that opening a topic will use, even from a focused answer.
+function topicScope(){
+  if (mode==='learn' && (savedOnly || lessonLibrary || learningCollection || byId.has($('search').value.trim().toUpperCase()))) {
+    return learningSettings.level;
+  }
+  return $('scope').value || 'all';
+}
+
+let catalogScope;
+const sectionCounts = new Map();
+const topicCounts = new Map();
+function orderTopics(scope=topicScope()){
+  catalogScope = scope;
+  for (const topic of topics) {
+    let count = 0;
+    for (const section of topic.sections) {
+      const ids = section.questionIds;
+      const matches = scope==='all' ? ids.length : ids.filter(id=>curriculum.questions[id].level===scope).length;
+      sectionCounts.set(section,matches);
+      count += matches;
+    }
+    topicCounts.set(topic.id,count);
+  }
   const titles = new Intl.Collator(studioLocale, {numeric:true, sensitivity:'base'});
-  const counts = new Map(topics.map(t=>[t.id, topicQuestions(t).length]));
   libraryTopics.sort((a,b)=>{
-    if (catalogOrder==='count') return counts.get(b.id)-counts.get(a.id) || titles.compare(a.title,b.title);
+    if (catalogOrder==='count') return topicCounts.get(b.id)-topicCounts.get(a.id) || titles.compare(a.title,b.title);
     if (catalogOrder==='title') return titles.compare(a.title,b.title);
     return (familyOrder.get(a.id) ?? Infinity) - (familyOrder.get(b.id) ?? Infinity);
   });
@@ -2301,7 +2341,7 @@ function orderTopics(){
   for (const t of libraryTopics) $('topic').add(new Option(t.title,t.id));
   $('topic').value = selected;
 }
-orderTopics();
+orderTopics(learningSettings.level);
 
 function topicSorter(){
   const options = studioLocale==='ru'
@@ -2447,7 +2487,8 @@ function codePanel(q,examples){
 let codeOpener=null;
 function openCode(exampleId,questionId,opener){
  const example=codeById.get(exampleId);if(!example)return;
- codeOpener=opener;$('codeTitle').textContent=example.title;$('codeDialogBody').innerHTML=workedCode(example,questionId,true);$('codeDialog').showModal();$('closeCode').focus();
+ codeOpener=opener;$('codeTitle').textContent=example.title;$('codeDialogBody').innerHTML=workedCode(example,questionId,true);$('codeDialog').showModal();
+ $('codeDialog').scrollTop=0;$('closeCode').focus({preventScroll:true});
 }
 async function codeClick(event){
  const enlarge=event.target.closest('[data-enlarge-code]');
@@ -2461,7 +2502,10 @@ async function codeClick(event){
   region.querySelectorAll('.code-line').forEach((line,i)=>line.classList.toggle('code-focus',focus.lines.includes(i+1)));
   region.querySelector('.code-explanation').innerHTML=codeStepExplanation(focus);
   const pre=region.querySelector('pre'),line=region.querySelector('.code-focus');
-  pre.scrollTop=Math.max(0,line.offsetTop-pre.clientHeight/2);animateCodeStep(region);return;
+  if(region.dataset.codeExpanded==='true' && pre.scrollHeight<=pre.clientHeight){
+   line.scrollIntoView({block:'center'});
+  }else pre.scrollTop=Math.max(0,line.offsetTop-pre.clientHeight/2);
+  animateCodeStep(region);return;
  }
  const copy=event.target.closest('[data-copy-code]');
  if(copy){const region=copy.closest('.code-worked'),status=region.querySelector('.code-copy-status'),source=codeById.get(copy.dataset.copyCode).code;region.querySelector('.code-copy-fallback')?.remove();try{await navigator.clipboard.writeText(source);status.textContent='Код скопирован.';}catch{status.textContent='Автоматическое копирование недоступно. Нажмите Ctrl+C / Cmd+C, чтобы скопировать выделенный код.';const field=document.createElement('textarea');field.className='code-copy-fallback';field.value=source;field.readOnly=true;field.rows=5;field.setAttribute('aria-label','Код для ручного копирования');status.after(field);field.focus();field.select();}}
@@ -2885,15 +2929,19 @@ function expandSelectedTopic(id){
  expandedNavTopic=id;saveOptional('abap-studio-subtopics-v1',id);
 }
 function nav(animate=true){
+ const scope=topicScope();
+ if(scope!==catalogScope)orderTopics(scope);
  const selected=$('topic').value,section=$('section').value;
  // Тема changes reveal their sections; manual collapse survives unrelated renders.
  if(selected!==lastNavTopic){lastNavTopic=selected;expandSelectedTopic(selected);}
  let output=`<div class="nav-library"><button class="nav-home ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'active':''}" data-topic="" ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'aria-current="page"':''}>${icon("library")}<span>Все темы</span></button><button id="savedQuestionsNav" class="nav-saved ${savedOnly?'active':''}" ${savedOnly?'aria-current="page"':''}>${icon("saved")}<span>Избранное</span><span class="nav-count">${savedQuestions.size}</span></button><button id="guidedLessonsNav" class="nav-saved ${lessonLibrary?'active':''}" ${lessonLibrary?'aria-current="page"':''}>${icon("lessons")}<span>Пошаговые уроки</span><span class="nav-count">${lessons.length}</span></button><button id="jobCollectionsNav" class="nav-saved ${learningCollection?'active':''}" aria-haspopup="dialog">${icon("folder")}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
   <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>
   <a class="nav-tool" href="interview${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('interview')}<span>${studioLocale==='ru'?'Интервьюер':'Interviewer'}</span>${icon('arrow')}</a></div>`;
+ const level=learningLevels.get(scope);
+ if(level)output+=`<p class="nav-level">${studioLocale==='ru'?'Уровень':'Level'} · ${esc(learningText(level,'title'))}</p>`;
  for(const t of libraryTopics){
   const expanded=expandedNavTopic===t.id,current=selected===t.id,active=current&&(!section||!expanded);
-  output+=`<div class="nav-topic-row ${current?'is-current-topic':''}"><button data-topic="${t.id}" class="nav-topic ${active?'active':''}" ${active?'aria-current="page"':''}>${icon(t.icon)}<span class="nav-title">${esc(t.title)}</span><span class="nav-count">${topicQuestions(t).length}</span></button><button class="nav-disclosure" data-expand-topic="${t.id}" aria-expanded="${expanded}" aria-controls="subtopics-${t.id}" aria-label="Подтемы: ${esc(t.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div><div class="nav-subtopics" id="subtopics-${t.id}" ${expanded?'':'hidden'}>${t.sections.map(x=>`<button data-topic="${t.id}" data-section="${x.id}" class="nav-section ${current&&section===x.id?'active':''}" ${current&&section===x.id&&expanded?'aria-current="page"':''}><span class="nav-section-title">${esc(x.title)}</span><span class="nav-count">${x.questionIds.length}</span></button>`).join('')}</div>`;
+  output+=`<div class="nav-topic-row ${current?'is-current-topic':''}"><button data-topic="${t.id}" class="nav-topic ${active?'active':''}" ${active?'aria-current="page"':''}>${icon(t.icon)}<span class="nav-title">${esc(t.title)}</span><span class="nav-count">${topicCounts.get(t.id)}</span></button><button class="nav-disclosure" data-expand-topic="${t.id}" aria-expanded="${expanded}" aria-controls="subtopics-${t.id}" aria-label="Подтемы: ${esc(t.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div><div class="nav-subtopics" id="subtopics-${t.id}" ${expanded?'':'hidden'}>${t.sections.map(x=>`<button data-topic="${t.id}" data-section="${x.id}" class="nav-section ${current&&section===x.id?'active':''}" ${current&&section===x.id&&expanded?'aria-current="page"':''}><span class="nav-section-title">${esc(x.title)}</span><span class="nav-count">${sectionCounts.get(x)}</span></button>`).join('')}</div>`;
  }
  // Preserve DOM, keyboard focus and scroll when only the main content changes.
  if(output===lastNavOutput)return;
@@ -2942,14 +2990,18 @@ function learn(){
  const visibleGroups=groups.map(group=>{const questions=group.questions.slice(0,remaining);remaining=Math.max(0,remaining-questions.length);return {...group,totalQuestions:group.questions.length,questions};}).filter(group=>group.questions.length);
  const moreAnswers=answerDefault==='answers'&&qs.length>limit;
 
- $('view').innerHTML=(topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Отображение вопросов"><button id="collapseAll" aria-pressed="false">Вопросы</button><button id="quickReview" aria-pressed="false">Кратко</button><button id="expandAll" aria-pressed="false">Подробно</button></div><span class="list-count">${localeCount(qs.length,'question')}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${localeCount(g.totalQuestions,'question')}</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>Вопросы не найдены</h3><p>Сбросьте фильтр, выберите другую тему или воспользуйтесь поиском по всей библиотеке.</p></div>');
+ $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Отображение вопросов"><button id="collapseAll" aria-pressed="false">Вопросы</button><button id="quickReview" aria-pressed="false">Кратко</button><button id="expandAll" aria-pressed="false">Подробно</button></div><span class="list-count">${localeCount(qs.length,'question')}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${localeCount(g.totalQuestions,'question')}</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>Вопросы не найдены</h3><p>Сбросьте фильтр, выберите другую тему или воспользуйтесь поиском по всей библиотеке.</p></div>');
  if(moreAnswers){
   $('view').insertAdjacentHTML('beforeend',`<div class="answer-pagination controls"><span><span>Показано ответов</span> ${limit} / ${qs.length}</span><button id="moreAnswers">Показать ещё ответы</button></div>`);
   $('moreAnswers').onclick=()=>{const nextId=listedQuestionIds[limit];answerWindows.set(windowKey,limit+20);render();const next=document.querySelector(`#q-${nextId} [data-open-question]`);next?.focus({preventScroll:true});next?.scrollIntoView({block:'start'});};
  }
  syncAnswerDisplay();
  if(!qs.length){
-  if(savedOnly&&!$('search').value){
+  if($('scope').value!=='all'&&!$('search').value.trim()&&!savedOnly&&!learningCollection){
+   const empty=$('view').querySelector('.empty');
+   empty.querySelector('p').textContent=studioLocale==='ru'?'В этом разделе нет вопросов выбранного уровня.':'There are no questions at this level in this section.';
+   empty.insertAdjacentHTML('beforeend',catalogLevelStatus());
+  }else if(savedOnly&&!$('search').value){
    $('view').querySelector('.empty p').textContent=studioLocale==='ru'?'Нажмите на закладку рядом с вопросом, чтобы вернуться к нему позже.':'Use the bookmark next to any question to find it here later.';
   }
   return;
@@ -3417,6 +3469,7 @@ try{
  const saved=JSON.parse(localStorage.getItem('abap-studio-bookmarks-v1')||'[]');
  if(Array.isArray(saved))saved.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
  lastQuestion=localStorage.getItem('abap-studio-last-question-v1')||'';
+ if(!byId.has(lastQuestion))lastQuestion='';
  const options=JSON.parse(localStorage.getItem('abap-studio-reading-v1')||'{}');
  if(options&&typeof options==='object'){if(['17','19','21'].includes(options.size))readingPreference.size=options.size;readingPreference.focus=options.focus===true;if(options.layout==='workspace')readingPreference.layout='workspace';if(options.format==='developer')readingPreference.format='developer';}
 }catch{/* Use defaults when optional local preferences are unavailable. */}
@@ -3869,7 +3922,7 @@ function bindLearningControls(){
  document.querySelectorAll('[data-prerequisite]').forEach(link=>link.onclick=event=>{if(!isPlainLinkClick(event))return;event.preventDefault();activeLearningPath='';openQuestion(link.dataset.openQuestion);});
  document.querySelector('[data-exit-path]')?.addEventListener('click',()=>{activeLearningPath='';openTopic($('topic').value);});
  document.querySelector('[data-learning-entry=basics]')?.addEventListener('click',()=>{
-  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap');
+  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap','','Core');
  });
  document.querySelector('[data-practice-path]')?.addEventListener('click',event=>{
   const path=learningPaths.get(event.currentTarget.dataset.practicePath);
@@ -3907,7 +3960,7 @@ function focusDestination(id){
 function setMode(next,resume=false){if(next==='learn'&&mode==='train'&&jobCollections.find(activeSession?.collectionId)){jobCollections.study(activeSession.collectionId);return;}if(next==='train'&&learningCollection&&!resume){const item=learningCollection;learningCollection=null;mode='train';savedOnly=false;lessonLibrary=false;beginPractice(item.questionIds,'recall',item.title,'collection',item.id);return;}storeFilters();if(next==='train'&&mode==='learn'&&!resume){prefs.train={...prefs.learn};activeSession=null;}mode=next;if(next==='train'){savedOnly=false;lessonLibrary=false;}restoreFilters();render();routeSelection();focusDestination();}
 function route(hash,replace=false){if(restoringRoute)return;const next=hash||location.pathname+location.search;if((hash&&location.hash===hash)||(!hash&&!location.hash))return;try{history[replace?'replaceState':'pushState'](null,'',next);}catch{/* Local file contexts may restrict history updates. */}}
 function routeSelection(replace=false){const params=new URLSearchParams();if(mode==='learn'&&learningCollection)params.set('collection',learningCollection.id);if(mode==='train'){params.set('mode','train');params.set('kind',practiceKind);params.set('size',$('sessionLength').value);}else if(lessonLibrary)params.set('view','lessons');else if(savedOnly)params.set('view','saved');else if(libraryList&&!$('topic').value)params.set('view','list');for(const key of (mode==='train'?['topic','section','scope','selection','search']:['topic','section','scope','search'])){const value=$(key).value;if(value&&(value!=='all'||key==='scope'&&learningSettings.level!=='all'))params.set(key,value);}route(params.size?'#'+params:'',replace);}
-function openTopic(id,section=''){learningCollection=null;expandSelectedTopic(id);activeLearningPath='';lessonLibrary=false;savedOnly=false;if(!topicById.has(id))id='';storeFilters();questionFromSearch=false;mode='learn';prefs.learn={search:'',topic:id,section,scope:learningSettings.level,selection:'all'};restoreFilters();libraryList=!!id;render();routeSelection();focusDestination();}
+function openTopic(id,section='',scope=mode==='learn'?topicScope():learningSettings.level){learningCollection=null;expandSelectedTopic(id);activeLearningPath='';lessonLibrary=false;savedOnly=false;if(!topicById.has(id))id='';storeFilters();questionFromSearch=false;mode='learn';prefs.learn={search:'',topic:id,section,scope,selection:'all'};restoreFilters();libraryList=!!id;render();routeSelection();focusDestination();}
 function selectTopic(id,section=''){expandSelectedTopic(id);if(mode==='learn'){openTopic(id,section);return;}storeFilters();prefs.train={...prefs.train,search:'',topic:id,section};activeSession=null;restoreFilters();render();routeSelection();focusDestination();}
 function openQuestion(id,fromSearch=false){if(!byId.has(id))return;if(fromSearch||!learningCollection?.questionIds.includes(id))learningCollection=null;if(fromSearch||!learningPaths.get(activeLearningPath)?.questionIds.includes(id))activeLearningPath='';markQuestionVisited(id);captureQuestionReturn();lessonLibrary=false;savedOnly=false;rememberQuestion(id);const q=byId.get(id);storeFilters();questionFromSearch=fromSearch;mode='learn';prefs.learn={search:id,topic:q.topic,section:q.section,scope:'all',selection:'all'};answerOverrides.set(id,true);restoreFilters();libraryList=true;render();route('#q-'+id+(activeLearningPath?'&path='+activeLearningPath:'')+(learningCollection?'&collection='+encodeURIComponent(learningCollection.id):''));focusDestination(id);}
 // Keep study groups distinct from training tracks and topic IDs used by saved links.
@@ -3926,11 +3979,32 @@ try {
   if (['title','count'].includes(preference)) catalogOrder = preference;
 } catch { /* The subject index also works without storage. */ }
 
-function orderTopics(){
+// Match the level that opening a topic will use, even from a focused answer.
+function topicScope(){
+  if (mode==='learn' && (savedOnly || lessonLibrary || learningCollection || byId.has($('search').value.trim().toUpperCase()))) {
+    return learningSettings.level;
+  }
+  return $('scope').value || 'all';
+}
+
+let catalogScope;
+const sectionCounts = new Map();
+const topicCounts = new Map();
+function orderTopics(scope=topicScope()){
+  catalogScope = scope;
+  for (const topic of topics) {
+    let count = 0;
+    for (const section of topic.sections) {
+      const ids = section.questionIds;
+      const matches = scope==='all' ? ids.length : ids.filter(id=>curriculum.questions[id].level===scope).length;
+      sectionCounts.set(section,matches);
+      count += matches;
+    }
+    topicCounts.set(topic.id,count);
+  }
   const titles = new Intl.Collator(studioLocale, {numeric:true, sensitivity:'base'});
-  const counts = new Map(topics.map(t=>[t.id, topicQuestions(t).length]));
   libraryTopics.sort((a,b)=>{
-    if (catalogOrder==='count') return counts.get(b.id)-counts.get(a.id) || titles.compare(a.title,b.title);
+    if (catalogOrder==='count') return topicCounts.get(b.id)-topicCounts.get(a.id) || titles.compare(a.title,b.title);
     if (catalogOrder==='title') return titles.compare(a.title,b.title);
     return (familyOrder.get(a.id) ?? Infinity) - (familyOrder.get(b.id) ?? Infinity);
   });
@@ -3939,7 +4013,7 @@ function orderTopics(){
   for (const t of libraryTopics) $('topic').add(new Option(t.title,t.id));
   $('topic').value = selected;
 }
-orderTopics();
+orderTopics(learningSettings.level);
 
 function topicSorter(){
   const options = studioLocale==='ru'
@@ -4085,7 +4159,8 @@ function codePanel(q,examples){
 let codeOpener=null;
 function openCode(exampleId,questionId,opener){
  const example=codeById.get(exampleId);if(!example)return;
- codeOpener=opener;$('codeTitle').textContent=example.title;$('codeDialogBody').innerHTML=workedCode(example,questionId,true);$('codeDialog').showModal();$('closeCode').focus();
+ codeOpener=opener;$('codeTitle').textContent=example.title;$('codeDialogBody').innerHTML=workedCode(example,questionId,true);$('codeDialog').showModal();
+ $('codeDialog').scrollTop=0;$('closeCode').focus({preventScroll:true});
 }
 async function codeClick(event){
  const enlarge=event.target.closest('[data-enlarge-code]');
@@ -4099,7 +4174,10 @@ async function codeClick(event){
   region.querySelectorAll('.code-line').forEach((line,i)=>line.classList.toggle('code-focus',focus.lines.includes(i+1)));
   region.querySelector('.code-explanation').innerHTML=codeStepExplanation(focus);
   const pre=region.querySelector('pre'),line=region.querySelector('.code-focus');
-  pre.scrollTop=Math.max(0,line.offsetTop-pre.clientHeight/2);animateCodeStep(region);return;
+  if(region.dataset.codeExpanded==='true' && pre.scrollHeight<=pre.clientHeight){
+   line.scrollIntoView({block:'center'});
+  }else pre.scrollTop=Math.max(0,line.offsetTop-pre.clientHeight/2);
+  animateCodeStep(region);return;
  }
  const copy=event.target.closest('[data-copy-code]');
  if(copy){const region=copy.closest('.code-worked'),status=region.querySelector('.code-copy-status'),source=codeById.get(copy.dataset.copyCode).code;region.querySelector('.code-copy-fallback')?.remove();try{await navigator.clipboard.writeText(source);status.textContent='Code copied.';}catch{status.textContent='Automatic copy is unavailable. Press Ctrl+C / Cmd+C to copy the selected code.';const field=document.createElement('textarea');field.className='code-copy-fallback';field.value=source;field.readOnly=true;field.rows=5;field.setAttribute('aria-label','Code selected for manual copy');status.after(field);field.focus();field.select();}}
@@ -4523,15 +4601,19 @@ function expandSelectedTopic(id){
  expandedNavTopic=id;saveOptional('abap-studio-subtopics-v1',id);
 }
 function nav(animate=true){
+ const scope=topicScope();
+ if(scope!==catalogScope)orderTopics(scope);
  const selected=$('topic').value,section=$('section').value;
  // Topic changes reveal their sections; manual collapse survives unrelated renders.
  if(selected!==lastNavTopic){lastNavTopic=selected;expandSelectedTopic(selected);}
  let output=`<div class="nav-library"><button class="nav-home ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'active':''}" data-topic="" ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'aria-current="page"':''}>${icon("library")}<span>All topics</span></button><button id="savedQuestionsNav" class="nav-saved ${savedOnly?'active':''}" ${savedOnly?'aria-current="page"':''}>${icon("saved")}<span>Saved questions</span><span class="nav-count">${savedQuestions.size}</span></button><button id="guidedLessonsNav" class="nav-saved ${lessonLibrary?'active':''}" ${lessonLibrary?'aria-current="page"':''}>${icon("lessons")}<span>Guided lessons</span><span class="nav-count">${lessons.length}</span></button><button id="jobCollectionsNav" class="nav-saved ${learningCollection?'active':''}" aria-haspopup="dialog">${icon("folder")}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
   <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>
   <a class="nav-tool" href="interview${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('interview')}<span>${studioLocale==='ru'?'Интервьюер':'Interviewer'}</span>${icon('arrow')}</a></div>`;
+ const level=learningLevels.get(scope);
+ if(level)output+=`<p class="nav-level">${studioLocale==='ru'?'Уровень':'Level'} · ${esc(learningText(level,'title'))}</p>`;
  for(const t of libraryTopics){
   const expanded=expandedNavTopic===t.id,current=selected===t.id,active=current&&(!section||!expanded);
-  output+=`<div class="nav-topic-row ${current?'is-current-topic':''}"><button data-topic="${t.id}" class="nav-topic ${active?'active':''}" ${active?'aria-current="page"':''}>${icon(t.icon)}<span class="nav-title">${esc(t.title)}</span><span class="nav-count">${topicQuestions(t).length}</span></button><button class="nav-disclosure" data-expand-topic="${t.id}" aria-expanded="${expanded}" aria-controls="subtopics-${t.id}" aria-label="Subtopics: ${esc(t.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div><div class="nav-subtopics" id="subtopics-${t.id}" ${expanded?'':'hidden'}>${t.sections.map(x=>`<button data-topic="${t.id}" data-section="${x.id}" class="nav-section ${current&&section===x.id?'active':''}" ${current&&section===x.id&&expanded?'aria-current="page"':''}><span class="nav-section-title">${esc(x.title)}</span><span class="nav-count">${x.questionIds.length}</span></button>`).join('')}</div>`;
+  output+=`<div class="nav-topic-row ${current?'is-current-topic':''}"><button data-topic="${t.id}" class="nav-topic ${active?'active':''}" ${active?'aria-current="page"':''}>${icon(t.icon)}<span class="nav-title">${esc(t.title)}</span><span class="nav-count">${topicCounts.get(t.id)}</span></button><button class="nav-disclosure" data-expand-topic="${t.id}" aria-expanded="${expanded}" aria-controls="subtopics-${t.id}" aria-label="Subtopics: ${esc(t.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div><div class="nav-subtopics" id="subtopics-${t.id}" ${expanded?'':'hidden'}>${t.sections.map(x=>`<button data-topic="${t.id}" data-section="${x.id}" class="nav-section ${current&&section===x.id?'active':''}" ${current&&section===x.id&&expanded?'aria-current="page"':''}><span class="nav-section-title">${esc(x.title)}</span><span class="nav-count">${sectionCounts.get(x)}</span></button>`).join('')}</div>`;
  }
  // Preserve DOM, keyboard focus and scroll when only the main content changes.
  if(output===lastNavOutput)return;
@@ -4580,14 +4662,18 @@ function learn(){
  const visibleGroups=groups.map(group=>{const questions=group.questions.slice(0,remaining);remaining=Math.max(0,remaining-questions.length);return {...group,totalQuestions:group.questions.length,questions};}).filter(group=>group.questions.length);
  const moreAnswers=answerDefault==='answers'&&qs.length>limit;
 
- $('view').innerHTML=(topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
+ $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
  if(moreAnswers){
   $('view').insertAdjacentHTML('beforeend',`<div class="answer-pagination controls"><span><span>Answers shown</span> ${limit} / ${qs.length}</span><button id="moreAnswers">Load more answers</button></div>`);
   $('moreAnswers').onclick=()=>{const nextId=listedQuestionIds[limit];answerWindows.set(windowKey,limit+20);render();const next=document.querySelector(`#q-${nextId} [data-open-question]`);next?.focus({preventScroll:true});next?.scrollIntoView({block:'start'});};
  }
  syncAnswerDisplay();
  if(!qs.length){
-  if(savedOnly&&!$('search').value){
+  if($('scope').value!=='all'&&!$('search').value.trim()&&!savedOnly&&!learningCollection){
+   const empty=$('view').querySelector('.empty');
+   empty.querySelector('p').textContent=studioLocale==='ru'?'В этом разделе нет вопросов выбранного уровня.':'There are no questions at this level in this section.';
+   empty.insertAdjacentHTML('beforeend',catalogLevelStatus());
+  }else if(savedOnly&&!$('search').value){
    $('view').querySelector('.empty p').textContent=studioLocale==='ru'?'Нажмите на закладку рядом с вопросом, чтобы вернуться к нему позже.':'Use the bookmark next to any question to find it here later.';
   }
   return;
@@ -5055,6 +5141,7 @@ try{
  const saved=JSON.parse(localStorage.getItem('abap-studio-bookmarks-v1')||'[]');
  if(Array.isArray(saved))saved.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
  lastQuestion=localStorage.getItem('abap-studio-last-question-v1')||'';
+ if(!byId.has(lastQuestion))lastQuestion='';
  const options=JSON.parse(localStorage.getItem('abap-studio-reading-v1')||'{}');
  if(options&&typeof options==='object'){if(['17','19','21'].includes(options.size))readingPreference.size=options.size;readingPreference.focus=options.focus===true;if(options.layout==='workspace')readingPreference.layout='workspace';if(options.format==='developer')readingPreference.format='developer';}
 }catch{/* Use defaults when optional local preferences are unavailable. */}

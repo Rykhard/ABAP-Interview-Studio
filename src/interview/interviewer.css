@@ -106,15 +106,7 @@ progress::-moz-progress-bar { background: var(--accent) }
   .jump-to button { flex: auto; font-size: .85rem; padding-inline: 5px }
   .page-head,.builder { max-width: 680px; margin-inline: auto }
   .builder { display: flex; flex-direction: column; gap: 17px; align-items: stretch }
-  .plan { order: 3 }
-  .brief { order: 2 }
   .setup,.brief { padding: 18px; gap: 15px }
-  .setup { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center }
-  .setup > * { grid-column: 1/-1 }
-  .setup .quantity,.setup #scope { grid-column: span 1 }
-  .setup #scope { grid-row: 4; grid-column: 2; padding-left: 10px }
-  .setup .quantity { grid-row: 4; grid-column: 1 }
-  .setup:has(#scope[open]) #scope { grid-column: 1/-1; grid-row: auto; padding-left: 0 }
   .roles button { min-height: 40px; font-size: .9rem }
   .page-head { margin-bottom: 15px }
   .session { margin-top: 0 }
@@ -123,7 +115,6 @@ progress::-moz-progress-bar { background: var(--accent) }
   .page-head h1 { font-size: 1.45rem }
   .page-head .ghost { font-size: .82rem; padding-inline: 3px }
   .setup { display: flex; flex-direction: column; align-items: stretch }
-  .setup #scope { padding: 0 }
   .setup,.brief,.stage,.plan-head,.challenge { padding: 16px }
   .roles button { font-size: .8rem }
   .plan-list li { padding: 15px; gap: 9px }

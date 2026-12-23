@@ -25,7 +25,8 @@ function codePanel(q,examples){
 let codeOpener=null;
 function openCode(exampleId,questionId,opener){
  const example=codeById.get(exampleId);if(!example)return;
- codeOpener=opener;$('codeTitle').textContent=example.title;$('codeDialogBody').innerHTML=workedCode(example,questionId,true);$('codeDialog').showModal();$('closeCode').focus();
+ codeOpener=opener;$('codeTitle').textContent=example.title;$('codeDialogBody').innerHTML=workedCode(example,questionId,true);$('codeDialog').showModal();
+ $('codeDialog').scrollTop=0;$('closeCode').focus({preventScroll:true});
 }
 async function codeClick(event){
  const enlarge=event.target.closest('[data-enlarge-code]');
@@ -39,7 +40,10 @@ async function codeClick(event){
   region.querySelectorAll('.code-line').forEach((line,i)=>line.classList.toggle('code-focus',focus.lines.includes(i+1)));
   region.querySelector('.code-explanation').innerHTML=codeStepExplanation(focus);
   const pre=region.querySelector('pre'),line=region.querySelector('.code-focus');
-  pre.scrollTop=Math.max(0,line.offsetTop-pre.clientHeight/2);animateCodeStep(region);return;
+  if(region.dataset.codeExpanded==='true' && pre.scrollHeight<=pre.clientHeight){
+   line.scrollIntoView({block:'center'});
+  }else pre.scrollTop=Math.max(0,line.offsetTop-pre.clientHeight/2);
+  animateCodeStep(region);return;
  }
  const copy=event.target.closest('[data-copy-code]');
  if(copy){const region=copy.closest('.code-worked'),status=region.querySelector('.code-copy-status'),source=codeById.get(copy.dataset.copyCode).code;region.querySelector('.code-copy-fallback')?.remove();try{await navigator.clipboard.writeText(source);status.textContent='Code copied.';}catch{status.textContent='Automatic copy is unavailable. Press Ctrl+C / Cmd+C to copy the selected code.';const field=document.createElement('textarea');field.className='code-copy-fallback';field.value=source;field.readOnly=true;field.rows=5;field.setAttribute('aria-label','Code selected for manual copy');status.after(field);field.focus();field.select();}}

@@ -95,8 +95,8 @@ li + li { margin-top: 6px }
 .brand,.brand:visited { font-size: 1.1rem; text-decoration: none; color: var(--ink); letter-spacing: -.035em; font-weight: 700; white-space: nowrap }
 .brand img { width: 34px; height: 34px }
 .topbar nav { display: flex; gap: 5px; flex: auto; align-items: center }
-.topbar nav a { display: flex; gap: 7px; align-items: center; justify-content: center; padding: 11px 15px; font-size: .925rem; font-weight: 570; line-height: 1.35; border-radius: 9px; color: var(--sub); text-decoration: none }
-.topbar nav a[aria-current],.topbar nav a:hover { background: var(--tint); color: var(--accent) }
+.topbar nav > :is(a,span) { display: flex; gap: 7px; align-items: center; justify-content: center; padding: 11px 15px; font-size: .925rem; font-weight: 570; line-height: 1.35; border-radius: 9px; color: var(--sub); text-decoration: none }
+.topbar nav [aria-current],.topbar nav a:hover { background: var(--tint); color: var(--accent) }
 .top-settings { gap: 9px; margin-left: auto }
 .languages { gap: 0; padding: 2px; border: 1px solid var(--line); border-radius: 22px }
 .languages button { border: 0; background: transparent; border-radius: 50%; min-height: 36px; width: 38px; padding: 0; color: var(--sub); font-size: .815rem }
@@ -125,13 +125,13 @@ dialog::backdrop { background: rgb(7 22 32 / .66) }
 .picker-count { padding: 0 22px 13px }
 @media (max-width: 950px) {
   .topbar { gap: 14px; padding: 10px 20px }
-  .topbar nav a { font-size: .875rem; padding: 10px }
-  .topbar nav a .icon { display: none }
+  .topbar nav > :is(a,span) { font-size: .875rem; padding: 10px }
+  .topbar nav > :is(a,span) .icon { display: none }
 }
 @media (max-width: 810px) {
   .topbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px }
   .topbar nav { grid-row: 2; grid-column: 1/-1; justify-content: stretch; gap: 4px }
-  .topbar nav a { flex: auto; padding-inline: 5px; min-height: 40px }
+  .topbar nav > :is(a,span) { flex: auto; padding-inline: 5px; min-height: 40px }
   .brand { white-space: normal; font-size: 1rem; line-height: 1.1 }
   .brand img { width: 29px; height: 29px }
   main { padding: 16px 14px; margin-bottom: 0 }
@@ -148,14 +148,14 @@ dialog::backdrop { background: rgb(7 22 32 / .66) }
   .top-settings,.brand { gap: 6px }
   .brand { font-size: .9375rem }
   .brand img { width: 26px; height: 26px }
-  .topbar nav a { font-size: .84rem }
+  .topbar nav > :is(a,span) { font-size: .84rem }
   button,.button { padding: 8px 11px }
   #toolTheme { border: 0; width: 35px }
   .languages button { width: 34px }
 }
 @media (max-width: 359px) {
   .topbar { padding-inline: 10px }
-  .topbar nav a { font-size: .78rem }
+  .topbar nav > :is(a,span) { font-size: .78rem }
   .languages button { width: 31px }
   main { padding-inline: 10px }
 }
@@ -276,15 +276,7 @@ progress::-moz-progress-bar { background: var(--accent) }
   .jump-to button { flex: auto; font-size: .85rem; padding-inline: 5px }
   .page-head,.builder { max-width: 680px; margin-inline: auto }
   .builder { display: flex; flex-direction: column; gap: 17px; align-items: stretch }
-  .plan { order: 3 }
-  .brief { order: 2 }
   .setup,.brief { padding: 18px; gap: 15px }
-  .setup { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center }
-  .setup > * { grid-column: 1/-1 }
-  .setup .quantity,.setup #scope { grid-column: span 1 }
-  .setup #scope { grid-row: 4; grid-column: 2; padding-left: 10px }
-  .setup .quantity { grid-row: 4; grid-column: 1 }
-  .setup:has(#scope[open]) #scope { grid-column: 1/-1; grid-row: auto; padding-left: 0 }
   .roles button { min-height: 40px; font-size: .9rem }
   .page-head { margin-bottom: 15px }
   .session { margin-top: 0 }
@@ -293,7 +285,6 @@ progress::-moz-progress-bar { background: var(--accent) }
   .page-head h1 { font-size: 1.45rem }
   .page-head .ghost { font-size: .82rem; padding-inline: 3px }
   .setup { display: flex; flex-direction: column; align-items: stretch }
-  .setup #scope { padding: 0 }
   .setup,.brief,.stage,.plan-head,.challenge { padding: 16px }
   .roles button { font-size: .8rem }
   .plan-list li { padding: 15px; gap: 9px }
@@ -508,7 +499,9 @@ const Tool = (() => {
     $('siteHeader').innerHTML = `<div class="topbar">
       <a class="brand" href="${link('library')}"><img alt="" src="assets/favicon.svg">ABAP Interview Studio</a>
       <nav aria-label="${t('Sections','Разделы')}">${['library','coding','interview'].map(name =>
-        `<a href="${link(name)}"${data.page === name ? ' aria-current="page"' : ''}>${icon(name)}${pageName(name)}</a>`).join('')}</nav>
+        data.page === name
+          ? `<span aria-current="page">${icon(name)}${pageName(name)}</span>`
+          : `<a href="${link(name)}">${icon(name)}${pageName(name)}</a>`).join('')}</nav>
       <div class="top-settings">${label('toolTheme','','moon')}
         <div class="languages" role="group" aria-label="${t('Language','Язык')}">${['en','ru'].map(lang =>
           `<button data-lang="${lang}" aria-pressed="${locale === lang}">${lang.toUpperCase()}</button>`).join('')}</div>
@@ -895,6 +888,13 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
     }
     $('skills').textContent=groups.join('\n');
     for (const id of ['startInterview','startRapid','copyPlan']) if ($(id)) $(id).disabled=dirty;
+    const slot=$('taskSlot');
+    $('jumpCoding').hidden=!plan.exercise;
+    if (slot.dataset.pending!==String(dirty)) {
+      slot.dataset.pending=String(dirty);
+      slot.innerHTML=challenge();
+      if ($('replaceTask')) $('replaceTask').onclick=exercisePicker;
+    }
     $('planHeading').textContent=dirty?t('Current plan','Текущий план'):t('Interview plan','План интервью');
   }
   function bindSelection(name,fn) {
@@ -914,8 +914,8 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
       <button id="jumpQuick">${icon('clock')}${t('Quick round','Блиц')}</button>
       <button id="jumpCoding">${icon('coding')}Live coding</button>
     </div><div class="builder">
-      ${choices()}<section class="panel plan" id="plan" aria-labelledby="planHeading"></section>
-      ${brief()}</div>`;
+      ${choices()}${brief()}
+      <section class="panel plan" id="plan" aria-labelledby="planHeading"></section></div>`;
     $('vacancy').value=input.vacancy;
     $('profile').onchange=e=>{input.profile=e.target.value;dirtyNotice();};
     bindSelection('role',value=>{input.role=value;dirtyNotice();});
@@ -940,10 +940,14 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
     }
     $('jumpPlan').onclick=()=>jump('planHeading');
     $('jumpQuick').onclick=()=>jump('quickHeading');
-    $('jumpCoding').onclick=()=>jump('liveTask');
-    $('build').onclick=()=>{
+    $('jumpCoding').onclick=()=>jump(dirty?'updateTask':'liveTask');
+    $('build').onclick=()=>refreshPlan();
+    planView();
+
+    function refreshPlan(openTask=false) {
       const next=()=>{
         apply();buildView();
+        if (openTask && $('liveTask')) { jump('liveTask');return; }
         $('planHeading').focus({preventScroll:true});
         $('plan').scrollIntoView({block:'start'});
       };
@@ -952,8 +956,10 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
           t('Manual selections, marks and notes for this plan will be cleared.','Ручной подбор, отметки и заметки к текущему плану будут удалены.'),
           t('Replace plan','Заменить план'),next);
       } else next();
+    }
+    $('plan').onclick=e=>{
+      if (e.target.closest('#updateTask')) refreshPlan(true);
     };
-    planView();
   }
   function apply() {
     applied={...input,topics:[...input.topics],seed:newSeed()};
@@ -968,6 +974,9 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
   function challenge() {
     const item=plan.exercise;
     if (!item) return '';
+    if (dirty) return `<div class="challenge">
+      <p>${t('Update the plan to get a task for the new settings.','Обновите план, чтобы подобрать задачу по новым условиям.')}</p>
+      <button id="updateTask">${icon('check')}${t('Update plan','Обновить план')}</button></div>`;
     const url=link('coding')+'&mode=interview#'+item.id;
     return `<div class="challenge">
       <div><h3>${t('Optional live coding','Задача для лайв-кодинга')}</h3>
@@ -1009,7 +1018,7 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
       </div>
     </li>`).join('')}</ol>
     <div class="plan-tail"><button id="addQuestion" class="ghost" ${max?'disabled':''}>${icon('plus')}${t('Add a question','Добавить вопрос')}${max?' · 20 / 20':''}</button></div>
-    ${challenge()}`;
+    <div id="taskSlot"></div>`;
     if (available) {
       $('startInterview').onclick=()=>{ current=0;mode='interview';showQuestion(); };
       $('copyPlan').onclick=copyQuestions;
@@ -1037,7 +1046,6 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
       else remove();
     });
     $('addQuestion').onclick=()=>picker(-1);
-    if ($('replaceTask')) $('replaceTask').onclick=exercisePicker;
     dirtyNotice();
   }
   async function copyQuestions() {
@@ -1167,7 +1175,13 @@ if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlann
         <span class="muted">${t('Private to this tab. Avoid personal details.','Только в этой вкладке. Не указывайте личные данные.')}</span>
       </div>`}
     </div>`;
-    $('backPlan').onclick=backToPlan;
+    $('backPlan').onclick=()=>{
+      if (!questionsOnly) return backToPlan();
+      confirmAction(t('Return to the plan?','Вернуться к плану?'),
+        t('Stop screen sharing first. The plan shows the job description and your marks.',
+          'Сначала остановите показ экрана. В плане видны описание вакансии и ваши отметки.'),
+        t('Back to plan','К плану'),backToPlan);
+    };
     $('prev').onclick=()=>{ if (current) { current--;showQuestion(); } };
     $('next').onclick=()=>{
       if (!last) {current++;showQuestion();return;}

@@ -59,7 +59,9 @@ const Tool = (() => {
     $('siteHeader').innerHTML = `<div class="topbar">
       <a class="brand" href="${link('library')}"><img alt="" src="assets/favicon.svg">ABAP Interview Studio</a>
       <nav aria-label="${t('Sections','Разделы')}">${['library','coding','interview'].map(name =>
-        `<a href="${link(name)}"${data.page === name ? ' aria-current="page"' : ''}>${icon(name)}${pageName(name)}</a>`).join('')}</nav>
+        data.page === name
+          ? `<span aria-current="page">${icon(name)}${pageName(name)}</span>`
+          : `<a href="${link(name)}">${icon(name)}${pageName(name)}</a>`).join('')}</nav>
       <div class="top-settings">${label('toolTheme','','moon')}
         <div class="languages" role="group" aria-label="${t('Language','Язык')}">${['en','ru'].map(lang =>
           `<button data-lang="${lang}" aria-pressed="${locale === lang}">${lang.toUpperCase()}</button>`).join('')}</div>

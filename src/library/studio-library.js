@@ -14,11 +14,32 @@ try {
   if (['title','count'].includes(preference)) catalogOrder = preference;
 } catch { /* The subject index also works without storage. */ }
 
-function orderTopics(){
+// Match the level that opening a topic will use, even from a focused answer.
+function topicScope(){
+  if (mode==='learn' && (savedOnly || lessonLibrary || learningCollection || byId.has($('search').value.trim().toUpperCase()))) {
+    return learningSettings.level;
+  }
+  return $('scope').value || 'all';
+}
+
+let catalogScope;
+const sectionCounts = new Map();
+const topicCounts = new Map();
+function orderTopics(scope=topicScope()){
+  catalogScope = scope;
+  for (const topic of topics) {
+    let count = 0;
+    for (const section of topic.sections) {
+      const ids = section.questionIds;
+      const matches = scope==='all' ? ids.length : ids.filter(id=>curriculum.questions[id].level===scope).length;
+      sectionCounts.set(section,matches);
+      count += matches;
+    }
+    topicCounts.set(topic.id,count);
+  }
   const titles = new Intl.Collator(studioLocale, {numeric:true, sensitivity:'base'});
-  const counts = new Map(topics.map(t=>[t.id, topicQuestions(t).length]));
   libraryTopics.sort((a,b)=>{
-    if (catalogOrder==='count') return counts.get(b.id)-counts.get(a.id) || titles.compare(a.title,b.title);
+    if (catalogOrder==='count') return topicCounts.get(b.id)-topicCounts.get(a.id) || titles.compare(a.title,b.title);
     if (catalogOrder==='title') return titles.compare(a.title,b.title);
     return (familyOrder.get(a.id) ?? Infinity) - (familyOrder.get(b.id) ?? Infinity);
   });
@@ -27,7 +48,7 @@ function orderTopics(){
   for (const t of libraryTopics) $('topic').add(new Option(t.title,t.id));
   $('topic').value = selected;
 }
-orderTopics();
+orderTopics(learningSettings.level);
 
 function topicSorter(){
   const options = studioLocale==='ru'

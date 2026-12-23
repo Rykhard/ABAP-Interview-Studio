@@ -97,6 +97,13 @@
     }
     $('skills').textContent=groups.join('\n');
     for (const id of ['startInterview','startRapid','copyPlan']) if ($(id)) $(id).disabled=dirty;
+    const slot=$('taskSlot');
+    $('jumpCoding').hidden=!plan.exercise;
+    if (slot.dataset.pending!==String(dirty)) {
+      slot.dataset.pending=String(dirty);
+      slot.innerHTML=challenge();
+      if ($('replaceTask')) $('replaceTask').onclick=exercisePicker;
+    }
     $('planHeading').textContent=dirty?t('Current plan','Текущий план'):t('Interview plan','План интервью');
   }
   function bindSelection(name,fn) {
@@ -116,8 +123,8 @@
       <button id="jumpQuick">${icon('clock')}${t('Quick round','Блиц')}</button>
       <button id="jumpCoding">${icon('coding')}Live coding</button>
     </div><div class="builder">
-      ${choices()}<section class="panel plan" id="plan" aria-labelledby="planHeading"></section>
-      ${brief()}</div>`;
+      ${choices()}${brief()}
+      <section class="panel plan" id="plan" aria-labelledby="planHeading"></section></div>`;
     $('vacancy').value=input.vacancy;
     $('profile').onchange=e=>{input.profile=e.target.value;dirtyNotice();};
     bindSelection('role',value=>{input.role=value;dirtyNotice();});
@@ -142,10 +149,14 @@
     }
     $('jumpPlan').onclick=()=>jump('planHeading');
     $('jumpQuick').onclick=()=>jump('quickHeading');
-    $('jumpCoding').onclick=()=>jump('liveTask');
-    $('build').onclick=()=>{
+    $('jumpCoding').onclick=()=>jump(dirty?'updateTask':'liveTask');
+    $('build').onclick=()=>refreshPlan();
+    planView();
+
+    function refreshPlan(openTask=false) {
       const next=()=>{
         apply();buildView();
+        if (openTask && $('liveTask')) { jump('liveTask');return; }
         $('planHeading').focus({preventScroll:true});
         $('plan').scrollIntoView({block:'start'});
       };
@@ -154,8 +165,10 @@
           t('Manual selections, marks and notes for this plan will be cleared.','Ручной подбор, отметки и заметки к текущему плану будут удалены.'),
           t('Replace plan','Заменить план'),next);
       } else next();
+    }
+    $('plan').onclick=e=>{
+      if (e.target.closest('#updateTask')) refreshPlan(true);
     };
-    planView();
   }
   function apply() {
     applied={...input,topics:[...input.topics],seed:newSeed()};
@@ -170,6 +183,9 @@
   function challenge() {
     const item=plan.exercise;
     if (!item) return '';
+    if (dirty) return `<div class="challenge">
+      <p>${t('Update the plan to get a task for the new settings.','Обновите план, чтобы подобрать задачу по новым условиям.')}</p>
+      <button id="updateTask">${icon('check')}${t('Update plan','Обновить план')}</button></div>`;
     const url=link('coding')+'&mode=interview#'+item.id;
     return `<div class="challenge">
       <div><h3>${t('Optional live coding','Задача для лайв-кодинга')}</h3>
@@ -211,7 +227,7 @@
       </div>
     </li>`).join('')}</ol>
     <div class="plan-tail"><button id="addQuestion" class="ghost" ${max?'disabled':''}>${icon('plus')}${t('Add a question','Добавить вопрос')}${max?' · 20 / 20':''}</button></div>
-    ${challenge()}`;
+    <div id="taskSlot"></div>`;
     if (available) {
       $('startInterview').onclick=()=>{ current=0;mode='interview';showQuestion(); };
       $('copyPlan').onclick=copyQuestions;
@@ -239,7 +255,6 @@
       else remove();
     });
     $('addQuestion').onclick=()=>picker(-1);
-    if ($('replaceTask')) $('replaceTask').onclick=exercisePicker;
     dirtyNotice();
   }
   async function copyQuestions() {
@@ -369,7 +384,13 @@
         <span class="muted">${t('Private to this tab. Avoid personal details.','Только в этой вкладке. Не указывайте личные данные.')}</span>
       </div>`}
     </div>`;
-    $('backPlan').onclick=backToPlan;
+    $('backPlan').onclick=()=>{
+      if (!questionsOnly) return backToPlan();
+      confirmAction(t('Return to the plan?','Вернуться к плану?'),
+        t('Stop screen sharing first. The plan shows the job description and your marks.',
+          'Сначала остановите показ экрана. В плане видны описание вакансии и ваши отметки.'),
+        t('Back to plan','К плану'),backToPlan);
+    };
     $('prev').onclick=()=>{ if (current) { current--;showQuestion(); } };
     $('next').onclick=()=>{
       if (!last) {current++;showQuestion();return;}

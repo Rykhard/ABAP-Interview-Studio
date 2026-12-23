@@ -75,7 +75,7 @@ function bindLearningControls(){
  document.querySelectorAll('[data-prerequisite]').forEach(link=>link.onclick=event=>{if(!isPlainLinkClick(event))return;event.preventDefault();activeLearningPath='';openQuestion(link.dataset.openQuestion);});
  document.querySelector('[data-exit-path]')?.addEventListener('click',()=>{activeLearningPath='';openTopic($('topic').value);});
  document.querySelector('[data-learning-entry=basics]')?.addEventListener('click',()=>{
-  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap');
+  learningSettings.level='Core';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();openTopic('abap','','Core');
  });
  document.querySelector('[data-practice-path]')?.addEventListener('click',event=>{
   const path=learningPaths.get(event.currentTarget.dataset.practicePath);

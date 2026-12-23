@@ -196,3 +196,79 @@ for (const [locale,width] of [['ru',320],['en',1440]]) {
     expect(issues).toEqual([]);
   });
 }
+
+for (const locale of ['en','ru']) {
+  test(locale+' navigation respects level counts and keeps the selected topic when cleared',async({page})=>{
+    const issues=listen(page);
+    await page.setViewportSize({width:1366,height:768});
+    await page.goto('/?lang='+locale+'#scope=Core');
+    await page.locator('#topicOrder').selectOption('count');
+    const cards=page.locator('.topic-card');
+    const visible=await cards.evaluateAll(nodes=>nodes.map(node=>[node.dataset.open,parseInt(node.querySelector('.card-count').textContent,10)]));
+    const menu=await page.locator('.nav-topic').evaluateAll(nodes=>nodes.map(node=>[node.dataset.topic,Number(node.querySelector('.nav-count').textContent)]));
+    expect(menu.filter(([,n])=>n>0)).toEqual(visible);
+    expect(menu).toContainEqual(['fiori',4]);
+    expect(menu).toContainEqual(['architect',0]);
+    await page.locator('.nav-topic[data-topic=fiori]').click();
+    await expect(page.locator('.quick-row')).toHaveCount(4);
+    expect((await page.locator('#subtopics-fiori .nav-count').allTextContents()).reduce((a,b)=>a+Number(b),0)).toBe(4);
+    await page.locator('.nav-topic[data-topic=architect]').click();
+    await expect(page.locator('.topic-start')).toHaveCount(0);
+    await page.locator('.empty [data-clear-catalog-level]').click();
+    await expect(page.locator('#topic')).toHaveValue('architect');
+    await expect(page.locator('.quick-row')).toHaveCount(12);
+    await expect(page.locator('.nav-topic[data-topic=fiori] .nav-count')).toHaveText('10');
+    expect(issues).toEqual([]);
+  });
+
+  test(locale+' retired bookmarks, collections and deep links keep valid study material',async({page})=>{
+    const issues=listen(page);
+    await page.addInitScript(()=>{
+      localStorage.setItem('abap-studio-bookmarks-v1',JSON.stringify(['STORY-03','ABAP-01']));
+      localStorage.setItem('abap-studio-last-question-v1','STORY-03');
+      localStorage.setItem('studio.jobCollections.v1',JSON.stringify({version:1,collections:[
+        {id:'legacy',title:'Review',questionIds:['STORY-04','ABAP-01']}
+      ]}));
+    });
+    await page.goto('/?lang='+locale+'#topic=interview');
+    await expect(page.locator('.topic-card')).toHaveCount(11);
+    await expect(page.locator('#continueReading')).toHaveCount(0);
+    await page.locator('#savedQuestionsNav').click();
+    await expect(page.locator('.question-row')).toHaveCount(1);
+    await expect(page.locator('#q-ABAP-01')).toBeVisible();
+    await page.locator('#jobCollectionsNav').click();
+    await page.locator('[data-id=legacy] [data-action=learn]').click();
+    await expect(page.locator('#q-ABAP-01')).toBeVisible();
+    await expect(page.locator('#view')).not.toContainText('STORY-');
+    await page.goto('/?lang='+locale+'#q-STORY-01');
+    await page.reload();
+    await expect(page.locator('.topic-card')).toHaveCount(11);
+    expect(issues).toEqual([]);
+  });
+}
+
+for (const width of [320,390]) {
+  test('expanded code uses more room and one scroll area at '+width+'px',async({page})=>{
+    const issues=listen(page);
+    await page.setViewportSize({width,height:800});
+    await page.goto('/?lang='+(width===320?'ru':'en')+'#topic=fiori');
+    await page.locator('[data-review-code=FIORI-03]').click();
+    const inline=page.locator('#view .code-window');
+    const opener=page.locator('#view [data-enlarge-code]');
+    const before=(await inline.boundingBox()).width;
+    await opener.scrollIntoViewIfNeeded();
+    await opener.click();
+    const preview=page.locator('#codeDialog .code-window');
+    await expect(preview).toBeVisible();
+    expect((await preview.boundingBox()).width).toBeGreaterThan(before);
+    expect(await preview.evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1);
+    await page.locator('#codeDialog [data-code-step="1"]').click();
+    await expect(page.locator('#closeCode')).toBeInViewport();
+    await expect(page.locator('#codeDialog .code-focus').first()).toBeInViewport();
+    await fits(page);
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+    await expect(page.locator('#view [data-code-step="1"]')).toHaveAttribute('aria-pressed','true');
+    expect(issues).toEqual([]);
+  });
+}

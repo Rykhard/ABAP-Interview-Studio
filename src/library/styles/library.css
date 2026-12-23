@@ -61,6 +61,7 @@ aside .brand-mark { width: 34px; height: 34px; flex: none; margin: 0; display: b
 #segments .nav-tool:hover { color: var(--green); background: var(--hover) }
 #segments .nav-tool .topic-icon:last-child { width: 15px; height: 15px; justify-self: end }
 #segments .nav-library .topic-icon { width: 19px; height: 19px; color: inherit }
+#segments .nav-level { margin: 0 10px 6px; font-size: 13px; font-weight: 600; color: var(--green) }
 #segments .nav-topic-row .nav-topic { font-size: 13px !important; padding-block: 8px; line-height: 1.35 }
 #segments .nav-topic .nav-count, #segments .nav-library .nav-count { font-size: 12px; color: var(--muted) }
 #segments .nav-topic .topic-icon { width: 19px; height: 19px }
@@ -430,7 +431,7 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   letter-spacing: -.025em;
   line-height: 1.4;
 }
-.subject-group .topic-index { display: grid; grid-auto-rows: 1fr; flex: 1 }
+.subject-group .topic-index { display: grid; grid-auto-rows: 1fr }
 .subject-group .topic-card {
   box-sizing: border-box;
   min-height: 86px;

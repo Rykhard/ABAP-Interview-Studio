@@ -81,6 +81,8 @@ for (const [locale,width] of [['ru',320],['en',1440]]) {
     await expect(page.locator('#caseView')).toContainText('wanted');
     const draft='" synthetic-917 <strong>text</strong>\n'+byId.get('TAB-01').solution;
     await source.fill(draft);
+    await page.locator('.topbar nav [aria-current=page]').click();
+    await expect(source).toHaveValue(draft);
     await expect(page.locator('#paintBody strong')).toHaveCount(0);
     await source.press('Control+Enter');
     await expect(status.locator('.good')).toContainText('7 / 7');
@@ -216,7 +218,13 @@ for (const [locale,width] of [['ru',360],['en',1366]]) {
     await page.locator('#revisit').check();
     await page.locator('#openNotes').click();
     await page.locator('#draftNote').fill('private-742 <em>note</em>');
+    await page.locator('.topbar nav [aria-current=page]').click();
+    await expect(page.locator('#draftNote')).toHaveValue(/private-742/);
     await page.locator('#present').click();
+    await page.locator('#backPlan').click();
+    await expect(page.locator('#cancelAction')).toBeFocused();
+    await expect(page.locator('#vacancy, #draftNote, #revisit')).toHaveCount(0);
+    await page.locator('#cancelAction').click();
     await expect(page.locator('#answer, #draftNote, #probe')).toHaveCount(0);
     await page.locator('#next').click();
     await page.locator('#prev').click();
@@ -254,6 +262,10 @@ test('interview coding links hide the picker, progress, hints, solutions and stu
   const studyOnly=lab.locator('#taskHint,#showSolution,#browseTasks,.related,#nextTask,#previousTask,#progressCount');
   await expect(studyOnly).toHaveCount(0);
   await lab.locator('#source').fill(byId.get('TAB-01').solution);
+  await lab.locator('.topbar nav [aria-current=page]').click();
+  await expect(lab).toHaveURL(/mode=interview#TAB-01/);
+  await expect(studyOnly).toHaveCount(0);
+  await expect(lab.locator('#source')).toHaveValue(byId.get('TAB-01').solution);
   await lab.locator('#checkCode').click();
   await expect(lab.locator('#runSummary .good')).toContainText('7 / 7');
   await lab.locator('[data-lang=en]').click();
@@ -261,6 +273,40 @@ test('interview coding links hide the picker, progress, hints, solutions and stu
   expect(await storage(lab)).not.toContain('code-progress');
   expect(labIssues).toEqual([]);
   await lab.close();
+  expect(issues).toEqual([]);
+});
+
+test('a pending profile cannot launch the last coding task or discard notes',async({page})=>{
+  const issues=observe(page);
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/interview?lang=en');
+  const oldTask=await page.locator('#liveTask').getAttribute('href');
+  await page.locator('#build').focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-round]').first()).toBeFocused();
+  await page.locator('[data-role=junior]').click();
+  await expect(page.locator('#liveTask, #replaceTask')).toHaveCount(0);
+  await page.locator('#jumpCoding').click();
+  await expect(page.locator('#updateTask')).toBeFocused();
+  await page.locator('[data-role=senior]').click();
+  await expect(page.locator('#liveTask')).toHaveAttribute('href',oldTask);
+  await page.locator('#startInterview').click();
+  await page.locator('#revisit').check();
+  await page.locator('#present').click();
+  await page.locator('#backPlan').click();
+  await page.locator('#acceptAction').click();
+  await page.locator('[data-role=junior]').click();
+  await page.locator('#updateTask').click();
+  await page.locator('#cancelAction').click();
+  await expect(page.locator('#liveTask')).toHaveCount(0);
+  await expect(page.locator('.plan-list .meta').first()).toContainText('Revisit');
+  await page.locator('#updateTask').click();
+  await page.locator('#acceptAction').click();
+  await expect(page.locator('#liveTask')).toBeFocused();
+  await expect(page.locator('#currentRole')).toHaveText('Junior');
+  const selected=(await page.locator('#liveTask').getAttribute('href')).split('#')[1];
+  expect(byId.get(selected).level).toBe('core');
+  await fits(page);
   expect(issues).toEqual([]);
 });
 
