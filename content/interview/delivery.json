@@ -1,0 +1,142 @@
+[
+  {
+    "questionId": "LEAD-01",
+    "correct": true,
+    "en": {
+      "question": "Should a design document include a business outcome that a tester can verify?",
+      "why": "An observable result connects the design choice to the requirement being delivered.",
+      "probe": "What would a buyer see after a failed approval?"
+    },
+    "ru": {
+      "question": "Нужен ли в описании решения бизнес-результат, который можно проверить?",
+      "why": "Наблюдаемый результат связывает проектное решение с требованием заказчика.",
+      "probe": "Что увидит покупатель после отказа в согласовании?"
+    }
+  },
+  {
+    "questionId": "LEAD-02",
+    "correct": false,
+    "en": {
+      "question": "Does a success message alone prove that all selected orders were saved?",
+      "why": "A response can contain individual failures. Check each order against its expected state.",
+      "probe": "Which input would test partial success?"
+    },
+    "ru": {
+      "question": "Доказывает ли сообщение об успехе, что сохранены все выбранные заказы?",
+      "why": "В ответе могут быть отказы по отдельным заказам. Сверьте ожидаемое состояние каждого заказа.",
+      "probe": "Какие входные данные позволят проверить частичный успех?"
+    }
+  },
+  {
+    "questionId": "LEAD-03",
+    "correct": true,
+    "en": {
+      "question": "Should partner availability be visible separately from the ABAP coding estimate?",
+      "why": "Waiting for a test endpoint affects the delivery date even when the code is complete.",
+      "probe": "What assumption would change your estimate most?"
+    },
+    "ru": {
+      "question": "Стоит ли указывать доступность партнёра отдельно от оценки разработки на ABAP?",
+      "why": "Ожидание тестового подключения может сдвинуть срок, даже если код готов.",
+      "probe": "Какое допущение сильнее всего повлияет на вашу оценку?"
+    }
+  },
+  {
+    "questionId": "LEAD-04",
+    "correct": false,
+    "en": {
+      "question": "Is one transport per changed file always a safe way to split a refactoring?",
+      "why": "Dependent objects may need to arrive together or in a defined sequence to activate.",
+      "probe": "Which caller would break if a method signature arrived first?"
+    },
+    "ru": {
+      "question": "Всегда ли безопасно заводить отдельный транспорт на каждый изменённый файл?",
+      "why": "Для активации зависимые объекты могут потребоваться вместе или в определённом порядке.",
+      "probe": "Какой вызов перестанет работать, если сначала перенести новую сигнатуру метода?"
+    }
+  },
+  {
+    "questionId": "LEAD-05",
+    "correct": false,
+    "en": {
+      "question": "Is passing a formatting check enough to approve an update that changes access rules?",
+      "why": "Formatting tells you nothing about which records a user may change. Test the permission boundary.",
+      "probe": "Which record should remain unchanged in a negative test?"
+    },
+    "ru": {
+      "question": "Достаточно ли проверки форматирования для одобрения изменения прав доступа?",
+      "why": "Оформление кода не показывает, какие записи доступны для изменения. Проверьте границы полномочий.",
+      "probe": "Какая запись должна остаться неизменной в отрицательном тесте?"
+    }
+  },
+  {
+    "questionId": "LEAD-06",
+    "correct": true,
+    "en": {
+      "question": "Can a review request a measurement before prescribing an implementation?",
+      "why": "A measured baseline helps the author compare fixes against the same workload.",
+      "probe": "What besides elapsed time should stay comparable?"
+    },
+    "ru": {
+      "question": "Можно ли на ревью попросить замер до выбора конкретной реализации?",
+      "why": "Исходный замер позволяет сравнивать варианты на одинаковой нагрузке.",
+      "probe": "Что ещё нужно сравнить, кроме времени выполнения?"
+    }
+  },
+  {
+    "questionId": "LEAD-07",
+    "correct": true,
+    "en": {
+      "question": "Should an ADR explain why a rejected alternative was unsuitable?",
+      "why": "The reason helps the next team recognize when changed constraints justify another choice.",
+      "probe": "Which condition would make a synchronous call acceptable again?"
+    },
+    "ru": {
+      "question": "Стоит ли объяснить в ADR причину отказа от другого варианта?",
+      "why": "По этой причине другая команда сможет понять, когда новые условия оправдывают пересмотр решения.",
+      "probe": "При каком условии синхронный вызов снова станет приемлемым?"
+    }
+  },
+  {
+    "questionId": "LEAD-08",
+    "correct": false,
+    "en": {
+      "question": "Does adding a mandatory field affect only the screen where it is displayed?",
+      "why": "If the service enforces the rule, background and integration clients also need compatible input.",
+      "probe": "How will an older client behave after the change?"
+    },
+    "ru": {
+      "question": "Затрагивает ли новое обязательное поле только экран, на котором его показывают?",
+      "why": "Если правило проверяет сервис, нужно учесть данные от фоновых программ и интеграций.",
+      "probe": "Как поведёт себя старый клиент после изменения?"
+    }
+  },
+  {
+    "questionId": "LEAD-09",
+    "correct": true,
+    "en": {
+      "question": "Can a rarely used integration still block removal of a previous API version?",
+      "why": "Its first request after removal may arrive at month-end. Confirm its owner and migration status.",
+      "probe": "Which consumers could be missing from a short traffic sample?"
+    },
+    "ru": {
+      "question": "Может ли редко используемая интеграция помешать отключению старой версии API?",
+      "why": "Первый запрос после отключения может прийти лишь в конце месяца. Уточните владельца и статус перехода.",
+      "probe": "Каких потребителей можно не заметить в статистике за короткий период?"
+    }
+  },
+  {
+    "questionId": "LEAD-10",
+    "correct": false,
+    "en": {
+      "question": "Can the technical lead close a failed mandatory tax check simply because the automated suite passed?",
+      "why": "A green suite only covers its assertions. The discrepancy needs reconciliation and acceptance under the release process.",
+      "probe": "Who can confirm that the tax calculation meets the business rule?"
+    },
+    "ru": {
+      "question": "Может ли технический руководитель закрыть обязательную проверку налога только потому, что прошли автотесты?",
+      "why": "Автотесты проверяют заданные условия. Расхождение нужно разобрать и подтвердить результат по правилам приёмки.",
+      "probe": "Кто подтвердит соответствие расчёта налога бизнес-правилу?"
+    }
+  }
+]

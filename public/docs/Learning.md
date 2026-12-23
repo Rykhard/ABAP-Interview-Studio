@@ -5,7 +5,7 @@ interview answer. Its learning levels and recommended paths describe the first.
 Interview follow-ups, strong-answer signals and evidence prompts support the
 second. Do not collapse both into a single label such as Senior.
 
-The home screen lists topics. Each section starts with a short answer a reader
+The home screen groups topics by skill. Each section starts with a short answer a reader
 can scan before opening an example. Question-only and complete-answer views,
 reading paths, code walkthroughs and quizzes are optional. The SAP architect
 topic uses cross-system decisions, explicit constraints and verifiable outcomes.
@@ -15,10 +15,15 @@ The SAP Fiori topic connects UI behavior to metadata, SAPUI5 and backend access.
 
 - `content/en/questions/` contains the English questions, short answers, details, pitfalls and sources.
 - `content/ru/` mirrors the English records and adds translated visual and interface text.
-- `content/curriculum.json` holds learning levels, optional prerequisites and one reading path per topic.
+- `content/curriculum.json` holds bilingual skill groups, optional search keywords, learning levels, prerequisites and one reading path per topic.
 - `scripts/study_topics.py` assigns questions to topics and subtopics.
 - Each language has `examples/`, `lessons/` and `quiz/` folders under `content/`. The `public/visuals/` directory holds illustrations and descriptions.
 - `content/coding/` and `content/interview/` contain the bilingual exercise and rapid question banks. See the [tool guide](Interview_Tools.md).
+
+Each topic belongs to one skill group. Maintain the English and Russian group
+titles and summaries together. Use a short keyword phrase only when it points
+to a useful starting question for that concept. Keep longer queries searchable
+across the answer, examples, code and supporting material.
 
 Keep stable question IDs and existing interview metadata. A learning-level change
 must not silently rewrite the original interview level or progress identity.

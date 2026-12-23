@@ -127,6 +127,11 @@
           "title": "OASIS OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
           "note": "Compare $count=true with following a server-provided next link."
+        },
+        {
+          "title": "Server-driven paging in SAP Gateway",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/0de0316a3eed4407800eae966b1ceb53.html",
+          "note": "Inspect the next link returned by the service and locate the continuation token."
         }
       ]
     },
@@ -203,9 +208,9 @@
     {
       "id": "ODATA-09",
       "level": "Core",
-      "question": "How do authentication, authorization and CSRF protection differ?",
-      "answer": "Authentication verifies identity. Authorization checks permission for the operation. CSRF protection helps prevent a third-party site from triggering changes through an existing browser session.",
-      "detail": "An order opens, but saving returns 403. Read the error. A CSRF validation failure calls for checking token handling and the matching session. A denied approval calls for checking business permissions.\n\nIn a typical Gateway flow the client requests X-CSRF-Token with the value Fetch on a read, then sends the returned token with the same session on writes. Follow the service’s authentication requirements.",
+      "question": "Why can SAP Gateway read an order but return HTTP 403 on save?",
+      "answer": "Read the error details. A CSRF validation failure points to the token and its session cookies. A business authorization error points to the requested action and data. A user with display access may lack permission to change that order.",
+      "detail": "Authentication establishes who is calling. For a service using Gateway token protection, request a token on an authenticated GET with X-CSRF-Token set to Fetch. Send the returned token with the matching session cookies on the write. A client library may handle this exchange.\n\nIf the service denies the change itself, check the operation and the affected organizational data. For example, a user may display all plants but change orders only for plant A.",
       "pitfall": "A valid CSRF token confers no business permissions. Keep tokens and session cookies out of diagnostic logs.",
       "references": [
         {

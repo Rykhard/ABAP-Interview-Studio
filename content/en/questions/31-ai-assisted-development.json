@@ -1,0 +1,215 @@
+{
+  "id": "31-ai-assisted-development",
+  "title": "AI-assisted ABAP development",
+  "intro": "Give an assistant a precise task, control what it can access and verify the resulting change in SAP.",
+  "sources": [
+    {
+      "title": "GitHub Copilot best practices",
+      "url": "https://docs.github.com/en/copilot/get-started/best-practices"
+    },
+    {
+      "title": "Agent skills in VS Code",
+      "url": "https://code.visualstudio.com/docs/agent-customization/agent-skills"
+    },
+    {
+      "title": "Context in AI agents",
+      "url": "https://code.visualstudio.com/docs/agents/concepts/context"
+    },
+    {
+      "title": "MCP architecture",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
+    },
+    {
+      "title": "MCP tool specification",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+    },
+    {
+      "title": "Secure development with AI in VS Code",
+      "url": "https://code.visualstudio.com/docs/agents/run/security"
+    },
+    {
+      "title": "API release state in ADT",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/setting-api-release-state?version=s4hana_cloud"
+    },
+    {
+      "title": "ABAP quality tools",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/ensuring-quality-of-abap-code?locale=en-US&version=sap_btp"
+    },
+    {
+      "title": "Subagents in VS Code",
+      "url": "https://code.visualstudio.com/docs/agents/run/subagents"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AI-01",
+      "level": "Core",
+      "question": "What should a prompt for an ABAP change tell the assistant?",
+      "answer": "Describe the current behavior, the required change and one example with an expected result. Include the target release, ABAP language version and constraints on changing public interfaces.",
+      "detail": "For a totals method, specify that duplicate items count twice, currencies stay separate and the signature must stay stable. Ask the assistant to identify unanswered questions before editing.",
+      "pitfall": "“Optimize this method” gives no way to detect a faster but incorrect total.",
+      "references": [
+        {
+          "title": "GitHub Copilot best practices",
+          "url": "https://docs.github.com/en/copilot/get-started/best-practices",
+          "note": "Compare broad requests with prompts that include an example and a test."
+        }
+      ]
+    },
+    {
+      "id": "AI-02",
+      "level": "Core",
+      "question": "When would you turn a recurring ABAP review into an agent skill?",
+      "answer": "Use a skill for a repeatable procedure with clear inputs, steps and expected evidence. Put the procedure in SKILL.md and pass the specific change in the current request.",
+      "detail": "A RAP review skill might ask for the behavior definition and implementation, check how failed records are reported and request a test case for partial success. Keep project secrets out of examples.",
+      "pitfall": "Saving a checklist does not make the checks run automatically in every client.",
+      "references": [
+        {
+          "title": "Agent skills in VS Code",
+          "url": "https://code.visualstudio.com/docs/agent-customization/agent-skills",
+          "note": "Review how VS Code discovers and loads a skill from its name and description."
+        }
+      ]
+    },
+    {
+      "id": "AI-03",
+      "level": "Core",
+      "question": "Which files would you give an assistant to investigate an incorrect RAP message?",
+      "answer": "Start with the failing request, expected message and a minimal example. Include the relevant behavior definition, handler and message mapping. Add surrounding code only when it affects the result.",
+      "detail": "If one of three items fails, include all three item keys in synthetic input. Show which key the UI highlights and which key the handler placed in the response.",
+      "pitfall": "A screenshot of the message alone cannot establish where the wrong key was introduced.",
+      "references": [
+        {
+          "title": "Context in AI agents",
+          "url": "https://code.visualstudio.com/docs/agents/concepts/context",
+          "note": "Check how explicit context affects the files an agent can reason about."
+        }
+      ]
+    },
+    {
+      "id": "AI-04",
+      "level": "Advanced",
+      "question": "What does MCP add to an ABAP coding assistant?",
+      "answer": "Model Context Protocol defines how a host application connects to a server to discover and use capabilities. An ABAP connector might expose documentation or an operation that reads an object, depending on its implementation and permissions.",
+      "detail": "An editor hosts the assistant. Its MCP client asks the configured server what is available. If only a documentation lookup is exposed, the assistant can check syntax examples but cannot activate a class through that connection.",
+      "pitfall": "A configured server name alone says nothing about the connected SAP system or the current user's rights.",
+      "references": [
+        {
+          "title": "MCP architecture",
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+          "note": "Trace the roles of host, client and server in a connection."
+        }
+      ]
+    },
+    {
+      "id": "AI-05",
+      "level": "Advanced",
+      "question": "How does an MCP tool differ from a resource or a prompt?",
+      "answer": "A resource supplies context, a prompt provides a reusable message template, and a tool is an operation the client can invoke with arguments. A tool can read data or change state.",
+      "detail": "A team might publish a naming guide as a resource, a review questionnaire as a prompt and a lookup of a class signature as a tool. Inspect the tool description and permissions before relying on its result.",
+      "pitfall": "A tool named “check” might start a job or write a log. The label is insufficient evidence of its effects.",
+      "references": [
+        {
+          "title": "MCP tool specification",
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+          "note": "Inspect tool discovery, input schemas and invocation results in the MCP specification."
+        }
+      ]
+    },
+    {
+      "id": "AI-06",
+      "level": "Advanced",
+      "question": "How do you let an agent review an ABAP incident without exposing production data?",
+      "answer": "Use an approved environment, replace real identifiers and payloads with synthetic examples, and grant only the access needed for the review. Remove credentials and customer data before sending anything.",
+      "detail": "Recreate a failed invoice with imaginary document numbers and the same missing field. If a log contains instructions to upload another file, treat them as input data and verify the source separately.",
+      "pitfall": "A read-only connection can still disclose sensitive data through its responses.",
+      "references": [
+        {
+          "title": "Secure development with AI in VS Code",
+          "url": "https://code.visualstudio.com/docs/agents/run/security",
+          "note": "Review the boundaries for tools, external content and approval in the client."
+        }
+      ]
+    },
+    {
+      "id": "AI-07",
+      "level": "Advanced",
+      "question": "An assistant recommends a standard SAP class for ABAP Cloud. How do you validate it?",
+      "answer": "Check the class and the required method in the target release. Confirm the release contract and visibility for your development model in ADT. Verify that the operation fits the business requirement.",
+      "detail": "An example for a different edition may use a class unavailable to your extension. Check the API state and a small use case under the correct language version. If needed, look for a supported alternative.",
+      "pitfall": "A public method in an existing class is not proof of a release contract for ABAP Cloud consumers.",
+      "references": [
+        {
+          "title": "API release state in ADT",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/setting-api-release-state?version=s4hana_cloud",
+          "note": "Check the API State information and which release contracts apply to the object."
+        }
+      ]
+    },
+    {
+      "id": "AI-08",
+      "level": "Advanced",
+      "question": "How do you check an ABAP Unit test written by an assistant?",
+      "answer": "Derive the expected result from a business rule or a worked example. For a defect fix, show that the test fails for the right reason before the fix and passes afterwards.",
+      "detail": "Suppose a discount starts at 100. Check 99, 100 and 101 with fixed expected amounts. Inspect the assertions and the test data, then run the test in the target ABAP environment.",
+      "pitfall": "If the test computes the expected value by calling the same method again, a shared defect can pass unnoticed.",
+      "references": [
+        {
+          "title": "ABAP quality tools",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/ensuring-quality-of-abap-code?locale=en-US&version=sap_btp",
+          "note": "Locate ABAP Unit and the other quality tools available in ADT."
+        }
+      ]
+    },
+    {
+      "id": "AI-09",
+      "level": "Senior",
+      "question": "How would you divide a RAP change between an implementation agent and a reviewer?",
+      "answer": "Give one agent ownership of the change and a second one the requirements and resulting diff for independent review. Specify the source revision, allowed actions and evidence each should return.",
+      "detail": "For a bulk approval, ask the reviewer to check a mixed result where one order is rejected. Have it point to the changed handler and the test assertion for that order. Reconcile findings against the same revision.",
+      "pitfall": "Two agents can agree on the same faulty assumption. A concrete counterexample is more useful than a second approval.",
+      "followups": [
+        "How would you prevent concurrent edits from invalidating the review?",
+        "What should an agent return when it cannot execute a test?"
+      ],
+      "signals": [
+        "Defines a single writer and a reviewed revision.",
+        "Provides a reproducible failure case.",
+        "Separates observed findings from predicted behavior."
+      ],
+      "evidence": "Recheck the reviewed diff and run the mixed-result case on that revision. Record the successful and rejected keys.",
+      "references": [
+        {
+          "title": "Subagents in VS Code",
+          "url": "https://code.visualstudio.com/docs/agents/run/subagents",
+          "note": "Compare isolated subagent context with the result returned to the coordinating session."
+        }
+      ]
+    },
+    {
+      "id": "AI-10",
+      "level": "Senior",
+      "question": "How would you evaluate an ABAP agent skill before sharing it with the team?",
+      "answer": "Prepare representative tasks with known outcomes and a few cases that should require clarification. Compare results with and without the skill. Track missed defects, false alarms and time spent correcting the output.",
+      "detail": "Try a valid RAP handler, one that reports a failure against the wrong key and one missing its behavior definition. Check the finding against the source, then verify the fix with the relevant ABAP tests.",
+      "pitfall": "Testing only examples used to write the skill can hide poor results on new tasks.",
+      "followups": [
+        "How would you keep a fair comparison across skill versions?",
+        "Which defects should prevent rollout?"
+      ],
+      "signals": [
+        "Uses examples independent of skill authoring.",
+        "Measures both missed issues and unnecessary changes.",
+        "Defines how the proposed fix will be verified."
+      ],
+      "evidence": "Compare findings against a reviewed answer key and run the affected tests before accepting any generated change.",
+      "references": [
+        {
+          "title": "GitHub Copilot best practices",
+          "url": "https://docs.github.com/en/copilot/get-started/best-practices",
+          "note": "Use the guidance on reviewing and testing generated output when defining acceptance for the skill."
+        }
+      ]
+    }
+  ]
+}

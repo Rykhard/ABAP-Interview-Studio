@@ -11,33 +11,37 @@ def records(folder):
 
 def write_readme(root, topics, questions, visuals, quizzes, lessons, examples):
     sections = sum(len(topic['sections']) for topic in topics)
+    skills = json.loads((root / 'content/curriculum.json').read_text(encoding='utf-8'))['skills']
     tasks = records(root / 'content/coding')
     checks = sum(len(task['cases']) for task in tasks)
     rapid = records(root / 'content/interview')
     site = 'https://abap-interview-studio.pages.dev'
     repo = 'https://github.com/Rykhard/ABAP-Interview-Studio'
 
+    by_id = {topic['id']: topic['title'] for topic in topics}
+    rows = []
+    for skill in skills:
+        links = [f"[{by_id[key]}]({site}/#topic={key})" for key in skill['topics']]
+        rows.append(f"| {skill['title']} | {' · '.join(links)} |")
+    skill_table = '\n'.join(rows)
+
     text = f"""# ABAP Interview Studio
 
 [![Quality]({repo}/actions/workflows/quality.yml/badge.svg?branch=main)]({repo}/actions/workflows/quality.yml)
 
-An English and Russian study library for SAP developers and technical interviewers. Browse **{len(questions)} questions in {len(topics)} topics**, read the short answer, then open a worked example, a common pitfall or the source documentation.
+An English and Russian study library for SAP developers and technical interviewers. Browse **{len(questions)} questions in {len(topics)} topics** grouped by {len(skills)} skills, read the short answer, then open a worked example, a common pitfall or the source documentation.
 
 **[Open in English]({site}/?lang=en) · [Open in Russian]({site}/?lang=ru) · [Live coding]({site}/coding) · [Interviewer]({site}/interview)**
 
-[![The study library with four subject groups, topic counts and bilingual search](public/assets/preview/library.png)]({site}/)
+[![The study library with skill groups, topic counts and bilingual search](public/assets/preview/library.png)]({site}/)
 
 ## Find a question
 
-Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Sort topics by subject, title or question count. Save a shortlist and return to it in the same browser.
+Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC]({site}/#q-ODATA-13), [MCP]({site}/#q-AI-04) or [a CDS annotation]({site}/#q-FIORI-03). Sort topics by skill, title or question count. Save a shortlist and return to it in the same browser.
 
-| Start here | What you can review |
+| Skill | Open a topic |
 | --- | --- |
-| [ABAP and OO]({site}/#topic=abap) | Table keys, object design, exceptions and [SQL performance]({site}/#topic=sql) |
-| [RAP]({site}/#topic=rap) | Business objects, draft activation, EML and the save sequence |
-| [SAP Fiori and SAPUI5]({site}/#topic=fiori) | Fiori elements, annotations, navigation and binding paths |
-| [OData or RFC]({site}/#q-ODATA-13) | Service contracts, messages and transaction boundaries |
-| [SAP architecture]({site}/#topic=architect) | Integration choices, migrations, recovery and trade-offs |
+{skill_table}
 
 The [study plan](public/study/Study_Plan.md) helps navigate {sections} sections. Explore {len(examples)} [code walkthroughs](public/study/Code_Examples.md), {len(lessons)} [guided lessons](public/study/Guided_Lessons.md), {len(visuals)} [visuals](public/visuals/README.md) and {len(quizzes)} optional multiple-choice scenarios. Find [sources by topic](public/review/Sources.md) or see the [bilingual review](public/review/Study_Review_2026_12.md) for checks and limitations. Study content reviewed {REVIEW_DATE}.
 
@@ -92,7 +96,7 @@ Open [START_HERE.html](START_HERE.html) in a browser. Keep the files in this fol
 
 | Open | Contents |
 | --- | --- |
-| [Topic map](study/Topic_Map.md) | {len(questions)} questions across {len(topics)} topics and {sections} sections |
+| [Topic map](study/Topic_Map.md) | {len(questions)} questions across {len(skills)} skill groups, {len(topics)} topics and {sections} sections |
 | [Code examples](study/Code_Examples.md) | {len(examples)} annotated examples and their sources |
 | [Guided lessons](study/Guided_Lessons.md) | {len(lessons)} lessons for a structured review |
 | [Live coding](coding.html) | {len(tasks)} exercises in a browser simulator for a subset of ABAP |

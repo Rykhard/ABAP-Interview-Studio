@@ -344,7 +344,7 @@
     "id": "abap",
     "title": "ABAP, ООП и паттерны",
     "icon": "abap",
-    "description": "Внутренние таблицы, классы, исключения и паттерны",
+    "description": "DDIC, внутренние таблицы, ООП, паттерны и BOPF",
     "sections": [
       {
         "id": "abap-language",
@@ -441,6 +441,14 @@
           "PAT-11",
           "PAT-12"
         ]
+      },
+      {
+        "id": "abap-bopf",
+        "title": "Бизнес-объекты BOPF",
+        "questionIds": [
+          "BOPF-01",
+          "BOPF-02"
+        ]
       }
     ]
   },
@@ -448,7 +456,7 @@
     "id": "sql",
     "title": "Оптимизация SQL и HANA",
     "icon": "performance",
-    "description": "Соединения, индексы, буферизация, AMDP и трассировка",
+    "description": "ABAP SQL, AMDP, ST05, PlanViz и SQL Analyzer",
     "sections": [
       {
         "id": "sql-queries",
@@ -487,14 +495,22 @@
           "SQLX-01",
           "SQLX-02"
         ]
+      },
+      {
+        "id": "sql-plans",
+        "title": "PlanViz и SQL Analyzer",
+        "questionIds": [
+          "HANA-01",
+          "HANA-02"
+        ]
       }
     ]
   },
   {
     "id": "integration",
-    "title": "Протоколы и интеграция",
+    "title": "Интерфейсы SAP и BTP",
     "icon": "integration",
-    "description": "Протоколы HTTP, OData и RFC, BTP, IDoc и AIF",
+    "description": "HTTP, REST, RFC, BAPI, IDoc, AIF и Cloud Foundry",
     "sections": [
       {
         "id": "integration-http",
@@ -514,25 +530,6 @@
           "HTTP-12",
           "HTTP-13",
           "HTTP-14"
-        ]
-      },
-      {
-        "id": "integration-odata",
-        "title": "OData и SAP Gateway",
-        "questionIds": [
-          "ODATA-01",
-          "ODATA-02",
-          "ODATA-03",
-          "ODATA-05",
-          "ODATA-06",
-          "ODATA-08",
-          "ODATA-09",
-          "ODATA-13",
-          "ODATA-04",
-          "ODATA-07",
-          "ODATA-10",
-          "ODATA-11",
-          "ODATA-12"
         ]
       },
       {
@@ -591,9 +588,9 @@
   },
   {
     "id": "quality",
-    "title": "Тестирование, переносы и поддержка",
+    "title": "ABAP Unit и ATC",
     "icon": "quality",
-    "description": "ABAP Unit, тестовые двойники, транспорты и диагностика",
+    "description": "Тестовые двойники, свои проверки, транспорты и диагностика",
     "sections": [
       {
         "id": "quality-tests",
@@ -650,6 +647,14 @@
           "OPS-16",
           "DELIV-01"
         ]
+      },
+      {
+        "id": "quality-atc",
+        "title": "Варианты ATC и свои проверки",
+        "questionIds": [
+          "ATC-01",
+          "ATC-02"
+        ]
       }
     ]
   },
@@ -695,8 +700,227 @@
     ]
   },
   {
+    "id": "odata",
+    "title": "OData и SAP Gateway",
+    "icon": "odata",
+    "description": "V2 и V4, параметры запроса, наборы изменений и контракты сервиса",
+    "sections": [
+      {
+        "id": "integration-odata",
+        "title": "V2, V4 и выбор протокола",
+        "questionIds": [
+          "ODATA-01",
+          "ODATA-13",
+          "ODATA-02",
+          "ODATA-03",
+          "ODATA-04"
+        ]
+      },
+      {
+        "id": "odata-operations",
+        "title": "Действия, версии и пакетные запросы",
+        "questionIds": [
+          "ODATA-05",
+          "ODATA-06",
+          "ODATA-09",
+          "ODATA-07"
+        ]
+      },
+      {
+        "id": "odata-service",
+        "title": "Gateway, диагностика и развитие API",
+        "questionIds": [
+          "ODATA-08",
+          "ODATA-10",
+          "ODATA-11",
+          "ODATA-12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forms",
+    "title": "Adobe Forms",
+    "icon": "forms",
+    "description": "Привязка данных, ADS, шаблоны и управление выводом",
+    "sections": [
+      {
+        "id": "forms-model",
+        "title": "Интерфейс, контекст и привязка",
+        "questionIds": [
+          "FORM-01",
+          "FORM-02",
+          "FORM-03"
+        ]
+      },
+      {
+        "id": "forms-runtime",
+        "title": "Классический ABAP, ADS и PDF",
+        "questionIds": [
+          "FORM-04",
+          "FORM-05",
+          "FORM-06"
+        ]
+      },
+      {
+        "id": "forms-output",
+        "title": "Шаблоны и вывод в S/4HANA",
+        "questionIds": [
+          "FORM-07",
+          "FORM-08",
+          "FORM-09",
+          "FORM-10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cpi",
+    "title": "SAP Integration Suite",
+    "icon": "cpi",
+    "description": "Cloud Integration (CPI), iFlow, ProcessDirect, Groovy и мониторинг",
+    "sections": [
+      {
+        "id": "cpi-iflow",
+        "title": "Потоки интеграции и адаптеры",
+        "questionIds": [
+          "CPI-01",
+          "CPI-02",
+          "CPI-03"
+        ]
+      },
+      {
+        "id": "cpi-mapping",
+        "title": "Преобразования, сообщения и Groovy",
+        "questionIds": [
+          "CPI-04",
+          "CPI-05",
+          "CPI-06"
+        ]
+      },
+      {
+        "id": "cpi-delivery",
+        "title": "ProcessDirect, JMS и гарантии доставки",
+        "questionIds": [
+          "CPI-07",
+          "CPI-08",
+          "CPI-09",
+          "CPI-10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iam",
+    "title": "Роли и полномочия",
+    "icon": "iam",
+    "description": "Каталоги, пространства, права и App Authorization Variants",
+    "sections": [
+      {
+        "id": "iam-roles",
+        "title": "Бизнес-роли и доступ к приложениям",
+        "questionIds": [
+          "IAM-01",
+          "IAM-02",
+          "IAM-03"
+        ]
+      },
+      {
+        "id": "iam-objects",
+        "title": "Объекты, поля и трассировка",
+        "questionIds": [
+          "IAM-04",
+          "IAM-05",
+          "IAM-06"
+        ]
+      },
+      {
+        "id": "iam-apps",
+        "title": "IAM-приложения и итоговые права",
+        "questionIds": [
+          "IAM-07",
+          "IAM-08",
+          "IAM-09",
+          "IAM-10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "ИИ для ABAP",
+    "icon": "ai",
+    "description": "Навыки агентов, промпты, MCP и проверка в SAP",
+    "sections": [
+      {
+        "id": "ai-context",
+        "title": "Промпты, навыки и контекст",
+        "questionIds": [
+          "AI-01",
+          "AI-02",
+          "AI-03"
+        ]
+      },
+      {
+        "id": "ai-mcp",
+        "title": "Инструменты MCP и доступ к данным",
+        "questionIds": [
+          "AI-04",
+          "AI-05",
+          "AI-06"
+        ]
+      },
+      {
+        "id": "ai-review",
+        "title": "Разработка, тесты и ревью",
+        "questionIds": [
+          "AI-07",
+          "AI-08",
+          "AI-09",
+          "AI-10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": "Техническое руководство",
+    "icon": "delivery",
+    "description": "Документы решений, планирование, ревью и координация команд",
+    "sections": [
+      {
+        "id": "delivery-design",
+        "title": "SDD, критерии приёмки и оценка",
+        "questionIds": [
+          "LEAD-01",
+          "LEAD-02",
+          "LEAD-03"
+        ]
+      },
+      {
+        "id": "delivery-review",
+        "title": "Ревью кода и наставничество",
+        "questionIds": [
+          "LEAD-04",
+          "LEAD-05",
+          "LEAD-06"
+        ]
+      },
+      {
+        "id": "delivery-decisions",
+        "title": "Решения, зависимости и приёмка",
+        "questionIds": [
+          "LEAD-07",
+          "LEAD-08",
+          "LEAD-09",
+          "LEAD-10"
+        ]
+      }
+    ]
+  },
+  {
     "id": "architect",
-    "title": "Вопросы для архитектора SAP",
+    "title": "Архитектура решений SAP",
     "icon": "architect",
     "description": "Выбор решений, интеграция, переход на S/4HANA и восстановление",
     "sections": [

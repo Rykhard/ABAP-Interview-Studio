@@ -1,0 +1,159 @@
+{
+  "id": "33-abap-tooling",
+  "title": "BOPF, ATC and SAP HANA plans",
+  "intro": "Review a BOPF model, configure checks and read an execution plan.",
+  "sources": [
+    {
+      "title": "BOPF nodes",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a8ad24908d5847d289a4364ddf45664f/4ed08ba76e391014adc9fffe4e204223.html"
+    },
+    {
+      "title": "Associations in a BOPF model",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/aa7fc5c3c1524844b811735b9373252a/b3df12df0cd442bd841a41d04cf31fb9.html?locale=en-US&state=PRODUCTION&version=1809BW.001"
+    },
+    {
+      "title": "BOPF determination API",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/aa7fc5c3c1524844b811735b9373252a/ae9377d62db442e8a4b08d24068df3cc.html"
+    },
+    {
+      "title": "BOPF validation",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_751_IP/aa7fc5c3c1524844b811735b9373252a/19cec23a49bd413ab41873ba95f25a0e.html?locale=en-US&state=PRODUCTION&version=7.51.16"
+    },
+    {
+      "title": "Editing ATC check variants",
+      "url": "https://help.sap.com/docs/abap_platform_bw4hana/c238d694b825421f940829321ffa326a/c32bd35cc5ad4eec938ebdc20a4bc832.html"
+    },
+    {
+      "title": "Creating ATC checks in ADT",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/f25a06d20dc8462497a0b6ce7fdb24e0.html?locale=en-US&state=PRODUCTION&version=202310.latest"
+    },
+    {
+      "title": "Plan Visualizer characteristics",
+      "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/9de0171a6027400bb3b9bee385222eff/06c2dbdee81a4f0c966ebc17dd11d791.html?locale=en-US&state=PRODUCTION&version=2.0.08"
+    },
+    {
+      "title": "SAP HANA executed plan",
+      "url": "https://help.sap.com/docs/hana-cloud/sap-hana-cloud-administration-guide/generate-sql-analyzer-plan-file?locale=en-US&state=PRODUCTION&version=hanacloud"
+    },
+    {
+      "title": "Reading an SQL query plan",
+      "url": "https://help.sap.com/docs/sql-analyzer/sap-hana-sql-analyzer/read-visualized-execution-plan?version=1.5.1"
+    },
+    {
+      "title": "SQL analyzer tool for SAP HANA",
+      "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/f0c2cd381a39460aab7c20d9bb11f74d.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "BOPF-01",
+      "level": "Core",
+      "question": "How do nodes and associations model an order in BOPF?",
+      "answer": "In the Business Object Processing Framework, a node groups data for one part of a business object. The root can hold the order header and a child node the items. An association lets a caller navigate from one instance to related instances.",
+      "detail": "Given the root key, follow the header-to-item association to find the items. An association can also point to a node in another business object, such as a product.",
+      "pitfall": "A link to a product does not give the order ownership of the product lifecycle.",
+      "references": [
+        {
+          "title": "BOPF nodes",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a8ad24908d5847d289a4364ddf45664f/4ed08ba76e391014adc9fffe4e204223.html",
+          "note": "Check where parent and child nodes are defined in a business object."
+        },
+        {
+          "title": "Associations in a BOPF model",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/aa7fc5c3c1524844b811735b9373252a/b3df12df0cd442bd841a41d04cf31fb9.html?locale=en-US&state=PRODUCTION&version=1809BW.001",
+          "note": "Compare navigation inside one business object with navigation between objects."
+        }
+      ]
+    },
+    {
+      "id": "BOPF-02",
+      "level": "Advanced",
+      "question": "When would you use a BOPF determination instead of a validation?",
+      "answer": "Use a determination to derive or update data on a configured trigger. A validation checks a rule and can report failed instances. An action validation checks whether an action is allowed for the current state.",
+      "detail": "After a quantity change, recalculate the line amount. Before approval, check that the order contains an item and that the required amounts are valid. Configure when each rule runs.",
+      "pitfall": "A calculation cannot guarantee that every save or action has passed the business checks.",
+      "references": [
+        {
+          "title": "BOPF determination API",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/aa7fc5c3c1524844b811735b9373252a/ae9377d62db442e8a4b08d24068df3cc.html",
+          "note": "Review the configured trigger and the node instances passed to a determination."
+        },
+        {
+          "title": "BOPF validation",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_751_IP/aa7fc5c3c1524844b811735b9373252a/19cec23a49bd413ab41873ba95f25a0e.html?locale=en-US&state=PRODUCTION&version=7.51.16",
+          "note": "Compare an action validation with a consistency validation."
+        }
+      ]
+    },
+    {
+      "id": "ATC-01",
+      "level": "Core",
+      "question": "Why can an ATC check variant change the findings for the same code?",
+      "answer": "An ATC variant selects checks and configures their parameters. Compare the active variant, object scope and system used for each run before drawing conclusions.",
+      "detail": "A developer runs a local variant that checks syntax. The central run also checks a migration rule. Repeat the check on the same revision and inspect which rule reported the finding.",
+      "pitfall": "A clean run says nothing about a rule missing from the selected variant.",
+      "references": [
+        {
+          "title": "Editing ATC check variants",
+          "url": "https://help.sap.com/docs/abap_platform_bw4hana/c238d694b825421f940829321ffa326a/c32bd35cc5ad4eec938ebdc20a4bc832.html",
+          "note": "Find the enabled checks and parameter values in the variant editor."
+        }
+      ]
+    },
+    {
+      "id": "ATC-02",
+      "level": "Advanced",
+      "question": "How would you introduce a custom ATC check for a project rule?",
+      "answer": "Make the rule precise and test it on compliant and failing snippets. On ABAP Platform releases supporting CHKO in ADT, connect the check to its implementing class and add it to the relevant check variant (CHKV).",
+      "detail": "For a forbidden API, verify a real call is flagged at the right position. A comment mentioning that API should stay clean. Pilot the check on a package and inspect false positives before wider rollout.",
+      "pitfall": "Creating the class alone does not enable the check in an existing variant. Verify the supported extension mechanism on the target release.",
+      "references": [
+        {
+          "title": "Creating ATC checks in ADT",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/f25a06d20dc8462497a0b6ce7fdb24e0.html?locale=en-US&state=PRODUCTION&version=202310.latest",
+          "note": "Check the relation between the implementing class, CHKO and CHKV."
+        }
+      ]
+    },
+    {
+      "id": "HANA-01",
+      "level": "Core",
+      "question": "How does a prepared SAP HANA plan differ from an executed plan in PlanViz?",
+      "answer": "A prepared plan shows the optimizer’s choices and estimates. An executed plan also supplies measurements for a particular run, such as actual row counts and operator times. Use it to test a performance hypothesis.",
+      "detail": "A join estimated at 500 rows might produce 100,000 for one company code. Compare the estimates and actuals for the same parameters, then inspect the join keys and filters.",
+      "pitfall": "A prepared plan cannot establish the elapsed time of the slow business request.",
+      "references": [
+        {
+          "title": "Plan Visualizer characteristics",
+          "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/9de0171a6027400bb3b9bee385222eff/06c2dbdee81a4f0c966ebc17dd11d791.html?locale=en-US&state=PRODUCTION&version=2.0.08",
+          "note": "Identify which metrics require execution and which are estimates."
+        },
+        {
+          "title": "SAP HANA executed plan",
+          "url": "https://help.sap.com/docs/hana-cloud/sap-hana-cloud-administration-guide/generate-sql-analyzer-plan-file?locale=en-US&state=PRODUCTION&version=hanacloud",
+          "note": "Check how an executed plan can be captured for analysis in SAP HANA Cloud."
+        }
+      ]
+    },
+    {
+      "id": "HANA-02",
+      "level": "Advanced",
+      "question": "How do you use SQL Analyzer after an ABAP trace finds an expensive statement?",
+      "answer": "Inspect the execution plan for a representative call. Follow row counts through filters, joins and aggregations to find where the work grows. Compare operator costs and validate the final result after the change.",
+      "detail": "If one order item joins to every text language, a later aggregation may process many extra rows. Check the required language and fallback rule before changing the join. Compare totals, missing texts and runtime.",
+      "pitfall": "An expensive statement executed once and a cheap one executed thousands of times call for different fixes. Check the call count in the ABAP trace as well.",
+      "references": [
+        {
+          "title": "Reading an SQL query plan",
+          "url": "https://help.sap.com/docs/sql-analyzer/sap-hana-sql-analyzer/read-visualized-execution-plan?version=1.5.1",
+          "note": "Read the operators and data flow shown in the plan graph."
+        },
+        {
+          "title": "SQL analyzer tool for SAP HANA",
+          "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/f0c2cd381a39460aab7c20d9bb11f74d.html",
+          "note": "Review which SAP HANA plan files the analysis tool can visualize."
+        }
+      ]
+    }
+  ]
+}

@@ -262,6 +262,11 @@
           "title": "SAP: обзор workflow-решений",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html",
           "note": "По обзору определите, какой механизм выполняет процесс. В его журналах найдите последний завершённый шаг."
+        },
+        {
+          "title": "Диалоговые задачи SAP Business Workflow",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/4f30e87b847b18c5e10000000a42189e-351.html",
+          "note": "Различайте допустимых исполнителей задачи и получателей конкретного рабочего элемента."
         }
       ]
     },

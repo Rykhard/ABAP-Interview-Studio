@@ -49,6 +49,12 @@ function openQuestion(id,fromSearch=false){if(!byId.has(id))return;if(fromSearch
 __LIBRARY_APP__
 // Original topic glyphs: one 24px grid, consistent strokes and recognizable SAP/ABAP concepts.
 const iconPaths={
+ odata:'M4 5h16v14H4Z M4 9h16 M10 12l-2 2 2 2 M14 12l2 2-2 2',
+ forms:'M5 3h10l4 4v14H5Z M14 3v5h5 M8 12h8 M8 16h6',
+ cpi:'M3 4h6v6H3Z M15 14h6v6h-6Z M9 7h8v4 M15 17H7v-4',
+ iam:'M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Z M8 11l3 3 5-6',
+ ai:'M5 4h14v16H5Z M9 9l-2 3 2 3 M15 9l2 3-2 3 M2 8h3 M2 16h3 M19 8h3 M19 16h3 M9 2v2 M15 2v2 M9 20v2 M15 20v2',
+ delivery:'M3 20v-1a6 6 0 0 1 12 0v1 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4a3 3 0 0 1 0 6 M17 13c3 0 5 3 5 6',
  library:'M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z',
  saved:'M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z',
  lessons:'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1Z M12 6v14',
@@ -182,6 +188,13 @@ function loadRoute(focus=false){
   if($('searchDialog').open){searchRouteClosing=true;$('searchDialog').close();}
   const hash=location.hash;const collectionParams=new URLSearchParams(hash.startsWith('#q-')?hash.slice(3).split('&').slice(1).join('&'):hash.slice(1));if(learningCollection||collectionParams.has('collection'))questionReturn=null;learningCollection=jobCollections.find(collectionParams.get('collection'));if(hash.startsWith('#q-')){try{const [ident,...options]=hash.slice(3).split('&');activeLearningPath=new URLSearchParams(options.join('&')).get('path')||'';const id=decodeURIComponent(ident);if(byId.has(id)){openQuestion(id);return;}}catch{/* Fall back to a usable view for malformed external fragments. */}}
   const params=new URLSearchParams(hash.slice(1));if(!hash||['topic','mode','search','scope','view','collection'].some(key=>params.has(key))){
+   // Older bookmarks grouped all OData questions under Integration.
+   if(params.get('topic')==='integration'){
+    const section=params.get('section'),search=params.get('search')||'';
+    if(section==='integration-odata'||(!section&&searchTokens(search).some(word=>/^odata[0-9]*$/.test(word)))){
+     params.set('topic','odata');params.delete('section');
+    }
+   }
    const topic=topicById.get(params.get('topic')),section=topic?.sections.some(x=>x.id===params.get('section'))?params.get('section'):'';
    const nextMode=params.get('mode')==='train'?'train':'learn',nextPrefs={topic:topic?.id||'',section,search:(params.get('search')||'').slice(0,160),scope:params.get('scope')==='Senior'?'Advanced':learningLevels.has(params.get('scope'))?params.get('scope'):params.has('scope')?'all':learningSettings.level,selection:['new','retry'].includes(params.get('selection'))?params.get('selection'):'all'},nextKind=params.get('kind')==='quiz'?'quiz':'recall';
    if(nextMode==='train'&&activeSession&&(activeSession.kind!==nextKind||['topic','section','search','scope','selection'].some(key=>prefs.train[key]!==nextPrefs[key])))activeSession=null;

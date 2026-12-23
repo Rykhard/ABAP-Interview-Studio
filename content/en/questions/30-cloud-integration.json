@@ -1,0 +1,306 @@
+{
+  "id": "30-cloud-integration",
+  "title": "SAP Integration Suite and Cloud Integration",
+  "intro": "Follow an ABAP request through an iFlow. Choose adapters, map orders and their items, plan retries and trace a missing delivery back to the original request.",
+  "sources": [
+    {
+      "title": "Cloud Integration concepts",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/understanding-basic-concepts-a81309fbdc4446b98e138a328bf1776c"
+    },
+    {
+      "title": "Elements of an integration flow",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow"
+    },
+    {
+      "title": "HTTPS sender adapter",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter"
+    },
+    {
+      "title": "HTTP receiver adapter",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter"
+    },
+    {
+      "title": "SOAP 1.x receiver adapter",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/configure-soap-soap-1-x-receiver-adapter?locale=en-US&state=PRODUCTION&version=Cloud"
+    },
+    {
+      "title": "Mapping context",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/7a238c0b773e4aa19f2fbffb0b545a70.html"
+    },
+    {
+      "title": "Simulating message mapping",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/271810669c5a4c5e87e535055cc34434.html"
+    },
+    {
+      "title": "Headers and exchange properties",
+      "url": "https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/about-headers-and-exchange-properties?locale=en-US"
+    },
+    {
+      "title": "Scripting guidelines",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/general-scripting-guidelines"
+    },
+    {
+      "title": "Message API in scripts",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/read-and-modify-message-header-message-body-and-exchange-properties"
+    },
+    {
+      "title": "Memory usage in message processing",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/optimize-memory-footprint"
+    },
+    {
+      "title": "Communication between integration flows",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/communication-between-integration-flows"
+    },
+    {
+      "title": "ProcessDirect receiver configuration",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-processdirect-receiver-adapter?version=CLOUD"
+    },
+    {
+      "title": "JMS queue and retry pattern",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/apply-retry-pattern-with-jms-queue?locale=en-US&state=PRODUCTION&version=Cloud"
+    },
+    {
+      "title": "Idempotent Process Call",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/define-idempotent-process-call"
+    },
+    {
+      "title": "Duplicate handling at the receiver",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent"
+    },
+    {
+      "title": "Message log identifiers",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/using-ids-to-filter-messages"
+    },
+    {
+      "title": "Message processing statuses",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/message-status"
+    }
+  ],
+  "questions": [
+    {
+      "id": "CPI-01",
+      "question": "What does an iFlow do in SAP Integration Suite, and what stays in ABAP?",
+      "answer": "Cloud Integration (CPI) runs integration flows (iFlows) in SAP Integration Suite. An iFlow receives, transforms and routes messages. The ABAP application that owns the document checks its business rules and saves it.",
+      "detail": "A supplier sends delivery notices for two plants. The iFlow translates supplier codes and chooses the receiving system. The receiving ABAP service checks whether the purchase order still has an open quantity before posting.",
+      "pitfall": "If only the iFlow checks the open quantity, a second caller can post through a different channel without that check.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Cloud Integration concepts",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/understanding-basic-concepts-a81309fbdc4446b98e138a328bf1776c",
+          "note": "Locate Cloud Integration within the suite and identify the systems involved in the exchange."
+        },
+        {
+          "title": "Elements of an integration flow",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow",
+          "note": "Trace a message from the sender channel through processing steps to the receiver."
+        }
+      ]
+    },
+    {
+      "id": "CPI-02",
+      "question": "ABAP calls an iFlow that calls a partner API. Which adapters face which system?",
+      "answer": "The sender adapter accepts the call into the iFlow. The receiver adapter connects to the target. For an incoming HTTPS call and an outgoing REST request, use an HTTPS sender and an HTTP receiver with an HTTPS address.",
+      "detail": "ABAP calls the deployed URL for the order flow. The HTTP receiver uses the partner URL, method and authentication. In a synchronous exchange the reply travels back through the same two channels.",
+      "pitfall": "The name HTTP receiver does not require an unencrypted connection. Check the actual target URL.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "HTTPS sender adapter",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter",
+          "note": "Check how the inbound address becomes the endpoint called by the ABAP client."
+        },
+        {
+          "title": "HTTP receiver adapter",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
+          "note": "Review the partner address, transport protocol and authentication settings on the outbound channel."
+        }
+      ]
+    },
+    {
+      "id": "CPI-03",
+      "question": "How do you adapt a REST request from ABAP to a SOAP service in an iFlow?",
+      "answer": "Match the REST resource and method to the SOAP operation. Map the input to the expected XML structure and configure the SOAP receiver for the service binding. Translate the reply or SOAP fault into the response agreed with the ABAP client.",
+      "detail": "For a JSON request to create a shipment, check the operation, XML namespaces and mandatory fields against the WSDL. Test both a reply with a shipment number and a fault for an unknown carrier.",
+      "pitfall": "A JSON-to-XML converter alone cannot choose the right service operation or define what a fault means to ABAP.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "SOAP 1.x receiver adapter",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/configure-soap-soap-1-x-receiver-adapter?locale=en-US&state=PRODUCTION&version=Cloud",
+          "note": "Check which binding styles the adapter accepts and which service and port a chosen WSDL requires."
+        },
+        {
+          "title": "HTTP receiver adapter",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
+          "note": "Compare the resource URL and HTTP method with the operation described by the SOAP contract."
+        }
+      ]
+    },
+    {
+      "id": "CPI-04",
+      "question": "Why do items move between orders after Message Mapping?",
+      "answer": "Check the mapping context. It groups repeated values under a parent, such as items within an order. If the mapping removes those boundaries, the target may get the right number of items under the wrong orders.",
+      "detail": "Simulate two orders. Give A two items, A1 and A2, and B one item, B1. Inspect the value queues and context changes for the item nodes. Then compare the item IDs under each order in the result.",
+      "pitfall": "A one-order example cannot expose a lost boundary between orders.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Mapping context",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/7a238c0b773e4aa19f2fbffb0b545a70.html",
+          "note": "Compare the values in each queue before and after changing the parent context."
+        },
+        {
+          "title": "Simulating message mapping",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/271810669c5a4c5e87e535055cc34434.html",
+          "note": "Use a small XML fixture with different item counts to check the generated target document."
+        }
+      ]
+    },
+    {
+      "id": "CPI-05",
+      "question": "When does an iFlow need a Groovy script instead of standard mapping steps?",
+      "answer": "Use Message Mapping for field transformations and Content Modifier for simple assignments. Choose Groovy when a specific rule is hard to express with standard steps. Keep the script small and use the supported Message API.",
+      "detail": "Suppose a partner uses an unusual check digit for parcel IDs. A small script can calculate it and set a property for routing. Test valid, missing and malformed IDs. If ABAP also needs the rule for posting, agree which application owns it.",
+      "pitfall": "Converting a large payload to a String just to inspect one header can create a costly extra copy.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Scripting guidelines",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/general-scripting-guidelines",
+          "note": "Review the guidance on standard flow steps, supported APIs and upgrade risks."
+        },
+        {
+          "title": "Message API in scripts",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/read-and-modify-message-header-message-body-and-exchange-properties",
+          "note": "Find the Message methods for reading a header and setting an exchange property."
+        },
+        {
+          "title": "Memory usage in message processing",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/optimize-memory-footprint",
+          "note": "Check which parts of the message stay in memory while the script runs."
+        }
+      ]
+    },
+    {
+      "id": "CPI-06",
+      "question": "In an iFlow, when do you use an exchange property rather than a message header?",
+      "answer": "An exchange property holds working data for the current exchange. A header can travel to the receiver, depending on the adapter and its configuration. Use a property for internal routing and send only the headers the receiver needs.",
+      "detail": "Save the original plant in a property before mapping changes the body. A later router can read it. If the partner requires a correlation header, set that header explicitly and verify that the HTTP adapter forwards it.",
+      "pitfall": "An exchange property is not durable storage. A separate message received tomorrow cannot look up the plant there.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Headers and exchange properties",
+          "url": "https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/about-headers-and-exchange-properties?locale=en-US",
+          "note": "Check what an HTTP receiver can forward and how exchange properties are scoped."
+        },
+        {
+          "title": "HTTP receiver adapter",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
+          "note": "Review the request header selection against the partner contract."
+        }
+      ]
+    },
+    {
+      "id": "CPI-07",
+      "question": "How can two iFlows on the same tenant share a synchronous processing step?",
+      "answer": "Use ProcessDirect for a synchronous call within one tenant. Set the caller’s ProcessDirect receiver address to the ProcessDirect sender address of the shared flow. The caller waits for the result.",
+      "detail": "Two order flows need the same unit conversion. Each calls the conversion flow at /convertUnits and uses its result in the next mapping. Define what the shared flow returns if it encounters an unknown unit.",
+      "pitfall": "ProcessDirect does not buffer a backlog. A slow conversion can delay every caller waiting for the result.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Communication between integration flows",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/communication-between-integration-flows",
+          "note": "Compare the synchronous ProcessDirect exchange with an asynchronous JMS handoff."
+        },
+        {
+          "title": "ProcessDirect receiver configuration",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-processdirect-receiver-adapter?version=CLOUD",
+          "note": "Check which address the producer uses to reach the consumer flow."
+        }
+      ]
+    },
+    {
+      "id": "CPI-08",
+      "question": "When should an ABAP caller wait for a reply, and when would you use a JMS queue?",
+      "answer": "Wait when ABAP needs the business result to proceed. Otherwise, the first iFlow can save the request in a JMS queue and confirm acceptance. A second flow consumes the message and can retry temporary delivery failures.",
+      "detail": "A price check needs an immediate amount. A shipping request can return HTTP 202 after queuing. Keep the request ID in ABAP and agree how the final tracking number or rejection will reach the caller.",
+      "pitfall": "A queued request can still fail later. Confirm that the tenant supports JMS and assign someone to handle undelivered messages.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "JMS queue and retry pattern",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/apply-retry-pattern-with-jms-queue?locale=en-US&state=PRODUCTION&version=Cloud",
+          "note": "Follow the acknowledgement point and the retry behavior in the queued example."
+        },
+        {
+          "title": "Communication between integration flows",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/communication-between-integration-flows",
+          "note": "Decide whether the next processing step needs the response before it can continue."
+        }
+      ]
+    },
+    {
+      "id": "CPI-09",
+      "level": "Senior",
+      "question": "The receiving ABAP service posted an invoice, but the iFlow timed out. Can Idempotent Process Call prevent a second posting?",
+      "answer": "The step recognizes a duplicate once it has recorded a successful subprocess for the same key. A lost reply can leave no success record. Have the receiver handle retries by request ID and check the existing posting before replay.",
+      "detail": "For a custom ABAP receiver, enforce a unique request key and save it with the invoice in one transaction. If an identical request returns, send back the original document number. A reused key with a different amount needs investigation.",
+      "pitfall": "A new technical ID on each attempt defeats duplicate detection. An order number alone may also merge two valid partial invoices.",
+      "followups": [
+        "How would you distinguish two partial invoices for the same order?",
+        "How would you test simultaneous retries after a lost reply?"
+      ],
+      "signals": [
+        "Explains when the subprocess is marked successful.",
+        "Defines the request key and its transaction boundary.",
+        "Checks the business document before deciding to replay."
+      ],
+      "evidence": "Drop the reply after a test posting, retry the same request and verify a single invoice with the same returned number. Submit a second valid invoice for the order with a new key.",
+      "references": [
+        {
+          "title": "Idempotent Process Call",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/define-idempotent-process-call",
+          "note": "Check when a subprocess counts as successful and what a timeout leaves uncertain."
+        },
+        {
+          "title": "Duplicate handling at the receiver",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent",
+          "note": "Review why storing the duplicate key and posting the document must succeed or fail together."
+        }
+      ]
+    },
+    {
+      "id": "CPI-10",
+      "level": "Senior",
+      "question": "The first iFlow shows Completed, but the delivery is missing in SAP. How do you trace it?",
+      "answer": "Identify the receiver of the first flow. If it only wrote to a queue, Completed says nothing about the later posting. Find the message processing log (MPL), trace the consuming flow and match its result to a delivery number or rejection in SAP.",
+      "detail": "Start with the configured Application ID or the time window and flow name. Use the Correlation ID where the flows share it. Check the queue and downstream logs, then search the receiving application by the original request key.",
+      "pitfall": "A green status on the first flow can coexist with a backlog or a business rejection. Replaying before checking the receiver risks a duplicate.",
+      "followups": [
+        "How would you locate the downstream message if its Correlation ID changed?",
+        "Which evidence would justify a replay rather than a correction in SAP?"
+      ],
+      "signals": [
+        "Identifies what the first flow actually delivered.",
+        "Links the logs and queue state to a business key.",
+        "Verifies the receiving application before replay."
+      ],
+      "evidence": "Trace one synthetic delivery from the ABAP request to the queue and the downstream MPL. Record the resulting document number or a specific application error. Repeat with a paused consumer.",
+      "references": [
+        {
+          "title": "Message log identifiers",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/using-ids-to-filter-messages",
+          "note": "Distinguish a single processing log from correlated messages and a searchable business identifier."
+        },
+        {
+          "title": "Message processing statuses",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/message-status",
+          "note": "Read the status in terms of the receiver and delivery step covered by this log."
+        }
+      ]
+    }
+  ]
+}

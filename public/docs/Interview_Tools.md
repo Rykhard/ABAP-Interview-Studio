@@ -29,7 +29,7 @@ The browser parses submissions as data. It never evaluates them as JavaScript. T
 2. Add, replace, reorder or remove questions. The manual picker can use the whole study library. **Copy questions** copies only the ordered question text. Reuse an agreed core set for the same position.
 3. Start the interview. Ask the question first. Reveal follow-ups, the model answer and any available assessment criteria when useful. **Questions only** hides notes and guidance for screen sharing.
 4. Use a live coding task when the role calls for it. The separate interview tab hides hints, answers and study navigation. The site is an open study resource. These display controls cannot enforce exam security, prevent AI use or conceal the publicly available solution bank.
-5. The optional quick round draws 10, 15 or 20 prompts from a bank of 140. Each answer has a reason, a follow-up and a link to the source card. The 20-second timer is optional and can be paused. It never submits an answer or changes a score. Ask the candidate to explain why an answer changes under a different condition.
+5. The optional quick round draws 10, 15 or 20 prompts from a bank of 200. Each answer has a reason, a follow-up and a link to the source card. The 20-second timer is optional and can be paused. It never submits an answer or changes a score. Ask the candidate to explain why an answer changes under a different condition.
 6. Review observations and open questions. The tool makes no hiring recommendation. Notes and responses are kept only in the current page. Replacing the plan clears notes after confirmation. Use **Clear notes & marks** on the summary or reload when finished.
 
 | Level | Listen for |

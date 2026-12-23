@@ -2,9 +2,24 @@
 
 This revision compares the study bank with commit `4d11fe65`. The library is for developers refreshing a topic before a technical conversation. Reading, looking up a specific question and inspecting code are the primary activities.
 
-> This audit records the library at `e17d89e`. Retiring the interview stories topic later the same day left 369 questions across 11 topics and 47 sections. The current counts and links are in the [source register](Sources.md).
+## Published skill catalogue
 
-## Coverage
+The [topic map](../study/Topic_Map.md) now groups 425 questions into 17 topics and 67 sections under nine skills. The English and Russian editions use the same IDs and source URLs. The 346 retained questions from the original edition all have revised short answers. The redesign adds 79 new questions. The seven retired personal interview prompts are absent from the active catalogue.
+
+| Current check | English | Russian |
+| --- | ---: | ---: |
+| Questions with short answers, details, pitfalls and references | 425 | 425 |
+| Mean short answer length in words | 36.9 | 31.5 |
+| Longest short answer in words | 45 | 41 |
+| Reference notes across 411 question source URLs | 654 | 654 |
+| Multiple-choice scenarios with individual explanations | 148 | 148 |
+| Yes/no prompts with reasoning and follow-ups | 200 | 200 |
+
+[The source register](Sources.md) also covers lessons, examples and module reading. Each question appears once in the topic tree. Every topic offers optional practice and a reading path. Checks compare ID coverage, levels, answer keys, paired sources and repeated text. A similar pair of security questions became a protocol comparison and a concrete [Gateway save failure](https://abap-interview-studio.pages.dev/#q-ODATA-09). The [SAP Gateway documentation](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) describes the token exchange.
+
+The follow-up builds on `751de22`, which retired the stories section and left 369 questions. The six new modules cover IAM, Adobe Forms, Cloud Integration, AI-assisted development, technical leadership and ABAP tooling. OData has its own topic. Search and interviewer tests cover the new vocabulary and existing question IDs.
+
+## Initial review at `e17d89e`
 
 | Check | English | Russian |
 | --- | ---: | ---: |
@@ -17,7 +32,7 @@ This revision compares the study bank with commit `4d11fe65`. The library is for
 | Revised option explanations | 492 | 492 |
 | New study questions | 23 | 23 |
 
-Word counts split on whitespace, including technical identifiers. Technical accuracy was reviewed separately. The reference bank now contains 376 questions across 12 topics, 132 optional multiple-choice scenarios, 111 code examples and 28 guided lessons. Six personal experience prompts require the reader's own evidence. The other 370 questions include references.
+Word counts split on whitespace, including technical identifiers. Technical accuracy was reviewed separately. That revision contained 376 questions across 12 topics, 132 optional multiple-choice scenarios, 111 code examples and 28 guided lessons. Six personal experience prompts require the reader's own evidence. The other 370 questions include references.
 
 ## What changed
 
@@ -29,7 +44,7 @@ Word counts split on whitespace, including technical identifiers. Technical accu
 - Added [architect interviews](../topics/27-sap-architecture.md) with twelve original scenarios, follow-ups, assessment criteria, a reading path and four optional quizzes. The cases draw on [SAP requirements and risk management](https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management), [integration assessment](https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270), migration, service resilience and operations. They represent recurring responsibilities. No interview frequency ranking is implied.
 - Preserved question IDs, original quiz keys and existing Anki first fields. The importer can recognize older cards even where the browser and handbook now use a more precise title.
 
-## Second review
+## Second review of the initial release
 
 The final pass covered all 376 question pairs, all 528 multiple-choice options, 111 worked examples, 135 lesson steps and 70 visuals. We checked cases where the order of operations changes the answer. These include the difference between activating a draft and saving it, when to resolve a late number with `CONVERT KEY OF`, which requests in an OData batch succeed together, and what to do when an update has no changed fields. The Russian texts, labels and descriptions were reviewed against the same examples as the English originals.
 

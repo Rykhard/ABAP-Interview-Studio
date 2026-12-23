@@ -1,12 +1,7 @@
 // Keep study groups distinct from training tracks and topic IDs used by saved links.
 const libraryTopics = [...topics];
-const topicFamilies = [
-  {en:'Language and data', ru:'Язык и данные', ids:['abap', 'sql', 'cds']},
-  {en:'Applications and services', ru:'Приложения и сервисы', ids:['rap', 'fiori', 'integration']},
-  {en:'Cloud and architecture', ru:'Облако и архитектура', ids:['cloud', 'clean-core', 'architect']},
-  {en:'Project delivery', ru:'Работа на проекте', ids:['extensions', 'quality']}
-];
-const familyOrder = new Map(topicFamilies.flatMap(family=>family.ids).map((id,i)=>[id,i]));
+const topicFamilies = curriculum.skills;
+const familyOrder = new Map(topicFamilies.flatMap(family=>family.topics).map((id,i)=>[id,i]));
 const catalogPreference = 'abap-studio-topic-order-v1';
 let catalogOrder = 'subject';
 try {
@@ -52,8 +47,8 @@ orderTopics(learningSettings.level);
 
 function topicSorter(){
   const options = studioLocale==='ru'
-    ? ['По разделам','По алфавиту','По числу вопросов']
-    : ['By subject','Alphabetical','Most questions'];
+    ? ['По навыкам','По алфавиту','По числу вопросов']
+    : ['By skill','Alphabetical','Most questions'];
   return `<label class="catalog-sort">
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8M3 10h6M3 15h4M15 4v12m-3-3 3 3 3-3"/></svg>
     <select id="topicOrder" aria-label="${studioLocale==='ru'?'Порядок тем':'Topic order'}">${['subject','title','count'].map((value,index)=>
@@ -63,15 +58,19 @@ function topicSorter(){
 
 function topicIndex(visible,counts){
   const row = t=>`<li><a href="#topic=${t.id}" class="topic-card" data-open="${t.id}">
-    ${icon(t.icon)}<strong>${esc(t.title)}</strong><span class="topic-scope">${esc(t.description)}</span>
+    ${catalogOrder==='subject'?'':icon(t.icon)}<strong>${esc(t.title)}</strong>
+    ${catalogOrder==='subject'?'':`<span class="topic-scope">${esc(t.description)}</span>`}
     <span class="card-count">${counts.get(t.id)} ${counts.get(t.id)===1?'question':'questions'}</span>${icon('arrow')}
   </a></li>`;
   const list = entries=>`<ul class="topic-index">${entries.map(row).join('')}</ul>`;
   if (catalogOrder!=='subject') return list(visible);
   const groups = topicFamilies.map(family=>{
-    const members = visible.filter(t=>family.ids.includes(t.id));
+    const members = visible.filter(t=>family.topics.includes(t.id));
     if (!members.length) return '';
-    return `<section class="subject-group"><h3>${esc(family[studioLocale])}</h3>${list(members)}</section>`;
+    return `<section class="subject-group" data-skill="${family.id}" aria-labelledby="skill-${family.id}">
+      <h3 id="skill-${family.id}">${icon(family.icon)}${esc(learningText(family,'title'))}</h3>
+      <p class="skill-summary">${esc(learningText(family,'summary'))}</p>${list(members)}
+    </section>`;
   });
   const other = visible.filter(t=>!familyOrder.has(t.id));
   if (other.length) groups.push(list(other));

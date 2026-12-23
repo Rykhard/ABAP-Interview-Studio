@@ -124,6 +124,8 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
                 item = {'id': key, 'topic': family, 'section': section['id'],
                         'level': learning['questions'][key]['level'].lower(),
                         'senior': en[key]['level'] == 'Senior'}
+                if keywords := learning['questions'][key].get('keywords'):
+                    item['keywords'] = keywords
                 for lang, source in [('en', en), ('ru', ru)]:
                     item[lang] = {k: source[key][k] for k in fields if k in source[key]}
                     require(all(item[lang][k].strip() for k in fields[:3]), key + ' interview text')
@@ -133,7 +135,7 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
 
     rapid = []
     used = set()
-    for source in ('foundations', 'platform', 'product'):
+    for source in ('foundations', 'platform', 'product', 'interfaces', 'forms', 'cpi', 'iam', 'ai', 'delivery'):
         for item in read(root / 'content/interview' / f'{source}.json'):
             key = item['questionId']
             require(key in membership and key not in used and en[key].get('references'), key + ' rapid source')

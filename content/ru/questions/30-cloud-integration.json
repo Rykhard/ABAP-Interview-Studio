@@ -1,0 +1,306 @@
+{
+  "id": "30-cloud-integration",
+  "title": "SAP Integration Suite и Cloud Integration",
+  "intro": "Проследите путь запроса из ABAP через iFlow. Подберите адаптеры, сопоставьте заказы и позиции, продумайте повторную отправку и найдите причину пропавшей поставки.",
+  "sources": [
+    {
+      "title": "Основы Cloud Integration",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/understanding-basic-concepts-a81309fbdc4446b98e138a328bf1776c"
+    },
+    {
+      "title": "Элементы интеграционного потока",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow"
+    },
+    {
+      "title": "Входящий адаптер HTTPS",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter"
+    },
+    {
+      "title": "Исходящий адаптер HTTP",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter"
+    },
+    {
+      "title": "Исходящий адаптер SOAP 1.x",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/configure-soap-soap-1-x-receiver-adapter?locale=en-US&state=PRODUCTION&version=Cloud"
+    },
+    {
+      "title": "Контекст сопоставления полей",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/7a238c0b773e4aa19f2fbffb0b545a70.html"
+    },
+    {
+      "title": "Проверка Message Mapping на примерах",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/271810669c5a4c5e87e535055cc34434.html"
+    },
+    {
+      "title": "Заголовки и свойства обмена",
+      "url": "https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/about-headers-and-exchange-properties?locale=en-US"
+    },
+    {
+      "title": "Рекомендации по скриптам",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/general-scripting-guidelines"
+    },
+    {
+      "title": "Работа с сообщением в скрипте",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/read-and-modify-message-header-message-body-and-exchange-properties"
+    },
+    {
+      "title": "Расход памяти при обработке сообщений",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/optimize-memory-footprint"
+    },
+    {
+      "title": "Связь между интеграционными потоками",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/communication-between-integration-flows"
+    },
+    {
+      "title": "Настройка исходящего адаптера ProcessDirect",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-processdirect-receiver-adapter?version=CLOUD"
+    },
+    {
+      "title": "Очередь JMS и повторная доставка",
+      "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/apply-retry-pattern-with-jms-queue?locale=en-US&state=PRODUCTION&version=Cloud"
+    },
+    {
+      "title": "Шаг Idempotent Process Call",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/define-idempotent-process-call"
+    },
+    {
+      "title": "Обработка повторов у получателя",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent"
+    },
+    {
+      "title": "Идентификаторы для поиска в журналах",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/using-ids-to-filter-messages"
+    },
+    {
+      "title": "Статусы обработки сообщения",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/message-status"
+    }
+  ],
+  "questions": [
+    {
+      "id": "CPI-01",
+      "question": "Что делает iFlow в SAP Integration Suite и что остаётся в ABAP?",
+      "answer": "В SAP Integration Suite сообщения обрабатывает Cloud Integration (CPI). Интеграционный поток (iFlow) принимает, преобразует и направляет сообщение. Приложение ABAP проверяет бизнес-правила и сохраняет документ.",
+      "detail": "Поставщик присылает уведомления о поставке на два завода. Поток преобразует коды поставщика и выбирает систему. При проведении сервис ABAP проверяет, сколько товара ещё можно принять по заказу.",
+      "pitfall": "Если остаток по заказу проверяет только iFlow, при проведении через другой канал такой проверки не будет.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Основы Cloud Integration",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/understanding-basic-concepts-a81309fbdc4446b98e138a328bf1776c",
+          "note": "Посмотрите, какое место Cloud Integration занимает в SAP Integration Suite и какие системы участвуют в обмене."
+        },
+        {
+          "title": "Элементы интеграционного потока",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow",
+          "note": "Проследите путь сообщения от входящего канала через шаги обработки до получателя."
+        }
+      ]
+    },
+    {
+      "id": "CPI-02",
+      "question": "ABAP вызывает iFlow, а тот обращается к API партнёра. Какие адаптеры нужны?",
+      "answer": "Адаптер отправителя принимает вызов в iFlow, а адаптер получателя обращается к целевой системе. Для входящего вызова по HTTPS и запроса к REST API партнёра подойдут HTTPS Sender и HTTP Receiver с адресом HTTPS.",
+      "detail": "ABAP обращается по опубликованному адресу потока заказов. В HTTP Receiver задают адрес партнёра, метод и способ аутентификации. При синхронном вызове ответ возвращается по тем же двум каналам.",
+      "pitfall": "Название HTTP Receiver не определяет, защищено ли соединение. Проверьте адрес целевой системы.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Входящий адаптер HTTPS",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter",
+          "note": "Сверьте настройку входящего адреса с URL, который вызывает клиент ABAP."
+        },
+        {
+          "title": "Исходящий адаптер HTTP",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
+          "note": "Проверьте адрес партнёра, протокол и аутентификацию в исходящем канале."
+        }
+      ]
+    },
+    {
+      "id": "CPI-03",
+      "question": "Как через iFlow связать REST-запрос из ABAP с SOAP-сервисом?",
+      "answer": "Сопоставьте ресурс и метод REST с операцией SOAP. Преобразуйте данные в нужную структуру XML и настройте SOAP Receiver по контракту сервиса. Для успешного ответа и ошибки SOAP Fault определите, что получит клиент ABAP.",
+      "detail": "Для JSON-запроса на создание перевозки сверьте операцию, пространства имён XML и обязательные поля с WSDL. Проверьте два случая. В первом сервис вернул номер перевозки, во втором не нашёл перевозчика.",
+      "pitfall": "Конвертер JSON в XML сам не выберет операцию сервиса и не определит, как передать ошибку клиенту ABAP.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Исходящий адаптер SOAP 1.x",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/configure-soap-soap-1-x-receiver-adapter?locale=en-US&state=PRODUCTION&version=Cloud",
+          "note": "Уточните, какие привязки поддерживает адаптер и какой сервис и порт надо выбрать для WSDL."
+        },
+        {
+          "title": "Исходящий адаптер HTTP",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
+          "note": "Сравните адрес ресурса и метод HTTP с операцией из контракта SOAP."
+        }
+      ]
+    },
+    {
+      "id": "CPI-04",
+      "question": "Почему после Message Mapping позиции попадают в чужие заказы?",
+      "answer": "Проверьте контекст сопоставления. Он задаёт, какие повторяющиеся значения относятся к одному родительскому узлу, например к заказу. Если убрать эти границы, общее число позиций может остаться верным, а их распределение нарушится.",
+      "detail": "В симуляции передайте два заказа. В заказе A будут позиции A1 и A2, в заказе B только B1. Проверьте очереди значений и смену контекста у узлов позиций. В результате сверьте номера позиций отдельно по каждому заказу.",
+      "pitfall": "Пример с одним заказом не покажет, что граница между заказами потеряна.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Контекст сопоставления полей",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/7a238c0b773e4aa19f2fbffb0b545a70.html",
+          "note": "Сравните значения в каждой очереди до и после изменения родительского контекста."
+        },
+        {
+          "title": "Проверка Message Mapping на примерах",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/271810669c5a4c5e87e535055cc34434.html",
+          "note": "Проверьте результат на небольшом XML с разным числом позиций у заказов."
+        }
+      ]
+    },
+    {
+      "id": "CPI-05",
+      "question": "Когда в iFlow нужен скрипт Groovy вместо стандартных шагов?",
+      "answer": "Для преобразования полей обычно достаточно Message Mapping, для простых присваиваний — Content Modifier. Groovy полезен, если конкретное правило трудно выразить стандартными шагами. Ограничьте скрипт этим правилом и используйте поддерживаемый API Message.",
+      "detail": "У партнёра особый алгоритм расчёта контрольной цифры номера посылки. Скрипт проверяет номер и записывает результат в свойство для маршрутизации. Проверьте верный и неверный номера, а также пустое поле. Если правило нужно и при проведении в ABAP, согласуйте, где его поддерживать.",
+      "pitfall": "Преобразование большого сообщения в строку ради чтения одного заголовка может создать лишнюю копию в памяти.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Рекомендации по скриптам",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/general-scripting-guidelines",
+          "note": "Сверьте выбор стандартных шагов и поддерживаемых API с рекомендациями по обновлению скриптов."
+        },
+        {
+          "title": "Работа с сообщением в скрипте",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/read-and-modify-message-header-message-body-and-exchange-properties",
+          "note": "Найдите методы Message для чтения заголовка и записи свойства обмена."
+        },
+        {
+          "title": "Расход памяти при обработке сообщений",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/optimize-memory-footprint",
+          "note": "Уточните, какие части сообщения остаются в памяти при выполнении скрипта."
+        }
+      ]
+    },
+    {
+      "id": "CPI-06",
+      "question": "Когда в iFlow использовать свойство обмена, а когда заголовок сообщения?",
+      "answer": "Свойство обмена (exchange property) хранит рабочие данные в рамках текущего обмена. Заголовок может уйти получателю в зависимости от адаптера и его настроек. Для внутренней маршрутизации используйте свойство, а наружу передавайте только нужные заголовки.",
+      "detail": "До преобразования тела сохраните код завода в свойстве. Позже его прочитает Router. Если партнёр требует заголовок для связи запросов, задайте его явно и проверьте передачу через HTTP-адаптер.",
+      "pitfall": "Свойство обмена не рассчитано на долговременное хранение. Отдельное сообщение, пришедшее завтра, не получит из него завод.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Заголовки и свойства обмена",
+          "url": "https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/about-headers-and-exchange-properties?locale=en-US",
+          "note": "Проверьте, какие данные может передать HTTP Receiver и где действует свойство обмена."
+        },
+        {
+          "title": "Исходящий адаптер HTTP",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
+          "note": "Сверьте список передаваемых заголовков с требованиями партнёра."
+        }
+      ]
+    },
+    {
+      "id": "CPI-07",
+      "question": "Как двум iFlow в одном тенанте синхронно вызывать общий шаг обработки?",
+      "answer": "Для синхронного вызова внутри тенанта используйте ProcessDirect. В вызывающем потоке задайте для ProcessDirect Receiver тот же адрес, что и у ProcessDirect Sender в общем потоке. Вызывающий поток дождётся результата.",
+      "detail": "Двум потокам заказов нужно одинаково пересчитывать единицы измерения. Оба вызывают поток по адресу /convertUnits и используют результат при сопоставлении полей. Заранее определите ответ для неизвестной единицы измерения.",
+      "pitfall": "ProcessDirect не ставит вызовы в очередь для последующей обработки. Долгий пересчёт задержит все потоки, которые ждут результата.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Связь между интеграционными потоками",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/communication-between-integration-flows",
+          "note": "Сопоставьте синхронный вызов ProcessDirect с асинхронной передачей через JMS."
+        },
+        {
+          "title": "Настройка исходящего адаптера ProcessDirect",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-processdirect-receiver-adapter?version=CLOUD",
+          "note": "Уточните, какой адрес должен указать вызывающий поток для связи с принимающим."
+        }
+      ]
+    },
+    {
+      "id": "CPI-08",
+      "question": "Когда ABAP должен дождаться ответа, а когда подходит очередь JMS?",
+      "answer": "Дождитесь ответа, если без результата нельзя продолжить операцию. Если результат нужен позже, первый iFlow может сохранить запрос в очереди JMS и подтвердить приём. Второй поток читает сообщение и может повторить доставку при временном сбое.",
+      "detail": "Для проверки цены сумма нужна сразу. Запрос на отгрузку может получить HTTP 202 после записи в очередь. Сохраните ID запроса в ABAP и согласуйте, как передать итоговый номер отправления или причину отказа.",
+      "pitfall": "Даже принятый в очередь запрос может завершиться ошибкой. Проверьте доступность JMS в тенанте и назначьте ответственного за недоставленные сообщения.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Очередь JMS и повторная доставка",
+          "url": "https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/apply-retry-pattern-with-jms-queue?locale=en-US&state=PRODUCTION&version=Cloud",
+          "note": "Найдите момент подтверждения приёма и проследите обработку повторов в примере с очередью."
+        },
+        {
+          "title": "Связь между интеграционными потоками",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/communication-between-integration-flows",
+          "note": "Определите, нужен ли следующему шагу ответ для продолжения обработки."
+        }
+      ]
+    },
+    {
+      "id": "CPI-09",
+      "level": "Senior",
+      "question": "Сервис ABAP провёл счёт, но iFlow не дождался ответа. Защитит ли Idempotent Process Call от второго проведения?",
+      "answer": "Шаг распознаёт повтор по ключу, если уже успел записать успешное завершение подпроцесса. При потере ответа такой записи может не быть. Перед повтором сверьте результат у получателя и передавайте ему один и тот же ID запроса.",
+      "detail": "В собственном сервисе ABAP обеспечьте уникальность ключа запроса и сохраните его вместе со счётом в одной транзакции. При точном повторе верните исходный номер документа. Если с тем же ключом пришла другая сумма, разберите расхождение.",
+      "pitfall": "Новый ID на каждую попытку мешает распознать повтор. Но и один номер заказа не подойдёт, если по заказу допустимы два частичных счёта.",
+      "followups": [
+        "Как различить два частичных счёта по одному заказу?",
+        "Как проверить одновременные повторы после потери ответа?"
+      ],
+      "signals": [
+        "Поясняет, когда фиксируется успешное завершение подпроцесса.",
+        "Определяет ключ запроса и границы транзакции.",
+        "Проверяет документ перед решением о повторной отправке."
+      ],
+      "evidence": "В тесте прервите передачу ответа после проведения и повторите запрос. Проверьте, что счёт один и вернулся тот же номер. Затем создайте второй допустимый счёт по заказу с новым ключом.",
+      "references": [
+        {
+          "title": "Шаг Idempotent Process Call",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/define-idempotent-process-call",
+          "note": "Уточните, когда подпроцесс считается успешным и что остаётся неизвестным при тайм-ауте."
+        },
+        {
+          "title": "Обработка повторов у получателя",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent",
+          "note": "Разберите, почему запись ключа и проведение документа должны фиксироваться или отменяться вместе."
+        }
+      ]
+    },
+    {
+      "id": "CPI-10",
+      "level": "Senior",
+      "question": "У первого iFlow статус Completed, но в SAP нет поставки. Как найти причину?",
+      "answer": "Уточните, куда первый поток доставил сообщение. Если он только записал его в очередь, статус Completed не подтверждает создание документа. Найдите журнал обработки сообщения (MPL), проследите работу второго потока и сверьте номер поставки или отказ в SAP.",
+      "detail": "Начните с Application ID, если его заполняли, или с интервала времени и имени потока. Если потоки используют общий Correlation ID, найдите по нему связанные записи. Проверьте очередь, журналы получателя и документ по исходному ключу запроса.",
+      "pitfall": "Первый поток может завершиться успешно, пока сообщение ждёт в очереди или уже отклонено по бизнес-правилу. Повтор без сверки с получателем может создать дубль.",
+      "followups": [
+        "Как найти сообщение во втором потоке, если Correlation ID изменился?",
+        "Какие данные обоснуют повтор отправки вместо исправления в SAP?"
+      ],
+      "signals": [
+        "Уточняет результат именно первого потока.",
+        "Связывает журналы и состояние очереди с бизнес-ключом.",
+        "Проверяет результат в принимающей системе перед повтором."
+      ],
+      "evidence": "Проследите тестовую поставку от запроса ABAP через очередь до журнала второго потока. Запишите номер документа или конкретную ошибку приложения. Повторите проверку с приостановленным получателем.",
+      "references": [
+        {
+          "title": "Идентификаторы для поиска в журналах",
+          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/using-ids-to-filter-messages",
+          "note": "Различайте ID отдельной записи, идентификатор связанных сообщений и бизнес-ключ для поиска."
+        },
+        {
+          "title": "Статусы обработки сообщения",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/message-status",
+          "note": "Определите, к какому получателю и этапу доставки относится статус в этой записи."
+        }
+      ]
+    }
+  ]
+}

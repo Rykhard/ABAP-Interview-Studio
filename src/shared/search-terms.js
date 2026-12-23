@@ -5,6 +5,8 @@ const StudyTerms = (() => {
   const searchAliases=new Map(Object.entries({
    'абап':'abap','рап':'rap','сдс':'cds','цдс':'cds','емл':'eml','эмл':'eml',
    'одата':'odata','одатa':'odata','оdata':'odata','рфс':'rfc','рфц':'rfc','эрэфси':'rfc',
+   'ии':'ai','мсп':'mcp','эмсипи':'mcp','бопф':'bopf','планвиз':'planviz','адоб':'adobe','адобе':'adobe','атс':'atc','иам':'iam',
+   'iflows':'iflow','айфлоу':'iflow','груви':'groovy','агенты':'агент','agents':'agent',
    'бапи':'bapi','бади':'badi','апи':'api','айдиок':'idoc','идок':'idoc','идоки':'idoc',
    'фиори':'fiori','фьори':'fiori','файори':'fiori','sapui5':'ui5','уи5':'ui5','юай5':'ui5',
    'сап':'sap','оо':'oo','ооп':'oop','скл':'sql','бтп':'btp','хaна':'hana','хана':'hana',
@@ -83,6 +85,8 @@ const StudyTerms = (() => {
   // The tool pickers do not need explanation snippets. Keep a compact index
   // with separate labels and content so a title always outranks a body hit.
   const indexes=new WeakMap();
+  const conceptKey=words=>terms(words).join(' ');
+  const concepts=labels=>(labels||[]).map(label=>conceptKey(searchTokens(label)));
   function search(list,query) {
     const words=searchTokens(String(query || '').slice(0,160));
     if (!words.length) return list.slice();
@@ -95,24 +99,25 @@ const StudyTerms = (() => {
         const q=item.en.question;
         const title=searchTokens([item.id,q || item.en.title,q ? item.ru.question : item.ru.title,
           typeof item.en==='string' ? item.en+' '+item.ru : ''].join(' '));
-        const full=new Set([...title,...searchTokens([item.en.task,item.ru.task,item.solution,
+        const labels=concepts(item.keywords);
+        const full=new Set([...title,...searchTokens([labels.join(' '),item.en.task,item.ru.task,item.solution,
           item.en.answer,item.ru.answer,item.group,item.topic,item.section].join(' '))]);
         for (const token of full) vocabulary.set(token,(vocabulary.get(token)||0)+1);
-        return {item,full,title:new Set(title),phrase:' '+title.join(' ')+' '};
+        return {item,full,labels,title:new Set(title),phrase:' '+title.join(' ')+' '};
       });
       index={rows,vocabulary};indexes.set(list,index);
     }
     const variants=terms(words).map(term=>searchVariants(term,index.vocabulary));
     const phrase=' '+variants.map(item=>item.word).join(' ')+' ';
     const hits=[];
-    for (const {item,full,title,phrase:label} of index.rows) {
+    for (const {item,full,labels,title,phrase:label} of index.rows) {
       if (!variants.every(v=>v.keys.some(key=>full.has(key)))) continue;
-      let rank=label.includes(phrase)?100:0;
+      let rank=labels.includes(phrase.trim())?400:label.includes(phrase)?100:0;
       for (const v of variants) rank+=title.has(v.word)?20:v.keys.some(key=>title.has(key))?12:full.has(v.word)?3:0;
       hits.push({item,rank});
     }
     return hits.sort((a,b)=>b.rank-a.rank).map(hit=>hit.item);
   }
-  return {searchTokens,searchVariants,terms,identifier,search};
+  return {searchTokens,searchVariants,terms,concepts,identifier,search};
 })();
 if (typeof module!=='undefined' && module.exports) module.exports=StudyTerms;

@@ -3,6 +3,7 @@ import json
 import re
 import textwrap
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 from theme_visuals import PALETTE
 
@@ -153,6 +154,21 @@ def build_diagram_assets(root, visuals, write_files=True):
                                     'panels': panels, 'kind': stories[ident]['kind'] if panels else 'svg',
                                     'downloads': paths}
     return result
+
+
+def pack_diagrams(diagrams):
+    """Reuse exact SVG tags across translations. Preserve text and element order."""
+    tags = re.compile(r'(<[^>]+>)')
+    counts = Counter(tag for items in diagrams.values() for asset in items.values()
+                     for tag in tags.findall(asset['svg']))
+    index = {tag: i for i, tag in enumerate(tag for tag, n in counts.items() if n > 1)}
+    packed = {'tags': list(index)}
+    for locale, items in diagrams.items():
+        packed[locale] = {}
+        for ident, asset in items.items():
+            fragments = [index.get(part, part) for part in tags.split(asset['svg']) if part]
+            packed[locale][ident] = {**asset, 'svg': fragments}
+    return packed
 
 
 def diagram_theme_css():

@@ -1,0 +1,142 @@
+[
+  {
+    "questionId": "AI-01",
+    "correct": false,
+    "en": {
+      "question": "Is the source of a slow method enough to specify how an optimization should behave?",
+      "why": "The code shows current behavior. A concrete expected result identifies which behavior the change must preserve.",
+      "probe": "Which input would reveal a change in duplicate handling?"
+    },
+    "ru": {
+      "question": "Достаточно ли исходника медленного метода, чтобы задать требования к оптимизации?",
+      "why": "Код показывает текущее поведение. Ожидаемый результат определяет, что нужно сохранить при доработке.",
+      "probe": "Какими данными проверить, что дубликаты обрабатываются по-прежнему?"
+    }
+  },
+  {
+    "questionId": "AI-02",
+    "correct": true,
+    "en": {
+      "question": "Can a reusable skill include example inputs alongside its instructions?",
+      "why": "A skill directory can hold examples or resources that its instructions reference.",
+      "probe": "Which parts of a RAP review should vary with the project?"
+    },
+    "ru": {
+      "question": "Можно ли приложить к навыку примеры входных данных?",
+      "why": "В каталоге навыка можно хранить примеры и другие материалы, на которые ссылается инструкция.",
+      "probe": "Какие части ревью RAP зависят от проекта?"
+    }
+  },
+  {
+    "questionId": "AI-03",
+    "correct": false,
+    "en": {
+      "question": "Does sharing a repository guarantee that the model sees every relevant line at once?",
+      "why": "The client selects material for a limited context window. Pin the relevant inputs and inspect the references.",
+      "probe": "What evidence distinguishes a problem in message generation from one in display?"
+    },
+    "ru": {
+      "question": "Гарантирует ли доступ к репозиторию, что модель увидит все нужные строки одновременно?",
+      "why": "Клиент отбирает данные для ограниченного контекста. Укажите нужные входные данные и проверьте, на какие файлы опирается ответ.",
+      "probe": "Что поможет отличить ошибку формирования сообщения от ошибки отображения?"
+    }
+  },
+  {
+    "questionId": "AI-04",
+    "correct": true,
+    "en": {
+      "question": "Can an MCP server provide useful documentation without offering SAP write operations?",
+      "why": "A server exposes the capabilities it implements. Looking up documentation does not require the ability to activate an object.",
+      "probe": "How would you establish which SAP system a connector targets?"
+    },
+    "ru": {
+      "question": "Может ли MCP-сервер выдавать документацию без операций записи в SAP?",
+      "why": "Возможности определяет реализация сервера. Для поиска по справке не требуется право активации объекта.",
+      "probe": "Как установить, к какой системе SAP ведёт подключение?"
+    }
+  },
+  {
+    "questionId": "AI-05",
+    "correct": false,
+    "en": {
+      "question": "Is every MCP tool a read-only source of text?",
+      "why": "Tools are callable operations. Their behavior and allowed side effects depend on the connected service.",
+      "probe": "Which capability would you use for a reusable review template?"
+    },
+    "ru": {
+      "question": "Любой ли инструмент MCP только читает текст?",
+      "why": "Инструмент выполняет операцию. Результат и допустимые изменения зависят от подключённого сервиса.",
+      "probe": "Что выбрать для повторно используемого шаблона ревью?"
+    }
+  },
+  {
+    "questionId": "AI-06",
+    "correct": true,
+    "en": {
+      "question": "Can a read-only connector still return confidential business data?",
+      "why": "Read permission determines which information the client receives. Restrict its scope and use safe examples.",
+      "probe": "Which fields would you remove before sharing an application log?"
+    },
+    "ru": {
+      "question": "Может ли подключение только на чтение вернуть конфиденциальные данные?",
+      "why": "От прав чтения зависит, что попадёт в клиент. Ограничьте доступ и используйте безопасные примеры.",
+      "probe": "Какие поля вы удалите перед передачей журнала приложения?"
+    }
+  },
+  {
+    "questionId": "AI-07",
+    "correct": false,
+    "en": {
+      "question": "Does a working snippet on a different SAP release prove the class is available for your extension?",
+      "why": "Availability and permitted use can differ across editions, releases and language versions.",
+      "probe": "Where in ADT would you look for the applicable contract?"
+    },
+    "ru": {
+      "question": "Доказывает ли работа примера на другом релизе SAP доступность класса для вашего расширения?",
+      "why": "Наличие объекта и условия использования зависят от редакции, релиза и версии языка.",
+      "probe": "Где в ADT найти применимый контракт?"
+    }
+  },
+  {
+    "questionId": "AI-08",
+    "correct": true,
+    "en": {
+      "question": "Should a regression test for an incorrect boundary fail on the original faulty implementation?",
+      "why": "A failure at the intended assertion demonstrates that the example actually detects the defect.",
+      "probe": "How would you calculate an independent expected discount?"
+    },
+    "ru": {
+      "question": "Должен ли регрессионный тест на неверную границу падать на исходном дефекте?",
+      "why": "Ошибка именно в нужном утверждении показывает, что пример выявляет дефект.",
+      "probe": "Как независимо рассчитать ожидаемую скидку?"
+    }
+  },
+  {
+    "questionId": "AI-09",
+    "correct": false,
+    "en": {
+      "question": "Does a second agent agreeing with the first establish that the RAP action works?",
+      "why": "Both can misread the requirement. A representative execution checks the actual result.",
+      "probe": "Which mixed-success case would you give the reviewer?"
+    },
+    "ru": {
+      "question": "Подтверждает ли согласие двух агентов, что действие RAP работает?",
+      "why": "Оба агента могут неверно понять требование. Для проверки результата нужен запуск на характерных данных.",
+      "probe": "Какой пример частичного успеха вы передадите ревьюеру?"
+    }
+  },
+  {
+    "questionId": "AI-10",
+    "correct": true,
+    "en": {
+      "question": "Should you include correct ABAP code when evaluating an automated review skill?",
+      "why": "Valid cases show how often the reviewer raises false alarms and creates unnecessary work.",
+      "probe": "What kind of false alarm would cost the team the most time?"
+    },
+    "ru": {
+      "question": "Стоит ли включать корректный код ABAP в набор для проверки навыка ревью?",
+      "why": "На корректных примерах видно, как часто ревьюер создаёт лишнюю работу из-за ложных замечаний.",
+      "probe": "Какое ложное замечание отнимет у команды больше всего времени?"
+    }
+  }
+]

@@ -2047,6 +2047,7 @@ For offset paging, add a unique key to $orderby to resolve ties. Concurrent inse
 
 - [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/) - Check how $inlinecount and $skip interact with filtering in V2.
 - [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Compare $count=true with following a server-provided next link.
+- [Server-driven paging in SAP Gateway](https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/0de0316a3eed4407800eae966b1ceb53.html) - Inspect the next link returned by the service and locate the continuation token.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>

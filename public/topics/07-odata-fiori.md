@@ -113,6 +113,7 @@ For offset paging, add a unique key to $orderby to resolve ties. Concurrent inse
 
 - [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/) - Check how $inlinecount and $skip interact with filtering in V2.
 - [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) - Compare $count=true with following a server-provided next link.
+- [Server-driven paging in SAP Gateway](https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/0de0316a3eed4407800eae966b1ceb53.html) - Inspect the next link returned by the service and locate the continuation token.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -219,15 +220,15 @@ Keep reusable order rules in a separate class. Test the rules independently, the
 - [SAP Gateway reading operations](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations) - Follow the implementation of a collection read in classic SAP Gateway.
 - [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Follow the route from the OData service definition to the implementation used by its provider.
 
-## ODATA-09 How do authentication, authorization and CSRF protection differ?
+## ODATA-09 Why can SAP Gateway read an order but return HTTP 403 on save?
 
 **Level:** Core
 
-**Short answer:** Authentication verifies identity. Authorization checks permission for the operation. CSRF protection helps prevent a third-party site from triggering changes through an existing browser session.
+**Short answer:** Read the error details. A CSRF validation failure points to the token and its session cookies. A business authorization error points to the requested action and data. A user with display access may lack permission to change that order.
 
-**Reasoning and example:** An order opens, but saving returns 403. Read the error. A CSRF validation failure calls for checking token handling and the matching session. A denied approval calls for checking business permissions.
+**Reasoning and example:** Authentication establishes who is calling. For a service using Gateway token protection, request a token on an authenticated GET with X-CSRF-Token set to Fetch. Send the returned token with the matching session cookies on the write. A client library may handle this exchange.
 
-In a typical Gateway flow the client requests X-CSRF-Token with the value Fetch on a read, then sends the returned token with the same session on writes. Follow the service’s authentication requirements.
+If the service denies the change itself, check the operation and the affected organizational data. For example, a user may display all plants but change orders only for plant A.
 
 **Avoid this mistake:** A valid CSRF token confers no business permissions. Keep tokens and session cookies out of diagnostic logs.
 

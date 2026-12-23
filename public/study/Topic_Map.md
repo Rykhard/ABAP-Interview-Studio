@@ -1,48 +1,121 @@
 # Study topic map
 
-Learning levels describe the task: Core (basics), Applied (application), Advanced (complex scenarios). They are independent of the original interview rubric. The app offers optional topic paths; source documents keep their stable names for printable exports.
+Choose a skill, then a topic or question. The learning levels describe the task. Core covers the basics, Applied asks you to use them and Advanced covers complex scenarios. The interview rubric is separate.
 
-## ABAP Cloud architecture
+| Skill | Jump to a topic |
+| --- | --- |
+| ABAP & RAP | [ABAP, OO & patterns](#abap-oo--patterns) · [RAP business objects](#rap-business-objects) |
+| CDS & APIs | [CDS modeling & security](#cds-modeling--security) · [OData & SAP Gateway](#odata--sap-gateway) |
+| S/4HANA & extensibility | [ABAP Cloud architecture](#abap-cloud-architecture) · [Clean Core & extensibility](#clean-core--extensibility) · [Enhancements & workflow](#enhancements--workflow) |
+| UI & forms | [SAP Fiori & SAPUI5](#sap-fiori--sapui5) · [Adobe Forms](#adobe-forms) |
+| Integration | [SAP interfaces & BTP](#sap-interfaces--btp) · [SAP Integration Suite](#sap-integration-suite) |
+| IAM & security | [Roles & authorizations](#roles--authorizations) |
+| Testing & performance | [ABAP Unit & ATC](#abap-unit--atc) · [SQL & HANA performance](#sql--hana-performance) |
+| AI-assisted development | [AI tools for ABAP](#ai-tools-for-abap) |
+| Architecture & delivery | [SAP solution architecture](#sap-solution-architecture) · [Technical leadership](#technical-leadership) |
 
-18 questions. Language versions, released APIs, components and identity
+## ABAP, OO & patterns
 
-### Placement & business boundaries
+74 questions. DDIC, internal tables, ABAP OO, design patterns and BOPF
+
+### Language & values
 
 | Question | Level |
 | --- | --- |
-| [CLOUD-01 - A new approval extension needs immediate document validation and an external supplier portal. Would you put everything on-stack or on BTP?](../topics/16-cloud-architecture-senior.md#cloud-01-a-new-approval-extension-needs-immediate-document-validation-and-an-external-supplier-portal-would-you-put-everything-on-stack-or-on-btp) | Advanced |
-| [CLOUD-02 - A stakeholder says ABAP Cloud means moving the existing application to SAP BTP ABAP environment. How would you correct the proposal?](../topics/16-cloud-architecture-senior.md#cloud-02-a-stakeholder-says-abap-cloud-means-moving-the-existing-application-to-sap-btp-abap-environment-how-would-you-correct-the-proposal) | Core |
-| [CLOUD-07 - Should a request, its approval history, and an external purchase order be one RAP business object?](../topics/16-cloud-architecture-senior.md#cloud-07-should-a-request-its-approval-history-and-an-external-purchase-order-be-one-rap-business-object) | Advanced |
-| [CLOUD-09 - A business team requests a new field, a rule, and a custom app. How do you decide between configuration, key-user, and developer extensibility?](../topics/16-cloud-architecture-senior.md#cloud-09-a-business-team-requests-a-new-field-a-rule-and-a-custom-app-how-do-you-decide-between-configuration-key-user-and-developer-extensibility) | Applied |
-| [CLOUD-12 - A large classic application cannot be replaced in one release. How would you introduce ABAP Cloud without creating two inconsistent applications?](../topics/16-cloud-architecture-senior.md#cloud-12-a-large-classic-application-cannot-be-replaced-in-one-release-how-would-you-introduce-abap-cloud-without-creating-two-inconsistent-applications) | Advanced |
-| [CLOUD-14 - A released BAdI exists, but it runs after the point where the requirement must reject a transaction. Is it still the right extension?](../topics/16-cloud-architecture-senior.md#cloud-14-a-released-badi-exists-but-it-runs-after-the-point-where-the-requirement-must-reject-a-transaction-is-it-still-the-right-extension) | Applied |
+| [ABAP-04 - How do a work area, field symbol, and data reference differ?](../topics/01-abap-foundations.md#abap-04-how-do-a-work-area-field-symbol-and-data-reference-differ) | Core |
+| [ABAP-05 - What is the difference between a domain, data element, structure, and table type?](../topics/01-abap-foundations.md#abap-05-what-is-the-difference-between-a-domain-data-element-structure-and-table-type) | Core |
+| [ABAP-06 - How do a foreign key, check table, and value table differ in classic DDIC?](../topics/01-abap-foundations.md#abap-06-how-do-a-foreign-key-check-table-and-value-table-differ-in-classic-ddic) | Core |
+| [ABAP-10 - How do you choose and propagate class-based exceptions?](../topics/01-abap-foundations.md#abap-10-how-do-you-choose-and-propagate-class-based-exceptions) | Applied |
+| [ABAP-12 - How do you handle amounts, quantities, dates, and timestamps correctly?](../topics/01-abap-foundations.md#abap-12-how-do-you-handle-amounts-quantities-dates-and-timestamps-correctly) | Applied |
+| [ABAP-14 - How would you investigate an ABAP failure without changing production behavior?](../topics/01-abap-foundations.md#abap-14-how-would-you-investigate-an-abap-failure-without-changing-production-behavior) | Applied |
+| [ABAP-07 - How do you explain an SAP LUW versus a database LUW?](../topics/01-abap-foundations.md#abap-07-how-do-you-explain-an-sap-luw-versus-a-database-luw) | Core |
+| [ABAP-08 - Who should issue COMMIT WORK, and what does AND WAIT guarantee?](../topics/01-abap-foundations.md#abap-08-who-should-issue-commit-work-and-what-does-and-wait-guarantee) | Applied |
+| [ABAP-09 - Why do SAP enqueue locks exist in addition to database locks?](../topics/01-abap-foundations.md#abap-09-why-do-sap-enqueue-locks-exist-in-addition-to-database-locks) | Core |
+| [ABAP-13 - When would you use RTTI, RTTC, or dynamic ABAP?](../topics/01-abap-foundations.md#abap-13-when-would-you-use-rtti-rttc-or-dynamic-abap) | Advanced |
+| [BASE-04 - A dynamic ASSIGN fails, but IS ASSIGNED is still true. How can the program update the wrong field?](../topics/21-abap-foundations-deep.md#base-04-a-dynamic-assign-fails-but-is-assigned-is-still-true-how-can-the-program-update-the-wrong-field) | Applied |
+| [BASE-05 - A READ TABLE fails, yet a later IF sy-subrc = 0 takes the success branch. What do you inspect?](../topics/21-abap-foundations-deep.md#base-05-a-read-table-fails-yet-a-later-if-sy-subrc--0-takes-the-success-branch-what-do-you-inspect) | Core |
+| [BASE-06 - An import must reject precision loss rather than silently round or truncate. Where does EXACT help?](../topics/21-abap-foundations-deep.md#base-06-an-import-must-reject-precision-loss-rather-than-silently-round-or-truncate-where-does-exact-help) | Applied |
+| [BASE-14 - An optional limit parameter is omitted in one call and explicitly set to zero in another. How can a method distinguish them?](../topics/21-abap-foundations-deep.md#base-14-an-optional-limit-parameter-is-omitted-in-one-call-and-explicitly-set-to-zero-in-another-how-can-a-method-distinguish-them) | Core |
+| [DEVCORE-02 - When are ABAP Shared Objects useful, and how do you access them safely?](../topics/25-core-development.md#devcore-02-when-are-abap-shared-objects-useful-and-how-do-you-access-them-safely) | Applied |
+| [BASE-01 - What changes when a method receives a CHANGING parameter by value instead of by reference?](../topics/21-abap-foundations-deep.md#base-01-what-changes-when-a-method-receives-a-changing-parameter-by-value-instead-of-by-reference) | Applied |
+| [BASE-02 - A copied structure contains a string, a nested table, and an object reference. Is it an independent snapshot?](../topics/21-abap-foundations-deep.md#base-02-a-copied-structure-contains-a-string-a-nested-table-and-an-object-reference-is-it-an-independent-snapshot) | Applied |
+| [BASE-07 - Two invoice totals differ by one cent although both use decimal types. How do you diagnose rounding?](../topics/21-abap-foundations-deep.md#base-07-two-invoice-totals-differ-by-one-cent-although-both-use-decimal-types-how-do-you-diagnose-rounding) | Applied |
+| [BASE-12 - A report accepts a filter value and a sort-column name. Is escaping quotes sufficient for safe SQL?](../topics/21-abap-foundations-deep.md#base-12-a-report-accepts-a-filter-value-and-a-sort-column-name-is-escaping-quotes-sufficient-for-safe-sql) | Advanced |
+| [BASE-13 - A resource release is placed only in CLEANUP. Why can it remain unreleased after success?](../topics/21-abap-foundations-deep.md#base-13-a-resource-release-is-placed-only-in-cleanup-why-can-it-remain-unreleased-after-success) | Advanced |
 
-### API selection & contracts
-
-| Question | Level |
-| --- | --- |
-| [CLOUD-03 - A developer proposes dynamic calls to an unreleased SAP class because static ABAP Cloud checks reject it. What do you do?](../topics/16-cloud-architecture-senior.md#cloud-03-a-developer-proposes-dynamic-calls-to-an-unreleased-sap-class-because-static-abap-cloud-checks-reject-it-what-do-you-do) | Applied |
-| [CLOUD-05 - The same business capability is exposed through a local released API and a remote service. Which should an on-stack application consume?](../topics/16-cloud-architecture-senior.md#cloud-05-the-same-business-capability-is-exposed-through-a-local-released-api-and-a-remote-service-which-should-an-on-stack-application-consume) | Applied |
-| [CLOUD-10 - Can you expose the same RAP projection to a Fiori UI and long-lived external consumers?](../topics/16-cloud-architecture-senior.md#cloud-10-can-you-expose-the-same-rap-projection-to-a-fiori-ui-and-long-lived-external-consumers) | Advanced |
-| [CLOUD-11 - A released CDS view contains all required fields. Why might it still be unsuitable for implementing a business command?](../topics/16-cloud-architecture-senior.md#cloud-11-a-released-cds-view-contains-all-required-fields-why-might-it-still-be-unsuitable-for-implementing-a-business-command) | Core |
-| [CLOUD-13 - A shared custom API is widely used but has no named owner. What would you change before accepting another dependency on it?](../topics/16-cloud-architecture-senior.md#cloud-13-a-shared-custom-api-is-widely-used-but-has-no-named-owner-what-would-you-change-before-accepting-another-dependency-on-it) | Applied |
-| [CLOUD-17 - A released dependency is deprecated but still works. How do you decide when and how to replace it?](../topics/16-cloud-architecture-senior.md#cloud-17-a-released-dependency-is-deprecated-but-still-works-how-do-you-decide-when-and-how-to-replace-it) | Applied |
-
-### Components & lifecycle
-
-| Question | Level |
-| --- | --- |
-| [CLOUD-04 - Two teams want independent releases but share pricing helpers and persistence types. How would you structure packages and software components?](../topics/16-cloud-architecture-senior.md#cloud-04-two-teams-want-independent-releases-but-share-pricing-helpers-and-persistence-types-how-would-you-structure-packages-and-software-components) | Advanced |
-| [CLOUD-06 - A CDS object compiles in the development system but fails after delivery to an older supported release. How would you prevent recurrence?](../topics/16-cloud-architecture-senior.md#cloud-06-a-cds-object-compiles-in-the-development-system-but-fails-after-delivery-to-an-older-supported-release-how-would-you-prevent-recurrence) | Applied |
-| [CLOUD-15 - Your domain classes depend on Gateway messages, SQL row types, and HTTP clients. How would you improve the architecture without a wholesale rewrite?](../topics/16-cloud-architecture-senior.md#cloud-15-your-domain-classes-depend-on-gateway-messages-sql-row-types-and-http-clients-how-would-you-improve-the-architecture-without-a-wholesale-rewrite) | Advanced |
-| [CLOUD-18 - What would you require before approving a senior team's ABAP Cloud architecture for production?](../topics/16-cloud-architecture-senior.md#cloud-18-what-would-you-require-before-approving-a-senior-teams-abap-cloud-architecture-for-production) | Advanced |
-
-### Isolation & identity
+### Tables & expressions
 
 | Question | Level |
 | --- | --- |
-| [CLOUD-08 - A partner wants one ABAP solution to serve several customers. What isolation questions must be answered before calling it multitenant?](../topics/16-cloud-architecture-senior.md#cloud-08-a-partner-wants-one-abap-solution-to-serve-several-customers-what-isolation-questions-must-be-answered-before-calling-it-multitenant) | Advanced |
-| [CLOUD-16 - A side-by-side service needs to act for users and also run scheduled reconciliation. Would you use one technical identity for both?](../topics/16-cloud-architecture-senior.md#cloud-16-a-side-by-side-service-needs-to-act-for-users-and-also-run-scheduled-reconciliation-would-you-use-one-technical-identity-for-both) | Advanced |
+| [ABAP-01 - How do you choose between standard, sorted, and hashed internal tables?](../topics/01-abap-foundations.md#abap-01-how-do-you-choose-between-standard-sorted-and-hashed-internal-tables) | Core |
+| [ABAP-02 - What are primary, secondary, default, and empty internal table keys?](../topics/01-abap-foundations.md#abap-02-what-are-primary-secondary-default-and-empty-internal-table-keys) | Applied |
+| [ABAP-03 - When is BINARY SEARCH correct, and how do table expressions handle missing rows?](../topics/01-abap-foundations.md#abap-03-when-is-binary-search-correct-and-how-do-table-expressions-handle-missing-rows) | Applied |
+| [ABAP-11 - Which modern ABAP expressions are useful, and when should you avoid them?](../topics/01-abap-foundations.md#abap-11-which-modern-abap-expressions-are-useful-and-when-should-you-avoid-them) | Applied |
+| [BASE-03 - A large temporary internal table is no longer needed. When would you choose CLEAR or FREE?](../topics/21-abap-foundations-deep.md#base-03-a-large-temporary-internal-table-is-no-longer-needed-when-would-you-choose-clear-or-free) | Applied |
+| [BASE-08 - Why can replacing MOVE-CORRESPONDING with CORRESPONDING erase an existing structure field?](../topics/21-abap-foundations-deep.md#base-08-why-can-replacing-move-corresponding-with-corresponding-erase-an-existing-structure-field) | Applied |
+| [BASE-09 - Unsorted orders must be processed once per customer with their member rows. How does GROUP BY change the loop?](../topics/21-abap-foundations-deep.md#base-09-unsorted-orders-must-be-processed-once-per-customer-with-their-member-rows-how-does-group-by-change-the-loop) | Applied |
+| [BASE-10 - A FILTER expression is proposed for a standard table with an empty primary key. Is that enough?](../topics/21-abap-foundations-deep.md#base-10-a-filter-expression-is-proposed-for-a-standard-table-with-an-empty-primary-key-is-that-enough) | Applied |
+| [BASE-11 - A REDUCE expression calculates a maximum, but all-negative input returns zero. What went wrong?](../topics/21-abap-foundations-deep.md#base-11-a-reduce-expression-calculates-a-maximum-but-all-negative-input-returns-zero-what-went-wrong) | Applied |
+| [BASE-15 - A single-line INSERT INTO TABLE hits an existing unique primary key. Does it update the existing row?](../topics/21-abap-foundations-deep.md#base-15-a-single-line-insert-into-table-hits-an-existing-unique-primary-key-does-it-update-the-existing-row) | Applied |
+| [BASE-16 - An authorization helper returns an empty range table. Why is WHERE field IN range unsafe as the only access restriction?](../topics/21-abap-foundations-deep.md#base-16-an-authorization-helper-returns-an-empty-range-table-why-is-where-field-in-range-unsafe-as-the-only-access-restriction) | Applied |
+
+### OO contracts
+
+| Question | Level |
+| --- | --- |
+| [OO-01 - Explain abstraction, encapsulation, inheritance, and polymorphism with one example.](../topics/02-oo-clean-abap.md#oo-01-explain-abstraction-encapsulation-inheritance-and-polymorphism-with-one-example) | Core |
+| [OO-02 - What can an ABAP interface contain, and when would you use one?](../topics/02-oo-clean-abap.md#oo-02-what-can-an-abap-interface-contain-and-when-would-you-use-one) | Core |
+| [OO-03 - How do ABSTRACT and FINAL affect classes and methods?](../topics/02-oo-clean-abap.md#oo-03-how-do-abstract-and-final-affect-classes-and-methods) | Core |
+| [OO-04 - How do upcasting and downcasting work in ABAP Objects?](../topics/02-oo-clean-abap.md#oo-04-how-do-upcasting-and-downcasting-work-in-abap-objects) | Core |
+| [OO-05 - What is the difference between instance and static methods and constructors?](../topics/02-oo-clean-abap.md#oo-05-what-is-the-difference-between-instance-and-static-methods-and-constructors) | Core |
+| [OO-06 - When do you prefer composition over inheritance?](../topics/02-oo-clean-abap.md#oo-06-when-do-you-prefer-composition-over-inheritance) | Applied |
+| [OO-07 - How do dependency injection and dependency inversion differ?](../topics/02-oo-clean-abap.md#oo-07-how-do-dependency-injection-and-dependency-inversion-differ) | Applied |
+| [OO-13 - What would you change first in a difficult legacy ABAP method?](../topics/02-oo-clean-abap.md#oo-13-what-would-you-change-first-in-a-difficult-legacy-abap-method) | Applied |
+| [OO-14 - How do you make an OO design testable, and what should ABAP Unit assert?](../topics/02-oo-clean-abap.md#oo-14-how-do-you-make-an-oo-design-testable-and-what-should-abap-unit-assert) | Applied |
+| [OO-17 - Two NEW calls create two objects. How often do constructor and class_constructor run, and in what order?](../topics/02-oo-clean-abap.md#oo-17-two-new-calls-create-two-objects-how-often-do-constructor-and-class_constructor-run-and-in-what-order) | Applied |
+| [OO-08 - How would you apply SOLID without overengineering?](../topics/02-oo-clean-abap.md#oo-08-how-would-you-apply-solid-without-overengineering) | Applied |
+| [OODEEP-04 - A subclass needs a different implementation and an extra mandatory input for an inherited method. Can REDEFINITION add it?](../topics/22-oo-contracts-deep.md#oodeep-04-a-subclass-needs-a-different-implementation-and-an-extra-mandatory-input-for-an-inherited-method-can-redefinition-add-it) | Applied |
+| [OODEEP-05 - A local test class needs access to private state. What does granting friendship expose, and what does it not imply?](../topics/22-oo-contracts-deep.md#oodeep-05-a-local-test-class-needs-access-to-private-state-what-does-granting-friendship-expose-and-what-does-it-not-imply) | Applied |
+| [OODEEP-01 - A method named reserve returns a reservation ID. Which promises must be explicit beyond its parameter types?](../topics/22-oo-contracts-deep.md#oodeep-01-a-method-named-reserve-returns-a-reservation-id-which-promises-must-be-explicit-beyond-its-parameter-types) | Applied |
+| [OODEEP-02 - A new price-provider implementation rejects quantities below ten although the interface accepts any positive quantity. Is it a valid substitute?](../topics/22-oo-contracts-deep.md#oodeep-02-a-new-price-provider-implementation-rejects-quantities-below-ten-although-the-interface-accepts-any-positive-quantity-is-it-a-valid-substitute) | Applied |
+| [OODEEP-03 - Two unrelated services share a capability and some validation code. Should their callers depend on an abstract superclass?](../topics/22-oo-contracts-deep.md#oodeep-03-two-unrelated-services-share-a-capability-and-some-validation-code-should-their-callers-depend-on-an-abstract-superclass) | Applied |
+| [OODEEP-06 - Two references point to one resource-owning object. Does clearing one reference close the resource or destroy the object?](../topics/22-oo-contracts-deep.md#oodeep-06-two-references-point-to-one-resource-owning-object-does-clearing-one-reference-close-the-resource-or-destroy-the-object) | Applied |
+| [OODEEP-07 - An object can be created with a missing repository and fails much later on its first business call. What would you change?](../topics/22-oo-contracts-deep.md#oodeep-07-an-object-can-be-created-with-a-missing-repository-and-fails-much-later-on-its-first-business-call-what-would-you-change) | Applied |
+| [OODEEP-08 - A test passes alone but fails after another test changes CLASS-DATA. Why does NEW not reliably isolate it?](../topics/22-oo-contracts-deep.md#oodeep-08-a-test-passes-alone-but-fails-after-another-test-changes-class-data-why-does-new-not-reliably-isolate-it) | Applied |
+| [OODEEP-09 - A repository raises a low-level exception. Should a business service catch CX_ROOT and return an empty result?](../topics/22-oo-contracts-deep.md#oodeep-09-a-repository-raises-a-low-level-exception-should-a-business-service-catch-cx_root-and-return-an-empty-result) | Applied |
+| [OODEEP-10 - A getter returns a reference to a mutable internal collection. Has private visibility protected the object's invariants?](../topics/22-oo-contracts-deep.md#oodeep-10-a-getter-returns-a-reference-to-a-mutable-internal-collection-has-private-visibility-protected-the-objects-invariants) | Applied |
+| [OODEEP-11 - A widely used provider interface needs an optional new capability. How do you avoid forcing unrelated implementations into fake behavior?](../topics/22-oo-contracts-deep.md#oodeep-11-a-widely-used-provider-interface-needs-an-optional-new-capability-how-do-you-avoid-forcing-unrelated-implementations-into-fake-behavior) | Advanced |
+| [OODEEP-12 - An OO unit test mocks calculate_total and then asserts the mocked total. What behavior has it proved?](../topics/22-oo-contracts-deep.md#oodeep-12-an-oo-unit-test-mocks-calculate_total-and-then-asserts-the-mocked-total-what-behavior-has-it-proved) | Applied |
+
+### Patterns
+
+| Question | Level |
+| --- | --- |
+| [OO-15 - How does MVC separate responsibilities?](../topics/02-oo-clean-abap.md#oo-15-how-does-mvc-separate-responsibilities) | Core |
+| [OO-16 - Singleton, Factory or Facade: how do you choose with a simple example?](../topics/02-oo-clean-abap.md#oo-16-singleton-factory-or-facade-how-do-you-choose-with-a-simple-example) | Core |
+| [OO-09 - What is a Factory, when do you use it, and how does it work with Strategy?](../topics/02-oo-clean-abap.md#oo-09-what-is-a-factory-when-do-you-use-it-and-how-does-it-work-with-strategy) | Core |
+| [OO-10 - What is a Facade, when is it useful, and how does it differ from Adapter?](../topics/02-oo-clean-abap.md#oo-10-what-is-a-facade-when-is-it-useful-and-how-does-it-differ-from-adapter) | Core |
+| [OO-11 - What is Singleton in ABAP, how do you implement it, and when would you use it?](../topics/02-oo-clean-abap.md#oo-11-what-is-singleton-in-abap-how-do-you-implement-it-and-when-would-you-use-it) | Core |
+| [OO-12 - How do ABAP OO events differ from durable business events?](../topics/02-oo-clean-abap.md#oo-12-how-do-abap-oo-events-differ-from-durable-business-events) | Applied |
+| [PAT-01 - Approval rules vary by country, while the application workflow should remain stable. Strategy or Template Method?](../topics/23-design-patterns-practice.md#pat-01-approval-rules-vary-by-country-while-the-application-workflow-should-remain-stable-strategy-or-template-method) | Applied |
+| [PAT-02 - A posting integration needs matching serializer and sender implementations for each provider. Is one static factory sufficient?](../topics/23-design-patterns-practice.md#pat-02-a-posting-integration-needs-matching-serializer-and-sender-implementations-for-each-provider-is-one-static-factory-sufficient) | Advanced |
+| [PAT-03 - A legacy posting API has awkward parameters and a three-step prepare/check/post sequence. Would you build an Adapter, a Facade, or both?](../topics/23-design-patterns-practice.md#pat-03-a-legacy-posting-api-has-awkward-parameters-and-a-three-step-preparecheckpost-sequence-would-you-build-an-adapter-a-facade-or-both) | Applied |
+| [PAT-04 - You want timing, diagnostic logging and retries around an outbound service. Would stacked Decorators be safe?](../topics/23-design-patterns-practice.md#pat-04-you-want-timing-diagnostic-logging-and-retries-around-an-outbound-service-would-stacked-decorators-be-safe) | Advanced |
+| [PAT-05 - Three handlers can route a request to an approver. The first matching rule should win. How would you implement and test Chain of Responsibility?](../topics/23-design-patterns-practice.md#pat-05-three-handlers-can-route-a-request-to-an-approver-the-first-matching-rule-should-win-how-would-you-implement-and-test-chain-of-responsibility) | Applied |
+| [PAT-06 - A local ABAP event updates an ALV, and the team proposes another handler to start an external workflow. What boundary has changed?](../topics/23-design-patterns-practice.md#pat-06-a-local-abap-event-updates-an-alv-and-the-team-proposes-another-handler-to-start-an-external-workflow-what-boundary-has-changed) | Applied |
+| [PAT-07 - A command object represents Submit and can be queued or retried. Does using Command make execution idempotent or undoable?](../topics/23-design-patterns-practice.md#pat-07-a-command-object-represents-submit-and-can-be-queued-or-retried-does-using-command-make-execution-idempotent-or-undoable) | Advanced |
+| [PAT-08 - A repository interface improves testability, but its RAP implementation reads managed persistence directly. What can go wrong?](../topics/23-design-patterns-practice.md#pat-08-a-repository-interface-improves-testability-but-its-rap-implementation-reads-managed-persistence-directly-what-can-go-wrong) | Applied |
+| [PAT-09 - A singleton caches the current approver and makes tests pass alone but fail as a suite. How do you redesign its lifetime?](../topics/23-design-patterns-practice.md#pat-09-a-singleton-caches-the-current-approver-and-makes-tests-pass-alone-but-fail-as-a-suite-how-do-you-redesign-its-lifetime) | Applied |
+| [PAT-10 - A service obtains every dependency from a global factory inside its methods. How would you introduce dependency injection without building a framework?](../topics/23-design-patterns-practice.md#pat-10-a-service-obtains-every-dependency-from-a-global-factory-inside-its-methods-how-would-you-introduce-dependency-injection-without-building-a-framework) | Applied |
+| [PAT-11 - A small report has one stable calculation. A reviewer requests Strategy, Abstract Factory and Repository 'for clean architecture'. How do you respond?](../topics/23-design-patterns-practice.md#pat-11-a-small-report-has-one-stable-calculation-a-reviewer-requests-strategy-abstract-factory-and-repository-for-clean-architecture-how-do-you-respond) | Applied |
+| [PAT-12 - A factory selects country approval Strategies from configuration. How do you keep that combination safe, explainable and testable?](../topics/23-design-patterns-practice.md#pat-12-a-factory-selects-country-approval-strategies-from-configuration-how-do-you-keep-that-combination-safe-explainable-and-testable) | Applied |
+
+### BOPF business objects
+
+| Question | Level |
+| --- | --- |
+| [BOPF-01 - How do nodes and associations model an order in BOPF?](../topics/33-abap-tooling.md#bopf-01-how-do-nodes-and-associations-model-an-order-in-bopf) | Core |
+| [BOPF-02 - When would you use a BOPF determination instead of a validation?](../topics/33-abap-tooling.md#bopf-02-when-would-you-use-a-bopf-determination-instead-of-a-validation) | Applied |
 
 ## RAP business objects
 
@@ -141,6 +214,139 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [SRAP-21 - After a quantity change, the backend total is correct but the Fiori page displays the old value. Is this a transaction bug?](../topics/17-rap-transactions-senior.md#srap-21-after-a-quantity-change-the-backend-total-is-correct-but-the-fiori-page-displays-the-old-value-is-this-a-transaction-bug) | Applied |
 | [SRAP-24 - A validation reports the right error once, but the message remains after correction or appears on the wrong child. How would you debug it?](../topics/17-rap-transactions-senior.md#srap-24-a-validation-reports-the-right-error-once-but-the-message-remains-after-correction-or-appears-on-the-wrong-child-how-would-you-debug-it) | Applied |
 
+## CDS modeling & security
+
+30 questions. View entities, associations, DCL and analytics
+
+### Entities, keys & relationships
+
+| Question | Level |
+| --- | --- |
+| [CDS-01 - What does ABAP CDS add to a SQL query?](../topics/04-cds-data-modeling.md#cds-01-what-does-abap-cds-add-to-a-sql-query) | Core |
+| [CDS-02 - What is the difference between a classic CDS view and a CDS view entity?](../topics/04-cds-data-modeling.md#cds-02-what-is-the-difference-between-a-classic-cds-view-and-a-cds-view-entity) | Core |
+| [CDS-03 - When would you use an association or a join, and how do you choose cardinality?](../topics/04-cds-data-modeling.md#cds-03-when-would-you-use-an-association-or-a-join-and-how-do-you-choose-cardinality) | Applied |
+| [CDS-04 - How does a composition differ from an association in RAP?](../topics/04-cds-data-modeling.md#cds-04-how-does-a-composition-differ-from-an-association-in-rap) | Core |
+| [CDS-05 - What do interface, composite, consumption and projection mean in CDS?](../topics/04-cds-data-modeling.md#cds-05-what-do-interface-composite-consumption-and-projection-mean-in-cds) | Core |
+| [CDS-11 - How do CDS keys and database keys relate?](../topics/04-cds-data-modeling.md#cds-11-how-do-cds-keys-and-database-keys-relate) | Applied |
+| [MODEL-06 - Adding a language-dependent text association doubles order totals. Would DISTINCT be a good fix?](../topics/18-cds-security-senior.md#model-06-adding-a-language-dependent-text-association-doubles-order-totals-would-distinct-be-a-good-fix) | Applied |
+| [MODEL-10 - Two rows in a service share the declared CDS key after a join. Why is this more than a display issue?](../topics/18-cds-security-senior.md#model-10-two-rows-in-a-service-share-the-declared-cds-key-after-a-join-why-is-this-more-than-a-display-issue) | Applied |
+
+### Projections, annotations & evolution
+
+| Question | Level |
+| --- | --- |
+| [CDS-08 - Where do UI annotations and value helps belong?](../topics/04-cds-data-modeling.md#cds-08-where-do-ui-annotations-and-value-helps-belong) | Applied |
+| [CDS-12 - Is a maintenance view a RAP view? How are default values supplied?](../topics/04-cds-data-modeling.md#cds-12-is-a-maintenance-view-a-rap-view-how-are-default-values-supplied) | Applied |
+| [MODEL-08 - A transactional projection needs a calculated field that its provider contract does not permit. How do you redesign it?](../topics/18-cds-security-senior.md#model-08-a-transactional-projection-needs-a-calculated-field-that-its-provider-contract-does-not-permit-how-do-you-redesign-it) | Advanced |
+| [MODEL-17 - A released entity gains a new field that is expensive and sensitive. Is an additive change automatically safe?](../topics/18-cds-security-senior.md#model-17-a-released-entity-gains-a-new-field-that-is-expensive-and-sensitive-is-an-additive-change-automatically-safe) | Advanced |
+
+### DCL & authorization boundaries
+
+| Question | Level |
+| --- | --- |
+| [CDS-07 - Does DCL on a base view automatically protect every higher view?](../topics/04-cds-data-modeling.md#cds-07-does-dcl-on-a-base-view-automatically-protect-every-higher-view) | Applied |
+| [MODEL-01 - A new consumption entity exposes orders outside the user's sales organization. The base CDS has DCL. What do you investigate?](../topics/18-cds-security-senior.md#model-01-a-new-consumption-entity-exposes-orders-outside-the-users-sales-organization-the-base-cds-has-dcl-what-do-you-investigate) | Applied |
+| [MODEL-02 - An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?](../topics/18-cds-security-senior.md#model-02-an-approver-may-update-orders-in-organization-a-is-checking-the-current-instance-sufficient-to-authorize-a-move-to-b) | Advanced |
+| [MODEL-11 - A value help reveals customer names that the order list hides. Where should the fix live?](../topics/18-cds-security-senior.md#model-11-a-value-help-reveals-customer-names-that-the-order-list-hides-where-should-the-fix-live) | Applied |
+| [MODEL-12 - A batch job asks to use privileged EML because normal authorization rejects it. How do you evaluate the request?](../topics/18-cds-security-senior.md#model-12-a-batch-job-asks-to-use-privileged-eml-because-normal-authorization-rejects-it-how-do-you-evaluate-the-request) | Advanced |
+| [MODEL-13 - A developer uses IN LOCAL MODE in a helper to avoid feature checks. What makes the helper safe or unsafe?](../topics/18-cds-security-senior.md#model-13-a-developer-uses-in-local-mode-in-a-helper-to-avoid-feature-checks-what-makes-the-helper-safe-or-unsafe) | Applied |
+| [MODEL-14 - A CDS unit test passes, but the same entity leaks data for a restricted user. What may the test be missing?](../topics/18-cds-security-senior.md#model-14-a-cds-unit-test-passes-but-the-same-entity-leaks-data-for-a-restricted-user-what-may-the-test-be-missing) | Advanced |
+| [MODEL-15 - An integration user can access all tenants or clients through a custom read provider. What boundaries must be reviewed?](../topics/18-cds-security-senior.md#model-15-an-integration-user-can-access-all-tenants-or-clients-through-a-custom-read-provider-what-boundaries-must-be-reviewed) | Advanced |
+| [MODEL-16 - A projection hides an operation, but another consumer can still call the base BO. Is hiding sufficient?](../topics/18-cds-security-senior.md#model-16-a-projection-hides-an-operation-but-another-consumer-can-still-call-the-base-bo-is-hiding-sufficient) | Applied |
+
+### Custom queries & virtual elements
+
+| Question | Level |
+| --- | --- |
+| [CDS-06 - What are CDS abstract and custom entities?](../topics/04-cds-data-modeling.md#cds-06-what-are-cds-abstract-and-custom-entities) | Core |
+| [CDS-09 - What is a virtual element and what are its limits?](../topics/04-cds-data-modeling.md#cds-09-what-is-a-virtual-element-and-what-are-its-limits) | Applied |
+| [MODEL-03 - A custom query returns only authorized rows but an unrestricted total count. Is it secure?](../topics/18-cds-security-senior.md#model-03-a-custom-query-returns-only-authorized-rows-but-an-unrestricted-total-count-is-it-secure) | Applied |
+| [MODEL-04 - A query-provider filter cannot be converted to simple ranges. A developer catches the exception and returns everything. What is the correction?](../topics/18-cds-security-senior.md#model-04-a-query-provider-filter-cannot-be-converted-to-simple-ranges-a-developer-catches-the-exception-and-returns-everything-what-is-the-correction) | Advanced |
+| [MODEL-05 - A paged custom entity repeats some rows after an insertion. How would you make the contract predictable?](../topics/18-cds-security-senior.md#model-05-a-paged-custom-entity-repeats-some-rows-after-an-insertion-how-would-you-make-the-contract-predictable) | Advanced |
+| [MODEL-09 - The business wants to sort a million-row list by a virtual element computed through a remote call. What would you propose?](../topics/18-cds-security-senior.md#model-09-the-business-wants-to-sort-a-million-row-list-by-a-virtual-element-computed-through-a-remote-call-what-would-you-propose) | Advanced |
+
+### Analytics, amounts & aggregation
+
+| Question | Level |
+| --- | --- |
+| [CDS-10 - How do analytical CDS models differ from transactional models?](../topics/04-cds-data-modeling.md#cds-10-how-do-analytical-cds-models-differ-from-transactional-models) | Core |
+| [MODEL-07 - A CDS report sums 100 EUR and 100 USD into 200. What should the model and service do?](../topics/18-cds-security-senior.md#model-07-a-cds-report-sums-100-eur-and-100-usd-into-200-what-should-the-model-and-service-do) | Applied |
+| [MODEL-18 - An analytical requirement is added to a transactional BO. Would you put every aggregate into its projection?](../topics/18-cds-security-senior.md#model-18-an-analytical-requirement-is-added-to-a-transactional-bo-would-you-put-every-aggregate-into-its-projection) | Advanced |
+
+## OData & SAP Gateway
+
+13 questions. V2 and V4, request options, changesets and service contracts
+
+### V2, V4 and protocol selection
+
+| Question | Level |
+| --- | --- |
+| [ODATA-01 - OData V2 vs V4: what really changes, and what are the benefits of each?](../topics/07-odata-fiori.md#odata-01-odata-v2-vs-v4-what-really-changes-and-what-are-the-benefits-of-each) | Core |
+| [ODATA-13 - How do OData and RFC differ, and when would you choose each?](../topics/07-odata-fiori.md#odata-13-how-do-odata-and-rfc-differ-and-when-would-you-choose-each) | Core |
+| [ODATA-02 - What does $metadata describe?](../topics/07-odata-fiori.md#odata-02-what-does-metadata-describe) | Core |
+| [ODATA-03 - How do $filter, $select, $expand and paging work in OData?](../topics/07-odata-fiori.md#odata-03-how-do-filter-select-expand-and-paging-work-in-odata) | Core |
+| [ODATA-04 - How do paging and total count work in V2 and V4?](../topics/07-odata-fiori.md#odata-04-how-do-paging-and-total-count-work-in-v2-and-v4) | Applied |
+
+### Actions, version checks and batches
+
+| Question | Level |
+| --- | --- |
+| [ODATA-05 - What is the difference between actions and functions?](../topics/07-odata-fiori.md#odata-05-what-is-the-difference-between-actions-and-functions) | Core |
+| [ODATA-06 - How do ETags prevent lost updates?](../topics/07-odata-fiori.md#odata-06-how-do-etags-prevent-lost-updates) | Applied |
+| [ODATA-09 - Why can SAP Gateway read an order but return HTTP 403 on save?](../topics/07-odata-fiori.md#odata-09-why-can-sap-gateway-read-an-order-but-return-http-403-on-save) | Core |
+| [ODATA-07 - Is a batch request one database transaction?](../topics/07-odata-fiori.md#odata-07-is-a-batch-request-one-database-transaction) | Applied |
+
+### Gateway, errors and API evolution
+
+| Question | Level |
+| --- | --- |
+| [ODATA-08 - What are MPC_EXT and DPC_EXT in classic Gateway?](../topics/07-odata-fiori.md#odata-08-what-are-mpc_ext-and-dpc_ext-in-classic-gateway) | Core |
+| [ODATA-10 - How do you model dates, files and errors in OData?](../topics/07-odata-fiori.md#odata-10-how-do-you-model-dates-files-and-errors-in-odata) | Applied |
+| [ODATA-11 - How do you troubleshoot a slow or failing Fiori request?](../topics/07-odata-fiori.md#odata-11-how-do-you-troubleshoot-a-slow-or-failing-fiori-request) | Applied |
+| [ODATA-12 - How do you evolve an existing API safely?](../topics/07-odata-fiori.md#odata-12-how-do-you-evolve-an-existing-api-safely) | Advanced |
+
+## ABAP Cloud architecture
+
+18 questions. Language versions, released APIs, components and identity
+
+### Placement & business boundaries
+
+| Question | Level |
+| --- | --- |
+| [CLOUD-01 - A new approval extension needs immediate document validation and an external supplier portal. Would you put everything on-stack or on BTP?](../topics/16-cloud-architecture-senior.md#cloud-01-a-new-approval-extension-needs-immediate-document-validation-and-an-external-supplier-portal-would-you-put-everything-on-stack-or-on-btp) | Advanced |
+| [CLOUD-02 - A stakeholder says ABAP Cloud means moving the existing application to SAP BTP ABAP environment. How would you correct the proposal?](../topics/16-cloud-architecture-senior.md#cloud-02-a-stakeholder-says-abap-cloud-means-moving-the-existing-application-to-sap-btp-abap-environment-how-would-you-correct-the-proposal) | Core |
+| [CLOUD-07 - Should a request, its approval history, and an external purchase order be one RAP business object?](../topics/16-cloud-architecture-senior.md#cloud-07-should-a-request-its-approval-history-and-an-external-purchase-order-be-one-rap-business-object) | Advanced |
+| [CLOUD-09 - A business team requests a new field, a rule, and a custom app. How do you decide between configuration, key-user, and developer extensibility?](../topics/16-cloud-architecture-senior.md#cloud-09-a-business-team-requests-a-new-field-a-rule-and-a-custom-app-how-do-you-decide-between-configuration-key-user-and-developer-extensibility) | Applied |
+| [CLOUD-12 - A large classic application cannot be replaced in one release. How would you introduce ABAP Cloud without creating two inconsistent applications?](../topics/16-cloud-architecture-senior.md#cloud-12-a-large-classic-application-cannot-be-replaced-in-one-release-how-would-you-introduce-abap-cloud-without-creating-two-inconsistent-applications) | Advanced |
+| [CLOUD-14 - A released BAdI exists, but it runs after the point where the requirement must reject a transaction. Is it still the right extension?](../topics/16-cloud-architecture-senior.md#cloud-14-a-released-badi-exists-but-it-runs-after-the-point-where-the-requirement-must-reject-a-transaction-is-it-still-the-right-extension) | Applied |
+
+### API selection & contracts
+
+| Question | Level |
+| --- | --- |
+| [CLOUD-03 - A developer proposes dynamic calls to an unreleased SAP class because static ABAP Cloud checks reject it. What do you do?](../topics/16-cloud-architecture-senior.md#cloud-03-a-developer-proposes-dynamic-calls-to-an-unreleased-sap-class-because-static-abap-cloud-checks-reject-it-what-do-you-do) | Applied |
+| [CLOUD-05 - The same business capability is exposed through a local released API and a remote service. Which should an on-stack application consume?](../topics/16-cloud-architecture-senior.md#cloud-05-the-same-business-capability-is-exposed-through-a-local-released-api-and-a-remote-service-which-should-an-on-stack-application-consume) | Applied |
+| [CLOUD-10 - Can you expose the same RAP projection to a Fiori UI and long-lived external consumers?](../topics/16-cloud-architecture-senior.md#cloud-10-can-you-expose-the-same-rap-projection-to-a-fiori-ui-and-long-lived-external-consumers) | Advanced |
+| [CLOUD-11 - A released CDS view contains all required fields. Why might it still be unsuitable for implementing a business command?](../topics/16-cloud-architecture-senior.md#cloud-11-a-released-cds-view-contains-all-required-fields-why-might-it-still-be-unsuitable-for-implementing-a-business-command) | Core |
+| [CLOUD-13 - A shared custom API is widely used but has no named owner. What would you change before accepting another dependency on it?](../topics/16-cloud-architecture-senior.md#cloud-13-a-shared-custom-api-is-widely-used-but-has-no-named-owner-what-would-you-change-before-accepting-another-dependency-on-it) | Applied |
+| [CLOUD-17 - A released dependency is deprecated but still works. How do you decide when and how to replace it?](../topics/16-cloud-architecture-senior.md#cloud-17-a-released-dependency-is-deprecated-but-still-works-how-do-you-decide-when-and-how-to-replace-it) | Applied |
+
+### Components & lifecycle
+
+| Question | Level |
+| --- | --- |
+| [CLOUD-04 - Two teams want independent releases but share pricing helpers and persistence types. How would you structure packages and software components?](../topics/16-cloud-architecture-senior.md#cloud-04-two-teams-want-independent-releases-but-share-pricing-helpers-and-persistence-types-how-would-you-structure-packages-and-software-components) | Advanced |
+| [CLOUD-06 - A CDS object compiles in the development system but fails after delivery to an older supported release. How would you prevent recurrence?](../topics/16-cloud-architecture-senior.md#cloud-06-a-cds-object-compiles-in-the-development-system-but-fails-after-delivery-to-an-older-supported-release-how-would-you-prevent-recurrence) | Applied |
+| [CLOUD-15 - Your domain classes depend on Gateway messages, SQL row types, and HTTP clients. How would you improve the architecture without a wholesale rewrite?](../topics/16-cloud-architecture-senior.md#cloud-15-your-domain-classes-depend-on-gateway-messages-sql-row-types-and-http-clients-how-would-you-improve-the-architecture-without-a-wholesale-rewrite) | Advanced |
+| [CLOUD-18 - What would you require before approving a senior team's ABAP Cloud architecture for production?](../topics/16-cloud-architecture-senior.md#cloud-18-what-would-you-require-before-approving-a-senior-teams-abap-cloud-architecture-for-production) | Advanced |
+
+### Isolation & identity
+
+| Question | Level |
+| --- | --- |
+| [CLOUD-08 - A partner wants one ABAP solution to serve several customers. What isolation questions must be answered before calling it multitenant?](../topics/16-cloud-architecture-senior.md#cloud-08-a-partner-wants-one-abap-solution-to-serve-several-customers-what-isolation-questions-must-be-answered-before-calling-it-multitenant) | Advanced |
+| [CLOUD-16 - A side-by-side service needs to act for users and also run scheduled reconciliation. Would you use one technical identity for both?](../topics/16-cloud-architecture-senior.md#cloud-16-a-side-by-side-service-needs-to-act-for-users-and-also-run-scheduled-reconciliation-would-you-use-one-technical-identity-for-both) | Advanced |
+
 ## Clean Core & extensibility
 
 36 questions. Extension options, API contracts and upgrade risks
@@ -206,64 +412,39 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [GOV-13 - What would a credible two-year custom-code modernization roadmap look like?](../topics/20-clean-core-senior.md#gov-13-what-would-a-credible-two-year-custom-code-modernization-roadmap-look-like) | Advanced |
 | [GOV-17 - The sponsor says Clean Core is a developer concern and rejects funding for integration monitoring and data cleanup. How would you negotiate?](../topics/20-clean-core-senior.md#gov-17-the-sponsor-says-clean-core-is-a-developer-concern-and-rejects-funding-for-integration-monitoring-and-data-cleanup-how-would-you-negotiate) | Advanced |
 
-## CDS modeling & security
+## Enhancements & workflow
 
-30 questions. View entities, associations, DCL and analytics
+15 questions. BAdIs, user exits, forms and approvals
 
-### Entities, keys & relationships
-
-| Question | Level |
-| --- | --- |
-| [CDS-01 - What does ABAP CDS add to a SQL query?](../topics/04-cds-data-modeling.md#cds-01-what-does-abap-cds-add-to-a-sql-query) | Core |
-| [CDS-02 - What is the difference between a classic CDS view and a CDS view entity?](../topics/04-cds-data-modeling.md#cds-02-what-is-the-difference-between-a-classic-cds-view-and-a-cds-view-entity) | Core |
-| [CDS-03 - When would you use an association or a join, and how do you choose cardinality?](../topics/04-cds-data-modeling.md#cds-03-when-would-you-use-an-association-or-a-join-and-how-do-you-choose-cardinality) | Applied |
-| [CDS-04 - How does a composition differ from an association in RAP?](../topics/04-cds-data-modeling.md#cds-04-how-does-a-composition-differ-from-an-association-in-rap) | Core |
-| [CDS-05 - What do interface, composite, consumption and projection mean in CDS?](../topics/04-cds-data-modeling.md#cds-05-what-do-interface-composite-consumption-and-projection-mean-in-cds) | Core |
-| [CDS-11 - How do CDS keys and database keys relate?](../topics/04-cds-data-modeling.md#cds-11-how-do-cds-keys-and-database-keys-relate) | Applied |
-| [MODEL-06 - Adding a language-dependent text association doubles order totals. Would DISTINCT be a good fix?](../topics/18-cds-security-senior.md#model-06-adding-a-language-dependent-text-association-doubles-order-totals-would-distinct-be-a-good-fix) | Applied |
-| [MODEL-10 - Two rows in a service share the declared CDS key after a join. Why is this more than a display issue?](../topics/18-cds-security-senior.md#model-10-two-rows-in-a-service-share-the-declared-cds-key-after-a-join-why-is-this-more-than-a-display-issue) | Applied |
-
-### Projections, annotations & evolution
+### Scoping, interfaces & migration
 
 | Question | Level |
 | --- | --- |
-| [CDS-08 - Where do UI annotations and value helps belong?](../topics/04-cds-data-modeling.md#cds-08-where-do-ui-annotations-and-value-helps-belong) | Applied |
-| [CDS-12 - Is a maintenance view a RAP view? How are default values supplied?](../topics/04-cds-data-modeling.md#cds-12-is-a-maintenance-view-a-rap-view-how-are-default-values-supplied) | Applied |
-| [MODEL-08 - A transactional projection needs a calculated field that its provider contract does not permit. How do you redesign it?](../topics/18-cds-security-senior.md#model-08-a-transactional-projection-needs-a-calculated-field-that-its-provider-contract-does-not-permit-how-do-you-redesign-it) | Advanced |
-| [MODEL-17 - A released entity gains a new field that is expensive and sensitive. Is an additive change automatically safe?](../topics/18-cds-security-senior.md#model-17-a-released-entity-gains-a-new-field-that-is-expensive-and-sensitive-is-an-additive-change-automatically-safe) | Advanced |
+| [RICEFW-01 - What does RICEFW mean, and how would you scope a deliverable?](../topics/10-ricefw-workflow.md#ricefw-01-what-does-ricefw-mean-and-how-would-you-scope-a-deliverable) | Core |
+| [RICEFW-02 - How do you choose between a standard API, IDoc, migration tooling, and BDC?](../topics/10-ricefw-workflow.md#ricefw-02-how-do-you-choose-between-a-standard-api-idoc-migration-tooling-and-bdc) | Applied |
+| [RICEFW-06 - How would you troubleshoot a failed IDoc in a classic system?](../topics/10-ricefw-workflow.md#ricefw-06-how-would-you-troubleshoot-a-failed-idoc-in-a-classic-system) | Applied |
+| [RICEFW-05 - How would you design a reliable interface?](../topics/10-ricefw-workflow.md#ricefw-05-how-would-you-design-a-reliable-interface) | Advanced |
+| [RICEFW-07 - What makes a data conversion safe and supportable?](../topics/10-ricefw-workflow.md#ricefw-07-what-makes-a-data-conversion-safe-and-supportable) | Advanced |
+| [RICEFW-15 - Which S/4HANA changes can affect existing ABAP developments?](../topics/10-ricefw-workflow.md#ricefw-15-which-s4hana-changes-can-affect-existing-abap-developments) | Applied |
 
-### DCL & authorization boundaries
-
-| Question | Level |
-| --- | --- |
-| [CDS-07 - Does DCL on a base view automatically protect every higher view?](../topics/04-cds-data-modeling.md#cds-07-does-dcl-on-a-base-view-automatically-protect-every-higher-view) | Applied |
-| [MODEL-01 - A new consumption entity exposes orders outside the user's sales organization. The base CDS has DCL. What do you investigate?](../topics/18-cds-security-senior.md#model-01-a-new-consumption-entity-exposes-orders-outside-the-users-sales-organization-the-base-cds-has-dcl-what-do-you-investigate) | Applied |
-| [MODEL-02 - An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?](../topics/18-cds-security-senior.md#model-02-an-approver-may-update-orders-in-organization-a-is-checking-the-current-instance-sufficient-to-authorize-a-move-to-b) | Advanced |
-| [MODEL-11 - A value help reveals customer names that the order list hides. Where should the fix live?](../topics/18-cds-security-senior.md#model-11-a-value-help-reveals-customer-names-that-the-order-list-hides-where-should-the-fix-live) | Applied |
-| [MODEL-12 - A batch job asks to use privileged EML because normal authorization rejects it. How do you evaluate the request?](../topics/18-cds-security-senior.md#model-12-a-batch-job-asks-to-use-privileged-eml-because-normal-authorization-rejects-it-how-do-you-evaluate-the-request) | Advanced |
-| [MODEL-13 - A developer uses IN LOCAL MODE in a helper to avoid feature checks. What makes the helper safe or unsafe?](../topics/18-cds-security-senior.md#model-13-a-developer-uses-in-local-mode-in-a-helper-to-avoid-feature-checks-what-makes-the-helper-safe-or-unsafe) | Applied |
-| [MODEL-14 - A CDS unit test passes, but the same entity leaks data for a restricted user. What may the test be missing?](../topics/18-cds-security-senior.md#model-14-a-cds-unit-test-passes-but-the-same-entity-leaks-data-for-a-restricted-user-what-may-the-test-be-missing) | Advanced |
-| [MODEL-15 - An integration user can access all tenants or clients through a custom read provider. What boundaries must be reviewed?](../topics/18-cds-security-senior.md#model-15-an-integration-user-can-access-all-tenants-or-clients-through-a-custom-read-provider-what-boundaries-must-be-reviewed) | Advanced |
-| [MODEL-16 - A projection hides an operation, but another consumer can still call the base BO. Is hiding sufficient?](../topics/18-cds-security-senior.md#model-16-a-projection-hides-an-operation-but-another-consumer-can-still-call-the-base-bo-is-hiding-sufficient) | Applied |
-
-### Custom queries & virtual elements
+### Enhancements & forms
 
 | Question | Level |
 | --- | --- |
-| [CDS-06 - What are CDS abstract and custom entities?](../topics/04-cds-data-modeling.md#cds-06-what-are-cds-abstract-and-custom-entities) | Core |
-| [CDS-09 - What is a virtual element and what are its limits?](../topics/04-cds-data-modeling.md#cds-09-what-is-a-virtual-element-and-what-are-its-limits) | Applied |
-| [MODEL-03 - A custom query returns only authorized rows but an unrestricted total count. Is it secure?](../topics/18-cds-security-senior.md#model-03-a-custom-query-returns-only-authorized-rows-but-an-unrestricted-total-count-is-it-secure) | Applied |
-| [MODEL-04 - A query-provider filter cannot be converted to simple ranges. A developer catches the exception and returns everything. What is the correction?](../topics/18-cds-security-senior.md#model-04-a-query-provider-filter-cannot-be-converted-to-simple-ranges-a-developer-catches-the-exception-and-returns-everything-what-is-the-correction) | Advanced |
-| [MODEL-05 - A paged custom entity repeats some rows after an insertion. How would you make the contract predictable?](../topics/18-cds-security-senior.md#model-05-a-paged-custom-entity-repeats-some-rows-after-an-insertion-how-would-you-make-the-contract-predictable) | Advanced |
-| [MODEL-09 - The business wants to sort a million-row list by a virtual element computed through a remote call. What would you propose?](../topics/18-cds-security-senior.md#model-09-the-business-wants-to-sort-a-million-row-list-by-a-virtual-element-computed-through-a-remote-call-what-would-you-propose) | Advanced |
+| [RICEFW-03 - How do BAdIs, customer exits, and user exits differ?](../topics/10-ricefw-workflow.md#ricefw-03-how-do-badis-customer-exits-and-user-exits-differ) | Core |
+| [RICEFW-04 - What is the difference between implicit and explicit enhancement options?](../topics/10-ricefw-workflow.md#ricefw-04-what-is-the-difference-between-implicit-and-explicit-enhancement-options) | Core |
+| [RICEFW-08 - How do you choose between SAPscript, Smart Forms, and Adobe output forms?](../topics/10-ricefw-workflow.md#ricefw-08-how-do-you-choose-between-sapscript-smart-forms-and-adobe-output-forms) | Applied |
 
-### Analytics, amounts & aggregation
+### Workflow & approval lifecycle
 
 | Question | Level |
 | --- | --- |
-| [CDS-10 - How do analytical CDS models differ from transactional models?](../topics/04-cds-data-modeling.md#cds-10-how-do-analytical-cds-models-differ-from-transactional-models) | Core |
-| [MODEL-07 - A CDS report sums 100 EUR and 100 USD into 200. What should the model and service do?](../topics/18-cds-security-senior.md#model-07-a-cds-report-sums-100-eur-and-100-usd-into-200-what-should-the-model-and-service-do) | Applied |
-| [MODEL-18 - An analytical requirement is added to a transactional BO. Would you put every aggregate into its projection?](../topics/18-cds-security-senior.md#model-18-an-analytical-requirement-is-added-to-a-transactional-bo-would-you-put-every-aggregate-into-its-projection) | Advanced |
+| [RICEFW-09 - How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?](../topics/10-ricefw-workflow.md#ricefw-09-how-do-classic-workflow-flexible-workflow-and-sap-build-process-automation-differ) | Core |
+| [RICEFW-10 - What are a workflow container, task, work item, and agent?](../topics/10-ricefw-workflow.md#ricefw-10-what-are-a-workflow-container-task-work-item-and-agent) | Core |
+| [RICEFW-11 - How should a RAP submit action start an approval process reliably?](../topics/10-ricefw-workflow.md#ricefw-11-how-should-a-rap-submit-action-start-an-approval-process-reliably) | Advanced |
+| [RICEFW-12 - How do you handle duplicate events, stale approvals, and callback retries?](../topics/10-ricefw-workflow.md#ricefw-12-how-do-you-handle-duplicate-events-stale-approvals-and-callback-retries) | Advanced |
+| [RICEFW-13 - How would you diagnose a workflow that did not start or is stuck?](../topics/10-ricefw-workflow.md#ricefw-13-how-would-you-diagnose-a-workflow-that-did-not-start-or-is-stuck) | Applied |
+| [RICEFW-14 - How would you test a workflow or enhancement end to end?](../topics/10-ricefw-workflow.md#ricefw-14-how-would-you-test-a-workflow-or-enhancement-end-to-end) | Advanced |
 
 ## SAP Fiori & SAPUI5
 
@@ -299,144 +480,38 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [FIORI-09 - How do JSONModel, ODataModel and data binding work together in SAPUI5?](../topics/26-fiori-ui5.md#fiori-09-how-do-jsonmodel-odatamodel-and-data-binding-work-together-in-sapui5) | Applied |
 | [FIORI-10 - Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?](../topics/26-fiori-ui5.md#fiori-10-does-a-resolved-submitbatch-promise-in-sapui5-odata-v4-mean-save-succeeded) | Advanced |
 
-## ABAP, OO & patterns
+## Adobe Forms
 
-72 questions. Internal tables, classes, exceptions and design patterns
+10 questions. Data binding, ADS, print templates and output control
 
-### Language & values
-
-| Question | Level |
-| --- | --- |
-| [ABAP-04 - How do a work area, field symbol, and data reference differ?](../topics/01-abap-foundations.md#abap-04-how-do-a-work-area-field-symbol-and-data-reference-differ) | Core |
-| [ABAP-05 - What is the difference between a domain, data element, structure, and table type?](../topics/01-abap-foundations.md#abap-05-what-is-the-difference-between-a-domain-data-element-structure-and-table-type) | Core |
-| [ABAP-06 - How do a foreign key, check table, and value table differ in classic DDIC?](../topics/01-abap-foundations.md#abap-06-how-do-a-foreign-key-check-table-and-value-table-differ-in-classic-ddic) | Core |
-| [ABAP-10 - How do you choose and propagate class-based exceptions?](../topics/01-abap-foundations.md#abap-10-how-do-you-choose-and-propagate-class-based-exceptions) | Applied |
-| [ABAP-12 - How do you handle amounts, quantities, dates, and timestamps correctly?](../topics/01-abap-foundations.md#abap-12-how-do-you-handle-amounts-quantities-dates-and-timestamps-correctly) | Applied |
-| [ABAP-14 - How would you investigate an ABAP failure without changing production behavior?](../topics/01-abap-foundations.md#abap-14-how-would-you-investigate-an-abap-failure-without-changing-production-behavior) | Applied |
-| [ABAP-07 - How do you explain an SAP LUW versus a database LUW?](../topics/01-abap-foundations.md#abap-07-how-do-you-explain-an-sap-luw-versus-a-database-luw) | Core |
-| [ABAP-08 - Who should issue COMMIT WORK, and what does AND WAIT guarantee?](../topics/01-abap-foundations.md#abap-08-who-should-issue-commit-work-and-what-does-and-wait-guarantee) | Applied |
-| [ABAP-09 - Why do SAP enqueue locks exist in addition to database locks?](../topics/01-abap-foundations.md#abap-09-why-do-sap-enqueue-locks-exist-in-addition-to-database-locks) | Core |
-| [ABAP-13 - When would you use RTTI, RTTC, or dynamic ABAP?](../topics/01-abap-foundations.md#abap-13-when-would-you-use-rtti-rttc-or-dynamic-abap) | Advanced |
-| [BASE-04 - A dynamic ASSIGN fails, but IS ASSIGNED is still true. How can the program update the wrong field?](../topics/21-abap-foundations-deep.md#base-04-a-dynamic-assign-fails-but-is-assigned-is-still-true-how-can-the-program-update-the-wrong-field) | Applied |
-| [BASE-05 - A READ TABLE fails, yet a later IF sy-subrc = 0 takes the success branch. What do you inspect?](../topics/21-abap-foundations-deep.md#base-05-a-read-table-fails-yet-a-later-if-sy-subrc--0-takes-the-success-branch-what-do-you-inspect) | Core |
-| [BASE-06 - An import must reject precision loss rather than silently round or truncate. Where does EXACT help?](../topics/21-abap-foundations-deep.md#base-06-an-import-must-reject-precision-loss-rather-than-silently-round-or-truncate-where-does-exact-help) | Applied |
-| [BASE-14 - An optional limit parameter is omitted in one call and explicitly set to zero in another. How can a method distinguish them?](../topics/21-abap-foundations-deep.md#base-14-an-optional-limit-parameter-is-omitted-in-one-call-and-explicitly-set-to-zero-in-another-how-can-a-method-distinguish-them) | Core |
-| [DEVCORE-02 - When are ABAP Shared Objects useful, and how do you access them safely?](../topics/25-core-development.md#devcore-02-when-are-abap-shared-objects-useful-and-how-do-you-access-them-safely) | Applied |
-| [BASE-01 - What changes when a method receives a CHANGING parameter by value instead of by reference?](../topics/21-abap-foundations-deep.md#base-01-what-changes-when-a-method-receives-a-changing-parameter-by-value-instead-of-by-reference) | Applied |
-| [BASE-02 - A copied structure contains a string, a nested table, and an object reference. Is it an independent snapshot?](../topics/21-abap-foundations-deep.md#base-02-a-copied-structure-contains-a-string-a-nested-table-and-an-object-reference-is-it-an-independent-snapshot) | Applied |
-| [BASE-07 - Two invoice totals differ by one cent although both use decimal types. How do you diagnose rounding?](../topics/21-abap-foundations-deep.md#base-07-two-invoice-totals-differ-by-one-cent-although-both-use-decimal-types-how-do-you-diagnose-rounding) | Applied |
-| [BASE-12 - A report accepts a filter value and a sort-column name. Is escaping quotes sufficient for safe SQL?](../topics/21-abap-foundations-deep.md#base-12-a-report-accepts-a-filter-value-and-a-sort-column-name-is-escaping-quotes-sufficient-for-safe-sql) | Advanced |
-| [BASE-13 - A resource release is placed only in CLEANUP. Why can it remain unreleased after success?](../topics/21-abap-foundations-deep.md#base-13-a-resource-release-is-placed-only-in-cleanup-why-can-it-remain-unreleased-after-success) | Advanced |
-
-### Tables & expressions
+### Interface, context and binding
 
 | Question | Level |
 | --- | --- |
-| [ABAP-01 - How do you choose between standard, sorted, and hashed internal tables?](../topics/01-abap-foundations.md#abap-01-how-do-you-choose-between-standard-sorted-and-hashed-internal-tables) | Core |
-| [ABAP-02 - What are primary, secondary, default, and empty internal table keys?](../topics/01-abap-foundations.md#abap-02-what-are-primary-secondary-default-and-empty-internal-table-keys) | Applied |
-| [ABAP-03 - When is BINARY SEARCH correct, and how do table expressions handle missing rows?](../topics/01-abap-foundations.md#abap-03-when-is-binary-search-correct-and-how-do-table-expressions-handle-missing-rows) | Applied |
-| [ABAP-11 - Which modern ABAP expressions are useful, and when should you avoid them?](../topics/01-abap-foundations.md#abap-11-which-modern-abap-expressions-are-useful-and-when-should-you-avoid-them) | Applied |
-| [BASE-03 - A large temporary internal table is no longer needed. When would you choose CLEAR or FREE?](../topics/21-abap-foundations-deep.md#base-03-a-large-temporary-internal-table-is-no-longer-needed-when-would-you-choose-clear-or-free) | Applied |
-| [BASE-08 - Why can replacing MOVE-CORRESPONDING with CORRESPONDING erase an existing structure field?](../topics/21-abap-foundations-deep.md#base-08-why-can-replacing-move-corresponding-with-corresponding-erase-an-existing-structure-field) | Applied |
-| [BASE-09 - Unsorted orders must be processed once per customer with their member rows. How does GROUP BY change the loop?](../topics/21-abap-foundations-deep.md#base-09-unsorted-orders-must-be-processed-once-per-customer-with-their-member-rows-how-does-group-by-change-the-loop) | Applied |
-| [BASE-10 - A FILTER expression is proposed for a standard table with an empty primary key. Is that enough?](../topics/21-abap-foundations-deep.md#base-10-a-filter-expression-is-proposed-for-a-standard-table-with-an-empty-primary-key-is-that-enough) | Applied |
-| [BASE-11 - A REDUCE expression calculates a maximum, but all-negative input returns zero. What went wrong?](../topics/21-abap-foundations-deep.md#base-11-a-reduce-expression-calculates-a-maximum-but-all-negative-input-returns-zero-what-went-wrong) | Applied |
-| [BASE-15 - A single-line INSERT INTO TABLE hits an existing unique primary key. Does it update the existing row?](../topics/21-abap-foundations-deep.md#base-15-a-single-line-insert-into-table-hits-an-existing-unique-primary-key-does-it-update-the-existing-row) | Applied |
-| [BASE-16 - An authorization helper returns an empty range table. Why is WHERE field IN range unsafe as the only access restriction?](../topics/21-abap-foundations-deep.md#base-16-an-authorization-helper-returns-an-empty-range-table-why-is-where-field-in-range-unsafe-as-the-only-access-restriction) | Applied |
+| [FORM-01 - How do the interface, context and layout fit together in an SFP form?](../topics/29-adobe-forms.md#form-01-how-do-the-interface-context-and-layout-fit-together-in-an-sfp-form) | Core |
+| [FORM-02 - The caller passes a customer name, but the Adobe form shows only the label. What do you check?](../topics/29-adobe-forms.md#form-02-the-caller-passes-a-customer-name-but-the-adobe-form-shows-only-the-label-what-do-you-check) | Core |
+| [FORM-03 - An order has 30 items, but the PDF shows only ten. Where can rows be lost?](../topics/29-adobe-forms.md#form-03-an-order-has-30-items-but-the-pdf-shows-only-ten-where-can-rows-be-lost) | Core |
 
-### OO contracts
+### Classic ABAP, ADS and PDF
 
 | Question | Level |
 | --- | --- |
-| [OO-01 - Explain abstraction, encapsulation, inheritance, and polymorphism with one example.](../topics/02-oo-clean-abap.md#oo-01-explain-abstraction-encapsulation-inheritance-and-polymorphism-with-one-example) | Core |
-| [OO-02 - What can an ABAP interface contain, and when would you use one?](../topics/02-oo-clean-abap.md#oo-02-what-can-an-abap-interface-contain-and-when-would-you-use-one) | Core |
-| [OO-03 - How do ABSTRACT and FINAL affect classes and methods?](../topics/02-oo-clean-abap.md#oo-03-how-do-abstract-and-final-affect-classes-and-methods) | Core |
-| [OO-04 - How do upcasting and downcasting work in ABAP Objects?](../topics/02-oo-clean-abap.md#oo-04-how-do-upcasting-and-downcasting-work-in-abap-objects) | Core |
-| [OO-05 - What is the difference between instance and static methods and constructors?](../topics/02-oo-clean-abap.md#oo-05-what-is-the-difference-between-instance-and-static-methods-and-constructors) | Core |
-| [OO-06 - When do you prefer composition over inheritance?](../topics/02-oo-clean-abap.md#oo-06-when-do-you-prefer-composition-over-inheritance) | Applied |
-| [OO-07 - How do dependency injection and dependency inversion differ?](../topics/02-oo-clean-abap.md#oo-07-how-do-dependency-injection-and-dependency-inversion-differ) | Applied |
-| [OO-13 - What would you change first in a difficult legacy ABAP method?](../topics/02-oo-clean-abap.md#oo-13-what-would-you-change-first-in-a-difficult-legacy-abap-method) | Applied |
-| [OO-14 - How do you make an OO design testable, and what should ABAP Unit assert?](../topics/02-oo-clean-abap.md#oo-14-how-do-you-make-an-oo-design-testable-and-what-should-abap-unit-assert) | Applied |
-| [OO-17 - Two NEW calls create two objects. How often do constructor and class_constructor run, and in what order?](../topics/02-oo-clean-abap.md#oo-17-two-new-calls-create-two-objects-how-often-do-constructor-and-class_constructor-run-and-in-what-order) | Applied |
-| [OO-08 - How would you apply SOLID without overengineering?](../topics/02-oo-clean-abap.md#oo-08-how-would-you-apply-solid-without-overengineering) | Applied |
-| [OODEEP-04 - A subclass needs a different implementation and an extra mandatory input for an inherited method. Can REDEFINITION add it?](../topics/22-oo-contracts-deep.md#oodeep-04-a-subclass-needs-a-different-implementation-and-an-extra-mandatory-input-for-an-inherited-method-can-redefinition-add-it) | Applied |
-| [OODEEP-05 - A local test class needs access to private state. What does granting friendship expose, and what does it not imply?](../topics/22-oo-contracts-deep.md#oodeep-05-a-local-test-class-needs-access-to-private-state-what-does-granting-friendship-expose-and-what-does-it-not-imply) | Applied |
-| [OODEEP-01 - A method named reserve returns a reservation ID. Which promises must be explicit beyond its parameter types?](../topics/22-oo-contracts-deep.md#oodeep-01-a-method-named-reserve-returns-a-reservation-id-which-promises-must-be-explicit-beyond-its-parameter-types) | Applied |
-| [OODEEP-02 - A new price-provider implementation rejects quantities below ten although the interface accepts any positive quantity. Is it a valid substitute?](../topics/22-oo-contracts-deep.md#oodeep-02-a-new-price-provider-implementation-rejects-quantities-below-ten-although-the-interface-accepts-any-positive-quantity-is-it-a-valid-substitute) | Applied |
-| [OODEEP-03 - Two unrelated services share a capability and some validation code. Should their callers depend on an abstract superclass?](../topics/22-oo-contracts-deep.md#oodeep-03-two-unrelated-services-share-a-capability-and-some-validation-code-should-their-callers-depend-on-an-abstract-superclass) | Applied |
-| [OODEEP-06 - Two references point to one resource-owning object. Does clearing one reference close the resource or destroy the object?](../topics/22-oo-contracts-deep.md#oodeep-06-two-references-point-to-one-resource-owning-object-does-clearing-one-reference-close-the-resource-or-destroy-the-object) | Applied |
-| [OODEEP-07 - An object can be created with a missing repository and fails much later on its first business call. What would you change?](../topics/22-oo-contracts-deep.md#oodeep-07-an-object-can-be-created-with-a-missing-repository-and-fails-much-later-on-its-first-business-call-what-would-you-change) | Applied |
-| [OODEEP-08 - A test passes alone but fails after another test changes CLASS-DATA. Why does NEW not reliably isolate it?](../topics/22-oo-contracts-deep.md#oodeep-08-a-test-passes-alone-but-fails-after-another-test-changes-class-data-why-does-new-not-reliably-isolate-it) | Applied |
-| [OODEEP-09 - A repository raises a low-level exception. Should a business service catch CX_ROOT and return an empty result?](../topics/22-oo-contracts-deep.md#oodeep-09-a-repository-raises-a-low-level-exception-should-a-business-service-catch-cx_root-and-return-an-empty-result) | Applied |
-| [OODEEP-10 - A getter returns a reference to a mutable internal collection. Has private visibility protected the object's invariants?](../topics/22-oo-contracts-deep.md#oodeep-10-a-getter-returns-a-reference-to-a-mutable-internal-collection-has-private-visibility-protected-the-objects-invariants) | Applied |
-| [OODEEP-11 - A widely used provider interface needs an optional new capability. How do you avoid forcing unrelated implementations into fake behavior?](../topics/22-oo-contracts-deep.md#oodeep-11-a-widely-used-provider-interface-needs-an-optional-new-capability-how-do-you-avoid-forcing-unrelated-implementations-into-fake-behavior) | Advanced |
-| [OODEEP-12 - An OO unit test mocks calculate_total and then asserts the mocked total. What behavior has it proved?](../topics/22-oo-contracts-deep.md#oodeep-12-an-oo-unit-test-mocks-calculate_total-and-then-asserts-the-mocked-total-what-behavior-has-it-proved) | Applied |
+| [FORM-04 - How does a classic ABAP program call an Adobe form after a transport?](../topics/29-adobe-forms.md#form-04-how-does-a-classic-abap-program-call-an-adobe-form-after-a-transport) | Applied |
+| [FORM-05 - How do you get a PDF back from one Adobe form call in classic ABAP?](../topics/29-adobe-forms.md#form-05-how-do-you-get-a-pdf-back-from-one-adobe-form-call-in-classic-abap) | Applied |
+| [FORM-06 - How do you tell an ADS connection check from an actual PDF test in classic ABAP?](../topics/29-adobe-forms.md#form-06-how-do-you-tell-an-ads-connection-check-from-an-actual-pdf-test-in-classic-abap) | Applied |
 
-### Patterns
+### Templates and output in S/4HANA
 
 | Question | Level |
 | --- | --- |
-| [OO-15 - How does MVC separate responsibilities?](../topics/02-oo-clean-abap.md#oo-15-how-does-mvc-separate-responsibilities) | Core |
-| [OO-16 - Singleton, Factory or Facade: how do you choose with a simple example?](../topics/02-oo-clean-abap.md#oo-16-singleton-factory-or-facade-how-do-you-choose-with-a-simple-example) | Core |
-| [OO-09 - What is a Factory, when do you use it, and how does it work with Strategy?](../topics/02-oo-clean-abap.md#oo-09-what-is-a-factory-when-do-you-use-it-and-how-does-it-work-with-strategy) | Core |
-| [OO-10 - What is a Facade, when is it useful, and how does it differ from Adapter?](../topics/02-oo-clean-abap.md#oo-10-what-is-a-facade-when-is-it-useful-and-how-does-it-differ-from-adapter) | Core |
-| [OO-11 - What is Singleton in ABAP, how do you implement it, and when would you use it?](../topics/02-oo-clean-abap.md#oo-11-what-is-singleton-in-abap-how-do-you-implement-it-and-when-would-you-use-it) | Core |
-| [OO-12 - How do ABAP OO events differ from durable business events?](../topics/02-oo-clean-abap.md#oo-12-how-do-abap-oo-events-differ-from-durable-business-events) | Applied |
-| [PAT-01 - Approval rules vary by country, while the application workflow should remain stable. Strategy or Template Method?](../topics/23-design-patterns-practice.md#pat-01-approval-rules-vary-by-country-while-the-application-workflow-should-remain-stable-strategy-or-template-method) | Applied |
-| [PAT-02 - A posting integration needs matching serializer and sender implementations for each provider. Is one static factory sufficient?](../topics/23-design-patterns-practice.md#pat-02-a-posting-integration-needs-matching-serializer-and-sender-implementations-for-each-provider-is-one-static-factory-sufficient) | Advanced |
-| [PAT-03 - A legacy posting API has awkward parameters and a three-step prepare/check/post sequence. Would you build an Adapter, a Facade, or both?](../topics/23-design-patterns-practice.md#pat-03-a-legacy-posting-api-has-awkward-parameters-and-a-three-step-preparecheckpost-sequence-would-you-build-an-adapter-a-facade-or-both) | Applied |
-| [PAT-04 - You want timing, diagnostic logging and retries around an outbound service. Would stacked Decorators be safe?](../topics/23-design-patterns-practice.md#pat-04-you-want-timing-diagnostic-logging-and-retries-around-an-outbound-service-would-stacked-decorators-be-safe) | Advanced |
-| [PAT-05 - Three handlers can route a request to an approver. The first matching rule should win. How would you implement and test Chain of Responsibility?](../topics/23-design-patterns-practice.md#pat-05-three-handlers-can-route-a-request-to-an-approver-the-first-matching-rule-should-win-how-would-you-implement-and-test-chain-of-responsibility) | Applied |
-| [PAT-06 - A local ABAP event updates an ALV, and the team proposes another handler to start an external workflow. What boundary has changed?](../topics/23-design-patterns-practice.md#pat-06-a-local-abap-event-updates-an-alv-and-the-team-proposes-another-handler-to-start-an-external-workflow-what-boundary-has-changed) | Applied |
-| [PAT-07 - A command object represents Submit and can be queued or retried. Does using Command make execution idempotent or undoable?](../topics/23-design-patterns-practice.md#pat-07-a-command-object-represents-submit-and-can-be-queued-or-retried-does-using-command-make-execution-idempotent-or-undoable) | Advanced |
-| [PAT-08 - A repository interface improves testability, but its RAP implementation reads managed persistence directly. What can go wrong?](../topics/23-design-patterns-practice.md#pat-08-a-repository-interface-improves-testability-but-its-rap-implementation-reads-managed-persistence-directly-what-can-go-wrong) | Applied |
-| [PAT-09 - A singleton caches the current approver and makes tests pass alone but fail as a suite. How do you redesign its lifetime?](../topics/23-design-patterns-practice.md#pat-09-a-singleton-caches-the-current-approver-and-makes-tests-pass-alone-but-fail-as-a-suite-how-do-you-redesign-its-lifetime) | Applied |
-| [PAT-10 - A service obtains every dependency from a global factory inside its methods. How would you introduce dependency injection without building a framework?](../topics/23-design-patterns-practice.md#pat-10-a-service-obtains-every-dependency-from-a-global-factory-inside-its-methods-how-would-you-introduce-dependency-injection-without-building-a-framework) | Applied |
-| [PAT-11 - A small report has one stable calculation. A reviewer requests Strategy, Abstract Factory and Repository 'for clean architecture'. How do you respond?](../topics/23-design-patterns-practice.md#pat-11-a-small-report-has-one-stable-calculation-a-reviewer-requests-strategy-abstract-factory-and-repository-for-clean-architecture-how-do-you-respond) | Applied |
-| [PAT-12 - A factory selects country approval Strategies from configuration. How do you keep that combination safe, explainable and testable?](../topics/23-design-patterns-practice.md#pat-12-a-factory-selects-country-approval-strategies-from-configuration-how-do-you-keep-that-combination-safe-explainable-and-testable) | Applied |
+| [FORM-07 - In SAP S/4HANA Cloud Public Edition, where do you change a shared logo and where do you add an item column?](../topics/29-adobe-forms.md#form-07-in-sap-s4hana-cloud-public-edition-where-do-you-change-a-shared-logo-and-where-do-you-add-an-item-column) | Applied |
+| [FORM-08 - A field is visible in a production order app but missing from its print form in Public Edition. How do you add it?](../topics/29-adobe-forms.md#form-08-a-field-is-visible-in-a-production-order-app-but-missing-from-its-print-form-in-public-edition-how-do-you-add-it) | Applied |
+| [FORM-09 - A German customer gets the English order form in Public Edition. How do you distinguish a selection error from a missing translation?](../topics/29-adobe-forms.md#form-09-a-german-customer-gets-the-english-order-form-in-public-edition-how-do-you-distinguish-a-selection-error-from-a-missing-translation) | Advanced |
+| [FORM-10 - An order confirmation PDF looks correct in preview, but the customer has no email. How do you investigate in Public Edition?](../topics/29-adobe-forms.md#form-10-an-order-confirmation-pdf-looks-correct-in-preview-but-the-customer-has-no-email-how-do-you-investigate-in-public-edition) | Advanced |
 
-## SQL & HANA performance
+## SAP interfaces & BTP
 
-20 questions. Joins, indexes, buffering, AMDP and tracing
-
-### Selection, joins & result semantics
-
-| Question | Level |
-| --- | --- |
-| [SQL-02 - What is the empty-table trap in FOR ALL ENTRIES?](../topics/03-sql-performance.md#sql-02-what-is-the-empty-table-trap-in-for-all-entries) | Applied |
-| [SQL-03 - When would you use a join instead of FOR ALL ENTRIES?](../topics/03-sql-performance.md#sql-03-when-would-you-use-a-join-instead-of-for-all-entries) | Applied |
-| [SQL-06 - How do GROUP BY, WHERE, and HAVING work together?](../topics/03-sql-performance.md#sql-06-how-do-group-by-where-and-having-work-together) | Core |
-| [SQL-08 - Does SELECT SINGLE return a predictable first row?](../topics/03-sql-performance.md#sql-08-does-select-single-return-a-predictable-first-row) | Core |
-| [SQL-16 - What do window functions do in ABAP SQL, and when are they useful?](../topics/03-sql-performance.md#sql-16-what-do-window-functions-do-in-abap-sql-and-when-are-they-useful) | Core |
-| [SQL-04 - How can a LEFT OUTER JOIN accidentally behave like an inner join?](../topics/03-sql-performance.md#sql-04-how-can-a-left-outer-join-accidentally-behave-like-an-inner-join) | Applied |
-| [SQL-05 - What is the difference between SQL NULL and an ABAP initial value?](../topics/03-sql-performance.md#sql-05-what-is-the-difference-between-sql-null-and-an-abap-initial-value) | Core |
-| [SQL-07 - What do cardinality and uniqueness mean for join correctness?](../topics/03-sql-performance.md#sql-07-what-do-cardinality-and-uniqueness-mean-for-join-correctness) | Applied |
-| [DEVCORE-03 - How do you page through changed records without skipping equal timestamps?](../topics/25-core-development.md#devcore-03-how-do-you-page-through-changed-records-without-skipping-equal-timestamps) | Applied |
-
-### Measurement, buffering & data design
-
-| Question | Level |
-| --- | --- |
-| [SQL-09 - What do you optimize first in a slow data selection?](../topics/03-sql-performance.md#sql-09-what-do-you-optimize-first-in-a-slow-data-selection) | Applied |
-| [SQL-13 - What are normalization and denormalization, and how do they affect ABAP design?](../topics/03-sql-performance.md#sql-13-what-are-normalization-and-denormalization-and-how-do-they-affect-abap-design) | Core |
-| [SQL-10 - Which tools help locate ABAP, database, and memory performance problems?](../topics/03-sql-performance.md#sql-10-which-tools-help-locate-abap-database-and-memory-performance-problems) | Applied |
-| [SQL-11 - Does SAP HANA remove the need for indexes and performance tuning?](../topics/03-sql-performance.md#sql-11-does-sap-hana-remove-the-need-for-indexes-and-performance-tuning) | Applied |
-| [SQL-12 - When is table buffering appropriate?](../topics/03-sql-performance.md#sql-12-when-is-table-buffering-appropriate) | Applied |
-| [SQL-17 - A large report still runs out of memory with PACKAGE SIZE. What do you check?](../topics/03-sql-performance.md#sql-17-a-large-report-still-runs-out-of-memory-with-package-size-what-do-you-check) | Applied |
-
-### CDS, AMDP & pushdown
-
-| Question | Level |
-| --- | --- |
-| [SQL-01 - How do ABAP SQL, Native SQL, CDS, and AMDP differ?](../topics/03-sql-performance.md#sql-01-how-do-abap-sql-native-sql-cds-and-amdp-differ) | Core |
-| [SQL-14 - When is AMDP justified, and what risks must you address?](../topics/03-sql-performance.md#sql-14-when-is-amdp-justified-and-what-risks-must-you-address) | Advanced |
-| [SQL-15 - AMDP procedure or CDS table function: what is the difference, and when would you use each?](../topics/03-sql-performance.md#sql-15-amdp-procedure-or-cds-table-function-what-is-the-difference-and-when-would-you-use-each) | Applied |
-| [SQLX-01 - A CDS table function joins client-dependent purchasing data in SQLScript, writes a helper table, and assumes the outer CDS DCL protects every internal read. Would you approve it?](../topics/24-delivery-and-hana-decisions.md#sqlx-01-a-cds-table-function-joins-client-dependent-purchasing-data-in-sqlscript-writes-a-helper-table-and-assumes-the-outer-cds-dcl-protects-every-internal-read-would-you-approve-it) | Advanced |
-| [SQLX-02 - A report transfers one million item rows to ABAP to calculate totals. A rewrite uses AMDP but doubles amounts after a text join. Which implementation would you recommend?](../topics/24-delivery-and-hana-decisions.md#sqlx-02-a-report-transfers-one-million-item-rows-to-abap-to-calculate-totals-a-rewrite-uses-amdp-but-doubles-amounts-after-a-text-join-which-implementation-would-you-recommend) | Advanced |
-
-## Protocols & integration
-
-61 questions. HTTP, OData, RFC, BTP, IDoc and AIF
+48 questions. HTTP, REST, RFC, BAPI, IDoc, AIF and Cloud Foundry
 
 ### HTTP, REST & formats
 
@@ -456,24 +531,6 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [HTTP-12 - How would you test an HTTP integration contract?](../topics/13-http-rest-formats.md#http-12-how-would-you-test-an-http-integration-contract) | Applied |
 | [HTTP-13 - How do you send a GET request with released ABAP HTTP APIs?](../topics/13-http-rest-formats.md#http-13-how-do-you-send-a-get-request-with-released-abap-http-apis) | Applied |
 | [HTTP-14 - How do you change remote data safely with PATCH or POST from ABAP?](../topics/13-http-rest-formats.md#http-14-how-do-you-change-remote-data-safely-with-patch-or-post-from-abap) | Advanced |
-
-### OData & SAP Gateway
-
-| Question | Level |
-| --- | --- |
-| [ODATA-01 - OData V2 vs V4: what really changes, and what are the benefits of each?](../topics/07-odata-fiori.md#odata-01-odata-v2-vs-v4-what-really-changes-and-what-are-the-benefits-of-each) | Core |
-| [ODATA-02 - What does $metadata describe?](../topics/07-odata-fiori.md#odata-02-what-does-metadata-describe) | Core |
-| [ODATA-03 - How do $filter, $select, $expand and paging work in OData?](../topics/07-odata-fiori.md#odata-03-how-do-filter-select-expand-and-paging-work-in-odata) | Core |
-| [ODATA-05 - What is the difference between actions and functions?](../topics/07-odata-fiori.md#odata-05-what-is-the-difference-between-actions-and-functions) | Core |
-| [ODATA-06 - How do ETags prevent lost updates?](../topics/07-odata-fiori.md#odata-06-how-do-etags-prevent-lost-updates) | Applied |
-| [ODATA-08 - What are MPC_EXT and DPC_EXT in classic Gateway?](../topics/07-odata-fiori.md#odata-08-what-are-mpc_ext-and-dpc_ext-in-classic-gateway) | Core |
-| [ODATA-09 - How do authentication, authorization and CSRF protection differ?](../topics/07-odata-fiori.md#odata-09-how-do-authentication-authorization-and-csrf-protection-differ) | Core |
-| [ODATA-13 - How do OData and RFC differ, and when would you choose each?](../topics/07-odata-fiori.md#odata-13-how-do-odata-and-rfc-differ-and-when-would-you-choose-each) | Core |
-| [ODATA-04 - How do paging and total count work in V2 and V4?](../topics/07-odata-fiori.md#odata-04-how-do-paging-and-total-count-work-in-v2-and-v4) | Applied |
-| [ODATA-07 - Is a batch request one database transaction?](../topics/07-odata-fiori.md#odata-07-is-a-batch-request-one-database-transaction) | Applied |
-| [ODATA-10 - How do you model dates, files and errors in OData?](../topics/07-odata-fiori.md#odata-10-how-do-you-model-dates-files-and-errors-in-odata) | Applied |
-| [ODATA-11 - How do you troubleshoot a slow or failing Fiori request?](../topics/07-odata-fiori.md#odata-11-how-do-you-troubleshoot-a-slow-or-failing-fiori-request) | Applied |
-| [ODATA-12 - How do you evolve an existing API safely?](../topics/07-odata-fiori.md#odata-12-how-do-you-evolve-an-existing-api-safely) | Advanced |
 
 ### RFC, BAPI & jobs
 
@@ -524,9 +581,67 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [BTP-08 - What makes event-driven integration reliable?](../topics/09-btp-integration.md#btp-08-what-makes-event-driven-integration-reliable) | Advanced |
 | [BTP-10 - How would you secure and operate a side-by-side extension?](../topics/09-btp-integration.md#btp-10-how-would-you-secure-and-operate-a-side-by-side-extension) | Advanced |
 
-## Testing, delivery & operations
+## SAP Integration Suite
 
-32 questions. ABAP Unit, test doubles, transports and diagnostics
+10 questions. Cloud Integration (CPI), iFlows, ProcessDirect, Groovy and monitoring
+
+### Integration flows and adapters
+
+| Question | Level |
+| --- | --- |
+| [CPI-01 - What does an iFlow do in SAP Integration Suite, and what stays in ABAP?](../topics/30-cloud-integration.md#cpi-01-what-does-an-iflow-do-in-sap-integration-suite-and-what-stays-in-abap) | Core |
+| [CPI-02 - ABAP calls an iFlow that calls a partner API. Which adapters face which system?](../topics/30-cloud-integration.md#cpi-02-abap-calls-an-iflow-that-calls-a-partner-api-which-adapters-face-which-system) | Core |
+| [CPI-03 - How do you adapt a REST request from ABAP to a SOAP service in an iFlow?](../topics/30-cloud-integration.md#cpi-03-how-do-you-adapt-a-rest-request-from-abap-to-a-soap-service-in-an-iflow) | Core |
+
+### Mapping, messages and Groovy
+
+| Question | Level |
+| --- | --- |
+| [CPI-04 - Why do items move between orders after Message Mapping?](../topics/30-cloud-integration.md#cpi-04-why-do-items-move-between-orders-after-message-mapping) | Applied |
+| [CPI-05 - When does an iFlow need a Groovy script instead of standard mapping steps?](../topics/30-cloud-integration.md#cpi-05-when-does-an-iflow-need-a-groovy-script-instead-of-standard-mapping-steps) | Applied |
+| [CPI-06 - In an iFlow, when do you use an exchange property rather than a message header?](../topics/30-cloud-integration.md#cpi-06-in-an-iflow-when-do-you-use-an-exchange-property-rather-than-a-message-header) | Applied |
+
+### ProcessDirect, JMS and delivery guarantees
+
+| Question | Level |
+| --- | --- |
+| [CPI-07 - How can two iFlows on the same tenant share a synchronous processing step?](../topics/30-cloud-integration.md#cpi-07-how-can-two-iflows-on-the-same-tenant-share-a-synchronous-processing-step) | Applied |
+| [CPI-08 - When should an ABAP caller wait for a reply, and when would you use a JMS queue?](../topics/30-cloud-integration.md#cpi-08-when-should-an-abap-caller-wait-for-a-reply-and-when-would-you-use-a-jms-queue) | Applied |
+| [CPI-09 - The receiving ABAP service posted an invoice, but the iFlow timed out. Can Idempotent Process Call prevent a second posting?](../topics/30-cloud-integration.md#cpi-09-the-receiving-abap-service-posted-an-invoice-but-the-iflow-timed-out-can-idempotent-process-call-prevent-a-second-posting) | Advanced |
+| [CPI-10 - The first iFlow shows Completed, but the delivery is missing in SAP. How do you trace it?](../topics/30-cloud-integration.md#cpi-10-the-first-iflow-shows-completed-but-the-delivery-is-missing-in-sap-how-do-you-trace-it) | Advanced |
+
+## Roles & authorizations
+
+10 questions. Catalogs, spaces, permissions and App Authorization Variants
+
+### Business roles and application access
+
+| Question | Level |
+| --- | --- |
+| [IAM-01 - How do you turn an SAP business role template into a production role in SAP S/4HANA Cloud Public Edition?](../topics/28-iam-security.md#iam-01-how-do-you-turn-an-sap-business-role-template-into-a-production-role-in-sap-s4hana-cloud-public-edition) | Core |
+| [IAM-02 - Two users share a launchpad space and page in SAP S/4HANA Cloud Public Edition. Why does only one see the approval tile?](../topics/28-iam-security.md#iam-02-two-users-share-a-launchpad-space-and-page-in-sap-s4hana-cloud-public-edition-why-does-only-one-see-the-approval-tile) | Core |
+| [IAM-03 - In SAP S/4HANA Cloud Public Edition, why can a user select a business partner in value help but fail to open the record?](../topics/28-iam-security.md#iam-03-in-sap-s4hana-cloud-public-edition-why-can-a-user-select-a-business-partner-in-value-help-but-fail-to-open-the-record) | Core |
+
+### Objects, fields and tracing
+
+| Question | Level |
+| --- | --- |
+| [IAM-04 - A user may display data for plant A and change data for plant B. Will AUTHORITY-CHECK allow changes in A?](../topics/28-iam-security.md#iam-04-a-user-may-display-data-for-plant-a-and-change-data-for-plant-b-will-authority-check-allow-changes-in-a) | Applied |
+| [IAM-05 - What does DUMMY mean for a field in AUTHORITY-CHECK?](../topics/28-iam-security.md#iam-05-what-does-dummy-mean-for-a-field-in-authority-check) | Applied |
+| [IAM-06 - In classic ABAP, when would you use STAUTHTRACE after SU53?](../topics/28-iam-security.md#iam-06-in-classic-abap-when-would-you-use-stauthtrace-after-su53) | Applied |
+
+### IAM apps and effective permissions
+
+| Question | Level |
+| --- | --- |
+| [IAM-07 - What does an IAM app add to a custom business service in SAP BTP ABAP environment?](../topics/28-iam-security.md#iam-07-what-does-an-iam-app-add-to-a-custom-business-service-in-sap-btp-abap-environment) | Applied |
+| [IAM-08 - How do App Authorization Variants give two roles different rights to one app in SAP S/4HANA Cloud Public Edition?](../topics/28-iam-security.md#iam-08-how-do-app-authorization-variants-give-two-roles-different-rights-to-one-app-in-sap-s4hana-cloud-public-edition) | Applied |
+| [IAM-09 - In SAP S/4HANA Cloud Public Edition, a user still sees sales organization B after a role was restricted to A. Why?](../topics/28-iam-security.md#iam-09-in-sap-s4hana-cloud-public-edition-a-user-still-sees-sales-organization-b-after-a-role-was-restricted-to-a-why) | Advanced |
+| [IAM-10 - An upgrade adds a successor IAM app to a catalog in SAP BTP ABAP environment. How do you decide when to enable it?](../topics/28-iam-security.md#iam-10-an-upgrade-adds-a-successor-iam-app-to-a-catalog-in-sap-btp-abap-environment-how-do-you-decide-when-to-enable-it) | Advanced |
+
+## ABAP Unit & ATC
+
+34 questions. Test doubles, custom checks, transports and diagnostics
 
 ### Test design & doubles
 
@@ -580,41 +695,89 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [OPS-16 - How would you prepare an extension for a platform upgrade?](../topics/19-cloud-production-senior.md#ops-16-how-would-you-prepare-an-extension-for-a-platform-upgrade) | Advanced |
 | [DELIV-01 - A pull request passes local linting and its ABAP sources are pushed with abapGit. The team calls the cloud feature deployed. What evidence and delivery steps are missing?](../topics/24-delivery-and-hana-decisions.md#deliv-01-a-pull-request-passes-local-linting-and-its-abap-sources-are-pushed-with-abapgit-the-team-calls-the-cloud-feature-deployed-what-evidence-and-delivery-steps-are-missing) | Applied |
 
-## Enhancements & workflow
-
-15 questions. BAdIs, user exits, forms and approvals
-
-### Scoping, interfaces & migration
+### ATC variants and custom checks
 
 | Question | Level |
 | --- | --- |
-| [RICEFW-01 - What does RICEFW mean, and how would you scope a deliverable?](../topics/10-ricefw-workflow.md#ricefw-01-what-does-ricefw-mean-and-how-would-you-scope-a-deliverable) | Core |
-| [RICEFW-02 - How do you choose between a standard API, IDoc, migration tooling, and BDC?](../topics/10-ricefw-workflow.md#ricefw-02-how-do-you-choose-between-a-standard-api-idoc-migration-tooling-and-bdc) | Applied |
-| [RICEFW-06 - How would you troubleshoot a failed IDoc in a classic system?](../topics/10-ricefw-workflow.md#ricefw-06-how-would-you-troubleshoot-a-failed-idoc-in-a-classic-system) | Applied |
-| [RICEFW-05 - How would you design a reliable interface?](../topics/10-ricefw-workflow.md#ricefw-05-how-would-you-design-a-reliable-interface) | Advanced |
-| [RICEFW-07 - What makes a data conversion safe and supportable?](../topics/10-ricefw-workflow.md#ricefw-07-what-makes-a-data-conversion-safe-and-supportable) | Advanced |
-| [RICEFW-15 - Which S/4HANA changes can affect existing ABAP developments?](../topics/10-ricefw-workflow.md#ricefw-15-which-s4hana-changes-can-affect-existing-abap-developments) | Applied |
+| [ATC-01 - Why can an ATC check variant change the findings for the same code?](../topics/33-abap-tooling.md#atc-01-why-can-an-atc-check-variant-change-the-findings-for-the-same-code) | Core |
+| [ATC-02 - How would you introduce a custom ATC check for a project rule?](../topics/33-abap-tooling.md#atc-02-how-would-you-introduce-a-custom-atc-check-for-a-project-rule) | Applied |
 
-### Enhancements & forms
+## SQL & HANA performance
 
-| Question | Level |
-| --- | --- |
-| [RICEFW-03 - How do BAdIs, customer exits, and user exits differ?](../topics/10-ricefw-workflow.md#ricefw-03-how-do-badis-customer-exits-and-user-exits-differ) | Core |
-| [RICEFW-04 - What is the difference between implicit and explicit enhancement options?](../topics/10-ricefw-workflow.md#ricefw-04-what-is-the-difference-between-implicit-and-explicit-enhancement-options) | Core |
-| [RICEFW-08 - How do you choose between SAPscript, Smart Forms, and Adobe output forms?](../topics/10-ricefw-workflow.md#ricefw-08-how-do-you-choose-between-sapscript-smart-forms-and-adobe-output-forms) | Applied |
+22 questions. ABAP SQL, AMDP, ST05, PlanViz and SQL Analyzer
 
-### Workflow & approval lifecycle
+### Selection, joins & result semantics
 
 | Question | Level |
 | --- | --- |
-| [RICEFW-09 - How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?](../topics/10-ricefw-workflow.md#ricefw-09-how-do-classic-workflow-flexible-workflow-and-sap-build-process-automation-differ) | Core |
-| [RICEFW-10 - What are a workflow container, task, work item, and agent?](../topics/10-ricefw-workflow.md#ricefw-10-what-are-a-workflow-container-task-work-item-and-agent) | Core |
-| [RICEFW-11 - How should a RAP submit action start an approval process reliably?](../topics/10-ricefw-workflow.md#ricefw-11-how-should-a-rap-submit-action-start-an-approval-process-reliably) | Advanced |
-| [RICEFW-12 - How do you handle duplicate events, stale approvals, and callback retries?](../topics/10-ricefw-workflow.md#ricefw-12-how-do-you-handle-duplicate-events-stale-approvals-and-callback-retries) | Advanced |
-| [RICEFW-13 - How would you diagnose a workflow that did not start or is stuck?](../topics/10-ricefw-workflow.md#ricefw-13-how-would-you-diagnose-a-workflow-that-did-not-start-or-is-stuck) | Applied |
-| [RICEFW-14 - How would you test a workflow or enhancement end to end?](../topics/10-ricefw-workflow.md#ricefw-14-how-would-you-test-a-workflow-or-enhancement-end-to-end) | Advanced |
+| [SQL-02 - What is the empty-table trap in FOR ALL ENTRIES?](../topics/03-sql-performance.md#sql-02-what-is-the-empty-table-trap-in-for-all-entries) | Applied |
+| [SQL-03 - When would you use a join instead of FOR ALL ENTRIES?](../topics/03-sql-performance.md#sql-03-when-would-you-use-a-join-instead-of-for-all-entries) | Applied |
+| [SQL-06 - How do GROUP BY, WHERE, and HAVING work together?](../topics/03-sql-performance.md#sql-06-how-do-group-by-where-and-having-work-together) | Core |
+| [SQL-08 - Does SELECT SINGLE return a predictable first row?](../topics/03-sql-performance.md#sql-08-does-select-single-return-a-predictable-first-row) | Core |
+| [SQL-16 - What do window functions do in ABAP SQL, and when are they useful?](../topics/03-sql-performance.md#sql-16-what-do-window-functions-do-in-abap-sql-and-when-are-they-useful) | Core |
+| [SQL-04 - How can a LEFT OUTER JOIN accidentally behave like an inner join?](../topics/03-sql-performance.md#sql-04-how-can-a-left-outer-join-accidentally-behave-like-an-inner-join) | Applied |
+| [SQL-05 - What is the difference between SQL NULL and an ABAP initial value?](../topics/03-sql-performance.md#sql-05-what-is-the-difference-between-sql-null-and-an-abap-initial-value) | Core |
+| [SQL-07 - What do cardinality and uniqueness mean for join correctness?](../topics/03-sql-performance.md#sql-07-what-do-cardinality-and-uniqueness-mean-for-join-correctness) | Applied |
+| [DEVCORE-03 - How do you page through changed records without skipping equal timestamps?](../topics/25-core-development.md#devcore-03-how-do-you-page-through-changed-records-without-skipping-equal-timestamps) | Applied |
 
-## SAP architect interviews
+### Measurement, buffering & data design
+
+| Question | Level |
+| --- | --- |
+| [SQL-09 - What do you optimize first in a slow data selection?](../topics/03-sql-performance.md#sql-09-what-do-you-optimize-first-in-a-slow-data-selection) | Applied |
+| [SQL-13 - What are normalization and denormalization, and how do they affect ABAP design?](../topics/03-sql-performance.md#sql-13-what-are-normalization-and-denormalization-and-how-do-they-affect-abap-design) | Core |
+| [SQL-10 - Which tools help locate ABAP, database, and memory performance problems?](../topics/03-sql-performance.md#sql-10-which-tools-help-locate-abap-database-and-memory-performance-problems) | Applied |
+| [SQL-11 - Does SAP HANA remove the need for indexes and performance tuning?](../topics/03-sql-performance.md#sql-11-does-sap-hana-remove-the-need-for-indexes-and-performance-tuning) | Applied |
+| [SQL-12 - When is table buffering appropriate?](../topics/03-sql-performance.md#sql-12-when-is-table-buffering-appropriate) | Applied |
+| [SQL-17 - A large report still runs out of memory with PACKAGE SIZE. What do you check?](../topics/03-sql-performance.md#sql-17-a-large-report-still-runs-out-of-memory-with-package-size-what-do-you-check) | Applied |
+
+### CDS, AMDP & pushdown
+
+| Question | Level |
+| --- | --- |
+| [SQL-01 - How do ABAP SQL, Native SQL, CDS, and AMDP differ?](../topics/03-sql-performance.md#sql-01-how-do-abap-sql-native-sql-cds-and-amdp-differ) | Core |
+| [SQL-14 - When is AMDP justified, and what risks must you address?](../topics/03-sql-performance.md#sql-14-when-is-amdp-justified-and-what-risks-must-you-address) | Advanced |
+| [SQL-15 - AMDP procedure or CDS table function: what is the difference, and when would you use each?](../topics/03-sql-performance.md#sql-15-amdp-procedure-or-cds-table-function-what-is-the-difference-and-when-would-you-use-each) | Applied |
+| [SQLX-01 - A CDS table function joins client-dependent purchasing data in SQLScript, writes a helper table, and assumes the outer CDS DCL protects every internal read. Would you approve it?](../topics/24-delivery-and-hana-decisions.md#sqlx-01-a-cds-table-function-joins-client-dependent-purchasing-data-in-sqlscript-writes-a-helper-table-and-assumes-the-outer-cds-dcl-protects-every-internal-read-would-you-approve-it) | Advanced |
+| [SQLX-02 - A report transfers one million item rows to ABAP to calculate totals. A rewrite uses AMDP but doubles amounts after a text join. Which implementation would you recommend?](../topics/24-delivery-and-hana-decisions.md#sqlx-02-a-report-transfers-one-million-item-rows-to-abap-to-calculate-totals-a-rewrite-uses-amdp-but-doubles-amounts-after-a-text-join-which-implementation-would-you-recommend) | Advanced |
+
+### PlanViz and SQL Analyzer
+
+| Question | Level |
+| --- | --- |
+| [HANA-01 - How does a prepared SAP HANA plan differ from an executed plan in PlanViz?](../topics/33-abap-tooling.md#hana-01-how-does-a-prepared-sap-hana-plan-differ-from-an-executed-plan-in-planviz) | Core |
+| [HANA-02 - How do you use SQL Analyzer after an ABAP trace finds an expensive statement?](../topics/33-abap-tooling.md#hana-02-how-do-you-use-sql-analyzer-after-an-abap-trace-finds-an-expensive-statement) | Applied |
+
+## AI tools for ABAP
+
+10 questions. Reusable skills, prompts, MCP and verification in SAP
+
+### Prompts, skills and context
+
+| Question | Level |
+| --- | --- |
+| [AI-01 - What should a prompt for an ABAP change tell the assistant?](../topics/31-ai-assisted-development.md#ai-01-what-should-a-prompt-for-an-abap-change-tell-the-assistant) | Core |
+| [AI-02 - When would you turn a recurring ABAP review into an agent skill?](../topics/31-ai-assisted-development.md#ai-02-when-would-you-turn-a-recurring-abap-review-into-an-agent-skill) | Core |
+| [AI-03 - Which files would you give an assistant to investigate an incorrect RAP message?](../topics/31-ai-assisted-development.md#ai-03-which-files-would-you-give-an-assistant-to-investigate-an-incorrect-rap-message) | Core |
+
+### MCP tools and data access
+
+| Question | Level |
+| --- | --- |
+| [AI-04 - What does MCP add to an ABAP coding assistant?](../topics/31-ai-assisted-development.md#ai-04-what-does-mcp-add-to-an-abap-coding-assistant) | Applied |
+| [AI-05 - How does an MCP tool differ from a resource or a prompt?](../topics/31-ai-assisted-development.md#ai-05-how-does-an-mcp-tool-differ-from-a-resource-or-a-prompt) | Applied |
+| [AI-06 - How do you let an agent review an ABAP incident without exposing production data?](../topics/31-ai-assisted-development.md#ai-06-how-do-you-let-an-agent-review-an-abap-incident-without-exposing-production-data) | Applied |
+
+### Implementation, testing and review
+
+| Question | Level |
+| --- | --- |
+| [AI-07 - An assistant recommends a standard SAP class for ABAP Cloud. How do you validate it?](../topics/31-ai-assisted-development.md#ai-07-an-assistant-recommends-a-standard-sap-class-for-abap-cloud-how-do-you-validate-it) | Applied |
+| [AI-08 - How do you check an ABAP Unit test written by an assistant?](../topics/31-ai-assisted-development.md#ai-08-how-do-you-check-an-abap-unit-test-written-by-an-assistant) | Applied |
+| [AI-09 - How would you divide a RAP change between an implementation agent and a reviewer?](../topics/31-ai-assisted-development.md#ai-09-how-would-you-divide-a-rap-change-between-an-implementation-agent-and-a-reviewer) | Advanced |
+| [AI-10 - How would you evaluate an ABAP agent skill before sharing it with the team?](../topics/31-ai-assisted-development.md#ai-10-how-would-you-evaluate-an-abap-agent-skill-before-sharing-it-with-the-team) | Advanced |
+
+## SAP solution architecture
 
 12 questions. Design decisions, integration, S/4HANA migration and recovery
 
@@ -649,3 +812,32 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [ARCH-10 - How would you choose between system conversion, a new S/4HANA implementation and selective data transition?](../topics/27-sap-architecture.md#arch-10-how-would-you-choose-between-system-conversion-a-new-s4hana-implementation-and-selective-data-transition) | Advanced |
 | [ARCH-11 - A dress rehearsal takes three hours, but go-live allows two. What must change before cutover?](../topics/27-sap-architecture.md#arch-11-a-dress-rehearsal-takes-three-hours-but-go-live-allows-two-what-must-change-before-cutover) | Advanced |
 | [ARCH-12 - A portal has a 60-minute RTO and a 5-minute RPO. What would prove that the SAP process can recover?](../topics/27-sap-architecture.md#arch-12-a-portal-has-a-60-minute-rto-and-a-5-minute-rpo-what-would-prove-that-the-sap-process-can-recover) | Advanced |
+
+## Technical leadership
+
+10 questions. Design documents, planning, reviews and cross-team releases
+
+### SDD, acceptance and estimates
+
+| Question | Level |
+| --- | --- |
+| [LEAD-01 - What belongs in a solution design document (SDD) for an ABAP extension?](../topics/32-technical-delivery.md#lead-01-what-belongs-in-a-solution-design-document-sdd-for-an-abap-extension) | Core |
+| [LEAD-02 - How do you turn “support mass approval” into acceptance criteria?](../topics/32-technical-delivery.md#lead-02-how-do-you-turn-support-mass-approval-into-acceptance-criteria) | Core |
+| [LEAD-03 - What would you include in an estimate for a new SAP interface?](../topics/32-technical-delivery.md#lead-03-what-would-you-include-in-an-estimate-for-a-new-sap-interface) | Core |
+
+### Code review and mentoring
+
+| Question | Level |
+| --- | --- |
+| [LEAD-04 - How do you split an ABAP refactoring so a reviewer can verify each step?](../topics/32-technical-delivery.md#lead-04-how-do-you-split-an-abap-refactoring-so-a-reviewer-can-verify-each-step) | Applied |
+| [LEAD-05 - During code review, what would make you block a bulk order update?](../topics/32-technical-delivery.md#lead-05-during-code-review-what-would-make-you-block-a-bulk-order-update) | Applied |
+| [LEAD-06 - How can a review comment teach a developer to fix a performance issue?](../topics/32-technical-delivery.md#lead-06-how-can-a-review-comment-teach-a-developer-to-fix-a-performance-issue) | Applied |
+
+### Decisions, dependencies and handover
+
+| Question | Level |
+| --- | --- |
+| [LEAD-07 - When would you write an architecture decision record (ADR) alongside the SDD?](../topics/32-technical-delivery.md#lead-07-when-would-you-write-an-architecture-decision-record-adr-alongside-the-sdd) | Applied |
+| [LEAD-08 - A new mandatory validation appears mid-sprint. How do you handle the scope change?](../topics/32-technical-delivery.md#lead-08-a-new-mandatory-validation-appears-mid-sprint-how-do-you-handle-the-scope-change) | Applied |
+| [LEAD-09 - How would you coordinate a contract change across ABAP, UI and integration teams?](../topics/32-technical-delivery.md#lead-09-how-would-you-coordinate-a-contract-change-across-abap-ui-and-integration-teams) | Advanced |
+| [LEAD-10 - The release test is green, but finance reports a tax mismatch. Who decides whether to proceed?](../topics/32-technical-delivery.md#lead-10-the-release-test-is-green-but-finance-reports-a-tax-mismatch-who-decides-whether-to-proceed) | Advanced |

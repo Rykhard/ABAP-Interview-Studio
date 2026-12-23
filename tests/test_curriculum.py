@@ -34,6 +34,37 @@ class CurriculumTests(unittest.TestCase):
         # Learning difficulty must not simply inherit the old Senior label.
         self.assertEqual(questions['CLOUD-02']['level'], 'Core')
 
+    def test_skills_have_unique_localized_titles_and_group_each_topic_once(self):
+        skills = self.curriculum['skills']
+        self.assertEqual(len(skills), 9)
+        for key in ('id', 'title', 'titleRu'):
+            self.assertEqual(len({s[key] for s in skills}), len(skills), key)
+        topics = [topic for skill in skills for topic in skill['topics']]
+        self.assertCountEqual(topics, self.topics.keys())
+        for skill in skills:
+            self.assertTrue(skill['topics'])
+            self.assertTrue(skill['summary'].strip())
+            self.assertTrue(skill['summaryRu'].strip())
+
+    def test_search_keywords_describe_known_questions(self):
+        labels = {}
+        for ident, meta in self.curriculum['questions'].items():
+            for keyword in meta.get('keywords', []):
+                self.assertIn(ident, self.canonical)
+                self.assertTrue(keyword.strip())
+                self.assertNotIn(keyword.casefold(), labels)
+                labels[keyword.casefold()] = ident
+        self.assertEqual(labels['e2e'], 'INTF-12')
+
+    def test_every_topic_supports_optional_quiz_practice(self):
+        for lang in ('en', 'ru'):
+            quizzes = [item for path in (ROOT / 'content' / lang / 'quiz').glob('*.json')
+                       for item in json.loads(path.read_text(encoding='utf-8-sig'))]
+            linked = {item['questionId'] for item in quizzes}
+            for topic in self.topics.values():
+                members = {ident for group in topic['sections'] for ident in group['questionIds']}
+                self.assertTrue(linked & members, (lang, topic['id']))
+
     def test_one_bounded_route_per_topic(self):
         paths = self.curriculum['paths']
         self.assertEqual(len(paths), len(self.topics))

@@ -39,31 +39,57 @@ def topic_catalog(modules):
             section('fiori-launchpad', 'Launchpad and navigation', 'FIORI-04 FIORI-05'),
             section('fiori-behavior', 'Value help and side effects', 'FIORI-06 FIORI-07'),
             section('fiori-ui5', 'SAPUI5 models, binding and saving', 'FIORI-08 FIORI-09 FIORI-10')]),
-        topic('abap', 'ABAP, OO & patterns', 'abap', 'Internal tables, classes, exceptions and design patterns', [
+        topic('abap', 'ABAP, OO & patterns', 'abap', 'DDIC, internal tables, ABAP OO, design patterns and BOPF', [
             section('abap-language', 'Language & values', 'ABAP-04 ABAP-05 ABAP-06 ABAP-07 ABAP-08 ABAP-09 ABAP-10 ABAP-12 ABAP-13 ABAP-14 BASE-01 BASE-02 BASE-04 BASE-05 BASE-06 BASE-07 BASE-12 BASE-13 BASE-14 DEVCORE-02'),
             section('abap-tables', 'Tables & expressions', 'ABAP-01 ABAP-02 ABAP-03 ABAP-11 BASE-03 BASE-08 BASE-09 BASE-10 BASE-11 BASE-15 BASE-16'),
             section('abap-oo', 'OO contracts', 'OO-01 OO-02 OO-03 OO-04 OO-05 OO-06 OO-07 OO-08 OO-13 OO-14 OO-17 '+numbered('OODEEP',12)),
-            section('abap-patterns', 'Patterns', 'OO-09 OO-10 OO-11 OO-12 OO-15 OO-16 '+numbered('PAT',12))]),
-        topic('sql', 'SQL & HANA performance', 'performance', 'Joins, indexes, buffering, AMDP and tracing', [
+            section('abap-patterns', 'Patterns', 'OO-09 OO-10 OO-11 OO-12 OO-15 OO-16 '+numbered('PAT',12)),
+            section('abap-bopf', 'BOPF business objects', 'BOPF-01 BOPF-02')]),
+        topic('sql', 'SQL & HANA performance', 'performance', 'ABAP SQL, AMDP, ST05, PlanViz and SQL Analyzer', [
             section('sql-queries', 'Selection, joins & result semantics', 'SQL-02 SQL-03 SQL-04 SQL-05 SQL-06 SQL-07 SQL-08 SQL-16 DEVCORE-03'),
             section('sql-performance', 'Measurement, buffering & data design', 'SQL-09 SQL-10 SQL-11 SQL-12 SQL-13 SQL-17'),
-            section('sql-pushdown', 'CDS, AMDP & pushdown', 'SQL-01 SQL-14 SQL-15 SQLX-01 SQLX-02')]),
-        topic('integration', 'Protocols & integration', 'integration', 'HTTP, OData, RFC, BTP, IDoc and AIF', [
+            section('sql-pushdown', 'CDS, AMDP & pushdown', 'SQL-01 SQL-14 SQL-15 SQLX-01 SQLX-02'),
+            section('sql-plans', 'PlanViz and SQL Analyzer', 'HANA-01 HANA-02')]),
+        topic('integration', 'SAP interfaces & BTP', 'integration', 'HTTP, REST, RFC, BAPI, IDoc, AIF and Cloud Foundry', [
             section('integration-http', 'HTTP, REST & formats', numbered('HTTP',14)),
-            section('integration-odata', 'OData & SAP Gateway', numbered('ODATA',13)),
             section('integration-rfc', 'RFC, BAPI & jobs', numbered('RFC',12)),
             section('integration-idoc', 'IDoc & AIF', numbered('INTF',12)),
             section('integration-btp', 'BTP services & connectivity', numbered('BTP',10))]),
-        topic('quality', 'Testing, delivery & operations', 'quality', 'ABAP Unit, test doubles, transports and diagnostics', [
+        topic('quality', 'ABAP Unit & ATC', 'quality', 'Test doubles, custom checks, transports and diagnostics', [
             section('quality-tests', 'Test design & doubles', 'TEST-01 TEST-02 TEST-03 TEST-04 TEST-10 OPS-01 OPS-02 OPS-03 OPS-04 OPS-15 OPS-18 DEVCORE-04'),
             section('quality-boundaries', 'Security & concurrency tests', 'TEST-06 TEST-07 OPS-05 DEVCORE-01'),
             section('quality-operations', 'Diagnosis, performance & recovery', 'TEST-09 OPS-06 OPS-07 OPS-08 OPS-11 OPS-12 OPS-13 OPS-17 DEVCORE-05'),
-            section('quality-delivery', 'Delivery, compatibility & release evidence', 'TEST-05 TEST-08 OPS-09 OPS-10 OPS-14 OPS-16 DELIV-01')]),
+            section('quality-delivery', 'Delivery, compatibility & release evidence', 'TEST-05 TEST-08 OPS-09 OPS-10 OPS-14 OPS-16 DELIV-01'),
+            section('quality-atc', 'ATC variants and custom checks', 'ATC-01 ATC-02')]),
         topic('extensions', 'Enhancements & workflow', 'extension', 'BAdIs, user exits, forms and approvals', [
             section('extensions-scope', 'Scoping, interfaces & migration', 'RICEFW-01 RICEFW-02 RICEFW-05 RICEFW-06 RICEFW-07 RICEFW-15'),
             section('extensions-hooks', 'Enhancements & forms', 'RICEFW-03 RICEFW-04 RICEFW-08'),
             section('extensions-workflow', 'Workflow & approval lifecycle', 'RICEFW-09 RICEFW-10 RICEFW-11 RICEFW-12 RICEFW-13 RICEFW-14')]),
-        topic('architect', 'SAP architect interviews', 'architect', 'Design decisions, integration, S/4HANA migration and recovery', [
+        topic('odata', 'OData & SAP Gateway', 'odata', 'V2 and V4, request options, changesets and service contracts', [
+            section('integration-odata', 'V2, V4 and protocol selection', 'ODATA-01 ODATA-13 ODATA-02 ODATA-03 ODATA-04'),
+            section('odata-operations', 'Actions, version checks and batches', 'ODATA-05 ODATA-06 ODATA-07 ODATA-09'),
+            section('odata-service', 'Gateway, errors and API evolution', 'ODATA-08 ODATA-10 ODATA-11 ODATA-12')]),
+        topic('forms', 'Adobe Forms', 'forms', 'Data binding, ADS, print templates and output control', [
+            section('forms-model', 'Interface, context and binding', 'FORM-01 FORM-02 FORM-03'),
+            section('forms-runtime', 'Classic ABAP, ADS and PDF', 'FORM-04 FORM-05 FORM-06'),
+            section('forms-output', 'Templates and output in S/4HANA', 'FORM-07 FORM-08 FORM-09 FORM-10')]),
+        topic('cpi', 'SAP Integration Suite', 'cpi', 'Cloud Integration (CPI), iFlows, ProcessDirect, Groovy and monitoring', [
+            section('cpi-iflow', 'Integration flows and adapters', 'CPI-01 CPI-02 CPI-03'),
+            section('cpi-mapping', 'Mapping, messages and Groovy', 'CPI-04 CPI-05 CPI-06'),
+            section('cpi-delivery', 'ProcessDirect, JMS and delivery guarantees', 'CPI-07 CPI-08 CPI-09 CPI-10')]),
+        topic('iam', 'Roles & authorizations', 'iam', 'Catalogs, spaces, permissions and App Authorization Variants', [
+            section('iam-roles', 'Business roles and application access', 'IAM-01 IAM-02 IAM-03'),
+            section('iam-objects', 'Objects, fields and tracing', 'IAM-04 IAM-05 IAM-06'),
+            section('iam-apps', 'IAM apps and effective permissions', 'IAM-07 IAM-08 IAM-09 IAM-10')]),
+        topic('ai', 'AI tools for ABAP', 'ai', 'Reusable skills, prompts, MCP and verification in SAP', [
+            section('ai-context', 'Prompts, skills and context', 'AI-01 AI-02 AI-03'),
+            section('ai-mcp', 'MCP tools and data access', 'AI-04 AI-05 AI-06'),
+            section('ai-review', 'Implementation, testing and review', 'AI-07 AI-08 AI-09 AI-10')]),
+        topic('delivery', 'Technical leadership', 'delivery', 'Design documents, planning, reviews and cross-team releases', [
+            section('delivery-design', 'SDD, acceptance and estimates', 'LEAD-01 LEAD-02 LEAD-03'),
+            section('delivery-review', 'Code review and mentoring', 'LEAD-04 LEAD-05 LEAD-06'),
+            section('delivery-decisions', 'Decisions, dependencies and handover', 'LEAD-07 LEAD-08 LEAD-09 LEAD-10')]),
+        topic('architect', 'SAP solution architecture', 'architect', 'Design decisions, integration, S/4HANA migration and recovery', [
             section('architect-decisions', 'Design decisions and trade-offs', 'ARCH-01 ARCH-02 ARCH-03'),
             section('architect-data', 'Data ownership and integration', 'ARCH-04 ARCH-05 ARCH-06'),
             section('architect-reliability', 'Identity, resilience and monitoring', 'ARCH-07 ARCH-08 ARCH-09'),

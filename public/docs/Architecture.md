@@ -7,13 +7,13 @@ The [library](../START_HERE.html), [coding workspace](../coding.html) and [inter
 | Area | Source | Responsibility |
 | --- | --- | --- |
 | Reading | `content/en/`, `content/ru/` | Paired question modules, quizzes, lessons and code walkthroughs |
-| Curriculum | `content/curriculum.json`, `scripts/study_topics.py` | Topic membership, levels, prerequisites and optional paths |
+| Curriculum | `content/curriculum.json`, `scripts/study_topics.py` | Skill groups, bilingual search keywords, topic membership, levels and reading paths |
 | Library | `src/library/` | Reading modes, navigation, diagrams, practice and saved collections |
 | Styles | `src/library/styles/` | Theme, responsive layout, code, diagrams and reduced motion |
 | Shared code | `src/shared/` | Term normalization and bilingual search, common tool markup and interaction |
 | Live coding | `content/coding/`, `src/coding/` | Exercise data, editor and bounded ABAP interpreter |
 | Interviewer | `content/interview/`, `src/interview/` | Local ranking, editable plans and rapid rounds |
-| Diagrams | `scripts/illustrations/`, `public/visuals/`, `scripts/diagram_assets.py` | Original examples, accessible descriptions, SVG validation and language variants |
+| Diagrams | `scripts/illustrations/`, `public/visuals/`, `scripts/diagram_assets.py` | Accessible descriptions, SVG validation, shared markup and language variants |
 | Optional service | `functions/api/`, `server/` | Match an anonymous role description to existing question IDs |
 | Offline edition | `public/` | All portable pages, guides, illustrations, downloads and public documentation |
 | Tests | `tests/` | Browser and unit checks, local preview and synthetic evaluation fixtures |

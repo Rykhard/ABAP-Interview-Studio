@@ -1,10 +1,10 @@
 # Choose a learning route
 
-The library has 369 questions in 11 topics, 28 guided lessons and 132 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
+The library has 425 questions in 17 topics across nine skill groups, 28 guided lessons and 148 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
 
 ## Find a question
 
-- Pick a topic to scan short answers. Select a question for an example, a common mistake and sources. Use **Code** where available to inspect the implementation.
+- Choose a skill group and pick a topic to scan short answers. Sort by title or question count to scan the entire list. Select a question for an example, a common mistake and sources. Use **Code** where available to inspect the implementation.
 
 - Use **Ctrl+K** or **Cmd+K** across the whole library. Try `OData vs RFC`, `RAP 5`, `@UI.lineItem` or `SELECT SINGLE`. Search understands English and Russian. A spelling suggestion appears when a close word is used.
 
@@ -21,6 +21,11 @@ The library has 369 questions in 11 topics, 28 guided lessons and 132 optional m
 | Discuss a Fiori screen | [SAP Fiori and SAPUI5](https://abap-interview-studio.pages.dev/#topic=fiori) | Which behavior comes from annotations, which from the binding, and which belongs on the server? |
 | Select an interface | [OData and RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13) | What does the consumer need, where does the transaction end, and how will it handle a partial failure? |
 | Prepare for an architect interview | [Architecture](https://abap-interview-studio.pages.dev/#topic=architect) | Which business constraints drive the design, what can fail, and what evidence will demonstrate recovery? |
+| Review access and identity | [IAM](https://abap-interview-studio.pages.dev/#topic=iam) | Is a missing tile a launchpad issue, a catalog issue or a restriction on data? |
+| Diagnose an output issue | [Adobe Forms](https://abap-interview-studio.pages.dev/#topic=forms) | Where could an item disappear between the form interface and the PDF? |
+| Trace a cross-system invoice | [Integration Suite](https://abap-interview-studio.pages.dev/#topic=cpi) | Can a retry post the invoice twice? |
+| Review generated code | [AI tools for ABAP](https://abap-interview-studio.pages.dev/#topic=ai) | Is the API released and does the test prove the intended outcome? |
+| Lead a change | [Technical leadership](https://abap-interview-studio.pages.dev/#topic=delivery) | Which acceptance criteria, dependencies and decisions belong in the plan? |
 
 Each topic offers a short reading path of six to eight questions. Use the suggested next question or follow a prerequisite. A visited marker records where you have been.
 

@@ -4,10 +4,10 @@ import re
 from pathlib import Path
 
 from build_readme import write_readme
-from build_sources import question_path, write_sources
+from build_sources import heading_anchor, question_path, write_sources
 from build_tools import build_tools
 from code_examples import load_examples, write_example_guide
-from diagram_assets import build_diagram_assets, diagram_theme_css
+from diagram_assets import build_diagram_assets, diagram_theme_css, pack_diagrams
 from guided_lessons import load_lessons, write_lesson_guide
 from job_catalog import write_catalog
 from localization import localized_payloads, read_json, translate_app
@@ -95,7 +95,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
         '__RU_DATA__': payload(russian),
         '__UI_RU_DATA__': payload(translations),
         '__VISUALS__': payload(visual_metadata),
-        '__DIAGRAM_DATA__': payload(diagrams),
+        '__DIAGRAM_DATA__': payload(pack_diagrams(diagrams)),
         '__CODE_DATA__': payload(examples),
         '__LESSON_DATA__': payload(lessons),
         '__QUIZ__': payload(quiz_items),
@@ -119,11 +119,20 @@ def write_topic_map(root, modules, topics, learning):
     questions = {q['id']: (m, q) for m in modules for q in m['questions']}
     lines = [
         '# Study topic map', '',
-        'Learning levels describe the task: Core (basics), Applied (application), Advanced (complex scenarios). '
-        'They are independent of the original interview rubric. The app offers optional topic paths; '
-        'source documents keep their stable names for printable exports.', '',
+        'Choose a skill, then a topic or question. The learning levels describe the task. '
+        'Core covers the basics, Applied asks you to use them and Advanced covers complex scenarios. '
+        'The interview rubric is separate.', '',
+        '| Skill | Jump to a topic |', '| --- | --- |',
     ]
-    for topic in topics:
+    by_id = {topic['id']: topic for topic in topics}
+    ordered = []
+    for skill in learning['skills']:
+        members = [by_id[key] for key in skill['topics']]
+        ordered.extend(members)
+        links = [f"[{t['title']}](#{heading_anchor(t['title'])})" for t in members]
+        lines.append(f"| {skill['title']} | {' · '.join(links)} |")
+    lines.append('')
+    for topic in ordered:
         count = sum(len(section['questionIds']) for section in topic['sections'])
         lines.extend([f"## {topic['title']}", '', f"{count} questions. {topic['description']}", ''])
         for section in topic['sections']:

@@ -1,0 +1,219 @@
+{
+  "id": "32-technical-delivery",
+  "title": "Technical leadership and delivery",
+  "intro": "Turn an SAP requirement into a testable design. Estimate work, review implementation and coordinate a release across teams.",
+  "sources": [
+    {
+      "title": "SAP Activate Explore phase",
+      "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/explore-phase-overview_f9f503a3-54e9-4868-855c-5b88f879c6ad"
+    },
+    {
+      "title": "SAP Cloud ALM requirements",
+      "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/defining-requirements"
+    },
+    {
+      "title": "SAP Activate product backlog",
+      "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/creating-product-backlog_ead1a723-825d-488a-a985-162989266a2f"
+    },
+    {
+      "title": "Small, focused code changes",
+      "url": "https://google.github.io/eng-practices/review/developer/small-cls.html"
+    },
+    {
+      "title": "Google engineering review criteria",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for"
+    },
+    {
+      "title": "Writing actionable review comments",
+      "url": "https://google.github.io/eng-practices/review/reviewer/comments.html"
+    },
+    {
+      "title": "AWS architecture decision records",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html"
+    },
+    {
+      "title": "SAP Activate sprint cycle",
+      "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/designing-sprint-cycle_b3c9527e-8fe4-415d-944d-5c456ae0ff28"
+    },
+    {
+      "title": "Release planning across teams",
+      "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/illustrating-the-release-planning-in-a-scaled-environment_a5aca3ad-f8f6-4716-8863-5b45188dbe1a"
+    },
+    {
+      "title": "SAP Cloud ALM test execution",
+      "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/test-execution"
+    }
+  ],
+  "questions": [
+    {
+      "id": "LEAD-01",
+      "level": "Core",
+      "question": "What belongs in a solution design document (SDD) for an ABAP extension?",
+      "answer": "Describe the business rule, the gap in standard behavior and the chosen extension point. Show the data flow, permissions, failure handling and an acceptance example that a tester can repeat.",
+      "detail": "For order approval, specify who can submit, which status changes, what happens on a repeated request and how the buyer sees a rejection. Link the design to its requirement and test.",
+      "pitfall": "A list of classes and tables leaves the team guessing which result the business expects.",
+      "references": [
+        {
+          "title": "SAP Activate Explore phase",
+          "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/explore-phase-overview_f9f503a3-54e9-4868-855c-5b88f879c6ad",
+          "note": "Check how the Explore phase relates standard processes, gaps and design work."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-02",
+      "level": "Core",
+      "question": "How do you turn “support mass approval” into acceptance criteria?",
+      "answer": "Agree on the allowed role, input set, success rule and behavior for rejected items. Specify the saved status and message the user should see for each affected order.",
+      "detail": "If partial success is allowed, send two eligible orders and one already closed order. Verify two approvals, one unchanged status and a rejection tied to the closed order.",
+      "pitfall": "A green notification cannot tell you whether all, some or none of the records changed.",
+      "references": [
+        {
+          "title": "SAP Cloud ALM requirements",
+          "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/defining-requirements",
+          "note": "See where requirements and their acceptance criteria are recorded in SAP Cloud ALM."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-03",
+      "level": "Core",
+      "question": "What would you include in an estimate for a new SAP interface?",
+      "answer": "Break the work into contract and mapping, implementation, error recovery, access setup, tests and rollout. State assumptions about partner availability, sample messages and expected volume.",
+      "detail": "Estimate the ABAP mapping with a sample payload. If the partner test tenant is unavailable until next month, show that wait separately from implementation effort.",
+      "pitfall": "A five-day estimate for development cannot promise a date for end-to-end acceptance.",
+      "references": [
+        {
+          "title": "SAP Activate product backlog",
+          "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/creating-product-backlog_ead1a723-825d-488a-a985-162989266a2f",
+          "note": "Review how a team describes and sizes items in the product backlog."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-04",
+      "level": "Advanced",
+      "question": "How do you split an ABAP refactoring so a reviewer can verify each step?",
+      "answer": "First capture the current behavior with tests. Separate a mechanical move from the change in business rules. Keep each reviewed step small enough to activate and test with its dependencies.",
+      "detail": "Extract the tax calculation behind a method and keep the original rounding in that change. Introduce a new rounding rule in the next change with examples at a half-cent boundary.",
+      "pitfall": "Splitting by file can separate a public signature from the callers that must change with it.",
+      "references": [
+        {
+          "title": "Small, focused code changes",
+          "url": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+          "note": "Compare small, self-contained changes with changes split only by file size."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-05",
+      "level": "Advanced",
+      "question": "During code review, what would make you block a bulk order update?",
+      "answer": "Block a change if it can update an unauthorized order, lose input or hide a failure. Ask for a reproducer and a test for the affected keys. Separate required fixes from optional readability suggestions.",
+      "detail": "An early return after the first failed order may skip valid records. Give the author a three-order example, state whether partial success is required and compare the saved keys.",
+      "pitfall": "Styling comments can distract from an incorrect write if the reviewer gives them the same priority.",
+      "references": [
+        {
+          "title": "Google engineering review criteria",
+          "url": "https://google.github.io/eng-practices/review/reviewer/looking-for",
+          "note": "Use correctness, test design and maintainability as separate review questions."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-06",
+      "level": "Advanced",
+      "question": "How can a review comment teach a developer to fix a performance issue?",
+      "answer": "Point to the operation, describe its cost under a realistic load and ask for a measurement. Let the author choose a fix and demonstrate that it preserves the result.",
+      "detail": "For a lookup repeated for every item, ask how many calls a 500-item order makes. Compare the original with a bulk read and check missing and repeated keys in both versions.",
+      "pitfall": "Supplying replacement code without a reason makes it harder for the author to recognize the same issue later.",
+      "references": [
+        {
+          "title": "Writing actionable review comments",
+          "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+          "note": "Look for ways to explain the reason for a comment while keeping the author responsible for the change."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-07",
+      "level": "Advanced",
+      "question": "When would you write an architecture decision record (ADR) alongside the SDD?",
+      "answer": "Use an ADR when a choice affects other teams or is expensive to reverse. Record the context, options, decision, consequences and status. Link it to the relevant part of the design.",
+      "detail": "A partner can be offline for hours. If you choose asynchronous exchange, record why waiting in the order transaction is unacceptable and who will monitor delayed messages.",
+      "pitfall": "Recording only the chosen technology makes it hard to revisit the decision when the requirements change.",
+      "references": [
+        {
+          "title": "AWS architecture decision records",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
+          "note": "Compare the context, decision and consequences in an ADR lifecycle."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-08",
+      "level": "Advanced",
+      "question": "A new mandatory validation appears mid-sprint. How do you handle the scope change?",
+      "answer": "Clarify the rule and deadline with the process owner. Identify affected consumers, tests and dependencies. Agree with the product owner and team on what moves or how the goal can still be met.",
+      "detail": "A new mandatory reason for rejection affects the Fiori dialog, service, background jobs and existing clients. Size the compatible change before promising a delivery date.",
+      "pitfall": "Treating a new business constraint as a small UI edit can leave automated consumers unable to submit.",
+      "references": [
+        {
+          "title": "SAP Activate sprint cycle",
+          "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/designing-sprint-cycle_b3c9527e-8fe4-415d-944d-5c456ae0ff28",
+          "note": "Review the sprint goal and the team’s responsibilities when selecting work."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-09",
+      "level": "Senior",
+      "question": "How would you coordinate a contract change across ABAP, UI and integration teams?",
+      "answer": "Agree on a versioned request and response, owners for each client and a compatible rollout order. Share examples for success and failure. Test the old and new clients before removing the old contract.",
+      "detail": "When adding a rejection reason, let the service support the old input during migration if the business rule permits it. Otherwise version the operation and plan a coordinated switch. Record which consumers have moved.",
+      "pitfall": "A working new UI says nothing about a monthly job that still submits the old payload.",
+      "followups": [
+        "What would you do if legal rules prevent temporary compatibility?",
+        "How would you verify that a background process has migrated?"
+      ],
+      "signals": [
+        "Identifies consumers and owners across teams.",
+        "Explains deployment order and compatibility constraints.",
+        "Tests both success and failure with representative clients."
+      ],
+      "evidence": "Show a consumer list, contract examples and test outcomes for each client version in the release.",
+      "references": [
+        {
+          "title": "Release planning across teams",
+          "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/illustrating-the-release-planning-in-a-scaled-environment_a5aca3ad-f8f6-4716-8863-5b45188dbe1a",
+          "note": "Review how release planning makes dependencies between teams visible."
+        }
+      ]
+    },
+    {
+      "id": "LEAD-10",
+      "level": "Senior",
+      "question": "The release test is green, but finance reports a tax mismatch. Who decides whether to proceed?",
+      "answer": "Reopen the failed acceptance criterion and quantify the discrepancy. Engineering explains the cause and options. The designated release owner follows the agreed approval process with finance. A mandatory control must pass before release.",
+      "detail": "A test compared the invoice total but skipped tax by rate. Reconcile amounts by rate and currency against a trusted example. Add a regression test and repeat the affected end-to-end checks on the release version.",
+      "pitfall": "A developer cannot waive a mandatory financial check by marking a defect as low priority.",
+      "followups": [
+        "How would you isolate which invoices are affected?",
+        "What evidence does the release owner need before a decision?"
+      ],
+      "signals": [
+        "Identifies the failed business control and its owner.",
+        "Quantifies the impact by rate and currency.",
+        "Defines a retest and an approval decision."
+      ],
+      "evidence": "Show reconciled tax amounts, the updated acceptance test and the recorded release decision for the tested version.",
+      "references": [
+        {
+          "title": "SAP Cloud ALM test execution",
+          "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/test-execution",
+          "note": "Review the evidence recorded for a failed test and its subsequent execution."
+        }
+      ]
+    }
+  ]
+}

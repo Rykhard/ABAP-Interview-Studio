@@ -1,0 +1,142 @@
+[
+  {
+    "questionId": "CPI-01",
+    "correct": true,
+    "en": {
+      "question": "Can one iFlow route delivery notices to different systems by plant?",
+      "why": "A routing condition can use the plant code to choose the receiver for each notice.",
+      "probe": "Which checks still belong in the receiving ABAP system?"
+    },
+    "ru": {
+      "question": "Может ли один iFlow отправлять уведомления о поставке в разные системы в зависимости от завода?",
+      "why": "Условие маршрутизации может выбирать получателя по коду завода для каждого уведомления.",
+      "probe": "Что должна проверить принимающая система ABAP?"
+    }
+  },
+  {
+    "questionId": "CPI-02",
+    "correct": false,
+    "en": {
+      "question": "Does the iFlow need a separate receiver adapter just to return a synchronous HTTPS reply to ABAP?",
+      "why": "The HTTPS sender channel returns the response to its caller as part of the original request.",
+      "probe": "Where would you configure the outbound call to the partner?"
+    },
+    "ru": {
+      "question": "Нужен ли отдельный receiver-адаптер, чтобы вернуть в ABAP ответ на синхронный вызов по HTTPS?",
+      "why": "Ответ на исходный вызов возвращается клиенту через канал HTTPS Sender.",
+      "probe": "Где вы настроите исходящий вызов партнёра?"
+    }
+  },
+  {
+    "questionId": "CPI-03",
+    "correct": false,
+    "en": {
+      "question": "Does converting an order from JSON to XML guarantee a valid SOAP request?",
+      "why": "The operation can require a particular root element, namespace and field order even when the XML is well formed.",
+      "probe": "Which parts of the WSDL would you check first?"
+    },
+    "ru": {
+      "question": "Гарантирует ли преобразование заказа из JSON в XML корректный запрос SOAP?",
+      "why": "Даже для корректного XML операция может требовать конкретный корневой элемент, пространство имён и порядок полей.",
+      "probe": "Какие части WSDL вы проверите первыми?"
+    }
+  },
+  {
+    "questionId": "CPI-04",
+    "correct": true,
+    "en": {
+      "question": "Can Message Mapping produce the correct total item count while assigning items to the wrong orders?",
+      "why": "Mapping context controls grouping. A total across all orders cannot verify each parent and item relationship.",
+      "probe": "What input would make a grouping error visible?"
+    },
+    "ru": {
+      "question": "Может ли Message Mapping сохранить общее число позиций, но распределить их по заказам неверно?",
+      "why": "Общее число позиций не показывает, к какому заказу относится каждая из них. Проверьте группировку в преобразовании.",
+      "probe": "На каких входных данных будет заметна ошибка группировки?"
+    }
+  },
+  {
+    "questionId": "CPI-05",
+    "correct": true,
+    "en": {
+      "question": "Can a Groovy step read a message header without converting the payload to a String?",
+      "why": "The Message API exposes the headers separately from the body, which avoids an unnecessary body conversion.",
+      "probe": "How would you handle a missing header?"
+    },
+    "ru": {
+      "question": "Можно ли в Groovy прочитать заголовок сообщения без преобразования тела в строку?",
+      "why": "API Message даёт отдельный доступ к заголовкам. Для этого не требуется преобразовывать тело сообщения.",
+      "probe": "Как вы обработаете отсутствие заголовка?"
+    }
+  },
+  {
+    "questionId": "CPI-06",
+    "correct": false,
+    "en": {
+      "question": "Does the HTTP receiver automatically send every exchange property as a request header?",
+      "why": "Exchange properties stay within the exchange. A flow can explicitly copy a selected value to an outgoing header.",
+      "probe": "How would you check the headers that actually reach the receiving system?"
+    },
+    "ru": {
+      "question": "Отправляет ли HTTP Receiver каждое свойство обмена как заголовок запроса автоматически?",
+      "why": "Свойства остаются в рамках обмена. Нужное значение можно явно скопировать в исходящий заголовок.",
+      "probe": "Как вы проверите, какие заголовки действительно дошли до получателя?"
+    }
+  },
+  {
+    "questionId": "CPI-07",
+    "correct": true,
+    "en": {
+      "question": "Can two deployed iFlows on the same tenant call a shared iFlow synchronously via ProcessDirect?",
+      "why": "Each caller can address the same ProcessDirect sender endpoint and wait for the result.",
+      "probe": "What happens to the callers if the shared step becomes slow?"
+    },
+    "ru": {
+      "question": "Могут ли два развёрнутых iFlow в одном тенанте синхронно вызывать общий поток через ProcessDirect?",
+      "why": "Каждый вызывающий поток может обратиться к одному адресу ProcessDirect Sender и дождаться результата.",
+      "probe": "Как замедление общего шага повлияет на вызывающие потоки?"
+    }
+  },
+  {
+    "questionId": "CPI-08",
+    "correct": false,
+    "en": {
+      "question": "Does an HTTP 202 sent after queuing prove that the carrier created a shipment?",
+      "why": "The carrier call can run later in a separate flow. ABAP still needs a way to receive the outcome.",
+      "probe": "How would an ABAP user find the final shipment number?"
+    },
+    "ru": {
+      "question": "Подтверждает ли HTTP 202 после записи в очередь, что перевозчик уже оформил отправление?",
+      "why": "Вызов перевозчика может произойти позже в другом потоке. В ABAP ещё нужно передать результат операции.",
+      "probe": "Как пользователь ABAP узнает итоговый номер отправления?"
+    }
+  },
+  {
+    "questionId": "CPI-09",
+    "correct": false,
+    "en": {
+      "question": "Is a timeout in Idempotent Process Call proof that the ABAP receiver rolled back?",
+      "why": "The receiver can commit before the response is lost. A timeout alone leaves the business outcome unknown.",
+      "probe": "Which identifier would you use to reconcile that invoice before retrying?"
+    },
+    "ru": {
+      "question": "Доказывает ли тайм-аут в Idempotent Process Call, что получатель ABAP откатил транзакцию?",
+      "why": "Получатель мог зафиксировать изменения до потери ответа. По одному тайм-ауту нельзя установить результат проведения.",
+      "probe": "По какому идентификатору вы сверите счёт перед повторной отправкой?"
+    }
+  },
+  {
+    "questionId": "CPI-10",
+    "correct": true,
+    "en": {
+      "question": "Can the first iFlow finish successfully while a queued message still awaits processing?",
+      "why": "The first flow can finish when the queue accepts the message. The consuming flow has its own processing result.",
+      "probe": "Which two records would you compare before deciding to resend?"
+    },
+    "ru": {
+      "question": "Может ли первый iFlow завершиться успешно, пока сообщение в очереди ещё ждёт обработки?",
+      "why": "Первый поток может закончить работу после записи в очередь. У потока, который читает сообщение, будет собственный результат.",
+      "probe": "Какие две записи вы сопоставите перед решением о повторной отправке?"
+    }
+  }
+]

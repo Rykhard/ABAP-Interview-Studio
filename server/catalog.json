@@ -232,10 +232,90 @@
     "level": "Applied"
   },
   {
+    "id": "AI-01",
+    "title": "What should a prompt for an ABAP change tell the assistant?",
+    "title_ru": "Что указать в запросе к ИИ на изменение ABAP-кода?",
+    "topic": "AI tools for ABAP",
+    "section": "Prompts, skills and context",
+    "level": "Core"
+  },
+  {
+    "id": "AI-02",
+    "title": "When would you turn a recurring ABAP review into an agent skill?",
+    "title_ru": "Когда стоит оформить повторяющееся ревью ABAP-кода как навык агента?",
+    "topic": "AI tools for ABAP",
+    "section": "Prompts, skills and context",
+    "level": "Core"
+  },
+  {
+    "id": "AI-03",
+    "title": "Which files would you give an assistant to investigate an incorrect RAP message?",
+    "title_ru": "Какие файлы дать ИИ для разбора неверного сообщения RAP?",
+    "topic": "AI tools for ABAP",
+    "section": "Prompts, skills and context",
+    "level": "Core"
+  },
+  {
+    "id": "AI-04",
+    "title": "What does MCP add to an ABAP coding assistant?",
+    "title_ru": "Что даёт MCP помощнику по разработке на ABAP?",
+    "topic": "AI tools for ABAP",
+    "section": "MCP tools and data access",
+    "level": "Applied"
+  },
+  {
+    "id": "AI-05",
+    "title": "How does an MCP tool differ from a resource or a prompt?",
+    "title_ru": "Чем инструмент MCP отличается от ресурса и шаблона запроса?",
+    "topic": "AI tools for ABAP",
+    "section": "MCP tools and data access",
+    "level": "Applied"
+  },
+  {
+    "id": "AI-06",
+    "title": "How do you let an agent review an ABAP incident without exposing production data?",
+    "title_ru": "Как дать агенту задачу по разбору ошибки ABAP без передачи продуктивных данных?",
+    "topic": "AI tools for ABAP",
+    "section": "MCP tools and data access",
+    "level": "Applied"
+  },
+  {
+    "id": "AI-07",
+    "title": "An assistant recommends a standard SAP class for ABAP Cloud. How do you validate it?",
+    "title_ru": "ИИ предложил стандартный класс SAP для ABAP Cloud. Как его проверить?",
+    "topic": "AI tools for ABAP",
+    "section": "Implementation, testing and review",
+    "level": "Applied"
+  },
+  {
+    "id": "AI-08",
+    "title": "How do you check an ABAP Unit test written by an assistant?",
+    "title_ru": "Как проверить тест ABAP Unit, написанный ИИ?",
+    "topic": "AI tools for ABAP",
+    "section": "Implementation, testing and review",
+    "level": "Applied"
+  },
+  {
+    "id": "AI-09",
+    "title": "How would you divide a RAP change between an implementation agent and a reviewer?",
+    "title_ru": "Как разделить доработку RAP между агентом-разработчиком и агентом-ревьюером?",
+    "topic": "AI tools for ABAP",
+    "section": "Implementation, testing and review",
+    "level": "Advanced"
+  },
+  {
+    "id": "AI-10",
+    "title": "How would you evaluate an ABAP agent skill before sharing it with the team?",
+    "title_ru": "Как оценить навык агента для ABAP перед внедрением в команде?",
+    "topic": "AI tools for ABAP",
+    "section": "Implementation, testing and review",
+    "level": "Advanced"
+  },
+  {
     "id": "ARCH-01",
     "title": "A business sponsor asks for a “fast and reliable” order app. What do you agree on before designing it?",
     "title_ru": "Заказчик хочет «быстрое и надёжное» приложение заказов. Что согласовать до проектирования?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Design decisions and trade-offs",
     "level": "Applied"
   },
@@ -243,7 +323,7 @@
     "id": "ARCH-02",
     "title": "Where should a rule live if it must reject an invalid S/4HANA order from every channel?",
     "title_ru": "Где разместить правило, которое должно отклонять неверный заказ S/4HANA из любого канала?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Design decisions and trade-offs",
     "level": "Advanced"
   },
@@ -251,7 +331,7 @@
     "id": "ARCH-03",
     "title": "Two teams prefer different platforms for a new extension. How do you make a reviewable architecture decision?",
     "title_ru": "Две команды предлагают разные платформы для расширения. Как принять решение, которое можно проверить и пересмотреть?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Design decisions and trade-offs",
     "level": "Applied"
   },
@@ -259,7 +339,7 @@
     "id": "ARCH-04",
     "title": "CRM and S/4HANA both update a customer’s address. How do you prevent conflicting master data?",
     "title_ru": "CRM и S/4HANA меняют адрес одного клиента. Как избежать конфликтов основных данных?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Data ownership and integration",
     "level": "Applied"
   },
@@ -267,7 +347,7 @@
     "id": "ARCH-05",
     "title": "Should the same OData service feed a Fiori screen and a nightly export of five million rows?",
     "title_ru": "Стоит ли использовать один OData-сервис для экрана Fiori и ночной выгрузки пяти миллионов строк?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Data ownership and integration",
     "level": "Advanced"
   },
@@ -275,7 +355,7 @@
     "id": "ARCH-06",
     "title": "The order commits, then the service crashes before publishing its event. How do you close this gap?",
     "title_ru": "Заказ сохранился, но сервис упал до отправки события. Как избежать потери уведомления?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Data ownership and integration",
     "level": "Advanced"
   },
@@ -283,7 +363,7 @@
     "id": "ARCH-07",
     "title": "S/4HANA logs every approval under the same technical account. How can you prove who approved each order?",
     "title_ru": "В S/4HANA все согласования записаны от имени одной технической учётной записи. Как подтвердить, кто принял решение?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Identity, resilience and monitoring",
     "level": "Advanced"
   },
@@ -291,7 +371,7 @@
     "id": "ARCH-08",
     "title": "A tax service sometimes takes 30 seconds. How do you keep a two-second order preview responsive?",
     "title_ru": "Сервис расчёта налога иногда отвечает 30 секунд. Как уложить предварительный просмотр заказа в две секунды?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Identity, resilience and monitoring",
     "level": "Advanced"
   },
@@ -299,7 +379,7 @@
     "id": "ARCH-09",
     "title": "All technical monitors are green, but some orders never reach the warehouse. What should you monitor?",
     "title_ru": "Технические мониторы показывают норму, но часть заказов не доходит до склада. Что добавить в мониторинг?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Identity, resilience and monitoring",
     "level": "Applied"
   },
@@ -307,7 +387,7 @@
     "id": "ARCH-10",
     "title": "How would you choose between system conversion, a new S/4HANA implementation and selective data transition?",
     "title_ru": "Как выбрать между конверсией системы, новым внедрением S/4HANA и выборочным переносом данных?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Migration, cutover and recovery",
     "level": "Advanced"
   },
@@ -315,7 +395,7 @@
     "id": "ARCH-11",
     "title": "A dress rehearsal takes three hours, but go-live allows two. What must change before cutover?",
     "title_ru": "Репетиция перехода заняла три часа при допустимом простое два часа. Что изменить до запуска?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Migration, cutover and recovery",
     "level": "Advanced"
   },
@@ -323,9 +403,25 @@
     "id": "ARCH-12",
     "title": "A portal has a 60-minute RTO and a 5-minute RPO. What would prove that the SAP process can recover?",
     "title_ru": "Для портала заданы RTO 60 минут и RPO 5 минут. Как доказать восстановимость всего процесса SAP?",
-    "topic": "SAP architect interviews",
+    "topic": "SAP solution architecture",
     "section": "Migration, cutover and recovery",
     "level": "Advanced"
+  },
+  {
+    "id": "ATC-01",
+    "title": "Why can an ATC check variant change the findings for the same code?",
+    "title_ru": "Почему для одного кода разные варианты проверки ATC дают разные замечания?",
+    "topic": "ABAP Unit & ATC",
+    "section": "ATC variants and custom checks",
+    "level": "Core"
+  },
+  {
+    "id": "ATC-02",
+    "title": "How would you introduce a custom ATC check for a project rule?",
+    "title_ru": "Как добавить собственную проверку ATC для проектного правила?",
+    "topic": "ABAP Unit & ATC",
+    "section": "ATC variants and custom checks",
+    "level": "Applied"
   },
   {
     "id": "BASE-01",
@@ -456,10 +552,26 @@
     "level": "Applied"
   },
   {
+    "id": "BOPF-01",
+    "title": "How do nodes and associations model an order in BOPF?",
+    "title_ru": "Как в BOPF описать заказ с помощью узлов и ассоциаций?",
+    "topic": "ABAP, OO & patterns",
+    "section": "BOPF business objects",
+    "level": "Core"
+  },
+  {
+    "id": "BOPF-02",
+    "title": "When would you use a BOPF determination instead of a validation?",
+    "title_ru": "Когда в BOPF нужна детерминация, а когда проверка?",
+    "topic": "ABAP, OO & patterns",
+    "section": "BOPF business objects",
+    "level": "Applied"
+  },
+  {
     "id": "BTP-01",
     "title": "What is BTP and how is ABAP Cloud different?",
     "title_ru": "Что такое BTP и чем от него отличается ABAP Cloud?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
@@ -467,7 +579,7 @@
     "id": "BTP-02",
     "title": "How do global accounts, subaccounts, entitlements and spaces relate?",
     "title_ru": "Как связаны global account, subaccount, entitlement и space в SAP BTP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
@@ -475,7 +587,7 @@
     "id": "BTP-03",
     "title": "What is the difference between IaaS, PaaS and SaaS?",
     "title_ru": "Чем отличаются IaaS, PaaS и SaaS?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
@@ -483,7 +595,7 @@
     "id": "BTP-04",
     "title": "How do a service instance, a binding and a service key differ?",
     "title_ru": "Чем отличаются экземпляр сервиса, привязка и сервисный ключ?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
@@ -491,7 +603,7 @@
     "id": "BTP-05",
     "title": "What do containers, buildpacks, droplets and routes do in Cloud Foundry?",
     "title_ru": "Как в Cloud Foundry связаны контейнеры, buildpack, droplet и маршруты?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
@@ -499,7 +611,7 @@
     "id": "BTP-06",
     "title": "What do destinations and Cloud Connector solve?",
     "title_ru": "Для чего нужны destination и SAP Cloud Connector?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Applied"
   },
@@ -507,7 +619,7 @@
     "id": "BTP-07",
     "title": "How do remote transactions differ from local RAP transactions?",
     "title_ru": "Чем удалённая транзакция отличается от локальной транзакции RAP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Applied"
   },
@@ -515,7 +627,7 @@
     "id": "BTP-08",
     "title": "What makes event-driven integration reliable?",
     "title_ru": "Как обеспечить надёжность интеграции через события?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Advanced"
   },
@@ -523,7 +635,7 @@
     "id": "BTP-09",
     "title": "Which tools matter to an ABAP developer on BTP?",
     "title_ru": "Какие инструменты важны ABAP-разработчику на BTP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Core"
   },
@@ -531,7 +643,7 @@
     "id": "BTP-10",
     "title": "How would you secure and operate a side-by-side extension?",
     "title_ru": "Как безопасно эксплуатировать расширение, работающее отдельно от ERP (side-by-side)?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "BTP services & connectivity",
     "level": "Advanced"
   },
@@ -920,10 +1032,90 @@
     "level": "Advanced"
   },
   {
+    "id": "CPI-01",
+    "title": "What does an iFlow do in SAP Integration Suite, and what stays in ABAP?",
+    "title_ru": "Что делает iFlow в SAP Integration Suite и что остаётся в ABAP?",
+    "topic": "SAP Integration Suite",
+    "section": "Integration flows and adapters",
+    "level": "Core"
+  },
+  {
+    "id": "CPI-02",
+    "title": "ABAP calls an iFlow that calls a partner API. Which adapters face which system?",
+    "title_ru": "ABAP вызывает iFlow, а тот обращается к API партнёра. Какие адаптеры нужны?",
+    "topic": "SAP Integration Suite",
+    "section": "Integration flows and adapters",
+    "level": "Core"
+  },
+  {
+    "id": "CPI-03",
+    "title": "How do you adapt a REST request from ABAP to a SOAP service in an iFlow?",
+    "title_ru": "Как через iFlow связать REST-запрос из ABAP с SOAP-сервисом?",
+    "topic": "SAP Integration Suite",
+    "section": "Integration flows and adapters",
+    "level": "Core"
+  },
+  {
+    "id": "CPI-04",
+    "title": "Why do items move between orders after Message Mapping?",
+    "title_ru": "Почему после Message Mapping позиции попадают в чужие заказы?",
+    "topic": "SAP Integration Suite",
+    "section": "Mapping, messages and Groovy",
+    "level": "Applied"
+  },
+  {
+    "id": "CPI-05",
+    "title": "When does an iFlow need a Groovy script instead of standard mapping steps?",
+    "title_ru": "Когда в iFlow нужен скрипт Groovy вместо стандартных шагов?",
+    "topic": "SAP Integration Suite",
+    "section": "Mapping, messages and Groovy",
+    "level": "Applied"
+  },
+  {
+    "id": "CPI-06",
+    "title": "In an iFlow, when do you use an exchange property rather than a message header?",
+    "title_ru": "Когда в iFlow использовать свойство обмена, а когда заголовок сообщения?",
+    "topic": "SAP Integration Suite",
+    "section": "Mapping, messages and Groovy",
+    "level": "Applied"
+  },
+  {
+    "id": "CPI-07",
+    "title": "How can two iFlows on the same tenant share a synchronous processing step?",
+    "title_ru": "Как двум iFlow в одном тенанте синхронно вызывать общий шаг обработки?",
+    "topic": "SAP Integration Suite",
+    "section": "ProcessDirect, JMS and delivery guarantees",
+    "level": "Applied"
+  },
+  {
+    "id": "CPI-08",
+    "title": "When should an ABAP caller wait for a reply, and when would you use a JMS queue?",
+    "title_ru": "Когда ABAP должен дождаться ответа, а когда подходит очередь JMS?",
+    "topic": "SAP Integration Suite",
+    "section": "ProcessDirect, JMS and delivery guarantees",
+    "level": "Applied"
+  },
+  {
+    "id": "CPI-09",
+    "title": "The receiving ABAP service posted an invoice, but the iFlow timed out. Can Idempotent Process Call prevent a second posting?",
+    "title_ru": "Сервис ABAP провёл счёт, но iFlow не дождался ответа. Защитит ли Idempotent Process Call от второго проведения?",
+    "topic": "SAP Integration Suite",
+    "section": "ProcessDirect, JMS and delivery guarantees",
+    "level": "Advanced"
+  },
+  {
+    "id": "CPI-10",
+    "title": "The first iFlow shows Completed, but the delivery is missing in SAP. How do you trace it?",
+    "title_ru": "У первого iFlow статус Completed, но в SAP нет поставки. Как найти причину?",
+    "topic": "SAP Integration Suite",
+    "section": "ProcessDirect, JMS and delivery guarantees",
+    "level": "Advanced"
+  },
+  {
     "id": "DELIV-01",
     "title": "A pull request passes local linting and its ABAP sources are pushed with abapGit. The team calls the cloud feature deployed. What evidence and delivery steps are missing?",
     "title_ru": "Запрос на слияние прошёл локальную проверку, а исходники ABAP отправлены через abapGit. Как подтвердить, что функция развёрнута и работает?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
   },
@@ -931,7 +1123,7 @@
     "id": "DEVCORE-01",
     "title": "How do roles, authorization objects and AUTHORITY-CHECK work together?",
     "title_ru": "Как связаны роли, объекты полномочий и AUTHORITY-CHECK?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Security & concurrency tests",
     "level": "Core"
   },
@@ -955,7 +1147,7 @@
     "id": "DEVCORE-04",
     "title": "When do setup, class_setup and teardown run in ABAP Unit?",
     "title_ru": "Когда в ABAP Unit выполняются setup, class_setup и teardown?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Core"
   },
@@ -963,7 +1155,7 @@
     "id": "DEVCORE-05",
     "title": "How do logs, metrics and traces help explain a failing request?",
     "title_ru": "Как журналы, метрики и трассировки помогают разобраться в сбое запроса?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Core"
   },
@@ -1045,6 +1237,86 @@
     "title_ru": "Означает ли успешное завершение submitBatch в SAPUI5 OData V4, что данные сохранены?",
     "topic": "SAP Fiori & SAPUI5",
     "section": "SAPUI5 models, binding and saving",
+    "level": "Advanced"
+  },
+  {
+    "id": "FORM-01",
+    "title": "How do the interface, context and layout fit together in an SFP form?",
+    "title_ru": "Как связаны интерфейс, контекст и макет формы в SFP?",
+    "topic": "Adobe Forms",
+    "section": "Interface, context and binding",
+    "level": "Core"
+  },
+  {
+    "id": "FORM-02",
+    "title": "The caller passes a customer name, but the Adobe form shows only the label. What do you check?",
+    "title_ru": "Программа передала имя клиента, но в форме Adobe видна только подпись. Что проверить?",
+    "topic": "Adobe Forms",
+    "section": "Interface, context and binding",
+    "level": "Core"
+  },
+  {
+    "id": "FORM-03",
+    "title": "An order has 30 items, but the PDF shows only ten. Where can rows be lost?",
+    "title_ru": "В заказе 30 позиций, а в PDF только десять. Где могут потеряться строки?",
+    "topic": "Adobe Forms",
+    "section": "Interface, context and binding",
+    "level": "Core"
+  },
+  {
+    "id": "FORM-04",
+    "title": "How does a classic ABAP program call an Adobe form after a transport?",
+    "title_ru": "Как классическая программа ABAP вызывает форму Adobe после переноса?",
+    "topic": "Adobe Forms",
+    "section": "Classic ABAP, ADS and PDF",
+    "level": "Applied"
+  },
+  {
+    "id": "FORM-05",
+    "title": "How do you get a PDF back from one Adobe form call in classic ABAP?",
+    "title_ru": "Как получить PDF при вызове одной формы Adobe из классической программы ABAP?",
+    "topic": "Adobe Forms",
+    "section": "Classic ABAP, ADS and PDF",
+    "level": "Applied"
+  },
+  {
+    "id": "FORM-06",
+    "title": "How do you tell an ADS connection check from an actual PDF test in classic ABAP?",
+    "title_ru": "Как в классической системе ABAP отличить проверку связи с ADS от проверки создания PDF?",
+    "topic": "Adobe Forms",
+    "section": "Classic ABAP, ADS and PDF",
+    "level": "Applied"
+  },
+  {
+    "id": "FORM-07",
+    "title": "In SAP S/4HANA Cloud Public Edition, where do you change a shared logo and where do you add an item column?",
+    "title_ru": "Где в SAP S/4HANA Cloud Public Edition менять общий логотип, а где добавлять столбец позиций?",
+    "topic": "Adobe Forms",
+    "section": "Templates and output in S/4HANA",
+    "level": "Applied"
+  },
+  {
+    "id": "FORM-08",
+    "title": "A field is visible in a production order app but missing from its print form in Public Edition. How do you add it?",
+    "title_ru": "Поле видно в приложении производственного заказа, но его нет в печатной форме Public Edition. Как добавить поле?",
+    "topic": "Adobe Forms",
+    "section": "Templates and output in S/4HANA",
+    "level": "Applied"
+  },
+  {
+    "id": "FORM-09",
+    "title": "A German customer gets the English order form in Public Edition. How do you distinguish a selection error from a missing translation?",
+    "title_ru": "Клиент из Германии получил подтверждение заказа на английском в Public Edition. Как отличить ошибку выбора шаблона от отсутствия перевода?",
+    "topic": "Adobe Forms",
+    "section": "Templates and output in S/4HANA",
+    "level": "Advanced"
+  },
+  {
+    "id": "FORM-10",
+    "title": "An order confirmation PDF looks correct in preview, but the customer has no email. How do you investigate in Public Edition?",
+    "title_ru": "В Public Edition PDF подтверждения заказа выглядит правильно, но клиент не получил письмо. Как искать причину?",
+    "topic": "Adobe Forms",
+    "section": "Templates and output in S/4HANA",
     "level": "Advanced"
   },
   {
@@ -1192,10 +1464,26 @@
     "level": "Applied"
   },
   {
+    "id": "HANA-01",
+    "title": "How does a prepared SAP HANA plan differ from an executed plan in PlanViz?",
+    "title_ru": "Чем в PlanViz отличается подготовленный план SAP HANA от выполненного?",
+    "topic": "SQL & HANA performance",
+    "section": "PlanViz and SQL Analyzer",
+    "level": "Core"
+  },
+  {
+    "id": "HANA-02",
+    "title": "How do you use SQL Analyzer after an ABAP trace finds an expensive statement?",
+    "title_ru": "Как использовать SQL Analyzer, если трассировка ABAP уже выявила дорогой запрос?",
+    "topic": "SQL & HANA performance",
+    "section": "PlanViz and SQL Analyzer",
+    "level": "Applied"
+  },
+  {
     "id": "HTTP-01",
     "title": "What is the difference between HTTP, REST, OData and a payload format?",
     "title_ru": "Чем отличаются HTTP, REST, OData и формат данных?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1203,7 +1491,7 @@
     "id": "HTTP-02",
     "title": "What is inside an HTTP request and response?",
     "title_ru": "Из чего состоят HTTP-запрос и ответ?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1211,7 +1499,7 @@
     "id": "HTTP-03",
     "title": "How do GET, POST, PUT, PATCH and DELETE differ?",
     "title_ru": "Чем отличаются GET, POST, PUT, PATCH и DELETE?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1219,7 +1507,7 @@
     "id": "HTTP-04",
     "title": "What do safe and idempotent mean, and how do they affect retries?",
     "title_ru": "Как безопасность и идемпотентность HTTP-метода влияют на повтор запроса?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Applied"
   },
@@ -1227,7 +1515,7 @@
     "id": "HTTP-05",
     "title": "Which HTTP statuses should an ABAP API developer explain?",
     "title_ru": "Какие HTTP-коды должен уметь объяснить разработчик ABAP API?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1235,7 +1523,7 @@
     "id": "HTTP-06",
     "title": "How do Accept and Content-Type differ?",
     "title_ru": "Чем отличаются Accept и Content-Type?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1243,7 +1531,7 @@
     "id": "HTTP-07",
     "title": "What must you preserve when mapping JSON to ABAP?",
     "title_ru": "Что важно сохранить при преобразовании JSON в ABAP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Applied"
   },
@@ -1251,7 +1539,7 @@
     "id": "HTTP-08",
     "title": "What XML concepts matter in an integration interview?",
     "title_ru": "Какие понятия XML важны на интервью по интеграции?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1259,7 +1547,7 @@
     "id": "HTTP-09",
     "title": "How do you choose ABAP JSON and XML processing tools?",
     "title_ru": "Как выбрать средства обработки JSON и XML в ABAP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Applied"
   },
@@ -1267,7 +1555,7 @@
     "id": "HTTP-10",
     "title": "How would you implement and troubleshoot an outbound HTTP call in ABAP?",
     "title_ru": "Как реализовать и диагностировать исходящий HTTP-вызов в ABAP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Applied"
   },
@@ -1275,7 +1563,7 @@
     "id": "HTTP-11",
     "title": "How do authentication, authorization, CORS and CSRF differ?",
     "title_ru": "Чем отличаются аутентификация, авторизация, CORS и защита от CSRF?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Core"
   },
@@ -1283,7 +1571,7 @@
     "id": "HTTP-12",
     "title": "How would you test an HTTP integration contract?",
     "title_ru": "Как протестировать контракт HTTP-интеграции?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Applied"
   },
@@ -1291,7 +1579,7 @@
     "id": "HTTP-13",
     "title": "How do you send a GET request with released ABAP HTTP APIs?",
     "title_ru": "Как отправить GET через разрешённые для ABAP Cloud API HTTP-клиента?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
     "level": "Applied"
   },
@@ -1299,15 +1587,95 @@
     "id": "HTTP-14",
     "title": "How do you change remote data safely with PATCH or POST from ABAP?",
     "title_ru": "Как безопасно изменить данные на сервере через PATCH или POST из ABAP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "HTTP, REST & formats",
+    "level": "Advanced"
+  },
+  {
+    "id": "IAM-01",
+    "title": "How do you turn an SAP business role template into a production role in SAP S/4HANA Cloud Public Edition?",
+    "title_ru": "Как по шаблону SAP подготовить бизнес-роль для продуктивной системы SAP S/4HANA Cloud Public Edition?",
+    "topic": "Roles & authorizations",
+    "section": "Business roles and application access",
+    "level": "Core"
+  },
+  {
+    "id": "IAM-02",
+    "title": "Two users share a launchpad space and page in SAP S/4HANA Cloud Public Edition. Why does only one see the approval tile?",
+    "title_ru": "Почему на одной странице в SAP S/4HANA Cloud Public Edition плитку согласования видит только один из двух сотрудников?",
+    "topic": "Roles & authorizations",
+    "section": "Business roles and application access",
+    "level": "Core"
+  },
+  {
+    "id": "IAM-03",
+    "title": "In SAP S/4HANA Cloud Public Edition, why can a user select a business partner in value help but fail to open the record?",
+    "title_ru": "Почему в SAP S/4HANA Cloud Public Edition можно выбрать делового партнёра в справке, но нельзя открыть его карточку?",
+    "topic": "Roles & authorizations",
+    "section": "Business roles and application access",
+    "level": "Core"
+  },
+  {
+    "id": "IAM-04",
+    "title": "A user may display data for plant A and change data for plant B. Will AUTHORITY-CHECK allow changes in A?",
+    "title_ru": "Пользователь может смотреть данные завода A и менять данные завода B. Разрешит ли AUTHORITY-CHECK изменение на заводе A?",
+    "topic": "Roles & authorizations",
+    "section": "Objects, fields and tracing",
+    "level": "Applied"
+  },
+  {
+    "id": "IAM-05",
+    "title": "What does DUMMY mean for a field in AUTHORITY-CHECK?",
+    "title_ru": "Что означает DUMMY для поля в AUTHORITY-CHECK?",
+    "topic": "Roles & authorizations",
+    "section": "Objects, fields and tracing",
+    "level": "Applied"
+  },
+  {
+    "id": "IAM-06",
+    "title": "In classic ABAP, when would you use STAUTHTRACE after SU53?",
+    "title_ru": "Когда в классической системе ABAP после SU53 стоит использовать STAUTHTRACE?",
+    "topic": "Roles & authorizations",
+    "section": "Objects, fields and tracing",
+    "level": "Applied"
+  },
+  {
+    "id": "IAM-07",
+    "title": "What does an IAM app add to a custom business service in SAP BTP ABAP environment?",
+    "title_ru": "Зачем бизнес-сервису собственной разработки в SAP BTP ABAP environment нужно IAM-приложение?",
+    "topic": "Roles & authorizations",
+    "section": "IAM apps and effective permissions",
+    "level": "Applied"
+  },
+  {
+    "id": "IAM-08",
+    "title": "How do App Authorization Variants give two roles different rights to one app in SAP S/4HANA Cloud Public Edition?",
+    "title_ru": "Как через App Authorization Variants дать двум ролям разные права на одно приложение в SAP S/4HANA Cloud Public Edition?",
+    "topic": "Roles & authorizations",
+    "section": "IAM apps and effective permissions",
+    "level": "Applied"
+  },
+  {
+    "id": "IAM-09",
+    "title": "In SAP S/4HANA Cloud Public Edition, a user still sees sales organization B after a role was restricted to A. Why?",
+    "title_ru": "В SAP S/4HANA Cloud Public Edition роль ограничили сбытовой организацией A. Почему пользователь по-прежнему видит заказы организации B?",
+    "topic": "Roles & authorizations",
+    "section": "IAM apps and effective permissions",
+    "level": "Advanced"
+  },
+  {
+    "id": "IAM-10",
+    "title": "An upgrade adds a successor IAM app to a catalog in SAP BTP ABAP environment. How do you decide when to enable it?",
+    "title_ru": "После обновления SAP BTP ABAP environment в каталоге появилась замена IAM-приложению. Когда её активировать?",
+    "topic": "Roles & authorizations",
+    "section": "IAM apps and effective permissions",
     "level": "Advanced"
   },
   {
     "id": "INTF-01",
     "title": "What does an IDoc contain, and how do message type, basic type, and extension differ?",
     "title_ru": "Из чего состоит IDoc и чем отличаются тип сообщения, базовый тип и расширение?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Core"
   },
@@ -1315,7 +1683,7 @@
     "id": "INTF-02",
     "title": "What do ALE distribution models, partner profiles, ports, and process codes do?",
     "title_ru": "За что отвечают модель распределения ALE, профиль партнёра, порт и код процесса?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Core"
   },
@@ -1323,7 +1691,7 @@
     "id": "INTF-03",
     "title": "Walk through outbound and inbound IDoc processing.",
     "title_ru": "Опишите исходящую и входящую обработку IDoc.",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Core"
   },
@@ -1331,7 +1699,7 @@
     "id": "INTF-04",
     "title": "How do you interpret common IDoc statuses without overstating success?",
     "title_ru": "Что означают статусы IDoc 03, 51, 53 и 64?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Core"
   },
@@ -1339,7 +1707,7 @@
     "id": "INTF-05",
     "title": "How would you investigate an IDoc that is missing or has failed?",
     "title_ru": "Как найти пропавший IDoc или причину ошибки при его обработке?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Applied"
   },
@@ -1347,7 +1715,7 @@
     "id": "INTF-06",
     "title": "How do you reprocess an IDoc without creating duplicate business documents?",
     "title_ru": "Как повторно обработать IDoc без дублирования бизнес-документов?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Applied"
   },
@@ -1355,7 +1723,7 @@
     "id": "INTF-07",
     "title": "What is SAP Application Interface Framework, and what is it not?",
     "title_ru": "Для чего нужен SAP Application Interface Framework (AIF) и где границы его возможностей?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Core"
   },
@@ -1363,7 +1731,7 @@
     "id": "INTF-08",
     "title": "How do AIF structure mappings, value mappings, checks, and actions work together?",
     "title_ru": "Как в AIF связаны преобразования структуры и значений, проверки и действия?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Applied"
   },
@@ -1371,7 +1739,7 @@
     "id": "INTF-09",
     "title": "How would you configure useful and secure AIF monitoring?",
     "title_ru": "Как настроить удобный и безопасный мониторинг в AIF?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Applied"
   },
@@ -1379,7 +1747,7 @@
     "id": "INTF-10",
     "title": "What must you establish before resubmitting or editing a message in AIF?",
     "title_ru": "Что выяснить перед повторной отправкой или редактированием сообщения в AIF?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Advanced"
   },
@@ -1387,7 +1755,7 @@
     "id": "INTF-11",
     "title": "When would you use OData, IDoc, or AIF?",
     "title_ru": "Когда выбирать OData, IDoc или AIF?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
     "level": "Applied"
   },
@@ -1395,8 +1763,88 @@
     "id": "INTF-12",
     "title": "What security and end-to-end tests would you require for an IDoc or AIF interface?",
     "title_ru": "Как проверить безопасность и полный цикл обработки интерфейса IDoc или AIF?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "IDoc & AIF",
+    "level": "Advanced"
+  },
+  {
+    "id": "LEAD-01",
+    "title": "What belongs in a solution design document (SDD) for an ABAP extension?",
+    "title_ru": "Что включить в описание решения (SDD) для расширения ABAP?",
+    "topic": "Technical leadership",
+    "section": "SDD, acceptance and estimates",
+    "level": "Core"
+  },
+  {
+    "id": "LEAD-02",
+    "title": "How do you turn “support mass approval” into acceptance criteria?",
+    "title_ru": "Как превратить требование «поддержать массовое согласование» в критерии приёмки?",
+    "topic": "Technical leadership",
+    "section": "SDD, acceptance and estimates",
+    "level": "Core"
+  },
+  {
+    "id": "LEAD-03",
+    "title": "What would you include in an estimate for a new SAP interface?",
+    "title_ru": "Что включить в оценку работ по новому интерфейсу SAP?",
+    "topic": "Technical leadership",
+    "section": "SDD, acceptance and estimates",
+    "level": "Core"
+  },
+  {
+    "id": "LEAD-04",
+    "title": "How do you split an ABAP refactoring so a reviewer can verify each step?",
+    "title_ru": "Как разделить рефакторинг ABAP, чтобы ревьюер мог проверить каждый шаг?",
+    "topic": "Technical leadership",
+    "section": "Code review and mentoring",
+    "level": "Applied"
+  },
+  {
+    "id": "LEAD-05",
+    "title": "During code review, what would make you block a bulk order update?",
+    "title_ru": "Из-за чего на ревью стоит остановить массовое изменение заказов?",
+    "topic": "Technical leadership",
+    "section": "Code review and mentoring",
+    "level": "Applied"
+  },
+  {
+    "id": "LEAD-06",
+    "title": "How can a review comment teach a developer to fix a performance issue?",
+    "title_ru": "Как через замечание на ревью научить разработчика находить причину замедления?",
+    "topic": "Technical leadership",
+    "section": "Code review and mentoring",
+    "level": "Applied"
+  },
+  {
+    "id": "LEAD-07",
+    "title": "When would you write an architecture decision record (ADR) alongside the SDD?",
+    "title_ru": "Когда к описанию решения стоит добавить запись об архитектурном решении (ADR)?",
+    "topic": "Technical leadership",
+    "section": "Decisions, dependencies and handover",
+    "level": "Applied"
+  },
+  {
+    "id": "LEAD-08",
+    "title": "A new mandatory validation appears mid-sprint. How do you handle the scope change?",
+    "title_ru": "В середине спринта появилась обязательная проверка. Как изменить план?",
+    "topic": "Technical leadership",
+    "section": "Decisions, dependencies and handover",
+    "level": "Applied"
+  },
+  {
+    "id": "LEAD-09",
+    "title": "How would you coordinate a contract change across ABAP, UI and integration teams?",
+    "title_ru": "Как согласовать изменение контракта между командами ABAP, интерфейса и интеграции?",
+    "topic": "Technical leadership",
+    "section": "Decisions, dependencies and handover",
+    "level": "Advanced"
+  },
+  {
+    "id": "LEAD-10",
+    "title": "The release test is green, but finance reports a tax mismatch. Who decides whether to proceed?",
+    "title_ru": "Тест выпуска прошёл, но бухгалтерия нашла расхождение в сумме налога. Кто решает, можно ли выпускать изменение?",
+    "topic": "Technical leadership",
+    "section": "Decisions, dependencies and handover",
     "level": "Advanced"
   },
   {
@@ -1547,104 +1995,104 @@
     "id": "ODATA-01",
     "title": "OData V2 vs V4: what really changes, and what are the benefits of each?",
     "title_ru": "OData V2 и V4: в чём реальная разница и преимущества каждой версии?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "V2, V4 and protocol selection",
     "level": "Core"
   },
   {
     "id": "ODATA-02",
     "title": "What does $metadata describe?",
     "title_ru": "Что описывает $metadata?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "V2, V4 and protocol selection",
     "level": "Core"
   },
   {
     "id": "ODATA-03",
     "title": "How do $filter, $select, $expand and paging work in OData?",
     "title_ru": "Как в OData работают $filter, $select, $expand и разбиение на страницы?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "V2, V4 and protocol selection",
     "level": "Core"
   },
   {
     "id": "ODATA-04",
     "title": "How do paging and total count work in V2 and V4?",
     "title_ru": "Как в OData V2 и V4 получить страницу и общее число строк?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "V2, V4 and protocol selection",
     "level": "Applied"
   },
   {
     "id": "ODATA-05",
     "title": "What is the difference between actions and functions?",
     "title_ru": "Чем отличаются действие (action) и функция (function) в OData?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Actions, version checks and batches",
     "level": "Core"
   },
   {
     "id": "ODATA-06",
     "title": "How do ETags prevent lost updates?",
     "title_ru": "Как ETags предотвращают потерю изменений?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Actions, version checks and batches",
     "level": "Applied"
   },
   {
     "id": "ODATA-07",
     "title": "Is a batch request one database transaction?",
     "title_ru": "Всегда ли запрос $batch выполняется в одной транзакции базы данных?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Actions, version checks and batches",
     "level": "Applied"
   },
   {
     "id": "ODATA-08",
     "title": "What are MPC_EXT and DPC_EXT in classic Gateway?",
     "title_ru": "Для чего нужны MPC_EXT и DPC_EXT в классическом SAP Gateway?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Gateway, errors and API evolution",
     "level": "Core"
   },
   {
     "id": "ODATA-09",
-    "title": "How do authentication, authorization and CSRF protection differ?",
-    "title_ru": "Чем отличаются аутентификация, авторизация и защита от CSRF?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "title": "Why can SAP Gateway read an order but return HTTP 403 on save?",
+    "title_ru": "Почему SAP Gateway читает заказ, а при сохранении возвращает HTTP 403?",
+    "topic": "OData & SAP Gateway",
+    "section": "Actions, version checks and batches",
     "level": "Core"
   },
   {
     "id": "ODATA-10",
     "title": "How do you model dates, files and errors in OData?",
     "title_ru": "Как проектировать даты, файлы и ошибки в OData?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Gateway, errors and API evolution",
     "level": "Applied"
   },
   {
     "id": "ODATA-11",
     "title": "How do you troubleshoot a slow or failing Fiori request?",
     "title_ru": "Как исследовать медленный или ошибочный запрос Fiori?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Gateway, errors and API evolution",
     "level": "Applied"
   },
   {
     "id": "ODATA-12",
     "title": "How do you evolve an existing API safely?",
     "title_ru": "Как безопасно развивать существующий API?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "Gateway, errors and API evolution",
     "level": "Advanced"
   },
   {
     "id": "ODATA-13",
     "title": "How do OData and RFC differ, and when would you choose each?",
     "title_ru": "Чем OData отличается от RFC и когда что выбрать?",
-    "topic": "Protocols & integration",
-    "section": "OData & SAP Gateway",
+    "topic": "OData & SAP Gateway",
+    "section": "V2, V4 and protocol selection",
     "level": "Core"
   },
   {
@@ -1883,7 +2331,7 @@
     "id": "OPS-01",
     "title": "How would you test a Submit action without replacing the business object you are supposed to verify?",
     "title_ru": "Как проверить действие Submit, сохранив в тесте настоящую логику бизнес-объекта?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -1891,7 +2339,7 @@
     "id": "OPS-02",
     "title": "When would SQL doubles, CDS doubles and RAP BO doubles give misleading confidence?",
     "title_ru": "Когда тестовые подстановки SQL, CDS и RAP дают ложную уверенность?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -1899,7 +2347,7 @@
     "id": "OPS-03",
     "title": "A bulk EML action processes ten requests and rejects two. What should its test assert?",
     "title_ru": "Действие RAP обрабатывает через EML десять заявок и отклоняет две. Что должен проверить тест?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -1907,7 +2355,7 @@
     "id": "OPS-04",
     "title": "A draft test passes when run alone but fails after another test. What would you inspect?",
     "title_ru": "Тест черновика проходит отдельно, но падает после другого теста. Что проверить?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -1915,7 +2363,7 @@
     "id": "OPS-05",
     "title": "How do you prove optimistic concurrency rather than merely calling the same update twice?",
     "title_ru": "Как проверить оптимистическую блокировку при одновременном редактировании?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Security & concurrency tests",
     "level": "Advanced"
   },
@@ -1923,7 +2371,7 @@
     "id": "OPS-06",
     "title": "Fiori still displays an old total after a successful action. How do you separate UI refresh from backend correctness?",
     "title_ru": "После успешного действия Fiori показывает старый итог. Как отличить ошибку обновления экрана от ошибки сервера?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Applied"
   },
@@ -1931,7 +2379,7 @@
     "id": "OPS-07",
     "title": "A RAP list becomes slow after enabling count and expanding children. What do you measure first?",
     "title_ru": "Список RAP замедлился после добавления $count и $expand. Что измерить сначала?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
   },
@@ -1939,7 +2387,7 @@
     "id": "OPS-08",
     "title": "A custom entity calls a remote API once for every returned row. How would you remove the N+1 pattern?",
     "title_ru": "Для каждой строки custom entity вызывается удалённый API. Как убрать проблему N+1?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
   },
@@ -1947,7 +2395,7 @@
     "id": "OPS-09",
     "title": "A service works in development but fails after transport. What evidence should the handoff have included?",
     "title_ru": "После переноса сервис перестал работать. Что стоило включить в инструкцию по поставке?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
   },
@@ -1955,7 +2403,7 @@
     "id": "OPS-10",
     "title": "How would you evolve a released RAP service when an action needs a new mandatory input?",
     "title_ru": "Как добавить обязательный параметр в действие выпущенного сервиса RAP?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Advanced"
   },
@@ -1963,7 +2411,7 @@
     "id": "OPS-11",
     "title": "A remote system created an approval request, but the RAP caller timed out. How should an operator recover?",
     "title_ru": "Внешняя система создала запрос на согласование, но вызывающее приложение RAP получило тайм-аут. Как восстановить результат?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
   },
@@ -1971,7 +2419,7 @@
     "id": "OPS-12",
     "title": "A failed save leaves no business record, but support still needs diagnostics. How would you log it safely?",
     "title_ru": "Неудачное сохранение не оставило бизнес-записи, но поддержке нужна диагностика. Как безопасно вести журнал?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
   },
@@ -1979,7 +2427,7 @@
     "id": "OPS-13",
     "title": "A production incident starts after a release. How do you contain it without making the data worse?",
     "title_ru": "После выпуска версии в рабочей системе начались сбои. Как не усугубить проблему с данными?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
   },
@@ -1987,7 +2435,7 @@
     "id": "OPS-14",
     "title": "What belongs in a RAP release gate beyond a passing ATC run?",
     "title_ru": "Что проверить перед выпуском изменений RAP помимо ATC?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
   },
@@ -1995,7 +2443,7 @@
     "id": "OPS-15",
     "title": "A team advertises 95% coverage while never asserting FAILED or persisted state. How would you improve it?",
     "title_ru": "Команда заявляет 95% покрытия, но не проверяет FAILED и сохранённое состояние. Как улучшить тесты?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -2003,7 +2451,7 @@
     "id": "OPS-16",
     "title": "How would you prepare an extension for a platform upgrade?",
     "title_ru": "Как подготовить расширение к обновлению платформы?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Advanced"
   },
@@ -2011,7 +2459,7 @@
     "id": "OPS-17",
     "title": "A cloud job processes 500,000 records and times out. How would you redesign it?",
     "title_ru": "Облачное задание не успевает обработать 500 000 записей. Как его переработать?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
   },
@@ -2019,7 +2467,7 @@
     "id": "OPS-18",
     "title": "How would you report release readiness after a local review without access to SAP?",
     "title_ru": "Как оценить готовность решения, если доступен локальный код, а проверки в SAP запустить нельзя?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Core"
   },
@@ -2315,7 +2763,7 @@
     "id": "RFC-01",
     "title": "How does a function module differ from an ABAP method?",
     "title_ru": "Чем функциональный модуль отличается от метода ABAP?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Core"
   },
@@ -2323,7 +2771,7 @@
     "id": "RFC-02",
     "title": "How do synchronous, asynchronous, transactional, queued, and background RFC differ?",
     "title_ru": "Чем различаются sRFC, aRFC, tRFC, qRFC и bgRFC?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Core"
   },
@@ -2331,7 +2779,7 @@
     "id": "RFC-03",
     "title": "What is the difference between a BAPI and an RFC-enabled function module?",
     "title_ru": "Чем BAPI отличается от функционального модуля с удалённым доступом по RFC?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Core"
   },
@@ -2339,7 +2787,7 @@
     "id": "RFC-04",
     "title": "When should BAPI_TRANSACTION_COMMIT or BAPI_TRANSACTION_ROLLBACK be called, and what does WAIT mean?",
     "title_ru": "Когда вызывают BAPI_TRANSACTION_COMMIT или BAPI_TRANSACTION_ROLLBACK и что означает WAIT?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
   },
@@ -2347,7 +2795,7 @@
     "id": "RFC-05",
     "title": "Does a remote call participate in the caller's local SAP LUW?",
     "title_ru": "Участвует ли удалённый вызов в локальной SAP LUW вызывающей программы?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
   },
@@ -2355,7 +2803,7 @@
     "id": "RFC-06",
     "title": "How would you collect results from CALL FUNCTION STARTING NEW TASK?",
     "title_ru": "Как получить результаты CALL FUNCTION STARTING NEW TASK?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
   },
@@ -2363,7 +2811,7 @@
     "id": "RFC-07",
     "title": "How do you prevent parallel RFC processing from exhausting resources?",
     "title_ru": "Как не исчерпать ресурсы при параллельном RFC?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
   },
@@ -2371,7 +2819,7 @@
     "id": "RFC-08",
     "title": "Why are WAIT and implicit database commits important in parallel processing?",
     "title_ru": "Чем важны WAIT и неявная фиксация изменений при параллельной обработке?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
   },
@@ -2379,7 +2827,7 @@
     "id": "RFC-09",
     "title": "How would you design parallel workers that can be restarted safely?",
     "title_ru": "Как организовать параллельные задачи с безопасным перезапуском?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
   },
@@ -2387,7 +2835,7 @@
     "id": "RFC-10",
     "title": "How do you schedule and troubleshoot a classic background job?",
     "title_ru": "Как запланировать фоновое задание в классическом ABAP и найти причину сбоя?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
   },
@@ -2395,7 +2843,7 @@
     "id": "RFC-11",
     "title": "How do application jobs differ from classic report scheduling in ABAP Cloud?",
     "title_ru": "Чем Application Jobs в ABAP Cloud отличаются от классического планирования отчётов?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Applied"
   },
@@ -2403,7 +2851,7 @@
     "id": "RFC-12",
     "title": "Which operational and security checks make RFC or job processing production-ready?",
     "title_ru": "Что проверить перед запуском RFC или фонового задания в рабочей системе?",
-    "topic": "Protocols & integration",
+    "topic": "SAP interfaces & BTP",
     "section": "RFC, BAPI & jobs",
     "level": "Advanced"
   },
@@ -2875,7 +3323,7 @@
     "id": "TEST-01",
     "title": "What makes a useful ABAP Unit test?",
     "title_ru": "Что делает тест ABAP Unit полезным?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Core"
   },
@@ -2883,7 +3331,7 @@
     "id": "TEST-02",
     "title": "How does dependency injection help?",
     "title_ru": "Как помогает внедрение зависимостей (dependency injection)?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Core"
   },
@@ -2891,7 +3339,7 @@
     "id": "TEST-03",
     "title": "How would you test a RAP business object?",
     "title_ru": "Как тестировать бизнес-объект RAP?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -2899,7 +3347,7 @@
     "id": "TEST-04",
     "title": "How do SQL and CDS test doubles help?",
     "title_ru": "Когда использовать тестовые подмены SQL и CDS?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Applied"
   },
@@ -2907,7 +3355,7 @@
     "id": "TEST-05",
     "title": "What does ATC cover and what remains outside it?",
     "title_ru": "Что проверяет ATC и что остаётся вне его?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Core"
   },
@@ -2915,7 +3363,7 @@
     "id": "TEST-06",
     "title": "What security tests would you include?",
     "title_ru": "Какие проверки безопасности нужно включить?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Security & concurrency tests",
     "level": "Applied"
   },
@@ -2923,7 +3371,7 @@
     "id": "TEST-07",
     "title": "How do you test concurrency and rollback?",
     "title_ru": "Как тестировать конкурентные изменения и ROLLBACK?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Security & concurrency tests",
     "level": "Advanced"
   },
@@ -2931,7 +3379,7 @@
     "id": "TEST-08",
     "title": "What would you include in a transport and deployment handoff?",
     "title_ru": "Что передать команде для переноса и развёртывания?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Delivery, compatibility & release evidence",
     "level": "Applied"
   },
@@ -2939,7 +3387,7 @@
     "id": "TEST-09",
     "title": "How would you investigate a production defect?",
     "title_ru": "Как исследовать ошибку в рабочей системе?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Applied"
   },
@@ -2947,7 +3395,7 @@
     "id": "TEST-10",
     "title": "How should you describe tests you have not run?",
     "title_ru": "Как описывать тесты, которые ещё не запускались?",
-    "topic": "Testing, delivery & operations",
+    "topic": "ABAP Unit & ATC",
     "section": "Test design & doubles",
     "level": "Core"
   }

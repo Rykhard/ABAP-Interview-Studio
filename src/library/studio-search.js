@@ -6,7 +6,8 @@ const {searchTokens} = StudyTerms;
 const searchSubjects=new Map(Object.entries({
  architecture:'ARCH',architect:'ARCH',ui5:'FIORI',draft:'RAP',oop:'OO',hana:'SQL',s4hana:'ARCH',
  eml:'RAP',badi:'RICEFW',gateway:'ODATA',pattern:'PAT',save:'RAP',optimization:'SQL',
- performance:'SQL',trace:'SQL',testing:'TEST'
+ performance:'SQL',trace:'SQL',testing:'TEST',forms:'FORM',adobe:'FORM',planviz:'HANA',
+ iflow:'CPI',groovy:'CPI',processdirect:'CPI',mcp:'AI',mentoring:'LEAD',sdd:'LEAD'
 }));
 const alternateSearchQuestions=new Map((studioLocale==='ru'?englishStudyModules:otherLocalePayloads['study-data']).flatMap(module=>module.questions.map(q=>[q.id,q])));
 let searchIndex,previousSearch;
@@ -19,18 +20,21 @@ function makeSearchField(label,text,weight,substantive=true,codeExample=''){
 function getSearchIndex(){
  if(searchIndex)return searchIndex;
  const codeFields=new Map();
+ const skillLabels=new Map(topicFamilies.flatMap(skill=>skill.topics.map(id=>[id,skill.title+' '+skill.titleRu])));
  const alternateTopics=studioLocale==='ru'?englishTopicData:otherLocalePayloads['topic-data'];
  const alternatePlacement=new Map((alternateTopics||[]).flatMap(topic=>topic.sections.flatMap(section=>
   section.questionIds.map(id=>[id,topic.title+' '+section.title]))));
  return searchIndex=all.map(q=>{
   const alternate=alternateSearchQuestions.get(q.id)||{};
   const subject=q.id.split('-')[0];
+  const labels=StudyTerms.concepts(curriculum.questions[q.id]?.keywords);
   const category={ARCH:'architecture architect',OO:'oop',PAT:'pattern',SQL:'query запрос',TEST:'testing'}[subject]||'';
   const fields=[
    ['Question',q.question,160],['Answer',q.answer,112],['Example',q.detail,94],['Common mistake',q.pitfall,66],
    ...['question','answer','detail','pitfall'].map((key,i)=>['EN / RU',alternate[key]||'',[160,112,94,66][i]]),
    ['Topic',[q.topicTitle,q.sectionTitle,subject,category].join(' '),22,false],
    ['EN / RU',alternatePlacement.get(q.id)||'',22,false],
+   ['Topic',skillLabels.get(q.topic)||'',10,false],
    ['Follow-up',[...q.followups||[],...q.signals||[],q.evidence||''].join(' '),55],
    ['EN / RU',[...alternate.followups||[],...alternate.signals||[],alternate.evidence||''].join(' '),55],
    ['Reference',(q.references||[]).map(r=>r.title+' '+r.note).join(' '),10,false],
@@ -42,7 +46,9 @@ function getSearchIndex(){
    if(!codeFields.has(sample.id))codeFields.set(sample.id,makeSearchField('Code',sample.code,101,true,sample.id));
    fields.push(codeFields.get(sample.id));
   }
-  return {q,fields,keys:new Set(fields.flatMap(field=>[...field.keys]))};
+  const keywords=labels.length?makeSearchField('Topic',labels.join(' '),15,false):null;
+  if(keywords)fields.push(keywords);
+  return {q,fields,labels,keywords,keys:new Set(fields.flatMap(field=>[...field.keys]))};
  });
 }
 function globalMatches(query){
@@ -64,6 +70,8 @@ function globalMatches(query){
  const terms=variants.map(item=>item.word),corrected=variants.filter(item=>item.corrected).map(item=>item.word);
  const covers=(keys,item)=>item.keys.some(key=>keys.has(key));
  const phrase=' '+terms.join(' ')+' ';
+ const concept=terms.join(' ');
+ const skill=topicFamilies.find(group=>StudyTerms.concepts([group.title,group.titleRu]).includes(concept));
  const subjects=terms.map(term=>searchSubjects.get(term)||term.toUpperCase());
  const matches=[];
  for(const entry of index){
@@ -104,6 +112,11 @@ function globalMatches(query){
     tier=0;score=500;best=entry.fields[1];
    }
   }
+  // A named skill is a shortcut to its reading topics. Specific queries
+  // still rank the original title, answer, examples and code independently.
+  if(skill?.topics.includes(entry.q.topic)){tier=0;score+=180;best=entry.fields[1];}
+  if(entry.labels.includes(concept)){tier=0;score=900;best=entry.fields[1];}
+  if(best===entry.keywords)best=entry.fields[1];
   if(best===entry.fields[0]||best===entry.fields[4])best=entry.fields[1];
   matches.push({q:entry.q,match:best,score,tier,terms,corrected});
  }

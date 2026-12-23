@@ -307,6 +307,7 @@ In classic systems SWEL shows events recorded while tracing was enabled, and SWI
 **Read and verify this answer:**
 
 - [SAP workflow solution overview](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/fc563415ab87456293406ad0775ad5ae.html) - Use the overview to identify the workflow engine, then check its own logs for the last completed step.
+- [Dialog tasks in SAP Business Workflow](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/4f30e87b847b18c5e10000000a42189e-351.html) - Distinguish possible agents of the task from the recipients of an individual work item.
 
 <details>
 <summary>Visual: Duplicate events and stale approvals</summary>

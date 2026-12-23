@@ -1,0 +1,159 @@
+{
+  "id": "33-abap-tooling",
+  "title": "BOPF, ATC и планы SAP HANA",
+  "intro": "Разберите модель BOPF, настройку проверок и план выполнения запроса.",
+  "sources": [
+    {
+      "title": "Узлы BOPF",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a8ad24908d5847d289a4364ddf45664f/4ed08ba76e391014adc9fffe4e204223.html"
+    },
+    {
+      "title": "Ассоциации в модели BOPF",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/aa7fc5c3c1524844b811735b9373252a/b3df12df0cd442bd841a41d04cf31fb9.html?locale=en-US&state=PRODUCTION&version=1809BW.001"
+    },
+    {
+      "title": "API определений BOPF",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/aa7fc5c3c1524844b811735b9373252a/ae9377d62db442e8a4b08d24068df3cc.html"
+    },
+    {
+      "title": "Проверки BOPF",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_751_IP/aa7fc5c3c1524844b811735b9373252a/19cec23a49bd413ab41873ba95f25a0e.html?locale=en-US&state=PRODUCTION&version=7.51.16"
+    },
+    {
+      "title": "Редактирование вариантов ATC",
+      "url": "https://help.sap.com/docs/abap_platform_bw4hana/c238d694b825421f940829321ffa326a/c32bd35cc5ad4eec938ebdc20a4bc832.html"
+    },
+    {
+      "title": "Создание проверок ATC в ADT",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/f25a06d20dc8462497a0b6ce7fdb24e0.html?locale=en-US&state=PRODUCTION&version=202310.latest"
+    },
+    {
+      "title": "Характеристики Plan Visualizer",
+      "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/9de0171a6027400bb3b9bee385222eff/06c2dbdee81a4f0c966ebc17dd11d791.html?locale=en-US&state=PRODUCTION&version=2.0.08"
+    },
+    {
+      "title": "Фактический план SAP HANA",
+      "url": "https://help.sap.com/docs/hana-cloud/sap-hana-cloud-administration-guide/generate-sql-analyzer-plan-file?locale=en-US&state=PRODUCTION&version=hanacloud"
+    },
+    {
+      "title": "Чтение плана SQL-запроса",
+      "url": "https://help.sap.com/docs/sql-analyzer/sap-hana-sql-analyzer/read-visualized-execution-plan?version=1.5.1"
+    },
+    {
+      "title": "Инструмент SQL Analyzer для SAP HANA",
+      "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/f0c2cd381a39460aab7c20d9bb11f74d.html"
+    }
+  ],
+  "questions": [
+    {
+      "id": "BOPF-01",
+      "level": "Core",
+      "question": "Как в BOPF описать заказ с помощью узлов и ассоциаций?",
+      "answer": "В Business Object Processing Framework узел описывает данные части бизнес-объекта. Корневой узел может хранить шапку заказа, дочерний — позиции. Ассоциация позволяет перейти от конкретного экземпляра к связанным записям.",
+      "detail": "По ключу корня и ассоциации от шапки к позициям найдите строки заказа. Ассоциация может вести и к узлу другого бизнес-объекта, например к продукту.",
+      "pitfall": "Ссылка на продукт не означает, что при удалении заказа нужно удалить и сам продукт.",
+      "references": [
+        {
+          "title": "Узлы BOPF",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a8ad24908d5847d289a4364ddf45664f/4ed08ba76e391014adc9fffe4e204223.html",
+          "note": "Посмотрите, где в бизнес-объекте задают связь родительского и дочернего узлов."
+        },
+        {
+          "title": "Ассоциации в модели BOPF",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/aa7fc5c3c1524844b811735b9373252a/b3df12df0cd442bd841a41d04cf31fb9.html?locale=en-US&state=PRODUCTION&version=1809BW.001",
+          "note": "Сравните навигацию между узлами одного объекта и переход к другому объекту."
+        }
+      ]
+    },
+    {
+      "id": "BOPF-02",
+      "level": "Advanced",
+      "question": "Когда в BOPF нужна детерминация, а когда проверка?",
+      "answer": "Детерминация рассчитывает или меняет данные при заданном событии. Валидация проверяет правило и может вернуть ключи ошибочных записей. Валидация действия проверяет, допустима ли операция в текущем состоянии.",
+      "detail": "После изменения количества пересчитайте сумму позиции. Перед согласованием проверьте наличие позиций и корректность сумм. Для каждого правила настройте момент запуска.",
+      "pitfall": "Пересчёт суммы сам по себе не подтверждает, что запись прошла проверки перед сохранением или действием.",
+      "references": [
+        {
+          "title": "API определений BOPF",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/aa7fc5c3c1524844b811735b9373252a/ae9377d62db442e8a4b08d24068df3cc.html",
+          "note": "Сверьте событие запуска и экземпляры узла, которые получает детерминация."
+        },
+        {
+          "title": "Проверки BOPF",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_751_IP/aa7fc5c3c1524844b811735b9373252a/19cec23a49bd413ab41873ba95f25a0e.html?locale=en-US&state=PRODUCTION&version=7.51.16",
+          "note": "Сравните проверку перед действием с проверкой согласованности данных."
+        }
+      ]
+    },
+    {
+      "id": "ATC-01",
+      "level": "Core",
+      "question": "Почему для одного кода разные варианты проверки ATC дают разные замечания?",
+      "answer": "Вариант ATC определяет набор проверок и их параметры. Сначала сравните выбранные варианты, объекты и системы, в которых выполнялись проверки.",
+      "detail": "В локальном варианте разработчик проверил синтаксис, а в центральном дополнительно действует правило миграции. Сравните результаты на одной версии кода и выясните, какое правило выдало замечание.",
+      "pitfall": "Если правила нет в выбранном варианте, отсутствие замечаний ничего не говорит о соблюдении этого правила.",
+      "references": [
+        {
+          "title": "Редактирование вариантов ATC",
+          "url": "https://help.sap.com/docs/abap_platform_bw4hana/c238d694b825421f940829321ffa326a/c32bd35cc5ad4eec938ebdc20a4bc832.html",
+          "note": "Найдите активные проверки и значения параметров в редакторе варианта."
+        }
+      ]
+    },
+    {
+      "id": "ATC-02",
+      "level": "Advanced",
+      "question": "Как добавить собственную проверку ATC для проектного правила?",
+      "answer": "Сформулируйте правило и проверьте его на правильном и ошибочном коде. Если релиз ABAP Platform поддерживает CHKO в ADT, свяжите проверку с классом реализации и включите её в нужный вариант (CHKV).",
+      "detail": "Для запрещённого API проверьте, что замечание указывает на реальный вызов, а упоминание в комментарии пропускается. Запустите правило на одном пакете и разберите ложные срабатывания.",
+      "pitfall": "После создания класса проверка сама не включится в существующий вариант. Уточните доступный механизм расширения для целевого релиза.",
+      "references": [
+        {
+          "title": "Создание проверок ATC в ADT",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c238d694b825421f940829321ffa326a/f25a06d20dc8462497a0b6ce7fdb24e0.html?locale=en-US&state=PRODUCTION&version=202310.latest",
+          "note": "Проследите связь класса реализации с объектами CHKO и CHKV."
+        }
+      ]
+    },
+    {
+      "id": "HANA-01",
+      "level": "Core",
+      "question": "Чем в PlanViz отличается подготовленный план SAP HANA от выполненного?",
+      "answer": "Подготовленный план показывает решения и оценки оптимизатора. В выполненном плане есть замеры конкретного запуска, например фактическое число строк и время операторов. По ним можно проверить причину замедления.",
+      "detail": "Для одного балансового кода соединение может дать 100 000 строк вместо ожидаемых 500. Сравните оценки и факт при тех же параметрах, затем проверьте ключи соединения и фильтры.",
+      "pitfall": "По подготовленному плану нельзя установить фактическое время медленного бизнес-запроса.",
+      "references": [
+        {
+          "title": "Характеристики Plan Visualizer",
+          "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/9de0171a6027400bb3b9bee385222eff/06c2dbdee81a4f0c966ebc17dd11d791.html?locale=en-US&state=PRODUCTION&version=2.0.08",
+          "note": "Разделите расчётные показатели и метрики, доступные после выполнения."
+        },
+        {
+          "title": "Фактический план SAP HANA",
+          "url": "https://help.sap.com/docs/hana-cloud/sap-hana-cloud-administration-guide/generate-sql-analyzer-plan-file?locale=en-US&state=PRODUCTION&version=hanacloud",
+          "note": "Проверьте, как получить выполненный план для анализа в SAP HANA Cloud."
+        }
+      ]
+    },
+    {
+      "id": "HANA-02",
+      "level": "Advanced",
+      "question": "Как использовать SQL Analyzer, если трассировка ABAP уже выявила дорогой запрос?",
+      "answer": "Откройте план характерного вызова. Проследите число строк после фильтров, соединений и агрегирования. Найдите место резкого роста объёма данных, сравните затраты операторов и проверьте результат после правки.",
+      "detail": "Если позиция соединяется с текстами на всех языках, агрегирование получает лишние строки. До изменения соединения уточните язык и правило подстановки перевода. После правки сравните суммы, пропуски текстов и время.",
+      "pitfall": "Один тяжёлый запрос и тысячи коротких требуют разных решений. Сверьте число вызовов в трассировке ABAP.",
+      "references": [
+        {
+          "title": "Чтение плана SQL-запроса",
+          "url": "https://help.sap.com/docs/sql-analyzer/sap-hana-sql-analyzer/read-visualized-execution-plan?version=1.5.1",
+          "note": "Посмотрите, как по графу плана проследить операции и поток данных."
+        },
+        {
+          "title": "Инструмент SQL Analyzer для SAP HANA",
+          "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/f0c2cd381a39460aab7c20d9bb11f74d.html",
+          "note": "Уточните, какие файлы планов SAP HANA можно открыть в инструменте анализа."
+        }
+      ]
+    }
+  ]
+}

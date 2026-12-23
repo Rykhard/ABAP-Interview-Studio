@@ -2,7 +2,15 @@
 const visualById=new Map(visuals.map(v=>[v.id,v]));
 const visualChoices=new Map();
 const visualsByQuestion=indexByQuestion(visuals);
-function diagramAsset(id){return readStudioData('diagram-data')[studioLocale][id];}
+function diagramAsset(id){
+ const data=readStudioData('diagram-data');
+ const asset=data[studioLocale][id];
+ // Restore only the requested illustration. Index zero is a valid shared tag.
+ if(Array.isArray(asset.svg)){
+  asset.svg=asset.svg.map(part=>typeof part==='number'?data.tags[part]:part).join('');
+ }
+ return asset;
+}
 let diagramInstance=0;
 function diagramMarkup(v){
  const asset=diagramAsset(v.id);

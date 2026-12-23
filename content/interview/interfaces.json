@@ -1,0 +1,142 @@
+[
+  {
+    "questionId": "ODATA-01",
+    "correct": false,
+    "en": {
+      "question": "Can a V2 client always switch to a V4 service by changing only the URL?",
+      "why": "The versions differ in payload conventions and operations. Check the client model and contract.",
+      "probe": "Which response would you compare first?"
+    },
+    "ru": {
+      "question": "Всегда ли клиенту OData V2 достаточно сменить адрес для перехода на V4?",
+      "why": "У версий различаются формат данных и операции. Сверьте клиентскую модель с контрактом сервиса.",
+      "probe": "Какой ответ вы сравните в первую очередь?"
+    }
+  },
+  {
+    "questionId": "ODATA-04",
+    "correct": true,
+    "en": {
+      "question": "Can an OData page contain 20 rows while the matching total is 500?",
+      "why": "A page holds a slice of the result. The requested total covers all matching records before paging.",
+      "probe": "What changes if the client applies another filter?"
+    },
+    "ru": {
+      "question": "Может ли страница OData содержать 20 записей при общем числе найденных записей 500?",
+      "why": "Страница содержит часть результата. Запрошенный итог учитывает все подходящие записи до разбиения на страницы.",
+      "probe": "Как изменится итог при добавлении фильтра?"
+    }
+  },
+  {
+    "questionId": "ODATA-05",
+    "correct": false,
+    "en": {
+      "question": "Should you model an operation that saves an approval as an OData V4 function?",
+      "why": "Functions are side-effect free. An action can change business state.",
+      "probe": "Which HTTP method invokes a V4 action?"
+    },
+    "ru": {
+      "question": "Подходит ли функция OData V4 для операции, которая сохраняет согласование?",
+      "why": "Функция не должна менять состояние данных. Для изменения можно использовать действие.",
+      "probe": "Какой HTTP-метод вызывает действие V4?"
+    }
+  },
+  {
+    "questionId": "ODATA-08",
+    "correct": true,
+    "en": {
+      "question": "In classic SAP Gateway, can DPC_EXT implement the read of an entity set?",
+      "why": "The data provider extension handles operations. MPC_EXT extends the service model.",
+      "probe": "Where would you investigate an incorrect property type?"
+    },
+    "ru": {
+      "question": "Можно ли в классическом SAP Gateway реализовать чтение набора сущностей в DPC_EXT?",
+      "why": "В расширении поставщика данных реализуют операции. MPC_EXT предназначен для расширения модели.",
+      "probe": "Где искать причину неверного типа свойства?"
+    }
+  },
+  {
+    "questionId": "ODATA-09",
+    "correct": false,
+    "en": {
+      "question": "Does a valid CSRF token authorize an order change?",
+      "why": "The token addresses cross-site request forgery. Permission for this order still needs a separate check.",
+      "probe": "Which identity should be used for the business check?"
+    },
+    "ru": {
+      "question": "Даёт ли действительный CSRF-токен право изменить заказ?",
+      "why": "Токен защищает от подделки межсайтовых запросов. Полномочие на изменение этого заказа проверяется отдельно.",
+      "probe": "Для какого пользователя нужно проверить полномочия?"
+    }
+  },
+  {
+    "questionId": "ODATA-11",
+    "correct": true,
+    "en": {
+      "question": "Can a successful outer batch response contain an individual operation error?",
+      "why": "The outer status describes the batch request. Check the individual responses and change sets.",
+      "probe": "How would you link an error to the affected order?"
+    },
+    "ru": {
+      "question": "Может ли в успешном ответе на пакет быть ошибка отдельной операции?",
+      "why": "Внешний статус относится к пакету. Проверьте вложенные ответы и наборы изменений.",
+      "probe": "Как связать ошибку с конкретным заказом?"
+    }
+  },
+  {
+    "questionId": "ODATA-12",
+    "correct": false,
+    "en": {
+      "question": "Is renaming an exposed property safe for every client if its type stays the same?",
+      "why": "Existing bindings and queries can refer to the original name.",
+      "probe": "How could old and new consumers coexist during rollout?"
+    },
+    "ru": {
+      "question": "Безопасно ли переименовать свойство сервиса для всех клиентов, если его тип не меняется?",
+      "why": "Существующие привязки и запросы могут ссылаться на прежнее имя.",
+      "probe": "Как поддержать старых и новых потребителей на время перехода?"
+    }
+  },
+  {
+    "questionId": "HTTP-14",
+    "correct": true,
+    "en": {
+      "question": "Should the caller check the current resource before resolving a stale update?",
+      "why": "A new read lets the caller compare concurrent changes before deciding whether to submit again.",
+      "probe": "Which value should accompany a new conditional update?"
+    },
+    "ru": {
+      "question": "Стоит ли клиенту проверить актуальную версию ресурса при конфликте изменения?",
+      "why": "Повторное чтение позволяет сравнить изменения перед решением о новой отправке.",
+      "probe": "Какое значение передать с новым условным изменением?"
+    }
+  },
+  {
+    "questionId": "RFC-01",
+    "correct": false,
+    "en": {
+      "question": "Can an RFC client invoke any public ABAP class method directly as a function module?",
+      "why": "A public class method is not a remote-enabled function module. The client needs a supported remote contract.",
+      "probe": "What would you check in the function module attributes?"
+    },
+    "ru": {
+      "question": "Может ли RFC-клиент напрямую вызвать любой открытый метод класса ABAP как функциональный модуль?",
+      "why": "Открытый метод класса сам по себе недоступен как функциональный модуль RFC. Нужен поддерживаемый удалённый интерфейс.",
+      "probe": "Что проверить в атрибутах функционального модуля?"
+    }
+  },
+  {
+    "questionId": "BTP-04",
+    "correct": true,
+    "en": {
+      "question": "Can a BTP service binding supply a connected application with access details?",
+      "why": "A binding connects an application to a service instance and provides its connection information.",
+      "probe": "How does a service key differ from an application binding?"
+    },
+    "ru": {
+      "question": "Может ли привязка сервиса BTP передать приложению параметры доступа?",
+      "why": "Привязка связывает приложение с экземпляром сервиса и передаёт сведения для подключения.",
+      "probe": "Чем ключ сервиса отличается от привязки к приложению?"
+    }
+  }
+]

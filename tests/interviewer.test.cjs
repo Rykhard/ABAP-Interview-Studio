@@ -8,9 +8,9 @@ const bank=JSON.parse(html.match(/<script id="toolData" type="application\/json"
 const byId=new Map(bank.questions.map(q=>[q.id,q]));
 
 test('interview prompts use canonical IDs, reasons, probes and bilingual answer keys',()=>{
-  assert.equal(bank.rapid.length,140);
-  assert.equal(new Set(bank.rapid.map(item=>item.questionId)).size,140);
-  assert.equal(bank.rapid.filter(item=>item.correct).length,70);
+  assert.equal(bank.rapid.length,200);
+  assert.equal(new Set(bank.rapid.map(item=>item.questionId)).size,200);
+  assert.equal(bank.rapid.filter(item=>item.correct).length,100);
   for (const item of bank.rapid) {
     assert.ok(byId.has(item.questionId));
     for (const lang of ['en','ru']) {
@@ -25,6 +25,29 @@ test('interview prompts use canonical IDs, reasons, probes and bilingual answer 
     assert.equal(rows.filter(r=>r.correct).length*2,rows.length);
   }
   assert.ok(bank.exercises.every(q=>q.en && q.ru && !q.solution && !q.cases));
+});
+
+test('vacancy skills match the new reading subjects, including individual tools',()=>{
+  const pairs=[
+    ['Adobe Forms','forms'],['MCP','ai-mcp'],['Groovy','CPI-05'],['BOPF','abap-bopf'],
+    ['ProcessDirect','CPI-07'],['App Authorization Variants','IAM-08'],
+    ['Планвиз','sql-plans'],['наставничество','delivery'],['OData','odata'],['SDD','delivery-design']
+  ];
+  for (const [vacancy,key] of pairs) {
+    const plan=planner.build(bank,{vacancy,role:'senior',profile:'general',count:5,seed:23});
+    assert.ok(plan.questions.some(q=>[q.id,q.section,q.topic].includes(key)),vacancy);
+  }
+  assert.deepEqual(planner.detect('Adobe Forms. Без Groovy. IAM.').excluded.map(s=>s.name),['Groovy']);
+  const plan=planner.build(bank,{role:'senior',profile:'integration',count:12,vacancy:'CPI. Без Groovy.'});
+  assert.ok(plan.questions.some(q=>q.topic==='cpi'));
+  assert.ok(!plan.questions.some(q=>q.id==='CPI-05'));
+});
+
+test('the manual picker shares bilingual concept labels with the study library',()=>{
+  for(const [query,id] of [['E2E','INTF-12'],['CI/CD','DELIV-01'],['Печатные формы','FORM-01'],
+    ['REST vs SOAP','HTTP-01'],['DCL','CDS-07'],['авторизация','IAM-01']]){
+    assert.equal(planner.search(bank.questions,query)[0].id,id,query);
+  }
 });
 
 test('each position and level offers stable unique plans and a matching exercise',()=>{
@@ -66,7 +89,7 @@ test('job vocabulary in both languages promotes precise skills and recognizes ex
     assert.ok(rows.some(q=>q.section==='rap-eml'),seed);
     assert.ok(rows.some(q=>q.topic==='cds'),seed);
     assert.ok(rows.some(q=>q.topic==='fiori'),seed);
-    assert.ok(rows.some(q=>q.section==='integration-odata'),seed);
+    assert.ok(rows.some(q=>q.topic==='odata'),seed);
     assert.ok(rows.some(q=>q.topic==='quality'),seed);
     assert.ok(!rows.some(q=>q.section==='integration-rfc' || q.id==='ODATA-13'));
     assert.ok(!JSON.stringify(plan).includes('Develop RAP apps'));
@@ -102,7 +125,7 @@ test('rapid rounds use a balanced, varied subset with level and vacancy relevanc
 
 test('manual replacement search matches compact IDs, multilingual words and topic scope',()=>{
   for (const query of ['odata13','ODATA-13','RFC OData','OData и RFC']) {
-    assert.ok(planner.search(bank.questions,query,'integration').some(q=>q.id==='ODATA-13'),query);
+    assert.ok(planner.search(bank.questions,query,'odata').some(q=>q.id==='ODATA-13'),query);
   }
   assert.ok(planner.search(bank.questions,'RTO RPO','architect').some(q=>q.id==='ARCH-12'));
   assert.ok(planner.search(bank.questions,'submitBatch','fiori').some(q=>q.id==='FIORI-10'));

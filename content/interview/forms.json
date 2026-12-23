@@ -1,0 +1,142 @@
+[
+  {
+    "questionId": "FORM-01",
+    "correct": true,
+    "en": {
+      "question": "Can two SFP templates use different subsets of the same Dictionary interface?",
+      "why": "Each template can select its own fields in the context.",
+      "probe": "Which data could a packing slip omit?"
+    },
+    "ru": {
+      "question": "Могут ли два шаблона SFP брать разные наборы полей из одного интерфейса на основе словаря?",
+      "why": "У каждого шаблона свой контекст, в котором можно выбрать нужные поля.",
+      "probe": "Какие данные можно исключить из упаковочного листа?"
+    }
+  },
+  {
+    "questionId": "FORM-02",
+    "correct": false,
+    "en": {
+      "question": "Does a visible caption prove that the dynamic field has a data binding?",
+      "why": "The caption is part of the layout. The field needs a link to the intended data node.",
+      "probe": "How would you distinguish a header field from an item field with the same name?"
+    },
+    "ru": {
+      "question": "Если подпись видна, значит ли это, что поле привязано к данным?",
+      "why": "Подпись задаётся в макете. Для значения нужна привязка к соответствующему узлу данных.",
+      "probe": "Как отличить одноимённые поля заголовка и позиции?"
+    }
+  },
+  {
+    "questionId": "FORM-03",
+    "correct": true,
+    "en": {
+      "question": "Can the form layout cap the number of displayed rows even when the caller supplied every item?",
+      "why": "A table can have a maximum number of body rows. Extra records can be missing from the rendered table.",
+      "probe": "Which test would distinguish a row limit from a page break problem?"
+    },
+    "ru": {
+      "question": "Может ли макет ограничить число строк, если программа передала все позиции?",
+      "why": "В свойствах таблицы можно задать максимум строк с данными. Лишние позиции могут не попасть в результат.",
+      "probe": "Как отличить лимит строк от ошибки переноса на следующую страницу?"
+    }
+  },
+  {
+    "questionId": "FORM-04",
+    "correct": false,
+    "en": {
+      "question": "Is the generated function module name guaranteed to stay the same after a transport?",
+      "why": "SAP generates the function module in the target system. Resolve its name there from the logical form name.",
+      "probe": "What do you pass to FP_FUNCTION_MODULE_NAME?"
+    },
+    "ru": {
+      "question": "Гарантировано ли совпадение имён сгенерированного модуля до и после переноса?",
+      "why": "В целевой системе SAP генерирует модуль для формы. Его имя нужно получить в этой системе по имени формы.",
+      "probe": "Что нужно передать в FP_FUNCTION_MODULE_NAME?"
+    }
+  },
+  {
+    "questionId": "FORM-05",
+    "correct": false,
+    "en": {
+      "question": "Does GETPDF create a print spool request as well as returning the single PDF?",
+      "why": "In single-form PDF return mode, the application receives the bytes without a print spool request.",
+      "probe": "Which component holds the PDF content?"
+    },
+    "ru": {
+      "question": "Создаёт ли GETPDF запрос в спуле при возврате PDF одной формы?",
+      "why": "В режиме возврата одного PDF приложение получает содержимое документа без запроса на печать в спуле.",
+      "probe": "В каком поле находится содержимое PDF?"
+    }
+  },
+  {
+    "questionId": "FORM-06",
+    "correct": true,
+    "en": {
+      "question": "Can the ADS version check succeed while rendering a test PDF fails?",
+      "why": "Retrieving a version tests communication. Generating a document also exercises the rendering path.",
+      "probe": "Which SAP report would you run to generate a sample document?"
+    },
+    "ru": {
+      "question": "Может ли запрос версии ADS пройти успешно, если тестовый PDF не формируется?",
+      "why": "Запрос версии проверяет связь. Создание документа дополнительно проверяет обработку самой формы.",
+      "probe": "Каким отчётом SAP вы сформируете тестовый документ?"
+    }
+  },
+  {
+    "questionId": "FORM-07",
+    "correct": true,
+    "en": {
+      "question": "Can changing a shared master form affect several document types in Public Edition?",
+      "why": "Each application form that uses the changed master page can inherit the new branding.",
+      "probe": "Which templates would you include in the regression test?"
+    },
+    "ru": {
+      "question": "Может ли изменение общей мастер-формы повлиять на несколько типов документов в Public Edition?",
+      "why": "Новый логотип может появиться во всех формах приложений, которые используют изменённую мастер-страницу.",
+      "probe": "Какие шаблоны вы включите в регрессионную проверку?"
+    }
+  },
+  {
+    "questionId": "FORM-08",
+    "correct": false,
+    "en": {
+      "question": "Does a field appearing on a Public Edition app screen guarantee that the print form can bind it?",
+      "why": "The form uses its own data provider. Check the field in the schema for that template.",
+      "probe": "What would you refresh in Designer after extending the provider?"
+    },
+    "ru": {
+      "question": "Если поле видно в приложении Public Edition, гарантирует ли это доступность поля в печатной форме?",
+      "why": "У формы свой источник данных. Проверьте наличие поля в схеме нужного шаблона.",
+      "probe": "Что вы обновите в Designer после расширения источника данных?"
+    }
+  },
+  {
+    "questionId": "FORM-09",
+    "correct": true,
+    "en": {
+      "question": "Can a German form label appear beside an English item description in the same PDF?",
+      "why": "The label can come from the template while the description comes from the order data. They can have different language sources.",
+      "probe": "How would you identify the origin of each text?"
+    },
+    "ru": {
+      "question": "Может ли в одном PDF подпись поля быть на немецком, а описание позиции — на английском?",
+      "why": "Подпись может приходить из шаблона, а описание из заказа. Язык этих текстов может отличаться.",
+      "probe": "Как определить источник каждого текста?"
+    }
+  },
+  {
+    "questionId": "FORM-10",
+    "correct": false,
+    "en": {
+      "question": "Does a successful sales order PDF preview prove that an email reached the recipient?",
+      "why": "Preview exercises document generation. The output item and email request provide separate evidence of dispatch.",
+      "probe": "What would you verify before sending it again?"
+    },
+    "ru": {
+      "question": "Подтверждает ли успешный предпросмотр PDF заказа доставку письма клиенту?",
+      "why": "Предпросмотр проверяет формирование документа. Сведения об отправке ищите в позиции вывода и запросе на отправку письма.",
+      "probe": "Что проверите перед повторной отправкой?"
+    }
+  }
+]

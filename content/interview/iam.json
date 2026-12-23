@@ -1,0 +1,142 @@
+[
+  {
+    "questionId": "IAM-01",
+    "correct": true,
+    "en": {
+      "question": "Can an app require a second business catalog for a master data lookup?",
+      "why": "A related function may depend on content supplied by another catalog.",
+      "probe": "Which lookup would you test before releasing a purchasing role?"
+    },
+    "ru": {
+      "question": "Может ли для выбора основных данных в приложении понадобиться второй бизнес-каталог?",
+      "why": "Вспомогательная функция может зависеть от содержимого другого каталога.",
+      "probe": "Какую справку по значениям вы проверите перед выпуском роли закупщика?"
+    }
+  },
+  {
+    "questionId": "IAM-02",
+    "correct": false,
+    "en": {
+      "question": "Does the role context preview in Manage Launchpad Pages verify that every IAM app is active?",
+      "why": "The preview can show a tile without checking the activation status of its IAM app.",
+      "probe": "Where would you confirm the active permissions for that role?"
+    },
+    "ru": {
+      "question": "Учитывает ли Manage Launchpad Pages статус активации IAM-приложений при просмотре страницы в контексте роли?",
+      "why": "Страница может показать плитку без проверки статуса активации IAM-приложения.",
+      "probe": "Где вы проверите, какие полномочия включены в этой роли?"
+    }
+  },
+  {
+    "questionId": "IAM-03",
+    "correct": true,
+    "en": {
+      "question": "Can a business role make more partners available in Value Help than in Read?",
+      "why": "The role can permit a wider selection list while keeping access to the records restricted.",
+      "probe": "What would you check if the partner appears in the list but the details are denied?"
+    },
+    "ru": {
+      "question": "Можно ли в одной бизнес-роли разрешить выбор большего числа партнёров, чем просмотр их карточек?",
+      "why": "Для справки по значениям можно задать более широкий доступ, сохранив ограничения на чтение.",
+      "probe": "Что вы проверите, если партнёр есть в списке, а его карточка недоступна?"
+    }
+  },
+  {
+    "questionId": "IAM-04",
+    "correct": false,
+    "en": {
+      "question": "Can two partial authorizations combine to satisfy a single AUTHORITY-CHECK on both fields?",
+      "why": "At least one authorization must cover every field value tested together.",
+      "probe": "Which positive case would you pair with the denied plant change?"
+    },
+    "ru": {
+      "question": "Могут ли два полномочия дополнить друг друга по полям в одной активной проверке AUTHORITY-CHECK?",
+      "why": "Все проверяемые значения должны одновременно входить хотя бы в одно полномочие по объекту.",
+      "probe": "Какой разрешённый случай вы проверите вместе с запретом изменения на заводе A?"
+    }
+  },
+  {
+    "questionId": "IAM-05",
+    "correct": true,
+    "en": {
+      "question": "If WERKS uses DUMMY, does an active AUTHORITY-CHECK still test the supplied ACTVT value?",
+      "why": "DUMMY applies to WERKS alone. The comparison for ACTVT still runs.",
+      "probe": "What additional input is needed for a plant-specific decision?"
+    },
+    "ru": {
+      "question": "Если для WERKS указано DUMMY, проверяет ли активный AUTHORITY-CHECK переданное значение ACTVT?",
+      "why": "DUMMY относится только к WERKS. Значение ACTVT по-прежнему проверяется.",
+      "probe": "Каких данных не хватает для проверки доступа к конкретному заводу?"
+    }
+  },
+  {
+    "questionId": "IAM-06",
+    "correct": false,
+    "en": {
+      "question": "Does SU53 give you the full sequence of authorization checks for a transaction?",
+      "why": "SU53 shows recent failures. A trace can capture the checks during the operation.",
+      "probe": "How would you distinguish a failed optional check from the one blocking Save?"
+    },
+    "ru": {
+      "question": "Показывает ли SU53 всю последовательность проверок полномочий за транзакцию?",
+      "why": "SU53 показывает недавние отказы. Последовательность проверок за время операции можно записать в трассировку.",
+      "probe": "Как отличить отказ для дополнительной функции от проверки, которая блокирует сохранение?"
+    }
+  },
+  {
+    "questionId": "IAM-07",
+    "correct": true,
+    "en": {
+      "question": "Can one IAM app in SAP BTP ABAP environment define permissions for several business services?",
+      "why": "A developer can group related services in one IAM app when their permissions belong together.",
+      "probe": "When would you split activities into separate IAM apps?"
+    },
+    "ru": {
+      "question": "Может ли одно IAM-приложение в SAP BTP ABAP environment определять права для нескольких бизнес-сервисов?",
+      "why": "Разработчик может объединить связанные сервисы в одном IAM-приложении, если их права нужно выдавать вместе.",
+      "probe": "Когда вы разделите операции между разными IAM-приложениями?"
+    }
+  },
+  {
+    "questionId": "IAM-08",
+    "correct": false,
+    "en": {
+      "question": "Does a role with only the display variant for F1303 also grant permission to assign users to roles?",
+      "why": "Role assignment requires a suitable permission and its prerequisites. Display alone covers viewing.",
+      "probe": "Which other assignments would you check before approving this role for an auditor?"
+    },
+    "ru": {
+      "question": "Даёт ли роль только с вариантом просмотра F1303 право назначать пользователей ролям?",
+      "why": "Для назначения нужно соответствующее полномочие с учётом зависимостей. Вариант просмотра даёт доступ к чтению.",
+      "probe": "Какие ещё назначения вы проверите, прежде чем согласовать роль аудитору?"
+    }
+  },
+  {
+    "questionId": "IAM-09",
+    "correct": true,
+    "en": {
+      "question": "Can adding a reporting role widen the set of sales orders a user can read?",
+      "why": "A second role can grant additional sales organizations for the same read operation.",
+      "probe": "How would you preserve access for colleagues who still need the wider reporting scope?"
+    },
+    "ru": {
+      "question": "Может ли назначение роли для отчётности расширить список доступных для чтения заказов?",
+      "why": "Вторая роль может разрешить ту же операцию чтения для других сбытовых организаций.",
+      "probe": "Как сохранить доступ коллегам, которым по-прежнему нужны отчёты по всем этим организациям?"
+    }
+  },
+  {
+    "questionId": "IAM-10",
+    "correct": false,
+    "en": {
+      "question": "In SAP BTP ABAP environment, does a successor IAM app become active automatically when an upgrade adds it to a catalog already in use?",
+      "why": "The new IAM app stays inactive until it is enabled. Review the impacted roles before activation.",
+      "probe": "Which allowed and denied operations would you test for a display-only user?"
+    },
+    "ru": {
+      "question": "Включится ли новое IAM-приложение автоматически, если при обновлении SAP BTP ABAP environment оно заменяет прежнее в действующем каталоге?",
+      "why": "Замену нужно активировать явно. Сначала проверьте роли, для которых она предназначена.",
+      "probe": "Какие разрешённые и запрещённые операции вы проверите у пользователя с правом просмотра?"
+    }
+  }
+]

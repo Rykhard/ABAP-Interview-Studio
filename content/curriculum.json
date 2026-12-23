@@ -66,7 +66,13 @@
       "level": "Applied"
     },
     "OO-01": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "ABAP OO",
+        "ООП в ABAP",
+        "object oriented ABAP",
+        "ООП"
+      ]
     },
     "OO-02": {
       "level": "Core"
@@ -144,7 +150,15 @@
       "level": "Applied"
     },
     "SQL-10": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "ST05",
+        "ST12",
+        "SQL trace",
+        "SQL трассировка",
+        "trace",
+        "трассировка"
+      ]
     },
     "SQL-11": {
       "level": "Applied"
@@ -180,7 +194,13 @@
       "level": "Core"
     },
     "CDS-07": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "DCL",
+        "CDS DCL",
+        "CDS access control",
+        "права в CDS"
+      ]
     },
     "CDS-08": {
       "level": "Applied"
@@ -219,7 +239,12 @@
       "level": "Applied"
     },
     "RAP-08": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "EML",
+        "READ ENTITIES",
+        "MODIFY ENTITIES"
+      ]
     },
     "RAP-09": {
       "level": "Applied"
@@ -318,7 +343,14 @@
       "level": "Core"
     },
     "ODATA-09": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "403 CSRF",
+        "CSRF 403",
+        "ошибка 403",
+        "SAP Gateway CSRF",
+        "CSRF token"
+      ]
     },
     "ODATA-10": {
       "level": "Applied"
@@ -396,7 +428,11 @@
       "level": "Core"
     },
     "BTP-05": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "Cloud Foundry",
+        "клауд фаундри"
+      ]
     },
     "BTP-06": {
       "level": "Applied"
@@ -438,7 +474,11 @@
       "level": "Applied"
     },
     "RICEFW-09": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "согласование",
+        "workflow"
+      ]
     },
     "RICEFW-10": {
       "level": "Core"
@@ -450,10 +490,18 @@
       "level": "Advanced"
     },
     "RICEFW-13": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "экземпляр процесса",
+        "workflow log"
+      ]
     },
     "RICEFW-14": {
-      "level": "Advanced"
+      "level": "Advanced",
+      "keywords": [
+        "E2E workflow",
+        "сквозной тест процесса"
+      ]
     },
     "RICEFW-15": {
       "level": "Applied"
@@ -468,7 +516,12 @@
       "level": "Applied"
     },
     "TEST-04": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "test doubles",
+        "тестовые двойники",
+        "двойники"
+      ]
     },
     "TEST-05": {
       "level": "Core"
@@ -489,7 +542,13 @@
       "level": "Core"
     },
     "HTTP-01": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "REST SOAP",
+        "SOAP REST",
+        "SOAP",
+        "HTTP and REST"
+      ]
     },
     "HTTP-02": {
       "level": "Core"
@@ -537,7 +596,12 @@
       "level": "Core"
     },
     "RFC-03": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "BAPI",
+        "RFC BAPI",
+        "BAPI RFC"
+      ]
     },
     "RFC-04": {
       "level": "Applied"
@@ -600,13 +664,22 @@
       "level": "Applied"
     },
     "INTF-12": {
-      "level": "Advanced"
+      "level": "Advanced",
+      "keywords": [
+        "E2E",
+        "E2E testing",
+        "сквозное тестирование",
+        "end-to-end testing"
+      ]
     },
     "CLOUD-01": {
       "level": "Advanced"
     },
     "CLOUD-02": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "ABAP Cloud"
+      ]
     },
     "CLOUD-03": {
       "level": "Applied"
@@ -1017,7 +1090,12 @@
       "level": "Advanced"
     },
     "DELIV-01": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "CI/CD",
+        "CICD",
+        "abapGit"
+      ]
     },
     "RAP-18": {
       "level": "Core"
@@ -1029,7 +1107,11 @@
       "level": "Applied"
     },
     "RAP-21": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "READ ENTITIES BY",
+        "read by association"
+      ]
     },
     "RAP-22": {
       "level": "Core"
@@ -1122,63 +1204,303 @@
       "level": "Applied"
     },
     "ARCH-10": {
-      "level": "Advanced"
+      "level": "Advanced",
+      "keywords": [
+        "S/4HANA migration",
+        "S/4HANA переход",
+        "переход на S/4HANA",
+        "миграция на S/4HANA",
+        "Brownfield Greenfield"
+      ]
     },
     "ARCH-11": {
       "level": "Advanced"
     },
     "ARCH-12": {
       "level": "Advanced"
+    },
+    "IAM-01": {
+      "level": "Core",
+      "keywords": [
+        "IAM",
+        "роли и полномочия",
+        "business roles",
+        "бизнес-роли",
+        "авторизация"
+      ]
+    },
+    "IAM-02": {
+      "level": "Core"
+    },
+    "IAM-03": {
+      "level": "Core"
+    },
+    "IAM-04": {
+      "level": "Applied",
+      "keywords": [
+        "authorization object",
+        "authorization objects",
+        "объекты полномочий",
+        "полномочия",
+        "AUTHORITY-CHECK"
+      ]
+    },
+    "IAM-05": {
+      "level": "Applied"
+    },
+    "IAM-06": {
+      "level": "Applied"
+    },
+    "IAM-07": {
+      "level": "Applied"
+    },
+    "IAM-08": {
+      "level": "Applied",
+      "keywords": [
+        "App Authorization Variants",
+        "варианты полномочий приложений"
+      ]
+    },
+    "IAM-09": {
+      "level": "Advanced"
+    },
+    "IAM-10": {
+      "level": "Advanced"
+    },
+    "BOPF-01": {
+      "level": "Core",
+      "keywords": [
+        "BOPF"
+      ]
+    },
+    "BOPF-02": {
+      "level": "Applied"
+    },
+    "ATC-01": {
+      "level": "Core",
+      "keywords": [
+        "ATC",
+        "вариант проверки ATC",
+        "ATC variant"
+      ]
+    },
+    "ATC-02": {
+      "level": "Applied",
+      "keywords": [
+        "custom ATC check",
+        "свои проверки ATC"
+      ]
+    },
+    "HANA-01": {
+      "level": "Core",
+      "keywords": [
+        "PlanViz",
+        "план выполнения HANA"
+      ]
+    },
+    "HANA-02": {
+      "level": "Applied"
+    },
+    "AI-01": {
+      "level": "Core"
+    },
+    "AI-02": {
+      "level": "Core"
+    },
+    "AI-03": {
+      "level": "Core"
+    },
+    "AI-04": {
+      "level": "Applied",
+      "keywords": [
+        "MCP",
+        "Model Context Protocol",
+        "MCP сервер"
+      ]
+    },
+    "AI-05": {
+      "level": "Applied"
+    },
+    "AI-06": {
+      "level": "Applied"
+    },
+    "AI-07": {
+      "level": "Applied"
+    },
+    "AI-08": {
+      "level": "Applied"
+    },
+    "AI-09": {
+      "level": "Advanced"
+    },
+    "AI-10": {
+      "level": "Advanced"
+    },
+    "LEAD-01": {
+      "level": "Core",
+      "keywords": [
+        "SDD",
+        "technical leadership",
+        "техническое руководство"
+      ]
+    },
+    "LEAD-02": {
+      "level": "Core"
+    },
+    "LEAD-03": {
+      "level": "Core"
+    },
+    "LEAD-04": {
+      "level": "Applied"
+    },
+    "LEAD-05": {
+      "level": "Applied"
+    },
+    "LEAD-06": {
+      "level": "Applied",
+      "keywords": [
+        "mentoring",
+        "менторство",
+        "наставничество"
+      ]
+    },
+    "LEAD-07": {
+      "level": "Applied"
+    },
+    "LEAD-08": {
+      "level": "Applied"
+    },
+    "LEAD-09": {
+      "level": "Advanced"
+    },
+    "LEAD-10": {
+      "level": "Advanced"
+    },
+    "FORM-01": {
+      "level": "Core",
+      "keywords": [
+        "Adobe Forms",
+        "Adobe Form",
+        "печатные формы",
+        "формы Adobe",
+        "формы",
+        "SFP"
+      ]
+    },
+    "FORM-02": {
+      "level": "Core"
+    },
+    "FORM-03": {
+      "level": "Core"
+    },
+    "FORM-04": {
+      "level": "Applied"
+    },
+    "FORM-05": {
+      "level": "Applied"
+    },
+    "FORM-06": {
+      "level": "Applied"
+    },
+    "FORM-07": {
+      "level": "Applied"
+    },
+    "FORM-08": {
+      "level": "Applied"
+    },
+    "FORM-09": {
+      "level": "Advanced"
+    },
+    "FORM-10": {
+      "level": "Advanced"
+    },
+    "CPI-01": {
+      "level": "Core",
+      "keywords": [
+        "SAP Integration Suite",
+        "CPI",
+        "iFlow",
+        "Cloud Integration",
+        "интеграция",
+        "integration"
+      ]
+    },
+    "CPI-02": {
+      "level": "Core"
+    },
+    "CPI-03": {
+      "level": "Core"
+    },
+    "CPI-04": {
+      "level": "Applied"
+    },
+    "CPI-05": {
+      "level": "Applied"
+    },
+    "CPI-06": {
+      "level": "Applied"
+    },
+    "CPI-07": {
+      "level": "Applied",
+      "keywords": [
+        "ProcessDirect",
+        "Process Direct"
+      ]
+    },
+    "CPI-08": {
+      "level": "Applied"
+    },
+    "CPI-09": {
+      "level": "Advanced"
+    },
+    "CPI-10": {
+      "level": "Advanced"
     }
   },
   "paths": [
     {
-      "topic": "cloud",
-      "title": "ABAP Cloud: model, APIs and placement",
-      "titleRu": "ABAP Cloud и выбор места для расширения",
-      "goal": "Explain the development model, distinguish read and write APIs, and justify where a small extension belongs.",
-      "goalRu": "Сравните API для чтения и записи. Обоснуйте, где лучше разместить небольшое расширение.",
+      "topic": "abap",
+      "title": "ABAP foundations: values, tables and objects",
+      "titleRu": "Значения, таблицы и объекты в ABAP",
+      "goal": "Choose a basic data representation, explain object initialization and distinguish the problems solved by Factory, Facade and Singleton.",
+      "goalRu": "Выберите структуру данных, разберите создание объекта и сравните паттерны Factory, Facade и Singleton.",
       "questionIds": [
-        "CLOUD-02",
-        "CLOUD-11",
-        "CLOUD-09",
-        "CLOUD-03",
-        "CLOUD-14",
-        "CLOUD-05",
-        "CLOUD-01",
-        "CLOUD-04"
+        "ABAP-05",
+        "ABAP-04",
+        "ABAP-01",
+        "OO-01",
+        "OO-02",
+        "OO-05",
+        "OO-17",
+        "OO-16"
       ],
       "prerequisites": {
-        "CLOUD-11": [
-          "CLOUD-02"
+        "ABAP-04": [
+          "ABAP-05"
         ],
-        "CLOUD-09": [
-          "CLOUD-02"
+        "ABAP-01": [
+          "ABAP-05"
         ],
-        "CLOUD-03": [
-          "CLOUD-02",
-          "CLOUD-11"
+        "OO-02": [
+          "OO-01"
         ],
-        "CLOUD-14": [
-          "CLOUD-09"
+        "OO-05": [
+          "OO-01"
         ],
-        "CLOUD-05": [
-          "CLOUD-11"
+        "OO-17": [
+          "OO-05"
         ],
-        "CLOUD-01": [
-          "CLOUD-14",
-          "CLOUD-05"
-        ],
-        "CLOUD-04": [
-          "CLOUD-05"
+        "OO-16": [
+          "OO-02",
+          "OO-05"
         ]
       },
       "checkpoint": {
-        "questionId": "CLOUD-04",
-        "prompt": "Two teams place their code in separate software components, but each uses the other's database row types. Can they now release independently?",
-        "promptRu": "Две команды разделили код по программным компонентам, но используют типы таблиц друг друга. Могут ли они теперь выпускать изменения независимо?",
-        "answer": "Shared persistence types still tie the releases together. Give the boundary a small public interface and an owner. Check compatibility with existing consumers before scheduling independent releases.",
-        "answerRu": "Общие типы данных по-прежнему связывают компоненты. Выделите небольшой публичный интерфейс, назначьте владельца и проверьте совместимость со старыми клиентами. До этого выпуски может потребоваться согласовывать."
+        "questionId": "OO-16",
+        "prompt": "A delivery preview must choose a carrier calculator and coordinate reading the order, calculating package sizes and requesting a price. Which jobs suit Factory and Facade? Is Singleton required?",
+        "promptRu": "Для расчёта доставки нужно выбрать перевозчика, прочитать заказ, определить размеры упаковки и получить цену. Какие задачи решат фабрика и фасад? Нужен ли одиночка?",
+        "answer": "A Factory selects and creates a carrier calculator. A Facade coordinates the preview through one call. Neither requires a Singleton. Choose object lifetime separately.",
+        "answerRu": "Фабрика выбирает и создаёт подходящий калькулятор. Фасад объединяет шаги расчёта в одной операции. Одиночка здесь не обязателен. Количество экземпляров и время их жизни выбирают отдельно."
       }
     },
     {
@@ -1227,6 +1549,140 @@
         "promptRu": "Глобальная проверка разрешила изменение. Пользователь вправе менять проекты балансовой единицы 1000, но выбрал проект из 2000. Достаточно ли общего разрешения?",
         "answer": "No. Check instance authorization for the selected project. If the caller changes CompanyCode, also check the proposed value. Permissions for the original record alone cannot authorize the move.",
         "answerRu": "Нет. Для выбранной записи нужна проверка полномочий на уровне экземпляра. При изменении CompanyCode проверьте и новое значение. Доступ к прежней записи не даёт прав на новую балансовую единицу."
+      }
+    },
+    {
+      "topic": "cds",
+      "title": "CDS: model rows, relationships and read access",
+      "titleRu": "Модель CDS, связи и доступ к данным",
+      "goal": "Explain a CDS model's identity and relationships, then check read access at the entity a consumer actually uses.",
+      "goalRu": "Разберите ключи и связи модели. Проверьте права на чтение той сущности, к которой обращается клиент.",
+      "questionIds": [
+        "CDS-01",
+        "CDS-02",
+        "CDS-11",
+        "CDS-03",
+        "CDS-04",
+        "CDS-05",
+        "CDS-08",
+        "CDS-07"
+      ],
+      "prerequisites": {
+        "CDS-02": [
+          "CDS-01"
+        ],
+        "CDS-11": [
+          "CDS-01"
+        ],
+        "CDS-03": [
+          "CDS-11"
+        ],
+        "CDS-04": [
+          "CDS-03"
+        ],
+        "CDS-05": [
+          "CDS-01"
+        ],
+        "CDS-08": [
+          "CDS-05"
+        ],
+        "CDS-07": [
+          "CDS-05"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "CDS-07",
+        "prompt": "Lea may read sales organization A. A base CDS view has DCL, but the exposed consumption view also returns order B1 from organization B. Is the base DCL enough?",
+        "promptRu": "Лее разрешены только продажи сбытовой организации A. На базовом представлении есть DCL, но опубликованное представление возвращает и заказ организации B. Достаточно ли базового DCL?",
+        "answer": "No. Check access control on the exposed entity and any explicit inheritance and field mapping. Test the list and value helps with a restricted role. Check RAP operation permissions separately.",
+        "answerRu": "Нет. Проверьте правила для публикуемой сущности и явное наследование условий. Под ограниченной ролью протестируйте и список, и справку по значениям. Для операций RAP проверяйте полномочия отдельно."
+      }
+    },
+    {
+      "topic": "odata",
+      "title": "From a list request to a safe update",
+      "titleRu": "От чтения списка до безопасного изменения",
+      "goal": "Choose a protocol, shape a query and check the response of each operation.",
+      "goalRu": "Выберите протокол, составьте запрос и проверьте ответ каждой операции.",
+      "questionIds": [
+        "ODATA-13",
+        "ODATA-01",
+        "ODATA-02",
+        "ODATA-03",
+        "ODATA-04",
+        "ODATA-05",
+        "ODATA-06",
+        "ODATA-07"
+      ],
+      "prerequisites": {
+        "ODATA-02": [
+          "ODATA-01"
+        ],
+        "ODATA-03": [
+          "ODATA-02"
+        ],
+        "ODATA-04": [
+          "ODATA-03"
+        ],
+        "ODATA-07": [
+          "ODATA-05"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "ODATA-07",
+        "prompt": "A client sends two order changes in a single batch but in separate changesets. Can the first change persist if the second fails?",
+        "promptRu": "Клиент отправил изменения двух заказов одним пакетом, но в разных наборах изменений. Может ли первое сохраниться при ошибке второго?",
+        "answer": "Yes. Each changeset is atomic. Separate changesets do not share that guarantee. Inspect both responses and check the saved orders.",
+        "answerRu": "Да. Атомарность гарантирована внутри одного набора изменений. На разные наборы она не распространяется. Проверьте оба ответа и состояние заказов."
+      }
+    },
+    {
+      "topic": "cloud",
+      "title": "ABAP Cloud: model, APIs and placement",
+      "titleRu": "ABAP Cloud и выбор места для расширения",
+      "goal": "Explain the development model, distinguish read and write APIs, and justify where a small extension belongs.",
+      "goalRu": "Сравните API для чтения и записи. Обоснуйте, где лучше разместить небольшое расширение.",
+      "questionIds": [
+        "CLOUD-02",
+        "CLOUD-11",
+        "CLOUD-09",
+        "CLOUD-03",
+        "CLOUD-14",
+        "CLOUD-05",
+        "CLOUD-01",
+        "CLOUD-04"
+      ],
+      "prerequisites": {
+        "CLOUD-11": [
+          "CLOUD-02"
+        ],
+        "CLOUD-09": [
+          "CLOUD-02"
+        ],
+        "CLOUD-03": [
+          "CLOUD-02",
+          "CLOUD-11"
+        ],
+        "CLOUD-14": [
+          "CLOUD-09"
+        ],
+        "CLOUD-05": [
+          "CLOUD-11"
+        ],
+        "CLOUD-01": [
+          "CLOUD-14",
+          "CLOUD-05"
+        ],
+        "CLOUD-04": [
+          "CLOUD-05"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "CLOUD-04",
+        "prompt": "Two teams place their code in separate software components, but each uses the other's database row types. Can they now release independently?",
+        "promptRu": "Две команды разделили код по программным компонентам, но используют типы таблиц друг друга. Могут ли они теперь выпускать изменения независимо?",
+        "answer": "Shared persistence types still tie the releases together. Give the boundary a small public interface and an owner. Check compatibility with existing consumers before scheduling independent releases.",
+        "answerRu": "Общие типы данных по-прежнему связывают компоненты. Выделите небольшой публичный интерфейс, назначьте владельца и проверьте совместимость со старыми клиентами. До этого выпуски может потребоваться согласовывать."
       }
     },
     {
@@ -1280,50 +1736,51 @@
       }
     },
     {
-      "topic": "cds",
-      "title": "CDS: model rows, relationships and read access",
-      "titleRu": "Модель CDS, связи и доступ к данным",
-      "goal": "Explain a CDS model's identity and relationships, then check read access at the entity a consumer actually uses.",
-      "goalRu": "Разберите ключи и связи модели. Проверьте права на чтение той сущности, к которой обращается клиент.",
+      "topic": "extensions",
+      "title": "Enhancement and workflow foundations",
+      "titleRu": "Расширения и согласование заявок",
+      "goal": "Distinguish extension mechanisms and workflow building blocks, then explain a reliable submission and a meaningful end-to-end test.",
+      "goalRu": "Сравните точки расширения и этапы согласования. Продумайте проверку всего процесса с повторной отправкой ответа.",
       "questionIds": [
-        "CDS-01",
-        "CDS-02",
-        "CDS-11",
-        "CDS-03",
-        "CDS-04",
-        "CDS-05",
-        "CDS-08",
-        "CDS-07"
+        "RICEFW-01",
+        "RICEFW-03",
+        "RICEFW-04",
+        "RICEFW-09",
+        "RICEFW-10",
+        "RICEFW-13",
+        "RICEFW-11",
+        "RICEFW-14"
       ],
       "prerequisites": {
-        "CDS-02": [
-          "CDS-01"
+        "RICEFW-03": [
+          "RICEFW-01"
         ],
-        "CDS-11": [
-          "CDS-01"
+        "RICEFW-04": [
+          "RICEFW-03"
         ],
-        "CDS-03": [
-          "CDS-11"
+        "RICEFW-09": [
+          "RICEFW-01"
         ],
-        "CDS-04": [
-          "CDS-03"
+        "RICEFW-10": [
+          "RICEFW-09"
         ],
-        "CDS-05": [
-          "CDS-01"
+        "RICEFW-13": [
+          "RICEFW-10"
         ],
-        "CDS-08": [
-          "CDS-05"
+        "RICEFW-11": [
+          "RICEFW-10"
         ],
-        "CDS-07": [
-          "CDS-05"
+        "RICEFW-14": [
+          "RICEFW-11",
+          "RICEFW-13"
         ]
       },
       "checkpoint": {
-        "questionId": "CDS-07",
-        "prompt": "Lea may read sales organization A. A base CDS view has DCL, but the exposed consumption view also returns order B1 from organization B. Is the base DCL enough?",
-        "promptRu": "Лее разрешены только продажи сбытовой организации A. На базовом представлении есть DCL, но опубликованное представление возвращает и заказ организации B. Достаточно ли базового DCL?",
-        "answer": "No. Check access control on the exposed entity and any explicit inheritance and field mapping. Test the list and value helps with a restricted role. Check RAP operation permissions separately.",
-        "answerRu": "Нет. Проверьте правила для публикуемой сущности и явное наследование условий. Под ограниченной ролью протестируйте и список, и справку по значениям. Для операций RAP проверяйте полномочия отдельно."
+        "questionId": "RICEFW-14",
+        "prompt": "A request is submitted, then changed before the manager answers. The old approval callback arrives. What should an end-to-end test verify?",
+        "promptRu": "Заявку изменили, пока она была у руководителя. Затем пришло согласование прежней версии. Что проверить в сквозном тесте?",
+        "answer": "An old decision must not approve a newer version. Verify the request state, audit history and repeat delivery of the same decision. Confirm permissions and delivery in the integrated system.",
+        "answerRu": "Старое решение не должно согласовать новую версию. Проверьте состояние заявки, историю и повторную доставку решения. Отдельно подтвердите полномочия и доставку в тестовой системе."
       }
     },
     {
@@ -1372,112 +1829,57 @@
       }
     },
     {
-      "topic": "abap",
-      "title": "ABAP foundations: values, tables and objects",
-      "titleRu": "Значения, таблицы и объекты в ABAP",
-      "goal": "Choose a basic data representation, explain object initialization and distinguish the problems solved by Factory, Facade and Singleton.",
-      "goalRu": "Выберите структуру данных, разберите создание объекта и сравните паттерны Factory, Facade и Singleton.",
+      "topic": "forms",
+      "title": "From bound fields to a printed form",
+      "titleRu": "От привязки полей до печати",
+      "goal": "Follow the data into the template and distinguish rendering from delivery.",
+      "goalRu": "Проследите путь данных до шаблона и разделите создание PDF и его отправку.",
       "questionIds": [
-        "ABAP-05",
-        "ABAP-04",
-        "ABAP-01",
-        "OO-01",
-        "OO-02",
-        "OO-05",
-        "OO-17",
-        "OO-16"
+        "FORM-01",
+        "FORM-02",
+        "FORM-03",
+        "FORM-04",
+        "FORM-05",
+        "FORM-07",
+        "FORM-09",
+        "FORM-10"
       ],
       "prerequisites": {
-        "ABAP-04": [
-          "ABAP-05"
+        "FORM-02": [
+          "FORM-01"
         ],
-        "ABAP-01": [
-          "ABAP-05"
+        "FORM-03": [
+          "FORM-02"
         ],
-        "OO-02": [
-          "OO-01"
+        "FORM-05": [
+          "FORM-04"
         ],
-        "OO-05": [
-          "OO-01"
+        "FORM-09": [
+          "FORM-07"
         ],
-        "OO-17": [
-          "OO-05"
-        ],
-        "OO-16": [
-          "OO-02",
-          "OO-05"
+        "FORM-10": [
+          "FORM-07"
         ]
       },
       "checkpoint": {
-        "questionId": "OO-16",
-        "prompt": "A delivery preview must choose a carrier calculator and coordinate reading the order, calculating package sizes and requesting a price. Which jobs suit Factory and Facade? Is Singleton required?",
-        "promptRu": "Для расчёта доставки нужно выбрать перевозчика, прочитать заказ, определить размеры упаковки и получить цену. Какие задачи решат фабрика и фасад? Нужен ли одиночка?",
-        "answer": "A Factory selects and creates a carrier calculator. A Facade coordinates the preview through one call. Neither requires a Singleton. Choose object lifetime separately.",
-        "answerRu": "Фабрика выбирает и создаёт подходящий калькулятор. Фасад объединяет шаги расчёта в одной операции. Одиночка здесь не обязателен. Количество экземпляров и время их жизни выбирают отдельно."
-      }
-    },
-    {
-      "topic": "sql",
-      "title": "SQL foundations: correct results before speed",
-      "titleRu": "Корректность и скорость запроса SQL",
-      "goal": "Reason about NULL, grouping and joins, then choose measurements before considering a more complex database implementation.",
-      "goalRu": "Проверьте NULL, группировку и соединение таблиц. Определите, что измерить перед переносом расчёта в базу.",
-      "questionIds": [
-        "SQL-01",
-        "SQL-05",
-        "SQL-06",
-        "SQL-04",
-        "SQL-07",
-        "SQL-09",
-        "SQL-10",
-        "SQL-14"
-      ],
-      "prerequisites": {
-        "SQL-05": [
-          "SQL-01"
-        ],
-        "SQL-06": [
-          "SQL-01"
-        ],
-        "SQL-04": [
-          "SQL-05"
-        ],
-        "SQL-07": [
-          "SQL-04"
-        ],
-        "SQL-09": [
-          "SQL-06",
-          "SQL-07"
-        ],
-        "SQL-10": [
-          "SQL-09"
-        ],
-        "SQL-14": [
-          "SQL-01",
-          "SQL-10"
-        ]
-      },
-      "checkpoint": {
-        "questionId": "SQL-14",
-        "prompt": "A calculation transfers a large dataset to ABAP and back. Is rewriting it in AMDP enough to prove an improvement?",
-        "promptRu": "При расчёте большой набор данных передаётся из базы в ABAP и обратно. Достаточно ли переписать его на AMDP, чтобы подтвердить ускорение?",
-        "answer": "No. Compare against ABAP SQL or CDS. Check identical results and measure the whole operation. Account for authorizations, client handling and support in the target release.",
-        "answerRu": "Нет. Сравните с простым вариантом на ABAP SQL или CDS. Проверьте совпадение результатов и измерьте всё время операции. Учтите полномочия, разделение по мандантам и поддержку в целевой системе."
+        "questionId": "FORM-10",
+        "prompt": "The preview shows the correct invoice, but the partner did not receive it. Is the layout the first place to look?",
+        "promptRu": "В предпросмотре счёт верный, но партнёр его не получил. Начнёте с макета?",
+        "answer": "Start with the output item, recipient, channel and processing status. Check delivery evidence separately. A correct preview confirms rendering for its inputs.",
+        "answerRu": "Начните с позиции вывода, получателя, канала и статуса обработки. Отдельно проверьте доставку. Предпросмотр подтверждает только формирование документа по переданным данным."
       }
     },
     {
       "topic": "integration",
       "title": "HTTP foundations: from request to safe update",
       "titleRu": "От запроса HTTP до безопасного изменения",
-      "goal": "Read an HTTP or OData request contract, explain a basic ABAP GET and reason about a failed or conflicting remote update.",
-      "goalRu": "Разберите GET из ABAP и контракт OData. Выясните, как поступить при ошибке или конфликте версий.",
+      "goal": "Read HTTP requests, explain an ABAP GET and reason about a failed or conflicting remote update.",
+      "goalRu": "Разберите запрос HTTP и вызов GET из ABAP. Определите, что делать при ошибке или конфликте версий.",
       "questionIds": [
         "HTTP-01",
         "HTTP-02",
         "HTTP-03",
         "HTTP-05",
-        "ODATA-02",
-        "ODATA-03",
         "HTTP-13",
         "HTTP-14"
       ],
@@ -1490,12 +1892,6 @@
         ],
         "HTTP-05": [
           "HTTP-02"
-        ],
-        "ODATA-02": [
-          "HTTP-01"
-        ],
-        "ODATA-03": [
-          "ODATA-02"
         ],
         "HTTP-13": [
           "HTTP-03",
@@ -1511,6 +1907,77 @@
         "promptRu": "В PATCH заказа 4711 передали ETag, полученный при чтении. В ответ пришёл HTTP 412. Стоит ли повторять запрос с If-Match: *?",
         "answer": "No. Read the current version and resolve the conflict. A wildcard abandons the version check. If a response goes missing, find out whether the server saved the change before trying again.",
         "answerRu": "Нет. Прочитайте актуальную версию и согласуйте изменения. Звёздочка убирает проверку конкретной версии. Если ответ потерялся, сначала выясните, успел ли сервер сохранить данные."
+      }
+    },
+    {
+      "topic": "cpi",
+      "title": "Follow a message through Cloud Integration",
+      "titleRu": "Путь сообщения в Cloud Integration",
+      "goal": "Choose adapters, map data and trace a failed handover without creating duplicates.",
+      "goalRu": "Выберите адаптеры, преобразуйте данные и разберите сбой доставки без повторного создания документа.",
+      "questionIds": [
+        "CPI-01",
+        "CPI-02",
+        "CPI-03",
+        "CPI-04",
+        "CPI-06",
+        "CPI-07",
+        "CPI-08",
+        "CPI-09"
+      ],
+      "prerequisites": {
+        "CPI-02": [
+          "CPI-01"
+        ],
+        "CPI-06": [
+          "CPI-03"
+        ],
+        "CPI-09": [
+          "CPI-08"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "CPI-09",
+        "prompt": "A receiver saved an invoice but the response timed out. Is a queue alone enough to make a resend safe?",
+        "promptRu": "Получатель сохранил счёт, но подтверждение не пришло вовремя. Достаточно ли очереди для безопасного повтора?",
+        "answer": "No. Correlate the attempt with the receiver and use a stable business key for duplicate detection. A repeated delivery must not create another invoice.",
+        "answerRu": "Нет. Сверьте попытку с получателем и используйте стабильный бизнес-ключ для выявления повторов. Повторная доставка не должна создавать второй счёт."
+      }
+    },
+    {
+      "topic": "iam",
+      "title": "Check effective business access",
+      "titleRu": "Проверка фактических полномочий",
+      "goal": "Separate app discovery from data access and verify how business roles combine.",
+      "goalRu": "Разделите доступ к приложению и к данным. Проверьте, как сочетаются права нескольких ролей.",
+      "questionIds": [
+        "IAM-01",
+        "IAM-02",
+        "IAM-03",
+        "IAM-04",
+        "IAM-06",
+        "IAM-07",
+        "IAM-08",
+        "IAM-09"
+      ],
+      "prerequisites": {
+        "IAM-02": [
+          "IAM-01"
+        ],
+        "IAM-06": [
+          "IAM-04"
+        ],
+        "IAM-09": [
+          "IAM-01",
+          "IAM-03"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "IAM-09",
+        "prompt": "One role allows reading area A. Another allows A and B. Will restricting the first role to A remove access to B?",
+        "promptRu": "Одна роль разрешает чтение области A. Другая разрешает A и B. Исчезнет ли доступ к B после ограничения первой роли областью A?",
+        "answer": "No. The second role still permits reading B. Check all assigned roles and retest both areas with a representative user.",
+        "answerRu": "Нет. Вторая роль всё ещё даёт право читать B. Проверьте все назначенные роли и повторите тест обеих областей под типовым пользователем."
       }
     },
     {
@@ -1563,51 +2030,90 @@
       }
     },
     {
-      "topic": "extensions",
-      "title": "Enhancement and workflow foundations",
-      "titleRu": "Расширения и согласование заявок",
-      "goal": "Distinguish extension mechanisms and workflow building blocks, then explain a reliable submission and a meaningful end-to-end test.",
-      "goalRu": "Сравните точки расширения и этапы согласования. Продумайте проверку всего процесса с повторной отправкой ответа.",
+      "topic": "sql",
+      "title": "SQL foundations: correct results before speed",
+      "titleRu": "Корректность и скорость запроса SQL",
+      "goal": "Reason about NULL, grouping and joins, then choose measurements before considering a more complex database implementation.",
+      "goalRu": "Проверьте NULL, группировку и соединение таблиц. Определите, что измерить перед переносом расчёта в базу.",
       "questionIds": [
-        "RICEFW-01",
-        "RICEFW-03",
-        "RICEFW-04",
-        "RICEFW-09",
-        "RICEFW-10",
-        "RICEFW-13",
-        "RICEFW-11",
-        "RICEFW-14"
+        "SQL-01",
+        "SQL-05",
+        "SQL-06",
+        "SQL-04",
+        "SQL-07",
+        "SQL-09",
+        "SQL-10",
+        "SQL-14"
       ],
       "prerequisites": {
-        "RICEFW-03": [
-          "RICEFW-01"
+        "SQL-05": [
+          "SQL-01"
         ],
-        "RICEFW-04": [
-          "RICEFW-03"
+        "SQL-06": [
+          "SQL-01"
         ],
-        "RICEFW-09": [
-          "RICEFW-01"
+        "SQL-04": [
+          "SQL-05"
         ],
-        "RICEFW-10": [
-          "RICEFW-09"
+        "SQL-07": [
+          "SQL-04"
         ],
-        "RICEFW-13": [
-          "RICEFW-10"
+        "SQL-09": [
+          "SQL-06",
+          "SQL-07"
         ],
-        "RICEFW-11": [
-          "RICEFW-10"
+        "SQL-10": [
+          "SQL-09"
         ],
-        "RICEFW-14": [
-          "RICEFW-11",
-          "RICEFW-13"
+        "SQL-14": [
+          "SQL-01",
+          "SQL-10"
         ]
       },
       "checkpoint": {
-        "questionId": "RICEFW-14",
-        "prompt": "A request is submitted, then changed before the manager answers. The old approval callback arrives. What should an end-to-end test verify?",
-        "promptRu": "Заявку изменили, пока она была у руководителя. Затем пришло согласование прежней версии. Что проверить в сквозном тесте?",
-        "answer": "An old decision must not approve a newer version. Verify the request state, audit history and repeat delivery of the same decision. Confirm permissions and delivery in the integrated system.",
-        "answerRu": "Старое решение не должно согласовать новую версию. Проверьте состояние заявки, историю и повторную доставку решения. Отдельно подтвердите полномочия и доставку в тестовой системе."
+        "questionId": "SQL-14",
+        "prompt": "A calculation transfers a large dataset to ABAP and back. Is rewriting it in AMDP enough to prove an improvement?",
+        "promptRu": "При расчёте большой набор данных передаётся из базы в ABAP и обратно. Достаточно ли переписать его на AMDP, чтобы подтвердить ускорение?",
+        "answer": "No. Compare against ABAP SQL or CDS. Check identical results and measure the whole operation. Account for authorizations, client handling and support in the target release.",
+        "answerRu": "Нет. Сравните с простым вариантом на ABAP SQL или CDS. Проверьте совпадение результатов и измерьте всё время операции. Учтите полномочия, разделение по мандантам и поддержку в целевой системе."
+      }
+    },
+    {
+      "topic": "ai",
+      "title": "Review an AI-assisted ABAP fix",
+      "titleRu": "Проверка доработки ABAP с ИИ",
+      "goal": "Set the context, limit tool access and verify the proposed change on its target release.",
+      "goalRu": "Задайте контекст, ограничьте права инструментов и проверьте правку на целевом релизе.",
+      "questionIds": [
+        "AI-01",
+        "AI-02",
+        "AI-04",
+        "AI-05",
+        "AI-06",
+        "AI-07",
+        "AI-08",
+        "AI-09"
+      ],
+      "prerequisites": {
+        "AI-02": [
+          "AI-01"
+        ],
+        "AI-05": [
+          "AI-04"
+        ],
+        "AI-06": [
+          "AI-04"
+        ],
+        "AI-09": [
+          "AI-08"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "AI-09",
+        "prompt": "Two agents approved the same change to the discount threshold. What would independently show that it works?",
+        "promptRu": "Два агента одобрили изменение порога скидки. Как независимо проверить результат?",
+        "answer": "Derive expected amounts from the business rule. Test just below, at and above the threshold. Compare the original and changed versions in the target environment.",
+        "answerRu": "Рассчитайте суммы по бизнес-правилу. Проверьте значения чуть ниже порога, на границе и чуть выше. Сравните результаты старой и новой версий в целевой среде."
       }
     },
     {
@@ -1654,6 +2160,153 @@
         "answer": "The service time is within target if order entry works end to end. The missing 20 minutes exceed the data-loss target. Reconcile orders from the gap and check for duplicates before declaring recovery complete.",
         "answerRu": "Если весь процесс создания заказа работает, цель по времени достигнута. Пропуск в 20 минут превышает допустимую потерю данных. Сверьте заказы за этот период и исключите дубли до завершения восстановления."
       }
+    },
+    {
+      "topic": "delivery",
+      "title": "From requirement to acceptance",
+      "titleRu": "От требования до приёмки",
+      "goal": "Agree on scope, review a change and coordinate verification across applications.",
+      "goalRu": "Согласуйте объём работ, проведите ревью и организуйте сквозную проверку.",
+      "questionIds": [
+        "LEAD-01",
+        "LEAD-02",
+        "LEAD-03",
+        "LEAD-04",
+        "LEAD-06",
+        "LEAD-07",
+        "LEAD-09",
+        "LEAD-10"
+      ],
+      "prerequisites": {
+        "LEAD-02": [
+          "LEAD-01"
+        ],
+        "LEAD-03": [
+          "LEAD-02"
+        ],
+        "LEAD-06": [
+          "LEAD-04"
+        ],
+        "LEAD-10": [
+          "LEAD-02"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "LEAD-10",
+        "prompt": "The release suite checks an invoice total. Finance finds a tax mismatch by rate. Is the test result enough for acceptance?",
+        "promptRu": "Автотест сверяет общую сумму счёта. Бухгалтерия нашла ошибку по одной налоговой ставке. Достаточно ли результата теста для приёмки?",
+        "answer": "No. Reconcile the individual rates, add the missing assertion and repeat the test on the release version. Request the required business approval.",
+        "answerRu": "Нет. Сверьте налог по ставкам, дополните тест и повторите его на выпускаемой версии. Получите предусмотренное согласование со стороны бизнеса."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "abap-rap",
+      "title": "ABAP & RAP",
+      "titleRu": "ABAP и RAP",
+      "icon": "abap",
+      "topics": [
+        "abap",
+        "rap"
+      ],
+      "summary": "ABAP OO, DDIC, BOPF, drafts and EML",
+      "summaryRu": "ООП, DDIC, BOPF, черновики и EML"
+    },
+    {
+      "id": "cds-api",
+      "title": "CDS & APIs",
+      "titleRu": "CDS и API",
+      "icon": "cds",
+      "topics": [
+        "cds",
+        "odata"
+      ],
+      "summary": "Views, DCL, annotations and OData V2/V4",
+      "summaryRu": "Представления, DCL, аннотации и OData V2/V4"
+    },
+    {
+      "id": "s4",
+      "title": "S/4HANA & extensibility",
+      "titleRu": "S/4HANA и расширения",
+      "icon": "cloud",
+      "topics": [
+        "cloud",
+        "clean-core",
+        "extensions"
+      ],
+      "summary": "Released APIs, BAdIs and extension options",
+      "summaryRu": "Доступные API, BAdI и варианты расширений"
+    },
+    {
+      "id": "ui",
+      "title": "UI & forms",
+      "titleRu": "Интерфейсы и формы",
+      "icon": "fiori",
+      "topics": [
+        "fiori",
+        "forms"
+      ],
+      "summary": "Fiori elements, data binding and PDF output",
+      "summaryRu": "Fiori elements, привязка данных и печать PDF"
+    },
+    {
+      "id": "connect",
+      "title": "Integration",
+      "titleRu": "Интеграция",
+      "icon": "integration",
+      "topics": [
+        "integration",
+        "cpi"
+      ],
+      "summary": "RFC, IDoc, BTP, iFlows and Groovy",
+      "summaryRu": "RFC, IDoc, BTP, iFlow и Groovy"
+    },
+    {
+      "id": "access",
+      "title": "IAM & security",
+      "titleRu": "IAM и безопасность",
+      "icon": "iam",
+      "topics": [
+        "iam"
+      ],
+      "summary": "Roles, authorization objects and app variants",
+      "summaryRu": "Роли, объекты полномочий и варианты доступа"
+    },
+    {
+      "id": "testing",
+      "title": "Testing & performance",
+      "titleRu": "Тестирование и производительность",
+      "icon": "quality",
+      "topics": [
+        "quality",
+        "sql"
+      ],
+      "summary": "ABAP Unit, ATC, SQL traces and PlanViz",
+      "summaryRu": "ABAP Unit, ATC, трассировки SQL и PlanViz"
+    },
+    {
+      "id": "ai-tools",
+      "title": "AI-assisted development",
+      "titleRu": "Разработка с ИИ",
+      "icon": "ai",
+      "topics": [
+        "ai"
+      ],
+      "summary": "Prompts, MCP, agent skills and code review",
+      "summaryRu": "Промпты, MCP, навыки агентов и проверка кода"
+    },
+    {
+      "id": "leadership",
+      "title": "Architecture & delivery",
+      "titleRu": "Архитектура и руководство",
+      "icon": "architect",
+      "topics": [
+        "architect",
+        "delivery"
+      ],
+      "summary": "Solution design, estimates and mentoring",
+      "summaryRu": "Проектирование, оценка и наставничество"
     }
   ]
 }

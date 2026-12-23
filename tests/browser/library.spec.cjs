@@ -71,6 +71,12 @@ for (const locale of ['en', 'ru']) {
       'ABAP Unit':'TEST-01', '%control':'RAP-22', 'EML':'RAP-08', 'rap draft':'RAP-12',
       'оптимизация запросов':'SQL-09', 'SQL trace':'SQL-10', 'оптимизация SQL':'SQL-09',
       'вопросы для архитектора':'ARCH-01', 'архитектро':'ARCH-01', 'фоиори':'FIORI-01',
+      'MCP':'AI-04', 'МСП':'AI-04', 'App Authorization Variants':'IAM-08', 'Groovy':'CPI-05',
+      'ProcessDirect':'CPI-07','Планвиз':'HANA-01','Adobe Forms':'FORM-01','E2E':'INTF-12',
+      'BAPI':'RFC-03','DCL':'CDS-07','BOPF':'BOPF-01','SDD':'LEAD-01','CI/CD':'DELIV-01',
+      'объекты полномочий':'IAM-04','свои проверки ATC':'ATC-02','iFlow':'CPI-01',
+      'S4 HANA переход':'ARCH-10', 'CSRF 403':'ODATA-09', '403 CSRF':'ODATA-09',
+      'тестовые двойники':'TEST-04','READ ENTITIES':'RAP-08','READ ENTITIES BY':'RAP-21',
       'чем OData отличается от RFC':'ODATA-13', 'fiorri':'FIORI-01',
     })) {
       await input.fill(query);
@@ -105,6 +111,9 @@ for (const locale of ['en', 'ru']) {
     await page.locator('#backSearch').click();
     await input.press('Escape');
     await expect(page.locator('#searchDialog')).not.toBeVisible();
+    await page.goto('/?lang=' + locale + '#topic=integration&section=integration-odata');
+    await expect(page.locator('#topic')).toHaveValue('odata');
+    await expect(page.locator('.quick-row')).toHaveCount(13);
     await page.goto('/?lang=' + locale + '#topic=integration&search=' + encodeURIComponent('одата рфц'));
     await expect(page.locator('.question-row').first()).toHaveAttribute('id','q-ODATA-13');
     await page.goto('/?lang=' + locale + '#topic=rap&search=' + encodeURIComponent('одата рфц'));
@@ -144,7 +153,13 @@ for (const [locale,width] of [['ru',320],['en',1440]]) {
     const cards = page.locator('.topic-card');
     const ids = () => cards.evaluateAll(links => links.map(link => link.dataset.open));
     const library = modules.paths.map(path=>path.topic).sort();
-    await expect(page.locator('.subject-group')).toHaveCount(4);
+    await expect(page.locator('.subject-group')).toHaveCount(modules.skills.length);
+    for(const skill of modules.skills){
+      const group=page.locator('.subject-group[data-skill="'+skill.id+'"]');
+      await expect(group.locator('h3')).toHaveText(locale==='ru'?skill.titleRu:skill.title);
+      await expect(group.locator('.skill-summary')).toHaveText(locale==='ru'?skill.summaryRu:skill.summary);
+      expect(await group.locator('[data-open]').evaluateAll(nodes=>nodes.map(el=>el.dataset.open))).toEqual(skill.topics);
+    }
     expect((await ids()).sort()).toEqual(library);
     await expect(cards.first()).toHaveAttribute('data-open','abap');
     await order.selectOption('title');
@@ -231,7 +246,7 @@ for (const locale of ['en','ru']) {
       ]}));
     });
     await page.goto('/?lang='+locale+'#topic=interview');
-    await expect(page.locator('.topic-card')).toHaveCount(11);
+    await expect(page.locator('.topic-card')).toHaveCount(modules.paths.length);
     await expect(page.locator('#continueReading')).toHaveCount(0);
     await page.locator('#savedQuestionsNav').click();
     await expect(page.locator('.question-row')).toHaveCount(1);
@@ -242,7 +257,7 @@ for (const locale of ['en','ru']) {
     await expect(page.locator('#view')).not.toContainText('STORY-');
     await page.goto('/?lang='+locale+'#q-STORY-01');
     await page.reload();
-    await expect(page.locator('.topic-card')).toHaveCount(11);
+    await expect(page.locator('.topic-card')).toHaveCount(modules.paths.length);
     expect(issues).toEqual([]);
   });
 }

@@ -91,6 +91,13 @@ if not topic_match or json.loads(topic_match.group(1))!=topics:errors.append('To
 placements=[qid for t in topics for section in t['sections'] for qid in section['questionIds']]
 if sorted(placements)!=sorted(ids):errors.append('Topic tree must place every question exactly once')
 if len({t['id'] for t in topics})!=len(topics):errors.append('Duplicate root topics')
+skills=learning['skills']
+if len({skill['id'] for skill in skills})!=len(skills):errors.append('Duplicate skill IDs')
+if sorted(topic for skill in skills for topic in skill['topics'])!=sorted(t['id'] for t in topics):
+    errors.append('Every topic must appear in exactly one skill')
+for skill in skills:
+    if not skill['topics'] or not all(skill[key].strip() for key in ('title','titleRu','summary','summaryRu','icon')):
+        errors.append('Incomplete skill '+skill['id'])
 sections=[section['id'] for t in topics for section in t['sections']]
 if len(set(sections))!=len(sections):errors.append('Duplicate subtopic IDs')
 if any(token in html for token in ['__TOPICS__','id="visualsTab"','id="resourcesTab"','id="track"']):errors.append('Obsolete navigation or unresolved topic template')
@@ -133,7 +140,13 @@ catalog=json.loads((public/'visuals'/'catalog.json').read_text(encoding='utf-8')
 from diagram_assets import build_diagram_assets
 diagram_match=re.search(r'<script id="diagram-data" type="application/json">(.*?)</script>',html,re.S)
 expected_diagrams=build_diagram_assets(root,catalog,write_files=False)
-if not diagram_match or json.loads(diagram_match.group(1))!=expected_diagrams:errors.append('Bilingual diagram payload mismatch')
+if diagram_match:
+    embedded=json.loads(diagram_match.group(1))
+    tags=embedded.pop('tags')
+    for records in embedded.values():
+        for item in records.values():
+            item['svg']=''.join(tags[part] if isinstance(part,int) else part for part in item['svg'])
+if not diagram_match or embedded!=expected_diagrams:errors.append('Bilingual diagram payload mismatch')
 for locale,items in expected_diagrams.items():
     for ident,item in items.items():
         for theme,path in item['downloads'].items():
@@ -200,7 +213,7 @@ for path in sorted((public/'pdf').glob('*.pdf')):
         missing=[ident for ident in ids if ident not in text]
         if missing:errors.append('Missing handbook question IDs '+str(missing))
     pdf_results.append(dict(file=path.name,pages=len(doc),bytes=path.stat().st_size,characters=len(text)))
-summary=dict(study_topics=len(topics),study_subtopics=len(sections),quiz_questions=len(quiz_items),questions_with_references=sum(bool(q.get('references')) for q in questions),track_counts=track_counts,senior_questions=sum(q['level']=='Senior' for q in questions),cloud_questions=sum(len(m['questions']) for m in modules if is_cloud(m)),senior_flashcards=len(senior_rows),modules=len(modules),questions=len(questions),flashcards=len(rows),illustrated_flashcards=len(illustrated),visuals=len(catalog),questions_with_visuals=len(visual_questions),pdfs=pdf_results,errors=errors)
+summary=dict(study_skills=len(skills),study_topics=len(topics),study_subtopics=len(sections),quiz_questions=len(quiz_items),questions_with_references=sum(bool(q.get('references')) for q in questions),track_counts=track_counts,senior_questions=sum(q['level']=='Senior' for q in questions),cloud_questions=sum(len(m['questions']) for m in modules if is_cloud(m)),senior_flashcards=len(senior_rows),modules=len(modules),questions=len(questions),flashcards=len(rows),illustrated_flashcards=len(illustrated),visuals=len(catalog),questions_with_visuals=len(visual_questions),pdfs=pdf_results,errors=errors)
 summary['code_examples']=len(examples)
 summary['questions_with_code']=len({qid for example in examples for qid in example['questions']})
 summary['guided_lessons']=len(lessons)

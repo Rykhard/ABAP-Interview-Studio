@@ -1,0 +1,450 @@
+[
+  {
+    "id": "QUIZ-IAM-02",
+    "questionId": "IAM-02",
+    "prompt": "Two users share a launchpad page in SAP S/4HANA Cloud Public Edition. Only one sees the approval tile. What should you compare first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The default variants of the approval list.",
+        "explanation": "A list variant changes how the app shows data after launch."
+      },
+      {
+        "id": "b",
+        "text": "The order of sections on that page.",
+        "explanation": "Moving a section changes placement for both users."
+      },
+      {
+        "id": "c",
+        "text": "The assigned business catalogs and active IAM apps.",
+        "explanation": "The page can offer a tile only when the user's roles make it available."
+      },
+      {
+        "id": "d",
+        "text": "The number of pending approvals.",
+        "explanation": "An empty worklist alone does not explain the missing launch target."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-IAM-04",
+    "questionId": "IAM-04",
+    "prompt": "A user may display plant A and change plant B. A single AUTHORITY-CHECK tests both activity and plant. Can the user change plant A with just those authorizations?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, because activity and plant both occur somewhere.",
+        "explanation": "Field values from separate authorizations cannot be combined this way."
+      },
+      {
+        "id": "b",
+        "text": "No, one authorization must cover that combination.",
+        "explanation": "Neither authorization grants change access to plant A."
+      },
+      {
+        "id": "c",
+        "text": "Yes, when both authorizations come from one role.",
+        "explanation": "A shared role does not merge separate field combinations."
+      },
+      {
+        "id": "d",
+        "text": "It depends on the order of the fields in the check.",
+        "explanation": "Reordering the two checked fields leaves the request unchanged."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-FORM-01",
+    "questionId": "FORM-01",
+    "prompt": "A new address field reaches the SFP interface but is absent from the form context. What should you do before binding it in the layout?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change the output language.",
+        "explanation": "Language affects the text selection. It cannot provide a missing field."
+      },
+      {
+        "id": "b",
+        "text": "Restart the print queue.",
+        "explanation": "The queue handles output after the form has been rendered."
+      },
+      {
+        "id": "c",
+        "text": "Add a static label for the address.",
+        "explanation": "A label would show the same caption for every address."
+      },
+      {
+        "id": "d",
+        "text": "Expose the interface field in the form context.",
+        "explanation": "The context selects the data available to layout bindings."
+      }
+    ],
+    "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-FORM-04",
+    "questionId": "FORM-04",
+    "prompt": "A classic ABAP print program fails after a transport because it calls the development system's generated function name. What is the durable fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Resolve the logical form name with FP_FUNCTION_MODULE_NAME.",
+        "explanation": "Call the name returned for the local system inside the output job."
+      },
+      {
+        "id": "b",
+        "text": "Hard-code the current production function name.",
+        "explanation": "Another generation can invalidate that name again."
+      },
+      {
+        "id": "c",
+        "text": "Use the name of the form interface as the function name.",
+        "explanation": "One reusable interface can serve several layouts."
+      },
+      {
+        "id": "d",
+        "text": "Pass the generated name to FP_JOB_CLOSE.",
+        "explanation": "Closing a job finalizes output and cannot resolve the form."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-CPI-07",
+    "questionId": "CPI-07",
+    "prompt": "Two integration flows on one tenant need to reuse a synchronous processing step without a public endpoint. Which arrangement fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Match the ProcessDirect receiver and sender addresses.",
+        "explanation": "The caller waits for the shared flow to return its result."
+      },
+      {
+        "id": "b",
+        "text": "Publish the request to a JMS queue and return immediately.",
+        "explanation": "The caller would leave before it had the processing result."
+      },
+      {
+        "id": "c",
+        "text": "Give the two flows identical display names.",
+        "explanation": "Names identify artifacts to a person. They do not route messages."
+      },
+      {
+        "id": "d",
+        "text": "Set an exchange property with the target name.",
+        "explanation": "A property can carry a value. A routing step must still make the call."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-CPI-09",
+    "questionId": "CPI-09",
+    "prompt": "An invoice was posted in SAP but the integration flow timed out before it recorded success. How can you retry safely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allocate a new request ID on every retry.",
+        "explanation": "A new ID makes it harder for the receiver to recognize a replay."
+      },
+      {
+        "id": "b",
+        "text": "Assume the timeout rolled back the invoice.",
+        "explanation": "The receiver can commit before the answer is lost."
+      },
+      {
+        "id": "c",
+        "text": "Reconcile the posting and reuse the stable request ID at the receiver.",
+        "explanation": "A receiver that enforces uniqueness can return the existing result for that ID."
+      },
+      {
+        "id": "d",
+        "text": "Rely only on the flow's success history.",
+        "explanation": "The missing success entry is precisely the gap in this incident."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-AI-07",
+    "questionId": "AI-07",
+    "prompt": "An assistant recommends a standard class for ABAP Cloud. A sample compiles on a colleague's system. What do you verify before adopting it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether the class name follows the usual SAP naming pattern.",
+        "explanation": "The name tells you little about the allowed consumers."
+      },
+      {
+        "id": "b",
+        "text": "The release contract and visibility of the required method on your target release.",
+        "explanation": "Check the actual usage in ADT for your development model and test the behavior."
+      },
+      {
+        "id": "c",
+        "text": "Whether a second assistant suggests the same class.",
+        "explanation": "Two suggestions can repeat the same assumption about the release."
+      },
+      {
+        "id": "d",
+        "text": "Whether the method is declared PUBLIC.",
+        "explanation": "ABAP visibility alone does not establish an API release contract."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-AI-08",
+    "questionId": "AI-08",
+    "prompt": "An assistant wrote a regression test for incorrect rounding. Which result makes the strongest case for keeping the test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It increases statement coverage.",
+        "explanation": "Executing the relevant statements says little about the expected amount."
+      },
+      {
+        "id": "b",
+        "text": "It calls the production rounding routine to calculate the expected value.",
+        "explanation": "The same error can affect both sides of the comparison."
+      },
+      {
+        "id": "c",
+        "text": "It passes after removing the amount assertion.",
+        "explanation": "Removing the assertion also removes the check for this defect."
+      },
+      {
+        "id": "d",
+        "text": "It uses an agreed amount, fails on the faulty code and passes with the fix.",
+        "explanation": "The independent expected amount and the observed failure tie the test to the defect."
+      }
+    ],
+    "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-LEAD-02",
+    "questionId": "LEAD-02",
+    "prompt": "A request says “support mass approval.” Which acceptance criterion lets a tester verify partial success?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The action is available on the list page.",
+        "explanation": "Visibility alone says nothing about saved orders."
+      },
+      {
+        "id": "b",
+        "text": "The handler processes a table of keys.",
+        "explanation": "That describes the implementation and leaves the expected outcome open."
+      },
+      {
+        "id": "c",
+        "text": "The action returns a success message.",
+        "explanation": "One general message can hide rejected items."
+      },
+      {
+        "id": "d",
+        "text": "An approver selects three orders, two become approved and the locked one stays unchanged with a reason.",
+        "explanation": "The test can verify the role, each saved status and the rejection message."
+      }
+    ],
+    "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-LEAD-10",
+    "questionId": "LEAD-10",
+    "prompt": "Finance reports a tax discrepancy despite a green release test. Correct tax calculation is mandatory. What is the next step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ship now and check the first production invoice.",
+        "explanation": "A real invoice would expose the discrepancy before the cause was understood."
+      },
+      {
+        "id": "b",
+        "text": "Hold the release, quantify the difference with finance and repeat the acceptance check after correction.",
+        "explanation": "The release owner needs evidence that the required control passes."
+      },
+      {
+        "id": "c",
+        "text": "Update the expected amount to match the software.",
+        "explanation": "The actual output cannot define the tax rule on its own."
+      },
+      {
+        "id": "d",
+        "text": "Repeat the same test using its current data.",
+        "explanation": "Repetition adds little if that data misses the disputed case."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-BOPF-01",
+    "questionId": "BOPF-01",
+    "prompt": "A BOPF caller has the root key of an order and needs its items. The model exposes a root-to-item association. Which operation follows the model?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the root key as the key of each item.",
+        "explanation": "A root key identifies the header instance. Items have their own node keys."
+      },
+      {
+        "id": "b",
+        "text": "Run the order validation.",
+        "explanation": "Validation checks consistency and does not provide a navigation path."
+      },
+      {
+        "id": "c",
+        "text": "Navigate the association from the root instance.",
+        "explanation": "The association identifies related item instances for the chosen order."
+      },
+      {
+        "id": "d",
+        "text": "Read all order roots with the same customer.",
+        "explanation": "A customer can have several orders. That set does not identify this order's items."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-HANA-01",
+    "questionId": "HANA-01",
+    "prompt": "A prepared HANA plan estimates 50 rows at a join. How do you find out how many rows that join returned in a slow run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inspect actual row counts in the executed plan for that run.",
+        "explanation": "An executed plan records measurements for the captured execution."
+      },
+      {
+        "id": "b",
+        "text": "Treat 50 as the measured count.",
+        "explanation": "The optimizer estimated this value before execution."
+      },
+      {
+        "id": "c",
+        "text": "Read the row count of the larger input table.",
+        "explanation": "Filters and matching keys can change the size of the join result."
+      },
+      {
+        "id": "d",
+        "text": "Count the rows displayed on the first UI page.",
+        "explanation": "Paging and later operators can reduce the visible result."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-RICEFW-03",
+    "questionId": "RICEFW-03",
+    "prompt": "An S/4HANA purchasing app exposes a documented BAdI that can reject a save. How would you enforce a project rule for every call that reaches this check?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hide the save button on the standard screen.",
+        "explanation": "A different client could still call the same backend operation."
+      },
+      {
+        "id": "b",
+        "text": "Implement the BAdI and return a rejection as its contract specifies.",
+        "explanation": "The extension runs at the supported check point and reports errors through the application."
+      },
+      {
+        "id": "c",
+        "text": "Add a classic screen exit to a related transaction.",
+        "explanation": "The other transaction may never run on this save path."
+      },
+      {
+        "id": "d",
+        "text": "Check the saved record in a nightly job.",
+        "explanation": "A later check can report an invalid order only after it has been saved."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-RICEFW-13",
+    "questionId": "RICEFW-13",
+    "prompt": "The workflow log shows a running instance and a dialog step with no recipients. Which check is most useful next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Verify that the start event was raised.",
+        "explanation": "The existing instance shows that the process already started."
+      },
+      {
+        "id": "b",
+        "text": "Trigger the same approval again.",
+        "explanation": "A second instance could duplicate the request and face the same issue."
+      },
+      {
+        "id": "c",
+        "text": "Inspect agent determination, its input values and the task's possible agents.",
+        "explanation": "The recipient rule and agent assignments explain who can receive this step."
+      },
+      {
+        "id": "d",
+        "text": "Check the callback after a successful decision.",
+        "explanation": "No decision has been made at this step yet."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-ODATA-04",
+    "questionId": "ODATA-04",
+    "prompt": "An OData V4 page contains 50 orders, an overall count of 218 and an @odata.nextLink. How should the client request the next page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Follow the supplied next link.",
+        "explanation": "The service controls the continuation and can include an opaque paging token."
+      },
+      {
+        "id": "b",
+        "text": "Replace the link with $skip=50.",
+        "explanation": "The service may use continuation state that a row offset cannot reproduce."
+      },
+      {
+        "id": "c",
+        "text": "Request $count=true again without the link.",
+        "explanation": "The count describes the matching set and does not advance through it."
+      },
+      {
+        "id": "d",
+        "text": "Increase the token value by one.",
+        "explanation": "Clients should leave a service-generated continuation token intact."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-ODATA-09",
+    "questionId": "ODATA-09",
+    "prompt": "An SAP Gateway read succeeds. A write returns 403 and explicitly reports CSRF token validation failure. What should the client check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The order of fields in $select.",
+        "explanation": "Field projection determines the read payload and cannot correct this token error."
+      },
+      {
+        "id": "b",
+        "text": "The user's launchpad page layout.",
+        "explanation": "Tile placement does not change validation of the write request."
+      },
+      {
+        "id": "c",
+        "text": "The business document's ETag only.",
+        "explanation": "An ETag represents the resource version. The reported failure concerns the session token."
+      },
+      {
+        "id": "d",
+        "text": "Whether the write sent the fetched token with the matching session cookies.",
+        "explanation": "Gateway validates the token in the context in which it was issued."
+      }
+    ],
+    "correctOption": "d"
+  }
+]

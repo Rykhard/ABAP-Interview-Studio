@@ -2,12 +2,12 @@
 // Candidate seniority, reading difficulty and the original question rubric are distinct.
 const InterviewPlanner = (() => {
   const profiles = {
-    general: ['abap','sql','rap','cds','integration','quality','clean-core','extensions','fiori'],
-    classic: ['abap','sql','extensions','integration','quality','clean-core'],
-    cloud: ['rap','cds','cloud','clean-core','fiori','quality','integration'],
-    integration: ['integration','cloud','extensions','quality','rap','clean-core'],
-    fiori: ['fiori','integration','rap','cds','quality','abap'],
-    modernization: ['clean-core','cloud','extensions','cds','integration','abap','quality']
+    general: ['abap','sql','rap','cds','integration','quality','clean-core','extensions','fiori','odata'],
+    classic: ['abap','sql','extensions','integration','quality','clean-core','forms','odata'],
+    cloud: ['rap','cds','cloud','clean-core','fiori','quality','odata','integration','iam'],
+    integration: ['integration','cpi','odata','cloud','extensions','quality','rap','clean-core'],
+    fiori: ['fiori','odata','rap','cds','quality','iam','abap'],
+    modernization: ['clean-core','cloud','extensions','cds','integration','abap','quality','odata','delivery']
   };
   const roles = ['junior','middle','senior','architect'];
   // Each entry points to real topic, section or question identifiers. More precise
@@ -27,29 +27,44 @@ const InterviewPlanner = (() => {
     ['Fiori elements', 'fiori elements|list report|object page|фиори элемент*', 'fiori-pages fiori-behavior'],
     ['SAPUI5', 'ui5|sapui5|sap ui5|openui5|freestyle|уи5', 'fiori-ui5 FIORI-01 FIORI-02'],
     ['Launchpad', 'launchpad|flp|лаунчпад', 'fiori-launchpad'],
-    ['OData', 'odata|odata4|odatav4|odata2|odatav2|o data|одата|оdata|gateway|segw', 'integration-odata FIORI-10'],
+    ['OData', 'odata|odata4|odatav4|odata2|odatav2|o data|одата|оdata|gateway|segw', 'odata FIORI-10'],
     ['HTTP', 'http|rest|restful api*|json|xml|csrf', 'integration-http'],
     ['RFC', 'rfc|рфс|рфц|qrfc|trfc|bgrfc|arfc', 'integration-rfc ODATA-13'],
     ['BAPI', 'bapi*|бапи', 'RFC-03 RFC-04 RAP-15 SRAP-15'],
     ['IDoc', 'idoc*|айдок*|идок*|ale|edi', 'INTF-01 INTF-02 INTF-03 INTF-04 INTF-05 INTF-06 INTF-12 RICEFW-06'],
     ['AIF', 'aif|application interface framework', 'INTF-07 INTF-08 INTF-09 INTF-10 INTF-11 INTF-12'],
+    ['Integration Suite', 'integration suite|cpi|sap cloud integration|cloud integration|iflow*|i flow*|айфлоу*', 'cpi'],
+    ['ProcessDirect', 'processdirect|process direct', 'CPI-07'],
+    ['Groovy', 'groovy|груви', 'CPI-05'],
+    ['SOAP', 'soap|wsdl', 'HTTP-01 CPI-03'],
+    ['Cloud Foundry', 'cloud foundry|клауд фаундри', 'BTP-05'],
     ['Events', 'event driven|events|event mesh|событи*', 'BTP-08 SRAP-18 ARCH-06 OO-12'],
-    ['Integration', 'integration*|interface development|интеграц*', 'integration ARCH-04 ARCH-06 ARCH-09'],
+    ['Integration', 'integration*|interface development|интеграц*', 'integration cpi ARCH-04 ARCH-06 ARCH-09'],
     ['SQL', 'sql|opensql|open sql|абап sql|hana|хана', 'sql'],
     ['AMDP', 'amdp|амдп|sqlscript|sql script|table function*', 'sql-pushdown SQL-14 SQL-15'],
-    ['Performance', 'performance|optimization|tuning|st05|sat|sqlm|оптимизац*|производительн*', 'sql-performance SQL-17 ARCH-05 ARCH-08'],
+    ['Performance', 'performance|optimization|tuning|st05|sat|sqlm|оптимизац*|производительн*', 'sql-performance sql-plans SQL-17 ARCH-05 ARCH-08'],
+    ['PlanViz', 'planviz|plan viz|sql analyzer|планвиз', 'sql-plans'],
+    ['BOPF', 'bopf|business object processing framework', 'abap-bopf'],
     ['Internal tables', 'internal table*|внутренн* таблиц*|hashed table*|sorted table*', 'abap-tables ABAP-01'],
     ['ABAP OO', 'oo|ооп|objects|object oriented|oop|abapoo|solid|design pattern*|паттерн*', 'abap-oo abap-patterns'],
     ['DDIC', 'ddic|dictionary|словар* данных', 'ABAP-05 ABAP-06'],
     ['SAP LUW', 'luw|transaction*|транзакц*|enqueue|блокиров*', 'ABAP-07 ABAP-08 ABAP-09 rap-transactions'],
     ['ABAP Unit', 'abap unit|unit test*|abapunit|tdd|test double*|модульн* тест*', 'TEST-01 TEST-02 TEST-03 TEST-04 DEVCORE-04 OPS-04'],
-    ['ATC', 'atc|code inspector', 'TEST-05 CORE-03 CORE-16'],
-    ['Delivery', 'transport*|ci cd|devops|транспорт*', 'quality-delivery'],
+    ['E2E', 'e2e|end to end test*|сквозн* тест*', 'INTF-12 RICEFW-14'],
+    ['ATC', 'atc|code inspector', 'quality-atc TEST-05 CORE-03 CORE-16'],
+    ['Delivery', 'transport*|ci cd|cicd|devops|транспорт*', 'quality-delivery'],
     ['Operations', 'support|troubleshooting|debug*|отлад*|сопровожден*', 'quality-operations ABAP-14 ARCH-09'],
-    ['Authorization', 'security|authori*|oauth*|sso|безопасност*|авторизац*|полномоч*', 'cds-security cloud-isolation TEST-06 ARCH-07'],
+    ['Authorization', 'security|authori*|oauth*|sso|безопасност*|авторизац*|полномоч*', 'iam cds-security cloud-isolation TEST-06 ARCH-07'],
+    ['IAM', 'iam|айам|business role*|бизнес рол*|authorization object*|объект* полномоч*|su53', 'iam'],
+    ['App Authorization Variants', 'app authorization variant*|app authorisation variant*', 'IAM-08'],
     ['BAdI', 'badi*|бади|user exit*|enhancement*|customer exit*', 'extensions-hooks RICEFW-03 CLOUD-14'],
     ['Workflow', 'workflow*|воркфлоу|согласован*', 'extensions-workflow'],
-    ['RICEFW', 'ricefw|wricef|ricef|smart forms|sapscript|adobe forms', 'extensions-scope RICEFW-08'],
+    ['RICEFW', 'ricefw|wricef|ricef|smart forms|sapscript', 'extensions-scope RICEFW-08'],
+    ['Adobe Forms', 'adobe form*|adobe interactive form*|adobe livecycle|адоб* форм*|pdf form*', 'forms'],
+    ['AI', 'ai|ии|llm*|coding assistant*|промпт*|prompt*|агент* ии', 'ai'],
+    ['MCP', 'mcp|мсп|model context protocol', 'ai-mcp'],
+    ['Technical leadership', 'technical leadership|tech lead|team lead|техлид*|тимлид*|ментор*|наставнич*|mentoring|code review*|ревью кода', 'delivery'],
+    ['SDD', 'sdd|solution design document*|оценк* трудозатрат', 'delivery-design'],
     ['Architecture', 'architect*|архитект*|solution design|adr', 'architect'],
     ['Recovery', 'rto|rpo|recovery|cutover|восстановлен*', 'architect-change ARCH-12'],
     ['ABAP', 'abap|абап', 'abap']
@@ -142,8 +157,8 @@ const InterviewPlanner = (() => {
       if (q.topic==='architect' && role!=='architect') score-=role==='senior'?13:70;
       if (q.topic==='architect' && profile==='integration' && ['architect-data','architect-reliability'].includes(q.section)) score+=21;
       if (q.topic==='architect' && profile==='modernization' && q.section==='architect-change') score+=35;
-      if (profile==='fiori' && q.section==='integration-odata') score+=33;
-      if (profile==='cloud' && q.section==='integration-odata') score+=17;
+      if (profile==='fiori' && q.topic==='odata') score+=33;
+      if (profile==='cloud' && q.topic==='odata') score+=17;
       if (role==='junior' && (q.level==='advanced' || q.senior)) score-=75;
       if (related.length) {
         const title=' '+fold(q.en.question)+' ';

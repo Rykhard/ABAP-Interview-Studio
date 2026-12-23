@@ -23,6 +23,7 @@ test('search stays lazy, ranks related answers first and respects acronym bounda
     all: [question('RAP-05', 'RAP save sequence', 'Finish and persist'),
       question('A-02', 'AIF mapping', 'A sequence of checks', 'Save a remote message'),
       question('A-03', 'Wrap a BAPI', 'Legacy call'), question('A-04', 'Choose an API', 'Released interface')],
+    topicFamilies: [], curriculum: {questions: {}},
     studioLocale: 'en', englishStudyModules: [], otherLocalePayloads: {'study-data': []},
     lessonsByQuestion: new Map(), visualsByQuestion: new Map(),
   });
@@ -33,6 +34,25 @@ test('search stays lazy, ranks related answers first and respects acronym bounda
   assert.equal(vm.runInContext("globalMatches('save sequence').find(x=>x.q.id==='A-02').tier", context), 2);
   assert.equal(vm.runInContext("globalMatches('API').some(x=>x.q.id==='A-03')", context), false);
   assert.equal(vm.runInContext("globalMatches('rap05').length", context), 1);
+});
+
+test('the offline reader reconstructs every illustration with independent per-language caching',()=>{
+  const page=fs.readFileSync('public/START_HERE.html','utf8');
+  const data=JSON.parse(page.match(/<script id="diagram-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  const context=vm.createContext({readStudioData:()=>data,studioLocale:'en'});
+  const src=fs.readFileSync('src/library/studio-reading.js','utf8');
+  vm.runInContext(src.slice(src.indexOf('function diagramAsset('),src.indexOf('let diagramInstance')),context);
+  assert.ok(data.tags.length>0);
+  for(const lang of ['en','ru']){
+    context.studioLocale=lang;
+    for(const [id,asset] of Object.entries(data[lang])){
+      assert.ok(Array.isArray(asset.svg));
+      const svg=context.diagramAsset(id).svg;
+      assert.ok(svg.startsWith('<svg ') && svg.endsWith('</svg>'),id);
+      assert.ok(svg.includes('lang="'+lang+'"'),id);
+      assert.equal(context.diagramAsset(id).svg,svg,id);
+    }
+  }
 });
 
 test('portable payload stays within explicit uncompressed and gzip budgets', () => {
