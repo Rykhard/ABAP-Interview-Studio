@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" preserveAspectRatio="xMinYMin meet" viewBox="0 0 880 560" version="1.0" fill-rule="evenodd" role="img" aria-labelledby="classic-sql-join-grain-ru-title" lang="ru" class="selectable-diagram">
-	<title id="classic-sql-join-grain-ru-title">Размножение строк при SQL JOIN</title><desc>JOIN двух заголовков с тремя позициями повторяет сумму заказа 10: простой итог увеличивается со 180 EUR до 280 EUR. При OUTER JOIN условие ON может сохранить левую строку без пары, а условие правой таблицы в WHERE — исключить её.</desc><clipPath id="classic-sql-join-grain-ru-clip">
+	<title id="classic-sql-join-grain-ru-title">Почему JOIN может завысить сумму</title><desc>Два заголовка соединили с тремя позициями. Сумма заказа 10 попала в результат дважды, и вместо 180 EUR получилось 280 EUR.</desc><clipPath id="classic-sql-join-grain-ru-clip">
 		<rect x="0" y="0" width="880" height="560" />
 	</clipPath>
 	<g id="classic-sql-join-grain-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#classic-sql-join-grain-ru-clip)">
 		<g transform="">
 			<rect x="1" y="1" width="878" height="558" style="stroke: #10191f; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
 			<rect x="26" y="512" width="7" height="24" rx="2" ry="2" style="stroke: #9bdac1; stroke-linecap: butt; stroke-width: 1; fill: #9bdac1; fill-rule: evenodd;" />
-			<text x="46" y="514" style="font-family:Arial,Helvetica,sans-serif; font-size: 26px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1028) scale(1,-1)" data-label-width="825.0">JOIN повторяет заголовок для каждой подходящей позиции</text>
-			<text x="28" y="483" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #aabdc6; stroke:none;" transform="translate(0,966) scale(1,-1)" data-label-width="843.0">Сумма заказов до и после связи один-ко-многим. Все суммы в EUR.</text>
-			<text x="28" y="448" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,896) scale(1,-1)" data-label-width="452.0">ORDERS: 2 строки</text>
+			<text x="46" y="514" style="font-family:Arial,Helvetica,sans-serif; font-size: 26px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1028) scale(1,-1)" data-label-width="825.0">Почему JOIN завышает сумму заказов</text>
+			<text x="28" y="483" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #aabdc6; stroke:none;" transform="translate(0,966) scale(1,-1)" data-label-width="843.0">При связи «один ко многим» сумма заказа повторяется для каждой его позиции. Все суммы в EUR.</text>
+			<text x="28" y="448" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,896) scale(1,-1)" data-label-width="452.0">Заказы · 2 строки</text>
 			<rect x="28" y="402" width="374" height="30" style="stroke: #e7eff2; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
 			<text x="38" y="412" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,824) scale(1,-1)" data-label-width="104.0">Заказ</text>
 			<text x="148" y="412" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,824) scale(1,-1)" data-label-width="150.0">Сумма заказа</text>
@@ -21,7 +21,7 @@
 			<text x="38" y="351" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,702) scale(1,-1)" data-label-width="104.0">20</text>
 			<text x="148" y="351" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,702) scale(1,-1)" data-label-width="150.0">80</text>
 			<text x="304" y="351" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,702) scale(1,-1)" data-label-width="90.0">EUR</text>
-			<text x="486" y="448" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,896) scale(1,-1)" data-label-width="385.0">ITEMS: 3 строки</text>
+			<text x="486" y="448" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,896) scale(1,-1)" data-label-width="385.0">Позиции · 3 строки</text>
 			<rect x="486" y="402" width="348" height="30" style="stroke: #e7eff2; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
 			<text x="496" y="412" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,824) scale(1,-1)" data-label-width="111.0">Заказ</text>
 			<text x="613" y="412" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,824) scale(1,-1)" data-label-width="112.0">Позиция</text>
@@ -38,10 +38,10 @@
 			<text x="496" y="321" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,642) scale(1,-1)" data-label-width="111.0">20</text>
 			<text x="613" y="321" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,642) scale(1,-1)" data-label-width="112.0">1</text>
 			<text x="731" y="321" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,642) scale(1,-1)" data-label-width="95.0">C</text>
-			<text x="28" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #aabdc6; stroke:none;font-weight:700;" transform="translate(0,632) scale(1,-1)" data-label-width="843.0">JOIN ON ID заказа</text>
+			<text x="28" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #aabdc6; stroke:none;font-weight:700;" transform="translate(0,632) scale(1,-1)" data-label-width="843.0">JOIN по ID заказа</text>
 			<path d="M 211,310 L 211,282 Z" style="stroke: #9bdac1; stroke-linecap: butt; stroke-width: 2;" />
 			<polygon points="211 282, 214.9147 290.104, 207.0853 290.104" style="stroke: #9bdac1; stroke-linecap: butt; stroke-width: 1; fill: #9bdac1; fill-rule: evenodd;" />
-			<text x="28" y="280" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,560) scale(1,-1)" data-label-width="843.0">ИТОГ: 3 строки</text>
+			<text x="28" y="280" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,560) scale(1,-1)" data-label-width="843.0">Результат · 3 строки</text>
 			<rect x="28" y="232" width="484" height="31" style="stroke: #e7eff2; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
 			<text x="38" y="243" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,486) scale(1,-1)" data-label-width="104.0">Заказ</text>
 			<text x="148" y="243" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,486) scale(1,-1)" data-label-width="104.0">Позиция</text>
@@ -68,13 +68,13 @@
 			<text x="640.656" y="215" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #efb384; stroke:none;font-weight:700;" transform="translate(0,430) scale(1,-1)" data-label-width="33.34">100</text>
 			<circle cx="724" cy="220" r="28" style="stroke: #9bdac1; stroke-linecap: butt; stroke-width: 2; fill: #203c35; fill-rule: evenodd;" />
 			<text x="715.104" y="215" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,430) scale(1,-1)" data-label-width="28.9">80</text>
-			<text x="571.35" y="169" style="font-family:Arial,Helvetica,sans-serif; font-size: 20px;fill: #efb384; stroke:none;font-weight:700;" transform="translate(0,338) scale(1,-1)" data-label-width="299.65">Сумма после JOIN = 280</text>
-			<text x="566.304" y="141" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,282) scale(1,-1)" data-label-width="304.7">Реальная сумма заказов = 180</text>
+			<text x="571.35" y="169" style="font-family:Arial,Helvetica,sans-serif; font-size: 20px;fill: #efb384; stroke:none;font-weight:700;" transform="translate(0,338) scale(1,-1)" data-label-width="299.65">После JOIN 280 EUR</text>
+			<text x="566.304" y="141" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,282) scale(1,-1)" data-label-width="304.7">Сумма заказов 180 EUR</text>
 			<rect x="28" y="64" width="806" height="56" rx="6" ry="6" style="stroke: #68877d; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="42" y="99" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,198) scale(1,-1)" data-label-width="784.0">Сначала агрегируй на нужном бизнес-уровне, затем объединяй результаты.</text>
-			<text x="42" y="78" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #efb384; stroke:none;" transform="translate(0,156) scale(1,-1)" data-label-width="784.0">SUM(DISTINCT amount) не решает всё: у разных заказов могут быть равные суммы.</text>
+			<text x="42" y="99" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,198) scale(1,-1)" data-label-width="784.0">Сначала получите по одной строке на заказ. Только потом складывайте суммы заказов.</text>
+			<text x="42" y="78" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #efb384; stroke:none;" transform="translate(0,156) scale(1,-1)" data-label-width="784.0">SUM(DISTINCT amount) может убрать нужные суммы, если у двух заказов они равны.</text>
 			<path d="M 28,51 L 850,51 Z" style="stroke: #68877d; stroke-linecap: butt; stroke-width: 2;" />
-			<text x="28" y="27" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,54) scale(1,-1)" data-label-width="843.0">В outer join условие WHERE справа может убрать строки слева без совпадения.</text>
+			<text x="28" y="27" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,54) scale(1,-1)" data-label-width="843.0">При LEFT OUTER JOIN условие WHERE по правой таблице может исключить строки без совпадений.</text>
 		</g>
 	</g>
 </svg>

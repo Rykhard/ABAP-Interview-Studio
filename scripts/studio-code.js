@@ -20,7 +20,7 @@ function workedCode(example,questionId,expanded=false){
 }
 function codePanel(q,examples){
  const example=examples.find(x=>x.id===exampleChoices.get(q.id))||examples.find(x=>x.startFor?.includes(q.id))||examples[0];
- return `${examples.length>1?`<label class="code-example-label">Worked example<select data-code-choice data-code-question="${q.id}">${examples.map(x=>`<option value="${x.id}"${x.id===example.id?' selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`:`<h4 class="code-example-title">${esc(example.title)}</h4>`}${workedCode(example,q.id)}`;
+ return `${examples.length>1?`<label class="code-example-label">Worked example<select data-code-choice data-code-question="${q.id}">${examples.map(x=>`<option value="${x.id}"${x.id===example.id?' selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`:`<h3 class="code-example-title">${esc(example.title)}</h3>`}${workedCode(example,q.id)}`;
 }
 let codeOpener=null;
 function openCode(exampleId,questionId,opener){

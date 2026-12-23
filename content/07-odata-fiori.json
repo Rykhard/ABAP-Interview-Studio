@@ -38,6 +38,10 @@
     {
       "title": "SAP BAPI transaction model",
       "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm"
+    },
+    {
+      "title": "Local RFC destinations",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html"
     }
   ],
   "questions": [
@@ -46,7 +50,7 @@
       "level": "Core",
       "question": "OData V2 vs V4: what really changes, and what are the benefits of each?",
       "answer": "Choose V2 for compatibility with existing clients. V4 adds Edm.Date, separate actions and functions, and richer queries inside $expand. For a new RAP app, check that the binding and SAPUI5 model support the required features.",
-      "detail": "An order list shows 20 of 500 orders. With V2, $inlinecount=allpages puts the total in d.__count and rows in d.results. With V4, $count=true gives @odata.count and value.\n\nV2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. A V4 query such as $expand=Items($select=Quantity) limits the fields of related items if the provider supports it.\n\nDuring migration, compare metadata, date handling, operation calls, errors, paging and concurrency. Keep the V2 endpoint available while existing consumers move.",
+      "detail": "An order list shows 20 of 500 orders. With V2, $inlinecount=allpages puts the total in d.__count and rows in d.results. With V4, $count=true gives @odata.count and value.\n\nV2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. In V4, $expand=Items($select=Quantity) requests the Quantity field for related items if supported. The service can include additional key or control information.\n\nDuring migration, compare metadata, date handling, operation calls, errors, paging and concurrency. Keep the V2 endpoint available while existing consumers move.",
       "pitfall": "Both versions support JSON and $batch. Changing the URL alone leaves the client using the old model API and response format.",
       "references": [
         {
@@ -288,6 +292,11 @@
           "title": "SAP BAPI transaction model",
           "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm",
           "note": "Check the specific BAPI’s transaction documentation, including any exceptions."
+        },
+        {
+          "title": "Local RFC destinations",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html",
+          "note": "An RFC destination can refer to the current system."
         }
       ]
     }

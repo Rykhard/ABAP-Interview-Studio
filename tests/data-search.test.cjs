@@ -26,6 +26,7 @@ test('search stays lazy, ranks related answers first and respects acronym bounda
     studioLocale: 'en', englishStudyModules: [], otherLocalePayloads: {'study-data': []},
     lessonsByQuestion: new Map(), visualsByQuestion: new Map(),
   });
+  vm.runInContext(fs.readFileSync('scripts/search-terms.js', 'utf8'), context);
   vm.runInContext(fs.readFileSync('scripts/studio-search.js', 'utf8').split('function searchExcerpt')[0], context);
   assert.equal(vm.runInContext('searchIndex', context), undefined);
   assert.equal(vm.runInContext("globalMatches('save sequence')[0].q.id", context), 'RAP-05');

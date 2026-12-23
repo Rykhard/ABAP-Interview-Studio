@@ -9,7 +9,7 @@ languagePicker.querySelectorAll('button').forEach(button=>{
   const next=button.dataset.language;if(next===studioLocale)return;
   storeFilters();
   const snapshot={version:1,path:location.pathname,hash:location.hash,mode,prefs,libraryList,savedOnly,lessonLibrary,practiceKind,activeSession,questionReturn,questionFromSearch,searchQuery,searchLimit,sessionLength:$('sessionLength').value,scrollY:window.scrollY,
-   state,ratings,quizProgress,bookmarks:[...savedQuestions],answerDefault,answerOverrides:[...answerOverrides],
+   state,ratings,quizProgress,bookmarks:[...savedQuestions],answerDefault,expandedBriefs:[...expandedBriefs],answerOverrides:[...answerOverrides],
    maps:{answerWindows:[...answerWindows],lessonPositions:[...lessonPositions],lessonChoices:[...lessonChoices],studyViewChoices:[...studyViewChoices],exampleChoices:[...exampleChoices],codeSteps:[...codeSteps],guidedPositions:[...guidedPositions],visualChoices:[...visualChoices]}};
   const url=new URL(location.href);url.searchParams.set('lang',next);
   try{localStorage.setItem('abap-studio-language-v1',next);}catch{/* The explicit URL also retains the chosen language. */}
@@ -28,6 +28,8 @@ if(languageSnapshot?.version===1&&languageSnapshot.path===location.pathname&&lan
    state=s.state||state;ratings=s.ratings||ratings;quizProgress=validatedQuizProgress(s.quizProgress);
    savedQuestions.clear();s.bookmarks.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
    questionReturn=s.questionReturn;questionFromSearch=!!s.questionFromSearch;searchQuery=s.searchQuery||'';searchLimit=s.searchLimit||20;
+   expandedBriefs.clear();
+   if(Array.isArray(s.expandedBriefs))for(const id of s.expandedBriefs)if(byId.has(id))expandedBriefs.add(id);
    answerDefault=Object.hasOwn(answerViews,s.answerDefault)?s.answerDefault:'summary';answerOverrides.clear();s.answerOverrides.forEach(([key,value])=>answerOverrides.set(key,value));
    for(const [name,map] of Object.entries({answerWindows,lessonPositions,lessonChoices,studyViewChoices,exampleChoices,codeSteps,guidedPositions,visualChoices})){map.clear();(s.maps[name]||[]).forEach(([key,value])=>map.set(key,value));}
    restoreFilters();$('sessionLength').value=s.sessionLength;

@@ -74,6 +74,11 @@ function animateEntrance(element){
  const release=()=>entranceAnimations.delete(animation);
  animation.onfinish=release;animation.oncancel=release;
 }
+function markReadingPosition(target){
+ // Confirm the reader's place without moving the text or the scroll position.
+ const accent=getComputedStyle(document.documentElement).getPropertyValue('--soft').trim();
+ playMotion(target,[{backgroundColor:accent},{backgroundColor:accent,offset:.24},{backgroundColor:'transparent'}],450);
+}
 function animateDestination(){
  const view=$('view');view.getAnimations().forEach(animation=>animation.cancel());
  playMotion(view,[{opacity:.72},{opacity:1}],280);
@@ -95,7 +100,7 @@ window.addEventListener('scroll',()=>{
 window.addEventListener('resize',updateTopButton);
 updateTopButton();
 $('backToTop').onclick=()=>{
- const heading=document.querySelector('main.single-question .focused-card>h3')||$('sessionQuestion')||$('heading');
+ const heading=document.querySelector('main.single-question .focused-card>h2')||$('sessionQuestion')||$('heading');
  heading.focus({preventScroll:true});
  window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
 };

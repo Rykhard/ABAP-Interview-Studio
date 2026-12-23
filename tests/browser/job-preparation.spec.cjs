@@ -31,6 +31,18 @@ test('required matches appear before preferences even when the model orders them
   await expect(page.locator('.job-match-meta').last()).toContainText('Preferred');
 });
 
+test('topic count sorting never promotes a preferred skill above a required skill', async ({page}) => {
+  const flipped = matches.map(row => ({...row, requirement_type: row.requirement_type === 'required' ? 'preferred' : 'required'}));
+  await mockService(page, {matches: flipped});
+  await page.goto('/?lang=en');
+  await page.locator('#topicOrder').selectOption('count');
+  await page.locator('#prepareJob').click();
+  await page.locator('#jobDescription').fill(description);
+  await page.locator('#findJobQuestions').click();
+  await expect(page.locator('#jobMatches input').first()).toHaveValue('ABAP-01');
+  await expect(page.locator('#jobMatches input').last()).toHaveValue('RAP-05');
+});
+
 for (const locale of ['en', 'ru']) {
   test(`${locale}: preview uses canonical questions and applies only the reviewed selection`, async ({page}) => {
     const requests = await mockService(page, {matches});

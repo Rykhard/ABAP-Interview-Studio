@@ -12,7 +12,7 @@ Follow a request from the client to the service. Compare the V2 and V4 contracts
 
 **Reasoning and example:** An order list shows 20 of 500 orders. With V2, $inlinecount=allpages puts the total in d.__count and rows in d.results. With V4, $count=true gives @odata.count and value.
 
-V2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. A V4 query such as $expand=Items($select=Quantity) limits the fields of related items if the provider supports it.
+V2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. In V4, $expand=Items($select=Quantity) requests the Quantity field for related items if supported. The service can include additional key or control information.
 
 During migration, compare metadata, date handling, operation calls, errors, paging and concurrency. Keep the V2 endpoint available while existing consumers move.
 
@@ -328,6 +328,7 @@ OData describes the service through $metadata and returns HTTP statuses and serv
 - [SAP Gateway and OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Review resource addressing, metadata and query options.
 - [SAP ABAP RFC services](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/rfc-communication-via-communication-arrangements) - Check the supported RFC client and connection setup in the target system.
 - [SAP BAPI transaction model](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - Check the specific BAPI’s transaction documentation, including any exceptions.
+- [Local RFC destinations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html) - An RFC destination can refer to the current system.
 
 ## Official references
 
@@ -340,3 +341,4 @@ OData describes the service through $metadata and returns HTTP statuses and serv
 - [SAP Gateway error logs](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079375.html)
 - [SAP ABAP RFC services](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/rfc-communication-via-communication-arrangements)
 - [SAP BAPI transaction model](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm)
+- [Local RFC destinations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html)

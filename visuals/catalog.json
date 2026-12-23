@@ -574,7 +574,7 @@
       "HTTP-07",
       "HTTP-09"
     ],
-    "caption": "The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.",
+    "caption": "The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.",
     "recall": "How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?",
     "limit": "This is a worked mapping example. Actual generated EML types, UPDATE FIELDS syntax, protocol nullability, and business validation remain authoritative.",
     "image": "visuals/senior-control-presence.svg"
@@ -990,7 +990,7 @@
       "PAT-05",
       "PAT-07"
     ],
-    "caption": "The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The selected operation then needs its own durable identity to handle duplicate delivery safely.",
+    "caption": "The 700 EUR request exceeds the team lead\u2019s 500 EUR limit and goes to the manager. The selected operation then needs its own durable identity to handle duplicate delivery safely.",
     "recall": "What changes if all rules must run, and what must a repeated SUBMIT-42 return?",
     "limit": "Routing thresholds and command identity are fictional. The actual business transition, persistence and compensation contracts must be designed separately.",
     "image": "visuals/patterns-chain-command.svg"

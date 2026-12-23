@@ -1,0 +1,3083 @@
+[
+  {
+    "id": "JOIN-01",
+    "group": "joins",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-03",
+      "BASE-05"
+    ],
+    "en": {
+      "title": "First packing mismatch",
+      "task": "Compare lt_expected and lt_scans by position. Return the first differing one-based position, including the first missing or extra scan. Return zero if the sequences match.",
+      "hint": "Compare only the rows present in both tables before checking the lengths.",
+      "why": "A shared prefix is safe to index. A length difference after that prefix pinpoints the first missing row.",
+      "probe": "Why would sorting the scans hide an important error?"
+    },
+    "ru": {
+      "title": "Первое расхождение при упаковке",
+      "task": "Сравните lt_expected и lt_scans по позициям. Верните номер первого различия с единицы. Лишнее или пропущенное сканирование тоже считается различием. Если списки совпали, верните ноль.",
+      "hint": "Сначала сравните общие позиции, затем длины списков.",
+      "why": "В пределах более короткого списка обе строки существуют. После совпавшей части разная длина указывает на первую недостающую строку.",
+      "probe": "Какую ошибку можно скрыть, если отсортировать списки перед проверкой?"
+    },
+    "inputs": {
+      "lt_expected": "string[]",
+      "lt_scans": "string[]"
+    },
+    "output": "i",
+    "solution": "DATA(shared) = nmin( val1 = lines( lt_expected ) val2 = lines( lt_scans ) ).\nDO shared TIMES.\n  IF lt_expected[ sy-index ] <> lt_scans[ sy-index ].\n    result = sy-index.\n    RETURN.\n  ENDIF.\nENDDO.\nIF lines( lt_expected ) <> lines( lt_scans ).\n  result = shared + 1.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_expected": [
+            "A",
+            "B",
+            "C"
+          ],
+          "lt_scans": [
+            "A",
+            "C",
+            "B"
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_expected": [],
+          "lt_scans": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_expected": [],
+          "lt_scans": [
+            "Q"
+          ]
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_expected": [
+            "Q"
+          ],
+          "lt_scans": []
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_expected": [
+            "X",
+            "X"
+          ],
+          "lt_scans": [
+            "X",
+            "X"
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_expected": [
+            "A"
+          ],
+          "lt_scans": [
+            "A",
+            "B"
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_expected": [
+            "A",
+            "A"
+          ],
+          "lt_scans": [
+            "A"
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_expected": [
+            "B"
+          ],
+          "lt_scans": [
+            "C"
+          ]
+        },
+        "out": 1
+      }
+    ]
+  },
+  {
+    "id": "JOIN-02",
+    "group": "joins",
+    "level": "core",
+    "minutes": 7,
+    "related": [
+      "ABAP-03",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Pair labels with quantities",
+      "task": "Match lt_labels and lt_qty by one-based position. Return label and qty for every label in input order. Missing quantities default to one. Preserve explicit zeros and ignore surplus quantities.",
+      "hint": "Test whether a quantity row exists separately from checking its value.",
+      "why": "line_exists distinguishes a missing row from a valid zero. The labels determine output cardinality.",
+      "probe": "How would a missing label in the middle affect the reliability of positional matching?"
+    },
+    "ru": {
+      "title": "Этикетки и количества",
+      "task": "Свяжите lt_labels и lt_qty по позиции. Для каждой этикетки верните label и qty в исходном порядке. Если количества нет, подставьте единицу. Явный ноль сохраняйте, лишние количества игнорируйте.",
+      "hint": "Проверяйте наличие строки с количеством отдельно от её значения.",
+      "why": "line_exists отличает отсутствующую строку от нуля. Число строк результата определяется этикетками.",
+      "probe": "Что произойдёт при сопоставлении по позиции, если пропустить этикетку в середине?"
+    },
+    "types": {
+      "ty_pack": {
+        "label": "string",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_labels": "string[]",
+      "lt_qty": "i[]"
+    },
+    "output": "ty_pack[]",
+    "solution": "LOOP AT lt_labels INTO DATA(label).\n  DATA(idx) = sy-tabix.\n  DATA(qty) = COND i( WHEN line_exists( lt_qty[ idx ] )\n                      THEN lt_qty[ idx ]\n                      ELSE 1 ).\n  APPEND VALUE #( label = label qty = qty ) TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "lt_qty": [
+            0,
+            4
+          ]
+        },
+        "out": [
+          {
+            "label": "A",
+            "qty": 0
+          },
+          {
+            "label": "B",
+            "qty": 4
+          },
+          {
+            "label": "C",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_labels": [],
+          "lt_qty": [
+            1
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_labels": [],
+          "lt_qty": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_labels": [
+            "Q"
+          ],
+          "lt_qty": []
+        },
+        "out": [
+          {
+            "label": "Q",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_labels": [
+            "L",
+            "L"
+          ],
+          "lt_qty": [
+            5,
+            0
+          ]
+        },
+        "out": [
+          {
+            "label": "L",
+            "qty": 5
+          },
+          {
+            "label": "L",
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_labels": [
+            "AA"
+          ],
+          "lt_qty": [
+            8,
+            1
+          ]
+        },
+        "out": [
+          {
+            "label": "AA",
+            "qty": 8
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_labels": [
+            ""
+          ],
+          "lt_qty": [
+            0
+          ]
+        },
+        "out": [
+          {
+            "label": "",
+            "qty": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-03",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "ABAP-01",
+      "ABAP-02"
+    ],
+    "en": {
+      "title": "Exclude blocked destinations",
+      "task": "Remove every occurrence of a blocked destination from lt_queue. Preserve the order and duplicates of allowed destinations. lt_blocked itself can contain duplicates. Match codes exactly.",
+      "hint": "Build a set from the blocked table before scanning the queue.",
+      "why": "Inserting into a unique hashed table absorbs repeated keys. Each queue entry needs one existence check.",
+      "probe": "When would it be cheaper to keep a tiny block list as a standard table?"
+    },
+    "ru": {
+      "title": "Исключение заблокированных направлений",
+      "task": "Уберите из lt_queue все вхождения кодов из lt_blocked. Сохраните порядок и повторы разрешённых направлений. В lt_blocked возможны дубликаты. Регистр важен.",
+      "hint": "Перед обходом очереди соберите множество запрещённых кодов.",
+      "why": "Хешированная таблица с уникальным ключом отсекает повторы при вставке. Для каждой строки очереди достаточно одной проверки наличия.",
+      "probe": "Когда короткий список блокировок выгоднее оставить стандартной таблицей?"
+    },
+    "inputs": {
+      "lt_queue": "string[]",
+      "lt_blocked": "string[]"
+    },
+    "output": "string[]",
+    "solution": "DATA lt_block_set TYPE HASHED TABLE OF string WITH UNIQUE KEY table_line.\n\nLOOP AT lt_blocked INTO DATA(blocked).\n  INSERT blocked INTO TABLE lt_block_set.\nENDLOOP.\nLOOP AT lt_queue INTO DATA(destination).\n  IF NOT line_exists( lt_block_set[ table_line = destination ] ).\n    APPEND destination TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B",
+            "A",
+            "C"
+          ],
+          "lt_blocked": [
+            "C",
+            "B",
+            "B"
+          ]
+        },
+        "out": [
+          "A",
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [],
+          "lt_blocked": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_queue": [],
+          "lt_blocked": [
+            "A"
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "A"
+          ],
+          "lt_blocked": []
+        },
+        "out": [
+          "A",
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "a"
+          ],
+          "lt_blocked": [
+            "A"
+          ]
+        },
+        "out": [
+          "a"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B"
+          ],
+          "lt_blocked": [
+            "B",
+            "A"
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "",
+            "P"
+          ],
+          "lt_blocked": [
+            ""
+          ]
+        },
+        "out": [
+          "P"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-04",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "ABAP-01",
+      "SQL-09"
+    ],
+    "en": {
+      "title": "Merge two sorted event streams",
+      "task": "Both inputs contain ascending timestamps. Merge lt_primary and lt_backup in ascending order, preserving every duplicate. The inputs may be empty. Aim for one pass.",
+      "hint": "Move only the cursor that supplied the next timestamp.",
+      "why": "Each cursor advances monotonically. Append the remaining suffix when one stream runs out.",
+      "probe": "If each timestamp had a payload, which input should win a tie and why?"
+    },
+    "ru": {
+      "title": "Слияние двух потоков событий",
+      "task": "Таблицы lt_primary и lt_backup уже отсортированы по времени по возрастанию. Объедините их в таком же порядке с сохранением всех повторов. Входные таблицы могут быть пустыми. Постарайтесь обойтись одним проходом.",
+      "hint": "Сдвигайте только указатель потока, из которого взяли очередное время.",
+      "why": "Указатели идут только вперёд. Когда один поток закончился, можно сразу добавить остаток второго.",
+      "probe": "Если с каждым временем связаны данные, как решить, какой поток читать первым при равенстве?"
+    },
+    "inputs": {
+      "lt_primary": "i[]",
+      "lt_backup": "i[]"
+    },
+    "output": "i[]",
+    "solution": "DATA left_idx TYPE i VALUE 1.\nDATA right_idx TYPE i VALUE 1.\n\nWHILE left_idx <= lines( lt_primary ) AND right_idx <= lines( lt_backup ).\n  IF lt_primary[ left_idx ] <= lt_backup[ right_idx ].\n    APPEND lt_primary[ left_idx ] TO result.\n    left_idx += 1.\n  ELSE.\n    APPEND lt_backup[ right_idx ] TO result.\n    right_idx += 1.\n  ENDIF.\nENDWHILE.\nIF left_idx <= lines( lt_primary ).\n  APPEND LINES OF lt_primary FROM left_idx TO result.\nENDIF.\nIF right_idx <= lines( lt_backup ).\n  APPEND LINES OF lt_backup FROM right_idx TO result.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_primary": [
+            1,
+            3,
+            7
+          ],
+          "lt_backup": [
+            2,
+            3,
+            8
+          ]
+        },
+        "out": [
+          1,
+          2,
+          3,
+          3,
+          7,
+          8
+        ]
+      },
+      {
+        "in": {
+          "lt_primary": [],
+          "lt_backup": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_primary": [],
+          "lt_backup": [
+            1,
+            2
+          ]
+        },
+        "out": [
+          1,
+          2
+        ]
+      },
+      {
+        "in": {
+          "lt_primary": [
+            1,
+            2
+          ],
+          "lt_backup": []
+        },
+        "out": [
+          1,
+          2
+        ]
+      },
+      {
+        "in": {
+          "lt_primary": [
+            0,
+            0
+          ],
+          "lt_backup": [
+            0
+          ]
+        },
+        "out": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_primary": [
+            1,
+            2
+          ],
+          "lt_backup": [
+            4
+          ]
+        },
+        "out": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_primary": [
+            6,
+            7
+          ],
+          "lt_backup": [
+            0,
+            2,
+            5
+          ]
+        },
+        "out": [
+          0,
+          2,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "in": {
+          "lt_primary": [
+            1,
+            8,
+            9
+          ],
+          "lt_backup": [
+            2,
+            4,
+            8
+          ]
+        },
+        "out": [
+          1,
+          2,
+          4,
+          8,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-05",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 11,
+    "related": [
+      "SQL-07",
+      "ABAP-02"
+    ],
+    "en": {
+      "title": "Unmatched payment amounts",
+      "task": "Each lt_paid amount settles one equal lt_due amount. Return all unsettled amounts in ascending order, retaining the right number of duplicates. Ignore surplus payments. Amounts are cents in one currency.",
+      "hint": "Sort both lists. A match consumes one payment and one due item.",
+      "why": "A set would erase multiplicity. Advancing the payment index only on a match or on a smaller payment preserves one-to-one pairing.",
+      "probe": "Why would a real payment reconciliation need more than the amount as a key?"
+    },
+    "ru": {
+      "title": "Суммы без пары при сверке платежей",
+      "task": "Каждая сумма из lt_paid погашает одну такую же сумму из lt_due. Верните непогашенные суммы по возрастанию с учётом повторов. Лишние платежи пропустите. Все суммы в центах одной валюты.",
+      "hint": "Отсортируйте оба списка. Совпадение использует по одной строке с каждой стороны.",
+      "why": "Множество потеряло бы количество повторов. Сдвигайте указатель платежей при совпадении или когда платёж меньше текущего долга.",
+      "probe": "Почему в реальной сверке одной суммы недостаточно для сопоставления?"
+    },
+    "inputs": {
+      "lt_due": "i[]",
+      "lt_paid": "i[]"
+    },
+    "output": "i[]",
+    "solution": "DATA paid_idx TYPE i VALUE 1.\n\nSORT lt_due BY table_line.\nSORT lt_paid BY table_line.\nLOOP AT lt_due INTO DATA(amount).\n  WHILE paid_idx <= lines( lt_paid ) AND lt_paid[ paid_idx ] < amount.\n    paid_idx += 1.\n  ENDWHILE.\n  IF paid_idx <= lines( lt_paid ) AND lt_paid[ paid_idx ] = amount.\n    paid_idx += 1.\n  ELSE.\n    APPEND amount TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_due": [
+            400,
+            200,
+            200,
+            900
+          ],
+          "lt_paid": [
+            200,
+            100,
+            900
+          ]
+        },
+        "out": [
+          200,
+          400
+        ]
+      },
+      {
+        "in": {
+          "lt_due": [],
+          "lt_paid": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_due": [],
+          "lt_paid": [
+            100
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_due": [
+            1,
+            1,
+            1
+          ],
+          "lt_paid": [
+            1,
+            1
+          ]
+        },
+        "out": [
+          1
+        ]
+      },
+      {
+        "in": {
+          "lt_due": [
+            2,
+            1
+          ],
+          "lt_paid": []
+        },
+        "out": [
+          1,
+          2
+        ]
+      },
+      {
+        "in": {
+          "lt_due": [
+            0,
+            5
+          ],
+          "lt_paid": [
+            1,
+            5,
+            0
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_due": [
+            1,
+            3
+          ],
+          "lt_paid": [
+            2
+          ]
+        },
+        "out": [
+          1,
+          3
+        ]
+      },
+      {
+        "in": {
+          "lt_due": [
+            7
+          ],
+          "lt_paid": [
+            8,
+            6
+          ]
+        },
+        "out": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-06",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "SQL-04",
+      "SQL-05"
+    ],
+    "en": {
+      "title": "Distinguish no stock from no record",
+      "task": "For each SKU in lt_requested, output sku, found and qty in that order of requests. lt_stock has unique sku values. Missing rows give false and zero. Existing rows with zero quantity still give true.",
+      "hint": "Set the existence flag from the lookup outcome.",
+      "why": "A fresh output row prevents the quantity from a successful read leaking into a later miss.",
+      "probe": "How would a left join distinguish a missing row from a stored zero?"
+    },
+    "ru": {
+      "title": "Нулевой остаток или нет записи",
+      "task": "Для каждого кода из lt_requested верните sku, found и qty в порядке запросов. В lt_stock ключ sku уникален. Если строки нет, верните ложь и ноль. Существующая строка с нулевым остатком даёт истину.",
+      "hint": "Для флага существования используйте результат поиска.",
+      "why": "Новая выходная строка на каждой итерации не позволит перенести количество из предыдущего успешного чтения.",
+      "probe": "Как при левом соединении отличить отсутствие строки от сохранённого нуля?"
+    },
+    "types": {
+      "ty_stock": {
+        "sku": "string",
+        "qty": "i"
+      },
+      "ty_check": {
+        "sku": "string",
+        "found": "abap_bool",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_requested": "string[]",
+      "lt_stock": "ty_stock[]"
+    },
+    "output": "ty_check[]",
+    "solution": "DATA lt_index TYPE HASHED TABLE OF ty_stock WITH UNIQUE KEY sku.\n\nlt_index = lt_stock.\nLOOP AT lt_requested INTO DATA(sku).\n  DATA(ls_check) = VALUE ty_check( sku = sku ).\n  READ TABLE lt_index WITH TABLE KEY sku = sku ASSIGNING FIELD-SYMBOL(<ls_stock>).\n  IF sy-subrc = 0.\n    ls_check-found = abap_true.\n    ls_check-qty = <ls_stock>-qty.\n  ENDIF.\n  APPEND ls_check TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_requested": [
+            "B",
+            "A",
+            "C"
+          ],
+          "lt_stock": [
+            {
+              "sku": "A",
+              "qty": 0
+            },
+            {
+              "sku": "B",
+              "qty": 9
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "B",
+            "found": true,
+            "qty": 9
+          },
+          {
+            "sku": "A",
+            "found": true,
+            "qty": 0
+          },
+          {
+            "sku": "C",
+            "found": false,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requested": [],
+          "lt_stock": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_requested": [],
+          "lt_stock": [
+            {
+              "sku": "A",
+              "qty": 1
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_requested": [
+            "P"
+          ],
+          "lt_stock": []
+        },
+        "out": [
+          {
+            "sku": "P",
+            "found": false,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requested": [
+            "A",
+            "B",
+            "A"
+          ],
+          "lt_stock": [
+            {
+              "sku": "A",
+              "qty": -3
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "A",
+            "found": true,
+            "qty": -3
+          },
+          {
+            "sku": "B",
+            "found": false,
+            "qty": 0
+          },
+          {
+            "sku": "A",
+            "found": true,
+            "qty": -3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requested": [
+            "Q"
+          ],
+          "lt_stock": [
+            {
+              "sku": "Q",
+              "qty": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "Q",
+            "found": true,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requested": [
+            "B",
+            "C"
+          ],
+          "lt_stock": [
+            {
+              "sku": "A",
+              "qty": 4
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "B",
+            "found": false,
+            "qty": 0
+          },
+          {
+            "sku": "C",
+            "found": false,
+            "qty": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-07",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "SQL-03",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "Value the priced lines",
+      "task": "Return the sum of qty times unit cents for every lt_lines row whose sku appears in lt_prices. Skip unknown SKUs. Prices are unique by sku in one currency. Negative quantities represent returns.",
+      "hint": "Index prices once. Count all matching lines, including repeated products.",
+      "why": "One keyed lookup per item keeps transactions separate from the price list. Returns reduce the same total.",
+      "probe": "What if one product has several price records with different validity dates?"
+    },
+    "ru": {
+      "title": "Сумма позиций с известной ценой",
+      "task": "Для каждой строки lt_lines с известным sku умножьте qty на цену cents из lt_prices и верните общую сумму. Пропустите неизвестные товары. На товар приходится одна цена в общей валюте. Отрицательное количество означает возврат.",
+      "hint": "Один раз подготовьте индекс цен. Учитывайте все позиции, включая повторные.",
+      "why": "Цена находится по ключу, а каждая позиция участвует в расчёте самостоятельно. Возврат уменьшает общую сумму.",
+      "probe": "Как выбирать цену, если у одного товара несколько периодов действия?"
+    },
+    "types": {
+      "ty_line": {
+        "sku": "string",
+        "qty": "i"
+      },
+      "ty_price": {
+        "sku": "string",
+        "cents": "i"
+      }
+    },
+    "inputs": {
+      "lt_lines": "ty_line[]",
+      "lt_prices": "ty_price[]"
+    },
+    "output": "i",
+    "solution": "DATA lt_index TYPE HASHED TABLE OF ty_price WITH UNIQUE KEY sku.\n\nlt_index = lt_prices.\nLOOP AT lt_lines INTO DATA(ls_line).\n  READ TABLE lt_index WITH TABLE KEY sku = ls_line-sku INTO DATA(ls_price).\n  IF sy-subrc = 0.\n    result += ls_line-qty * ls_price-cents.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "sku": "A",
+              "qty": 3
+            },
+            {
+              "sku": "B",
+              "qty": 7
+            },
+            {
+              "sku": "A",
+              "qty": -1
+            }
+          ],
+          "lt_prices": [
+            {
+              "sku": "A",
+              "cents": 45
+            }
+          ]
+        },
+        "out": 90
+      },
+      {
+        "in": {
+          "lt_lines": [],
+          "lt_prices": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_lines": [],
+          "lt_prices": [
+            {
+              "sku": "P",
+              "cents": 2
+            }
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "sku": "Q",
+              "qty": 4
+            }
+          ],
+          "lt_prices": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "sku": "Q",
+              "qty": -2
+            }
+          ],
+          "lt_prices": [
+            {
+              "sku": "Q",
+              "cents": 16
+            }
+          ]
+        },
+        "out": -32
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "sku": "B",
+              "qty": 4
+            },
+            {
+              "sku": "A",
+              "qty": 1
+            }
+          ],
+          "lt_prices": [
+            {
+              "sku": "A",
+              "cents": 6
+            },
+            {
+              "sku": "B",
+              "cents": 30
+            }
+          ]
+        },
+        "out": 126
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "sku": "M",
+              "qty": 0
+            },
+            {
+              "sku": "R",
+              "qty": 3
+            }
+          ],
+          "lt_prices": [
+            {
+              "sku": "R",
+              "cents": 0
+            },
+            {
+              "sku": "M",
+              "cents": 2
+            }
+          ]
+        },
+        "out": 0
+      }
+    ]
+  },
+  {
+    "id": "JOIN-08",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 11,
+    "related": [
+      "SQL-07",
+      "ABAP-02"
+    ],
+    "en": {
+      "title": "Find the bin at the right plant",
+      "task": "For each row of lt_picks, return the bin_id matching both plant and sku in lt_bins. Pairs are unique and bin IDs are nonempty. Return an empty string for a missing pair. Keep request order.",
+      "hint": "Use both fields in the lookup and preserve missing positions.",
+      "why": "The same SKU can occupy different bins at different plants. A unique composite key expresses that dependency.",
+      "probe": "What would need to change if a product could occupy two bins at one plant?"
+    },
+    "ru": {
+      "title": "Поиск ячейки на нужном заводе",
+      "task": "Для каждой строки lt_picks верните bin_id из lt_bins по паре plant и sku. Пары уникальны, обозначения ячеек непустые. Для отсутствующей пары добавьте пустую строку. Сохраните порядок запросов.",
+      "hint": "Ищите по обоим полям и не пропускайте позиции без результата.",
+      "why": "Один товар может лежать в разных ячейках на разных заводах. Уникальность пары полей отражает это правило.",
+      "probe": "Что изменится, если на одном заводе товар может лежать в двух ячейках?"
+    },
+    "types": {
+      "ty_rule": {
+        "plant": "string",
+        "sku": "string",
+        "bin_id": "string"
+      },
+      "ty_pick": {
+        "plant": "string",
+        "sku": "string"
+      }
+    },
+    "inputs": {
+      "lt_picks": "ty_pick[]",
+      "lt_bins": "ty_rule[]"
+    },
+    "output": "string[]",
+    "solution": "DATA lt_index TYPE HASHED TABLE OF ty_rule WITH UNIQUE KEY plant sku.\n\nlt_index = lt_bins.\nLOOP AT lt_picks INTO DATA(ls_pick).\n  READ TABLE lt_index WITH TABLE KEY plant = ls_pick-plant sku = ls_pick-sku INTO DATA(ls_bin).\n  IF sy-subrc = 0.\n    APPEND ls_bin-bin_id TO result.\n  ELSE.\n    APPEND INITIAL LINE TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_picks": [
+            {
+              "plant": "A",
+              "sku": "X"
+            },
+            {
+              "plant": "B",
+              "sku": "X"
+            },
+            {
+              "plant": "C",
+              "sku": "X"
+            }
+          ],
+          "lt_bins": [
+            {
+              "plant": "B",
+              "sku": "X",
+              "bin_id": "01"
+            },
+            {
+              "plant": "A",
+              "sku": "X",
+              "bin_id": "02"
+            }
+          ]
+        },
+        "out": [
+          "02",
+          "01",
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_picks": [],
+          "lt_bins": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_picks": [
+            {
+              "plant": "A",
+              "sku": "Q"
+            }
+          ],
+          "lt_bins": []
+        },
+        "out": [
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_picks": [
+            {
+              "plant": "B",
+              "sku": "X"
+            },
+            {
+              "plant": "B",
+              "sku": "Y"
+            }
+          ],
+          "lt_bins": [
+            {
+              "plant": "B",
+              "sku": "Y",
+              "bin_id": "07"
+            }
+          ]
+        },
+        "out": [
+          "",
+          "07"
+        ]
+      },
+      {
+        "in": {
+          "lt_picks": [
+            {
+              "plant": "X",
+              "sku": "A"
+            },
+            {
+              "plant": "A",
+              "sku": "X"
+            }
+          ],
+          "lt_bins": [
+            {
+              "plant": "A",
+              "sku": "X",
+              "bin_id": "RQ"
+            }
+          ]
+        },
+        "out": [
+          "",
+          "RQ"
+        ]
+      },
+      {
+        "in": {
+          "lt_picks": [
+            {
+              "plant": "Q",
+              "sku": "Y"
+            },
+            {
+              "plant": "Q",
+              "sku": "Y"
+            }
+          ],
+          "lt_bins": [
+            {
+              "plant": "Q",
+              "sku": "Y",
+              "bin_id": "L"
+            }
+          ]
+        },
+        "out": [
+          "L",
+          "L"
+        ]
+      },
+      {
+        "in": {
+          "lt_picks": [],
+          "lt_bins": [
+            {
+              "plant": "A",
+              "sku": "X",
+              "bin_id": "2"
+            }
+          ]
+        },
+        "out": []
+      }
+    ]
+  },
+  {
+    "id": "JOIN-09",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 11,
+    "related": [
+      "BASE-09",
+      "SQL-04"
+    ],
+    "en": {
+      "title": "Quantities for an order report",
+      "task": "For each order ID in lt_orders, return the sum of its signed lt_items quantities. Preserve header order, repeat a total for repeated IDs, include zero for missing orders and ignore orphan items. All quantities share a unit.",
+      "hint": "Aggregate items once, then look up each requested order.",
+      "why": "A keyed total table keeps output cardinality tied to the header list. Each item contributes exactly once even if the request repeats.",
+      "probe": "How would joining directly to duplicate header rows distort an aggregate?"
+    },
+    "ru": {
+      "title": "Количество по заказам в отчёте",
+      "task": "Для каждого номера из lt_orders верните сумму qty из lt_items с учётом знака. Повторите входной порядок и повторы заказов. Для заказа без позиций верните ноль. Позиции без заказа в списке не выводите. Единица измерения общая.",
+      "hint": "Сначала соберите итоги по номеру заказа, затем пройдите список заказов.",
+      "why": "Каждая позиция участвует в сумме один раз. Повтор номера в запросе добавит ещё одну строку результата с готовым итогом.",
+      "probe": "Как дубли заголовков повлияют на сумму при прямом соединении с позициями?"
+    },
+    "types": {
+      "ty_item": {
+        "order_id": "string",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_orders": "string[]",
+      "lt_items": "ty_item[]"
+    },
+    "output": "i[]",
+    "solution": "DATA lt_totals TYPE HASHED TABLE OF ty_item WITH UNIQUE KEY order_id.\n\nLOOP AT lt_items INTO DATA(ls_item).\n  COLLECT ls_item INTO lt_totals.\nENDLOOP.\nLOOP AT lt_orders INTO DATA(order_id).\n  READ TABLE lt_totals WITH TABLE KEY order_id = order_id INTO DATA(ls_total).\n  IF sy-subrc = 0.\n    APPEND ls_total-qty TO result.\n  ELSE.\n    APPEND 0 TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_orders": [
+            "2",
+            "1",
+            "3"
+          ],
+          "lt_items": [
+            {
+              "order_id": "1",
+              "qty": 2
+            },
+            {
+              "order_id": "2",
+              "qty": 8
+            },
+            {
+              "order_id": "1",
+              "qty": 3
+            },
+            {
+              "order_id": "4",
+              "qty": 30
+            }
+          ]
+        },
+        "out": [
+          8,
+          5,
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [],
+          "lt_items": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            "1"
+          ],
+          "lt_items": []
+        },
+        "out": [
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [],
+          "lt_items": [
+            {
+              "order_id": "2",
+              "qty": 2
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            "A",
+            "A"
+          ],
+          "lt_items": [
+            {
+              "order_id": "A",
+              "qty": -3
+            },
+            {
+              "order_id": "A",
+              "qty": 4
+            }
+          ]
+        },
+        "out": [
+          1,
+          1
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            "A",
+            "B",
+            "C"
+          ],
+          "lt_items": [
+            {
+              "order_id": "B",
+              "qty": 6
+            },
+            {
+              "order_id": "B",
+              "qty": -6
+            }
+          ]
+        },
+        "out": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            "T",
+            "T",
+            "K"
+          ],
+          "lt_items": [
+            {
+              "order_id": "Q",
+              "qty": 1
+            },
+            {
+              "order_id": "K",
+              "qty": 3
+            }
+          ]
+        },
+        "out": [
+          0,
+          0,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-10",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "BASE-09",
+      "SQL-07"
+    ],
+    "en": {
+      "title": "Price list change set",
+      "task": "Compare lt_old and lt_new. Each snapshot contains at most one row per sku. For each changed SKU output sku and action ADD, REMOVE or CHANGE. A price of zero is valid. Omit unchanged prices and sort by sku.",
+      "hint": "Inspect new and changed records from one side and missing records from the other.",
+      "why": "Each direction answers a different question. A missing key differs from a zero price. Sorting only the differences gives a stable report.",
+      "probe": "How could you avoid materializing both indexes when both sources are already ordered by SKU?"
+    },
+    "ru": {
+      "title": "Изменения прайс-листа",
+      "task": "Сравните lt_old и lt_new. В каждом списке не больше одной строки на sku. Верните только изменившиеся товары в порядке возрастания sku. В поле action укажите ADD для нового, REMOVE для удалённого и CHANGE для новой цены. Нулевая цена допустима.",
+      "hint": "Проверьте новые и изменённые строки с одной стороны, удалённые с другой.",
+      "why": "Отсутствие ключа отличается от нулевой цены. Обход обоих списков выявляет все виды изменений. Достаточно отсортировать только результат.",
+      "probe": "Как обойтись без двух индексов, если оба списка уже отсортированы по sku?"
+    },
+    "types": {
+      "ty_price": {
+        "sku": "string",
+        "price": "i"
+      },
+      "ty_diff": {
+        "sku": "string",
+        "action": "string"
+      }
+    },
+    "inputs": {
+      "lt_old": "ty_price[]",
+      "lt_new": "ty_price[]"
+    },
+    "output": "ty_diff[]",
+    "solution": "CONSTANTS co_add TYPE string VALUE `ADD`.\nCONSTANTS co_remove TYPE string VALUE `REMOVE`.\nCONSTANTS co_change TYPE string VALUE `CHANGE`.\nDATA ls_old TYPE ty_price.\nDATA lt_before TYPE HASHED TABLE OF ty_price WITH UNIQUE KEY sku.\nDATA lt_after TYPE HASHED TABLE OF ty_price WITH UNIQUE KEY sku.\n\nlt_before = lt_old.\nlt_after = lt_new.\nLOOP AT lt_new INTO DATA(ls_new).\n  READ TABLE lt_before WITH TABLE KEY sku = ls_new-sku INTO ls_old.\n  IF sy-subrc <> 0.\n    APPEND VALUE #( sku = ls_new-sku action = co_add ) TO result.\n  ELSEIF ls_new-price <> ls_old-price.\n    APPEND VALUE #( sku = ls_new-sku action = co_change ) TO result.\n  ENDIF.\nENDLOOP.\nLOOP AT lt_old INTO ls_old.\n  IF NOT line_exists( lt_after[ sku = ls_old-sku ] ).\n    APPEND VALUE #( sku = ls_old-sku action = co_remove ) TO result.\n  ENDIF.\nENDLOOP.\nSORT result BY sku.",
+    "cases": [
+      {
+        "in": {
+          "lt_old": [
+            {
+              "sku": "Z",
+              "price": 8
+            },
+            {
+              "sku": "A",
+              "price": 0
+            },
+            {
+              "sku": "B",
+              "price": 12
+            }
+          ],
+          "lt_new": [
+            {
+              "sku": "Y",
+              "price": 0
+            },
+            {
+              "sku": "A",
+              "price": 7
+            },
+            {
+              "sku": "B",
+              "price": 12
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "A",
+            "action": "CHANGE"
+          },
+          {
+            "sku": "Y",
+            "action": "ADD"
+          },
+          {
+            "sku": "Z",
+            "action": "REMOVE"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_old": [],
+          "lt_new": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_old": [
+            {
+              "sku": "A",
+              "price": 0
+            }
+          ],
+          "lt_new": []
+        },
+        "out": [
+          {
+            "sku": "A",
+            "action": "REMOVE"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_old": [],
+          "lt_new": [
+            {
+              "sku": "X",
+              "price": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "X",
+            "action": "ADD"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_old": [
+            {
+              "sku": "X",
+              "price": 2
+            }
+          ],
+          "lt_new": [
+            {
+              "sku": "X",
+              "price": 2
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_old": [
+            {
+              "sku": "Q",
+              "price": 4
+            },
+            {
+              "sku": "C",
+              "price": 2
+            }
+          ],
+          "lt_new": [
+            {
+              "sku": "Q",
+              "price": 0
+            },
+            {
+              "sku": "C",
+              "price": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "C",
+            "action": "CHANGE"
+          },
+          {
+            "sku": "Q",
+            "action": "CHANGE"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_old": [
+            {
+              "sku": "B",
+              "price": 0
+            }
+          ],
+          "lt_new": [
+            {
+              "sku": "A",
+              "price": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "A",
+            "action": "ADD"
+          },
+          {
+            "sku": "B",
+            "action": "REMOVE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-11",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-03",
+      "SQL-08"
+    ],
+    "en": {
+      "title": "Prices at multiple tier boundaries",
+      "task": "lt_limits has distinct start_qty values in any order. For every quantity in lt_requests return the price at the largest start_qty less than or equal to that quantity. When no tier applies, return zero. Preserve request order.",
+      "hint": "Find the last eligible threshold with a binary search on ascending limits.",
+      "why": "Binary search keeps eligible thresholds on the left. At the end high points to the last eligible row or zero if none qualifies.",
+      "probe": "What changes if the last tier also has an upper limit?"
+    },
+    "ru": {
+      "title": "Цена на границе диапазона",
+      "task": "Пороги start_qty в lt_limits уникальны и идут в любом порядке. Для каждого количества из lt_requests найдите наибольший порог, не превышающий это количество. Верните его price или ноль, если подходящего порога нет. Сохраните порядок запросов.",
+      "hint": "Найдите последний подходящий порог двоичным поиском в отсортированном списке.",
+      "why": "Двоичный поиск оставляет подходящие пороги слева. В конце high указывает на последний подходящий порог или равен нулю, если такого порога нет.",
+      "probe": "Что проверить, если у последней ступени цены тоже есть верхняя граница?"
+    },
+    "types": {
+      "ty_limit": {
+        "start_qty": "i",
+        "price": "i"
+      }
+    },
+    "inputs": {
+      "lt_limits": "ty_limit[]",
+      "lt_requests": "i[]"
+    },
+    "output": "i[]",
+    "solution": "SORT lt_limits BY start_qty.\nLOOP AT lt_requests INTO DATA(qty).\n  DATA(low) = 1.\n  DATA(high) = lines( lt_limits ).\n  WHILE low <= high.\n    DATA(midpoint) = low + ( high - low ) DIV 2.\n    IF lt_limits[ midpoint ]-start_qty <= qty.\n      low = midpoint + 1.\n    ELSE.\n      high = midpoint - 1.\n    ENDIF.\n  ENDWHILE.\n  IF high > 0.\n    APPEND lt_limits[ high ]-price TO result.\n  ELSE.\n    APPEND 0 TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_limits": [
+            {
+              "start_qty": 10,
+              "price": 3
+            },
+            {
+              "start_qty": 2,
+              "price": 6
+            },
+            {
+              "start_qty": 5,
+              "price": 4
+            }
+          ],
+          "lt_requests": [
+            1,
+            2,
+            4,
+            5,
+            11
+          ]
+        },
+        "out": [
+          0,
+          6,
+          6,
+          4,
+          3
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [],
+          "lt_requests": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_limits": [],
+          "lt_requests": [
+            3
+          ]
+        },
+        "out": [
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            {
+              "start_qty": 5,
+              "price": 7
+            }
+          ],
+          "lt_requests": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_limits": [
+            {
+              "start_qty": 1,
+              "price": 8
+            }
+          ],
+          "lt_requests": [
+            0,
+            1,
+            2
+          ]
+        },
+        "out": [
+          0,
+          8,
+          8
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            {
+              "start_qty": 10,
+              "price": 7
+            },
+            {
+              "start_qty": 20,
+              "price": 5
+            }
+          ],
+          "lt_requests": [
+            19,
+            20,
+            21,
+            10
+          ]
+        },
+        "out": [
+          7,
+          5,
+          5,
+          7
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            {
+              "start_qty": 0,
+              "price": 12
+            },
+            {
+              "start_qty": 5,
+              "price": 0
+            }
+          ],
+          "lt_requests": [
+            0,
+            4,
+            5,
+            9
+          ]
+        },
+        "out": [
+          12,
+          12,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-12",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "ABAP-02",
+      "INTF-06"
+    ],
+    "en": {
+      "title": "Replay versioned updates safely",
+      "task": "lt_base holds one record per key_id. Apply lt_delta in arrival order. Accept only strictly newer revisions, inserting missing keys. For equal revisions keep the first state seen, even on a replay. Return all rows sorted by key_id.",
+      "hint": "Maintain a unique working set. A duplicate key needs a version check.",
+      "why": "Comparing revisions before updating prevents an older delivery from undoing a newer state. Replaying a batch leaves the same result.",
+      "probe": "What if equal revisions can legitimately carry conflicting states?"
+    },
+    "ru": {
+      "title": "Повторная обработка версий",
+      "task": "В lt_base одна строка на key_id. Примените lt_delta в порядке поступления. Добавляйте новые ключи, обновляйте существующие только при большей revision. При равной версии сохраняйте первое полученное состояние. Верните все строки по возрастанию key_id.",
+      "hint": "Поддерживайте таблицу с уникальным ключом. Для существующего ключа сравните версии.",
+      "why": "Старая доставка не затрёт более новое состояние. Повторный запуск того же пакета даст тот же результат.",
+      "probe": "Как обработать две разные записи с одинаковой версией, если это допустимо?"
+    },
+    "types": {
+      "ty_change": {
+        "key_id": "string",
+        "revision": "i",
+        "state": "string"
+      }
+    },
+    "inputs": {
+      "lt_base": "ty_change[]",
+      "lt_delta": "ty_change[]"
+    },
+    "output": "ty_change[]",
+    "solution": "DATA lt_current TYPE SORTED TABLE OF ty_change WITH UNIQUE KEY key_id.\n\nlt_current = lt_base.\nLOOP AT lt_delta INTO DATA(ls_new).\n  READ TABLE lt_current WITH TABLE KEY key_id = ls_new-key_id ASSIGNING FIELD-SYMBOL(<ls_current>).\n  IF sy-subrc <> 0.\n    INSERT ls_new INTO TABLE lt_current.\n  ELSEIF ls_new-revision > <ls_current>-revision.\n    <ls_current>-revision = ls_new-revision.\n    <ls_current>-state = ls_new-state.\n  ENDIF.\nENDLOOP.\nresult = lt_current.",
+    "cases": [
+      {
+        "in": {
+          "lt_base": [
+            {
+              "key_id": "B",
+              "revision": 3,
+              "state": "OK"
+            }
+          ],
+          "lt_delta": [
+            {
+              "key_id": "A",
+              "revision": 1,
+              "state": "WAIT"
+            },
+            {
+              "key_id": "B",
+              "revision": 2,
+              "state": "NEW"
+            },
+            {
+              "key_id": "A",
+              "revision": 2,
+              "state": "OK"
+            }
+          ]
+        },
+        "out": [
+          {
+            "key_id": "A",
+            "revision": 2,
+            "state": "OK"
+          },
+          {
+            "key_id": "B",
+            "revision": 3,
+            "state": "OK"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_base": [],
+          "lt_delta": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_base": [],
+          "lt_delta": [
+            {
+              "key_id": "X",
+              "revision": 0,
+              "state": "W"
+            }
+          ]
+        },
+        "out": [
+          {
+            "key_id": "X",
+            "revision": 0,
+            "state": "W"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_base": [
+            {
+              "key_id": "M",
+              "revision": 3,
+              "state": "S"
+            }
+          ],
+          "lt_delta": []
+        },
+        "out": [
+          {
+            "key_id": "M",
+            "revision": 3,
+            "state": "S"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_base": [
+            {
+              "key_id": "A",
+              "revision": 2,
+              "state": "X"
+            }
+          ],
+          "lt_delta": [
+            {
+              "key_id": "A",
+              "revision": 2,
+              "state": "Y"
+            }
+          ]
+        },
+        "out": [
+          {
+            "key_id": "A",
+            "revision": 2,
+            "state": "X"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_base": [
+            {
+              "key_id": "D",
+              "revision": 1,
+              "state": "P"
+            }
+          ],
+          "lt_delta": [
+            {
+              "key_id": "D",
+              "revision": 4,
+              "state": "S"
+            },
+            {
+              "key_id": "D",
+              "revision": 3,
+              "state": "T"
+            }
+          ]
+        },
+        "out": [
+          {
+            "key_id": "D",
+            "revision": 4,
+            "state": "S"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_base": [],
+          "lt_delta": [
+            {
+              "key_id": "C",
+              "revision": 1,
+              "state": "X"
+            },
+            {
+              "key_id": "C",
+              "revision": 2,
+              "state": "Y"
+            },
+            {
+              "key_id": "C",
+              "revision": 2,
+              "state": "Y"
+            },
+            {
+              "key_id": "A",
+              "revision": 2,
+              "state": "X"
+            }
+          ]
+        },
+        "out": [
+          {
+            "key_id": "A",
+            "revision": 2,
+            "state": "X"
+          },
+          {
+            "key_id": "C",
+            "revision": 2,
+            "state": "Y"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-13",
+    "group": "joins",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "ABAP-02",
+      "BASE-05"
+    ],
+    "en": {
+      "title": "Message labels with a fallback",
+      "task": "For every code in lt_codes return its label from lt_texts for the requested lang. Otherwise try EN, then use the code itself. Keep input order. Each (code, lang) pair is unique. An existing blank label is valid.",
+      "hint": "Perform the fallback only when a lookup misses.",
+      "why": "The key contains both code and language. An empty label must survive the lookup because it may intentionally hide the message.",
+      "probe": "How would you add a custom default language without duplicating lookups?"
+    },
+    "ru": {
+      "title": "Текст сообщения на нужном языке",
+      "task": "Для каждого кода из lt_codes верните label из lt_texts на языке lang. Если строки нет, ищите EN, затем подставьте сам код. Сохраните порядок. Пары (code, lang) уникальны. Найденный пустой текст допустим.",
+      "hint": "Переходите к запасному языку только при отсутствии строки.",
+      "why": "Для поиска нужны и код, и язык. Существующая пустая подпись может быть намеренной, её важно сохранить.",
+      "probe": "Как добавить настраиваемый язык по умолчанию и не искать одну строку дважды?"
+    },
+    "types": {
+      "ty_message": {
+        "code": "string",
+        "lang": "string",
+        "label": "string"
+      }
+    },
+    "inputs": {
+      "lt_codes": "string[]",
+      "lang": "string",
+      "lt_texts": "ty_message[]"
+    },
+    "output": "string[]",
+    "solution": "CONSTANTS co_default TYPE string VALUE `EN`.\nDATA lt_index TYPE HASHED TABLE OF ty_message WITH UNIQUE KEY code lang.\n\nlt_index = lt_texts.\nLOOP AT lt_codes INTO DATA(code).\n  READ TABLE lt_index WITH TABLE KEY code = code lang = lang INTO DATA(ls_text).\n  IF sy-subrc <> 0 AND lang <> co_default.\n    READ TABLE lt_index WITH TABLE KEY code = code lang = co_default INTO ls_text.\n  ENDIF.\n  IF sy-subrc = 0.\n    APPEND ls_text-label TO result.\n  ELSE.\n    APPEND code TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_codes": [
+            "A",
+            "B",
+            "C"
+          ],
+          "lang": "DE",
+          "lt_texts": [
+            {
+              "code": "B",
+              "lang": "EN",
+              "label": "Two"
+            },
+            {
+              "code": "A",
+              "lang": "DE",
+              "label": "Eins"
+            },
+            {
+              "code": "A",
+              "lang": "EN",
+              "label": "One"
+            }
+          ]
+        },
+        "out": [
+          "Eins",
+          "Two",
+          "C"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [],
+          "lang": "EN",
+          "lt_texts": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "X"
+          ],
+          "lang": "EN",
+          "lt_texts": []
+        },
+        "out": [
+          "X"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "X"
+          ],
+          "lang": "DE",
+          "lt_texts": [
+            {
+              "code": "X",
+              "lang": "DE",
+              "label": ""
+            },
+            {
+              "code": "X",
+              "lang": "EN",
+              "label": "Test"
+            }
+          ]
+        },
+        "out": [
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "A",
+            "A"
+          ],
+          "lang": "EN",
+          "lt_texts": [
+            {
+              "code": "A",
+              "lang": "EN",
+              "label": "Open"
+            }
+          ]
+        },
+        "out": [
+          "Open",
+          "Open"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "B"
+          ],
+          "lang": "PL",
+          "lt_texts": [
+            {
+              "code": "A",
+              "lang": "PL",
+              "label": "A"
+            },
+            {
+              "code": "B",
+              "lang": "DE",
+              "label": "Zwei"
+            }
+          ]
+        },
+        "out": [
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "A",
+            "B"
+          ],
+          "lang": "FR",
+          "lt_texts": [
+            {
+              "code": "B",
+              "lang": "FR",
+              "label": "Oui"
+            },
+            {
+              "code": "A",
+              "lang": "EN",
+              "label": "OK"
+            }
+          ]
+        },
+        "out": [
+          "OK",
+          "Oui"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-14",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "ABAP-03",
+      "SQL-09"
+    ],
+    "en": {
+      "title": "Pack as many units as possible",
+      "task": "lt_units contains positive item sizes and lt_crates contains positive capacities. Each crate holds at most one unit that fits. Return the greatest number of units you can pack. Inputs may be unsorted.",
+      "hint": "Assign the smallest remaining unit to the smallest crate that can hold it.",
+      "why": "If a crate is too small for the smallest unit, it cannot help. Using the smallest feasible crate leaves larger crates for larger units.",
+      "probe": "Would this greedy choice still work if two units could share a crate?"
+    },
+    "ru": {
+      "title": "Максимальное число упакованных грузов",
+      "task": "В lt_units указаны положительные размеры грузов, в lt_crates — положительные размеры ящиков. В ящик помещается максимум один груз подходящего размера. Найдите наибольшее число грузов, которые удастся упаковать. Порядок произвольный.",
+      "hint": "Для самого маленького оставшегося груза ищите самый маленький подходящий ящик.",
+      "why": "Если в ящик не помещается самый маленький груз, он не подойдёт и для других. Выбирая минимальный подходящий ящик, сохраняем крупные для больших грузов.",
+      "probe": "Сохранится ли оптимальность, если один ящик может вмещать два груза?"
+    },
+    "inputs": {
+      "lt_units": "i[]",
+      "lt_crates": "i[]"
+    },
+    "output": "i",
+    "solution": "DATA next_unit TYPE i VALUE 1.\n\nSORT lt_units BY table_line.\nSORT lt_crates BY table_line.\nLOOP AT lt_crates INTO DATA(capacity).\n  IF next_unit > lines( lt_units ).\n    EXIT.\n  ENDIF.\n  IF lt_units[ next_unit ] <= capacity.\n    result += 1.\n    next_unit += 1.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_units": [
+            6,
+            1,
+            3
+          ],
+          "lt_crates": [
+            3,
+            2,
+            9
+          ]
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_units": [],
+          "lt_crates": [
+            2
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_units": [
+            2
+          ],
+          "lt_crates": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_units": [
+            3,
+            3,
+            4
+          ],
+          "lt_crates": [
+            3,
+            3
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_units": [
+            6,
+            7
+          ],
+          "lt_crates": [
+            1,
+            2,
+            3
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_units": [
+            4,
+            2
+          ],
+          "lt_crates": [
+            5,
+            4,
+            1
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_units": [
+            2,
+            2,
+            1
+          ],
+          "lt_crates": [
+            1,
+            3
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_units": [
+            1
+          ],
+          "lt_crates": [
+            1
+          ]
+        },
+        "out": 1
+      }
+    ]
+  },
+  {
+    "id": "JOIN-15",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 15,
+    "related": [
+      "ABAP-01",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "FIFO stock allocation",
+      "task": "Match nonnegative order quantities from lt_orders to nonnegative stock in lt_lots, in the given order on both sides. A lot may serve several orders. Emit each positive allocation as one-based order_no, one-based lot_no and qty. Stop when either list is exhausted.",
+      "hint": "Track an outstanding quantity on both sides, consuming the smaller one.",
+      "why": "Every allocation exhausts a lot or satisfies an order. Skip zeros explicitly so neither cursor gets stuck.",
+      "probe": "What extra rule would a shelf-life restriction add before allocating a lot?"
+    },
+    "ru": {
+      "title": "Распределение запасов по FIFO",
+      "task": "Распределите партии lt_lots по заказам lt_orders в исходном порядке обеих таблиц. Количества неотрицательны. Партия может покрывать несколько заказов. Для каждой положительной выдачи верните номера order_no и lot_no с единицы и количество qty. Остановитесь при исчерпании заказов или партий.",
+      "hint": "На каждом шаге выдавайте меньшее из остатка партии и потребности заказа.",
+      "why": "Каждая выдача закрывает заказ или исчерпывает партию. Явно пропускайте нулевые остатки, чтобы цикл продолжал двигаться.",
+      "probe": "Что проверить перед выдачей, если у партии есть срок годности?"
+    },
+    "types": {
+      "ty_link": {
+        "order_no": "i",
+        "lot_no": "i",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_orders": "i[]",
+      "lt_lots": "i[]"
+    },
+    "output": "ty_link[]",
+    "solution": "DATA lot_no TYPE i VALUE 1.\n\nLOOP AT lt_orders INTO DATA(needed).\n  DATA(order_no) = sy-tabix.\n  WHILE needed > 0 AND lot_no <= lines( lt_lots ).\n    DATA(qty) = nmin( val1 = needed val2 = lt_lots[ lot_no ] ).\n    IF qty > 0.\n      APPEND VALUE #( order_no = order_no lot_no = lot_no qty = qty ) TO result.\n      needed -= qty.\n      lt_lots[ lot_no ] -= qty.\n    ENDIF.\n    IF lt_lots[ lot_no ] = 0.\n      lot_no += 1.\n    ENDIF.\n  ENDWHILE.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_orders": [
+            7,
+            4
+          ],
+          "lt_lots": [
+            3,
+            6,
+            8
+          ]
+        },
+        "out": [
+          {
+            "order_no": 1,
+            "lot_no": 1,
+            "qty": 3
+          },
+          {
+            "order_no": 1,
+            "lot_no": 2,
+            "qty": 4
+          },
+          {
+            "order_no": 2,
+            "lot_no": 2,
+            "qty": 2
+          },
+          {
+            "order_no": 2,
+            "lot_no": 3,
+            "qty": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [],
+          "lt_lots": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [],
+          "lt_lots": [
+            1
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            5
+          ],
+          "lt_lots": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            0,
+            4,
+            0
+          ],
+          "lt_lots": [
+            0,
+            2,
+            0,
+            3
+          ]
+        },
+        "out": [
+          {
+            "order_no": 2,
+            "lot_no": 2,
+            "qty": 2
+          },
+          {
+            "order_no": 2,
+            "lot_no": 4,
+            "qty": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            3,
+            3,
+            3
+          ],
+          "lt_lots": [
+            1,
+            3
+          ]
+        },
+        "out": [
+          {
+            "order_no": 1,
+            "lot_no": 1,
+            "qty": 1
+          },
+          {
+            "order_no": 1,
+            "lot_no": 2,
+            "qty": 2
+          },
+          {
+            "order_no": 2,
+            "lot_no": 2,
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            3,
+            2
+          ],
+          "lt_lots": [
+            5
+          ]
+        },
+        "out": [
+          {
+            "order_no": 1,
+            "lot_no": 1,
+            "qty": 3
+          },
+          {
+            "order_no": 2,
+            "lot_no": 1,
+            "qty": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            1,
+            8
+          ],
+          "lt_lots": [
+            4,
+            2,
+            1,
+            3
+          ]
+        },
+        "out": [
+          {
+            "order_no": 1,
+            "lot_no": 1,
+            "qty": 1
+          },
+          {
+            "order_no": 2,
+            "lot_no": 1,
+            "qty": 3
+          },
+          {
+            "order_no": 2,
+            "lot_no": 2,
+            "qty": 2
+          },
+          {
+            "order_no": 2,
+            "lot_no": 3,
+            "qty": 1
+          },
+          {
+            "order_no": 2,
+            "lot_no": 4,
+            "qty": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-16",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "ABAP-02",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Count pairs that settle an amount",
+      "task": "Count all row pairs, one from lt_left and one from lt_right, whose signed amounts sum to target. Repeated values on either side count separately. Return zero when there is no pair.",
+      "hint": "Sort both sides and move from opposite ends. Count runs of equal values together.",
+      "why": "For a matched pair of values there are left_count times right_count row pairs. Moving both cursors past those runs avoids recounting them.",
+      "probe": "How would a frequency table change running time and memory use?"
+    },
+    "ru": {
+      "title": "Число пар с нужной суммой",
+      "task": "Найдите число пар строк, по одной из lt_left и lt_right, сумма значений которых равна target. Учитывайте знаки. Повторы с обеих сторон образуют отдельные пары. При отсутствии пар верните ноль.",
+      "hint": "Отсортируйте обе стороны и двигайтесь с противоположных концов. Обрабатывайте равные значения блоками.",
+      "why": "Для совпавших значений число пар равно произведению их частот. После подсчёта перейдите за оба блока, чтобы не считать их снова.",
+      "probe": "Как таблица частот повлияет на время работы и потребление памяти?"
+    },
+    "inputs": {
+      "lt_left": "i[]",
+      "lt_right": "i[]",
+      "target": "i"
+    },
+    "output": "i",
+    "solution": "DATA left_idx TYPE i VALUE 1.\n\nSORT lt_left BY table_line.\nSORT lt_right BY table_line.\nDATA(right_idx) = lines( lt_right ).\nWHILE left_idx <= lines( lt_left ) AND right_idx > 0.\n  DATA(a) = lt_left[ left_idx ].\n  DATA(b) = lt_right[ right_idx ].\n  IF a + b < target.\n    left_idx += 1.\n  ELSEIF a + b > target.\n    right_idx -= 1.\n  ELSE.\n    DATA(first_left) = left_idx.\n    DATA(first_right) = right_idx.\n    WHILE left_idx <= lines( lt_left ) AND lt_left[ left_idx ] = a.\n      left_idx += 1.\n    ENDWHILE.\n    WHILE right_idx > 0 AND lt_right[ right_idx ] = b.\n      right_idx -= 1.\n    ENDWHILE.\n    result += ( left_idx - first_left ) * ( first_right - right_idx ).\n  ENDIF.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "lt_left": [
+            4,
+            2,
+            2
+          ],
+          "lt_right": [
+            3,
+            1,
+            3
+          ],
+          "target": 5
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "lt_left": [],
+          "lt_right": [
+            0
+          ],
+          "target": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_left": [
+            0
+          ],
+          "lt_right": [],
+          "target": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_left": [
+            1
+          ],
+          "lt_right": [
+            2
+          ],
+          "target": 3
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_left": [
+            2,
+            2
+          ],
+          "lt_right": [
+            2,
+            2,
+            2
+          ],
+          "target": 4
+        },
+        "out": 6
+      },
+      {
+        "in": {
+          "lt_left": [
+            -3,
+            0,
+            2
+          ],
+          "lt_right": [
+            -2,
+            3,
+            1
+          ],
+          "target": 0
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_left": [
+            1,
+            2
+          ],
+          "lt_right": [
+            7,
+            8
+          ],
+          "target": 6
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_left": [
+            5,
+            1,
+            7
+          ],
+          "lt_right": [
+            3,
+            1,
+            -1
+          ],
+          "target": 6
+        },
+        "out": 2
+      }
+    ]
+  },
+  {
+    "id": "JOIN-17",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "ABAP-01",
+      "PAT-05"
+    ],
+    "en": {
+      "title": "Detect a partner hierarchy cycle",
+      "task": "In lt_links every partner key is nonempty and unique. Follow parent_id from each value in lt_starts. Return the first ID seen twice on that path or an empty string if the parent is empty or missing. Preserve start order.",
+      "hint": "Index the links once. Track visited IDs separately for each path.",
+      "why": "A repeated node on one chain proves a cycle. Sharing the visited set across starting points would report false cycles on shared ancestors.",
+      "probe": "How could you reuse results safely across thousands of starting partners?"
+    },
+    "ru": {
+      "title": "Цикл в иерархии партнёров",
+      "task": "В lt_links ключ partner непустой и уникальный. Для каждого значения lt_starts пройдите вверх по цепочке parent_id. Верните первый повторившийся идентификатор или пустую строку, если родитель пуст или не найден. Сохраните порядок стартовых значений.",
+      "hint": "Один раз постройте индекс связей. Для каждого пути отдельно отмечайте посещённые узлы.",
+      "why": "Повтор на одном пути означает цикл. Общее множество посещённых узлов дало бы ложное срабатывание на общем предке разных партнёров.",
+      "probe": "Как безопасно переиспользовать результаты для нескольких тысяч стартовых партнёров?"
+    },
+    "types": {
+      "ty_link": {
+        "partner": "string",
+        "parent_id": "string"
+      }
+    },
+    "inputs": {
+      "lt_links": "ty_link[]",
+      "lt_starts": "string[]"
+    },
+    "output": "string[]",
+    "solution": "DATA lt_index TYPE HASHED TABLE OF ty_link WITH UNIQUE KEY partner.\nDATA lt_seen TYPE HASHED TABLE OF string WITH UNIQUE KEY table_line.\n\nlt_index = lt_links.\nLOOP AT lt_starts INTO DATA(current).\n  CLEAR lt_seen.\n  WHILE current IS NOT INITIAL.\n    INSERT current INTO TABLE lt_seen.\n    IF sy-subrc <> 0.\n      EXIT.\n    ENDIF.\n    READ TABLE lt_index WITH TABLE KEY partner = current INTO DATA(ls_link).\n    IF sy-subrc <> 0.\n      CLEAR current.\n      EXIT.\n    ENDIF.\n    current = ls_link-parent_id.\n  ENDWHILE.\n  APPEND current TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_links": [
+            {
+              "partner": "A",
+              "parent_id": "B"
+            },
+            {
+              "partner": "B",
+              "parent_id": "C"
+            },
+            {
+              "partner": "C",
+              "parent_id": "B"
+            }
+          ],
+          "lt_starts": [
+            "A",
+            "B",
+            "C",
+            "X"
+          ]
+        },
+        "out": [
+          "B",
+          "B",
+          "C",
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_links": [],
+          "lt_starts": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_links": [],
+          "lt_starts": [
+            "Q"
+          ]
+        },
+        "out": [
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_links": [
+            {
+              "partner": "A",
+              "parent_id": "A"
+            }
+          ],
+          "lt_starts": [
+            "A",
+            "A"
+          ]
+        },
+        "out": [
+          "A",
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_links": [
+            {
+              "partner": "A",
+              "parent_id": "B"
+            },
+            {
+              "partner": "Q",
+              "parent_id": "B"
+            },
+            {
+              "partner": "B",
+              "parent_id": ""
+            }
+          ],
+          "lt_starts": [
+            "Q",
+            "A",
+            "B"
+          ]
+        },
+        "out": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_links": [
+            {
+              "partner": "1",
+              "parent_id": "2"
+            },
+            {
+              "partner": "2",
+              "parent_id": "3"
+            },
+            {
+              "partner": "3",
+              "parent_id": "1"
+            }
+          ],
+          "lt_starts": [
+            "3",
+            "1"
+          ]
+        },
+        "out": [
+          "3",
+          "1"
+        ]
+      },
+      {
+        "in": {
+          "lt_links": [
+            {
+              "partner": "Z",
+              "parent_id": "Y"
+            }
+          ],
+          "lt_starts": [
+            "Y",
+            "Z",
+            ""
+          ]
+        },
+        "out": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JOIN-18",
+    "group": "joins",
+    "level": "advanced",
+    "minutes": 16,
+    "related": [
+      "SQL-07",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Find joint maintenance windows",
+      "task": "Each input lists available minutes as [start_at, end_at), sorted by start_at with no overlaps within one input. For each staff and machine slot pair with positive overlap, return its intersection in chronological order. Keep touching outputs separate.",
+      "hint": "Take the later start and earlier end, then advance the interval ending first.",
+      "why": "The earlier end cannot overlap a later interval from the other list. When ends coincide both cursors can move forward.",
+      "probe": "How would you normalize unsorted overlapping schedules before this step?"
+    },
+    "ru": {
+      "title": "Общие окна обслуживания",
+      "task": "В lt_staff и lt_machine интервалы доступности заданы в минутах от start_at включительно до end_at исключительно. Внутри каждого списка они упорядочены по началу и не пересекаются. Верните в хронологическом порядке пересечения пар положительной длины. Соприкасающиеся результаты не объединяйте.",
+      "hint": "Возьмите более позднее начало и более ранний конец. Продвиньте интервал, который закончился раньше.",
+      "why": "Более короткий по времени остаток уже не пересечётся со следующим интервалом другой стороны. При равенстве концов сдвиньте оба указателя.",
+      "probe": "Как подготовить расписание, если внутри одного списка интервалы не отсортированы и пересекаются?"
+    },
+    "types": {
+      "ty_slot": {
+        "start_at": "i",
+        "end_at": "i"
+      }
+    },
+    "inputs": {
+      "lt_staff": "ty_slot[]",
+      "lt_machine": "ty_slot[]"
+    },
+    "output": "ty_slot[]",
+    "solution": "DATA staff_idx TYPE i VALUE 1.\nDATA machine_idx TYPE i VALUE 1.\n\nWHILE staff_idx <= lines( lt_staff ) AND machine_idx <= lines( lt_machine ).\n  DATA(ls_staff) = lt_staff[ staff_idx ].\n  DATA(ls_machine) = lt_machine[ machine_idx ].\n  DATA(start_at) = nmax( val1 = ls_staff-start_at val2 = ls_machine-start_at ).\n  DATA(end_at) = nmin( val1 = ls_staff-end_at val2 = ls_machine-end_at ).\n  IF start_at < end_at.\n    APPEND VALUE #( start_at = start_at end_at = end_at ) TO result.\n  ENDIF.\n  IF ls_staff-end_at <= ls_machine-end_at.\n    staff_idx += 1.\n  ENDIF.\n  IF ls_machine-end_at <= ls_staff-end_at.\n    machine_idx += 1.\n  ENDIF.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "lt_staff": [
+            {
+              "start_at": 1,
+              "end_at": 8
+            },
+            {
+              "start_at": 10,
+              "end_at": 15
+            }
+          ],
+          "lt_machine": [
+            {
+              "start_at": 0,
+              "end_at": 2
+            },
+            {
+              "start_at": 5,
+              "end_at": 11
+            }
+          ]
+        },
+        "out": [
+          {
+            "start_at": 1,
+            "end_at": 2
+          },
+          {
+            "start_at": 5,
+            "end_at": 8
+          },
+          {
+            "start_at": 10,
+            "end_at": 11
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_staff": [],
+          "lt_machine": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_staff": [
+            {
+              "start_at": 1,
+              "end_at": 2
+            }
+          ],
+          "lt_machine": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_staff": [],
+          "lt_machine": [
+            {
+              "start_at": 1,
+              "end_at": 2
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_staff": [
+            {
+              "start_at": 0,
+              "end_at": 2
+            }
+          ],
+          "lt_machine": [
+            {
+              "start_at": 2,
+              "end_at": 4
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_staff": [
+            {
+              "start_at": 0,
+              "end_at": 5
+            },
+            {
+              "start_at": 5,
+              "end_at": 10
+            }
+          ],
+          "lt_machine": [
+            {
+              "start_at": 0,
+              "end_at": 10
+            }
+          ]
+        },
+        "out": [
+          {
+            "start_at": 0,
+            "end_at": 5
+          },
+          {
+            "start_at": 5,
+            "end_at": 10
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_staff": [
+            {
+              "start_at": 1,
+              "end_at": 2
+            },
+            {
+              "start_at": 4,
+              "end_at": 6
+            }
+          ],
+          "lt_machine": [
+            {
+              "start_at": 1,
+              "end_at": 2
+            },
+            {
+              "start_at": 3,
+              "end_at": 4
+            },
+            {
+              "start_at": 5,
+              "end_at": 7
+            }
+          ]
+        },
+        "out": [
+          {
+            "start_at": 1,
+            "end_at": 2
+          },
+          {
+            "start_at": 5,
+            "end_at": 6
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_staff": [
+            {
+              "start_at": 2,
+              "end_at": 12
+            }
+          ],
+          "lt_machine": [
+            {
+              "start_at": 0,
+              "end_at": 1
+            },
+            {
+              "start_at": 2,
+              "end_at": 4
+            },
+            {
+              "start_at": 7,
+              "end_at": 10
+            }
+          ]
+        },
+        "out": [
+          {
+            "start_at": 2,
+            "end_at": 4
+          },
+          {
+            "start_at": 7,
+            "end_at": 10
+          }
+        ]
+      }
+    ]
+  }
+]

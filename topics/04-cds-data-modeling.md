@@ -285,8 +285,8 @@ Check whether the chosen release and consumer support a default function. Valida
 
 **Read and verify this answer:**
 
-- [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
-- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Check which CDS entity type is used, what its provider contract allows, and what the target release supports.
+- [SAP: Table Maintenance Generator and events](https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523936.html) - Identify the maintenance event for a newly created entry in a classic dialog.
+- [SAP: Defaulting input parameters for operations](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations) - Check which operations and clients support proposed defaults in the target release.
 
 ## Official references
 
@@ -296,3 +296,5 @@ Check whether the chosen release and consumer support a default function. Valida
 - [SAP analytical projection views](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view)
 - [SAP CDS abstract entities](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities)
 - [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements)
+- [SAP: Table Maintenance Generator and events](https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523936.html)
+- [SAP: Defaulting input parameters for operations](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations)

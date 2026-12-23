@@ -57,7 +57,9 @@ test('offline file works without network and reduced motion disables navigation 
   await context.setOffline(true);
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto(pathToFileURL(path.resolve('START_HERE.html')).href + '?lang=ru#q-ADV-02');
-  await expect(page.locator('.focused-card')).toContainText('Global');
+  const summary = page.locator('#q-ADV-02 .answer-summary');
+  await expect(summary).toContainText('Глобальная проверка');
+  await expect(summary).toContainText('DCL');
   await page.locator('[data-study-view=developer]').click();
   await page.locator('[data-code-choice]').selectOption('instance-project-authorization');
   await expect(page.locator('.code-window')).toContainText('AUTHORITY-CHECK');

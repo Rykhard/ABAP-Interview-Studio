@@ -246,7 +246,7 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 **Short answer:** Index meaningful business keys and route alerts to responsible recipients. Give separate permissions for viewing data, editing fields and restarting messages. Limit sensitive information in logs and monitor views.
 
-**Reasoning and example:** A finance operator investigating a cost center mapping needs the source code, document reference and error. The operator may have no reason to see unrelated payment details or change the amount.
+**Reasoning and example:** A finance operator investigating a cost center mapping needs the incoming cost center ID, document reference and error. The operator may have no reason to see unrelated payment details or change the amount.
 
 In classic AIF, check namespace, interface, version, activity and field restrictions. Where available, review /AIF/IFMON and /AIF/ERR. Verify each role with a restricted test user.
 

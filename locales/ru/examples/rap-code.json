@@ -634,6 +634,10 @@
       {
         "title": "Пример SAP с черновиком и ETag",
         "url": "https://github.com/SAP-samples/abap-platform-rap120/blob/main/exercises/ex04/README.md"
+      },
+      {
+        "title": "SAP: Draft actions",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/draft-actions"
       }
     ]
   },
@@ -646,7 +650,7 @@
     ],
     "intro": "Правило side effects подсказывает интерфейсу, что перечитать после изменения количества.",
     "language": "BDEF",
-    "context": "Первый блок находится в базовом определении поведения Order. Последняя строка относится к проекции поведения. В модели уже есть Quantity и Total, а серверная логика пересчитывает сумму.",
+    "context": "Первый блок поместите в тело базовой сущности Order в BDEF. Строку use side effects добавьте в заголовок проекции поведения до первого define behavior. В модели уже есть Quantity и Total, а серверная логика пересчитывает сумму.",
     "code": "// Base behavior: what must be reloaded?\nside effects\n{\n  field Quantity affects field Total;\n}\n\n// Projection behavior: expose that rule.\nuse side effects;",
     "highlights": [
       {
@@ -671,6 +675,10 @@
       {
         "title": "SAP о синтаксисе side effects в RAP",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-side-effect?locale=en-US&state=PRODUCTION&version=latest"
+      },
+      {
+        "title": "SAP: Projecting draft behavior",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/projecting-draft-bo-behavior"
       }
     ]
   },
@@ -684,7 +692,7 @@
     ],
     "intro": "Композиция связывает корневую сущность заказа с принадлежащими ему позициями в одном бизнес-объекте.",
     "language": "CDS",
-    "context": "Корневая сущность CDS над таблицей zorder. У ZI_OrderItem уже объявлена обратная связь _Order с родителем ZI_Order по UUID заказа. Активируйте взаимозависимые определения CDS вместе.",
+    "context": "Сначала активируйте ZI_Order без _Items. Затем активируйте ZI_OrderItem со связью _Order типа association to parent с ZI_Order по UUID заказа. После этого добавьте _Items и активируйте корневую сущность, как показано в примере.",
     "code": "define root view entity ZI_Order\n  as select from zorder\n  composition [0..*] of ZI_OrderItem as _Items\n{\n  key order_uuid as OrderUUID,\n      order_comment as Comment,\n      _Items\n}",
     "highlights": [
       {
@@ -709,6 +717,10 @@
       {
         "title": "Пример SAP с композицией родительской и дочерней сущностей",
         "url": "https://github.com/SAP-samples/abap-platform-rap-opensap/blob/main/week2/unit3.md"
+      },
+      {
+        "title": "Порядок активации композиций CDS",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/cds-compositions"
       }
     ]
   },

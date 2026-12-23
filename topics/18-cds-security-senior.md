@@ -46,11 +46,11 @@ Review security where consumers enter the model, rather than assuming that lower
 
 </details>
 
-## MODEL-02 An approver may update organization A. Can an update move an order from A to B using only existing-instance authorization?
+## MODEL-02 An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?
 
 **Level:** Senior
 
-**Short answer:** No. Instance authorization checks the order's existing state in A. Check the proposed organization B separately in a supported precheck before the change enters the buffer. Also cover creation and changes produced by internal logic.
+**Short answer:** Checking A alone can let an unauthorized move slip through. Instance authorization sees the current order in A. Check the proposed organization B in an update precheck before buffering the change. Check creation and internal changes separately.
 
 **Reasoning and example:** An approver may correct the delivery date in A. The same user submits Organization = B. The first edit is allowed, but the second must be rejected if the user lacks permission for B.
 
@@ -74,6 +74,7 @@ Test missing and initial values, mixed requests and a determination that derives
 **Read and verify this answer:**
 
 - [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) - Which state the authorization handler can access during a modification.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -348,7 +349,7 @@ Test missing rates and check whether rounding occurs per line or after aggregati
 
 **Read and verify this answer:**
 
-- [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [SAP: CDS unit and currency conversion functions](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions) - Check exchange rate date, rounding, error handling and the difference between currency and unit conversions.
 
 <details>
 <summary>Visual: Calculation placement and query semantics</summary>
@@ -927,3 +928,5 @@ Use the requirement to decide where a value must exist before filtering, orderin
 - [SAP custom-entity application example](https://learning.sap.com/courses/expanding-sap-s-4hana-using-key-user-side-by-side-extensibility/application-example)
 - [SAP analytical projection modeling](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view)
 - [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements)
+- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization)
+- [SAP: CDS unit and currency conversion functions](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions)

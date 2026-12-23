@@ -210,7 +210,7 @@ I test overlapping matches, no match, a handler error and a change of priority. 
 
 ![First-match routing and idempotent command execution](../visuals/patterns-chain-command.svg)
 
-The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The selected operation then needs its own durable identity to handle duplicate delivery safely.
+The 700 EUR request exceeds the team lead’s 500 EUR limit and goes to the manager. The selected operation then needs its own durable identity to handle duplicate delivery safely.
 
 **Explain it:** What changes if all rules must run, and what must a repeated SUBMIT-42 return?
 
@@ -297,7 +297,7 @@ For a durable queue I store a versioned data record and reconstruct an allowed c
 
 ![First-match routing and idempotent command execution](../visuals/patterns-chain-command.svg)
 
-The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The selected operation then needs its own durable identity to handle duplicate delivery safely.
+The 700 EUR request exceeds the team lead’s 500 EUR limit and goes to the manager. The selected operation then needs its own durable identity to handle duplicate delivery safely.
 
 **Explain it:** What changes if all rules must run, and what must a repeated SUBMIT-42 return?
 
@@ -372,7 +372,7 @@ I give each test a controlled provider and check that switching company or polic
 - Passes request-specific context explicitly
 - Separates isolated tests from a correct production cache
 
-**Verification evidence:** Run tests in several orders. Simulate two user contexts in one session and ensure each decision uses the correct context.
+**Verification evidence:** Process companies A then B in one session. In a separate scenario, process B then A. Each decision must use the right company regardless of which test method runs first.
 
 **Read and verify this answer:**
 

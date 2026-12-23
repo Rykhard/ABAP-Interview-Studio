@@ -37,8 +37,8 @@
 			<text x="601" y="261" style="font-family: Helvetica; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,522) scale(1,-1)">envelope, subject to</text>
 			<text x="601" y="242" style="font-family: Helvetica; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,484) scale(1,-1)">protocol rules.</text>
 			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #382c23; fill-rule: evenodd;"/>
-			<text x="42" y="60" style="font-family: Helvetica; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)">OData V2 changesets and OData V4 atomicity grouping are protocol-specific. Confirm service support and</text>
-			<text x="42" y="42" style="font-family: Helvetica; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)">dependencies.</text>
+			<text x="42" y="60" style="font-family: Helvetica; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)">Multipart OData batches use changesets. OData 4.01 JSON batches use atomicityGroup. Check service</text>
+			<text x="42" y="42" style="font-family: Helvetica; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)">support and dependencies.</text>
 		</g>
 	</g>
 </svg>

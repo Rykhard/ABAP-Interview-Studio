@@ -38,6 +38,10 @@
     {
       "title": "SAP BAPI transaction model",
       "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm"
+    },
+    {
+      "title": "Локальные назначения RFC",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html"
     }
   ],
   "questions": [
@@ -46,33 +50,33 @@
       "level": "Core",
       "question": "OData V2 и V4: в чём реальная разница и преимущества каждой версии?",
       "answer": "V2 удобен для совместимости со старыми клиентами. В V4 есть Edm.Date, отдельные действия и функции, а также вложенные параметры в $expand. Для нового приложения RAP проверьте, поддерживают ли нужные функции привязка сервиса и модель SAPUI5.",
-      "detail": "В списке 20 из 500 заказов. В V2 запрос $inlinecount=allpages возвращает количество в d.__count и строки в d.results. В V4 при $count=true это @odata.count и value.\n\nВ V2 день поставки часто представляют как Edm.DateTime с аннотацией даты. В V4 для него подходит Edm.Date. Если сервис поддерживает $expand=Items($select=Quantity), из позиций можно получить только количество.\n\nПри переходе сравните метаданные, даты, вызовы операций, ошибки, разбиение на страницы и проверку версий. Сохраните доступ к V2, пока клиенты переходят на V4.",
+      "detail": "В списке 20 из 500 заказов. В V2 запрос $inlinecount=allpages возвращает количество в d.__count и строки в d.results. В V4 при $count=true это @odata.count и value.\n\nВ V2 день поставки часто представляют как Edm.DateTime с аннотацией даты. В V4 для него подходит Edm.Date. Если сервис поддерживает $expand=Items($select=Quantity), клиент запрашивает у позиций поле Quantity. Сервис может также вернуть ключи или служебные поля.\n\nПри переходе сравните метаданные, даты, вызовы операций, ошибки, разбиение на страницы и проверку версий. Сохраните доступ к V2, пока клиенты переходят на V4.",
       "pitfall": "Обе версии поддерживают JSON и $batch. При одной лишь замене URL клиент продолжит работать со старым API модели и форматом ответа.",
       "references": [
         {
           "title": "OData V2: JSON format",
           "url": "https://www.odata.org/documentation/odata-version-2-0/json-format/",
-          "note": "Сверяй формат и возможности с версией сервиса. Для SAP отдельно проверь release, binding и UI5."
+          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
         },
         {
           "title": "OASIS: OData V4 JSON format",
           "url": "https://docs.oasis-open.org/odata/odata-json-format/v4.0/errata03/os/odata-json-format-v4.0-errata03-os-complete.html",
-          "note": "Сверяй формат и возможности с версией сервиса. Для SAP отдельно проверь release, binding и UI5."
+          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
         },
         {
           "title": "OASIS: OData V4 protocol",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Сверяй формат и возможности с версией сервиса. Для SAP отдельно проверь release, binding и UI5."
+          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
         },
         {
           "title": "SAP: RAP service binding",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/service-binding",
-          "note": "Сверяй формат и возможности с версией сервиса. Для SAP отдельно проверь release, binding и UI5."
+          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
         },
         {
           "title": "SAPUI5: changes compared to the V2 model",
           "url": "https://ui5.sap.com/#/topic/abd4d7c7548d4c29ab8364d3904a6d74",
-          "note": "Сверяй формат и возможности с версией сервиса. Для SAP отдельно проверь release, binding и UI5."
+          "note": "Сверьте формат данных с версией протокола. В SAP проверьте версию системы, тип привязки сервиса и поддержку в SAPUI5."
         }
       ]
     },
@@ -87,7 +91,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -102,7 +106,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -122,7 +126,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -137,7 +141,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -152,7 +156,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -167,12 +171,12 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         },
         {
           "title": "OASIS OData 4.01 JSON Format: batch requests",
           "url": "https://docs.oasis-open.org/odata/odata-json-format/v4.01/odata-json-format-v4.01.html",
-          "note": "Описан atomicityGroup в JSON batch. Проверьте поддержку версии протокола и формата SAP service."
+          "note": "Параметр atomicityGroup относится к пакетным запросам в JSON. Проверьте поддержку версии протокола и формата в сервисе SAP."
         }
       ]
     },
@@ -192,7 +196,7 @@
         {
           "title": "SAP Learning: OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -212,7 +216,7 @@
         {
           "title": "SAP Learning: OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -227,7 +231,7 @@
         {
           "title": "OASIS: протокол OData V4",
           "url": "https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -247,7 +251,7 @@
         {
           "title": "SAP Learning: OData",
           "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -262,7 +266,7 @@
         {
           "title": "SAP Learning: UI service bindings",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service",
-          "note": "Проверьте версию протокола и фактическую поддержку SAP service. Возможность стандарта не обязательно доступна в каждом сервисе."
+          "note": "Сверьте версию протокола с возможностями конкретного сервиса SAP."
         }
       ]
     },
@@ -270,7 +274,7 @@
       "id": "ODATA-13",
       "level": "Core",
       "question": "Чем OData отличается от RFC и когда что выбрать?",
-      "answer": "OData предоставляет сущности и операции через HTTP. RFC вызывает функциональный модуль в другой системе и передаёт ему параметры. Для списка Fiori с фильтрами и страницами удобен OData. Если серверу нужно вызвать существующий BAPI и такой вызов разрешён, подходит RFC.",
+      "answer": "OData предоставляет сущности и операции через HTTP. RFC вызывает функциональный модуль с поддержкой удалённого вызова через его параметры. Для списка Fiori с фильтрами и постраничной загрузкой удобен OData. Для прямого вызова доступного и поддерживаемого BAPI подходит RFC.",
       "detail": "Закупщик открывает в Fiori список заказов. Через OData приложение запрашивает нужные поля с помощью $select и отбирает строки через $filter. А фоновое задание может вызвать готовый BAPI заказа через RFC, передать параметры и проверить возвращённые сообщения.\n\nУ OData контракт описан в $metadata. Клиент проверяет статус HTTP и ошибки сервиса. В RFC он работает с параметрами модуля, исключениями и бизнес-сообщениями. При записи уточните, кто фиксирует изменения и как проверить результат, если ответ потерялся.",
       "pitfall": "Оба механизма позволяют читать и менять данные. RFC бывает синхронным и асинхронным. Перед выбором проверьте доступность API, полномочия и правила фиксации изменений.",
       "references": [
@@ -288,6 +292,11 @@
           "title": "SAP BAPI transaction model",
           "url": "https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm",
           "note": "Уточните правила управления транзакцией и исключения в документации конкретного BAPI."
+        },
+        {
+          "title": "Локальные назначения RFC",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html",
+          "note": "Вызов по RFC возможен и в текущей системе."
         }
       ]
     }

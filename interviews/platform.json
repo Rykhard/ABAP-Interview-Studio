@@ -1,0 +1,730 @@
+[
+  {
+    "questionId": "CLOUD-02",
+    "correct": true,
+    "en": {
+      "question": "Is ABAP Cloud available for on-stack extensions in supported S/4HANA releases?",
+      "why": "ABAP Cloud defines a development model. Both S/4HANA and SAP BTP ABAP environment support it, with different local APIs and data.",
+      "probe": "Which dependencies would you check before moving that extension to BTP?"
+    },
+    "ru": {
+      "question": "Доступна ли разработка на ABAP Cloud прямо в S/4HANA в поддерживаемых релизах?",
+      "why": "ABAP Cloud задаёт модель разработки. Её поддерживают и S/4HANA, и SAP BTP ABAP environment, но локальные API и данные могут различаться.",
+      "probe": "Какие зависимости вы проверите перед переносом такого расширения на BTP?"
+    }
+  },
+  {
+    "questionId": "CLOUD-14",
+    "correct": false,
+    "en": {
+      "question": "Can an error in a notification BAdI called after commit prevent the original posting?",
+      "why": "The posting is already committed. Rejecting invalid input requires a supported check before that point.",
+      "probe": "What must an earlier BAdI provide so your rule can stop the posting?"
+    },
+    "ru": {
+      "question": "Может ли ошибка в BAdI уведомлений, вызванном после фиксации транзакции, помешать сохранению исходной проводки?",
+      "why": "Проводка уже зафиксирована. Чтобы отклонить неверные данные, нужна предусмотренная для этого проверка до фиксации.",
+      "probe": "Что должен позволять BAdI на более раннем этапе, чтобы правило могло остановить проводку?"
+    }
+  },
+  {
+    "questionId": "CLOUD-05",
+    "correct": true,
+    "en": {
+      "question": "Can an HTTP call back into the same S/4HANA system commit independently of its ABAP caller?",
+      "why": "The request can open a different session with its own transaction. Sharing a system does not guarantee a shared commit.",
+      "probe": "What might happen if the caller already holds the document lock?"
+    },
+    "ru": {
+      "question": "Может ли HTTP-вызов в ту же систему S/4HANA зафиксировать изменения независимо от вызывающего ABAP-кода?",
+      "why": "Запрос может открыть отдельный сеанс со своей транзакцией. Даже внутри одной системы изменения могут фиксироваться раздельно.",
+      "probe": "Что произойдёт, если вызывающая программа уже заблокировала документ?"
+    }
+  },
+  {
+    "questionId": "CLOUD-04",
+    "correct": true,
+    "en": {
+      "question": "Two components share a database row type. Could removing a field force a coordinated release?",
+      "why": "A consumer that reads a removed field may fail to activate. A stable interface shields its callers from changes in storage.",
+      "probe": "How would you check that the previous consumer version still works?"
+    },
+    "ru": {
+      "question": "Два компонента используют общий тип строки таблицы. Может ли удаление поля потребовать согласованного выпуска обоих компонентов?",
+      "why": "Если программа обращается к удалённому полю, она может не активироваться. Стабильный интерфейс помогает защитить потребителей от изменений в хранении данных.",
+      "probe": "Как проверить, что прежняя версия потребителя продолжает работать?"
+    }
+  },
+  {
+    "questionId": "CLOUD-11",
+    "correct": false,
+    "en": {
+      "question": "A released CDS query shows approval status. Does that authorize a direct update to the SAP table?",
+      "why": "The release covers reading. Approval needs an operation that enforces permissions, locking and business rules.",
+      "probe": "How would you test approval against a document changed since the last read?"
+    },
+    "ru": {
+      "question": "В выпущенном CDS-запросе виден статус согласования. Даёт ли это право напрямую изменить таблицу SAP?",
+      "why": "Разрешение распространяется на чтение. Для согласования нужна операция, которая проверяет полномочия, учитывает блокировки и выполняет бизнес-правила.",
+      "probe": "Как проверить согласование документа, который изменился после последнего чтения?"
+    }
+  },
+  {
+    "questionId": "CLOUD-08",
+    "correct": false,
+    "en": {
+      "question": "Two tenants both have order 100. Is that number a safe key for their shared cache?",
+      "why": "A cache hit can bypass the database’s tenant filtering. The key must distinguish tenants, or the caches must be isolated.",
+      "probe": "How would you test the cache after one tenant leaves the service?"
+    },
+    "ru": {
+      "question": "У двух клиентов сервиса есть заказ 100. Безопасно ли использовать только номер заказа как ключ общего кэша?",
+      "why": "При чтении из кэша фильтр базы данных по клиенту не срабатывает. Включите идентификатор клиента в ключ или разделите кэши.",
+      "probe": "Как проверить кэш после отключения одного из клиентов?"
+    }
+  },
+  {
+    "questionId": "CLOUD-09",
+    "correct": true,
+    "en": {
+      "question": "Is it possible to use the same key-user custom field in a form and an API?",
+      "why": "A single custom field may support several uses in its business context. Enable the required uses and verify both destinations.",
+      "probe": "What would you check if the form showed the field but the API omitted it?"
+    },
+    "ru": {
+      "question": "Можно ли одно поле, созданное ключевым пользователем, использовать и в форме, и в API?",
+      "why": "Бизнес-контекст может поддерживать несколько способов использования поля. Включите нужные варианты и проверьте, где появилось значение.",
+      "probe": "Что вы проверите, если поле появилось в форме, но отсутствует в API?"
+    }
+  },
+  {
+    "questionId": "CLOUD-03",
+    "correct": false,
+    "en": {
+      "question": "Does constructing the class name at runtime permit an ABAP Cloud call to an unreleased SAP class?",
+      "why": "Dynamic lookup leaves the class’s API state unchanged. Find a released operation or document the gap for the target release.",
+      "probe": "Where would you check the class’s release state and visibility?"
+    },
+    "ru": {
+      "question": "Разрешён ли в ABAP Cloud вызов класса SAP без нужного контракта, если собрать имя класса во время выполнения?",
+      "why": "Динамический поиск не меняет статус API класса. Найдите разрешённую операцию или опишите, чего не хватает в целевой версии.",
+      "probe": "Где вы посмотрите статус API класса и область его доступности?"
+    }
+  },
+  {
+    "questionId": "CLOUD-16",
+    "correct": true,
+    "en": {
+      "question": "A portal delegates user access. May its scheduled reconciliation job use a separate machine identity?",
+      "why": "With suitable communication scenarios, a job can have its own limited permissions. Delegated portal calls retain the individual user’s scope.",
+      "probe": "How would you prove the portal cannot use the job’s broader permissions?"
+    },
+    "ru": {
+      "question": "Портал работает от имени пользователей. Допустима ли отдельная техническая учётная запись для плановой сверки?",
+      "why": "Если сценарии обмена это допускают, заданию можно выдать отдельный набор полномочий. При делегировании вызовы портала сохраняют ограничения конкретного пользователя.",
+      "probe": "Как доказать, что порталу недоступны расширенные полномочия фонового задания?"
+    }
+  },
+  {
+    "questionId": "CLOUD-06",
+    "correct": false,
+    "en": {
+      "question": "Can successful activation in development prove that a CDS projection will work on an older target release?",
+      "why": "The older release may lack the projection’s provider contract or one of its APIs. Check the complete service on that release.",
+      "probe": "What would you change if only one supported release lacked the required feature?"
+    },
+    "ru": {
+      "question": "Доказывает ли успешная активация в разработке, что проекция CDS заработает в более старом целевом релизе?",
+      "why": "В старом релизе может отсутствовать нужный контракт провайдера или один из API. Проверьте там сервис целиком.",
+      "probe": "Что изменить, если нужной возможности нет лишь в одном поддерживаемом релизе?"
+    }
+  },
+  {
+    "questionId": "CLOUD-17",
+    "correct": true,
+    "en": {
+      "question": "ADT now shows an API as Deprecated. Can existing callers still use it?",
+      "why": "A deprecated API is still available. Before migrating, check its published lifecycle and confirm the successor exists on all supported releases.",
+      "probe": "How would you compare old and new results if the successor uses different paging?"
+    },
+    "ru": {
+      "question": "В ADT статус API изменился на Deprecated. Могут ли существующие клиенты продолжать его вызывать?",
+      "why": "Статус Deprecated означает, что API ещё доступен, но пора планировать переход. Проверьте сроки поддержки и доступность замены во всех нужных релизах.",
+      "probe": "Как сравнить результаты старого и нового API, если изменилась разбивка на страницы?"
+    }
+  },
+  {
+    "questionId": "CLOUD-10",
+    "correct": false,
+    "en": {
+      "question": "A partner reads a field Fiori no longer shows. Is removing it from their shared projection backward compatible?",
+      "why": "The projection is shared. Removing a property can break an integration even when every Fiori screen still works.",
+      "probe": "Where would you keep common validation if the two clients gained separate projections?"
+    },
+    "ru": {
+      "question": "Партнёр читает поле, которое Fiori больше не показывает. Сохранится ли обратная совместимость, если удалить поле из общей проекции?",
+      "why": "Проекция общая. При удалении свойства интеграция может перестать работать, хотя все экраны Fiori останутся исправными.",
+      "probe": "Где оставить общую проверку данных, если для двух клиентов появятся отдельные проекции?"
+    }
+  },
+  {
+    "questionId": "ADV-09",
+    "correct": false,
+    "en": {
+      "question": "Does the RAP service definition choose between an OData UI service and a Web API?",
+      "why": "The definition selects exposed entities and their names. The service binding sets the protocol and service type.",
+      "probe": "Which checks remain after a successful binding preview in ADT?"
+    },
+    "ru": {
+      "question": "Выбирают ли между OData UI и Web API в определении сервиса RAP?",
+      "why": "Определение сервиса задаёт доступные сущности и их имена. Протокол и тип сервиса выбирают в привязке сервиса.",
+      "probe": "Что ещё нужно проверить после успешного предпросмотра в ADT?"
+    }
+  },
+  {
+    "questionId": "RAP-03",
+    "correct": true,
+    "en": {
+      "question": "After a managed update, does READ ENTITIES see the buffered quantity within the same transaction?",
+      "why": "Within the same RAP transaction, EML reads the business object’s buffered state. The active table may still contain the previous quantity.",
+      "probe": "Who maintains that buffer in an unmanaged business object?"
+    },
+    "ru": {
+      "question": "Покажет ли READ ENTITIES новое количество из буфера в той же транзакции после обновления в управляемом RAP?",
+      "why": "В той же транзакции RAP чтение через EML учитывает изменения в буфере бизнес-объекта. В таблице ещё может храниться прежнее количество.",
+      "probe": "Кто поддерживает этот буфер в неуправляемом бизнес-объекте?"
+    }
+  },
+  {
+    "questionId": "RAP-04",
+    "correct": false,
+    "en": {
+      "question": "May a helper called by a RAP action run COMMIT ENTITIES to secure its own changes?",
+      "why": "The helper runs in the action’s transaction. The framework or the external transaction owner decides when to save all participating objects.",
+      "probe": "What should a standalone EML report inspect after COMMIT ENTITIES?"
+    },
+    "ru": {
+      "question": "Разрешено ли вспомогательному методу внутри действия RAP вызвать COMMIT ENTITIES для фиксации своих изменений?",
+      "why": "Метод работает в транзакции действия. Момент сохранения всех объектов определяет фреймворк или внешний владелец транзакции.",
+      "probe": "Что должен проверить отдельный отчёт с EML после COMMIT ENTITIES?"
+    }
+  },
+  {
+    "questionId": "RAP-07",
+    "correct": false,
+    "en": {
+      "question": "Can a validation reject an order just by adding an error to REPORTED?",
+      "why": "REPORTED describes the problem. A rejecting validation must also identify the affected instance in FAILED.",
+      "probe": "How would you link that message to the invalid delivery date?"
+    },
+    "ru": {
+      "question": "Может ли проверка RAP отклонить заказ, добавив только сообщение об ошибке в REPORTED?",
+      "why": "REPORTED описывает проблему. Чтобы отклонить заказ, проверка также должна указать соответствующий экземпляр в FAILED.",
+      "probe": "Как привязать сообщение к ошибочной дате поставки?"
+    }
+  },
+  {
+    "questionId": "RAP-22",
+    "correct": true,
+    "en": {
+      "question": "Does %control distinguish an explicitly cleared comment from an omitted field in a managed EML update?",
+      "why": "An initial field value with its %control flag set requests a clear. If the flag is off, the update skips the field.",
+      "probe": "How does an UPDATE FIELDS list affect those flags?"
+    },
+    "ru": {
+      "question": "Различает ли %control явную очистку комментария и пропуск поля при обновлении через EML в управляемом RAP?",
+      "why": "Начальное значение при включённом признаке поля в %control означает очистку. Если признак выключен, обновление пропускает поле.",
+      "probe": "Как список UPDATE FIELDS влияет на эти признаки?"
+    }
+  },
+  {
+    "questionId": "SRAP-02",
+    "correct": true,
+    "en": {
+      "question": "Is additional save suitable for writing an audit row in the same transaction as a managed order?",
+      "why": "With additional save, RAP persists the order and save_modified writes the audit row. Both changes commit together.",
+      "probe": "How would you record the explicit clearing of a delivery instruction?"
+    },
+    "ru": {
+      "question": "Подходит ли additional save для записи аудита в одной транзакции с сохранением заказа в управляемом RAP?",
+      "why": "При additional save заказ записывает RAP, а запись аудита создаёт save_modified. Оба изменения фиксируются вместе.",
+      "probe": "Как зафиксировать, что прежнее примечание к поставке явно очистили?"
+    }
+  },
+  {
+    "questionId": "RAP-20",
+    "correct": false,
+    "en": {
+      "question": "The base object defines Submit. Is it callable through a behavior projection that omits it?",
+      "why": "The projection must expose the action. Check the behavior projection and the service’s actual metadata before changing the UI.",
+      "probe": "What would you inspect if Submit appeared in metadata but was disabled only for approved orders?"
+    },
+    "ru": {
+      "question": "В базовом объекте есть действие Submit. Доступно ли оно через проекцию поведения, которая его не включает?",
+      "why": "Проекция должна открыть доступ к действию. Сначала проверьте проекцию поведения и фактические метаданные сервиса.",
+      "probe": "Что проверить, если Submit есть в метаданных, но действие недоступно только для согласованных заказов?"
+    }
+  },
+  {
+    "questionId": "SRAP-07",
+    "correct": true,
+    "en": {
+      "question": "In one EML create request, may %cid_ref link items to a new order before final numbering?",
+      "why": "In create by association, %cid_ref points to the parent’s %cid. Each new child also gets its own request identifier.",
+      "probe": "How would you match returned keys if RAP changed the response order?"
+    },
+    "ru": {
+      "question": "Можно ли в одном запросе EML связать позиции с новым заказом через %cid_ref до получения окончательных номеров?",
+      "why": "При создании по ассоциации %cid_ref указывает на %cid родителя. Каждая новая позиция также получает свой идентификатор в запросе.",
+      "probe": "Как сопоставить полученные ключи, если RAP вернул строки в другом порядке?"
+    }
+  },
+  {
+    "questionId": "ADV-14",
+    "correct": false,
+    "en": {
+      "question": "May a RAP preview function temporarily update the order buffer and restore it before returning?",
+      "why": "A RAP function is read-only throughout execution. Calculate the preview using local values and leave the business object untouched.",
+      "probe": "Which operation would you expose if the caller wanted to apply the previewed discount?"
+    },
+    "ru": {
+      "question": "Может ли функция предпросмотра RAP временно изменить буфер заказа и восстановить его перед возвратом результата?",
+      "why": "Функция RAP работает только на чтение в течение всего вызова. Рассчитайте предварительный результат на локальных данных без изменения бизнес-объекта.",
+      "probe": "Какую операцию предложить клиенту, если он хочет применить показанную скидку?"
+    }
+  },
+  {
+    "questionId": "RAP-13",
+    "correct": false,
+    "en": {
+      "question": "Does RAP guarantee declaration order for independent determinations in the same phase?",
+      "why": "RAP defines the phases but does not guarantee this order within a phase. Derive related results together from the current input.",
+      "probe": "How would you test that a second run cannot double the discount?"
+    },
+    "ru": {
+      "question": "Гарантирует ли RAP, что независимые детерминации в одной фазе выполнятся в порядке объявления?",
+      "why": "RAP задаёт фазы, но не гарантирует порядок внутри фазы. Связанные результаты лучше вычислять вместе по текущим данным.",
+      "probe": "Как убедиться, что повторный запуск не удвоит скидку?"
+    }
+  },
+  {
+    "questionId": "ADV-01",
+    "correct": true,
+    "en": {
+      "question": "An order changed from V1 to V2. Should an ETag-protected update with If-Match V1 fail after the lock expires?",
+      "why": "A lock protects the record while held. An entity ETag checks whether the submitted version still matches the current one.",
+      "probe": "Which ETag matters when resuming a draft after its exclusive lock expires?"
+    },
+    "ru": {
+      "question": "Версия заказа изменилась с V1 на V2. Должна ли проверка ETag отклонить обновление с If-Match V1 после снятия блокировки?",
+      "why": "Блокировка защищает запись, пока действует. Проверка ETag сущности сравнивает переданную версию с текущей.",
+      "probe": "Какой ETag важен при возобновлении работы с черновиком после истечения его эксклюзивной блокировки?"
+    }
+  },
+  {
+    "questionId": "SRAP-09",
+    "correct": true,
+    "en": {
+      "question": "Can an explicit draft PREPARE return empty FAILED when a validation finds an invalid date?",
+      "why": "The validation can reject the date without failing PREPARE itself. Read the draft for state messages and check activation separately.",
+      "probe": "What happens to FAILED if the requested draft no longer exists?"
+    },
+    "ru": {
+      "question": "Может ли явный вызов PREPARE для черновика вернуть пустой FAILED при неверной дате?",
+      "why": "Проверка может отклонить дату, хотя сам вызов PREPARE завершится успешно. Прочитайте черновик, чтобы увидеть сообщения о состоянии, и отдельно проверьте активацию.",
+      "probe": "Что попадёт в FAILED, если запрошенного черновика уже нет?"
+    }
+  },
+  {
+    "questionId": "ADV-15",
+    "correct": false,
+    "en": {
+      "question": "Can the action rely on its defaults function to enforce a discount limit?",
+      "why": "A client can change or skip the suggestion. The action must validate the submitted discount and enforce permissions.",
+      "probe": "What should the default function return for an order the user cannot read?"
+    },
+    "ru": {
+      "question": "Может ли действие полагаться на функцию значений по умолчанию для контроля предельной скидки?",
+      "why": "Клиент может изменить предложение или пропустить его. Действие должно проверить фактическую скидку и полномочия.",
+      "probe": "Что должна вернуть функция, если у пользователя нет права на чтение заказа?"
+    }
+  },
+  {
+    "questionId": "SRAP-12",
+    "correct": true,
+    "en": {
+      "question": "Is a RAP update precheck the right place to reject an unauthorized destination company code before buffering?",
+      "why": "A precheck can inspect incoming values. Instance authorization evaluates the existing instance, so it can miss an unauthorized destination.",
+      "probe": "How would you check the final date range when only the end date was supplied?"
+    },
+    "ru": {
+      "question": "Подходит ли precheck при обновлении в RAP, чтобы запретить перенос в недоступную балансовую единицу до записи в буфер?",
+      "why": "Предварительная проверка видит входные значения. Проверка полномочий по текущему экземпляру может не выявить запрет на перенос в другую балансовую единицу.",
+      "probe": "Как проверить итоговый диапазон дат, если передана только дата окончания?"
+    }
+  },
+  {
+    "questionId": "ADV-07",
+    "correct": false,
+    "en": {
+      "question": "Does a RAP side effect force every API client to reread the order total?",
+      "why": "The metadata describes dependencies. A supporting client can refresh affected fields or trigger a configured determine action. Other clients can ignore the metadata.",
+      "probe": "How would you keep a custom client in sync after a quantity change?"
+    },
+    "ru": {
+      "question": "Обязывает ли side effect в RAP каждого клиента API перечитывать итог заказа?",
+      "why": "Метаданные описывают зависимости. Клиент с поддержкой side effects может перечитать поля или вызвать настроенное determine action. Другой клиент может не учитывать эти аннотации.",
+      "probe": "Как обновите данные в собственном клиенте после изменения количества?"
+    }
+  },
+  {
+    "questionId": "ADV-08",
+    "correct": true,
+    "en": {
+      "question": "Does returning the same draft key and %state_area without %msg invalidate that area’s old messages?",
+      "why": "An entry without a message clears that area for this instance. Revalidation then returns only errors that still apply.",
+      "probe": "How would you ensure an error on another item stays visible?"
+    },
+    "ru": {
+      "question": "Сбрасываются ли старые сообщения области, если вернуть тот же ключ черновика и %state_area без %msg?",
+      "why": "Запись без %msg сбрасывает сообщения указанной области для этого экземпляра. При повторной проверке верните лишь оставшиеся ошибки.",
+      "probe": "Как убедиться, что ошибка другой позиции останется видна?"
+    }
+  },
+  {
+    "questionId": "CORE-07",
+    "correct": false,
+    "en": {
+      "question": "Is an old Tier 2 wrapper necessarily a Clean Core Level B extension?",
+      "why": "The tier describes the wrapper’s architectural role. Its Clean Core level depends on the SAP objects and techniques it actually uses.",
+      "probe": "How would a call to an explicitly discouraged object affect the assessment?"
+    },
+    "ru": {
+      "question": "Относится ли любая обёртка прежнего слоя Tier 2 к уровню B Clean Core?",
+      "why": "Слой описывает роль обёртки в архитектуре. Уровень Clean Core зависит от объектов SAP и приёмов разработки внутри неё.",
+      "probe": "Как изменится оценка при вызове объекта, который SAP прямо не рекомендует?"
+    }
+  },
+  {
+    "questionId": "CORE-02",
+    "correct": true,
+    "en": {
+      "question": "Can reading an SAP database table classified as internal count as a Level C dependency?",
+      "why": "A Level C dependency uses an internal object without a stability commitment. Confirm SAP’s classification and the access technique before assigning a level.",
+      "probe": "How would you classify an unsupported direct update to that table?"
+    },
+    "ru": {
+      "question": "Может ли чтение из таблицы БД, которую SAP относит к внутренним объектам, считаться зависимостью уровня C?",
+      "why": "Для внутреннего объекта уровня C нет гарантии стабильности. Перед оценкой проверьте классификацию SAP и способ доступа к данным.",
+      "probe": "К какому уровню отнести неподдерживаемое прямое изменение этой таблицы?"
+    }
+  },
+  {
+    "questionId": "CORE-17",
+    "correct": true,
+    "en": {
+      "question": "A class follows Clean ABAP but updates an SAP document table directly. Could it still violate Clean Core?",
+      "why": "Clean ABAP improves readability and testability. An unsupported direct write to an SAP business table still creates a Clean Core problem.",
+      "probe": "What would you replace in a class that changes document status through SQL?"
+    },
+    "ru": {
+      "question": "Класс соответствует Clean ABAP, но напрямую меняет таблицу документов SAP. Возможны ли при этом нарушения Clean Core?",
+      "why": "Clean ABAP помогает сделать код понятным и удобным для тестирования. Неподдерживаемая прямая запись в таблицу бизнес-данных SAP по-прежнему нарушает принципы Clean Core.",
+      "probe": "Что вы замените в классе, который меняет статус документа через SQL?"
+    }
+  },
+  {
+    "questionId": "CORE-13",
+    "correct": false,
+    "en": {
+      "question": "Does an SAP object’s Not Released status mean SAP classifies it as Not Recommended?",
+      "why": "An object without a cloud release may still be a designated classic API or an internal object. Check its classification by object type and name.",
+      "probe": "Where would you look up the classification for a particular function module?"
+    },
+    "ru": {
+      "question": "Означает ли статус Not Released, что SAP относит объект к категории Not Recommended?",
+      "why": "У объекта без разрешения для ABAP Cloud может быть статус классического API или внутреннего объекта. Проверьте классификацию по типу и имени.",
+      "probe": "Где вы посмотрите классификацию конкретного функционального модуля?"
+    }
+  },
+  {
+    "questionId": "CORE-12",
+    "correct": true,
+    "en": {
+      "question": "Is C0 the release contract to check before extending an SAP object in ABAP Cloud?",
+      "why": "C0 defines permitted extensions. Check the exact extension point and its visibility for your development model.",
+      "probe": "Which contract would you check for local consumption instead?"
+    },
+    "ru": {
+      "question": "Для расширения объекта SAP в ABAP Cloud нужно проверить контракт C0?",
+      "why": "C0 определяет допустимые расширения. Проверьте конкретную точку расширения и её доступность для вашей модели разработки.",
+      "probe": "Какой контракт проверить для локального использования объекта?"
+    }
+  },
+  {
+    "questionId": "GOV-03",
+    "correct": false,
+    "en": {
+      "question": "Does releasing a custom wrapper give the internal SAP function it calls classic API status?",
+      "why": "The wrapper defines a contract for its own callers. SAP still controls the underlying function’s classification, and the upgrade risk remains.",
+      "probe": "How would you keep a changed SAP structure from breaking all wrapper consumers?"
+    },
+    "ru": {
+      "question": "Если открыть обёртку для использования, станет ли вызываемый ею внутренний функциональный модуль SAP классическим API?",
+      "why": "Обёртка задаёт контракт своим клиентам. Классификацию самого модуля определяет SAP, а риск при обновлении сохраняется.",
+      "probe": "Как защитить клиентов обёртки от изменения структуры SAP?"
+    }
+  },
+  {
+    "questionId": "GOV-05",
+    "correct": false,
+    "en": {
+      "question": "Can you carry a Private Edition approval for a classic enhancement over to Public Edition?",
+      "why": "Public Edition has its own extensibility and language restrictions. Verify that a supported extension point or API covers the required operation there.",
+      "probe": "What would moving the UI to BTP change if the backend operation remained unavailable?"
+    },
+    "ru": {
+      "question": "Можно ли перенести согласование классического расширения из Private Edition в Public Edition?",
+      "why": "В Public Edition действуют свои ограничения на язык и способы расширения. Убедитесь, что там есть подходящая точка расширения или API для нужной операции.",
+      "probe": "Что даст перенос одного лишь экрана на BTP, если на сервере нет нужной операции?"
+    }
+  },
+  {
+    "questionId": "GOV-09",
+    "correct": true,
+    "en": {
+      "question": "A pricing API keeps its signature but changes rounding. Could a technical compatibility check miss this?",
+      "why": "A technical comparison checks the delivered interface. Consumer tests with exact expected amounts are needed to catch a changed result.",
+      "probe": "What could a check miss if you replaced the delivered API snapshot with today’s version?"
+    },
+    "ru": {
+      "question": "API расчёта цены сохранил сигнатуру, но изменил округление. Может ли техническая проверка совместимости это пропустить?",
+      "why": "Техническая проверка сравнивает интерфейс с уже поставленной версией. Чтобы обнаружить изменение результата, нужны тесты потребителей с точными ожидаемыми суммами.",
+      "probe": "Что можно пропустить, если заменить снимок поставленного API сегодняшней версией перед проверкой?"
+    }
+  },
+  {
+    "questionId": "GOV-14",
+    "correct": true,
+    "en": {
+      "question": "Is Level B possible for a designated classic API in Private Edition when a released alternative covers only some steps?",
+      "why": "Level B allows designated classic APIs with supported techniques. Verify the operation and the caller’s language restrictions separately.",
+      "probe": "What tests would you run before switching to a newly released alternative?"
+    },
+    "ru": {
+      "question": "Возможен ли уровень B для признанного SAP классического API в Private Edition, если выпущенный аналог покрывает лишь часть операции?",
+      "why": "Уровень B допускает классические API из каталога SAP при поддерживаемом способе вызова. Отдельно проверьте нужную операцию и ограничения версии языка у вызывающего кода.",
+      "probe": "Какие тесты вы проведёте перед переходом на новый выпущенный API?"
+    }
+  },
+  {
+    "questionId": "GOV-04",
+    "correct": false,
+    "en": {
+      "question": "Can an ATC exemption override a call restriction in the ABAP language version?",
+      "why": "An exemption addresses a specific finding. Language restrictions and API release requirements still apply.",
+      "probe": "What would you reassess if an exempted read gained a write operation?"
+    },
+    "ru": {
+      "question": "Может ли исключение ATC снять ограничение на вызов, заданное версией языка ABAP?",
+      "why": "Исключение относится к конкретному замечанию ATC. Ограничения языка и требования к статусу API остаются в силе.",
+      "probe": "Что пересмотреть, если к чтению, для которого одобрили исключение, добавилась запись?"
+    }
+  },
+  {
+    "questionId": "GOV-12",
+    "correct": true,
+    "en": {
+      "question": "An internal posting function keeps its signature after an upgrade. Could the default posting date still change?",
+      "why": "An internal function may choose a different default date. Compare identical transactions on both releases and inspect resulting documents and messages.",
+      "probe": "Which cases would you repeat with a user who has restricted posting rights?"
+    },
+    "ru": {
+      "question": "После обновления сигнатура внутренней функции проводки сохранилась. Может ли всё же измениться дата проводки по умолчанию?",
+      "why": "Внутренний модуль может иначе выбирать дату по умолчанию. Повторите одинаковые операции на обеих версиях и сравните полученные документы и сообщения.",
+      "probe": "Какие сценарии повторить под пользователем с ограниченными правами на проводку?"
+    }
+  },
+  {
+    "questionId": "GOV-06",
+    "correct": false,
+    "en": {
+      "question": "Is an empty usage trace from April through June enough to retire a report used only at the December close?",
+      "why": "The observation period misses the December close. Check a representative period and confirm usage with the process owner.",
+      "probe": "How would you prioritize this report against a daily posting interface changing in the next release?"
+    },
+    "ru": {
+      "question": "Достаточно ли отсутствия запусков с апреля по июнь, чтобы отключить отчёт, нужный только при закрытии декабря?",
+      "why": "В период наблюдения не входит закрытие декабря. Проверьте данные за подходящий период и уточните использование отчёта у владельца процесса.",
+      "probe": "Как расставить приоритеты между этим отчётом и ежедневным интерфейсом проводок, который изменится в новом релизе?"
+    }
+  },
+  {
+    "questionId": "CDS-02",
+    "correct": false,
+    "en": {
+      "question": "Does a CDS view entity create a separately named SQL view in the ABAP Dictionary?",
+      "why": "That separate DDIC view belongs to classic CDS views. Before migrating, find reports that use the old SQL view name.",
+      "probe": "What would you compare after redirecting a report to the CDS entity?"
+    },
+    "ru": {
+      "question": "Создаёт ли CDS view entity отдельное SQL-представление с собственным именем в словаре ABAP?",
+      "why": "Отдельное представление DDIC создаётся для классических CDS-представлений. До миграции найдите отчёты, которые обращаются по старому имени SQL-представления.",
+      "probe": "Что сравнить после перевода отчёта на чтение из CDS-сущности?"
+    }
+  },
+  {
+    "questionId": "CDS-04",
+    "correct": true,
+    "en": {
+      "question": "Does a RAP composition place order items in the same business object as their parent order?",
+      "why": "Composition models a child owned by its parent with a shared lifecycle. An ordinary association can link independently managed objects.",
+      "probe": "How would you model a customer shared by many orders?"
+    },
+    "ru": {
+      "question": "Входят ли позиции заказа в один бизнес-объект RAP с заказом, если они связаны композицией?",
+      "why": "Композиция описывает зависимую сущность, жизненный цикл которой связан с родителем. Обычная ассоциация может связывать независимые объекты.",
+      "probe": "Как смоделировать клиента, у которого много заказов?"
+    }
+  },
+  {
+    "questionId": "CDS-11",
+    "correct": false,
+    "en": {
+      "question": "Will declaring OrderID as a CDS key prevent duplicate order rows after joining to items?",
+      "why": "A CDS key describes row identity. One order matching three items can still produce three rows with that order number.",
+      "probe": "Which fields would identify a row if the service exposes individual items?"
+    },
+    "ru": {
+      "question": "Устранит ли объявление OrderID ключом CDS дубли заказов после соединения с позициями?",
+      "why": "Ключ CDS задаёт идентификатор строки. Заказ с тремя позициями по-прежнему может дать три строки с одним номером заказа.",
+      "probe": "Какие поля будут определять строку, если сервис возвращает отдельные позиции?"
+    }
+  },
+  {
+    "questionId": "CDS-07",
+    "correct": false,
+    "en": {
+      "question": "Does #CHECK on a consumption view automatically apply its base view’s DCL rules?",
+      "why": "The accessed entity needs its own effective access conditions. Define the rules there or explicitly inherit suitable conditions and map their fields.",
+      "probe": "How would you verify the result with access to just one sales organization?"
+    },
+    "ru": {
+      "question": "Применит ли #CHECK на представлении потребления правила DCL базового представления автоматически?",
+      "why": "Условия доступа нужны для той сущности, которую читает клиент. Определите правила в ней или явно унаследуйте подходящие условия и сопоставьте их поля.",
+      "probe": "Как проверить результат под пользователем с доступом только к одной сбытовой организации?"
+    }
+  },
+  {
+    "questionId": "CDS-08",
+    "correct": true,
+    "en": {
+      "question": "May a CDS metadata extension define the columns of a Fiori elements list?",
+      "why": "The entity must permit metadata extensions through @Metadata.allowExtensions. The column annotations must also be supported in an extension on that release.",
+      "probe": "Where would you keep the link between an amount and its currency?"
+    },
+    "ru": {
+      "question": "Разрешено ли задавать колонки списка Fiori elements в расширении метаданных CDS?",
+      "why": "Сущность должна разрешать расширения метаданных через @Metadata.allowExtensions. Проверьте также, поддерживает ли целевой релиз нужные аннотации в таком расширении.",
+      "probe": "Где задать связь суммы с её валютой?"
+    }
+  },
+  {
+    "questionId": "MODEL-11",
+    "correct": true,
+    "en": {
+      "question": "The order list enforces DCL. Could its customer search still reveal restricted names?",
+      "why": "The value help can read a different entity with its own access rules. Check search, texts and navigation using a restricted account.",
+      "probe": "How would you handle an order update that submits a forbidden customer ID directly?"
+    },
+    "ru": {
+      "question": "Для списка заказов действует DCL. Может ли поиск клиентов всё же показать имена, к которым у пользователя нет доступа?",
+      "why": "Справка по вводу может читать другую сущность со своими правилами доступа. Проверьте поиск, тексты и переходы под пользователем с ограниченными правами.",
+      "probe": "Как обработать изменение заказа, если клиент напрямую передал запрещённый идентификатор покупателя?"
+    }
+  },
+  {
+    "questionId": "MODEL-08",
+    "correct": false,
+    "en": {
+      "question": "Can a risk score computed only after fetching a page correctly filter the entire order list?",
+      "why": "Matching orders may be on other pages. Make the score available before filtering and paging, for example in a suitable underlying CDS view.",
+      "probe": "How would you keep a stored risk score current after an item changes?"
+    },
+    "ru": {
+      "question": "Можно ли корректно отфильтровать весь список заказов по риску, рассчитанному лишь после получения одной страницы?",
+      "why": "Подходящие заказы могут оказаться на других страницах. Значение риска нужно получить до фильтрации и разбиения на страницы, например в подходящем базовом представлении CDS.",
+      "probe": "Как обновлять сохранённую оценку риска после изменения позиции?"
+    }
+  },
+  {
+    "questionId": "MODEL-14",
+    "correct": true,
+    "en": {
+      "question": "A CDS join test passes with default test double settings. Could access control still be untested?",
+      "why": "The CDS Test Double Framework disables the tested entity’s access control by default. Enable it and supply meaningful authorization data for access tests.",
+      "probe": "What would you test again through the deployed service with restricted users?"
+    },
+    "ru": {
+      "question": "Тест соединения CDS прошёл со стандартными настройками тестовых двойников. Мог ли контроль доступа остаться непроверенным?",
+      "why": "По умолчанию CDS Test Double Framework отключает контроль доступа для проверяемой сущности. Для проверки включите его и задайте тестовые полномочия.",
+      "probe": "Какие проверки повторить через развёрнутый сервис под пользователями с ограниченными правами?"
+    }
+  },
+  {
+    "questionId": "MODEL-03",
+    "correct": false,
+    "en": {
+      "question": "Five orders match a user’s permissions and filters. Should a two-row page report two as the total count?",
+      "why": "The total is five. A custom provider counts permitted matches after filtering and before pagination, even when the response contains fewer rows.",
+      "probe": "How would you handle a count-only request from someone with no visible orders?"
+    },
+    "ru": {
+      "question": "Пользователю доступны пять заказов с учётом фильтров. Должен ли общий счётчик показывать 2, если на странице две строки?",
+      "why": "Общее количество равно пяти. Собственный провайдер считает доступные записи после фильтрации и до разбиения на страницы, даже если в ответе меньше строк.",
+      "probe": "Что вернуть на запрос количества, если пользователю не виден ни один заказ?"
+    }
+  },
+  {
+    "questionId": "MODEL-05",
+    "correct": true,
+    "en": {
+      "question": "Can offset paging repeat an order after an insertion even with a unique sort key?",
+      "why": "A new row before the page boundary shifts the offsets. Sorting resolves ties but does not freeze the data between requests.",
+      "probe": "What consistency guarantee would you need for a reproducible full export?"
+    },
+    "ru": {
+      "question": "Может ли заказ повториться на следующей странице после вставки строки, если используется смещение и уникальный ключ сортировки?",
+      "why": "Новая строка перед границей страницы сдвигает позиции. Сортировка устраняет неоднозначность порядка, но данные между запросами могут измениться.",
+      "probe": "Какая гарантия согласованности нужна, чтобы повторно получить ту же полную выгрузку?"
+    }
+  },
+  {
+    "questionId": "MODEL-07",
+    "correct": false,
+    "en": {
+      "question": "Does linking a CDS amount to its currency convert mixed-currency totals to euros?",
+      "why": "The annotation identifies the currency. Report separate totals or explicitly convert amounts using an agreed rate date and rounding rule.",
+      "probe": "How would you report an amount when the required exchange rate is missing?"
+    },
+    "ru": {
+      "question": "Пересчитает ли CDS суммы в разных валютах в евро, если связать поле суммы с полем валюты?",
+      "why": "Аннотация указывает валюту. Покажите суммы по валютам отдельно или выполните пересчёт с согласованной датой курса и правилом округления.",
+      "probe": "Как показать сумму, если необходимый курс валюты отсутствует?"
+    }
+  },
+  {
+    "questionId": "MODEL-18",
+    "correct": true,
+    "en": {
+      "question": "Is a read-only monthly spending report compatible with editable source order items?",
+      "why": "An analytical row can represent many items. Keep aggregation in a read model and apply changes through the transactional business object.",
+      "probe": "How would you reconcile a monthly total with the items a particular user may see?"
+    },
+    "ru": {
+      "question": "Можно ли дать доступ к отчёту о месячных расходах только на чтение, сохранив редактирование исходных позиций заказов?",
+      "why": "Одна строка аналитики может объединять много позиций. Агрегацию выполняйте в модели чтения, а изменения проводите через транзакционный бизнес-объект.",
+      "probe": "Как сверить месячный итог с позициями, доступными конкретному пользователю?"
+    }
+  }
+]

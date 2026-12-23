@@ -26,6 +26,14 @@
     {
       "title": "SAP RAP: implementing sorting of virtual elements",
       "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements"
+    },
+    {
+      "title": "SAP: Table Maintenance Generator and events",
+      "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523936.html"
+    },
+    {
+      "title": "SAP: Defaulting input parameters for operations",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations"
     }
   ],
   "questions": [
@@ -203,14 +211,14 @@
       "pitfall": "There is no general @Metadata.defaultValue or @Metadata.ignore shortcut for implementing this behavior.",
       "references": [
         {
-          "title": "SAP Learning on CDS concepts",
-          "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "title": "SAP: Table Maintenance Generator and events",
+          "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523936.html",
+          "note": "Identify the maintenance event for a newly created entry in a classic dialog."
         },
         {
-          "title": "SAP Learning on DCL inheritance",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Check which CDS entity type is used, what its provider contract allows, and what the target release supports."
+          "title": "SAP: Defaulting input parameters for operations",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations",
+          "note": "Check which operations and clients support proposed defaults in the target release."
         }
       ]
     }

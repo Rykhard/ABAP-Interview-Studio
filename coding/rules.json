@@ -1,0 +1,2620 @@
+[
+  {
+    "id": "BIZ-01",
+    "group": "rules",
+    "level": "core",
+    "minutes": 4,
+    "related": [
+      "ABAP-12",
+      "SRAP-19"
+    ],
+    "en": {
+      "title": "Promise only available stock",
+      "task": "Return the quantity you can promise now. From on_hand subtract reserved_qty and safety_qty. Never promise less than zero or more than requested_qty. All inputs are whole units from 0 to 100000.",
+      "hint": "Find the free quantity before applying the order limit.",
+      "why": "The lower bound handles over-reservation. The upper bound prevents promising excess stock just because it is available.",
+      "probe": "What would stop two concurrent orders from reserving the same units in a real system?"
+    },
+    "ru": {
+      "title": "Подтвердить только доступный запас",
+      "task": "Верните количество, которое можно подтвердить сейчас. Из остатка on_hand вычтите резерв reserved_qty и страховой запас safety_qty. Подтвердите не меньше нуля и не больше запрошенного количества requested_qty. Все значения целые от 0 до 100000.",
+      "hint": "Сначала найдите свободный запас. Затем учтите объём заказа.",
+      "why": "Нижняя граница учитывает превышение резерва над остатком. Верхняя не позволяет подтвердить больше, чем запросил клиент.",
+      "probe": "Что помешает двум параллельным заказам зарезервировать одни и те же единицы в рабочей системе?"
+    },
+    "inputs": {
+      "on_hand": "i",
+      "reserved_qty": "i",
+      "safety_qty": "i",
+      "requested_qty": "i"
+    },
+    "output": "i",
+    "solution": "DATA(available) = on_hand - reserved_qty - safety_qty.\nIF available > 0.\n  result = nmin( val1 = available val2 = requested_qty ).\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "on_hand": 90,
+          "reserved_qty": 30,
+          "safety_qty": 10,
+          "requested_qty": 75
+        },
+        "out": 50
+      },
+      {
+        "in": {
+          "on_hand": 100,
+          "reserved_qty": 15,
+          "safety_qty": 20,
+          "requested_qty": 16
+        },
+        "out": 16
+      },
+      {
+        "in": {
+          "on_hand": 0,
+          "reserved_qty": 0,
+          "safety_qty": 0,
+          "requested_qty": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 12,
+          "reserved_qty": 10,
+          "safety_qty": 2,
+          "requested_qty": 12
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 5,
+          "reserved_qty": 7,
+          "safety_qty": 3,
+          "requested_qty": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 20,
+          "reserved_qty": 5,
+          "safety_qty": 5,
+          "requested_qty": 10
+        },
+        "out": 10
+      },
+      {
+        "in": {
+          "on_hand": 74,
+          "reserved_qty": 0,
+          "safety_qty": 0,
+          "requested_qty": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 13,
+          "reserved_qty": 0,
+          "safety_qty": 0,
+          "requested_qty": 14
+        },
+        "out": 13
+      }
+    ]
+  },
+  {
+    "id": "BIZ-02",
+    "group": "rules",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "PAT-05",
+      "RICEFW-09"
+    ],
+    "en": {
+      "title": "Route a purchase request",
+      "task": "Choose one route for ls_request. If blocked is true, return HOLD. Otherwise use DIRECTOR for high_risk or an amount of at least 50000, MANAGER for an amount of at least 5000 and AUTO for the rest. The first matching rule wins. Amounts are nonnegative whole currency units.",
+      "hint": "A hold takes priority even on a high-value request.",
+      "why": "A single IF chain makes the priority visible. Independent assignments could accidentally replace HOLD with a lower-priority decision.",
+      "probe": "How would you keep the same priority order if the thresholds moved to configuration?"
+    },
+    "ru": {
+      "title": "Выбрать маршрут согласования закупки",
+      "task": "Для ls_request выберите один маршрут. При blocked верните HOLD. Иначе при high_risk или сумме amount от 50000 включительно верните DIRECTOR, при сумме от 5000 включительно — MANAGER, в остальных случаях — AUTO. Действует первое подходящее правило. Суммы целые и неотрицательные.",
+      "hint": "Приостановка имеет приоритет даже для дорогой покупки.",
+      "why": "Единая цепочка IF явно задаёт приоритеты. При независимых присваиваниях более позднее правило могло бы затереть HOLD.",
+      "probe": "Как сохранить порядок правил, если пороги будут задаваться в настройках?"
+    },
+    "types": {
+      "ty_request": {
+        "amount": "i",
+        "blocked": "abap_bool",
+        "high_risk": "abap_bool"
+      }
+    },
+    "inputs": {
+      "ls_request": "ty_request"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_hold TYPE string VALUE `HOLD`.\nCONSTANTS co_director TYPE string VALUE `DIRECTOR`.\nCONSTANTS co_manager TYPE string VALUE `MANAGER`.\nCONSTANTS co_auto TYPE string VALUE `AUTO`.\nCONSTANTS co_high_limit TYPE i VALUE 50000.\nCONSTANTS co_low_limit TYPE i VALUE 5000.\n\nIF ls_request-blocked = abap_true.\n  result = co_hold.\nELSEIF ls_request-high_risk = abap_true OR ls_request-amount >= co_high_limit.\n  result = co_director.\nELSEIF ls_request-amount >= co_low_limit.\n  result = co_manager.\nELSE.\n  result = co_auto.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "ls_request": {
+            "amount": 6500,
+            "blocked": false,
+            "high_risk": false
+          }
+        },
+        "out": "MANAGER"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 79000,
+            "blocked": true,
+            "high_risk": true
+          }
+        },
+        "out": "HOLD"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 10,
+            "blocked": false,
+            "high_risk": true
+          }
+        },
+        "out": "DIRECTOR"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 50000,
+            "blocked": false,
+            "high_risk": false
+          }
+        },
+        "out": "DIRECTOR"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 49999,
+            "blocked": false,
+            "high_risk": false
+          }
+        },
+        "out": "MANAGER"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 5000,
+            "blocked": false,
+            "high_risk": false
+          }
+        },
+        "out": "MANAGER"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 4999,
+            "blocked": false,
+            "high_risk": false
+          }
+        },
+        "out": "AUTO"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 0,
+            "blocked": false,
+            "high_risk": false
+          }
+        },
+        "out": "AUTO"
+      },
+      {
+        "in": {
+          "ls_request": {
+            "amount": 0,
+            "blocked": true,
+            "high_risk": false
+          }
+        },
+        "out": "HOLD"
+      }
+    ]
+  },
+  {
+    "id": "BIZ-03",
+    "group": "rules",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Map a month to a fiscal period",
+      "task": "A simplified fiscal year has twelve monthly periods. The month first_month is period 1. Return the period from 1 to 12 for calendar_month, allowing the year to wrap. If either month is outside 1 to 12, return zero. Ignore special periods.",
+      "hint": "Measure the distance from the first month and wrap after twelve months.",
+      "why": "Adding twelve before MOD keeps the difference nonnegative. Adding one converts a zero-based offset into the fiscal period.",
+      "probe": "Why would this formula be unsuitable for a fiscal calendar with variable-length periods?"
+    },
+    "ru": {
+      "title": "Определить финансовый период по месяцу",
+      "task": "В упрощённом финансовом году 12 месячных периодов. Месяц first_month соответствует периоду 1. Для calendar_month верните номер периода от 1 до 12 с учётом перехода через декабрь. Если любой месяц вне диапазона 1–12, верните ноль. Специальных периодов нет.",
+      "hint": "Найдите расстояние от первого месяца и учтите переход через границу года.",
+      "why": "Прибавление двенадцати перед MOD делает разницу неотрицательной. Единица переводит смещение в номер периода.",
+      "probe": "Почему формула не подходит для финансового календаря с периодами переменной длины?"
+    },
+    "inputs": {
+      "calendar_month": "i",
+      "first_month": "i"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_months TYPE i VALUE 12.\n\nIF calendar_month < 1 OR calendar_month > co_months.\n  RETURN.\nENDIF.\nIF first_month < 1 OR first_month > co_months.\n  RETURN.\nENDIF.\nDATA(distance) = calendar_month + co_months - first_month.\nresult = distance MOD co_months + 1.",
+    "cases": [
+      {
+        "in": {
+          "calendar_month": 1,
+          "first_month": 4
+        },
+        "out": 10
+      },
+      {
+        "in": {
+          "calendar_month": 4,
+          "first_month": 4
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "calendar_month": 3,
+          "first_month": 4
+        },
+        "out": 12
+      },
+      {
+        "in": {
+          "calendar_month": 12,
+          "first_month": 1
+        },
+        "out": 12
+      },
+      {
+        "in": {
+          "calendar_month": 1,
+          "first_month": 12
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "calendar_month": 12,
+          "first_month": 12
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "calendar_month": 0,
+          "first_month": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "calendar_month": 13,
+          "first_month": 12
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "calendar_month": 8,
+          "first_month": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "calendar_month": 4,
+          "first_month": 13
+        },
+        "out": 0
+      }
+    ]
+  },
+  {
+    "id": "BIZ-04",
+    "group": "rules",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "BASE-14",
+      "RAP-22",
+      "SRAP-06"
+    ],
+    "en": {
+      "title": "Apply a partial limit update",
+      "task": "Return the new effective limit. If limit_sent is false, leave current_limit unchanged, even if it exceeds policy_cap. When supplied, accept new_limit from zero through policy_cap. Reject other values by keeping current_limit. The cap and current value are nonnegative.",
+      "hint": "The flag distinguishes an omitted field from an explicit zero.",
+      "why": "Start from the current value and overwrite it only for a valid supplied change. Checking new_limit for an initial value would lose a legitimate reset.",
+      "probe": "How would a RAP caller express the difference between clearing a field and leaving it out?"
+    },
+    "ru": {
+      "title": "Обработать частичное изменение лимита",
+      "task": "Верните итоговый лимит. Если флаг limit_sent выключен, оставьте current_limit без изменений, даже если он выше policy_cap. Если значение передано, примите new_limit от нуля до policy_cap включительно. При других значениях сохраните current_limit. Текущий лимит и верхняя граница неотрицательны.",
+      "hint": "Флаг отличает пропущенное поле от явно переданного нуля.",
+      "why": "Начните с текущего значения и замените его только при допустимом запросе. Проверка new_limit на начальное значение потеряла бы явное обнуление.",
+      "probe": "Как клиент RAP отличит запрос на очистку поля от пропуска этого поля?"
+    },
+    "inputs": {
+      "current_limit": "i",
+      "limit_sent": "abap_bool",
+      "new_limit": "i",
+      "policy_cap": "i"
+    },
+    "output": "i",
+    "solution": "result = current_limit.\nIF limit_sent = abap_true AND new_limit BETWEEN 0 AND policy_cap.\n  result = new_limit.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "current_limit": 900,
+          "limit_sent": true,
+          "new_limit": 0,
+          "policy_cap": 1000
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "current_limit": 900,
+          "limit_sent": false,
+          "new_limit": 0,
+          "policy_cap": 1000
+        },
+        "out": 900
+      },
+      {
+        "in": {
+          "current_limit": 900,
+          "limit_sent": true,
+          "new_limit": 1000,
+          "policy_cap": 1000
+        },
+        "out": 1000
+      },
+      {
+        "in": {
+          "current_limit": 100,
+          "limit_sent": true,
+          "new_limit": 101,
+          "policy_cap": 100
+        },
+        "out": 100
+      },
+      {
+        "in": {
+          "current_limit": 700,
+          "limit_sent": true,
+          "new_limit": -1,
+          "policy_cap": 800
+        },
+        "out": 700
+      },
+      {
+        "in": {
+          "current_limit": 1800,
+          "limit_sent": false,
+          "new_limit": 600,
+          "policy_cap": 1000
+        },
+        "out": 1800
+      },
+      {
+        "in": {
+          "current_limit": 700,
+          "limit_sent": true,
+          "new_limit": 350,
+          "policy_cap": 500
+        },
+        "out": 350
+      },
+      {
+        "in": {
+          "current_limit": 1,
+          "limit_sent": true,
+          "new_limit": 0,
+          "policy_cap": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "current_limit": 10,
+          "limit_sent": false,
+          "new_limit": 8,
+          "policy_cap": 90
+        },
+        "out": 10
+      }
+    ]
+  },
+  {
+    "id": "BIZ-05",
+    "group": "rules",
+    "level": "core",
+    "minutes": 7,
+    "related": [
+      "RICEFW-09",
+      "ADV-02",
+      "ARCH-02"
+    ],
+    "en": {
+      "title": "Authorize a workflow transition",
+      "task": "Return true if the transition between from_status and to_status is allowed. A DRAFT may become SENT. A SENT request may return to DRAFT. Moving from SENT to APPROVED or REJECTED also requires can_approve. Reject every other transition, including no change. Codes are case-sensitive.",
+      "hint": "Branch on the current state before testing the requested state.",
+      "why": "Grouping rules by source state makes terminal states easy to identify. An unknown code never acquires permission by default.",
+      "probe": "Where would you enforce these rules if callers can skip the Fiori screen?"
+    },
+    "ru": {
+      "title": "Разрешить переход между статусами",
+      "task": "Верните истину, если переход из from_status в to_status разрешён. Статус DRAFT можно сменить на SENT, а SENT вернуть в DRAFT. Для перехода из SENT в APPROVED или REJECTED дополнительно нужен can_approve. Остальные переходы запрещены, включая сохранение прежнего статуса. Регистр важен.",
+      "hint": "Сначала определите текущий статус, затем проверяйте целевой.",
+      "why": "Группировка по исходному статусу выделяет конечные состояния. Для незнакомого кода доступ по умолчанию закрыт.",
+      "probe": "Где проверять эти правила, если клиент может обойти экран Fiori?"
+    },
+    "inputs": {
+      "from_status": "string",
+      "to_status": "string",
+      "can_approve": "abap_bool"
+    },
+    "output": "abap_bool",
+    "solution": "CONSTANTS co_draft TYPE string VALUE `DRAFT`.\nCONSTANTS co_sent TYPE string VALUE `SENT`.\nCONSTANTS co_approved TYPE string VALUE `APPROVED`.\nCONSTANTS co_rejected TYPE string VALUE `REJECTED`.\n\nCASE from_status.\n  WHEN co_draft.\n    result = xsdbool( to_status = co_sent ).\n  WHEN co_sent.\n    IF to_status = co_draft.\n      result = abap_true.\n    ELSEIF to_status = co_approved OR to_status = co_rejected.\n      result = can_approve.\n    ENDIF.\nENDCASE.",
+    "cases": [
+      {
+        "in": {
+          "from_status": "SENT",
+          "to_status": "APPROVED",
+          "can_approve": true
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "from_status": "SENT",
+          "to_status": "APPROVED",
+          "can_approve": false
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "SENT",
+          "to_status": "REJECTED",
+          "can_approve": true
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "from_status": "SENT",
+          "to_status": "REJECTED",
+          "can_approve": false
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "DRAFT",
+          "to_status": "SENT",
+          "can_approve": false
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "from_status": "SENT",
+          "to_status": "DRAFT",
+          "can_approve": false
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "from_status": "DRAFT",
+          "to_status": "APPROVED",
+          "can_approve": true
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "APPROVED",
+          "to_status": "DRAFT",
+          "can_approve": true
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "REJECTED",
+          "to_status": "SENT",
+          "can_approve": true
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "SENT",
+          "to_status": "SENT",
+          "can_approve": true
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "",
+          "to_status": "DRAFT",
+          "can_approve": true
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "from_status": "draft",
+          "to_status": "SENT",
+          "can_approve": true
+        },
+        "out": false
+      }
+    ]
+  },
+  {
+    "id": "BIZ-06",
+    "group": "rules",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "BASE-07",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "Reconcile a payment within tolerance",
+      "task": "Return the signed balance of invoice_cents after deducting paid_cents. Clear it to zero if the difference in either direction is at most tolerance_cents. Outside the tolerance return the full balance, negative for overpayment. All inputs are nonnegative cents.",
+      "hint": "Use the magnitude only to check the tolerance.",
+      "why": "The signed balance tells you who owes whom. The threshold decides whether to clear that balance without changing its size outside the tolerance.",
+      "probe": "What would change if overpayments had to remain visible even within tolerance?"
+    },
+    "ru": {
+      "title": "Сверить платёж с учётом допуска",
+      "task": "Из суммы счёта invoice_cents вычтите платёж paid_cents. Если отклонение в любую сторону не превышает tolerance_cents, верните ноль. Иначе верните разницу целиком, со знаком минус при переплате. Все входные суммы заданы в центах и неотрицательны.",
+      "hint": "Для проверки допуска нужен модуль разницы.",
+      "why": "Знак остатка показывает, кто кому должен. Допуск служит порогом и не вычитается из суммы.",
+      "probe": "Что изменить, если любую переплату нужно показывать даже в пределах допуска?"
+    },
+    "inputs": {
+      "invoice_cents": "i",
+      "paid_cents": "i",
+      "tolerance_cents": "i"
+    },
+    "output": "i",
+    "solution": "DATA(balance) = invoice_cents - paid_cents.\nIF abs( balance ) > tolerance_cents.\n  result = balance.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "invoice_cents": 7500,
+          "paid_cents": 7504,
+          "tolerance_cents": 3
+        },
+        "out": -4
+      },
+      {
+        "in": {
+          "invoice_cents": 7500,
+          "paid_cents": 7503,
+          "tolerance_cents": 3
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "invoice_cents": 7500,
+          "paid_cents": 7497,
+          "tolerance_cents": 3
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "invoice_cents": 7500,
+          "paid_cents": 7496,
+          "tolerance_cents": 3
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "invoice_cents": 12,
+          "paid_cents": 12,
+          "tolerance_cents": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "invoice_cents": 12,
+          "paid_cents": 11,
+          "tolerance_cents": 0
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "invoice_cents": 0,
+          "paid_cents": 30,
+          "tolerance_cents": 0
+        },
+        "out": -30
+      },
+      {
+        "in": {
+          "invoice_cents": 30,
+          "paid_cents": 0,
+          "tolerance_cents": 30
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "invoice_cents": 0,
+          "paid_cents": 0,
+          "tolerance_cents": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "invoice_cents": 810,
+          "paid_cents": 0,
+          "tolerance_cents": 3
+        },
+        "out": 810
+      }
+    ]
+  },
+  {
+    "id": "BIZ-07",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Replenish in whole lots",
+      "task": "Order only if on_hand is strictly below reorder_point. Return the smallest quantity to buy in whole multiples of lot_size that brings stock to at least target_qty. Return zero if no purchase is needed or lot_size is not positive. All inputs have magnitude at most 100000. Only lot_size can be negative.",
+      "hint": "Calculate the shortage first. A partial lot still counts as a full one.",
+      "why": "Reserve the last unit for the final lot and use DIV to count the lots before it. This handles both exact multiples and partial lots.",
+      "probe": "What if a supplier also imposes a minimum order of three lots?"
+    },
+    "ru": {
+      "title": "Пополнить запас целыми партиями",
+      "task": "Закупка нужна только при остатке on_hand ниже порога reorder_point. Верните минимальное количество к закупке, кратное lot_size, чтобы запас достиг хотя бы target_qty. Если закупка не нужна или lot_size не положителен, верните ноль. Все значения по модулю не превышают 100000. Отрицательным может быть только lot_size.",
+      "hint": "Сначала вычислите нехватку. Даже ради одной лишней единицы придётся заказать ещё целую партию.",
+      "why": "Оставьте последнюю единицу для заключительной партии. DIV даст число партий до неё, даже когда дефицит делится на размер партии без остатка.",
+      "probe": "Как изменится расчёт, если поставщик принимает заказы минимум на три партии?"
+    },
+    "inputs": {
+      "on_hand": "i",
+      "reorder_point": "i",
+      "target_qty": "i",
+      "lot_size": "i"
+    },
+    "output": "i",
+    "solution": "IF on_hand >= reorder_point OR on_hand >= target_qty OR lot_size <= 0.\n  RETURN.\nENDIF.\nDATA(shortage) = target_qty - on_hand.\nDATA(lots) = ( shortage - 1 ) DIV lot_size + 1.\nresult = lots * lot_size.",
+    "cases": [
+      {
+        "in": {
+          "on_hand": 19,
+          "reorder_point": 20,
+          "target_qty": 50,
+          "lot_size": 12
+        },
+        "out": 36
+      },
+      {
+        "in": {
+          "on_hand": 20,
+          "reorder_point": 20,
+          "target_qty": 50,
+          "lot_size": 12
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 21,
+          "reorder_point": 20,
+          "target_qty": 50,
+          "lot_size": 12
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 8,
+          "reorder_point": 9,
+          "target_qty": 20,
+          "lot_size": 6
+        },
+        "out": 12
+      },
+      {
+        "in": {
+          "on_hand": 8,
+          "reorder_point": 9,
+          "target_qty": 9,
+          "lot_size": 100
+        },
+        "out": 100
+      },
+      {
+        "in": {
+          "on_hand": 8,
+          "reorder_point": 12,
+          "target_qty": 8,
+          "lot_size": 7
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 8,
+          "reorder_point": 12,
+          "target_qty": 7,
+          "lot_size": 7
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 0,
+          "reorder_point": 1,
+          "target_qty": 1,
+          "lot_size": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 0,
+          "reorder_point": 1,
+          "target_qty": 10,
+          "lot_size": -4
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "on_hand": 0,
+          "reorder_point": 1,
+          "target_qty": 22,
+          "lot_size": 1
+        },
+        "out": 22
+      },
+      {
+        "in": {
+          "on_hand": 0,
+          "reorder_point": 3,
+          "target_qty": 100000,
+          "lot_size": 15
+        },
+        "out": 100005
+      }
+    ]
+  },
+  {
+    "id": "BIZ-08",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-12",
+      "BASE-06"
+    ],
+    "en": {
+      "title": "Check goods receipt tolerances",
+      "task": "Return true if received_qty falls within the inclusive range from under_pct percent below ordered_qty to over_pct percent above it. Use exact limits without rounding. Reject nonpositive orders, negative receipts and percentages outside 0–100. Quantities have magnitude at most 100000.",
+      "hint": "Scale the entire comparison by 100.",
+      "why": "Cross multiplication keeps fractional boundaries exact. With an order of 11 and 5% tolerance, neither 10 nor 12 qualifies.",
+      "probe": "How would you avoid overflow if a receipt could contain hundreds of millions of units?"
+    },
+    "ru": {
+      "title": "Проверить допустимое отклонение при приёмке",
+      "task": "Проверьте, укладывается ли поставка received_qty в допуски относительно заказа ordered_qty. Недопоставка разрешена до under_pct процентов, перепоставка до over_pct процентов включительно. Границы не округляйте. Верните ложь при неположительном заказе, отрицательной поставке или процентах вне диапазона 0–100. Количества по модулю не превышают 100000.",
+      "hint": "Умножьте обе части каждого неравенства на 100.",
+      "why": "После умножения дробные границы не теряют точности. При заказе 11 единиц и допуске 5% ни 10, ни 12 не подходят.",
+      "probe": "Как избежать переполнения, если поставка может содержать сотни миллионов единиц?"
+    },
+    "inputs": {
+      "ordered_qty": "i",
+      "received_qty": "i",
+      "under_pct": "i",
+      "over_pct": "i"
+    },
+    "output": "abap_bool",
+    "solution": "CONSTANTS co_full_pct TYPE i VALUE 100.\n\nIF ordered_qty <= 0 OR received_qty < 0.\n  RETURN.\nENDIF.\nIF under_pct < 0 OR under_pct > co_full_pct OR over_pct < 0 OR over_pct > co_full_pct.\n  RETURN.\nENDIF.\nDATA(low) = ordered_qty * ( co_full_pct - under_pct ).\nDATA(high) = ordered_qty * ( co_full_pct + over_pct ).\nDATA(scaled_qty) = received_qty * co_full_pct.\nresult = xsdbool( scaled_qty BETWEEN low AND high ).",
+    "cases": [
+      {
+        "in": {
+          "ordered_qty": 200,
+          "received_qty": 212,
+          "under_pct": 2,
+          "over_pct": 6
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "ordered_qty": 200,
+          "received_qty": 213,
+          "under_pct": 2,
+          "over_pct": 6
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 200,
+          "received_qty": 196,
+          "under_pct": 2,
+          "over_pct": 6
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "ordered_qty": 200,
+          "received_qty": 195,
+          "under_pct": 2,
+          "over_pct": 6
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 11,
+          "received_qty": 10,
+          "under_pct": 5,
+          "over_pct": 5
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 11,
+          "received_qty": 12,
+          "under_pct": 5,
+          "over_pct": 5
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 11,
+          "received_qty": 11,
+          "under_pct": 0,
+          "over_pct": 0
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "ordered_qty": 1,
+          "received_qty": 0,
+          "under_pct": 100,
+          "over_pct": 0
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "ordered_qty": 1,
+          "received_qty": 2,
+          "under_pct": 0,
+          "over_pct": 100
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "ordered_qty": 0,
+          "received_qty": 0,
+          "under_pct": 5,
+          "over_pct": 5
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": -1,
+          "received_qty": 0,
+          "under_pct": 100,
+          "over_pct": 10
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 1,
+          "received_qty": -1,
+          "under_pct": 100,
+          "over_pct": 10
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 12,
+          "received_qty": 12,
+          "under_pct": -1,
+          "over_pct": 6
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 12,
+          "received_qty": 12,
+          "under_pct": 101,
+          "over_pct": 6
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 12,
+          "received_qty": 12,
+          "under_pct": 0,
+          "over_pct": -1
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 12,
+          "received_qty": 12,
+          "under_pct": 0,
+          "over_pct": 101
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "ordered_qty": 100000,
+          "received_qty": 99999,
+          "under_pct": 0,
+          "over_pct": 0
+        },
+        "out": false
+      }
+    ]
+  },
+  {
+    "id": "BIZ-09",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-12",
+      "RFC-10"
+    ],
+    "en": {
+      "title": "Detect an overnight maintenance window",
+      "task": "Return true when now_minute falls in the daily maintenance window. Include start_minute and exclude end_minute. A later start than end means the window crosses midnight. Equal boundaries mean no maintenance. Return false for any minute outside 0–1439.",
+      "hint": "Draw the window as one or two pieces of the same clock.",
+      "why": "A daytime window requires both bounds to hold. An overnight window covers either the late or the early part of the day.",
+      "probe": "How would daylight saving changes affect a window defined in local time?"
+    },
+    "ru": {
+      "title": "Проверить, идёт ли техобслуживание",
+      "task": "Верните истину, если now_minute попадает в ежедневное окно техобслуживания. Начало start_minute входит в интервал, конец end_minute не входит. Если начало позже конца, окно пересекает полночь. При совпадении границ окно пусто. Если хотя бы одна минута вне диапазона 0–1439, верните ложь.",
+      "hint": "Разделите ночной интервал по полуночи.",
+      "why": "Для дневного интервала должны выполняться оба условия. Для ночного достаточно попасть в вечернюю или утреннюю часть.",
+      "probe": "Как учитывать перевод часов, если окно задано по местному времени?"
+    },
+    "inputs": {
+      "start_minute": "i",
+      "end_minute": "i",
+      "now_minute": "i"
+    },
+    "output": "abap_bool",
+    "solution": "CONSTANTS co_day TYPE i VALUE 1440.\n\nIF start_minute < 0 OR start_minute >= co_day OR end_minute < 0 OR end_minute >= co_day.\n  RETURN.\nENDIF.\nIF now_minute < 0 OR now_minute >= co_day.\n  RETURN.\nENDIF.\n\nIF start_minute < end_minute.\n  result = xsdbool( now_minute >= start_minute AND now_minute < end_minute ).\nELSEIF start_minute > end_minute.\n  result = xsdbool( now_minute >= start_minute OR now_minute < end_minute ).\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "start_minute": 1380,
+          "end_minute": 90,
+          "now_minute": 30
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "start_minute": 1380,
+          "end_minute": 90,
+          "now_minute": 90
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 1380,
+          "end_minute": 90,
+          "now_minute": 1380
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "start_minute": 1380,
+          "end_minute": 90,
+          "now_minute": 1379
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 1439,
+          "end_minute": 0,
+          "now_minute": 1439
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "start_minute": 1439,
+          "end_minute": 0,
+          "now_minute": 0
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 60,
+          "end_minute": 100,
+          "now_minute": 60
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "start_minute": 60,
+          "end_minute": 100,
+          "now_minute": 100
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 60,
+          "end_minute": 100,
+          "now_minute": 70
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "start_minute": 50,
+          "end_minute": 50,
+          "now_minute": 50
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 0,
+          "end_minute": 0,
+          "now_minute": 890
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": -1,
+          "end_minute": 80,
+          "now_minute": 2
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 1440,
+          "end_minute": 80,
+          "now_minute": 2
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 0,
+          "end_minute": -1,
+          "now_minute": 125
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 0,
+          "end_minute": 1440,
+          "now_minute": 125
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 1380,
+          "end_minute": 90,
+          "now_minute": -1
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "start_minute": 1380,
+          "end_minute": 90,
+          "now_minute": 1440
+        },
+        "out": false
+      }
+    ]
+  },
+  {
+    "id": "BIZ-10",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-12",
+      "PAT-11"
+    ],
+    "en": {
+      "title": "Price a shipment in weight bands",
+      "task": "Calculate freight in cents for weight_kg from 0 to 100000 whole kilograms. The first 5 kg are free. Charge 30 cents per kg for the next 10 kg and 20 cents per kg beyond 15. When express is true add 250 cents once, even in the free band. A zero-weight shipment always costs zero.",
+      "hint": "Calculate the weight in each paid band separately.",
+      "why": "The first paid band stops at ten kilograms. Only the excess gets the lower rate, and the express fee applies to the whole shipment.",
+      "probe": "Which boundary cases would catch a bug that reprices the entire shipment at the lowest rate?"
+    },
+    "ru": {
+      "title": "Рассчитать тариф по весовым диапазонам",
+      "task": "Рассчитайте стоимость доставки в центах для целого веса weight_kg от 0 до 100000 кг. Первые 5 кг бесплатны. За следующие 10 кг берут по 30 центов, за каждый килограмм сверх 15 — по 20. При express добавьте 250 центов один раз даже в бесплатном диапазоне. При нулевом весе доставка всегда бесплатна.",
+      "hint": "Отдельно посчитайте килограммы в каждом платном диапазоне.",
+      "why": "По первой ставке оплачивают максимум 10 кг. Сниженная ставка действует только на превышение, а доплата за срочность относится ко всей отправке.",
+      "probe": "На каких границах стоит проверить, что сниженный тариф не применили ко всему грузу?"
+    },
+    "inputs": {
+      "weight_kg": "i",
+      "express": "abap_bool"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_free_kg TYPE i VALUE 5.\nCONSTANTS co_first_band_kg TYPE i VALUE 10.\nCONSTANTS co_first_rate TYPE i VALUE 30.\nCONSTANTS co_next_rate TYPE i VALUE 20.\nCONSTANTS co_express_fee TYPE i VALUE 250.\n\nIF weight_kg = 0.\n  RETURN.\nENDIF.\nDATA(paid_kg) = nmax( val1 = 0 val2 = weight_kg - co_free_kg ).\nDATA(first_kg) = nmin( val1 = paid_kg val2 = co_first_band_kg ).\nresult = first_kg * co_first_rate + ( paid_kg - first_kg ) * co_next_rate.\nIF express = abap_true.\n  result += co_express_fee.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "weight_kg": 18,
+          "express": true
+        },
+        "out": 610
+      },
+      {
+        "in": {
+          "weight_kg": 18,
+          "express": false
+        },
+        "out": 360
+      },
+      {
+        "in": {
+          "weight_kg": 15,
+          "express": false
+        },
+        "out": 300
+      },
+      {
+        "in": {
+          "weight_kg": 16,
+          "express": false
+        },
+        "out": 320
+      },
+      {
+        "in": {
+          "weight_kg": 14,
+          "express": true
+        },
+        "out": 520
+      },
+      {
+        "in": {
+          "weight_kg": 6,
+          "express": false
+        },
+        "out": 30
+      },
+      {
+        "in": {
+          "weight_kg": 5,
+          "express": false
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "weight_kg": 5,
+          "express": true
+        },
+        "out": 250
+      },
+      {
+        "in": {
+          "weight_kg": 1,
+          "express": true
+        },
+        "out": 250
+      },
+      {
+        "in": {
+          "weight_kg": 0,
+          "express": true
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "weight_kg": 0,
+          "express": false
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "weight_kg": 100000,
+          "express": false
+        },
+        "out": 2000000
+      }
+    ]
+  },
+  {
+    "id": "BIZ-11",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "HTTP-04",
+      "SRAP-23",
+      "OPS-11"
+    ],
+    "en": {
+      "title": "Classify a retried change request",
+      "task": "Classify ls_change against the last successful request. An empty incoming_id gives INVALID. If incoming_id matches last_id exactly, return REPLAY when same_payload is true, otherwise CONFLICT. For a new ID return APPLY if expected_version equals current_version, otherwise STALE. Check IDs before versions.",
+      "hint": "A successful first attempt may already have advanced the version.",
+      "why": "An exact retry can reuse the previous response even after the version changes. Reusing an ID with different data is a conflict regardless of the version.",
+      "probe": "What would you store if a retry could arrive after several other successful requests?"
+    },
+    "ru": {
+      "title": "Распознать повторный запрос на изменение",
+      "task": "Сравните ls_change с последним успешным запросом. При пустом incoming_id верните INVALID. Если incoming_id точно совпадает с last_id, верните REPLAY при совпадении данных по флагу same_payload, иначе CONFLICT. Для нового ID верните APPLY, если expected_version равна current_version, иначе STALE. Сначала проверяйте идентификаторы.",
+      "hint": "После первого успешного запроса версия могла измениться.",
+      "why": "На точный повтор можно вернуть прежний ответ даже после смены версии. Тот же ID с другими данными означает конфликт при любой версии.",
+      "probe": "Что потребуется хранить, если повтор может прийти после нескольких успешных запросов с другими ID?"
+    },
+    "types": {
+      "ty_change": {
+        "incoming_id": "string",
+        "last_id": "string",
+        "same_payload": "abap_bool",
+        "current_version": "i",
+        "expected_version": "i"
+      }
+    },
+    "inputs": {
+      "ls_change": "ty_change"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_invalid TYPE string VALUE `INVALID`.\nCONSTANTS co_replay TYPE string VALUE `REPLAY`.\nCONSTANTS co_conflict TYPE string VALUE `CONFLICT`.\nCONSTANTS co_apply TYPE string VALUE `APPLY`.\nCONSTANTS co_stale TYPE string VALUE `STALE`.\n\nIF ls_change-incoming_id IS INITIAL.\n  result = co_invalid.\nELSEIF ls_change-incoming_id = ls_change-last_id.\n  IF ls_change-same_payload = abap_true.\n    result = co_replay.\n  ELSE.\n    result = co_conflict.\n  ENDIF.\nELSEIF ls_change-expected_version = ls_change-current_version.\n  result = co_apply.\nELSE.\n  result = co_stale.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "REQ7",
+            "last_id": "REQ7",
+            "same_payload": true,
+            "current_version": 8,
+            "expected_version": 7
+          }
+        },
+        "out": "REPLAY"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "REQ7",
+            "last_id": "REQ7",
+            "same_payload": false,
+            "current_version": 8,
+            "expected_version": 7
+          }
+        },
+        "out": "CONFLICT"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "X",
+            "last_id": "X",
+            "same_payload": true,
+            "current_version": 10,
+            "expected_version": 10
+          }
+        },
+        "out": "REPLAY"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "X",
+            "last_id": "X",
+            "same_payload": false,
+            "current_version": 10,
+            "expected_version": 10
+          }
+        },
+        "out": "CONFLICT"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "A",
+            "last_id": "B",
+            "same_payload": true,
+            "current_version": 4,
+            "expected_version": 4
+          }
+        },
+        "out": "APPLY"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "A",
+            "last_id": "B",
+            "same_payload": false,
+            "current_version": 4,
+            "expected_version": 3
+          }
+        },
+        "out": "STALE"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "A",
+            "last_id": "B",
+            "same_payload": true,
+            "current_version": 4,
+            "expected_version": 6
+          }
+        },
+        "out": "STALE"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "",
+            "last_id": "",
+            "same_payload": true,
+            "current_version": 0,
+            "expected_version": 0
+          }
+        },
+        "out": "INVALID"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "",
+            "last_id": "R",
+            "same_payload": false,
+            "current_version": 1,
+            "expected_version": 1
+          }
+        },
+        "out": "INVALID"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "A",
+            "last_id": "",
+            "same_payload": false,
+            "current_version": 0,
+            "expected_version": 0
+          }
+        },
+        "out": "APPLY"
+      },
+      {
+        "in": {
+          "ls_change": {
+            "incoming_id": "abc",
+            "last_id": "ABC",
+            "same_payload": false,
+            "current_version": 2,
+            "expected_version": 2
+          }
+        },
+        "out": "APPLY"
+      }
+    ]
+  },
+  {
+    "id": "BIZ-12",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "BASE-07",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "Split cents across instalments",
+      "task": "Split nonnegative total_cents as evenly as possible across part_count instalments. Give any leftover cents to the earliest instalments, one cent each. Return the amount for part_no, numbered from 1. Return zero for a nonpositive count or an index outside the schedule.",
+      "hint": "DIV gives the common share. MOD tells you how many instalments need an extra cent.",
+      "why": "Comparing the position with the remainder gives any instalment directly. The shares differ by at most one cent and add up to the original amount.",
+      "probe": "How would you split a refund using the same rule for which positions get the extra cent?"
+    },
+    "ru": {
+      "title": "Разделить сумму на платежи без потери центов",
+      "task": "Разделите неотрицательную сумму total_cents поровну на part_count платежей. Оставшиеся центы раздайте первым платежам по одному. Верните сумму платежа с номером part_no, нумерация с 1. Если платежей меньше одного или номер не входит в график, верните ноль.",
+      "hint": "DIV даёт общую для всех сумму, а MOD показывает, скольким платежам нужно добавить цент.",
+      "why": "Сравнение номера с остатком позволяет получить любой платёж без построения графика. Платежи отличаются максимум на цент и в сумме дают исходное значение.",
+      "probe": "Как разделить возврат со знаком минус, сохранив тот же порядок распределения лишних центов?"
+    },
+    "inputs": {
+      "total_cents": "i",
+      "part_count": "i",
+      "part_no": "i"
+    },
+    "output": "i",
+    "solution": "IF part_count <= 0 OR part_no < 1 OR part_no > part_count.\n  RETURN.\nENDIF.\nresult = total_cents DIV part_count.\nDATA(extra_count) = total_cents MOD part_count.\nIF part_no <= extra_count.\n  result += 1.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "total_cents": 1001,
+          "part_count": 3,
+          "part_no": 2
+        },
+        "out": 334
+      },
+      {
+        "in": {
+          "total_cents": 1001,
+          "part_count": 3,
+          "part_no": 1
+        },
+        "out": 334
+      },
+      {
+        "in": {
+          "total_cents": 1001,
+          "part_count": 3,
+          "part_no": 3
+        },
+        "out": 333
+      },
+      {
+        "in": {
+          "total_cents": 9,
+          "part_count": 3,
+          "part_no": 1
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "total_cents": 9,
+          "part_count": 3,
+          "part_no": 3
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "total_cents": 2,
+          "part_count": 5,
+          "part_no": 2
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "total_cents": 2,
+          "part_count": 5,
+          "part_no": 3
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "total_cents": 0,
+          "part_count": 2,
+          "part_no": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "total_cents": 100,
+          "part_count": 0,
+          "part_no": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "total_cents": 100,
+          "part_count": -3,
+          "part_no": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "total_cents": 100,
+          "part_count": 5,
+          "part_no": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "total_cents": 100,
+          "part_count": 5,
+          "part_no": 6
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "total_cents": 101,
+          "part_count": 1,
+          "part_no": 1
+        },
+        "out": 101
+      }
+    ]
+  },
+  {
+    "id": "BIZ-13",
+    "group": "rules",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Deduct only the break inside a shift",
+      "task": "Return paid minutes for a shift from shift_start to shift_end, excluding the part of the break from break_start to break_end that overlaps the shift. All endpoints are minutes 0–1440 on one day. Include starts and exclude ends. A shift with end at or before start pays zero. Ignore such a break.",
+      "hint": "The overlap starts at the later start and ends at the earlier end.",
+      "why": "Subtract only a positive overlap. Breaks that touch a shift boundary, fall outside the shift or run backwards leave the duration unchanged.",
+      "probe": "What would you have to do before deducting several breaks that may overlap each other?"
+    },
+    "ru": {
+      "title": "Вычесть только ту часть перерыва, которая попала в смену",
+      "task": "Верните оплачиваемые минуты смены с shift_start до shift_end. Вычтите только пересечение смены с перерывом от break_start до break_end. Границы заданы в минутах от 0 до 1440 в пределах суток. Начало включается, конец нет. Если конец не позже начала, для смены верните ноль, а такой перерыв пропустите.",
+      "hint": "Возьмите более позднее начало и более ранний конец.",
+      "why": "Вычитается только положительная длительность пересечения. Если перерыв лишь касается смены, лежит за её пределами или задан в обратном порядке, длительность смены не меняется.",
+      "probe": "Что потребуется сделать перед вычитанием нескольких пересекающихся перерывов?"
+    },
+    "inputs": {
+      "shift_start": "i",
+      "shift_end": "i",
+      "break_start": "i",
+      "break_end": "i"
+    },
+    "output": "i",
+    "solution": "IF shift_end <= shift_start.\n  RETURN.\nENDIF.\nresult = shift_end - shift_start.\nDATA(overlap_start) = nmax( val1 = shift_start val2 = break_start ).\nDATA(overlap_end) = nmin( val1 = shift_end val2 = break_end ).\nIF overlap_end > overlap_start.\n  result -= overlap_end - overlap_start.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 450,
+          "break_end": 510
+        },
+        "out": 510
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 720,
+          "break_end": 765
+        },
+        "out": 495
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 990,
+          "break_end": 1080
+        },
+        "out": 510
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 0,
+          "break_end": 1440
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 480,
+          "break_end": 1020
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 440,
+          "break_end": 480
+        },
+        "out": 540
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 1020,
+          "break_end": 1110
+        },
+        "out": 540
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 1200,
+          "break_end": 1210
+        },
+        "out": 540
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 700,
+          "break_end": 600
+        },
+        "out": 540
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 1020,
+          "break_start": 700,
+          "break_end": 700
+        },
+        "out": 540
+      },
+      {
+        "in": {
+          "shift_start": 480,
+          "shift_end": 480,
+          "break_start": 700,
+          "break_end": 720
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "shift_start": 900,
+          "shift_end": 300,
+          "break_start": 330,
+          "break_end": 350
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "shift_start": 0,
+          "shift_end": 1440,
+          "break_start": 0,
+          "break_end": 1
+        },
+        "out": 1439
+      }
+    ]
+  },
+  {
+    "id": "BIZ-14",
+    "group": "rules",
+    "level": "advanced",
+    "minutes": 10,
+    "related": [
+      "ABAP-12",
+      "RFC-10",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Count elapsed days to a business deadline",
+      "task": "The input workdays gives the number of business days left until an order is due. Return the number of calendar days until it is due. Today is start_weekday, with 1 for Monday and 7 for Sunday. Count from tomorrow and skip only Saturdays and Sundays. Zero workdays means zero elapsed days. Return -1 for an invalid weekday or workdays outside 0–1000.",
+      "hint": "Skip whole weeks first, but leave at least one working day to locate the exact deadline.",
+      "why": "Every seven consecutive days include five working days. Counting the final one to five individually avoids overshooting Friday when the start falls on a weekend.",
+      "probe": "How would you incorporate a plant-specific factory calendar with holidays and working Saturdays?"
+    },
+    "ru": {
+      "title": "Определить срок в календарных днях",
+      "task": "До крайнего срока осталось workdays рабочих дней. Верните срок в календарных днях. Сегодня start_weekday, от 1 для понедельника до 7 для воскресенья. Начинайте отсчёт с завтрашнего дня. Пропускайте только субботы и воскресенья. При нуле рабочих дней верните 0. Для неверного дня недели или workdays вне диапазона 0–1000 верните -1.",
+      "hint": "Сначала пропустите целые недели, оставив хотя бы один рабочий день для точного определения срока.",
+      "why": "В любых семи днях подряд пять рабочих. Оставшиеся от одного до пяти рабочих дней считаем по отдельности, чтобы не пропустить пятницу, если отсчёт начался в выходной.",
+      "probe": "Как учесть производственный календарь завода с праздниками и рабочими субботами?"
+    },
+    "inputs": {
+      "start_weekday": "i",
+      "workdays": "i"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_week TYPE i VALUE 7.\nCONSTANTS co_workdays TYPE i VALUE 5.\nCONSTANTS co_max_days TYPE i VALUE 1000.\n\nIF start_weekday < 1 OR start_weekday > co_week OR workdays < 0 OR workdays > co_max_days.\n  result = -1.\n  RETURN.\nENDIF.\nIF workdays = 0.\n  RETURN.\nENDIF.\nDATA(weeks) = ( workdays - 1 ) DIV co_workdays.\nresult = weeks * co_week.\nDATA(remaining) = workdays - weeks * co_workdays.\nDATA(weekday) = start_weekday.\nWHILE remaining > 0.\n  weekday = weekday MOD co_week + 1.\n  result += 1.\n  IF weekday <= co_workdays.\n    remaining -= 1.\n  ENDIF.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "start_weekday": 5,
+          "workdays": 1
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "start_weekday": 4,
+          "workdays": 2
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "start_weekday": 1,
+          "workdays": 4
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "start_weekday": 1,
+          "workdays": 5
+        },
+        "out": 7
+      },
+      {
+        "in": {
+          "start_weekday": 6,
+          "workdays": 1
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "start_weekday": 7,
+          "workdays": 1
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "start_weekday": 6,
+          "workdays": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "start_weekday": 7,
+          "workdays": 5
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "start_weekday": 5,
+          "workdays": 10
+        },
+        "out": 14
+      },
+      {
+        "in": {
+          "start_weekday": 1,
+          "workdays": 1000
+        },
+        "out": 1400
+      },
+      {
+        "in": {
+          "start_weekday": 7,
+          "workdays": 1000
+        },
+        "out": 1398
+      },
+      {
+        "in": {
+          "start_weekday": 0,
+          "workdays": 5
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "start_weekday": 8,
+          "workdays": 0
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "start_weekday": 3,
+          "workdays": -1
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "start_weekday": 2,
+          "workdays": 1001
+        },
+        "out": -1
+      }
+    ]
+  },
+  {
+    "id": "BIZ-15",
+    "group": "rules",
+    "level": "advanced",
+    "minutes": 10,
+    "related": [
+      "HTTP-04",
+      "PAT-04",
+      "OPS-11"
+    ],
+    "en": {
+      "title": "Schedule a retry with a server minimum",
+      "task": "Return the delay in seconds before retry_no (1–6). Start at base_seconds and double for each later retry up to cap_seconds. Then apply the server minimum retry_after (zero means none). Return zero to cancel if the retry number is invalid, base or cap is nonpositive, or retry_after falls outside 0 through cap_seconds. All delays are at most 86400 seconds.",
+      "hint": "Calculate the local delay first. The server minimum applies only to the current retry.",
+      "why": "Doubling stops at the local cap. A longer server minimum can then extend the delay only within this cap, otherwise no permitted retry time exists.",
+      "probe": "What could happen if hundreds of jobs retried at exactly these same intervals?"
+    },
+    "ru": {
+      "title": "Назначить повтор с учётом ответа сервера",
+      "task": "Верните паузу в секундах перед повтором retry_no (1–6). Начните с base_seconds и удваивайте паузу с каждым повтором до предела cap_seconds. Затем учтите минимум сервера retry_after (0 — нет минимума). Верните 0 при неверном номере, неположительной базе или пределе, а также если retry_after меньше нуля или выше предела. Паузы не превышают 86400 секунд.",
+      "hint": "Сначала рассчитайте паузу по своим правилам. Минимум сервера касается только текущего повтора.",
+      "why": "После достижения предела удвоения прекращаются. Сервер может увеличить паузу только в пределах допустимого диапазона, иначе назначить повтор нельзя.",
+      "probe": "Что может произойти, если сотни заданий будут повторять запрос через одинаковые интервалы?"
+    },
+    "inputs": {
+      "retry_no": "i",
+      "base_seconds": "i",
+      "cap_seconds": "i",
+      "retry_after": "i"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_max_retries TYPE i VALUE 6.\n\nIF retry_no < 1 OR retry_no > co_max_retries OR base_seconds <= 0 OR cap_seconds <= 0.\n  RETURN.\nENDIF.\nIF retry_after < 0 OR retry_after > cap_seconds.\n  RETURN.\nENDIF.\nresult = nmin( val1 = base_seconds val2 = cap_seconds ).\nDATA(step) = 1.\nWHILE step < retry_no AND result < cap_seconds.\n  result = nmin( val1 = result * 2 val2 = cap_seconds ).\n  step += 1.\nENDWHILE.\nresult = nmax( val1 = result val2 = retry_after ).",
+    "cases": [
+      {
+        "in": {
+          "retry_no": 3,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 28
+        },
+        "out": 28
+      },
+      {
+        "in": {
+          "retry_no": 3,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 10
+        },
+        "out": 20
+      },
+      {
+        "in": {
+          "retry_no": 3,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 35
+        },
+        "out": 35
+      },
+      {
+        "in": {
+          "retry_no": 3,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 36
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 3,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": -1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 7,
+          "base_seconds": 2,
+          "cap_seconds": 90,
+          "retry_after": 15
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 1,
+          "base_seconds": 1,
+          "cap_seconds": 1,
+          "retry_after": 1
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "retry_no": 1,
+          "base_seconds": 0,
+          "cap_seconds": 9,
+          "retry_after": 3
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 4,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 0
+        },
+        "out": 35
+      },
+      {
+        "in": {
+          "retry_no": 3,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 0
+        },
+        "out": 20
+      },
+      {
+        "in": {
+          "retry_no": 1,
+          "base_seconds": 5,
+          "cap_seconds": 35,
+          "retry_after": 0
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "retry_no": 1,
+          "base_seconds": 40,
+          "cap_seconds": 35,
+          "retry_after": 0
+        },
+        "out": 35
+      },
+      {
+        "in": {
+          "retry_no": 6,
+          "base_seconds": 2,
+          "cap_seconds": 86400,
+          "retry_after": 0
+        },
+        "out": 64
+      },
+      {
+        "in": {
+          "retry_no": 6,
+          "base_seconds": 2,
+          "cap_seconds": 64,
+          "retry_after": 0
+        },
+        "out": 64
+      },
+      {
+        "in": {
+          "retry_no": 6,
+          "base_seconds": 2,
+          "cap_seconds": 9,
+          "retry_after": 0
+        },
+        "out": 9
+      },
+      {
+        "in": {
+          "retry_no": 6,
+          "base_seconds": 86400,
+          "cap_seconds": 86400,
+          "retry_after": 0
+        },
+        "out": 86400
+      },
+      {
+        "in": {
+          "retry_no": 0,
+          "base_seconds": 2,
+          "cap_seconds": 90,
+          "retry_after": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": -1,
+          "base_seconds": 2,
+          "cap_seconds": 90,
+          "retry_after": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 7,
+          "base_seconds": 2,
+          "cap_seconds": 90,
+          "retry_after": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 2,
+          "base_seconds": 0,
+          "cap_seconds": 90,
+          "retry_after": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 2,
+          "base_seconds": -3,
+          "cap_seconds": 90,
+          "retry_after": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 2,
+          "base_seconds": 3,
+          "cap_seconds": 0,
+          "retry_after": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "retry_no": 2,
+          "base_seconds": 3,
+          "cap_seconds": -12,
+          "retry_after": 0
+        },
+        "out": 0
+      }
+    ]
+  },
+  {
+    "id": "BIZ-16",
+    "group": "rules",
+    "level": "advanced",
+    "minutes": 10,
+    "related": [
+      "BASE-07",
+      "SRAP-11",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "Round the discount before tax",
+      "task": "Return the final price in cents. Calculate discount_pct percent of amount_cents, round the discount to whole cents and subtract it. Calculate tax_pct percent of this reduced price, round the tax and add it. Round half a cent up at both steps. The amount is 0–100000 cents and both rates are integers from 0 to 100.",
+      "hint": "After multiplying by a whole percentage, add half the divisor before integer division.",
+      "why": "The intermediate discount affects the tax base. Rounding the reduced price instead would turn a one-cent item with a 50% discount into a one-cent charge. Here it costs zero.",
+      "probe": "Why might the sum of individually rounded line totals differ from rounding once per invoice?"
+    },
+    "ru": {
+      "title": "Округлить скидку до расчёта налога",
+      "task": "Верните итоговую цену в центах. От суммы amount_cents рассчитайте скидку discount_pct в процентах. Округлите скидку до целых центов и вычтите её. С остатка рассчитайте налог tax_pct в процентах, округлите и прибавьте его. В обоих случаях половину цента округляйте вверх. Сумма от 0 до 100000 центов, ставки целые от 0 до 100.",
+      "hint": "После умножения на ставку прибавьте половину делителя перед целочисленным делением.",
+      "why": "Округлённая скидка меняет налоговую базу. При цене в один цент и скидке 50% округление суммы скидки даёт нулевой остаток. Если округлить сам остаток, получится один цент.",
+      "probe": "Почему сумма округлённых позиций может отличаться от результата округления по всему счёту?"
+    },
+    "inputs": {
+      "amount_cents": "i",
+      "discount_pct": "i",
+      "tax_pct": "i"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_full_pct TYPE i VALUE 100.\nCONSTANTS co_half_pct_base TYPE i VALUE 50.\n\nDATA(discount) = ( amount_cents * discount_pct + co_half_pct_base ) DIV co_full_pct.\nDATA(net) = amount_cents - discount.\nDATA(tax) = ( net * tax_pct + co_half_pct_base ) DIV co_full_pct.\nresult = net + tax.",
+    "cases": [
+      {
+        "in": {
+          "amount_cents": 999,
+          "discount_pct": 15,
+          "tax_pct": 20
+        },
+        "out": 1019
+      },
+      {
+        "in": {
+          "amount_cents": 1,
+          "discount_pct": 50,
+          "tax_pct": 100
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "amount_cents": 1,
+          "discount_pct": 0,
+          "tax_pct": 50
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "amount_cents": 1,
+          "discount_pct": 0,
+          "tax_pct": 49
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "amount_cents": 1,
+          "discount_pct": 49,
+          "tax_pct": 50
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "amount_cents": 3,
+          "discount_pct": 50,
+          "tax_pct": 50
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "amount_cents": 250,
+          "discount_pct": 25,
+          "tax_pct": 20
+        },
+        "out": 224
+      },
+      {
+        "in": {
+          "amount_cents": 99,
+          "discount_pct": 10,
+          "tax_pct": 5
+        },
+        "out": 93
+      },
+      {
+        "in": {
+          "amount_cents": 1200,
+          "discount_pct": 0,
+          "tax_pct": 0
+        },
+        "out": 1200
+      },
+      {
+        "in": {
+          "amount_cents": 0,
+          "discount_pct": 30,
+          "tax_pct": 30
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "amount_cents": 100000,
+          "discount_pct": 100,
+          "tax_pct": 100
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "amount_cents": 100000,
+          "discount_pct": 0,
+          "tax_pct": 100
+        },
+        "out": 200000
+      },
+      {
+        "in": {
+          "amount_cents": 110,
+          "discount_pct": 5,
+          "tax_pct": 5
+        },
+        "out": 109
+      }
+    ]
+  },
+  {
+    "id": "BIZ-17",
+    "group": "rules",
+    "level": "advanced",
+    "minutes": 13,
+    "related": [
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Pack an order without splitting cartons",
+      "task": "Fill exactly order_qty units using full cartons only. Up to large_stock cartons hold 10 units each and up to small_stock hold 6 units each. Return the smallest possible carton count, zero for an empty order and -1 if no exact combination exists. All inputs are whole numbers from 0 to 1000.",
+      "hint": "Try the largest feasible count of ten-unit cartons first. If the remainder cannot be packed, try one fewer.",
+      "why": "For a fixed quantity, using more large cartons reduces the total number of cartons. Trying counts in descending order makes the first feasible combination optimal.",
+      "probe": "How would adding a third carton size change the search for the smallest count?"
+    },
+    "ru": {
+      "title": "Упаковать заказ целыми коробками",
+      "task": "Упакуйте ровно order_qty единиц только в полные коробки. Есть large_stock больших коробок по 10 единиц и small_stock маленьких по 6. Верните минимальное число коробок, для пустого заказа — 0. Если точная упаковка невозможна, верните -1. Все входные значения целые от 0 до 1000.",
+      "hint": "Начните с максимального числа больших коробок, которое помещается в заказ. Если остаток не удаётся упаковать, уберите одну большую коробку.",
+      "why": "При фиксированном количестве товара чем больше крупных коробок, тем меньше коробок всего. При переборе по убыванию первое допустимое решение уже оптимально.",
+      "probe": "Как изменится поиск минимального числа коробок, если появится третий размер?"
+    },
+    "inputs": {
+      "order_qty": "i",
+      "large_stock": "i",
+      "small_stock": "i"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_large TYPE i VALUE 10.\nCONSTANTS co_small TYPE i VALUE 6.\n\nresult = -1.\nDATA(large_count) = nmin( val1 = large_stock val2 = order_qty DIV co_large ).\nWHILE large_count >= 0.\n  DATA(rest) = order_qty - large_count * co_large.\n  DATA(small_count) = rest DIV co_small.\n  IF rest MOD co_small = 0 AND small_count <= small_stock.\n    result = large_count + small_count.\n    RETURN.\n  ENDIF.\n  large_count -= 1.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "order_qty": 48,
+          "large_stock": 4,
+          "small_stock": 3
+        },
+        "out": 6
+      },
+      {
+        "in": {
+          "order_qty": 18,
+          "large_stock": 1,
+          "small_stock": 3
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "order_qty": 18,
+          "large_stock": 1,
+          "small_stock": 2
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "order_qty": 30,
+          "large_stock": 3,
+          "small_stock": 5
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "order_qty": 30,
+          "large_stock": 2,
+          "small_stock": 5
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "order_qty": 30,
+          "large_stock": 2,
+          "small_stock": 4
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "order_qty": 16,
+          "large_stock": 1,
+          "small_stock": 1
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "order_qty": 20,
+          "large_stock": 5,
+          "small_stock": 6
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "order_qty": 0,
+          "large_stock": 0,
+          "small_stock": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "order_qty": 6,
+          "large_stock": 0,
+          "small_stock": 1
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "order_qty": 10,
+          "large_stock": 1,
+          "small_stock": 0
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "order_qty": 11,
+          "large_stock": 1,
+          "small_stock": 3
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "order_qty": 38,
+          "large_stock": 5,
+          "small_stock": 4
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "order_qty": 1000,
+          "large_stock": 100,
+          "small_stock": 0
+        },
+        "out": 100
+      },
+      {
+        "in": {
+          "order_qty": 1000,
+          "large_stock": 99,
+          "small_stock": 5
+        },
+        "out": 102
+      },
+      {
+        "in": {
+          "order_qty": 1000,
+          "large_stock": 99,
+          "small_stock": 4
+        },
+        "out": -1
+      }
+    ]
+  },
+  {
+    "id": "BIZ-18",
+    "group": "rules",
+    "level": "advanced",
+    "minutes": 15,
+    "related": [
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Maximize quantity under a packing budget",
+      "task": "Buy up to stock_qty units at unit_cents each. A carton holds six units. Every carton used, even partially, adds carton_cents. Find the largest quantity whose total cost is at most budget_cents, or zero if none fits. Budget and stock are 0–100000, unit price 1–1000 and carton fee 0–1000 cents.",
+      "hint": "Cost increases with quantity, including the jumps at carton boundaries. Search for the last affordable quantity.",
+      "why": "Binary search halves the candidate range at each step. Rounding the midpoint up ensures progress when only two quantities remain and the higher one is affordable.",
+      "probe": "Which kind of volume discount could break the assumption that cost increases with quantity?"
+    },
+    "ru": {
+      "title": "Купить максимум с учётом стоимости упаковки",
+      "task": "Можно купить до stock_qty единиц товара по unit_cents центов. В коробку входит шесть единиц. Каждая начатая коробка стоит ещё carton_cents центов. Верните максимум единиц в пределах бюджета budget_cents или ноль, если денег не хватит даже на одну. Бюджет и запас от 0 до 100000, цена единицы от 1 до 1000, коробки от 0 до 1000 центов.",
+      "hint": "Стоимость растёт с количеством и скачком увеличивается на границе коробки. Ищите последнее количество, которое ещё укладывается в бюджет.",
+      "why": "Двоичный поиск на каждом шаге сокращает диапазон примерно вдвое. Округление середины вверх не даёт зациклиться, когда осталось два варианта и денег хватает на больший.",
+      "probe": "При какой скидке за объём общая стоимость может уменьшиться при добавлении товара?"
+    },
+    "inputs": {
+      "budget_cents": "i",
+      "unit_cents": "i",
+      "carton_cents": "i",
+      "stock_qty": "i"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_capacity TYPE i VALUE 6.\n\nDATA(upper) = stock_qty.\nWHILE result < upper.\n  DATA(candidate) = result + ( upper - result + 1 ) DIV 2.\n  DATA(cartons) = ( candidate - 1 ) DIV co_capacity + 1.\n  DATA(cost) = candidate * unit_cents + cartons * carton_cents.\n  IF cost <= budget_cents.\n    result = candidate.\n  ELSE.\n    upper = candidate - 1.\n  ENDIF.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "budget_cents": 810,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 30
+        },
+        "out": 6
+      },
+      {
+        "in": {
+          "budget_cents": 820,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 30
+        },
+        "out": 7
+      },
+      {
+        "in": {
+          "budget_cents": 660,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 30
+        },
+        "out": 6
+      },
+      {
+        "in": {
+          "budget_cents": 659,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 30
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "budget_cents": 159,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 30
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "budget_cents": 160,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 30
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "budget_cents": 160,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 1
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "budget_cents": 159,
+          "unit_cents": 100,
+          "carton_cents": 60,
+          "stock_qty": 1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "budget_cents": 0,
+          "unit_cents": 1,
+          "carton_cents": 0,
+          "stock_qty": 50
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "budget_cents": 300,
+          "unit_cents": 10,
+          "carton_cents": 30,
+          "stock_qty": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "budget_cents": 300,
+          "unit_cents": 10,
+          "carton_cents": 30,
+          "stock_qty": 3
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "budget_cents": 300,
+          "unit_cents": 10,
+          "carton_cents": 30,
+          "stock_qty": 40
+        },
+        "out": 18
+      },
+      {
+        "in": {
+          "budget_cents": 101,
+          "unit_cents": 10,
+          "carton_cents": 0,
+          "stock_qty": 70
+        },
+        "out": 10
+      },
+      {
+        "in": {
+          "budget_cents": 100000,
+          "unit_cents": 1,
+          "carton_cents": 0,
+          "stock_qty": 100000
+        },
+        "out": 100000
+      },
+      {
+        "in": {
+          "budget_cents": 100000,
+          "unit_cents": 1000,
+          "carton_cents": 1000,
+          "stock_qty": 100000
+        },
+        "out": 85
+      },
+      {
+        "in": {
+          "budget_cents": 100000,
+          "unit_cents": 1,
+          "carton_cents": 1000,
+          "stock_qty": 100000
+        },
+        "out": 594
+      }
+    ]
+  }
+]

@@ -49,8 +49,9 @@ def static_headers(files):
     """Read with universal newlines to match browser HTML parsing on every OS."""
     template = files['_headers'].read_text(encoding='utf-8')
     assets = InlineAssets()
-    for name in ('index.html', '404.html'):
-        assets.feed(files[name].read_text(encoding='utf-8'))
+    for name in ('index.html', '404.html', 'coding.html', 'interview.html'):
+        if name in files:
+            assets.feed(files[name].read_text(encoding='utf-8'))
     assets.close()
     for tag, hashes in assets.hashes.items():
         marker = f'__{tag.upper()}_HASHES__'
@@ -68,6 +69,12 @@ def publication_files(root):
     files = {'index.html': root / 'START_HERE.html',
              'START_HERE.html': root / 'START_HERE.html'}
     files.update({name: root / name for name in ('README.md', '404.html', '_headers')})
+    for name in ('coding.html', 'interview.html'):
+        if (root / name).is_file():
+            files[name] = root / name
+    # Keep worker publication explicit. No arbitrary scripts or source trees.
+    if 'coding.html' in files:
+        files['assets/abap-simulator.js'] = root / 'scripts/abap-simulator.js'
     if (root / '_routes.json').is_file():
         files['_routes.json'] = root / '_routes.json'
     for directory, extensions in PUBLIC_DIRECTORIES.items():
@@ -102,11 +109,14 @@ def local_target(root, base, target):
 
 
 def validate_links(root, files):
-    html = (root / 'START_HERE.html').read_text(encoding='utf-8')
-    for target in re.findall(r'(?:href|src)="([^"{}]+)"', html):
-        name = local_target(root, Path(), target)
-        if name and name not in files:
-            raise ValueError('HTML references an unpublished asset: ' + name)
+    for page in ('START_HERE.html', 'coding.html', 'interview.html'):
+        if page not in files:
+            continue
+        html = files[page].read_text(encoding='utf-8')
+        for target in re.findall(r'(?:href|src)="([^"{}]+)"', html):
+            name = local_target(root, Path(), target)
+            if name and name not in files:
+                raise ValueError(f'HTML references an unpublished asset: {page} -> {name}')
     for name, source in files.items():
         if source.suffix == '.md':
             for target in re.findall(r'\]\(([^)]+)\)', source.read_text(encoding='utf-8')):

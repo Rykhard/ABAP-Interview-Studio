@@ -72,12 +72,12 @@
         {
           "title": "SAP: CALL FUNCTION IN BACKGROUND TASK",
           "url": "https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/8f/53b67ad30be445b0ccc968d69bc6ff/content.htm",
-          "note": "Объясняет регистрацию classic tRFC и действия COMMIT WORK и ROLLBACK WORK. Регистрация вызова не доказывает его удалённое выполнение."
+          "note": "Сопоставьте регистрацию tRFC в классическом ABAP с COMMIT WORK и ROLLBACK WORK. Регистрация вызова ещё не подтверждает его выполнение в другой системе."
         },
         {
           "title": "SAP: CALL FUNCTION IN BACKGROUND UNIT",
           "url": "https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcall_function_background_unit.htm",
-          "note": "Объясняет classic bgRFC units и роль bgRFC как технологии-преемника. Проверьте доступность в целевой системе; эти правила не разрешают COMMIT внутри RAP handlers."
+          "note": "Проверьте правила единиц обработки bgRFC и доступность технологии в своей системе. Эти правила не разрешают COMMIT в обработчике RAP."
         }
       ]
     },
@@ -207,7 +207,7 @@
         {
           "title": "SAP: lock ownership",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM/d0739d980ecf42ae9f3b4c19e21a4b6e/47d8bbf7d68c3c86e10000000a42189c.html",
-          "note": "SAP описывает владение lock; пример захвата задания — проектное решение, а не встроенная гарантия exactly-once."
+          "note": "Сверьте правила владения блокировкой. Захват задания в примере сам по себе не гарантирует однократное выполнение."
         }
       ]
     },

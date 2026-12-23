@@ -454,7 +454,7 @@ Follow the message to the business outcome. The AIF band represents supported co
 
 ![EML update intent: absent versus clear](senior-control-presence.png)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 
@@ -888,7 +888,7 @@ Mapping, orchestration and added behavior are different responsibilities. The lo
 
 ![First-match routing and idempotent command execution](patterns-chain-command.png)
 
-The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The selected operation then needs its own durable identity to handle duplicate delivery safely.
+The 700 EUR request exceeds the team lead’s 500 EUR limit and goes to the manager. The selected operation then needs its own durable identity to handle duplicate delivery safely.
 
 **Explain it:** What changes if all rules must run, and what must a repeated SUBMIT-42 return?
 

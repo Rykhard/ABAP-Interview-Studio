@@ -3,7 +3,10 @@ import re
 import subprocess
 from pathlib import Path
 
-PRIVATE_FILENAMES = {'.env', '.npmrc', '.dev.vars', 'id_rsa', 'id_ed25519', 'default-env.json'}
+PRIVATE_FILENAMES = {
+    '.env', '.npmrc', '.dev.vars', 'id_rsa', 'id_ed25519', 'default-env.json',
+    'wrangler.local.jsonc', 'abap-study-progress.json',
+}
 PRIVATE_EXTENSIONS = {'.p12', '.pfx', '.key', '.pem', '.jks'}
 PATTERNS = [
     rb'-----BEGIN (?:OPENSSH |RSA |EC |DSA |ENCRYPTED )?PRIVATE KEY-----',
@@ -22,7 +25,8 @@ def reject_credentials(files):
     scanned = set()
     for name, path in files.items():
         leaf = path.name.lower()
-        if (leaf in PRIVATE_FILENAMES or path.suffix.lower() in PRIVATE_EXTENSIONS or
+        if (leaf in PRIVATE_FILENAMES or leaf.endswith('.secrets.json') or
+                path.suffix.lower() in PRIVATE_EXTENSIONS or
                 leaf.startswith(('.env.', '.dev.vars.'))):
             raise ValueError(f'Private configuration in public files: {name}')
         if path in scanned or path.suffix.lower() in {'.png', '.ico', '.pdf'}:

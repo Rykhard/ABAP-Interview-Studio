@@ -516,7 +516,7 @@
           7
         ],
         "label": "Keep every left-side row",
-        "explanation": "An order without an English text still appears. A WHERE t~language = co_english would remove it."
+        "explanation": "An order without an English text still appears. A WHERE t~language = @co_english would remove it."
       }
     ],
     "outcome": "Orders stay visible even without translated text. The stated unique text key also prevents several English rows from multiplying each order.",

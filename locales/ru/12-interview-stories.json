@@ -87,7 +87,7 @@
         {
           "title": "SAP Activate: release planning and Planning Poker",
           "url": "https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/analyzing-release-planning_d23953f4-0805-4eb6-8711-f723d8d84954",
-          "note": "Критерии приёмки, оценка backlog и обсуждение в команде. Декомпозиция RAP-задачи — самостоятельный учебный пример."
+          "note": "Критерии приёмки и командная оценка задач. Пример декомпозиции задачи RAP составлен для интервью."
         },
         {
           "title": "PMI: Practice Standard for Scheduling, three-point estimates",
@@ -97,7 +97,7 @@
         {
           "title": "Scrum.org: story-point estimation pitfalls",
           "url": "https://www.scrum.org/resources/blog/story-points-estimate-or-not-estimate",
-          "note": "Объясняет ошибки фиксированного перевода story points в часы и сравнения продуктивности отдельных разработчиков."
+          "note": "Почему нельзя переводить баллы сложности (story points) в часы по фиксированному курсу и сравнивать по ним разработчиков."
         }
       ]
     }

@@ -108,7 +108,6 @@ with (ROOT/'flashcards'/'ABAP_Interview_Anki.tsv').open(encoding='utf-8',newline
 
 from build_web import write_studio
 quiz_items=[item for path in sorted((ROOT/'quiz').glob('*.json')) for item in json.loads(path.read_text(encoding='utf-8-sig'))]
-write_studio(ROOT,modules,visual_metadata,quiz_items)
 
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='CoverTitle',fontName='Helvetica-Bold',fontSize=31,leading=36,textColor=INK,spaceAfter=20))
@@ -211,6 +210,10 @@ for v in visual_items:
         doc=fitz.open(stream=renderPDF.drawToString(d),filetype='pdf')
         doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(ROOT/'visuals'/(v['id']+'.png'))
         doc.close()
+
+# The offline app embeds the current drawings and validates their translated labels.
+write_studio(ROOT,modules,visual_metadata,quiz_items)
+
 def scaled(d):
     # A fresh drawing avoids shared scale transforms between PDF builds.
     import copy

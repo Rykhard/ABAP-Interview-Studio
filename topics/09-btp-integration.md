@@ -136,7 +136,9 @@ For a rollout, check instance health and compatibility with shared data before s
 
 **Read and verify this answer:**
 
-- [Cloud Foundry: how applications are staged](https://docs.cloudfoundry.org/devguide/deploy-apps/how-applications-are-staged.html) - Explains Cloud Foundry buildpacks, staging and droplets. Managed ABAP environment uses a different deployment model. The page could not be retrieved during the earlier review; use official documentation navigation if this link has moved.
+- [Cloud Foundry: Working with buildpacks](https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html) - Check how the buildpack detects the runtime and prepares the application.
+- [Cloud Foundry: Starting, restarting and restaging apps](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) - Compare a restart using the existing droplet with restaging the application.
+- [Cloud Foundry: Configuring routes and domains](https://docs.cloudfoundry.org/devguide/deploy-apps/routes-domains.html) - Check how routes map to applications and how to switch traffic.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -195,6 +197,7 @@ For work that can wait, record the intent with the local change and dispatch it 
 **Read and verify this answer:**
 
 - [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Identify transaction boundaries and implicit commit restrictions before integrating a remote call.
 
 <details>
 <summary>Visual: OData batch envelope and atomic groups</summary>
@@ -230,7 +233,7 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Reasoning and example:** Two deliveries of OrderSubmitted should start one approval workflow. Use a unique key for the submission. Record that key and the local outcome atomically, or use an idempotent downstream operation.
 
-Acknowledge after durable processing. Set retry limits, isolate persistent failures and monitor queue age. Confirm the ordering, retention and delivery guarantees of the actual broker.
+Acknowledge after durable processing. Set retry limits, isolate persistent failures and track the age of the oldest queued message. Confirm the ordering, retention and delivery guarantees of the actual broker.
 
 **Avoid this mistake:** A delivery guarantee from the broker covers one part of the process. Verify the final business effect after a crash and redelivery.
 
@@ -329,7 +332,10 @@ Read the nesting as an organizational example, then distinguish the application,
 - [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html)
 - [Cloud Foundry environment variables](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html)
 - [SAP BTP documentation](https://help.sap.com/docs/btp)
-- [Cloud Foundry: how applications are staged](https://docs.cloudfoundry.org/devguide/deploy-apps/how-applications-are-staged.html)
 - [SAP BTP entitlements and quotas](https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts)
 - [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html)
 - [SAP Event Mesh delivery](https://help.sap.com/docs/integration-suite/isuite-event-mesh/publish-and-consume-events)
+- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap)
+- [Cloud Foundry: Working with buildpacks](https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html)
+- [Cloud Foundry: Starting, restarting and restaging apps](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html)
+- [Cloud Foundry: Configuring routes and domains](https://docs.cloudfoundry.org/devguide/deploy-apps/routes-domains.html)

@@ -59,48 +59,49 @@
     "intro": "Прочитайте заказ и закройте клиент даже при исключении.",
     "context": "В destination передано подключение из первого примера. Учебный API возвращает заказ 4711 в JSON со статусом 200. Замените путь на адрес ресурса своего сервиса.",
     "language": "ABAP",
-    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
+    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nCONSTANTS co_content_type TYPE string VALUE 'Content-Type'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    DATA(content_type) = response->get_header_field( co_content_type ).\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
     "highlights": [
       {
         "lines": [
-          13,
           14,
           15,
           16,
-          17
+          17,
+          18
         ],
         "label": "Подготовка",
         "explanation": "Создайте HTTP-клиент для настроенного подключения. Задайте путь заказа и запросите JSON."
       },
       {
         "lines": [
-          18,
           19,
           20,
           21,
           22,
           23,
-          24
+          24,
+          25,
+          26
         ],
         "label": "Ответ и исключения",
-        "explanation": "Сохраните статус и тело ответа. Коды 404 и 500 означают, что ответ пришёл. Сбой соединения обрабатывайте отдельно. Если получен ETag, сохраните его без изменений."
+        "explanation": "Сохраните статус, Content-Type, тело и исходный ETag. Ответы 404 и 500 отличаются от исключений клиента или сообщения. Исключения сохраняйте отдельно в failure."
       },
       {
         "lines": [
-          27,
-          28,
           29,
           30,
           31,
           32,
           33,
-          34
+          34,
+          35,
+          36
         ],
         "label": "Закрытие",
         "explanation": "Закройте созданный клиент и при успехе, и при ошибке. Запишите сбой закрытия отдельно, чтобы не потерять исходную причину."
       }
     ],
-    "outcome": "read_succeeded устанавливается только при HTTP 200 и отсутствии исключения. Прежде чем использовать заказ, вызывающий код ещё проверяет Content-Type и содержимое ответа.",
+    "outcome": "read_succeeded означает статус 200 без исключения основного вызова. Передайте content_type и response_text вызывающему коду для проверки формата и содержимого.",
     "caveat": "Передайте результат и ошибки вызывающему коду. Уберите секреты из журналов. Тайм-аут execute действует вместе с ограничениями прокси и сервера. Пример не выполнялся в SAP.",
     "references": [
       {
@@ -120,7 +121,7 @@
       "HTTP-14"
     ],
     "intro": "Измените примечание к заказу, сохранив защиту от перезаписи чужой версии.",
-    "context": "Используйте подключение из первого примера и точный ETag из GET. Этот учебный сервис поддерживает JSON Merge Patch, получение токена CSRF через HEAD, сеансовые cookie и ответы 200 или 204 при успехе.",
+    "context": "Используйте подключение из первого примера и сильный ETag без изменений из предыдущего GET заказа 4711. Учебный HTTP-сервис поддерживает JSON Merge Patch, получение токена CSRF через HEAD, сеансовые cookie и ответы 200 или 204 при успехе.",
     "language": "ABAP",
     "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_if_match TYPE string VALUE 'If-Match'.\nCONSTANTS co_content_type TYPE string VALUE 'Content-Type'.\nCONSTANTS co_patch_type TYPE string VALUE 'application/merge-patch+json'.\nCONSTANTS co_patch TYPE string VALUE '{\"note\":\"Deliver on Friday\"}'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    client->accept_cookies( i_allow = abap_true ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    client->set_csrf_token( ).\n    request->set_header_field( i_name = co_if_match i_value = etag ).\n    request->set_header_field(\n      i_name = co_content_type i_value = co_patch_type ).\n    request->set_text( co_patch ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>patch i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    response_text = response->get_text( ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(change_confirmed) = xsdbool(\n  failure IS NOT BOUND AND ( status_code = 200 OR status_code = 204 ) ).",
     "highlights": [

@@ -1,4 +1,5 @@
 """Generate the public repository guide from canonical curriculum counts."""
+import json
 from study_catalog import is_cloud
 from study_topics import topic_catalog
 from guided_lessons import load_lessons
@@ -6,6 +7,8 @@ from guided_lessons import load_lessons
 
 def write_readme(root, modules, questions, visuals, date, quizzes):
     topics = topic_catalog(modules)
+    task_count = sum(len(json.loads(path.read_text(encoding='utf-8-sig'))) for path in (root / 'coding').glob('*.json'))
+    rapid_count = sum(len(json.loads(path.read_text(encoding='utf-8-sig'))) for path in (root / 'interviews').glob('*.json'))
     cloud = sum(len(m['questions']) for m in modules if is_cloud(m))
     lessons = load_lessons(root, {q['id'] for q in questions})
     lesson_questions = {qid for lesson in lessons for qid in lesson['questions']}
@@ -40,6 +43,12 @@ For offline use, download this repository, keep its folders together and open `S
 - Multiple-choice practice has four authored options with explanations. First-correct-concept XP stays separate from spoken readiness. RAP contains {len(rap_ids)} study questions, of which {sum(q['questionId'] in rap_ids for q in quizzes)} have multiple-choice challenges.
 - Search during practice and use Resume practice to return to the same session within the page. Reload preserves saved progress, not an unfinished session queue.
 - Progress and saved questions stay in this browser; devices do not synchronize automatically. Downloadable study materials remain in the repository.
+
+## Optional interview tools
+
+- [Live coding](https://abap-interview-studio.pages.dev/coding) offers {task_count} original ABAP tasks. Write a method body, run the supplied cases locally, compare results and open an explained solution. The bounded interpreter handles an ABAP subset. A passing run covers the supplied inputs only.
+- [Interviewer](https://abap-interview-studio.pages.dev/interview) builds editable question plans for Junior, Middle, Senior and Architect roles. Select the vacancy, refine the topics and add optional live coding. A bank of {rapid_count} yes/no questions supports 10, 15 or 20 prompts with explanations and follow-ups.
+- Both tools work offline. Vacancy keywords, interview notes and code drafts stay in the current page. See the [tool guide](docs/Interview_Tools.md) for limitations and the difference between study and presentation modes.
 
 ## Study formats
 

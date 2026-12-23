@@ -615,7 +615,7 @@
    },
    {
     "title": "Return the saved identity",
-    "explanation": "The transaction saves successfully and the external consumer obtains the final key using the supported commit/key-conversion contract. It can now address order 4702; it must not treat H1 as a persistent key.",
+    "explanation": "The external EML consumer uses CONVERT KEY OF inside COMMIT ENTITIES BEGIN … END. Once the save succeeds, the consumer can use order key 4702. H1 was local to the original request.",
     "active": [
      "result"
     ],
@@ -650,6 +650,10 @@
    {
     "title": "SAP: EML examples and derived identities",
     "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md"
+   },
+   {
+    "title": "SAP: COMMIT ENTITIES BEGIN, END",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html"
    }
   ]
  },
@@ -791,7 +795,7 @@
    },
    {
     "title": "Activate and save successfully",
-    "explanation": "The valid draft is activated and the active save succeeds. The draft is removed by the framework and 90 EUR becomes the committed business value.",
+    "explanation": "Activate transfers the validated draft values to the active buffer. In this example the save succeeds. The draft is removed and the active order now holds 90 EUR.",
     "active": [
      "activate"
     ],
@@ -816,7 +820,7 @@
     "outcome": "Only successful activation and saving replace active state."
    }
   ],
-  "takeaway": "Draft persistence protects unfinished work; successful activation makes the corrected values active.",
+  "takeaway": "A draft preserves unfinished work. Activate transfers the validated change to the active buffer. A successful save persists it.",
   "limitation": "Illustrative managed exclusive draft. Exact prepare execution, validation reuse, draft retention and lock timing depend on the release and BO configuration; applications must not directly edit draft tables.",
   "references": [
    {

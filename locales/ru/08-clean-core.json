@@ -137,7 +137,7 @@
     {
       "id": "CORE-07",
       "level": "Core",
-      "question": "Как связаны уровни A–D с прежней трёхуровневой моделью?",
+      "question": "Совпадают ли уровни Clean Core A–D с прежней трёхуровневой моделью?",
       "answer": "Нет. Прежняя модель трёх уровней разделяла разработку ABAP Cloud, обёртки API и классические расширения. Уровни Clean Core A–D показывают, какие зависимости и технологии используются на практике. Для оценки нужно изучить вызовы внутри каждого слоя.",
       "detail": "Классическое расширение tier 3 может вызывать API уровня B. В обёртке tier 2 может скрываться внутренний объект уровня C или приём уровня D. Для Private Edition и локальной установки проверяйте реальный код.",
       "pitfall": "Перевести номер слоя в букву Clean Core по одной таблице соответствий нельзя.",
@@ -240,12 +240,12 @@
         {
           "title": "SAP Cloudification Repository Viewer",
           "url": "https://sap.github.io/abap-atc-cr-cv-s4hc/?version=objectClassifications_SAP.json",
-          "note": "Выберите каталог классификаций и проверьте точное имя объекта и его state."
+          "note": "Уточните версию каталога классификаций, точное имя объекта и значение поля state."
         },
         {
           "title": "SAP: классификации objectClassifications_SAP.json",
           "url": "https://github.com/SAP/abap-atc-cr-cv-s4hc/blob/main/src/objectClassifications_SAP.json",
-          "note": "В проверенном каталоге RFC_READ_TABLE имеет objectType FUNC и state noAPI. Для целевой проверки повторно проверьте классификацию."
+          "note": "Для RFC_READ_TABLE в проверенном каталоге указаны objectType FUNC и state noAPI. Сверьте их с версией каталога для вашей системы."
         }
       ]
     },

@@ -4,11 +4,11 @@
     "labels": [
       {
         "en": "SAVE is a phase; the implementation varies",
-        "ru": "SAVE — этап; реализация бывает разной"
+        "ru": "Кто записывает данные на этапе SAVE"
       },
       {
         "en": "Do not confuse a fully unmanaged BO with managed interaction + unmanaged save.",
-        "ru": "Не путайте unmanaged BO с managed interaction + unmanaged save."
+        "ru": "Сравните, кто управляет буфером и кто сохраняет объект в базе."
       },
       {
         "en": "Managed save",
@@ -16,7 +16,7 @@
       },
       {
         "en": "RAP writes the BO data.",
-        "ru": "RAP сохраняет данные BO."
+        "ru": "RAP записывает данные объекта."
       },
       {
         "en": "No custom persistence method is needed.",
@@ -28,11 +28,11 @@
       },
       {
         "en": "RAP writes the BO; your code adds work.",
-        "ru": "RAP сохраняет BO; ваш код дополняет запись."
+        "ru": "RAP сохраняет объект, ваш код дополняет запись."
       },
       {
         "en": "with additional save -> save_modified",
-        "ru": "with additional save -> save_modified"
+        "ru": "with additional save → save_modified"
       },
       {
         "en": "Managed + unmanaged save",
@@ -40,36 +40,36 @@
       },
       {
         "en": "RAP owns interaction; your code writes the data.",
-        "ru": "RAP ведёт interaction; ваш код пишет данные."
+        "ru": "RAP управляет буфером, ваш код пишет данные."
       },
       {
         "en": "with unmanaged save -> save_modified",
-        "ru": "with unmanaged save -> save_modified"
+        "ru": "with unmanaged save → save_modified"
       },
       {
         "en": "Fully unmanaged BO",
-        "ru": "Полностью unmanaged BO"
+        "ru": "Объект unmanaged RAP"
       },
       {
         "en": "Your code owns the buffer and persistence.",
-        "ru": "Ваш код ведёт буфер и запись."
+        "ru": "Ваш код управляет буфером и записью."
       },
       {
         "en": "Implement save in the local saver class.",
-        "ru": "Реализуйте save в локальном saver-классе."
+        "ru": "Реализуйте метод save в локальном классе сохранения."
       },
       {
         "en": "Example: add an audit row with additional save; do not replace managed order persistence.",
-        "ru": "Пример: additional save добавляет строку аудита, сохраняя managed-запись заказа."
+        "ru": "Например, при additional save RAP сохраняет заказ, а ваш код добавляет запись аудита."
       },
       {
         "en": "No independent commit. Match the generated saver signature and features to the target release.",
-        "ru": "Отдельный COMMIT запрещён. Сигнатура saver и доступные функции зависят от релиза."
+        "ru": "Отдельный COMMIT запрещён. Используйте сигнатуру и возможности своего релиза."
       }
     ],
     "description": {
       "en": "The four rows compare ownership during the SAVE phase. Managed save lets RAP persist the BO. Additional save keeps that managed persistence and adds application work through save_modified. Managed interaction with unmanaged save also uses save_modified, but the application now performs persistence. A fully unmanaged BO owns both its buffer and persistence and implements save in its local saver class.\n\nFor an audit row accompanying a managed order, additional save supplements the existing persistence rather than replacing it. None of these choices permits an independent COMMIT. Use the generated saver signature and supported features for the target release.",
-      "ru": "Четыре строки сравнивают, кто записывает данные на этапе SAVE. При managed save это делает RAP. Additional save сохраняет этот механизм и добавляет работу через save_modified. В managed BO с unmanaged save также используется save_modified, но запись выполняет приложение. Полностью unmanaged BO сам ведёт буфер и сохраняет данные через save локального saver-класса.\n\nЕсли к изменению managed-заказа нужна строка аудита, additional save дополняет штатную запись, а не заменяет её. Ни один вариант не разрешает самостоятельный COMMIT. Сигнатуру saver и доступные возможности нужно сверять с целевым релизом."
+      "ru": "В managed RAP объект по умолчанию сохраняется автоматически. При additional save ваш метод save_modified дополняет эту запись, например сохраняет данные аудита. В варианте with unmanaged save этот метод выполняет всю запись, а буфером по-прежнему управляет RAP.\n\nВ полностью самостоятельной реализации (unmanaged RAP) приложение ведёт буфер и реализует метод save. Отдельный COMMIT запрещён во всех вариантах. Используйте сигнатуру метода, сгенерированную для вашего релиза."
     }
   },
   {
@@ -77,23 +77,23 @@
     "labels": [
       {
         "en": "Choose an extension approach",
-        "ru": "Как выбрать расширение"
+        "ru": "Как выбрать способ расширения"
       },
       {
         "en": "Start with the business requirement, supported contracts and transaction boundary",
-        "ru": "Начните с задачи, доступных контрактов и границы транзакции"
+        "ru": "Начните с задачи, доступных API и границ транзакции."
       },
       {
         "en": "First",
-        "ru": "Сначала"
+        "ru": "Стандарт"
       },
       {
         "en": "Can standard functionality or configuration meet the need?",
-        "ru": "Хватает стандартных функций или настроек?"
+        "ru": "Хватит ли стандартных функций или настроек?"
       },
       {
         "en": "Use the standard capability and avoid unnecessary custom code.",
-        "ru": "Используйте стандарт, если свой код не нужен."
+        "ru": "Если да, дополнительный код не нужен."
       },
       {
         "en": "Key user",
@@ -101,11 +101,11 @@
       },
       {
         "en": "Does a delivered business context cover the adaptation?",
-        "ru": "Есть подходящий бизнес-контекст для изменения?"
+        "ru": "Поддерживает ли нужное изменение бизнес-контекст?"
       },
       {
         "en": "Use supported custom fields, logic or UI adaptation tools.",
-        "ru": "Используйте поддерживаемые поля, логику или адаптацию UI."
+        "ru": "Ключевой пользователь может добавить поля, логику или изменить интерфейс."
       },
       {
         "en": "On-stack",
@@ -113,11 +113,11 @@
       },
       {
         "en": "Does the logic need local transactional consistency?",
-        "ru": "Нужна согласованность в локальной транзакции?"
+        "ru": "Изменения нужно сохранить в одной локальной транзакции?"
       },
       {
         "en": "Use released local contracts and suitable ABAP Cloud extensibility.",
-        "ru": "Используйте released local contracts и ABAP Cloud extensibility."
+        "ru": "Используйте разрешённые локальные API и точки расширения ABAP Cloud."
       },
       {
         "en": "Side-by-side",
@@ -125,20 +125,20 @@
       },
       {
         "en": "Does the process need an independent or cross-system app?",
-        "ru": "Нужно отдельное приложение или связь разных систем?"
+        "ru": "Нужно отдельное приложение или взаимодействие нескольких систем?"
       },
       {
         "en": "Use supported remote APIs and events; design retries and consistency.",
-        "ru": "Используйте remote API и события; продумайте повторы и согласованность."
+        "ru": "Используйте удалённые API и события. Продумайте повторы и согласованность данных."
       },
       {
         "en": "Placement does not determine the Clean Core level. Check dependencies separately.",
-        "ru": "Место расширения не определяет уровень Clean Core. Отдельно проверьте зависимости."
+        "ru": "Уровень Clean Core зависит от технологий и используемых API. Проверьте их для своей редакции продукта."
       }
     ],
     "description": {
       "en": "Read the choices from the business requirement, not from a preferred platform. First ask whether standard functionality or configuration is enough. If a delivered business context supports the adaptation, key-user tools may cover the required fields, logic or UI changes. On-stack extensibility is relevant when supported local contracts can meet the local transaction requirement.\n\nAn independent or cross-system application may instead use side-by-side integration through supported remote APIs and events. This introduces explicit retry and consistency decisions. The chosen location alone establishes neither a Clean Core level nor availability in a particular product edition; dependencies still need separate review.",
-      "ru": "Выбор начинается с бизнес-задачи, а не с любимой платформы. Сначала проверьте, достаточно ли стандартных функций или настроек. Если готовый бизнес-контекст поддерживает изменение, key-user tools могут добавить нужные поля, логику или адаптацию UI. On-stack подходит, когда доступные локальные контракты позволяют выполнить требование в локальной транзакции.\n\nДля независимого приложения или процесса между системами можно использовать side-by-side с поддерживаемыми remote API и событиями. Тогда повторы и согласованность нужно продумать явно. Само место расширения не определяет уровень Clean Core и не гарантирует доступность в конкретной редакции продукта: зависимости проверяют отдельно."
+      "ru": "Сначала проверьте стандартные функции и настройки. Для простых изменений в поддерживаемом бизнес-контексте подойдут инструменты ключевого пользователя. Если данные нужно сохранить в одной локальной транзакции, рассмотрите расширение внутри системы (on-stack).\n\nДля отдельного приложения (side-by-side) проверьте удалённые API и события. Продумайте повтор запросов и согласованность данных. Доступность варианта зависит от редакции продукта, а уровень Clean Core — от технологий и зависимостей."
     }
   },
   {
@@ -146,15 +146,15 @@
     "labels": [
       {
         "en": "One business change can span several database LUWs",
-        "ru": "Одна бизнес-операция — несколько DB LUW"
+        "ru": "Одна операция SAP и несколько транзакций базы"
       },
       {
         "en": "Classic dialog example: intermediate reads, user interaction, then a coordinated final save.",
-        "ru": "Пример classic dialog: чтение, ввод пользователя, затем согласованная запись."
+        "ru": "В классическом диалоге чтение, проверка и запись документа могут происходить на разных шагах."
       },
       {
         "en": "SAP LUW: edit one business document",
-        "ru": "SAP LUW: изменение одного документа"
+        "ru": "Изменение одного документа в SAP LUW"
       },
       {
         "en": "DB LUW 1",
@@ -166,7 +166,7 @@
       },
       {
         "en": "DB commit",
-        "ru": "DB commit"
+        "ru": "COMMIT в БД"
       },
       {
         "en": "DB LUW 2",
@@ -174,11 +174,11 @@
       },
       {
         "en": "Read / validate",
-        "ru": "Чтение / проверки"
+        "ru": "Чтение и проверка"
       },
       {
         "en": "DB commit",
-        "ru": "DB commit"
+        "ru": "COMMIT в БД"
       },
       {
         "en": "DB LUW 3",
@@ -190,7 +190,7 @@
       },
       {
         "en": "DB commit",
-        "ru": "DB commit"
+        "ru": "COMMIT в БД"
       },
       {
         "en": "User input",
@@ -206,20 +206,20 @@
       },
       {
         "en": "Logical enqueue ownership follows the business transaction protocol",
-        "ru": "Владение enqueue следует протоколу бизнес-транзакции"
+        "ru": "Блокировка SAP enqueue может защищать документ между шагами диалога"
       },
       {
         "en": "Do not commit partial business updates just because a dialog step ends.",
-        "ru": "Конец dialog step не повод фиксировать часть бизнес-изменений."
+        "ru": "Завершение шага диалога ещё не означает, что пора сохранять часть изменений."
       },
       {
         "en": "Simplified classic pattern. Update-task ownership and RAP's framework-controlled save need separate rules.",
-        "ru": "Упрощённый classic-сценарий. Для update task и управляемого RAP save действуют свои правила."
+        "ru": "Учитывайте правила передачи блокировок задаче обновления. В RAP сохранением управляет фреймворк."
       }
     ],
     "description": {
       "en": "The timeline shows one classic SAP business transaction spanning three database LUWs. The first two only read or validate data; user input occurs between them. Their database commits do not represent a completed business change. The final database LUW performs the coordinated writes and commits them.\n\nLogical enqueue ownership follows the business transaction protocol, rather than assuming a database lock covers the entire user interaction. The line is conceptual: update processing may run in another context, with its own lock transfer rules. Do not copy this classic COMMIT WORK approach into RAP handlers, where the framework controls saving.",
-      "ru": "На временной линии одна classic SAP-транзакция охватывает три DB LUW. Первые две только читают или проверяют данные; между ними пользователь вводит изменения. Их DB commit ещё не означает завершённую бизнес-операцию. Итоговая DB LUW выполняет согласованную запись и фиксирует её.\n\nВладение логической блокировкой enqueue следует протоколу бизнес-транзакции. Нельзя считать, что блокировка БД защищает всё время работы пользователя. Линия условная: update processing может идти в другом контексте со своими правилами передачи блокировки. Этот classic-подход с COMMIT WORK нельзя переносить в RAP handlers: там сохранением управляет framework."
+      "ru": "Редактирование одного документа занимает три транзакции базы в одной SAP LUW. На первых двух шагах программа читает и проверяет данные. Между шагами пользователь вводит значения. Изменения записываются вместе в третьей транзакции.\n\nМежду шагами диалога документ может защищать блокировка SAP enqueue. При передаче работы задаче обновления учитывайте правила передачи блокировки. В обработчиках RAP нельзя вызывать COMMIT WORK по образцу классической программы."
     }
   },
   {
@@ -227,11 +227,11 @@
     "labels": [
       {
         "en": "Diagnose the cost before choosing the optimization",
-        "ru": "Сначала найдите затраты, затем оптимизируйте"
+        "ru": "Как найти причину медленной работы"
       },
       {
         "en": "Collect evidence at the expensive boundary; the instruments below show no measured speed claims.",
-        "ru": "Измеряйте проблемный участок; схема не содержит замеров ускорения."
+        "ru": "Сначала измерьте, на что уходит время. Схема подсказывает, что проверить."
       },
       {
         "en": "DATABASE",
@@ -239,15 +239,15 @@
       },
       {
         "en": "ABAP CPU",
-        "ru": "ABAP CPU"
+        "ru": "ВРЕМЯ ABAP"
       },
       {
         "en": "ROWS / MEMORY",
-        "ru": "СТРОКИ / ПАМЯТЬ"
+        "ru": "ОБЪЁМ ДАННЫХ"
       },
       {
         "en": "ROUND TRIPS",
-        "ru": "ВЫЗОВЫ СЕТИ"
+        "ru": "СЕТЬ"
       },
       {
         "en": "SQL",
@@ -255,11 +255,11 @@
       },
       {
         "en": "Trace + execution plan",
-        "ru": "Trace + план выполнения"
+        "ru": "Трасса и план запроса"
       },
       {
         "en": "Calls, rows, total cost",
-        "ru": "Вызовы, строки, затраты"
+        "ru": "Вызовы, строки, время"
       },
       {
         "en": "ST05 / SQL Monitor",
@@ -267,7 +267,7 @@
       },
       {
         "en": "Inspect filters / joins",
-        "ru": "Проверьте фильтры / JOIN"
+        "ru": "Фильтры и JOIN"
       },
       {
         "en": "CPU",
@@ -275,11 +275,11 @@
       },
       {
         "en": "Runtime + call tree",
-        "ru": "Время + дерево вызовов"
+        "ru": "Время и дерево вызовов"
       },
       {
         "en": "SAT / supported profiler",
-        "ru": "SAT / доступный profiler"
+        "ru": "SAT или его аналог"
       },
       {
         "en": "Loops, copies, calls",
@@ -287,7 +287,7 @@
       },
       {
         "en": "Find repeated work",
-        "ru": "Найдите повторы"
+        "ru": "Что повторяется?"
       },
       {
         "en": "Inspect result volume",
@@ -295,15 +295,15 @@
       },
       {
         "en": "Needed rows / columns?",
-        "ru": "Нужны все строки / поля?"
+        "ru": "Все ли поля нужны?"
       },
       {
         "en": "Bounded payload?",
-        "ru": "Объём ограничен?"
+        "ru": "Сколько строк вернулось?"
       },
       {
         "en": "Check memory growth",
-        "ru": "Проверьте рост памяти"
+        "ru": "Растёт расход памяти?"
       },
       {
         "en": "Caller",
@@ -315,11 +315,11 @@
       },
       {
         "en": "Trace request count",
-        "ru": "Число запросов в trace"
+        "ru": "Число запросов в трассе"
       },
       {
         "en": "Latency and payload",
-        "ru": "Задержка и объём"
+        "ru": "Задержка и размер"
       },
       {
         "en": "Repeated small calls?",
@@ -327,24 +327,24 @@
       },
       {
         "en": "Check safe batching",
-        "ru": "Можно ли собрать batch?"
+        "ru": "Объединить в пакет?"
       },
       {
         "en": "Baseline  >  Locate the cost  >  Change one cause  >  Re-measure",
-        "ru": "Замер  >  Найти причину  >  Изменить её  >  Повторить замер"
+        "ru": "Замер → поиск причины → одно изменение → повторный замер"
       },
       {
         "en": "Use representative data and verify identical business results after the change.",
-        "ru": "Используйте реальные объёмы и проверьте, что бизнес-результат не изменился."
+        "ru": "Сравнивайте на характерных объёмах данных. Убедитесь, что результат остался прежним."
       },
       {
         "en": "Tools depend on edition and permissions. HANA, a join, or a new index is not a universal speed guarantee.",
-        "ru": "Инструменты зависят от редакции и прав. HANA, JOIN или новый индекс не гарантируют ускорение."
+        "ru": "Инструменты зависят от редакции и прав. HANA, JOIN или новый индекс не гарантируют ускорения."
       }
     ],
     "description": {
       "en": "The four columns separate database work, ABAP CPU processing, result volume and repeated remote calls. SQL traces and execution plans help inspect statement calls, rows and cost. A runtime profiler and call tree help find expensive loops, copies or repeated work. Volume checks ask whether all returned rows and columns are needed, while request traces reveal latency and batching opportunities.\n\nStart with a baseline, locate one cause, change it and measure again with representative data and unchanged business results. These categories can overlap, so their durations must not be blindly added. Tool availability depends on the edition and permissions.",
-      "ru": "Четыре колонки разделяют работу БД, вычисления ABAP, объём данных и повторные сетевые вызовы. SQL trace и план выполнения показывают вызовы, строки и затраты. Profiler и дерево вызовов помогают найти дорогие циклы, копирование и повторную работу. Проверка объёма выясняет, нужны ли все строки и поля. Trace запросов показывает задержки и возможную пользу batch.\n\nСначала сделайте исходный замер, найдите одну причину, измените её и измерьте снова на характерных данных. Бизнес-результат должен сохраниться. Категории затрат могут пересекаться, поэтому их длительности нельзя просто складывать. Доступность инструментов зависит от редакции и прав."
+      "ru": "Трасса SQL и план запроса помогают найти дорогие обращения к базе. В профилировщике ABAP проверьте циклы, копирование и повторные вызовы. Сверьте объём результата и расход памяти. В сетевой трассе ищите задержки и серии мелких запросов.\n\nУстраните одну причину задержки и повторите замер на тех же данных. Сверьте результаты. Интервалы измерений могут пересекаться, поэтому их нельзя просто складывать. Набор инструментов зависит от редакции продукта и прав."
     }
   },
   {
@@ -352,51 +352,51 @@
     "labels": [
       {
         "en": "The exposed entity needs its own access decision",
-        "ru": "Доступ проверяют у открытой наружу entity"
+        "ru": "Где проверять доступ при чтении CDS"
       },
       {
         "en": "A base-layer DCL is not automatically inherited as an access filter",
-        "ru": "DCL нижнего слоя не становится фильтром верхнего автоматически"
+        "ru": "Условия DCL базовой сущности не переходят на верхний уровень автоматически."
       },
       {
         "en": "Base CDS entity",
-        "ru": "Базовая CDS entity"
+        "ru": "Базовая сущность CDS"
       },
       {
         "en": "A DCL restricts its direct",
-        "ru": "DCL ограничивает её"
+        "ru": "DCL ограничивает строки"
       },
       {
         "en": "authorized consumption.",
-        "ru": "прямое чтение."
+        "ru": "при прямом чтении."
       },
       {
         "en": "Higher CDS entity",
-        "ru": "Верхняя CDS entity"
+        "ru": "Верхняя сущность CDS"
       },
       {
         "en": "Selects from the base.",
-        "ru": "Читает базовую."
+        "ru": "Запрашивает данные"
       },
       {
         "en": "Review access control here.",
-        "ru": "Проверьте её доступ."
+        "ru": "базовой сущности."
       },
       {
         "en": "Service read",
-        "ru": "Чтение сервиса"
+        "ru": "Запрос к сервису"
       },
       {
         "en": "Test the actual entry point",
-        "ru": "Проверьте точку входа"
+        "ru": "Проверьте доступ"
       },
       {
         "en": "with allowed and denied",
-        "ru": "с доступом и без"
+        "ru": "к верхней сущности"
       },
       {
         "en": "users.",
-        "ru": "доступа."
+        "ru": "с разными правами."
       },
       {
         "en": "Mechanism",
@@ -412,32 +412,32 @@
       },
       {
         "en": "Read access for the consumed CDS entity",
-        "ru": "Доступ к чтению используемой CDS entity"
+        "ru": "Какие строки сущности CDS можно прочитать"
       },
       {
         "en": "RAP authorization",
-        "ru": "RAP authorization"
+        "ru": "Полномочия RAP"
       },
       {
         "en": "Permission to execute operations",
-        "ru": "Разрешение выполнять операции"
+        "ru": "Кто вправе выполнить операцию"
       },
       {
         "en": "Feature control",
-        "ru": "Feature control"
+        "ru": "Управление доступностью"
       },
       {
         "en": "Availability in the current context",
-        "ru": "Доступность в текущем контексте"
+        "ru": "Можно ли выполнить действие в текущем состоянии"
       },
       {
         "en": "@AccessControl.authorizationCheck: #CHECK is not an authorization rule by itself.",
-        "ru": "@AccessControl.authorizationCheck: #CHECK сам по себе не задаёт правило доступа."
+        "ru": "Аннотация @AccessControl.authorizationCheck: #CHECK сама по себе не ограничивает чтение."
       }
     ],
     "description": {
       "en": "The model goes from a base CDS entity to a higher entity and then to the service entry point. A DCL on the base protects its authorized direct consumption; selecting from that base does not automatically apply the same filter to every upper entity. Review access at the entity actually consumed by the service.\n\nThe lower comparison separates DCL read restrictions, RAP operation authorization and feature availability. A #CHECK annotation is not itself an authorization rule. Test the real entry point with both permitted and denied access, using the supported DCL inheritance mechanisms for the actual access path.",
-      "ru": "Модель ведёт от базовой CDS entity к верхней entity и далее к точке входа сервиса. DCL базовой entity ограничивает её прямое чтение с проверкой доступа. Чтение этой базы из верхней entity не переносит тот же фильтр автоматически. Проверять правила нужно у entity, которую действительно использует сервис.\n\nНижняя таблица разделяет ограничения чтения через DCL, разрешения операций RAP и доступность функций. Аннотация #CHECK сама не задаёт правило авторизации. Проверьте реальную точку входа с разрешённым и запрещённым доступом. Механизмы наследования DCL должны поддерживаться для выбранного пути чтения."
+      "ru": "Сервис читает верхнюю сущность CDS. Правило DCL базовой сущности автоматически к ней не применяется. Задайте собственные условия или явно унаследуйте подходящие правила и сопоставьте поля. Одной аннотации #CHECK недостаточно.\n\nПроверьте реальный запрос к сервису с полномочиями и без них. DCL ограничивает чтение строк. Права на операции RAP и доступность действий в текущем состоянии проверяются отдельно."
     }
   },
   {
@@ -445,47 +445,47 @@
     "labels": [
       {
         "en": "EML identities solve different problems",
-        "ru": "Идентификаторы EML решают разные задачи"
+        "ru": "Как EML связывает заказ и позицию"
       },
       {
         "en": "A parent and child created in the same request",
-        "ru": "Родитель и дочерний объект создаются одним запросом"
+        "ru": "Заказ и его позиция создаются одним запросом до назначения итоговых ключей."
       },
       {
         "en": "Create parent",
-        "ru": "Создать родителя"
+        "ru": "Создание заказа"
       },
       {
         "en": "%cid = ORDER_NEW identifies this request",
-        "ru": "%cid = ORDER_NEW помечает запись"
+        "ru": "%cid = ORDER_NEW обозначает"
       },
       {
         "en": "entry before final keys are known.",
-        "ru": "до назначения итогового ключа."
+        "ru": "новый заказ внутри запроса."
       },
       {
         "en": "Create child by association",
-        "ru": "Создать через association"
+        "ru": "Создание позиции по ассоциации"
       },
       {
         "en": "%cid_ref = ORDER_NEW links the new child",
-        "ru": "%cid_ref = ORDER_NEW связывает объект"
+        "ru": "%cid_ref = ORDER_NEW указывает,"
       },
       {
         "en": "to that parent in the request.",
-        "ru": "с родителем в этом запросе."
+        "ru": "к какому заказу относится позиция."
       },
       {
         "en": "refer to",
-        "ru": "ссылка на"
+        "ru": "ссылка"
       },
       {
         "en": "Token",
-        "ru": "Токен"
+        "ru": "Поле"
       },
       {
         "en": "Meaning",
-        "ru": "Смысл"
+        "ru": "Назначение"
       },
       {
         "en": "%tky",
@@ -493,7 +493,7 @@
       },
       {
         "en": "Transactional identity; includes required context",
-        "ru": "Идентификатор транзакции с нужным контекстом"
+        "ru": "Ключ экземпляра в транзакции с учётом контекста"
       },
       {
         "en": "%pid",
@@ -501,15 +501,15 @@
       },
       {
         "en": "Preliminary identity for late-numbering scenarios",
-        "ru": "Предварительный ID при late numbering"
+        "ru": "Предварительный ID при поздней нумерации"
       },
       {
         "en": "%pre -> %key",
-        "ru": "%pre -> %key"
+        "ru": "%pre → %key"
       },
       {
         "en": "Map preliminary identity to final keys in adjust_numbers",
-        "ru": "Связать предварительный ID с ключом в adjust_numbers"
+        "ru": "Связь предварительного и итогового ключей в ADJUST_NUMBERS"
       },
       {
         "en": "MAPPED",
@@ -517,16 +517,16 @@
       },
       {
         "en": "Return correlations and assigned identities",
-        "ru": "Вернуть связи и назначенные идентификаторы"
+        "ru": "Связи между ID запроса и назначенными ключами"
       },
       {
         "en": "%cid is not a database key. %tky must not be reconstructed by blindly copying only the business key.",
-        "ru": "%cid — не ключ БД. Нельзя собирать %tky, вслепую копируя только бизнес-ключ."
+        "ru": "%cid действует внутри запроса. Для %tky одного бизнес-ключа может быть мало, например в черновике."
       }
     ],
     "description": {
       "en": "The parent is created with %cid = ORDER_NEW before its final key is available. Creating a child by association uses %cid_ref = ORDER_NEW to refer back to that parent within the request. This correlation does not turn the content ID into a database key.\n\nThe table distinguishes transactional identity %tky from preliminary identity %pid used in late numbering. During adjust_numbers, preliminary identities are mapped to final keys; MAPPED communicates correlations and assigned identities. Use the BO's generated EML types as the authority. Reconstructing %tky from only the business key can lose required context.",
-      "ru": "Родитель создаётся с %cid = ORDER_NEW, пока итоговый ключ ещё не известен. Создание дочернего объекта через association использует %cid_ref = ORDER_NEW, чтобы сослаться на родителя в том же запросе. Такая связь не превращает content ID в ключ БД.\n\nТаблица отделяет транзакционный идентификатор %tky от предварительного %pid, применяемого при late numbering. В adjust_numbers предварительные идентификаторы сопоставляются с итоговыми ключами. MAPPED возвращает эти связи и назначенные идентификаторы. Ориентируйтесь на сгенерированные EML-типы конкретного BO: сборка %tky только из бизнес-ключа может потерять необходимый контекст."
+      "ru": "При создании заказа укажите %cid = ORDER_NEW. У новой позиции будет собственный %cid, а %cid_ref = ORDER_NEW свяжет её с заказом в том же запросе. Эти идентификаторы не заменяют ключ базы данных.\n\n%tky определяет экземпляр в транзакции и может учитывать признак черновика. При поздней нумерации %pid служит предварительным ID. В ADJUST_NUMBERS предварительный ключ связывают с итоговым через MAPPED. Сверяйте поля с типами EML, созданными для вашего объекта."
     }
   },
   {
@@ -534,15 +534,15 @@
     "labels": [
       {
         "en": "One HTTP batch can contain several transaction groups",
-        "ru": "В одном HTTP batch могут быть разные транзакции"
+        "ru": "Границы транзакций в запросе OData $batch"
       },
       {
         "en": "Think in atomic groups, not in envelopes",
-        "ru": "Атомарность задаёт группа, а не внешняя оболочка"
+        "ru": "В одном HTTP-запросе может быть несколько независимых групп изменений."
       },
       {
         "en": "HTTP BATCH ENVELOPE",
-        "ru": "ОБОЛОЧКА HTTP BATCH"
+        "ru": "Один запрос $batch"
       },
       {
         "en": "Atomic group A",
@@ -550,19 +550,19 @@
       },
       {
         "en": "Update order + create item.",
-        "ru": "Правка заказа + новая позиция."
+        "ru": "Правка заказа и новая позиция."
       },
       {
         "en": "A failure inside this group",
-        "ru": "Ошибка внутри группы"
+        "ru": "Если один шаг не выполнен,"
       },
       {
         "en": "prevents partial success",
-        "ru": "исключает частичный успех"
+        "ru": "оба изменения группы A"
       },
       {
         "en": "within the group.",
-        "ru": "в пределах этой группы."
+        "ru": "отменяются."
       },
       {
         "en": "Atomic group B",
@@ -570,19 +570,19 @@
       },
       {
         "en": "A separate group has its",
-        "ru": "У отдельной группы"
+        "ru": "Группа B независима."
       },
       {
         "en": "own atomicity boundary. Do",
-        "ru": "своя граница атомарности."
+        "ru": "Сбой в A сам по себе"
       },
       {
         "en": "not assume group A can roll",
-        "ru": "Нельзя считать, что A"
+        "ru": "не отменяет изменения"
       },
       {
         "en": "it back.",
-        "ru": "откатит группу B."
+        "ru": "группы B."
       },
       {
         "en": "Other request",
@@ -590,32 +590,32 @@
       },
       {
         "en": "A read or another request",
-        "ru": "В оболочке также"
+        "ru": "В пакет можно включить"
       },
       {
         "en": "may also appear in the",
-        "ru": "может быть чтение"
+        "ru": "запрос на чтение,"
       },
       {
         "en": "envelope, subject to",
-        "ru": "или иной запрос,"
+        "ru": "если это допускает"
       },
       {
         "en": "protocol rules.",
-        "ru": "если протокол допускает."
+        "ru": "версия протокола."
       },
       {
-        "en": "OData V2 changesets and OData V4 atomicity grouping are protocol-specific. Confirm service support and",
-        "ru": "OData V2 changesets и OData V4 atomicity groups имеют свои правила. Проверьте поддержку сервиса и"
+        "en": "Multipart OData batches use changesets. OData 4.01 JSON batches use atomicityGroup. Check service",
+        "ru": "В пакетах multipart используют changeset, а в JSON OData 4.01 — atomicityGroup."
       },
       {
-        "en": "dependencies.",
-        "ru": "зависимости."
+        "en": "support and dependencies.",
+        "ru": "Проверьте поддержку и зависимости запросов в сервисе."
       }
     ],
     "description": {
-      "en": "The outer HTTP batch contains atomic group A, atomic group B and another possible request. Group A combines an order update with an item creation: a failure within that group prevents partial success inside its boundary. Group B is separate, so failure in one independent group does not establish a rollback rule for the other.\n\nA read or another request may share the envelope when protocol rules allow it. Batching reduces packaging overhead; it does not make the whole envelope one universal database transaction. Check the applicable OData version, supported grouping and request dependencies. This is a conceptual layout, not an exact batch payload.",
-      "ru": "Внешний HTTP batch содержит атомарную группу A, группу B и ещё один возможный запрос. Группа A объединяет изменение заказа и создание позиции: ошибка внутри этой группы исключает частичный успех в её границах. Группа B независима, поэтому ошибка одной группы не означает обязательный откат другой.\n\nЧтение или иной запрос тоже может находиться в оболочке, если правила протокола это допускают. Batch уменьшает накладные расходы передачи, но не превращает всю оболочку в одну транзакцию БД. Проверьте версию OData, поддержку группировки и зависимости запросов. Это условная схема, а не точный формат batch payload."
+      "en": "The outer HTTP batch contains atomic group A, atomic group B and another possible request. Group A combines an order update with an item creation: a failure within that group prevents partial success inside its boundary. Group B is separate, so failure in one independent group does not establish a rollback rule for the other.\n\nA read or another request may share the envelope when protocol rules allow it. A batch can reduce HTTP round trips. It does not make the entire envelope a single database transaction. Check the applicable OData version, supported grouping and request dependencies. This is a conceptual layout, not an exact batch payload.",
+      "ru": "Запрос $batch объединяет несколько обращений к сервису. В группе A меняют заказ и добавляют позицию. Если один шаг не удался, оба изменения отменяются. Это само по себе не отменяет результат независимой группы B. Проверьте ответы на отдельные запросы.\n\nВ пакетах OData V2 и V4 формата multipart изменения объединяют в changeset. В JSON-пакете OData 4.01 группу задаёт atomicityGroup. Сверьте формат, порядок и зависимости запросов с возможностями сервиса."
     }
   },
   {
@@ -623,23 +623,23 @@
     "labels": [
       {
         "en": "BTP organization and runtime are different axes",
-        "ru": "Организация BTP и runtime — разные понятия"
+        "ru": "Учётные записи SAP BTP и среда Cloud Foundry"
       },
       {
         "en": "A schematic Cloud Foundry example",
-        "ru": "Условный пример Cloud Foundry"
+        "ru": "Как устроено подключение приложения к сервису"
       },
       {
         "en": "GLOBAL ACCOUNT / commercial scope and entitlements",
-        "ru": "GLOBAL ACCOUNT / договор и доступные ресурсы"
+        "ru": "Глобальная учётная запись · договор, планы сервисов и квоты"
       },
       {
         "en": "SUBACCOUNT / region, services, trust and subscriptions",
-        "ru": "SUBACCOUNT / регион, сервисы, доверие и подписки"
+        "ru": "Субаккаунт · регион, сервисы, настройки доверия и подписки"
       },
       {
         "en": "Cloud Foundry org / space",
-        "ru": "Cloud Foundry org / space"
+        "ru": "Организация и пространство Cloud Foundry"
       },
       {
         "en": "Application",
@@ -647,36 +647,36 @@
       },
       {
         "en": "Service instance",
-        "ru": "Service instance"
+        "ru": "Экземпляр сервиса"
       },
       {
         "en": "binding provides access",
-        "ru": "binding даёт доступ"
+        "ru": "Привязка даёт доступ"
       },
       {
         "en": "A service key can support a separate",
-        "ru": "Service key даёт доступ отдельному"
+        "ru": "Отдельному клиенту может подойти"
       },
       {
         "en": "client. Do not assume every service uses",
-        "ru": "клиенту. Не у всех сервисов"
+        "ru": "сервисный ключ. Способ подключения"
       },
       {
         "en": "the same binding mechanism.",
-        "ru": "одинаковый механизм binding."
+        "ru": "зависит от сервиса."
       },
       {
         "en": "Cloud Foundry spaces do not describe every BTP runtime. Avoid placing service credentials in source",
-        "ru": "Cloud Foundry spaces не описывают все BTP runtime. Не храните учётные данные сервисов"
+        "ru": "Пространства Cloud Foundry есть не во всех средах SAP BTP."
       },
       {
         "en": "control.",
-        "ru": "в Git."
+        "ru": "Не храните учётные данные сервиса в репозитории кода."
       }
     ],
     "description": {
       "en": "The nested boxes show a global account containing a subaccount and an example Cloud Foundry organization/space. The global account represents commercial scope and entitlements; the subaccount groups regional services, trust and subscriptions. Inside the illustrated runtime, an application and a service instance are different things. A binding supplies access between them.\n\nA service key can instead support a separate client. Do not assume every service uses the same binding mechanism or that Cloud Foundry spaces describe every BTP environment. The nesting is organizational guidance, not a universal runtime architecture. Keep service credentials out of source control.",
-      "ru": "Вложенные блоки показывают global account, subaccount и пример Cloud Foundry org/space. Global account задаёт коммерческие рамки и entitlements. Subaccount объединяет региональные сервисы, доверие и подписки. В показанном runtime приложение и service instance — разные объекты. Binding предоставляет приложению доступ к сервису.\n\nService key может дать доступ отдельному клиенту. Нельзя считать, что все сервисы используют одинаковый binding или что Cloud Foundry spaces описывают любую среду BTP. Вложенность объясняет организацию, а не универсальную архитектуру runtime. Учётные данные сервисов нельзя хранить в системе контроля версий."
+      "ru": "Глобальная учётная запись SAP BTP определяет доступные планы сервисов и квоты. При создании субаккаунта выбирают регион. Затем подключают сервисы и настраивают доверие. В Cloud Foundry организация содержит пространства для приложений и экземпляров сервисов.\n\nПривязка передаёт приложению параметры доступа. Отдельному клиенту может понадобиться сервисный ключ. Способ подключения зависит от сервиса. Не храните учётные данные в репозитории. В других средах BTP организация ресурсов может отличаться."
     }
   },
   {
@@ -684,15 +684,15 @@
     "labels": [
       {
         "en": "Different tests produce different evidence",
-        "ru": "Разные тесты дают разные доказательства"
+        "ru": "Что можно проверить на каждом уровне"
       },
       {
         "en": "A passing test double does not prove a deployed service works",
-        "ru": "Успешный тест с double не доказывает работу сервиса после деплоя"
+        "ru": "Тест с подменой зависимости не подтверждает работу развёрнутого сервиса."
       },
       {
         "en": "UI / end-to-end",
-        "ru": "UI / end-to-end"
+        "ru": "Сквозной тест"
       },
       {
         "en": "Real consumer and environment",
@@ -700,40 +700,40 @@
       },
       {
         "en": "Service / integration",
-        "ru": "Сервис / интеграция"
+        "ru": "Интеграция с сервисом"
       },
       {
         "en": "Protocol, authorization, persistence",
-        "ru": "Протокол, доступ, запись"
+        "ru": "Протокол, права, запись в базу"
       },
       {
         "en": "BO / contract tests",
-        "ru": "BO / contract tests"
+        "ru": "Контракт бизнес-объекта"
       },
       {
         "en": "EML behavior, messages, rollback",
-        "ru": "EML, сообщения, rollback"
+        "ru": "Вызовы EML, сообщения, откат"
       },
       {
         "en": "Focused unit tests",
-        "ru": "Локальные unit-тесты"
+        "ru": "Модульные тесты"
       },
       {
         "en": "Business rules and useful boundary cases",
-        "ru": "Бизнес-правила и важные границы"
+        "ru": "Бизнес-правила и граничные значения"
       },
       {
         "en": "Record prepared / executed / passed / pending explicitly. Add denied-user, concurrent-update and",
-        "ru": "Отмечайте: подготовлен / выполнен / успешен / ожидает. Проверяйте отказ в доступе, конкурирующие"
+        "ru": "Различайте подготовленные и выполненные проверки. Запишите результаты и то, что осталось проверить."
       },
       {
         "en": "failure-path cases.",
-        "ru": "изменения и ошибки."
+        "ru": "Включите отказ в доступе, одновременные изменения и другие ошибки."
       }
     ],
     "description": {
       "en": "The pyramid grows from focused unit tests at the base to BO contract tests, service/integration tests and UI end-to-end tests at the top. Each layer addresses a different boundary: business rules, EML behavior and rollback, protocol and persistence, then the actual consumer in its environment. The wider base suggests many focused checks without prescribing a numerical ratio.\n\nPassing a test with doubles does not prove that the deployed service works. Record whether checks are prepared, executed, passed or pending. Include denied access, concurrent updates and failure paths. The diagram is a coverage guide, not evidence that tests have run in SAP.",
-      "ru": "Пирамида идёт от локальных unit-тестов к BO contract tests, интеграционным и UI end-to-end тестам. Каждый слой проверяет свою границу: бизнес-правила; EML, сообщения и rollback; протокол и запись; затем реального клиента в его среде. Широкое основание предлагает много точечных проверок, но не задаёт обязательное числовое соотношение.\n\nУспешный тест с doubles не доказывает работу опубликованного сервиса. Для проверок явно указывайте: подготовлены, выполнены, успешны или ожидают выполнения. Добавляйте отказ в доступе, конкурирующие изменения и ошибки. Схема помогает выбрать покрытие, но не подтверждает запуск тестов в SAP."
+      "ru": "Модульные тесты проверяют правило и граничные значения. Тесты бизнес-объекта через EML проверяют поведение, сообщения и откат. На уровне сервиса проверяют протокол, права и сохранение, а в сквозном тесте проходят весь сценарий через реальный клиент.\n\nЗапишите, что подготовлено, что запущено и с каким результатом. Отдельно проверьте отказы в доступе, сбои и одновременные изменения. Схема не задаёт обязательных пропорций и не подтверждает запуск тестов в SAP."
     }
   },
   {
@@ -741,11 +741,11 @@
     "labels": [
       {
         "en": "Same business values, two representation contracts",
-        "ru": "Одни бизнес-значения, два контракта формата"
+        "ru": "Один заказ в JSON и XML"
       },
       {
         "en": "Do not confuse an identifier with a number or an absent value with null",
-        "ru": "ID — не число; отсутствующее значение — не обязательно null"
+        "ru": "У номера заказа важны ведущие нули. При обновлении различайте пропуск поля, null и пустую строку."
       },
       {
         "en": "JSON example",
@@ -805,28 +805,28 @@
       },
       {
         "en": "Keep the leading zeros: this is an identifier",
-        "ru": "Сохранить ведущие нули: это идентификатор"
+        "ru": "Номер заказа нужно хранить с ведущими нулями"
       },
       {
         "en": "Missing / null / empty",
-        "ru": "Нет / null / пусто"
+        "ru": "Пропуск, null или пустая строка"
       },
       {
         "en": "Specify their meanings, especially for partial updates",
-        "ru": "Задать смысл каждого случая, особенно при PATCH"
+        "ru": "Определить смысл каждого варианта при PATCH"
       },
       {
         "en": "The amount is a string in this example by contract. Neither JSON nor XML automatically defines business",
-        "ru": "В примере amount — строка по контракту. JSON и XML сами не определяют точность бизнес-значений"
+        "ru": "В примере JSON сумма передаётся строкой. Типы полей, точность сумм и правила проверки"
       },
       {
         "en": "precision or validation.",
-        "ru": "и правила проверок."
+        "ru": "задаёт конкретный интерфейс."
       }
     ],
     "description": {
       "en": "The side-by-side JSON and XML examples deliberately represent the same order identifier, currency and amount. The identifier 0004711 must retain its leading zeros; converting it to an integer changes its representation. The amount is a JSON string in this particular contract, not a universal requirement for every API.\n\nThe comparison below highlights a separate mapping decision: missing, null and empty values need explicit meanings, especially in partial updates. XML namespaces and schema rules, JSON types and business precision come from the real interface contract. These examples do not define an automatic JSON-to-XML conversion or replace validation.",
-      "ru": "Примеры JSON и XML намеренно представляют одинаковые ID заказа, валюту и сумму. У идентификатора 0004711 нужно сохранить ведущие нули: преобразование в integer изменит его представление. Сумма записана строкой JSON именно по условиям этого примера, а не по общему правилу для всех API.\n\nНижняя таблица показывает отдельное решение при mapping: отсутствие поля, null и пустое значение требуют явного смысла, особенно при частичном обновлении. XML namespaces, схема, JSON-типы и точность бизнес-значений определяются настоящим контрактом интерфейса. Примеры не задают автоматическое преобразование JSON в XML и не заменяют проверки."
+      "ru": "JSON и XML передают один заказ на 120,50 EUR. Если преобразовать номер 0004711 в целое число, ведущие нули исчезнут. В этом примере JSON передаёт сумму строкой. Другой API может требовать иной тип.\n\nДля частичного обновления уточните, что означают пропущенное поле, null и пустая строка. Проверьте типы JSON, схему и пространства имён XML, а также точность сумм. Правила перевода между форматами нужно задать отдельно."
     }
   },
   {
@@ -834,11 +834,11 @@
     "labels": [
       {
         "en": "IDoc transports a business message; AIF helps operate it",
-        "ru": "IDoc передаёт сообщение; AIF помогает его обработать"
+        "ru": "От сообщения IDoc до документа в системе"
       },
       {
         "en": "AIF support depends on the configured interface and deployment",
-        "ru": "Поддержка AIF зависит от интерфейса, настроек и среды"
+        "ru": "Если для интерфейса настроен AIF, в нём можно отслеживать сообщения и разбирать ошибки."
       },
       {
         "en": "IDoc message",
@@ -846,76 +846,76 @@
       },
       {
         "en": "Control record: routing. Data",
-        "ru": "Control: маршрут. Data:"
+        "ru": "Маршрут в управляющей записи."
       },
       {
         "en": "records: segments. Status",
-        "ru": "сегменты. Status:"
+        "ru": "Сегменты — данные."
       },
       {
         "en": "records: processing history.",
-        "ru": "история обработки."
+        "ru": "Статусы — ход обработки."
       },
       {
         "en": "Application processing",
-        "ru": "Обработка приложения"
+        "ru": "Обработка в приложении"
       },
       {
         "en": "Resolve partners and process",
-        "ru": "Партнёры и настройки;"
+        "ru": "Найти партнёра и правила,"
       },
       {
         "en": "configuration; map, check",
-        "ru": "mapping, проверки"
+        "ru": "сопоставить и сверить поля,"
       },
       {
         "en": "and execute business logic.",
-        "ru": "и бизнес-логика."
+        "ru": "затем выполнить операцию."
       },
       {
         "en": "Business document",
-        "ru": "Бизнес-документ"
+        "ru": "Созданный документ"
       },
       {
         "en": "Confirm the actual posting",
-        "ru": "Проверьте результат"
+        "ru": "Проверить проведение"
       },
       {
         "en": "result and preserve",
-        "ru": "проводки и связь"
+        "ru": "и сохранить связь"
       },
       {
         "en": "correlation to the interface",
-        "ru": "с исходным сообщением"
+        "ru": "между документом"
       },
       {
         "en": "message.",
-        "ru": "интерфейса."
+        "ru": "и исходным IDoc."
       },
       {
         "en": "AIF: configured monitoring and error-handling layer",
-        "ru": "AIF: настроенный мониторинг и обработка ошибок"
+        "ru": "AIF помогает найти и исправить ошибку"
       },
       {
         "en": "Show business keys and errors to authorized recipients. Diagnose and correct the cause, then",
-        "ru": "Покажите бизнес-ключи и ошибки уполномоченным пользователям. Устраните причину, затем"
+        "ru": "Уполномоченные пользователи видят ключи документов и ошибки. Перед повтором устраните причину,"
       },
       {
         "en": "reprocess through the owning mechanism. Prevent a second business effect.",
-        "ru": "повторите обработку штатным механизмом. Не создайте второй бизнес-результат."
+        "ru": "проверьте, не создан ли документ, и используйте штатный способ повторной обработки."
       },
       {
         "en": "OData is a service protocol, IDoc is a message/interface technology, and AIF is a framework. They are",
-        "ru": "OData — протокол сервиса, IDoc — технология сообщений, AIF — framework. Это не три"
+        "ru": "OData задаёт протокол сервиса, IDoc передаёт сообщение,"
       },
       {
         "en": "not three interchangeable transports.",
-        "ru": "взаимозаменяемых транспорта."
+        "ru": "а AIF помогает контролировать обработку."
       }
     ],
     "description": {
       "en": "The flow follows an IDoc message into application processing and then to the resulting business document. Control records carry routing information, data records contain segments, and status records retain processing history. Application processing resolves partners and configuration, maps and validates data, and runs the business operation. Confirm the actual posting and preserve its correlation with the message.\n\nThe AIF band represents configured monitoring and error handling, not a mandatory stage for every IDoc. Authorized recipients diagnose and correct errors before reprocessing through the owning mechanism. Check for an existing business effect first. A transport hand-off alone does not prove business success.",
-      "ru": "Поток ведёт от сообщения IDoc через обработку приложения к бизнес-документу. Control record содержит маршрут, data records — сегменты, status records — историю обработки. Приложение определяет партнёров и настройки, преобразует и проверяет данные, затем выполняет бизнес-операцию. Нужно подтвердить фактическую проводку и сохранить её связь с исходным сообщением.\n\nПолоса AIF означает настроенный мониторинг и обработку ошибок, а не обязательный этап любого IDoc. Пользователи с нужными правами устраняют причину и запускают повторную обработку штатным механизмом. Сначала проверьте, не создан ли документ уже. Успешная передача сообщения сама не доказывает успешный бизнес-результат."
+      "ru": "Управляющая запись IDoc задаёт маршрут, сегменты содержат данные, а статусы показывают ход обработки. Приложение определяет партнёра, сопоставляет и проверяет поля, затем проводит документ. Сверьте результат и связь документа с IDoc. Одной передачи сообщения недостаточно.\n\nЕсли для интерфейса настроен AIF, пользователи с нужными правами могут разобрать ошибку. До повтора устраните причину и убедитесь, что документ ещё не проведён."
     }
   },
   {
@@ -923,11 +923,11 @@
     "labels": [
       {
         "en": "A lost response leaves an unknown outcome",
-        "ru": "Потерянный ответ — неизвестный результат"
+        "ru": "Как проверить платёж после потери ответа"
       },
       {
         "en": "Worked recovery: stable request key REQ-42; remote payment receipt PAY-900",
-        "ru": "Пример восстановления: ключ REQ-42; квитанция удалённого платежа PAY-900"
+        "ru": "Ключ запроса REQ-42 связывает заявку с квитанцией PAY-900 во внешней системе."
       },
       {
         "en": "LOCAL REQUEST",
@@ -935,7 +935,7 @@
       },
       {
         "en": "REMOTE PAYMENT",
-        "ru": "УДАЛЁННЫЙ ПЛАТЁЖ"
+        "ru": "ПЛАТЁЖНАЯ СИСТЕМА"
       },
       {
         "en": "REQ-42",
@@ -943,7 +943,7 @@
       },
       {
         "en": "Commit durable Pending state.",
-        "ru": "Надёжно сохранить Pending."
+        "ru": "Сохранить статус «Ожидание»."
       },
       {
         "en": "Delivery has an explicit retry owner.",
@@ -951,15 +951,15 @@
       },
       {
         "en": "REQ-42 received",
-        "ru": "REQ-42 получен"
+        "ru": "Запрос REQ-42 получен"
       },
       {
         "en": "Remote transaction commits payment.",
-        "ru": "Удалённая транзакция фиксирует платёж."
+        "ru": "Платёж зафиксирован в системе."
       },
       {
         "en": "Receipt: PAY-900",
-        "ru": "Квитанция: PAY-900"
+        "ru": "Выдана квитанция PAY-900"
       },
       {
         "en": "send",
@@ -971,11 +971,11 @@
       },
       {
         "en": "Timed out does not mean unpaid",
-        "ru": "Тайм-аут не означает «не оплачен»"
+        "ru": "Платёж мог пройти до тайм-аута"
       },
       {
         "en": "Record Unknown; reconcile REQ-42.",
-        "ru": "Записать Unknown; сверить REQ-42."
+        "ru": "Отметить неизвестный результат."
       },
       {
         "en": "PAYMENT RECEIPT",
@@ -987,28 +987,28 @@
       },
       {
         "en": "Status: paid",
-        "ru": "Статус: оплачен"
+        "ru": "Платёж проведён"
       },
       {
         "en": "One effect already exists.",
-        "ru": "Платёж уже существует."
+        "ru": "Повторять оплату не нужно."
       },
       {
         "en": "Recover by correlation: query status or use the supported idempotency contract.",
-        "ru": "Восстановление по ключу: запросить статус или использовать контракт идемпотентности."
+        "ru": "Проверьте статус по REQ-42. Повтор с тем же ключом безопасен, если сервис исключает дубли."
       },
       {
         "en": "A local rollback cannot erase PAY-900. Blindly resending a non-idempotent operation can create another",
-        "ru": "Локальный rollback не удалит PAY-900. Слепой повтор неидемпотентной операции может создать второй"
+        "ru": "Локальный откат не отменяет платёж PAY-900. Повтор без проверки может привести к двойной оплате."
       },
       {
         "en": "payment; compensation is a separate business operation.",
-        "ru": "платёж; компенсация — отдельная бизнес-операция."
+        "ru": "Для возврата денег нужна отдельная операция."
       }
     ],
     "description": {
       "en": "The local application first commits a durable Pending record for REQ-42 and gives delivery an explicit retry owner. The remote system receives that key, commits the payment and creates receipt PAY-900. Its response is lost, leaving the local application uncertain even though the payment already exists.\n\nThe recovery path records Unknown and reconciles by REQ-42, using a status query or a supported idempotency contract. A local rollback cannot erase the remote payment. Blind repetition may create another payment; compensation is a separate business operation. Durable delivery and idempotency must be designed explicitly—HTTP and RAP do not automatically provide distributed atomicity.",
-      "ru": "Локальное приложение сначала надёжно фиксирует Pending для REQ-42 и назначает ответственного за повторы доставки. Удалённая система получает ключ, фиксирует платёж и создаёт квитанцию PAY-900. Ответ теряется: локально результат неизвестен, хотя платёж уже существует.\n\nДля восстановления приложение записывает Unknown и сверяет результат по REQ-42: запрашивает статус или использует поддерживаемый контракт идемпотентности. Локальный rollback не отменит удалённый платёж. Слепой повтор может создать второй платёж, а компенсация является отдельной бизнес-операцией. Надёжную доставку и идемпотентность нужно проектировать явно: HTTP и RAP сами не обеспечивают атомарность между системами."
+      "ru": "Приложение сохраняет запрос REQ-42 в статусе «Ожидание». Внешняя система проводит платёж и выдаёт квитанцию PAY-900, но ответ теряется. Для приложения результат пока неизвестен.\n\nОтветственный за повторную отправку сверяет статус по REQ-42. Повтор с тем же ключом допустим, если сервис гарантирует однократное списание. HTTP и RAP не объединяют две системы в одну транзакцию. Локальный откат не отменит платёж. Для возврата нужна отдельная операция."
     }
   },
   {
@@ -1016,23 +1016,23 @@
     "labels": [
       {
         "en": "Keep Submit real; double only its true dependencies",
-        "ru": "Тестируйте настоящий Submit, подменяйте зависимости"
+        "ru": "Как проверить действие Submit через EML"
       },
       {
         "en": "CUT = code under test. A configured mock response cannot prove the behavior it replaces.",
-        "ru": "CUT — проверяемый код. Ответ mock не доказывает работу заменённой логики."
+        "ru": "Тест должен вызвать саму проверяемую логику (CUT). Подмените только внешний сервис лимитов."
       },
       {
         "en": "TEST INPUT",
-        "ru": "ВХОД ТЕСТА"
+        "ru": "ДАННЫЕ ТЕСТА"
       },
       {
         "en": "Request R1: assignment present",
-        "ru": "Запрос R1: assignment есть"
+        "ru": "R1 с контировкой"
       },
       {
         "en": "Request R2: assignment missing",
-        "ru": "Запрос R2: assignment нет"
+        "ru": "R2 без контировки"
       },
       {
         "en": "",
@@ -1040,23 +1040,23 @@
       },
       {
         "en": "Drive the real operation via EML.",
-        "ru": "Реальная операция через EML."
+        "ru": "Вызов Submit через EML"
       },
       {
         "en": "REAL CUT",
-        "ru": "РЕАЛЬНЫЙ CUT"
+        "ru": "РЕАЛЬНЫЙ КОД"
       },
       {
         "en": "Submit behavior",
-        "ru": "Поведение Submit"
+        "ru": "Действие Submit"
       },
       {
         "en": "Account-assignment rule",
-        "ru": "Правило account assignment"
+        "ru": "Проверка контировки"
       },
       {
         "en": "State transition",
-        "ru": "Смена состояния"
+        "ru": "Смена статуса"
       },
       {
         "en": "FAILED / REPORTED",
@@ -1064,15 +1064,15 @@
       },
       {
         "en": "DOUBLED DEPENDENCY",
-        "ru": "ТЕСТОВЫЙ DOUBLE"
+        "ru": "ПОДСТАНОВКА"
       },
       {
         "en": "External limit provider",
-        "ru": "Внешний поставщик лимита"
+        "ru": "Внешний сервис лимитов"
       },
       {
         "en": "Controlled return: 500 EUR",
-        "ru": "Заданный ответ: 500 EUR"
+        "ru": "Заданный лимит 500 EUR"
       },
       {
         "en": "Or a defined failure",
@@ -1096,40 +1096,40 @@
       },
       {
         "en": "R1: valid",
-        "ru": "R1: корректен"
+        "ru": "R1 в пределах лимита"
       },
       {
         "en": "Expected state transition and correlated response",
-        "ru": "Ожидаемое состояние и связанный ответ"
+        "ru": "Новый статус и ответ для R1"
       },
       {
         "en": "R2: invalid",
-        "ru": "R2: некорректен"
+        "ru": "R2 без контировки"
       },
       {
         "en": "Rejected identity, useful message, no forbidden state",
-        "ru": "ID отказа, полезное сообщение, нет запрещённого состояния"
+        "ru": "Отказ по R2, сообщение и отсутствие смены статуса"
       },
       {
         "en": "Rule deliberately broken",
-        "ru": "Правило сломано намеренно"
+        "ru": "В проверку внесли ошибку"
       },
       {
         "en": "The negative test must fail",
-        "ru": "Негативный тест должен упасть"
+        "ru": "Тест для R2 должен выявить ошибку"
       },
       {
         "en": "Persistence using doubles is isolated evidence. Real database, service authorization, locking, and",
-        "ru": "Запись с doubles даёт ограниченное доказательство. Реальная БД, доступ к сервису, блокировки и"
+        "ru": "Тест с подстановками не проверяет реальную запись в базу, доступ к сервису и блокировки."
       },
       {
         "en": "external integration still need targeted tests on the actual runtime.",
-        "ru": "внешняя интеграция требуют проверок в настоящем runtime."
+        "ru": "Проверьте их и интеграцию с внешней системой отдельно."
       }
     ],
     "description": {
       "en": "Two inputs drive the real Submit operation through EML: R1 contains an account assignment, while R2 omits it. The Submit rule, state transition and FAILED/REPORTED handling remain real. Only the separate external limit provider is replaced by a controlled dependency that returns 500 EUR or a defined failure.\n\nFor R1, assert the expected state and correlated response. For R2, assert the rejected identity, useful message and absence of a forbidden state. Deliberately breaking the rule must fail the negative test. These isolated checks do not prove real persistence, authorization, locking or integration, and the diagram is not an executed test result.",
-      "ru": "Два входа вызывают настоящий Submit через EML: у R1 есть account assignment, у R2 его нет. Правило Submit, смена состояния и обработка FAILED/REPORTED остаются настоящими. Подменяется только отдельный внешний поставщик лимита: он возвращает заданные 500 EUR или заданную ошибку.\n\nДля R1 проверьте ожидаемое состояние и связанный ответ. Для R2 — ID отклонённого объекта, полезное сообщение и отсутствие запрещённого состояния. Если намеренно сломать правило, негативный тест должен упасть. Эти изолированные проверки не доказывают реальную запись, авторизацию, блокировки или интеграцию. Схема не является результатом выполненного теста."
+      "ru": "Вызовите Submit через EML для R1 с контировкой и R2 без неё. Подмените только внешний сервис лимитов. Пусть он вернёт 500 EUR. Проверку контировки, смену статуса и заполнение FAILED и REPORTED выполняет настоящий код.\n\nЕсли R1 укладывается в лимит, проверьте новый статус. Для R2 проверьте ключ отказа, сообщение и сохранение прежнего статуса. Отключите правило в изолированной копии и убедитесь, что тест заметил ошибку. Отдельно проверьте сбой сервиса, реальную запись, права, блокировки и интеграцию."
     }
   },
   {
@@ -1137,11 +1137,11 @@
     "labels": [
       {
         "en": "Choose who owns interaction and persistence",
-        "ru": "Кто ведёт interaction и запись данных"
+        "ru": "Кто управляет буфером и сохраняет объект"
       },
       {
         "en": "Compare implementation responsibilities, not the age of the application",
-        "ru": "Сравнивайте ответственность реализации, а не возраст приложения"
+        "ru": "Выберите вариант RAP по тому, какую часть работы нужно реализовать самостоятельно."
       },
       {
         "en": "Scenario",
@@ -1149,11 +1149,11 @@
       },
       {
         "en": "Interaction buffer",
-        "ru": "Буфер interaction"
+        "ru": "Буфер транзакции"
       },
       {
         "en": "Persistence",
-        "ru": "Запись"
+        "ru": "Запись в базу"
       },
       {
         "en": "Managed",
@@ -1161,11 +1161,11 @@
       },
       {
         "en": "Framework",
-        "ru": "Framework"
+        "ru": "RAP"
       },
       {
         "en": "Framework",
-        "ru": "Framework"
+        "ru": "RAP"
       },
       {
         "en": "Managed + unmanaged save",
@@ -1173,11 +1173,11 @@
       },
       {
         "en": "Framework",
-        "ru": "Framework"
+        "ru": "RAP"
       },
       {
         "en": "Application saver",
-        "ru": "Saver приложения"
+        "ru": "Класс сохранения приложения"
       },
       {
         "en": "Unmanaged",
@@ -1189,44 +1189,44 @@
       },
       {
         "en": "Application saver",
-        "ru": "Saver приложения"
+        "ru": "Класс сохранения приложения"
       },
       {
         "en": "Existing API fits?",
-        "ru": "Подходит готовый API?"
+        "ru": "Подходит ли готовый API?"
       },
       {
         "en": "Check transaction ownership, supported save",
-        "ru": "Проверьте владельца транзакции, этап"
+        "ru": "Проверьте границы транзакции, этап вызова,"
       },
       {
         "en": "phase, numbering and failure behavior.",
-        "ru": "записи, numbering и обработку ошибок."
+        "ru": "нумерацию и обработку отказов."
       },
       {
         "en": "Commit owner stays fixed",
-        "ru": "COMMIT остаётся у framework"
+        "ru": "Граница транзакции"
       },
       {
         "en": "A behavior implementation cannot take over",
-        "ru": "Behavior implementation не завершает"
+        "ru": "В реализации поведения нельзя"
       },
       {
         "en": "transaction completion with COMMIT WORK.",
-        "ru": "транзакцию через COMMIT WORK."
+        "ru": "вызывать COMMIT WORK."
       },
       {
         "en": "Additional save supplements managed persistence. It is not the same as replacing persistence with",
-        "ru": "Additional save дополняет managed-запись. Это не замена механизма записи через"
+        "ru": "Additional save дополняет стандартную запись RAP, например добавляет данные аудита."
       },
       {
         "en": "unmanaged save.",
-        "ru": "unmanaged save."
+        "ru": "Unmanaged save заменяет стандартную запись."
       }
     ],
     "description": {
       "en": "The matrix compares who owns the interaction buffer and who persists data. In managed implementation, the framework owns both. With managed interaction and unmanaged save, the framework still owns the buffer while the application saver writes the data. In a fully unmanaged implementation, the application owns both responsibilities.\n\nBefore integrating an existing API, verify transaction ownership, supported save phase, numbering and failure behavior. These choices do not transfer transaction completion to the behavior implementation: it cannot issue its own COMMIT WORK. Additional save supplements managed persistence, whereas unmanaged save replaces persistence. Specific saver variants and failure support depend on the release and scenario.",
-      "ru": "Матрица сравнивает владельца interaction buffer и записи данных. В managed-реализации оба механизма ведёт framework. При managed interaction с unmanaged save буфер остаётся у framework, а данные записывает saver приложения. В полностью unmanaged-реализации обе обязанности лежат на приложении.\n\nПеред подключением существующего API проверьте владельца транзакции, допустимый этап записи, numbering и обработку ошибок. Выбор реализации не передаёт завершение транзакции behavior implementation: она не может выполнить собственный COMMIT WORK. Additional save дополняет managed-запись, а unmanaged save заменяет её. Конкретные варианты saver и поддержка ошибок зависят от релиза и сценария."
+      "ru": "По умолчанию в managed RAP буфер и запись в базу обеспечены автоматически. В варианте with unmanaged save RAP по-прежнему ведёт буфер, но сохраняет данные приложение. В unmanaged RAP приложение отвечает за обе задачи. Additional save лишь дополняет обычную запись.\n\nПеред подключением API проверьте допустимую фазу вызова, нумерацию, обработку отказов и правила транзакции. В реализации поведения COMMIT WORK запрещён. Набор методов и допустимые ошибки зависят от релиза и сценария."
     }
   },
   {
@@ -1234,39 +1234,39 @@
     "labels": [
       {
         "en": "Entity ETag and total ETag protect different checks",
-        "ru": "Entity ETag и total ETag защищают разные проверки"
+        "ru": "ETag сущности и total ETag корня"
       },
       {
         "en": "One order root, one child change, two concurrency situations",
-        "ru": "Один корень заказа, изменение позиции, две ситуации конкуренции"
+        "ru": "Проверьте отдельно обновление заказа и возобновление его черновика."
       },
       {
         "en": "Entity conditional update",
-        "ru": "Условное изменение entity"
+        "ru": "Обновление с If-Match"
       },
       {
         "en": "Alice and Ben read the same entity version. Alice",
-        "ru": "Alice и Ben читают одну версию. Alice"
+        "ru": "Анна и Бен читают одну версию. Анна"
       },
       {
         "en": "saves. Ben submits the old If-Match value.",
-        "ru": "сохраняет; Ben отправляет старый If-Match."
+        "ru": "сохраняет заказ. У Бена старый If-Match."
       },
       {
         "en": "Draft resume after lock expiry",
-        "ru": "Возобновление draft после снятия lock"
+        "ru": "Черновик после истечения блокировки"
       },
       {
         "en": "A draft was based on active state. Another",
-        "ru": "Draft основан на active-данных. Другой"
+        "ru": "После истечения блокировки черновика"
       },
       {
         "en": "process changes an active child. Resume must",
-        "ru": "процесс меняет active-позицию. При resume"
+        "ru": "другой сеанс меняет активную позицию."
       },
       {
         "en": "detect a stale base.",
-        "ru": "нужно обнаружить устаревшую основу."
+        "ru": "При Resume нужно обнаружить конфликт."
       },
       {
         "en": "Check",
@@ -1274,48 +1274,48 @@
       },
       {
         "en": "Protects",
-        "ru": "Что защищает"
+        "ru": "Что сравнивают"
       },
       {
         "en": "Expected response",
-        "ru": "Ожидаемая реакция"
+        "ru": "Ожидаемый результат"
       },
       {
         "en": "Entity ETag",
-        "ru": "Entity ETag"
+        "ru": "ETag сущности"
       },
       {
         "en": "Same entity update version",
-        "ru": "Версию изменяемой entity"
+        "ru": "Версию изменяемой записи"
       },
       {
         "en": "Reject stale conditional update",
-        "ru": "Отказ при старом If-Match"
+        "ru": "Отказ при устаревшем If-Match"
       },
       {
         "en": "Total ETag",
-        "ru": "Total ETag"
+        "ru": "total ETag"
       },
       {
         "en": "Relevant active BO state",
-        "ru": "Важное active-состояние BO"
+        "ru": "Версию активного объекта"
       },
       {
         "en": "Detect stale draft on resume",
-        "ru": "Найти устаревший draft при resume"
+        "ru": "Конфликт версий при Resume"
       },
       {
         "en": "Use two independent contexts for a real concurrency test. A child-only change must participate in the",
-        "ru": "Для реального теста конкуренции нужны два независимых контекста. Изменение только позиции должно"
+        "ru": "Проведите две проверки в независимых сеансах. Измените только активную позицию заказа"
       },
       {
         "en": "required total-ETag contract.",
-        "ru": "участвовать в предусмотренном total-ETag контракте."
+        "ru": "и убедитесь, что total ETag корня тоже изменился."
       }
     ],
     "description": {
       "en": "The left case concerns an entity update: Alice and Ben read the same version, Alice saves first, and Ben submits the older If-Match value. The entity ETag check should reject that stale conditional update. The right case concerns resuming a draft after its lock expires: another process has changed an active child since the draft's base state.\n\nThe total ETag contract must detect the relevant active-state change on resume, including required child-only changes. Testing the first case does not prove the second. ETags are opaque; verify both scenarios with independent contexts and the actual generated behavior on the target system.",
-      "ru": "Слева показано изменение entity: Alice и Ben читают одну версию, Alice сохраняет первой, а Ben отправляет старое значение If-Match. Проверка entity ETag должна отклонить такое устаревшее изменение. Справа показано возобновление draft после истечения блокировки: другой процесс изменил active-позицию относительно исходного состояния draft.\n\nКонтракт total ETag должен обнаружить важное изменение active-состояния при resume, включая предусмотренные изменения только дочерних объектов. Проверка первого случая не доказывает второй. ETag — непрозрачное значение. Оба сценария проверяют в независимых контекстах с настоящим сгенерированным поведением целевой системы."
+      "ru": "Анна и Бен прочитали одну версию заказа. Анна сохранила изменение. Бен передал в If-Match прежний ETag сущности. Сервис должен отклонить его запрос, чтобы сохранить правку Анны.\n\nОтдельно проверьте черновик. После истечения блокировки измените активную позицию в другом сеансе. У корня должен измениться total ETag. Тогда при Resume RAP обнаружит, что черновик основан на устаревших данных. Проверяйте оба случая на реальном объекте."
     }
   },
   {
@@ -1323,11 +1323,11 @@
     "labels": [
       {
         "en": "Optimize at the layer that owns the requirement",
-        "ru": "Вычисляйте там, где решается задача"
+        "ru": "Где вычислять поле для списка"
       },
       {
         "en": "A remote virtual field changes the query cost and supported operations",
-        "ru": "Удалённое virtual-поле влияет на стоимость и возможности запроса"
+        "ru": "Если виртуальное поле требует удалённого вызова, проверьте его влияние на скорость и возможности запроса."
       },
       {
         "en": "Requirement",
@@ -1343,27 +1343,27 @@
       },
       {
         "en": "Display enrichment",
-        "ru": "Дополнить вывод"
+        "ru": "Показать значение"
       },
       {
         "en": "Batch remote lookup",
-        "ru": "Batch remote lookup"
+        "ru": "Получить данные одним пакетом"
       },
       {
         "en": "Calls and missing-data policy",
-        "ru": "Число вызовов, нет данных"
+        "ru": "Число вызовов и пропуски"
       },
       {
         "en": "Filter before paging",
-        "ru": "Фильтр до paging"
+        "ru": "Отбор до разбивки на страницы"
       },
       {
         "en": "Push predicate / persisted value",
-        "ru": "Условие в БД / сохранённое поле"
+        "ru": "Фильтр в базе или готовое поле"
       },
       {
         "en": "Complete result semantics",
-        "ru": "Полноту результата"
+        "ru": "Отбор по всем строкам"
       },
       {
         "en": "Sort million-row list",
@@ -1375,44 +1375,44 @@
       },
       {
         "en": "Stable global order",
-        "ru": "Общий стабильный порядок"
+        "ru": "Единый порядок всех строк"
       },
       {
         "en": "Analytical aggregate",
-        "ru": "Агрегация для аналитики"
+        "ru": "Расчёт итогов"
       },
       {
         "en": "Correct grain / pushdown",
-        "ru": "Верная детализация / pushdown"
+        "ru": "Группировка на нужном уровне в БД"
       },
       {
         "en": "Units, currency and row count",
-        "ru": "Единицы, валюту, число строк"
+        "ru": "Единицы, валюты, число строк"
       },
       {
         "en": "Bad shortcut: enrich one page, then sort it",
-        "ru": "Ошибка: дополнить одну страницу, затем отсортировать"
+        "ru": "Почему нельзя сортировать только текущую страницу"
       },
       {
         "en": "Sorting ten fetched rows does not produce the correct top ten across a million candidates. A display",
-        "ru": "Сортировка десяти загруженных строк не найдёт лучшие десять из миллиона. Вычисление для вывода"
+        "ru": "Чтобы найти первые десять записей среди миллиона, нужно упорядочить все подходящие строки."
       },
       {
         "en": "calculation does not automatically support database filtering or sorting.",
-        "ru": "не даёт автоматически фильтрацию или сортировку в БД."
+        "ru": "Значение, вычисленное для вывода, может быть недоступно при отборе и сортировке в базе."
       },
       {
         "en": "Choose supported provider and consumer capabilities on the target release; do not assume every virtual",
-        "ru": "Проверьте возможности provider и consumer в вашем релизе: не каждый virtual element поддерживает"
+        "ru": "Уточните, какие операции с виртуальными полями поддерживают сервис и клиент"
       },
       {
         "en": "element can push filters or ordering down.",
-        "ru": "передачу фильтра или сортировки в БД."
+        "ru": "в вашем релизе."
       }
     ],
     "description": {
       "en": "The table starts with the operation required of a calculated value. Display enrichment can use a batched remote lookup if missing data and call counts are handled. Filtering before paging requires correct whole-result semantics, potentially through a pushed predicate or persisted value. Large-list sorting needs a supported model with stable global ordering, while aggregation needs the correct grain, units and currency.\n\nThe rejected shortcut enriches and sorts only the current page. It cannot produce the true top ten across a million candidates. A correct display calculation is not enough for database filtering or sorting. Verify the provider and consumer capabilities supported by the target release.",
-      "ru": "Таблица начинает выбор с операции, нужной для вычисленного значения. Для дополнения вывода можно использовать batch remote lookup, учитывая число вызовов и отсутствие данных. Фильтр до paging требует правильного результата по всему набору: например, условия в БД или сохранённого значения. Для большого списка нужна глобальная стабильная сортировка, для агрегации — верная детализация, единицы и валюта.\n\nОшибочный короткий путь дополняет и сортирует только текущую страницу. Он не найдёт настоящие лучшие десять строк из миллиона. Верного вычисления для показа недостаточно для фильтрации или сортировки в БД. Возможности provider и consumer проверяют для целевого релиза."
+      "ru": "Если значение нужно только для вывода, получите его для нескольких строк одним запросом и обработайте пропуски. Для фильтрации и сортировки оно должно быть доступно до разбиения на страницы. По одной странице нельзя определить первую десятку из миллиона записей.\n\nПроверьте, поддерживает ли релиз нужные операции. Иногда лучше хранить значение или вычислять его в базе. Для итогов согласуйте уровень группировки, единицы и валюту. Измерьте число вызовов и время ответа."
     }
   },
   {
@@ -1420,11 +1420,11 @@
     "labels": [
       {
         "en": "Copying a structure does not clone its referenced object",
-        "ru": "Копия структуры не клонирует объект по ссылке"
+        "ru": "Что копируется вместе со структурой"
       },
       {
         "en": "Before: both structures contain note = Draft and a reference to the same pricing object",
-        "ru": "До изменения: обе структуры содержат note = Draft и ссылку на один объект цены"
+        "ru": "У обеих структур в поле note сначала стоит Draft, а price_ref указывает на один и тот же объект."
       },
       {
         "en": "ls_original",
@@ -1460,11 +1460,11 @@
       },
       {
         "en": "ONE PRICING OBJECT",
-        "ru": "ОДИН ОБЪЕКТ ЦЕНЫ"
+        "ru": "ОБЩИЙ ОБЪЕКТ"
       },
       {
         "en": "amount: 100 -> 120 EUR",
-        "ru": "amount: 100 -> 120 EUR"
+        "ru": "amount 100 → 120 EUR"
       },
       {
         "en": "Mutation is visible through either reference.",
@@ -1472,16 +1472,16 @@
       },
       {
         "en": "The copied string changes independently. Clearing one reference leaves the other usable. A snapshot must",
-        "ru": "Скопированная строка меняется независимо. Очистка одной ссылки не стирает другую. Для snapshot явно"
+        "ru": "Строка копируется по значению. Если очистить одну ссылку, вторая сохранит доступ к объекту."
       },
       {
         "en": "define how mutable referenced objects are handled.",
-        "ru": "определите, что делать с изменяемыми объектами по ссылке."
+        "ru": "Чтобы сохранить состояние на момент копирования, решите, как копировать данные объекта."
       }
     ],
     "description": {
       "en": "Both structures initially contain the string Draft and a reference to the same pricing object. After copying, changing ls_copy-note to Revised changes only that structure's string value; ls_original-note stays Draft. In contrast, changing the referenced amount from 100 to 120 EUR affects the single shared object and is visible through either reference.\n\nClearing one reference does not invalidate the other. A getter that returns such a reference can expose mutable state even when the surrounding structure was copied. A snapshot must define how referenced mutable objects are handled. The arrows describe object identity, not physical addresses or memory-sharing optimizations.",
-      "ru": "Изначально обе структуры содержат строку Draft и ссылку на один объект цены. После копирования изменение ls_copy-note на Revised меняет только строковое значение этой структуры; ls_original-note остаётся Draft. А изменение суммы по ссылке со 100 на 120 EUR затрагивает единственный общий объект и видно через обе ссылки.\n\nОчистка одной ссылки не делает другую недействительной. Getter, возвращающий такую ссылку, может открыть доступ к изменяемому состоянию даже при копировании внешней структуры. Для snapshot нужно явно определить обработку изменяемых объектов по ссылке. Стрелки показывают идентичность объектов, а не адреса памяти или внутреннюю оптимизацию хранения."
+      "ru": "После копирования полю ls_copy-note присвоили значение Revised. В ls_original-note осталось Draft. Обе ссылки price_ref по-прежнему указывают на один объект. Если через одну из них изменить сумму со 100 до 120 EUR, вторая покажет те же 120 EUR.\n\nCLEAR очищает только одну ссылку. Метод, который возвращает копию структуры, всё ещё может дать доступ к изменяемому объекту. Для независимого снимка определите, какие данные этого объекта нужно скопировать."
     }
   },
   {
@@ -1489,11 +1489,11 @@
     "labels": [
       {
         "en": "Small numeric examples expose three different contracts",
-        "ru": "Малые примеры выявляют три разных правила"
+        "ru": "Преобразование, округление и поиск максимума"
       },
       {
         "en": "Representability, business rounding, and accumulator initialization are separate decisions",
-        "ru": "Точность преобразования, округление и начальное значение — отдельные решения"
+        "ru": "Три примера, в которых одна деталь меняет результат."
       },
       {
         "en": "LOSSLESS CONVERSION",
@@ -1517,15 +1517,15 @@
       },
       {
         "en": "Target: 3 characters",
-        "ru": "Цель: 3 символа"
+        "ru": "Поле на 3 символа"
       },
       {
         "en": "EXACT rejects the lost D.",
-        "ru": "EXACT отвергает потерю D."
+        "ru": "EXACT не даст потерять D."
       },
       {
         "en": "Half-up to 2 decimals",
-        "ru": "Half-up до 2 знаков"
+        "ru": "До сотых (half-up)"
       },
       {
         "en": "Calculation",
@@ -1537,7 +1537,7 @@
       },
       {
         "en": "Round each line, then sum",
-        "ru": "Округлить строки, сложить"
+        "ru": "Округлить до сложения"
       },
       {
         "en": "0.01 + 0.01",
@@ -1549,7 +1549,7 @@
       },
       {
         "en": "Sum 0.005 + 0.005, then round",
-        "ru": "Сложить 0.005 + 0.005, округлить"
+        "ru": "Сложить 0.005 и 0.005"
       },
       {
         "en": "round(0.010)",
@@ -1561,24 +1561,24 @@
       },
       {
         "en": "MAX of {-8, -3}: correct result = -3",
-        "ru": "MAX {-8, -3}: верный результат = -3"
+        "ru": "Максимум из −8 и −3 равен −3"
       },
       {
         "en": "Starting the accumulator at 0 invents a larger candidate that is not in the input.",
-        "ru": "Начальное значение 0 создаёт больший кандидат, которого нет во входных данных."
+        "ru": "Если начать с нуля, он окажется больше обоих чисел, хотя его нет в наборе."
       },
       {
         "en": "Formatting is not validation. Specify rounding stage and mode, and define empty-input semantics before",
-        "ru": "Форматирование — не проверка. Задайте этап и режим округления, а также результат для пустого ввода,"
+        "ru": "Формат вывода не проверяет данные. Отдельно задайте момент и способ округления,"
       },
       {
         "en": "choosing an expression.",
-        "ru": "прежде чем выбирать выражение."
+        "ru": "а для пустого набора решите, нужен ли результат."
       }
     ],
     "description": {
       "en": "The first example attempts to place ABCD into a three-character target: EXACT rejects the loss of D. The second fixes half-up rounding to two decimals. Rounding two 0.005 lines individually yields 0.02, while adding them before rounding yields 0.01. The stage of rounding therefore changes the business result.\n\nThe third example is unrelated to rounding: the maximum of -8 and -3 is -3, but initializing its accumulator to zero introduces a value absent from the input. Specify lossless conversion, rounding policy and empty-input behavior separately. These exercise assumptions are not a universal currency rule, and display formatting does not validate data.",
-      "ru": "Первый пример пытается поместить ABCD в поле длиной три символа: EXACT отвергает потерю D. Во втором задан half-up до двух знаков. Округление двух строк 0.005 по отдельности даёт сумму 0.02, а сложение до округления — 0.01. Значит, этап округления меняет бизнес-результат.\n\nТретий пример не связан с округлением: максимум -8 и -3 равен -3. Начальный ноль добавляет кандидат, которого во входных данных нет. Преобразование без потерь, правила округления и поведение при пустом вводе задают отдельно. Условия упражнения не являются общим правилом для валют. Форматирование вывода не проверяет данные."
+      "ru": "Строка ABCD не помещается в поле длиной три символа. EXACT вызывает исключение, чтобы не потерять D.\n\nВ режиме half-up при равном расстоянии до двух значений выбирают то, что дальше от нуля. Если округлить каждую из двух сумм по 0,005 до сотых, получится 0,01 + 0,01 = 0,02. Если сначала сложить, получится 0,01. Правило зависит от документа и валюты.\n\nМаксимум из −8 и −3 равен −3. Начните сравнение с первого числа, иначе начальный ноль исказит результат. Пустой набор обработайте отдельно."
     }
   },
   {
@@ -1586,15 +1586,15 @@
     "labels": [
       {
         "en": "An empty set and an empty selection range are not alike",
-        "ru": "Пустой набор прав — не пустой selection range"
+        "ru": "Повтор ключа при INSERT и пустой диапазон в IN"
       },
       {
         "en": "Two boundary cases that need an explicit business policy",
-        "ru": "Две границы, для которых нужно явное бизнес-правило"
+        "ru": "В первом примере повторяется ключ строки. Во втором у пользователя нет доступа ни к одному заводу."
       },
       {
         "en": "UNIQUE INTERNAL-TABLE INSERT",
-        "ru": "INSERT С УНИКАЛЬНЫМ КЛЮЧОМ"
+        "ru": "УНИКАЛЬНЫЙ ПЕРВИЧНЫЙ КЛЮЧ"
       },
       {
         "en": "Key",
@@ -1602,7 +1602,7 @@
       },
       {
         "en": "Saved amount",
-        "ru": "Сохранённая сумма"
+        "ru": "Сумма в таблице"
       },
       {
         "en": "7",
@@ -1614,15 +1614,15 @@
       },
       {
         "en": "Try key 7 / amount 20",
-        "ru": "Вставить ключ 7 / сумму 20"
+        "ru": "Вставить строку с ключом 7 и суммой 20"
       },
       {
         "en": "Duplicate: not an update.",
-        "ru": "Дубликат не обновляет."
+        "ru": "INSERT вернёт sy-subrc = 4."
       },
       {
         "en": "Existing amount remains 10.",
-        "ru": "Прежняя сумма остаётся 10."
+        "ru": "Сумма останется равной 10."
       },
       {
         "en": "NO PERMITTED PLANTS",
@@ -1634,28 +1634,28 @@
       },
       {
         "en": "IN initial_range means no restriction.",
-        "ru": "IN initial_range не ограничивает выборку."
+        "ru": "Пустой диапазон в IN не ограничивает выборку."
       },
       {
         "en": "No authorization must return no rows or reject",
-        "ru": "Нет прав — верните пустой результат или отказ"
+        "ru": "Если нет разрешённых заводов, до запроса"
       },
       {
         "en": "before the otherwise unrestricted query.",
-        "ru": "до иначе неограниченного запроса."
+        "ru": "верните пустой результат или отказ."
       },
       {
         "en": "Duplicate rejection does not define a merge policy. Empty authorization is not an optional empty filter;",
-        "ru": "Отказ от дубликата не задаёт слияние данных. Пустые права — не необязательный фильтр;"
+        "ru": "При повторе ключа решение о замене или объединении данных принимает приложение."
       },
       {
         "en": "keep the permission decision explicit.",
-        "ru": "решение о доступе должно быть явным."
+        "ru": "Пустой список прав обработайте отдельно от необязательных фильтров поиска."
       }
     ],
     "description": {
       "en": "The left example uses single-line INSERT INTO TABLE with a unique primary key. Key 7 already has amount 10; attempting key 7 with amount 20 is a duplicate, not an update, so the original amount remains. Whether duplicates are acceptable or need merging is a separate business decision.\n\nThe right example concerns authorization. An initial selection range used with IN means no restriction, whereas an empty list of permitted plants must not grant unrestricted access. Return no rows or reject before the otherwise unrestricted query. Other insertion forms and key-conflict cases require their own documented handling; do not generalize this specific example.",
-      "ru": "Слева используется однострочный INSERT INTO TABLE с уникальным первичным ключом. Для ключа 7 уже сохранена сумма 10. Попытка вставить ключ 7 с суммой 20 создаёт дубликат, а не обновление, поэтому остаётся 10. Допустимы ли дубликаты и нужно ли слияние данных — отдельное бизнес-решение.\n\nСправа показана авторизация. Initial selection range в условии IN не ограничивает выборку. Но пустой список разрешённых заводов не должен давать полный доступ. Верните пустой результат или отказ до выполнения иначе неограниченного запроса. Для других форм INSERT и конфликтов ключей нужны отдельные правила обработки."
+      "ru": "В таблице уже есть строка с ключом 7 и суммой 10. При попытке добавить одну строку с тем же уникальным первичным ключом и суммой 20 оператор INSERT INTO TABLE возвращает sy-subrc = 4. Старая сумма не меняется. Для других видов вставки и конфликтов вторичного ключа правила могут отличаться.\n\nВ другом примере у пользователя нет разрешённых заводов. Пустая таблица диапазонов в условии IN вообще не ограничит выборку. До запроса верните отказ или пустой результат."
     }
   },
   {
@@ -1663,11 +1663,11 @@
     "labels": [
       {
         "en": "Same call shape does not prove the same behavior",
-        "ru": "Одинаковая сигнатура не гарантирует поведение"
+        "ru": "Одна сигнатура, разные условия расчёта"
       },
       {
         "en": "Shared quote contract: accept every positive quantity; return the requested currency",
-        "ru": "Общий quote-контракт: любое положительное количество и запрошенная валюта"
+        "ru": "По договорённости цена доступна для любого положительного количества в запрошенной валюте."
       },
       {
         "en": "quote(quantity = 1,",
@@ -1679,23 +1679,23 @@
       },
       {
         "en": "Provider A: 12 EUR",
-        "ru": "Provider A: 12 EUR"
+        "ru": "Поставщик A · 12 EUR"
       },
       {
         "en": "Accepts the promised input.",
-        "ru": "Принимает обещанный ввод."
+        "ru": "Рассчитал цену одной единицы."
       },
       {
         "en": "Provider B: minimum quantity 10",
-        "ru": "Provider B: минимум 10"
+        "ru": "Поставщик B · минимум 10"
       },
       {
         "en": "Breaks the shared precondition.",
-        "ru": "Нарушает общее предусловие."
+        "ru": "Добавил недопустимое ограничение."
       },
       {
         "en": "Change request",
-        "ru": "Нужное изменение"
+        "ru": "Что требуется"
       },
       {
         "en": "Contract-preserving direction",
@@ -1703,7 +1703,7 @@
       },
       {
         "en": "Different inherited implementation",
-        "ru": "Другая унаследованная реализация"
+        "ru": "Изменить унаследованный метод"
       },
       {
         "en": "REDEFINITION keeps the signature",
@@ -1711,24 +1711,24 @@
       },
       {
         "en": "Optional simulation capability",
-        "ru": "Необязательная симуляция"
+        "ru": "Пробный расчёт по запросу"
       },
       {
         "en": "Separate capability; honest unsupported result",
-        "ru": "Отдельная возможность; честный отказ"
+        "ru": "Отдельный интерфейс или явный отказ"
       },
       {
         "en": "The interface supports common dispatch across unrelated classes. It does not enforce business",
-        "ru": "Интерфейс позволяет единый вызов разных классов, но не гарантирует бизнес-взаимозаменяемость."
+        "ru": "Общий интерфейс позволяет вызывать разные классы одинаково. Их поведение нужно проверить отдельно."
       },
       {
         "en": "substitutability. Shared code alone does not justify a superclass.",
-        "ru": "Общий код сам по себе не оправдывает superclass."
+        "ru": "Повторяющийся код сам по себе не требует общего суперкласса."
       }
     ],
     "description": {
       "en": "The shared quote contract accepts every positive quantity and returns the requested currency. The same call for quantity 1 in EUR reaches two providers. Provider A returns 12 EUR; provider B demands a minimum quantity of 10 and therefore rejects input promised by the shared contract. Matching parameter types do not prevent this behavioral violation.\n\nThe lower table separates a different inherited implementation, using REDEFINITION with the same signature, from a genuinely optional simulation capability. Downcasting callers does not repair the broken promise. This is a hypothetical contract: a narrower published input domain would change the assessment. Shared code alone does not justify inheritance.",
-      "ru": "Общий quote-контракт принимает любое положительное количество и возвращает запрошенную валюту. Один вызов с quantity 1 и EUR направляется двум поставщикам. Provider A возвращает 12 EUR. Provider B требует минимум 10 и отвергает ввод, обещанный общим контрактом. Совпадение типов параметров не предотвращает это нарушение поведения.\n\nНижняя таблица отделяет другую унаследованную реализацию через REDEFINITION с прежней сигнатурой от действительно необязательной симуляции. Downcast у вызывающего кода не исправляет нарушенное обещание. Контракт здесь условный: более узкий опубликованный диапазон ввода изменил бы оценку. Одного общего кода недостаточно для выбора наследования."
+      "ru": "Интерфейс обещает цену для любого положительного количества в нужной валюте. На запрос одной единицы поставщик A возвращает 12 EUR. Поставщик B требует минимум десять штук. Сигнатура та же, но клиент уже не может заменить A на B без изменения условий.\n\nREDEFINITION позволяет изменить реализацию унаследованного метода с сохранением сигнатуры. Для необязательного пробного расчёта выделите отдельный интерфейс или предусмотрите явный ответ о недоступности операции."
     }
   },
   {
@@ -1736,11 +1736,11 @@
     "labels": [
       {
         "en": "Construction must protect a real invariant",
-        "ru": "Создание объектов должно защищать нужное правило"
+        "ru": "Как фабрика подбирает совместимые объекты"
       },
       {
         "en": "Worked family: provider A serializer must be paired with provider A sender",
-        "ru": "Пример семейства: serializer A работает только с sender A"
+        "ru": "Сериализатор поставщика A работает только с отправителем A. Для B нужна своя пара."
       },
       {
         "en": "Approach",
@@ -1752,19 +1752,19 @@
       },
       {
         "en": "Use when",
-        "ru": "Когда полезен"
+        "ru": "Когда подходит"
       },
       {
         "en": "Simple factory",
-        "ru": "Simple factory"
+        "ru": "Простая фабрика"
       },
       {
         "en": "Explicit supported choice",
-        "ru": "Явный выбор из вариантов"
+        "ru": "Явный выбор реализации"
       },
       {
         "en": "Small, stable implementation set",
-        "ru": "Мало стабильных реализаций"
+        "ru": "Вариантов мало, меняются редко"
       },
       {
         "en": "Factory Method",
@@ -1772,11 +1772,11 @@
       },
       {
         "en": "Creator subclass supplies object",
-        "ru": "Объект задаёт подкласс creator"
+        "ru": "Объект создаёт подкласс"
       },
       {
         "en": "Creator extension is intentional",
-        "ru": "Creator должен расширяться"
+        "ru": "Разным подклассам нужны разные объекты"
       },
       {
         "en": "Abstract Factory",
@@ -1784,43 +1784,43 @@
       },
       {
         "en": "Factory supplies related family",
-        "ru": "Фабрика создаёт семейство"
+        "ru": "Фабрика создаёт набор объектов"
       },
       {
         "en": "Products must remain compatible",
-        "ru": "Продукты должны быть совместимы"
+        "ru": "Важна совместимость объектов"
       },
       {
         "en": "PROVIDER A FAMILY",
-        "ru": "СЕМЕЙСТВО PROVIDER A"
+        "ru": "ПОСТАВЩИК A"
       },
       {
         "en": "Serializer",
-        "ru": "Serializer"
+        "ru": "Сериализатор"
       },
       {
         "en": "Sender",
-        "ru": "Sender"
+        "ru": "Отправитель"
       },
       {
         "en": "Validate family; reject unsupported provider.",
-        "ru": "Проверьте семейство; неизвестный provider — отказ."
+        "ru": "Неизвестного поставщика нужно отклонить."
       },
       {
         "en": "PROVIDER B FAMILY",
-        "ru": "СЕМЕЙСТВО PROVIDER B"
+        "ru": "ПОСТАВЩИК B"
       },
       {
         "en": "Serializer",
-        "ru": "Serializer"
+        "ru": "Сериализатор"
       },
       {
         "en": "Sender",
-        "ru": "Sender"
+        "ru": "Отправитель"
       },
       {
         "en": "Validate family; reject unsupported provider.",
-        "ru": "Проверьте семейство; неизвестный provider — отказ."
+        "ru": "Неизвестного поставщика нужно отклонить."
       },
       {
         "en": "X",
@@ -1828,20 +1828,20 @@
       },
       {
         "en": "A factory is useful here because an A/B mixed pair is invalid.",
-        "ru": "Фабрика полезна: смешанная пара A/B недопустима."
+        "ru": "Фабрика исключает несовместимую пару объектов A и B."
       },
       {
         "en": "A static method returning an object is not automatically Factory Method. Do not create a product-family",
-        "ru": "Static-метод, возвращающий объект, ещё не Factory Method. Не вводите семейства продуктов"
+        "ru": "Сам по себе статический метод создания ещё не реализует паттерн Factory Method."
       },
       {
         "en": "abstraction when there is only one trivial product.",
-        "ru": "ради одного простого объекта."
+        "ru": "Для одного простого объекта фабрика семейств обычно избыточна."
       }
     ],
     "description": {
       "en": "The table distinguishes a simple factory's explicit choice among supported implementations, a Factory Method supplied by a creator subclass, and an Abstract Factory creating related products. The worked example has two families: provider A pairs its serializer with its sender, and provider B does the same. The crossed connection rejects a mixed A/B pair because it violates the stated compatibility rule.\n\nHere the family abstraction protects a concrete invariant; validate the provider and reject unsupported choices. A static creation method is not automatically the Factory Method pattern. Avoid unnecessary families for one trivial product, and do not infer security, released-API eligibility or transaction guarantees from pattern names.",
-      "ru": "Таблица различает явный выбор реализации в Simple factory, создание через подкласс creator в Factory Method и выпуск связанных продуктов в Abstract Factory. В примере два семейства: provider A объединяет свои serializer и sender, provider B — свои. Перечёркнутая связь запрещает смешанную пару A/B, нарушающую заданное правило совместимости.\n\nЗдесь семейство защищает конкретное условие: provider нужно проверить, неизвестный вариант — отклонить. Static-метод создания сам по себе не является паттерном Factory Method. Для одного простого продукта семейство обычно избыточно. Название паттерна не гарантирует безопасность, released-статус API или свойства транзакции."
+      "ru": "Простая фабрика выбирает реализацию из известного списка. В Factory Method выбор поручают подклассу. Abstract Factory создаёт семейство совместимых объектов, например сериализатор и отправитель одного поставщика.\n\nВ этом примере сериализатор A несовместим с отправителем B. Фабрика проверяет поставщика и отклоняет неизвестный вариант. Сам паттерн не определяет права доступа, статус API или границы транзакции."
     }
   },
   {
@@ -1849,23 +1849,23 @@
     "labels": [
       {
         "en": "An event callback is not a durable delivery record",
-        "ru": "Callback события — не запись о надёжной доставке"
+        "ru": "Как доставить событие и распознать повтор"
       },
       {
         "en": "Two notification paths, then a separate lifetime problem hidden in a singleton",
-        "ru": "Два пути уведомления и отдельная проблема состояния Singleton"
+        "ru": "Сравните обновление ALV внутри программы и отправку события в другую систему."
       },
       {
         "en": "IN-PROCESS OBSERVER",
-        "ru": "OBSERVER ВНУТРИ ПРОЦЕССА"
+        "ru": "ЛОКАЛЬНЫЙ НАБЛЮДАТЕЛЬ (OBSERVER)"
       },
       {
         "en": "Publisher raises event",
-        "ru": "Publisher создаёт event"
+        "ru": "Объект вызывает событие"
       },
       {
         "en": "Registered handler",
-        "ru": "Зарегистрированный handler"
+        "ru": "Срабатывает обработчик"
       },
       {
         "en": "ALV refresh",
@@ -1873,44 +1873,44 @@
       },
       {
         "en": "DURABLE BUSINESS INTEGRATION",
-        "ru": "НАДЁЖНАЯ БИЗНЕС-ИНТЕГРАЦИЯ"
+        "ru": "ДОСТАВКА В ДРУГУЮ СИСТЕМУ"
       },
       {
         "en": "Committed transition",
-        "ru": "Переход зафиксирован"
+        "ru": "Изменение сохранено"
       },
       {
         "en": "Publication / delivery",
-        "ru": "Публикация / доставка"
+        "ru": "Публикация и доставка"
       },
       {
         "en": "Idempotent consumer",
-        "ru": "Идемпотентный consumer"
+        "ru": "Проверка на повтор"
       },
       {
         "en": "Failure recovery needs persisted correlation and a delivery owner.",
-        "ru": "Для восстановления нужны сохранённая связь и ответственный за доставку."
+        "ru": "Для повтора сохраните связь события с операцией и определите, кто отвечает за доставку."
       },
       {
         "en": "Singleton trap: test A caches approver A; test B reuses A unexpectedly.",
-        "ru": "Ловушка Singleton: тест A сохранил approver A; тест B неожиданно использовал A."
+        "ru": "Тест A сохранил согласующего в Singleton. Тест B по ошибке использовал его снова."
       },
       {
         "en": "Pass request context explicitly; a session singleton is not landscape-wide state.",
-        "ru": "Передавайте контекст явно; session Singleton не хранит состояние всей системы."
+        "ru": "Передавайте данные заявки явно. Singleton действует в пределах внутренней сессии."
       },
       {
         "en": "A local event does not gain durability from its name. A durable consumer must tolerate duplicate or",
-        "ru": "Имя локального event не делает доставку надёжной. Consumer должен учитывать дубликаты и"
+        "ru": "Регистрация обработчика не сохраняет событие для повторной доставки. Получатель должен уметь"
       },
       {
         "en": "stale events according to the actual delivery contract.",
-        "ru": "устаревшие события согласно реальному контракту доставки."
+        "ru": "распознавать дубли и устаревшие события по правилам обмена."
       }
     ],
     "description": {
       "en": "The upper path is an in-process Observer: a publisher raises an event, a registered handler receives it, and the ALV refreshes. The lower path is durable business integration: a committed transition leads to publication and delivery, then an idempotent consumer. Recovery requires persisted correlation and an explicit delivery owner; local ABAP Objects callbacks do not provide these guarantees automatically.\n\nThe separate Singleton example shows test A caching approver A and test B unexpectedly reusing that state. Pass request context explicitly and verify the actual service lifetime. A session Singleton is not landscape-wide state, and durable consumers must handle duplicates or stale events according to their delivery contract.",
-      "ru": "Верхний путь — Observer внутри процесса: publisher создаёт event, зарегистрированный handler получает его и обновляет ALV. Нижний путь — надёжная бизнес-интеграция: зафиксированное изменение публикуется и доставляется идемпотентному consumer. Для восстановления нужны сохранённая связь и ответственный за доставку. Локальный callback ABAP Objects не предоставляет эти гарантии автоматически.\n\nОтдельный пример Singleton показывает, как тест A сохраняет approver A, а тест B неожиданно использует старое состояние. Передавайте контекст запроса явно и проверяйте время жизни сервиса. Session Singleton не хранит общее состояние всей системы. Consumer должен обрабатывать дубликаты и устаревшие события по контракту доставки."
+      "ru": "В программе ABAP зарегистрированный обработчик события может обновить ALV. Чтобы запустить внешний процесс после фиксации данных, нужны публикация и доставка. Сохраните связь события с операцией, назначьте ответственного за доставку и предусмотрите обработку дублей и устаревших событий.\n\nОтдельный риск связан с Singleton. В одной внутренней сессии тест B может получить согласующего, которого сохранил тест A. Передавайте данные конкретной заявки явно."
     }
   },
   {
@@ -1918,15 +1918,15 @@
     "labels": [
       {
         "en": "A source revision is not a deployed runtime",
-        "ru": "Версия исходников — не работающая система"
+        "ru": "Как проверить поставку кода в целевой системе"
       },
       {
         "en": "Worked release evidence: connect commit REV-42 to delivery D-17 and target system TST",
-        "ru": "Пример релиза: свяжите commit REV-42, поставку D-17 и целевую систему TST"
+        "ru": "В примере версия REV-42 входит в поставку D-17 для тестовой системы TST."
       },
       {
         "en": "Evidence layer",
-        "ru": "Уровень доказательства"
+        "ru": "Что проверяем"
       },
       {
         "en": "What it establishes",
@@ -1934,19 +1934,19 @@
       },
       {
         "en": "What it does not prove",
-        "ru": "Чего не доказывает"
+        "ru": "Что проверить отдельно"
       },
       {
         "en": "Git commit REV-42",
-        "ru": "Git commit REV-42"
+        "ru": "Коммит REV-42 в Git"
       },
       {
         "en": "Reviewable source revision",
-        "ru": "Версию кода для ревью"
+        "ru": "Версию исходного кода"
       },
       {
         "en": "Target activation or import",
-        "ru": "Активацию или импорт"
+        "ru": "Импорт и активацию"
       },
       {
         "en": "abapGit source transfer",
@@ -1954,23 +1954,23 @@
       },
       {
         "en": "Supported objects transferred",
-        "ru": "Перенос поддержанных объектов"
+        "ru": "Перенос поддерживаемых объектов"
       },
       {
         "en": "Complete productive delivery",
-        "ru": "Полную поставку в production"
+        "ru": "Поставку в рабочую систему"
       },
       {
         "en": "Target checks for REV-42",
-        "ru": "Проверки REV-42"
+        "ru": "Проверки REV-42 в TST"
       },
       {
         "en": "Recorded syntax / ATC / tests",
-        "ru": "Записанные syntax / ATC / tests"
+        "ru": "Итоги проверки синтаксиса, ATC и тестов"
       },
       {
         "en": "Every external integration",
-        "ru": "Все внешние интеграции"
+        "ru": "Внешние интеграции"
       },
       {
         "en": "Delivery D-17 into TST",
@@ -1978,11 +1978,11 @@
       },
       {
         "en": "Recorded import and revision",
-        "ru": "Импорт и его версию"
+        "ru": "Импорт конкретной версии"
       },
       {
         "en": "Service works until tested",
-        "ru": "Работу сервиса без проверки"
+        "ru": "Работу сервиса"
       },
       {
         "en": "CHOOSE THE TARGET ROUTE",
@@ -1990,60 +1990,60 @@
       },
       {
         "en": "Product, software component,",
-        "ru": "Продукт, software component,"
+        "ru": "Уточнить продукт, компонент"
       },
       {
         "en": "transport or delivery package.",
-        "ru": "transport или delivery package."
+        "ru": "и доступный способ переноса."
       },
       {
         "en": "VERIFY PREREQUISITES",
-        "ru": "ПРОВЕРИТЬ УСЛОВИЯ"
+        "ru": "УСЛОВИЯ ИМПОРТА"
       },
       {
         "en": "Dependency versions, import",
-        "ru": "Версии зависимостей, порядок"
+        "ru": "Проверить версии и порядок"
       },
       {
         "en": "order, service and",
-        "ru": "импорта, настройки сервиса"
+        "ru": "импорта зависимостей,"
       },
       {
         "en": "communication setup.",
-        "ru": "и communication."
+        "ru": "сервис и подключения."
       },
       {
         "en": "OBSERVE THE TARGET",
-        "ru": "ПРОВЕРИТЬ РЕЗУЛЬТАТ"
+        "ru": "ПРОВЕРКА В TST"
       },
       {
         "en": "Revision readback, smoke test,",
-        "ru": "Версию, smoke test,"
+        "ru": "Проверить версию, вызов сервиса"
       },
       {
         "en": "denied-user check, recovery",
-        "ru": "отказ в доступе, ответственного"
+        "ru": "и отказ в доступе. Назначить"
       },
       {
         "en": "owner.",
-        "ru": "за восстановление."
+        "ru": "ответственного за восстановление."
       },
       {
         "en": "Local lint and mock tests are useful evidence with a narrower scope.",
-        "ru": "Local lint и mock-тесты полезны, но дают более узкое доказательство."
+        "ru": "Локальные проверки кода и тесты с подстановками не подтверждают работу сервиса в TST."
       },
       {
         "en": "abapGit and gCTS are different tools. BTP ABAP environment delivery choices must not be imposed on every",
-        "ru": "abapGit и gCTS — разные инструменты. Поставку BTP ABAP environment нельзя навязывать всем"
+        "ru": "У abapGit и gCTS разные задачи. Варианты поставки для SAP BTP ABAP environment"
       },
       {
         "en": "ABAP Cloud product or landscape.",
-        "ru": "ABAP Cloud-продуктам и системам."
+        "ru": "могут не подходить для других продуктов ABAP Cloud."
       }
     ],
     "description": {
       "en": "The evidence table links reviewed source REV-42 to delivery D-17 and target system TST without treating them as interchangeable proof. A Git commit identifies source; abapGit transfers supported objects; recorded target checks establish their stated syntax, ATC and test results; an import record identifies what was delivered. None alone proves a working service and every external integration.\n\nChoose the product's supported delivery route, verify dependency versions, import order and communication setup, then inspect the target revision and run smoke and denied-user checks. Name a recovery owner. Local lint and mocks have narrower scope, while abapGit, gCTS and BTP-specific delivery options remain distinct.",
-      "ru": "Таблица связывает проверенный код REV-42, поставку D-17 и систему TST, не считая их одинаковыми доказательствами. Git commit определяет исходники; abapGit переносит поддерживаемые объекты; записи проверок подтверждают указанные результаты syntax, ATC и тестов; запись импорта показывает, что доставлено. Ни один пункт отдельно не доказывает работу сервиса и всех внешних интеграций.\n\nВыберите поддерживаемый продуктом способ поставки, проверьте версии зависимостей, порядок импорта и communication setup. Затем сверьте версию в целевой системе, выполните smoke test и проверку отказа в доступе, назначьте ответственного за восстановление. Local lint и mocks дают более узкое доказательство; abapGit, gCTS и способы поставки BTP различаются."
+      "ru": "Коммит REV-42 определяет версию исходников. Через abapGit можно перенести поддерживаемые объекты. Журнал импорта поставки D-17 в TST показывает, какая версия попала в систему. Сверьте результат активации, проверки синтаксиса, ATC и тестов именно для неё.\n\nСпособ поставки зависит от продукта. Проверьте версии и порядок импорта зависимостей, сервис и подключения. Вызовите сервис с правами и без них, проверьте интеграции и назначьте ответственного за восстановление."
     }
   }
 ]

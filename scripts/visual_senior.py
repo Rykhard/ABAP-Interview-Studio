@@ -39,10 +39,10 @@ def _control():
     txt(d, 475, 207, 'Untouched fields stay untouched', 17, TEAL, True)
     _text_lines(d, 475, 180, ['Amount remains 120 EUR in all three cases.',
                              'Do not turn every control flag on.'], 14)
-    note(d, 'Use the generated field control or UPDATE FIELDS contract. Trace payload mapping and determinations; do not use IS INITIAL as a universal presence test.')
+    note(d, 'Mark at least one writable non-key field per updated row. Skip UPDATE when no such field is marked. IS INITIAL alone cannot show whether a field was supplied.')
     return make('senior-control-presence', 'EML update intent: absent versus clear',
                 'SRAP-06 SRAP-12 HTTP-07 HTTP-09',
-                'The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.',
+                'The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.',
                 'How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?',
                 'This is a worked mapping example. Actual generated EML types, UPDATE FIELDS syntax, protocol nullability, and business validation remain authoritative.', d)
 

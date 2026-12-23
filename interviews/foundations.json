@@ -1,0 +1,702 @@
+[
+  {
+    "questionId": "ABAP-04",
+    "correct": true,
+    "en": {
+      "question": "A loop uses ASSIGNING. Does changing a non-key status through its field symbol update the table row immediately?",
+      "why": "The field symbol points directly to the current row. Changing its non-key status takes effect without a separate MODIFY.",
+      "probe": "If the loop used INTO, how would you persist the change in the table?"
+    },
+    "ru": {
+      "question": "Цикл использует ASSIGNING. Если изменить неключевое поле статуса через полевой символ, изменится ли сразу строка таблицы?",
+      "why": "Полевой символ указывает прямо на текущую строку. Для изменения статуса отдельный MODIFY не требуется.",
+      "probe": "Как записать новый статус в таблицу, если цикл использует INTO?"
+    }
+  },
+  {
+    "questionId": "ABAP-03",
+    "correct": false,
+    "en": {
+      "question": "A standard table is sorted by plant, then material. Is BINARY SEARCH by material alone reliable across plants?",
+      "why": "A smaller material number can appear in the next plant. Binary search needs the search fields to come first in ascending order.",
+      "probe": "Which sort order would support searches both by material and by material plus plant?"
+    },
+    "ru": {
+      "question": "Стандартную таблицу отсортировали по заводу, затем по материалу. Надёжен ли BINARY SEARCH по номеру материала без указания завода?",
+      "why": "У следующего завода номер материала может оказаться меньше. При сортировке по возрастанию поля поиска должны идти первыми и в том же порядке.",
+      "probe": "Какая сортировка подойдёт и для поиска по материалу, и для поиска по материалу вместе с заводом?"
+    }
+  },
+  {
+    "questionId": "BASE-14",
+    "correct": true,
+    "en": {
+      "question": "A caller passes zero for an optional quantity. Will IS SUPPLIED be true inside the method?",
+      "why": "IS SUPPLIED checks whether the caller passed an argument. Zero is a supplied value even though it is initial for an integer.",
+      "probe": "How would you distinguish an omitted quantity from zero if a wrapper forwards its local variable every time?"
+    },
+    "ru": {
+      "question": "При вызове метода явно передали ноль в необязательный параметр количества. Сработает ли IS SUPPLIED?",
+      "why": "IS SUPPLIED проверяет сам факт передачи аргумента. Ноль передан явно, хотя для целого числа это начальное значение.",
+      "probe": "Как отличить пропуск от нуля, если обёртка каждый раз передаёт локальную переменную?"
+    }
+  },
+  {
+    "questionId": "ABAP-06",
+    "correct": false,
+    "en": {
+      "question": "In classic DDIC, does setting a domain’s value table automatically validate country codes imported via ABAP SQL?",
+      "why": "The value table suggests a check table when someone defines a foreign key. A direct database write can bypass screen checks.",
+      "probe": "Where would you validate imported country codes if the write API accepts unknown codes?"
+    },
+    "ru": {
+      "question": "В классическом DDIC задана таблица значений домена. Проверит ли она автоматически коды стран при загрузке через ABAP SQL?",
+      "why": "Таблицу значений предлагают как проверочную при создании внешнего ключа. Прямая запись в базу может обойти экранные проверки.",
+      "probe": "Где проверить коды стран, если API записи принимает и неизвестные коды?"
+    }
+  },
+  {
+    "questionId": "ABAP-08",
+    "correct": false,
+    "en": {
+      "question": "In classic update processing, does a successful COMMIT WORK AND WAIT confirm that a V2 statistics update finished?",
+      "why": "The wait covers high-priority V1 updates. A V2 update can still be pending or fail later.",
+      "probe": "If the V1 document update fails, what value should sy-subrc have immediately after COMMIT WORK AND WAIT?"
+    },
+    "ru": {
+      "question": "В классическом механизме обновления успешный COMMIT WORK AND WAIT подтверждает завершение обновления статистики в V2?",
+      "why": "AND WAIT ждёт завершения приоритетных обновлений V1. Обновление V2 может ещё ждать выполнения или завершиться ошибкой позже.",
+      "probe": "Какое значение будет у sy-subrc сразу после COMMIT WORK AND WAIT при ошибке обновления документа в V1?"
+    }
+  },
+  {
+    "questionId": "OO-04",
+    "correct": true,
+    "en": {
+      "question": "An interface reference holds a truck object. Can you downcast it to the truck class and call a public truck-only method?",
+      "why": "The actual object has the requested type. The new reference exposes additional instance methods on that same object.",
+      "probe": "What happens if the reference later holds a train implementing the same interface?"
+    },
+    "ru": {
+      "question": "Интерфейсная ссылка указывает на грузовик. Можно ли привести её к классу грузовика и вызвать публичный метод, отсутствующий в интерфейсе?",
+      "why": "Фактический тип объекта подходит. Через новую ссылку на тот же объект доступны и методы класса, которых нет в интерфейсе.",
+      "probe": "Что произойдёт при таком приведении, если ссылка указывает на поезд с тем же интерфейсом?"
+    }
+  },
+  {
+    "questionId": "BASE-08",
+    "correct": true,
+    "en": {
+      "question": "Can CORRESPONDING with BASE clear an existing address when the source includes a matching but empty address field?",
+      "why": "BASE supplies starting values. A matching source field then overwrites the corresponding target field, even when the new value is initial.",
+      "probe": "How would you distinguish an omitted address from a request to erase it?"
+    },
+    "ru": {
+      "question": "Может ли CORRESPONDING с BASE стереть адрес, если в источнике есть одноимённое пустое поле?",
+      "why": "BASE задаёт исходные значения. Совпадающее поле источника затем перезаписывает целевое поле даже начальным значением.",
+      "probe": "Как отличить пропущенный адрес от явной команды удалить его?"
+    }
+  },
+  {
+    "questionId": "OODEEP-04",
+    "correct": false,
+    "en": {
+      "question": "Can a subclass add an optional currency parameter to an inherited method through REDEFINITION?",
+      "why": "Redefinition preserves the complete signature. Even an optional parameter changes it.",
+      "probe": "Where could you supply a fixed currency if every call on this object uses it?"
+    },
+    "ru": {
+      "question": "Можно ли через REDEFINITION добавить необязательный параметр валюты унаследованному методу?",
+      "why": "При переопределении сохраняется вся сигнатура метода. Даже необязательный параметр изменил бы её.",
+      "probe": "Где передать валюту, если она одна для всех вызовов этого объекта?"
+    }
+  },
+  {
+    "questionId": "BASE-13",
+    "correct": false,
+    "en": {
+      "question": "A TRY block handles a read error in its own CATCH. Will file-closing code in its CLEANUP run?",
+      "why": "CLEANUP runs when the exception leaves this TRY for an outer handler. A local CATCH that handles the error skips that path.",
+      "probe": "Where would you close the file if the read succeeded?"
+    },
+    "ru": {
+      "question": "Чтение файла завершилось ошибкой. Её обработал CATCH того же TRY. Закроется ли файл через CLEANUP этого блока?",
+      "why": "CLEANUP выполняется при передаче исключения внешнему обработчику. Если ошибку обработал CATCH того же блока, управление в CLEANUP не попадёт.",
+      "probe": "Где закроете файл при успешном чтении?"
+    }
+  },
+  {
+    "questionId": "BASE-16",
+    "correct": true,
+    "en": {
+      "question": "An authorization check returns an empty plant range. Can a SQL IN condition on that range admit every plant?",
+      "why": "An empty ABAP range leaves IN unrestricted. If it means no plants are permitted, stop before selection or return an empty result.",
+      "probe": "What changes if the range contains only one exclusion?"
+    },
+    "ru": {
+      "question": "Проверка полномочий вернула пустую таблицу диапазонов заводов. Может ли условие IN с ней пропустить все заводы?",
+      "why": "Пустая таблица диапазонов в ABAP не ограничивает выборку через IN. Если доступа нет ни к одному заводу, верните пустой результат до выполнения запроса.",
+      "probe": "Что изменится, если в таблице будет только одно исключение?"
+    }
+  },
+  {
+    "questionId": "OODEEP-08",
+    "correct": true,
+    "en": {
+      "question": "Two tests create separate service instances in one internal session. Can the second see a rate cached in CLASS-DATA?",
+      "why": "The cache belongs to the class and is shared by its instances in that internal session. Creating an instance with NEW does not automatically clear the cache.",
+      "probe": "How would you give each test a different rate provider?"
+    },
+    "ru": {
+      "question": "Два теста создали разные экземпляры сервиса в одной внутренней сессии. Может ли второй увидеть курс, сохранённый первым в CLASS-DATA?",
+      "why": "В одной внутренней сессии экземпляры класса используют общий кеш в CLASS-DATA. Создание экземпляра через NEW этот кеш не сбрасывает.",
+      "probe": "Как дать каждому тесту свой источник курсов?"
+    }
+  },
+  {
+    "questionId": "BASE-10",
+    "correct": false,
+    "en": {
+      "question": "A hashed key contains company and year. Can basic FILTER use that key with an equality condition on company alone?",
+      "why": "A hash lookup requires equality on every key component. For company alone, a sorted key beginning with company would work.",
+      "probe": "How would you select by company while preserving the original table’s arrival order for other readers?"
+    },
+    "ru": {
+      "question": "Хешированный ключ состоит из компании и года. Может ли обычный FILTER использовать его при сравнении только по компании?",
+      "why": "Для хешированного ключа нужно равенство по всем компонентам. Для отбора по компании подойдёт сортированный ключ, начинающийся с компании.",
+      "probe": "Как отбирать строки по компании, не меняя порядок строк в исходной таблице?"
+    }
+  },
+  {
+    "questionId": "BASE-02",
+    "correct": true,
+    "en": {
+      "question": "A copied order contains a discount object reference. Can a change through that reference affect the original order’s discount?",
+      "why": "Copying the reference leaves both orders pointing to the same mutable object. Both see a change to its state.",
+      "probe": "What would change if the order stored the discount as a decimal value?"
+    },
+    "ru": {
+      "question": "Заказ со ссылкой на объект скидки скопировали. Может ли изменение по скопированной ссылке повлиять на скидку в оригинале?",
+      "why": "Обе ссылки ведут к одному изменяемому объекту. Изменение его состояния видно через оба заказа.",
+      "probe": "Что изменится, если хранить скидку в заказе как десятичное число?"
+    }
+  },
+  {
+    "questionId": "OO-11",
+    "correct": false,
+    "en": {
+      "question": "Will an ABAP Singleton held in CLASS-DATA prevent two internal sessions from editing the same invoice concurrently?",
+      "why": "Each internal session can have its own Singleton. A shared business document needs concurrency control across sessions.",
+      "probe": "Which lock would protect the invoice across dialog steps in a classic application?"
+    },
+    "ru": {
+      "question": "Помешает ли ABAP Singleton в CLASS-DATA двум внутренним сессиям одновременно редактировать один счёт?",
+      "why": "У каждой внутренней сессии может быть свой Singleton. Для общего документа нужен контроль параллельных изменений между сессиями.",
+      "probe": "Какая блокировка защитит счёт между шагами диалога в классическом приложении?"
+    }
+  },
+  {
+    "questionId": "PAT-05",
+    "correct": false,
+    "en": {
+      "question": "A chain continues only when a rule doesn’t apply. If the first approver lookup times out, should the fallback run?",
+      "why": "A lookup failure leaves the first decision unresolved. Taking the fallback could bypass a required approval.",
+      "probe": "If the first rule declines and two others match, which one should a first-match chain run?"
+    },
+    "ru": {
+      "question": "Цепочка переходит дальше, только если правило неприменимо. При тайм-ауте поиска первого согласующего надо ли запустить запасное правило?",
+      "why": "При ошибке поиска результат первого правила неизвестен. Запасной маршрут может обойти обязательное согласование.",
+      "probe": "Первое правило неприменимо, два следующих подходят. Какое сработает в цепочке до первого совпадения?"
+    }
+  },
+  {
+    "questionId": "PAT-03",
+    "correct": true,
+    "en": {
+      "question": "Can one posting service use an Adapter for field mapping and a Facade to coordinate validation and posting?",
+      "why": "The Adapter translates between interfaces. The Facade gives callers a single operation and controls which step runs next.",
+      "probe": "If validation rejects the document, which downstream call should a test rule out?"
+    },
+    "ru": {
+      "question": "Можно ли в одном сервисе поручить адаптеру сопоставление полей, а фасаду — управление проверкой и проводкой?",
+      "why": "Адаптер переводит данные из одного интерфейса в другой. Фасад предоставляет единую операцию и управляет последовательностью шагов.",
+      "probe": "Какой метод не должен вызываться, если проверка отклонила документ?"
+    }
+  },
+  {
+    "questionId": "SQL-02",
+    "correct": false,
+    "en": {
+      "question": "An empty table drives FOR ALL ENTRIES. Will a separate date condition in the same WHERE still restrict orders?",
+      "why": "With an empty input table, ABAP SQL ignores the entire WHERE. Skip the query if empty input means no orders.",
+      "probe": "If the method reuses its output table, what must happen before an early return?"
+    },
+    "ru": {
+      "question": "Для FOR ALL ENTRIES передали пустую таблицу. Ограничит ли выборку заказов отдельное условие по дате в том же WHERE?",
+      "why": "При пустой входной таблице ABAP SQL игнорирует весь WHERE. Если в этом случае заказы не нужны, пропустите запрос.",
+      "probe": "Что сделать перед досрочным выходом, если метод повторно использует выходную таблицу?"
+    }
+  },
+  {
+    "questionId": "SQL-04",
+    "correct": true,
+    "en": {
+      "question": "A product LEFT OUTER JOIN filters for English descriptions in ON. Will products with only German descriptions remain?",
+      "why": "With no matching English text, the join keeps the product and fills the text columns with NULL.",
+      "probe": "What happens if you move the language condition from ON to WHERE?"
+    },
+    "ru": {
+      "question": "В LEFT OUTER JOIN отбираем английские описания через ON. Останутся ли в результате товары только с немецким описанием?",
+      "why": "Когда английского текста нет, соединение сохраняет строку товара и возвращает NULL в полях описания.",
+      "probe": "Что произойдёт при переносе условия по языку из ON в WHERE?"
+    }
+  },
+  {
+    "questionId": "SQL-16",
+    "correct": true,
+    "en": {
+      "question": "In ABAP SQL with window support, can SUM OVER show each shipment’s total weight beside every item?",
+      "why": "Use PARTITION BY shipment and sum item weights in the same unit. The window calculation keeps the individual rows.",
+      "probe": "How many rows per shipment would a plain GROUP BY shipment return?"
+    },
+    "ru": {
+      "question": "Можно ли в ABAP SQL с поддержкой оконных функций показать через SUM OVER общий вес поставки рядом с каждой позицией?",
+      "why": "Задайте PARTITION BY по поставке и суммируйте вес позиций в одной единице измерения. Оконная функция сохраняет отдельные строки.",
+      "probe": "Сколько строк на поставку вернул бы обычный GROUP BY только по поставке?"
+    }
+  },
+  {
+    "questionId": "SQL-08",
+    "correct": false,
+    "en": {
+      "question": "An invoice has several status changes. Does SELECT SINGLE by invoice ID guarantee the latest change?",
+      "why": "Any matching change can be selected. To obtain the latest one, sort by descending timestamp with a deterministic tie-breaker and use UP TO 1 ROWS.",
+      "probe": "Two changes share a timestamp. How would a sequence number affect the ordering?"
+    },
+    "ru": {
+      "question": "Статус счёта менялся несколько раз. Вернёт ли SELECT SINGLE по номеру счёта последнее изменение?",
+      "why": "Может вернуться любая подходящая запись. Задайте ORDER BY по убыванию времени, определите порядок при равенстве и используйте UP TO 1 ROWS.",
+      "probe": "У двух изменений совпало время. Как учесть порядковый номер изменения в сортировке?"
+    }
+  },
+  {
+    "questionId": "SQL-10",
+    "correct": true,
+    "en": {
+      "question": "Can SQL Monitor reveal a fast SELECT that consumes most database time through frequent execution?",
+      "why": "SQLM aggregates execution counts and time. At 3 ms per lookup, 4,000 executions take 12 seconds in total.",
+      "probe": "Which measurements would you compare after replacing repeated reads with one join?"
+    },
+    "ru": {
+      "question": "Может ли SQL Monitor выявить быстрый SELECT, который из-за частых вызовов занимает основную часть времени базы данных?",
+      "why": "SQLM показывает количество выполнений и суммарное время. При 4 000 вызовах по 3 мс получается 12 секунд.",
+      "probe": "Какие показатели сравните после замены частых чтений одним соединением?"
+    }
+  },
+  {
+    "questionId": "DEVCORE-03",
+    "correct": false,
+    "en": {
+      "question": "A page ends midway through records sharing a timestamp. Is resuming at strictly later timestamps sufficient?",
+      "why": "The remaining records with that timestamp would be skipped. Continue after the last timestamp and unique ID together, using the same ordering for every page.",
+      "probe": "What if a late commit makes an older record visible after that checkpoint?"
+    },
+    "ru": {
+      "question": "Часть записей с одной меткой времени не попала на страницу. Достаточно ли продолжить со строго более позднего времени?",
+      "why": "Оставшиеся записи с той же меткой времени потеряются. Продолжайте после последней пары из времени и уникального ID, сохраняя порядок сортировки.",
+      "probe": "Как обработать позднюю фиксацию, если более старая запись стала видна уже после сохранения позиции?"
+    }
+  },
+  {
+    "questionId": "SQL-12",
+    "correct": false,
+    "en": {
+      "question": "Can another application server rely on seeing a newly committed status immediately through its local ABAP table buffer?",
+      "why": "Application servers synchronize their buffers with a delay. A decision requiring the latest status could use an outdated value.",
+      "probe": "What would make a rarely changed configuration table a better buffering candidate?"
+    },
+    "ru": {
+      "question": "Гарантирует ли табличный буфер ABAP, что другой сервер приложений увидит новый статус сразу после фиксации?",
+      "why": "Серверы приложений синхронизируют буферы с задержкой. Пока изменение не дошло, при принятии решения можно получить устаревший статус.",
+      "probe": "При каких условиях лучше подойдёт буферизация редко изменяемой таблицы настроек?"
+    }
+  },
+  {
+    "questionId": "SQL-17",
+    "correct": true,
+    "en": {
+      "question": "Can memory usage keep growing with PACKAGE SIZE 500 if a report appends each package to an output table?",
+      "why": "The limit controls delivery per iteration. Retaining every output row still makes memory use grow with the full result.",
+      "probe": "If the report only needs totals by currency, what must survive each package?"
+    },
+    "ru": {
+      "question": "Может ли расход памяти расти при PACKAGE SIZE 500, если отчёт добавляет каждый пакет в общую выходную таблицу?",
+      "why": "Ограничение действует на один шаг чтения. Если сохранить все строки, занятая память будет расти с объёмом результата.",
+      "probe": "Что хранить между пакетами, если отчёту нужны только суммы по валютам?"
+    }
+  },
+  {
+    "questionId": "SQL-05",
+    "correct": false,
+    "en": {
+      "question": "A payment amount is stored as zero. Will SQL COALESCE replace it with a nonzero fallback?",
+      "why": "Zero is a known value. COALESCE uses the fallback when the first argument is NULL.",
+      "probe": "After a left join, how would you distinguish a missing payment from an actual zero payment?"
+    },
+    "ru": {
+      "question": "В базе хранится нулевая сумма платежа. Заменит ли SQL COALESCE её заданным ненулевым значением?",
+      "why": "Ноль — определённое значение. COALESCE подставляет запасное значение, когда первый аргумент равен NULL.",
+      "probe": "Как после левого соединения отличить отсутствие платежа от платежа с нулевой суммой?"
+    }
+  },
+  {
+    "questionId": "SQL-15",
+    "correct": true,
+    "en": {
+      "question": "On SAP HANA, can an ABAP SQL query join the result of a CDS table function to order headers?",
+      "why": "The CDS entity exposes the calculated rows as a queryable data source. Its AMDP implementation runs as a read-only database function.",
+      "probe": "How would the calling code change if only an AMDP procedure were available?"
+    },
+    "ru": {
+      "question": "Можно ли на SAP HANA в ABAP SQL соединить результат табличной функции CDS с заголовками заказов?",
+      "why": "Сущность CDS предоставляет вычисленные строки как источник данных для запроса. Реализация на AMDP работает как функция базы данных только для чтения.",
+      "probe": "Как изменится вызывающий код, если доступна только процедура AMDP?"
+    }
+  },
+  {
+    "questionId": "SQLX-01",
+    "correct": false,
+    "en": {
+      "question": "A SQLScript join mixes two clients before aggregation. Can a DCL filter on the outer CDS view repair the total?",
+      "why": "The total already contains rows from both clients. Enforce client isolation before combining the rows and check user permissions separately.",
+      "probe": "Which test data would reveal a missing client condition when both clients use the same order numbers?"
+    },
+    "ru": {
+      "question": "В SQLScript соединение смешало данные двух мандантов до суммирования. Исправит ли итог фильтр DCL внешнего представления CDS?",
+      "why": "В сумму уже попали строки обоих мандантов. Разделите данные по мандантам до объединения строк и отдельно проверьте полномочия пользователя.",
+      "probe": "Какие тестовые данные выявят пропущенное условие по манданту при одинаковых номерах заказов?"
+    }
+  },
+  {
+    "questionId": "SQLX-02",
+    "correct": true,
+    "en": {
+      "question": "A EUR 30 item matches descriptions in three languages. Can summing after the join produce EUR 90?",
+      "why": "The join repeats the amount for each matching text. Restrict the match to one relevant text before summing.",
+      "probe": "How would you keep the item in the total if its preferred translation is missing?"
+    },
+    "ru": {
+      "question": "Для позиции на 30 евро нашлись описания на трёх языках. Может ли сумма после соединения составить 90 евро?",
+      "why": "Соединение повторяет сумму позиции для каждого текста. Перед суммированием ограничьте соединение одним подходящим описанием.",
+      "probe": "Как оставить позицию в итоге, если перевода на нужный язык нет?"
+    }
+  },
+  {
+    "questionId": "DEVCORE-04",
+    "correct": true,
+    "en": {
+      "question": "An ABAP Unit class has two test methods. When both run once, does setup run twice?",
+      "why": "ABAP Unit invokes setup before each test method. This gives each test a chance to start with fresh input.",
+      "probe": "Where would you create and destroy a reusable test environment shared by the whole class?"
+    },
+    "ru": {
+      "question": "В классе ABAP Unit два тестовых метода. Если выполнить оба по одному разу, вызовется ли setup дважды?",
+      "why": "ABAP Unit вызывает setup перед каждым тестовым методом. Здесь можно заново подготовить исходные данные для каждого теста.",
+      "probe": "Где создать и где удалить общую для класса тестовую среду?"
+    }
+  },
+  {
+    "questionId": "TEST-04",
+    "correct": false,
+    "en": {
+      "question": "Does a passing CDS test with doubles prove the real query is fast on SAP HANA?",
+      "why": "Controlled test rows check the logic. To assess performance, measure the query and inspect its execution plan with realistic data volumes.",
+      "probe": "What data distribution could make a join more expensive in production?"
+    },
+    "ru": {
+      "question": "Доказывает ли успешный тест CDS с двойниками, что реальный запрос быстро работает на SAP HANA?",
+      "why": "На подготовленных строках проверяют логику. Для оценки производительности нужны замеры и план выполнения на реалистичном объёме данных.",
+      "probe": "При каком распределении данных соединение может стать дороже в продуктивной системе?"
+    }
+  },
+  {
+    "questionId": "OPS-03",
+    "correct": false,
+    "en": {
+      "question": "A bulk EML test expects two rejections. Does counting two FAILED entries prove that the correct requests were rejected?",
+      "why": "The count can match even when different requests failed. Compare the failed keys and associated messages, then check the accepted requests.",
+      "probe": "What should remain saved if the business operation requires all requests to succeed together?"
+    },
+    "ru": {
+      "question": "Массовый запрос EML должен отклонить две заявки. Доказывают ли две записи в FAILED, что отклонены именно нужные заявки?",
+      "why": "Число отказов может совпасть при других ключах. Сверьте ключи и сообщения об ошибках, затем проверьте принятые заявки.",
+      "probe": "Что должно сохраниться, если по правилам все заявки должны пройти вместе?"
+    }
+  },
+  {
+    "questionId": "OPS-01",
+    "correct": true,
+    "en": {
+      "question": "Can a test exercise the real RAP Submit rule while a double supplies the external credit limit?",
+      "why": "Invoke the real action through EML and replace only its external dependency. The business object still decides whether the request qualifies.",
+      "probe": "For an over-limit request, which outcome would you check besides the message?"
+    },
+    "ru": {
+      "question": "Можно ли проверить логику Submit в RAP, если вместо внешнего сервиса кредитный лимит возвращает тестовый двойник?",
+      "why": "Вызовите само действие через EML и подмените только внешнюю зависимость. Решение по заявке останется за бизнес-объектом.",
+      "probe": "Что проверить помимо сообщения, если заявка превысила лимит?"
+    }
+  },
+  {
+    "questionId": "TEST-06",
+    "correct": false,
+    "en": {
+      "question": "A Fiori page hides Approve for restricted users. Does hiding the button protect the RAP action against direct API calls?",
+      "why": "A caller can reach the service without opening the page. Enforce authorization on the server for the requested operation and instance.",
+      "probe": "After a denied call, what stored values and response fields would you inspect?"
+    },
+    "ru": {
+      "question": "Fiori скрывает кнопку согласования для части пользователей. Защищает ли это действие RAP от прямого вызова через API?",
+      "why": "К сервису можно обратиться без открытия страницы. Сервер должен проверить полномочия на операцию с конкретным экземпляром.",
+      "probe": "Какие сохранённые значения и поля ответа проверите после отказа в доступе?"
+    }
+  },
+  {
+    "questionId": "OPS-05",
+    "correct": true,
+    "en": {
+      "question": "To simulate two conflicting edits, should both clients read the same initial ETag before the first save?",
+      "why": "Keep the second client on V1 while the first saves V2. The second update then tests whether the service rejects a stale version.",
+      "probe": "Which value would you read back to confirm that the first change survived?"
+    },
+    "ru": {
+      "question": "Для воспроизведения конфликта двух правок должны ли оба клиента прочитать один исходный ETag до первого сохранения?",
+      "why": "Первый клиент сохраняет V2. У второго остаётся V1. Его обновление покажет, отклоняет ли сервис запись по устаревшей версии.",
+      "probe": "Какое значение перечитаете, чтобы убедиться в сохранности первого изменения?"
+    }
+  },
+  {
+    "questionId": "DEVCORE-05",
+    "correct": true,
+    "en": {
+      "question": "Could a unique request ID used as a metric label create a separate time series for every request?",
+      "why": "Each new label value can create a distinct series. Keep metric labels bounded and use controlled logs or traces for individual request IDs.",
+      "probe": "How would you link a single timeout trace to its log entries?"
+    },
+    "ru": {
+      "question": "Может ли уникальный ID запроса в метке метрики создавать отдельный временной ряд для каждого запроса?",
+      "why": "Новое значение метки может создать новый ряд. Ограничивайте число значений меток, а ID запросов храните в журналах или трассировках с контролем доступа.",
+      "probe": "Как найти в журнале записи, связанные с трассировкой запроса, у которого истекло время ожидания?"
+    }
+  },
+  {
+    "questionId": "OPS-06",
+    "correct": false,
+    "en": {
+      "question": "A Fiori page shows an incorrect draft total. Does a correct total on the active record prove a refresh issue?",
+      "why": "The draft and active record can differ. First read the same draft from the service and compare its total with the displayed value.",
+      "probe": "If the response already contains the correct draft total, where would you look next?"
+    },
+    "ru": {
+      "question": "В Fiori неверная сумма в черновике. Доказывает ли правильная сумма в активной записи, что проблема в обновлении экрана?",
+      "why": "Данные черновика и активной записи могут различаться. Прочитайте через сервис тот же черновик и сравните сумму со значением на экране.",
+      "probe": "Если ответ сервиса уже содержит верную сумму черновика, что проверите дальше?"
+    }
+  },
+  {
+    "questionId": "TEST-05",
+    "correct": true,
+    "en": {
+      "question": "Can an ATC run for a transport include execution of ABAP Unit tests?",
+      "why": "The selected ATC check variant can include ABAP Unit. Check the actual run to see which tests executed.",
+      "probe": "If every unit test passes, how would you verify the service’s permissions in the target system?"
+    },
+    "ru": {
+      "question": "Могут ли при проверке транспортного запроса через ATC выполняться тесты ABAP Unit?",
+      "why": "Вариант проверок ATC может включать ABAP Unit. По результатам запуска проверьте, какие тесты действительно выполнились.",
+      "probe": "Как проверить полномочия на вызов сервиса в целевой системе, если все модульные тесты прошли?"
+    }
+  },
+  {
+    "questionId": "OPS-10",
+    "correct": false,
+    "en": {
+      "question": "Is adding a mandatory reason to a released Approve action backward-compatible for clients built against the old contract?",
+      "why": "Existing calls lack a newly required value. If no valid default is allowed, provide a successor operation and plan client migration.",
+      "probe": "How would you migrate callers if an empty reason violated the new approval rule?"
+    },
+    "ru": {
+      "question": "В опубликованное действие Approve добавляют обязательную причину. Сохранится ли совместимость с клиентами, созданными по прежнему контракту?",
+      "why": "В старых вызовах нет нового обязательного значения. Если допустимого значения по умолчанию нет, предложите новую операцию и спланируйте переход клиентов.",
+      "probe": "Как организовать переход клиентов, если по новым правилам пустая причина недопустима?"
+    }
+  },
+  {
+    "questionId": "DELIV-01",
+    "correct": false,
+    "en": {
+      "question": "After an abapGit push, does the new Git revision confirm that the target SAP system activated the service?",
+      "why": "Git records source changes. Confirm delivery with target import and activation results for that revision, then verify service publication and access.",
+      "probe": "If an API dependency is missing in the target, which evidence would reveal it?"
+    },
+    "ru": {
+      "question": "Код отправили в Git через abapGit. Подтверждает ли новая ревизия, что сервис активирован в целевой системе SAP?",
+      "why": "Git фиксирует изменения исходников. Сверьте результаты импорта и активации этой ревизии в целевой системе, затем проверьте публикацию сервиса и доступ.",
+      "probe": "Где обнаружится отсутствие нужного API в целевой системе?"
+    }
+  },
+  {
+    "questionId": "OPS-17",
+    "correct": true,
+    "en": {
+      "question": "A job saves a package, then crashes before recording progress. Could restarting from its checkpoint apply an update twice?",
+      "why": "The checkpoint can lag behind committed changes. Reconcile the package using stable request IDs before retrying uncertain updates.",
+      "probe": "How could you close that gap if business changes and progress share one transaction?"
+    },
+    "ru": {
+      "question": "Задание сохранило пакет, но завершилось с ошибкой до записи отметки о выполнении. Может ли перезапуск с последней отметки повторить изменение?",
+      "why": "Отметка может отставать от зафиксированных изменений. Перед повтором сверьте результаты обработки пакета по стабильным идентификаторам запросов.",
+      "probe": "Как устранить этот риск, если изменения и отметку о выполнении можно сохранить в одной транзакции?"
+    }
+  },
+  {
+    "questionId": "RICEFW-02",
+    "correct": true,
+    "en": {
+      "question": "Can an extra mandatory screen break an existing BDC recording in a classic SAP transaction?",
+      "why": "Batch input follows a recorded sequence of screens and fields. A new required step can interrupt that sequence.",
+      "probe": "For a one-time migration, which supported alternative would you check before recording the transaction again?"
+    },
+    "ru": {
+      "question": "Может ли новый обязательный экран нарушить работу существующей записи BDC в классической транзакции SAP?",
+      "why": "Пакетный ввод следует записанной последовательности экранов и полей. Дополнительный обязательный шаг может её нарушить.",
+      "probe": "Какой стандартный способ разовой миграции проверите перед повторной записью транзакции?"
+    }
+  },
+  {
+    "questionId": "RICEFW-07",
+    "correct": false,
+    "en": {
+      "question": "Source and target both contain 800 invoices after migration. Do matching counts confirm that the financial totals agree?",
+      "why": "A wrong currency or amount can leave the document count unchanged. Compare totals by company code and currency and reconcile source IDs.",
+      "probe": "How would you identify invoices already posted if the migration restarts midway through a package?"
+    },
+    "ru": {
+      "question": "После миграции в обеих системах по 800 счетов. Подтверждает ли совпадение количества, что финансовые итоги сошлись?",
+      "why": "Ошибка в валюте или сумме может не изменить число документов. Сверьте итоги по балансовым единицам и валютам, а также исходные ID.",
+      "probe": "Как найти уже проведённые счета, если миграция прервалась на середине пакета?"
+    }
+  },
+  {
+    "questionId": "RICEFW-06",
+    "correct": true,
+    "en": {
+      "question": "In classic SAP, can BD87 retry an inbound IDoc after the missing material master record is created?",
+      "why": "BD87 can repeat application processing if the status and operator’s permissions allow it. First check whether the original attempt created a document.",
+      "probe": "If a matching order already exists, what would you verify before reprocessing?"
+    },
+    "ru": {
+      "question": "В классической системе SAP можно ли через BD87 повторно обработать входящий IDoc после создания недостающей записи материала?",
+      "why": "Это возможно, если статус IDoc допускает повторную обработку и есть полномочия. Сначала проверьте, не был ли документ создан при первой попытке.",
+      "probe": "Если подходящий заказ уже есть, что уточнить перед повторной обработкой?"
+    }
+  },
+  {
+    "questionId": "RICEFW-04",
+    "correct": true,
+    "en": {
+      "question": "In classic ABAP, can a source enhancement replace a block delimited by ENHANCEMENT-SECTION?",
+      "why": "An active implementation can supply replacement code for that section. Review which standard checks the replacement must preserve.",
+      "probe": "What would change if SAP provided only an ENHANCEMENT-POINT at the end of the block?"
+    },
+    "ru": {
+      "question": "В классическом ABAP можно ли через расширение заменить блок, выделенный с помощью ENHANCEMENT-SECTION?",
+      "why": "Активная реализация расширения может заменить код выделенной секции. Проверьте, какие стандартные проверки нужно сохранить.",
+      "probe": "Что изменится, если в конце блока предусмотрен только ENHANCEMENT-POINT?"
+    }
+  },
+  {
+    "questionId": "RICEFW-08",
+    "correct": false,
+    "en": {
+      "question": "A preview renders the invoice PDF correctly. Does that confirm successful delivery to the customer’s mailbox?",
+      "why": "Rendering checks the form and its data. Delivery also depends on the output trigger, recipient and mail processing.",
+      "probe": "If the customer receives two copies, where would you check for repeated output requests?"
+    },
+    "ru": {
+      "question": "В предпросмотре PDF счёта выглядит верно. Подтверждает ли это доставку письма в почтовый ящик клиента?",
+      "why": "Предпросмотр позволяет проверить форму и данные. Для доставки важны также правило отправки, адрес получателя и обработка почты.",
+      "probe": "Если клиент получил две копии, где проверить повторные запросы на отправку?"
+    }
+  },
+  {
+    "questionId": "RICEFW-03",
+    "correct": false,
+    "en": {
+      "question": "Does activating a BAdI implementation filtered to one company code make it run for every company code?",
+      "why": "The filter restricts when the implementation is selected. Activation alone does not remove that condition.",
+      "probe": "Which two filter values would you try to verify selection?"
+    },
+    "ru": {
+      "question": "Будет ли реализация BAdI с фильтром по одной балансовой единице после активации вызываться для всех единиц?",
+      "why": "Фильтр ограничивает выбор реализации. Активация сохраняет это условие.",
+      "probe": "Какие два значения фильтра возьмёте для проверки?"
+    }
+  },
+  {
+    "questionId": "RICEFW-10",
+    "correct": true,
+    "en": {
+      "question": "In SAP Business Workflow, can two purchase orders generate separate work items from the same approval task?",
+      "why": "The task defines the work. Each execution creates its own work item and receives the relevant order data through a binding.",
+      "probe": "If one item shows the wrong amount, which container values and bindings would you inspect?"
+    },
+    "ru": {
+      "question": "Можно ли в SAP Business Workflow создать для двух заказов отдельные рабочие элементы одной задачи согласования?",
+      "why": "Задача определяет работу. Каждому выполнению соответствует свой рабочий элемент, а привязка передаёт данные нужного заказа.",
+      "probe": "Если один элемент показывает неверную сумму, какие значения контейнера и привязки проверите?"
+    }
+  },
+  {
+    "questionId": "RICEFW-11",
+    "correct": false,
+    "en": {
+      "question": "A RAP action starts an independent external approval before saving. Will a failed RAP save cancel that approval automatically?",
+      "why": "The external process can survive the local failure. Start approval only after a successful save and give each submission a stable ID.",
+      "probe": "How would the workflow receiver handle a second delivery of the same submission?"
+    },
+    "ru": {
+      "question": "Действие RAP запустило независимое внешнее согласование до сохранения. Отменит ли ошибка сохранения RAP это согласование автоматически?",
+      "why": "Внешний процесс может продолжиться после локального сбоя. Свяжите запуск согласования с успешным сохранением и назначьте каждой отправке постоянный ID.",
+      "probe": "Как получатель обработает повторную доставку события для той же отправки?"
+    }
+  },
+  {
+    "questionId": "RICEFW-13",
+    "correct": true,
+    "en": {
+      "question": "A manager’s inbox is empty. Could the workflow already be running with no eligible approver found?",
+      "why": "Workflow creation and recipient determination are separate steps. Find the process instance and inspect the work item’s recipients and log.",
+      "probe": "If the process instance is missing instead, which earlier steps would you trace?"
+    },
+    "ru": {
+      "question": "У руководителя пустая папка входящих. Может ли процесс уже выполняться, хотя подходящего согласующего найти не удалось?",
+      "why": "Запуск процесса и определение получателя — разные шаги. Найдите экземпляр процесса, проверьте получателей рабочего элемента и журнал.",
+      "probe": "Если самого экземпляра процесса нет, какие предыдущие шаги проверите?"
+    }
+  },
+  {
+    "questionId": "RICEFW-12",
+    "correct": false,
+    "en": {
+      "question": "A manager approves version 3 after version 4 was submitted. Should the authorized callback mark version 4 approved?",
+      "why": "Authorization covers the caller. The decision must also match the submission, workflow instance, current version and state.",
+      "probe": "How would you respond if a decision already applied to version 3 arrived again?"
+    },
+    "ru": {
+      "question": "После отправки версии 4 руководитель согласовал версию 3. Должен ли сервис с нужными полномочиями согласовать версию 4 по этому решению?",
+      "why": "Полномочия подтверждают право на операцию. Само решение должно соответствовать отправке, экземпляру процесса, текущей версии и состоянию заявки.",
+      "probe": "Что ответить, если уже применённое решение по версии 3 придёт повторно?"
+    }
+  }
+]

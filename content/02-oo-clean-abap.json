@@ -266,7 +266,7 @@
       "id": "OO-16",
       "level": "Core",
       "question": "Singleton, Factory or Facade: how do you choose with a simple example?",
-      "answer": "A Factory decides which object to create. A Singleton controls how many instances are shared in a given scope. A Facade simplifies a sequence of calls. I choose the pattern that solves the actual creation, lifetime or coordination problem.",
+      "answer": "A Factory decides which object to create. A Singleton provides one shared instance within a defined scope. A Facade simplifies a sequence of calls. I choose the pattern that solves the actual creation, lifetime or coordination problem.",
       "detail": "A delivery facade reads an order, calculates packaging and requests a quote. A factory chooses the carrier calculator. A singleton could cache read-only settings within the internal session if refresh rules are clear.\n\nThe three decisions are independent. If the report has one fixed calculation and no shared state, ordinary object creation may be enough.",
       "pitfall": "A Factory does not require Singleton, and a Facade does not automatically add COMMIT, retries, authorization or transactional safety.",
       "references": [

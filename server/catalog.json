@@ -826,7 +826,7 @@
   {
     "id": "CORE-07",
     "title": "Are A through D the same as the old three tiers?",
-    "title_ru": "Как связаны уровни A–D с прежней трёхуровневой моделью?",
+    "title_ru": "Совпадают ли уровни Clean Core A–D с прежней трёхуровневой моделью?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
     "level": "Core"
@@ -1409,7 +1409,7 @@
   },
   {
     "id": "MODEL-02",
-    "title": "An approver may update organization A. Can an update move an order from A to B using only existing-instance authorization?",
+    "title": "An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?",
     "title_ru": "Пользователь может менять заказы организации A. Достаточно ли проверки прав на текущий экземпляр для переноса заказа из A в B?",
     "topic": "CDS modeling & security",
     "section": "DCL & authorization boundaries",
@@ -1961,8 +1961,8 @@
   },
   {
     "id": "OPS-11",
-    "title": "A remote approval succeeded, but the RAP caller timed out. How should an operator recover?",
-    "title_ru": "Внешняя система согласовала заявку, но вызывающее приложение RAP получило тайм-аут. Как восстановить результат?",
+    "title": "A remote system created an approval request, but the RAP caller timed out. How should an operator recover?",
+    "title_ru": "Внешняя система создала запрос на согласование, но вызывающее приложение RAP получило тайм-аут. Как восстановить результат?",
     "topic": "Testing, delivery & operations",
     "section": "Diagnosis, performance & recovery",
     "level": "Advanced"
@@ -2017,7 +2017,7 @@
   },
   {
     "id": "OPS-18",
-    "title": "How would you communicate senior readiness when you can review code locally but cannot run SAP checks?",
+    "title": "How would you report release readiness after a local review without access to SAP?",
     "title_ru": "Как оценить готовность решения, если доступен локальный код, а проверки в SAP запустить нельзя?",
     "topic": "Testing, delivery & operations",
     "section": "Test design & doubles",
@@ -2866,7 +2866,7 @@
   {
     "id": "SRAP-24",
     "title": "A validation reports the right error once, but the message remains after correction or appears on the wrong child. How would you debug it?",
-    "title_ru": "После исправления ошибка остаётся или отображается у другой позиции. Как проверить сообщения validation?",
+    "title_ru": "После исправления ошибка остаётся или отображается у другой позиции. Как проверить сообщения валидации RAP?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"

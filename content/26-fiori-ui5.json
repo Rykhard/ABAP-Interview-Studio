@@ -58,6 +58,10 @@
     {
       "title": "SAPUI5 OData V4 create and edit flow",
       "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html"
+    },
+    {
+      "title": "SAPUI5 OData V4 batch control",
+      "url": "https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120"
     }
   ],
   "questions": [
@@ -210,7 +214,7 @@
       "id": "FIORI-09",
       "question": "How do JSONModel, ODataModel and data binding work together in SAPUI5?",
       "answer": "I use a JSONModel for small local state and an ODataModel for service data. A list binding supplies a context for each row. A relative property binding reads from that context, while an absolute path starts at the model root.",
-      "detail": "A table binds its items to /Orders and each row displays {OrderID}. The first two rows show 4711 and 4712. A separate named JSONModel can hold {ui>/busy} for the whole table.\n\nFor an empty cell I check the model name, row context, property spelling and fields returned by the service. An OData model may hold just the requested part of a collection.",
+      "detail": "A table binds its items to /Orders and each row displays {OrderID}. The first two rows show 4711 and 4712. A JSONModel named ui stores a Boolean at /busy. The table binds its busy property with {ui>/busy}.\n\nFor an empty cell I check the model name, row context, property spelling and fields returned by the service. An OData model may hold just the requested part of a collection.",
       "pitfall": "Binding every row to the same absolute property can repeat a single value even when the row contexts differ.",
       "level": "Advanced",
       "references": [
@@ -229,8 +233,8 @@
     {
       "id": "FIORI-10",
       "question": "Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?",
-      "answer": "No. The promise covers the batch request as a whole. A change inside it can still fail. I check the individual responses, service messages and pending changes for the relevant update group before showing success.",
-      "detail": "The service accepts the batch but rejects a price update during validation. I leave the edited price available, show the error on that field and let the user correct it.\n\nFor a draft I also distinguish saving a draft from activating it. If the result is uncertain, I read the relevant record before retrying an operation with side effects.",
+      "answer": "No. submitBatch returns a promise for the whole batch. Individual changes can fail. I check service messages and hasPendingChanges for the update group. I also handle each explicit operation’s own promise.",
+      "detail": "submitBatch returns Promise<void>. It does not return the individual responses.\n\nThe service accepts the batch but rejects a price update during validation. I leave the edited price available, show the error on that field and let the user correct it.\n\nFor a draft I also distinguish saving a draft from activating it. If the result is uncertain, I read the relevant record before retrying an operation with side effects.",
       "pitfall": "An outer HTTP success status is insufficient evidence that the order was saved. Clearing pending edits immediately can lose the user's correction.",
       "level": "Advanced",
       "references": [
@@ -238,6 +242,11 @@
           "title": "SAPUI5 OData V4 create and edit flow",
           "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html",
           "note": "Check the promise returned by submitBatch and the handling of individual errors."
+        },
+        {
+          "title": "SAPUI5 OData V4 batch control",
+          "url": "https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120",
+          "note": "Separate the batch request from updates and retries in the same group."
         }
       ]
     }

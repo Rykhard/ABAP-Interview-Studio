@@ -181,7 +181,7 @@
       "id": "INTF-09",
       "question": "How would you configure useful and secure AIF monitoring?",
       "answer": "Index meaningful business keys and route alerts to responsible recipients. Give separate permissions for viewing data, editing fields and restarting messages. Limit sensitive information in logs and monitor views.",
-      "detail": "A finance operator investigating a cost center mapping needs the source code, document reference and error. The operator may have no reason to see unrelated payment details or change the amount.\n\nIn classic AIF, check namespace, interface, version, activity and field restrictions. Where available, review /AIF/IFMON and /AIF/ERR. Verify each role with a restricted test user.",
+      "detail": "A finance operator investigating a cost center mapping needs the incoming cost center ID, document reference and error. The operator may have no reason to see unrelated payment details or change the amount.\n\nIn classic AIF, check namespace, interface, version, activity and field restrictions. Where available, review /AIF/IFMON and /AIF/ERR. Verify each role with a restricted test user.",
       "pitfall": "Alert routing tells people about a failure. It does not replace authorization for the affected data or operation.",
       "level": "Advanced",
       "references": [

@@ -9,12 +9,13 @@ module.exports = async function serve() {
   const headers = Object.fromEntries((await fs.readFile(path.join(root, '_headers'), 'utf8'))
     .split(/\r?\n/).filter(line => /^\s+[\w-]+:/.test(line))
     .map(line => [line.slice(0, line.indexOf(':')).trim(), line.slice(line.indexOf(':') + 1).trim()]));
-  const types = {'.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml',
+  const types = {'.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.js': 'text/javascript; charset=utf-8',
     '.ico': 'image/x-icon', '.png': 'image/png', '.json': 'application/json'};
   const server = http.createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-      const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+      const resource = ['/coding', '/interview'].includes(pathname) ? pathname + '.html' : pathname;
+      const file = path.resolve(root, '.' + (resource === '/' ? '/index.html' : resource));
       if (!file.startsWith(root + path.sep)) {
         response.writeHead(403).end();
         return;
@@ -35,3 +36,7 @@ module.exports = async function serve() {
     await new Promise(resolve => server.close(resolve));
   };
 };
+
+if (require.main === module) {
+  module.exports().then(() => console.log('Studio preview at http://127.0.0.1:8794/'));
+}

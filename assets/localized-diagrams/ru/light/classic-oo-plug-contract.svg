@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" preserveAspectRatio="xMinYMin meet" viewBox="0 0 880 560" version="1.0" fill-rule="evenodd" role="img" aria-labelledby="classic-oo-plug-contract-ru-title" lang="ru" class="selectable-diagram">
-	<title id="classic-oo-plug-contract-ru-title">Интерфейсы ООП и dependency injection</title><desc>Сервис зависит от интерфейса репозитория. Рабочая и тестовая реализации предоставляют один контракт. При сборке приложения передаётся нужный объект.</desc><clipPath id="classic-oo-plug-contract-ru-clip">
+	<title id="classic-oo-plug-contract-ru-title">Интерфейс и внедрение зависимости</title><desc>Сервис получает репозиторий через конструктор. В приложении это адаптер базы данных, а в тесте — двойник с тем же интерфейсом.</desc><clipPath id="classic-oo-plug-contract-ru-clip">
 		<rect x="0" y="0" width="880" height="560" />
 	</clipPath>
 	<g id="classic-oo-plug-contract-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#classic-oo-plug-contract-ru-clip)">
 		<g transform="">
 			<rect x="1" y="1" width="878" height="558" style="stroke: rgb(95%,96%,96%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;" />
 			<rect x="26" y="512" width="7" height="24" rx="2" ry="2" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
-			<text x="46" y="514" style="font-family:Arial,Helvetica,sans-serif; font-size: 26px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,1028) scale(1,-1)" data-label-width="825.0">Один контракт для рабочей и тестовой реализации</text>
-			<text x="28" y="483" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(32%,40%,46%); stroke:none;" transform="translate(0,966) scale(1,-1)" data-label-width="843.0">Constructor injection передаёт зависимость. Polymorphism вызывает её реализацию во время выполнения.</text>
+			<text x="46" y="514" style="font-family:Arial,Helvetica,sans-serif; font-size: 26px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,1028) scale(1,-1)" data-label-width="825.0">Один интерфейс для приложения и теста</text>
+			<text x="28" y="483" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(32%,40%,46%); stroke:none;" transform="translate(0,966) scale(1,-1)" data-label-width="843.0">Репозиторий передают в конструктор. При вызове работает метод переданного объекта.</text>
 			<rect x="40" y="215" width="266" height="215" rx="20" ry="20" style="stroke: rgb(7%,16%,24%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,16%,24%); fill-rule: evenodd;" />
 			<rect x="61" y="315" width="224" height="87" rx="8" ry="8" style="stroke: rgb(95%,96%,96%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;" />
 			<text x="96.4395" y="374" style="font-family:Arial,Helvetica,sans-serif; font-size: 19px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,748) scale(1,-1)" data-label-width="180.56" textLength="180.56" lengthAdjust="spacingAndGlyphs">Сервис согласования</text>
-			<text x="115.89500000000001" y="347" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,694) scale(1,-1)" data-label-width="161.1">использует repository</text>
+			<text x="115.89500000000001" y="347" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,694) scale(1,-1)" data-label-width="161.1">через репозиторий</text>
 			<path d="M 63,275 L 145,275 Z" style="stroke: rgb(88%,93%,90%); stroke-linecap: butt; stroke-width: 4;" />
 			<path d="M 63,263 L 145,263 Z" style="stroke: rgb(88%,93%,90%); stroke-linecap: butt; stroke-width: 4;" />
 			<path d="M 63,251 L 145,251 Z" style="stroke: rgb(88%,93%,90%); stroke-linecap: butt; stroke-width: 4;" />
@@ -30,25 +30,25 @@
 			<rect x="522" y="384" width="19" height="7" rx="1" ry="1" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
 			<rect x="522" y="402" width="19" height="7" rx="1" ry="1" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
 			<path d="M 597,396 L 624,396 Z" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 6;" />
-			<text x="546" y="391" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,782) scale(1,-1)" data-label-width="43.0">DB</text>
+			<text x="546" y="391" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,782) scale(1,-1)" data-label-width="43.0">БД</text>
 			<rect x="540" y="197" width="57" height="42" rx="8" ry="8" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(74%,32%,12%); fill-rule: evenodd;" />
 			<rect x="522" y="206" width="19" height="7" rx="1" ry="1" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(74%,32%,12%); fill-rule: evenodd;" />
 			<rect x="522" y="224" width="19" height="7" rx="1" ry="1" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(74%,32%,12%); fill-rule: evenodd;" />
 			<path d="M 597,218 L 624,218 Z" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 6;" />
-			<text x="546" y="213" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,426) scale(1,-1)" data-label-width="43.0">TEST</text>
+			<text x="546" y="213" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,426) scale(1,-1)" data-label-width="43.0">ТЕСТ</text>
 			<rect x="650" y="339" width="145" height="76" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,93%,90%); fill-rule: evenodd;" />
 			<ellipse cx="722.5" cy="415.0" rx="72.5" ry="17.0" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 2; fill: rgb(88%,93%,90%); fill-rule: evenodd;" />
 			<ellipse cx="722.5" cy="339.0" rx="72.5" ry="17.0" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 2; fill: rgb(88%,93%,90%); fill-rule: evenodd;" />
 			<text x="681.986" y="375" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: rgb(7%,39%,32%); stroke:none;font-weight:700;" transform="translate(0,750) scale(1,-1)" data-label-width="105.01" textLength="105.01" lengthAdjust="spacingAndGlyphs">База данных</text>
-			<text x="648.656" y="303" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: rgb(7%,39%,32%); stroke:none;font-weight:700;" transform="translate(0,606) scale(1,-1)" data-label-width="222.34">Рабочий adapter</text>
+			<text x="648.656" y="303" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: rgb(7%,39%,32%); stroke:none;font-weight:700;" transform="translate(0,606) scale(1,-1)" data-label-width="222.34">Рабочий адаптер</text>
 			<rect x="650" y="171" width="145" height="89" rx="5" ry="5" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(97%,89%,84%); fill-rule: evenodd;" />
 			<rect x="666" y="229" width="112" height="14" rx="2" ry="2" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
 			<rect x="666" y="208" width="112" height="14" rx="2" ry="2" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
 			<rect x="666" y="187" width="112" height="14" rx="2" ry="2" style="stroke: rgb(74%,32%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="642.41" y="146" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(74%,32%,12%); stroke:none;font-weight:700;" transform="translate(0,292) scale(1,-1)" data-label-width="228.59">Управляемый test double</text>
-			<text x="40" y="91" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,182) scale(1,-1)" data-label-width="831.0">Тест проверяет сервис; работу с БД нужно отдельно проверять интеграционным тестом.</text>
+			<text x="642.41" y="146" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(74%,32%,12%); stroke:none;font-weight:700;" transform="translate(0,292) scale(1,-1)" data-label-width="228.59">Тестовый двойник</text>
+			<text x="40" y="91" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,182) scale(1,-1)" data-label-width="831.0">Модульный тест проверяет решение сервиса. Для чтения из БД нужен интеграционный тест.</text>
 			<path d="M 28,51 L 850,51 Z" style="stroke: rgb(73%,80%,77%); stroke-linecap: butt; stroke-width: 2;" />
-			<text x="28" y="27" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(32%,40%,46%); stroke:none;" transform="translate(0,54) scale(1,-1)" data-label-width="843.0">Передайте экземпляру подходящую реализацию. Adapter не превращает unreleased API в released API.</text>
+			<text x="28" y="27" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(32%,40%,46%); stroke:none;" transform="translate(0,54) scale(1,-1)" data-label-width="843.0">Реализацию выбирают при создании сервиса. Обёртка не меняет статус выпуска API.</text>
 		</g>
 	</g>
 </svg>

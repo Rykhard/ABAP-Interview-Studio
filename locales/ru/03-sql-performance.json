@@ -51,7 +51,7 @@
         {
           "title": "SAP: client handling guidelines",
           "url": "https://help.sap.com/doc/abapdocu_816_index_htm/8.16/en-US/ABENCLIENT_HANDLING_GUIDL.html",
-          "note": "В Native SQL client handling задают явно; доступ к БД и бизнес-права — разные проверки."
+          "note": "В Native SQL явно ограничьте выборку нужным мандантом. Отдельно проверьте доступ к базе и права на бизнес-операцию."
         }
       ]
     },
@@ -123,7 +123,7 @@
     {
       "id": "SQL-06",
       "question": "Как вместе работают GROUP BY, WHERE и HAVING?",
-      "answer": "WHERE отбирает строки до группировки. GROUP BY объединяет строки с одинаковыми значениями выбранных полей. Агрегатные функции, например SUM, считают итог для каждой группы. HAVING отбирает группы по условию.",
+      "answer": "WHERE отбирает строки до группировки. GROUP BY объединяет строки с одинаковыми значениями полей группировки. Агрегатные функции, например SUM, считают итог для каждой группы. HAVING отбирает группы по условию.",
       "detail": "Для отчёта о продажах сверх порога через WHERE выбираю месяц. Группирую по компании и валюте, считаю объём продаж через SUM и через HAVING оставляю итоги выше порога. EUR и USD считаются отдельно.\n\nПроверяю продажу на 100 с тремя партнёрами. Если JOIN повторит продажу трижды до группировки, SUM вернёт 300. Сначала исправляю условие соединения, затем проверяю итог.",
       "pitfall": "Ошибочная группировка может удвоить сумму или смешать разные валюты. Сначала проверьте, какие строки попали в SUM.",
       "level": "Core",
@@ -153,7 +153,7 @@
     {
       "id": "SQL-08",
       "question": "Возвращает ли SELECT SINGLE предсказуемую первую строку?",
-      "answer": "SELECT SINGLE возвращает одно совпадение. Он подходит, когда условие однозначно задаёт строку или годится любое совпадение. Для самой свежей записи использую ORDER BY с явным правилом при равенстве значений и UP TO 1 ROWS.",
+      "answer": "SELECT SINGLE возвращает максимум одну строку. Если совпадений нет, sy-subrc равен 4. Используйте его при однозначном условии или когда подходит любая строка. Для последней записи задайте в ORDER BY уникальный порядок и ограничьте выборку через UP TO 1 ROWS.",
       "detail": "Два изменения статуса получили одинаковую метку времени. Если больший порядковый номер означает более позднее событие, сортирую сначала по убыванию времени, потом по убыванию номера. Ограничиваю результат одной строкой и получаю нужный статус.\n\nПроверяю и заказ без событий. Без явной сортировки смена индекса или плана выполнения может изменить выбранную строку.",
       "pitfall": "Первичный ключ и текущий план выполнения не заменяют явную сортировку ORDER BY.",
       "level": "Core",
@@ -196,7 +196,7 @@
         {
           "title": "SAP: анализ SQL в ADT",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/analyzing-sql-statements",
-          "note": "Облачные инструменты анализа SQL. Доступность classic ST05/SAT зависит от целевой среды."
+          "note": "Проверьте, какие инструменты анализа SQL доступны в вашей среде, включая классические транзакции ST05 и SAT."
         },
         {
           "title": "SAP BTP ABAP environment: tracing SQL activities",
@@ -316,12 +316,12 @@
         {
           "title": "SAP ABAP SQL: window expressions and worked examples",
           "url": "https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md#window-expressions",
-          "note": "Сверьте синтаксис ABAP SQL и поддержку функций в своей версии; не переносите правила HANA SQLScript автоматически."
+          "note": "Сверьте синтаксис ABAP SQL и поддержку функций в вашей версии. Правила HANA SQLScript могут отличаться."
         },
         {
           "title": "SAP ABAP Keyword Documentation: window functions",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/window-function",
-          "note": "Сверьте синтаксис ABAP SQL и поддержку функций в своей версии; не переносите правила HANA SQLScript автоматически."
+          "note": "Сверьте синтаксис ABAP SQL и поддержку функций в вашей версии. Правила HANA SQLScript могут отличаться."
         }
       ]
     },
@@ -336,17 +336,17 @@
         {
           "title": "SAP ABAP SQL: SELECT INTO and PACKAGE SIZE",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
-          "note": "Проверьте ограничения PACKAGE SIZE, доступность инструмента и правила открытого cursor в своей версии."
+          "note": "Уточните ограничения PACKAGE SIZE, доступность инструмента и правила работы с открытым курсором в вашей версии."
         },
         {
           "title": "SAP Memory Inspector: compare memory snapshots",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/49255f4629ac16b7e10000000a42189d.html?version=latest",
-          "note": "Проверьте ограничения PACKAGE SIZE, доступность инструмента и правила открытого cursor в своей версии."
+          "note": "Уточните ограничения PACKAGE SIZE, доступность инструмента и правила работы с открытым курсором в вашей версии."
         },
         {
           "title": "SAP ABAP COMMIT WORK and open cursors",
           "url": "https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000",
-          "note": "Проверьте ограничения PACKAGE SIZE, доступность инструмента и правила открытого cursor в своей версии."
+          "note": "Уточните ограничения PACKAGE SIZE, доступность инструмента и правила работы с открытым курсором в вашей версии."
         }
       ]
     }

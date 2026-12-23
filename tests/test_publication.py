@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from publication import local_target, package_site, publication_files, static_headers
+from public_safety import reject_credentials
 
 
 class PublicationTests(unittest.TestCase):
@@ -54,6 +55,18 @@ class PublicationTests(unittest.TestCase):
             'Configure JOB_RATE_SECRET in Pages. Use env.JOB_RATE_SECRET in the function.',
             encoding='utf-8')
         package_site(self.root)
+
+    def test_local_configuration_and_progress_cannot_be_published(self):
+        names = ('nested/Project.SECRETS.json', 'wrangler.local.jsonc', '.env.local',
+                 '.dev.vars.production', '.npmrc', 'id_ed25519', 'default-env.json',
+                 'abap-study-progress.json', 'key.P12')
+        for name in names:
+            with self.subTest(name=name):
+                path = self.root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'{}')
+                with self.assertRaisesRegex(ValueError, 'Private configuration'):
+                    reject_credentials({name: path})
 
     def test_encoded_link_cannot_escape(self):
         with self.assertRaisesRegex(ValueError, 'escapes'):

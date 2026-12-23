@@ -52,6 +52,7 @@ In classic systems SMOD lists the supplied customer enhancements, and CMOD manag
 **Read and verify this answer:**
 
 - [SAP explicit and implicit enhancement options](https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm) - Describes classic systems. Check which alternatives your target product supports.
+- [SAP BAdI filters](https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353523884.html) - Check how filter values determine which implementations are selected.
 
 ## RICEFW-04 What is the difference between implicit and explicit enhancement options?
 
@@ -113,6 +114,7 @@ If processing never reached the application, I inspect partner profiles, ports, 
 **Read and verify this answer:**
 
 - [SAP IDoc control and message structure](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) - Read the IDoc control and message structure, then check the partner and processing settings of the actual interface.
+- [SAP ALE status monitoring](https://help.sap.com/docs/SAP_ERP/83ae2fb47d3f45099dc6d121b0a7706c/669ecf535b804808e10000000a174cb4.html?version=6.17.latest) - Check the scope of BD87 for status monitoring and manual processing.
 
 <details>
 <summary>Visual: IDoc processing and AIF operations</summary>
@@ -151,7 +153,7 @@ If one package fails, I use the source IDs to find already posted documents befo
 
 **Reasoning and example:** An invoice PDF looks correct, but the customer receives nothing. I check what triggers output, how data reaches the form and whether the email or print queue processed it. Rebuilding the layout would leave a routing error untouched.
 
-I test long item lists, page breaks, totals, fonts, languages, attachments and reprints. Before recommending BRF+ or Adobe, I check the output options for the actual S/4HANA application and edition.
+I test long item lists, page breaks, totals, fonts, languages, attachments and reprints. Where supported, BRFplus rules select output parameters such as recipient, channel or template. Adobe Forms renders the document. I check the application and edition.
 
 **Avoid this mistake:** Output options differ across S/4HANA applications. Adobe forms can also be used for ordinary non-interactive output.
 
@@ -374,3 +376,5 @@ I also check Business Partner integration prerequisites and compatibility mechan
 - [SAP migration cockpit: objects, mapping, simulation and monitoring](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/2f0dbe4111214bcf9b2d57eca26f0525.html)
 - [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm)
 - [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html)
+- [SAP BAdI filters](https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353523884.html)
+- [SAP ALE status monitoring](https://help.sap.com/docs/SAP_ERP/83ae2fb47d3f45099dc6d121b0a7706c/669ecf535b804808e10000000a174cb4.html?version=6.17.latest)

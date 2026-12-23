@@ -178,7 +178,7 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Level:** Core
 
-**Short answer:** SELECT SINGLE returns one match. It is suitable when the key is unique or any matching row will do. If I need the latest row, I use ORDER BY with a deterministic tie-breaker and UP TO 1 ROWS.
+**Short answer:** SELECT SINGLE returns at most one row. With no match, sy-subrc is 4. Use it for a unique key or when any match will do. For the latest row, use ORDER BY with a unique tie-breaker and UP TO 1 ROWS.
 
 **Reasoning and example:** Two status changes have the same timestamp. If the higher event sequence marks the later change, I sort first by time descending, then by sequence descending. Limiting the result to one row now gives the expected status.
 

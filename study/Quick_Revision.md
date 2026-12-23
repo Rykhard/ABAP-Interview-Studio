@@ -135,7 +135,7 @@ Document call direction, allowed component relations and import order. A relatio
 - Distinguishes permission to call an interface from a promise of compatibility
 - Matches component boundaries to how releases actually work
 
-**Verification evidence:** A dependency graph without cycles, explicit component relations, a transport/import sequence, and compatibility checks against the prior delivered API snapshot.
+**Verification evidence:** Check for dependency cycles, document component relations and import order, compare released APIs with the last delivered snapshot and run regression tests using an existing consumer.
 
 **Read and verify this answer:**
 
@@ -468,7 +468,7 @@ Read each card as a separate design question; this is not an execution sequence.
 
 ![EML update intent: absent versus clear](../visuals/senior-control-presence.svg)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 
@@ -586,11 +586,11 @@ Review security where consumers enter the model, rather than assuming that lower
 
 </details>
 
-## MODEL-02 An approver may update organization A. Can an update move an order from A to B using only existing-instance authorization?
+## MODEL-02 An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?
 
 **Level:** Senior
 
-**Short answer:** No. Instance authorization checks the order's existing state in A. Check the proposed organization B separately in a supported precheck before the change enters the buffer. Also cover creation and changes produced by internal logic.
+**Short answer:** Checking A alone can let an unauthorized move slip through. Instance authorization sees the current order in A. Check the proposed organization B in an update precheck before buffering the change. Check creation and internal changes separately.
 
 **Reasoning and example:** An approver may correct the delivery date in A. The same user submits Organization = B. The first edit is allowed, but the second must be rejected if the user lacks permission for B.
 
@@ -614,6 +614,7 @@ Test missing and initial values, mixed requests and a determination that derives
 **Read and verify this answer:**
 
 - [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control) - Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary.
+- [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) - Which state the authorization handler can access during a modification.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -889,6 +890,7 @@ Test draft locking separately. Let the exclusive lock expire, change only an act
 **Read and verify this answer:**
 
 - [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) - Compare the original ETag with the current state when updating an active entity.
 
 <details>
 <summary>Visual: Two ETag boundaries</summary>
@@ -916,13 +918,13 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 </details>
 
-## OPS-11 A remote approval succeeded, but the RAP caller timed out. How should an operator recover?
+## OPS-11 A remote system created an approval request, but the RAP caller timed out. How should an operator recover?
 
 **Level:** Senior
 
 **Short answer:** Treat the timeout as an unknown outcome. Look up the original request by its stable reference. Reuse an existing approval if found. If its status is unavailable, keep a visible recovery case with a named owner and avoid a blind retry.
 
-**Reasoning and example:** The workflow created approval 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.
+**Reasoning and example:** The workflow created approval request 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.
 
 Record the resolved link locally. Handle duplicate callbacks and replies for an older version. If lookup is impossible, use the agreed operator or compensation procedure.
 
@@ -2015,7 +2017,7 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Reasoning and example:** An order list shows 20 of 500 orders. With V2, $inlinecount=allpages puts the total in d.__count and rows in d.results. With V4, $count=true gives @odata.count and value.
 
-V2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. A V4 query such as $expand=Items($select=Quantity) limits the fields of related items if the provider supports it.
+V2 commonly represents a delivery day as Edm.DateTime with a date annotation. V4 can use Edm.Date directly. In V4, $expand=Items($select=Quantity) requests the Quantity field for related items if supported. The service can include additional key or control information.
 
 During migration, compare metadata, date handling, operation calls, errors, paging and concurrency. Keep the V2 endpoint available while existing consumers move.
 
@@ -2294,6 +2296,7 @@ For work that can wait, record the intent with the local change and dispatch it 
 **Read and verify this answer:**
 
 - [SAP BTP documentation](https://help.sap.com/docs/btp) - This is a documentation starting point, not proof of every statement. Find the named feature for your target release. The example decision and test plan are original study guidance.
+- [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Identify transaction boundaries and implicit commit restrictions before integrating a remote call.
 
 <details>
 <summary>Visual: OData batch envelope and atomic groups</summary>
@@ -2548,7 +2551,7 @@ These are two explicitly designed representations of the same sample values, not
 
 ![EML update intent: absent versus clear](../visuals/senior-control-presence.svg)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 
@@ -3215,7 +3218,7 @@ I give each test a controlled provider and check that switching company or polic
 - Passes request-specific context explicitly
 - Separates isolated tests from a correct production cache
 
-**Verification evidence:** Run tests in several orders. Simulate two user contexts in one session and ensure each decision uses the correct context.
+**Verification evidence:** Process companies A then B in one session. In a separate scenario, process B then A. Each decision must use the right company regardless of which test method runs first.
 
 **Read and verify this answer:**
 

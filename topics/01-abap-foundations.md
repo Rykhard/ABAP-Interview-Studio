@@ -151,7 +151,7 @@ A ten-character domain acts like a technical mold; data elements give two fields
 
 **Read and verify this answer:**
 
-- [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud.
+- [DDIC check tables](https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest) - How a domain value table proposes a check table for a foreign key.
 
 <details>
 <summary>Visual: DDIC technical and semantic layers</summary>
@@ -355,3 +355,4 @@ I add a regression test for the cause I can reproduce. I also check that the cha
 - [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md)
 - [SAP exception category and propagation rules](https://help.sap.com/saphelp_snc70/helpdata/EN/97/16934258a5c76ae10000000a155106/content.htm)
 - [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm)
+- [DDIC check tables](https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest)

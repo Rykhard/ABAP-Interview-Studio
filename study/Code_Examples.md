@@ -201,7 +201,7 @@ allowed = abap_true.
 1. **Check the requested operation** (lines 3, 4, 5, 6): The result starts false. ACTVT 02 checks change permission, not display permission.
 2. **Use the result immediately** (lines 7, 8, 9, 10): No intervening statement can overwrite sy-subrc. Every nonzero result returns false.
 
-**What happens:** With company_code 1000, a display-only user remains denied; a user authorized for activity 02 in company 1000 passes this check.
+**What happens:** With the check active and before update processing, a display-only user fails the check for company code 1000. A user authorized for activity 02 in that company passes.
 
 **Scope:** This helper only evaluates permission; it performs no business write. Do not trust a caller-supplied company without resolving it from the protected object. Framework operations still need their own authorization response contract.
 
@@ -860,7 +860,7 @@ SELECT o~order_id, t~description
 **Read it step by step:**
 
 1. **Choose right-side matches** (lines 3, 4, 5, 6): An English text matches if it exists. Its language condition belongs to ON here.
-2. **Keep every left-side row** (lines 2, 3, 4, 5, 6, 7): An order without an English text still appears. A WHERE t~language = co_english would remove it.
+2. **Keep every left-side row** (lines 2, 3, 4, 5, 6, 7): An order without an English text still appears. A WHERE t~language = @co_english would remove it.
 
 **What happens:** Orders stay visible even without translated text. The stated unique text key also prevents several English rows from multiplying each order.
 
@@ -1577,6 +1577,7 @@ CONSTANTS co_accept TYPE string VALUE 'Accept'.
 CONSTANTS co_json TYPE string VALUE 'application/json'.
 CONSTANTS co_timeout TYPE i VALUE 30.
 CONSTANTS co_etag TYPE string VALUE 'ETag'.
+CONSTANTS co_content_type TYPE string VALUE 'Content-Type'.
 DATA client TYPE REF TO if_web_http_client.
 DATA failure TYPE REF TO cx_root.
 DATA cleanup_failure TYPE REF TO cx_root.
@@ -1593,6 +1594,7 @@ TRY.
       i_method = if_web_http_client=>get i_timeout = co_timeout ).
     DATA(ls_status) = response->get_status( ).
     status_code = ls_status-code.
+    DATA(content_type) = response->get_header_field( co_content_type ).
     response_text = response->get_text( ).
     DATA(etag) = response->get_header_field( co_etag ).
   CATCH cx_web_http_client_error cx_web_message_error INTO failure.
@@ -1610,11 +1612,11 @@ DATA(read_succeeded) = xsdbool(
 
 **Read it step by step:**
 
-1. **Prepare one read** (lines 13, 14, 15, 16, 17): Create the released client, select the resource path and request JSON.
-2. **Keep response and failure separate** (lines 18, 19, 20, 21, 22, 23, 24): Capture status and body if available. Capture client/message exceptions without pretending that an HTTP 404 or 500 is a connection exception. Keep the exact ETag for a later update if the server supplies one.
-3. **Close on both paths** (lines 27, 28, 29, 30, 31, 32, 33, 34): Close after success or failure. Preserve a separate cleanup error; it must not erase the primary error or change a known server result.
+1. **Prepare one read** (lines 14, 15, 16, 17, 18): Create the released client, select the resource path and request JSON.
+2. **Keep response and failure separate** (lines 19, 20, 21, 22, 23, 24, 25, 26): Keep the status, Content-Type, response body and original ETag. HTTP 404 and 500 are responses. Store client or message exceptions separately in failure.
+3. **Close on both paths** (lines 29, 30, 31, 32, 33, 34, 35, 36): Close after success or failure. Preserve a separate cleanup error; it must not erase the primary error or change a known server result.
 
-**What happens:** Only HTTP 200 with no client/message exception sets read_succeeded. The caller must still validate Content-Type and payload before using the order.
+**What happens:** read_succeeded indicates HTTP 200 without a client or message exception. Pass content_type and response_text to the caller for media type and payload validation.
 
 **Scope:** These local outcome variables are a teaching adapter boundary, not a silent error policy: return or map them into your application result and log redacted diagnostics. A cleanup failure is reported separately. The timeout controls this execute call, not every proxy or backend time limit. No automatic retry or SAP execution is shown.
 
@@ -1629,7 +1631,7 @@ CSRF protects the request session; If-Match protects the version being changed. 
 
 Questions: [HTTP-14](https://abap-interview-studio.pages.dev/#q-HTTP-14)
 
-**Where this belongs:** Method-body excerpt using destination from card 1. etag is a non-empty string copied exactly from the earlier GET of order 4711. The fictional API supports JSON Merge Patch, a HEAD-based SAP-style CSRF handshake at this resource, cookies, and HTTP 200/204 for a completed change.
+**Where this belongs:** Use the destination from the first example. Copy the strong ETag from the earlier GET of order 4711 unchanged. This generic HTTP API supports JSON Merge Patch, a HEAD request for a CSRF token, session cookies and HTTP 200 or 204 on completion.
 
 ```abap
 CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.
@@ -2231,7 +2233,7 @@ Questions: [RFC-08](https://abap-interview-studio.pages.dev/#q-RFC-08)
 ```abap
 CONSTANTS co_timeout_seconds TYPE i VALUE 10.
 
-WAIT UNTIL callbacks_received = tasks_started
+WAIT FOR ASYNCHRONOUS TASKS UNTIL callbacks_received = tasks_started
   UP TO co_timeout_seconds SECONDS.
 DATA(wait_result) = sy-subrc.
 
@@ -2251,7 +2253,7 @@ ENDIF.
 
 **Primary references:**
 
-- [SAP: WAIT UNTIL](https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm)
+- [ABAP WAIT FOR ASYNCHRONOUS TASKS](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/wait-for-asynchronous-tasks)
 
 ## Open, add a step, then release a job
 
@@ -2491,6 +2493,7 @@ CONSTANTS co_accept TYPE string VALUE 'Accept'.
 CONSTANTS co_json TYPE string VALUE 'application/json'.
 CONSTANTS co_timeout TYPE i VALUE 30.
 CONSTANTS co_etag TYPE string VALUE 'ETag'.
+CONSTANTS co_content_type TYPE string VALUE 'Content-Type'.
 DATA client TYPE REF TO if_web_http_client.
 DATA failure TYPE REF TO cx_root.
 DATA cleanup_failure TYPE REF TO cx_root.
@@ -2507,6 +2510,7 @@ TRY.
       i_method = if_web_http_client=>get i_timeout = co_timeout ).
     DATA(ls_status) = response->get_status( ).
     status_code = ls_status-code.
+    DATA(content_type) = response->get_header_field( co_content_type ).
     response_text = response->get_text( ).
     DATA(etag) = response->get_header_field( co_etag ).
   CATCH cx_web_http_client_error cx_web_message_error INTO failure.
@@ -2524,11 +2528,11 @@ DATA(read_succeeded) = xsdbool(
 
 **Read it step by step:**
 
-1. **Prepare one read** (lines 13, 14, 15, 16, 17): Create the released client, select the resource path and request JSON.
-2. **Keep response and failure separate** (lines 18, 19, 20, 21, 22, 23, 24): Capture status and body if available. Capture client/message exceptions without pretending that an HTTP 404 or 500 is a connection exception. Keep the exact ETag for a later update if the server supplies one.
-3. **Close on both paths** (lines 27, 28, 29, 30, 31, 32, 33, 34): Close after success or failure. Preserve a separate cleanup error; it must not erase the primary error or change a known server result.
+1. **Prepare one read** (lines 14, 15, 16, 17, 18): Create the released client, select the resource path and request JSON.
+2. **Keep response and failure separate** (lines 19, 20, 21, 22, 23, 24, 25, 26): Keep the status, Content-Type, response body and original ETag. HTTP 404 and 500 are responses. Store client or message exceptions separately in failure.
+3. **Close on both paths** (lines 29, 30, 31, 32, 33, 34, 35, 36): Close after success or failure. Preserve a separate cleanup error; it must not erase the primary error or change a known server result.
 
-**What happens:** Only HTTP 200 with no client/message exception sets read_succeeded. The caller must still validate Content-Type and payload before using the order.
+**What happens:** read_succeeded indicates HTTP 200 without a client or message exception. Pass content_type and response_text to the caller for media type and payload validation.
 
 **Scope:** These local outcome variables are a teaching adapter boundary, not a silent error policy: return or map them into your application result and log redacted diagnostics. A cleanup failure is reported separately. The timeout controls this execute call, not every proxy or backend time limit. No automatic retry or SAP execution is shown.
 
@@ -3038,7 +3042,7 @@ draft determine action Prepare;
 
 1. **Check this entity version** (lines 2): LocalLastChangedAt supports the consumer's optimistic update check for the entity.
 2. **Detect relevant active BO changes** (lines 3): LastChangedAt is the total ETag. If the active BO changed while a draft lock was no longer protecting it, a stale draft must not silently replace that newer state.
-3. **Separate draft work from active data** (lines 6, 7, 8, 9): Edit starts draft editing, Activate attempts the active save, Discard drops draft work and Resume continues editing an existing draft.
+3. **Separate draft work from active data** (lines 6, 7, 8, 9): Edit starts editing. Activate transfers the validated draft into the active buffer. Discard drops the draft and Resume continues editing it. Persistence requires a successful save.
 
 **What happens:** A stale client or stale draft can be rejected instead of overwriting a newer active change.
 
@@ -3048,6 +3052,7 @@ draft determine action Prepare;
 
 - [SAP: optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control)
 - [SAP sample: draft and ETag declarations](https://github.com/SAP-samples/abap-platform-rap120/blob/main/exercises/ex04/README.md)
+- [SAP: Draft actions](https://help.sap.com/docs/abap-cloud/abap-rap/draft-actions)
 
 ## Tell the UI to reload Total
 
@@ -3055,7 +3060,7 @@ A side effect refreshes a value on the screen after another value changes.
 
 Questions: [ADV-07](https://abap-interview-studio.pages.dev/#q-ADV-07), [SRAP-21](https://abap-interview-studio.pages.dev/#q-SRAP-21)
 
-**Where this belongs:** First block: inside the base Order BDEF entity body. Final line: inside its projection BDEF entity body. Quantity and Total exist; a backend determination already recalculates Total.
+**Where this belongs:** Place the first block inside the base Order entity body. Put use side effects in the projection BDEF header before its first define behavior. Quantity and Total exist, and a determination already recalculates Total.
 
 ```abap
 // Base behavior: what must be reloaded?
@@ -3080,6 +3085,7 @@ use side effects;
 **Primary references:**
 
 - [SAP: RAP side effect syntax](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-side-effect?locale=en-US&state=PRODUCTION&version=latest)
+- [SAP: Projecting draft behavior](https://help.sap.com/docs/abap-cloud/abap-rap/projecting-draft-bo-behavior)
 
 ## Items belong to the order's composition tree
 
@@ -3087,7 +3093,7 @@ A composition models the child entities that belong to one business object.
 
 Questions: [RAP-01](https://abap-interview-studio.pages.dev/#q-RAP-01), [SRAP-07](https://abap-interview-studio.pages.dev/#q-SRAP-07), [CDS-04](https://abap-interview-studio.pages.dev/#q-CDS-04)
 
-**Where this belongs:** Root CDS entity for custom table zorder. ZI_OrderItem already declares an association to parent ZI_Order as _Order, with its parent UUID join. Activate the dependent CDS definitions together.
+**Where this belongs:** To build this model, activate ZI_Order without _Items first. Activate ZI_OrderItem with its association to parent ZI_Order as _Order on the order UUID. Then add _Items and activate the root as shown.
 
 ```sql
 define root view entity ZI_Order
@@ -3112,6 +3118,7 @@ define root view entity ZI_Order
 **Primary references:**
 
 - [SAP sample: parent and child composition model](https://github.com/SAP-samples/abap-platform-rap-opensap/blob/main/week2/unit3.md)
+- [CDS composition activation order](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-compositions)
 
 ## Two handlers: one without keys, one with keys
 
@@ -3731,13 +3738,14 @@ MODIFY ENTITIES OF zi_order
 1. **Choose types by operation** (lines 1, 2): Update input and read results have different derived contracts.
 2. **Preserve identity and intent** (lines 4, 5, 6): %tky identifies the right active/draft instance. mk-on means the initial Comment is intentionally supplied.
 
-**What happens:** Comment is requested to become empty. If its control flag were off, that field would not be changed.
+**What happens:** This update asks RAP to clear Comment. Marking a different writable field and leaving Comment unmarked would omit Comment from the update.
 
-**Scope:** Propagate FAILED/REPORTED before continuing and check the separate save result. This fragment is not a complete transaction.
+**Scope:** Skip the update if no non-key field is marked. Handle FAILED and REPORTED before continuing, then check the separate save result.
 
 **Primary references:**
 
 - [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
+- [SAP: RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules)
 
 ## Compare three static field rules
 
@@ -3803,7 +3811,7 @@ Update accepted instances, report failures, and return only successful results.
 
 Questions: [ADV-05](https://abap-interview-studio.pages.dev/#q-ADV-05)
 
-**Where this belongs:** Entire body of a simple instance action SetComment parameter ZI_CommentInput result [1] $self on a single-entity ZI_Order BO. The abstract input has Comment. BDEF alias is Order. Generated handler parameters keys, result, failed and reported are available. The action permits replacing Comment for every authorized requested key; distinct requested instances are assumed.
+**Where this belongs:** SetComment action excerpt for distinct existing orders addressed by %tky. The single entity of ZI_Order has alias Order. The action accepts ZI_CommentInput with Comment and returns [1] $self. Authorization and business checks have passed. Requests with %cid_ref are outside this example.
 
 ```abap
 MODIFY ENTITIES OF zi_order IN LOCAL MODE
@@ -3839,17 +3847,19 @@ result = VALUE #( FOR ls_order IN lt_orders
 
 **Read it step by step:**
 
-1. **Read each input parameter** (lines 1, 2, 3, 4): The handler builds one update for each requested key, not just keys[1].
+1. **Read each input parameter** (lines 1, 2, 3, 4): The handler builds one update per key. IN LOCAL MODE is internal to the BO and bypasses some checks. The action must enforce its own prerequisites.
 2. **Keep rejected instances out** (lines 7, 8, 9, 10, 13, 14): Update failures become action failures; rejected keys are excluded from result reads.
 3. **Return the declared result** (lines 22, 23, 24, 25, 27, 28, 29): Read failures and messages remain visible. Each successful order supplies its identity and $self data in %param.
 
 **What happens:** A multi-selection request receives per-instance results and failure information.
 
-**Scope:** Teaching handler for a deliberately simple action, not an approval workflow. IN LOCAL MODE is internal to the BO and bypasses specified access controls; do not use it to skip the action's own business prerequisites. A successful action result is not a completed save.
+**Scope:** The excerpt forwards inner messages. In a complete handler, associate operation-specific errors with SetComment. Return a related error for each failure except not_found. For a preceding CREATE in the same request, preserve %cid_ref as %cid in the failure. Save can still fail.
 
 **Primary references:**
 
 - [SAP Learning: actions and messages](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages)
+- [SAP: Action implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/implementation-contract-action)
+- [SAP: RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract)
 
 ## Declare a read-only calculation
 

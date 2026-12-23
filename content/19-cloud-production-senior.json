@@ -62,7 +62,7 @@
       "id": "OPS-03",
       "level": "Senior",
       "question": "A bulk EML action processes ten requests and rejects two. What should its test assert?",
-      "answer": "Match all ten results by identity. Assert the two exact FAILED entries, their message fields and the expected state of the other eight. Check the agreed partial-success policy. Test a separate save-time rejection after successful interaction.",
+      "answer": "Check each input key. Verify the two rejected keys in FAILED, messages and field links in REPORTED, and the buffered state of the other eight. Check the partial-success policy. Test a save-time rejection separately.",
       "detail": "Give requests 17 and 42 different errors, then shuffle the ten inputs. The same two keys should fail with the right messages. No other request should inherit their errors.\n\nFor independent changes, verify the accepted rows after save. For an all-or-nothing operation, verify rollback when any input fails. In either case, check buffered and committed outcomes separately.",
       "pitfall": "Message count alone cannot show whether every input was handled correctly.",
       "followups": [
@@ -80,6 +80,11 @@
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
           "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+        },
+        {
+          "title": "RAP response parameters",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter",
+          "note": "Identify the purpose of failed keys and reported messages."
         }
       ]
     },
@@ -87,8 +92,8 @@
       "id": "OPS-04",
       "level": "Senior",
       "question": "A draft test passes when run alone but fails after another test. What would you inspect?",
-      "answer": "Look for shared draft or active records, locks, transactional buffers and double responses. Give each test its own fixtures. In an EML consumer test, use ROLLBACK ENTITIES in teardown for pending state and reset doubles separately. Then reverse the test order.",
-      "detail": "Both tests use request 4711. One leaves a draft behind and the next expects only an active request. Distinct test keys help confirm the cause. Check setup and teardown for both identities.\n\nRun each test alone, in both orders and in the suite. Check cleanup after a failed assertion. Establish persistence isolation before any real save.",
+      "answer": "Check for shared drafts, active records, locks, transactional buffers and test doubles. Isolate each test’s data. In EML consumer tests, clear pending state with ROLLBACK ENTITIES in teardown. Reset doubles separately. Compare individual and suite runs.",
+      "detail": "Both tests use request 4711. One leaves a draft behind and the next expects only an active request. Distinct test keys help confirm the cause. Check setup and teardown for both identities.\n\nABAP Unit leaves the order of test methods undefined. If necessary, reproduce both operation sequences explicitly in an isolated scenario. Check cleanup after a failed assertion. Isolate persistence before any real save.",
       "pitfall": "A rollback cannot undo a committed write. Adding extra commits can hide the isolation defect.",
       "followups": [
         "Are active and draft transactional keys distinct?",
@@ -99,12 +104,17 @@
         "Resets the test resources correctly",
         "Proves tests do not depend on their order"
       ],
-      "evidence": "Run the tests separately, in both orders and in the suite. Keep results showing they behave consistently.",
+      "evidence": "Run each test alone and in the full suite. Show identical results and confirm that no draft or lock remains.",
       "references": [
         {
           "title": "SAP RAP test frameworks and boundaries",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools",
           "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+        },
+        {
+          "title": "ABAP Unit execution sequence",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US",
+          "note": "Test methods must run independently of their order."
         }
       ]
     },
@@ -130,6 +140,11 @@
           "title": "SAP total ETag and draft concurrency",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html",
           "note": "Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results."
+        },
+        {
+          "title": "RAP optimistic concurrency control",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control",
+          "note": "Compare the original ETag with the current state when updating an active entity."
         }
       ]
     },
@@ -261,9 +276,9 @@
     {
       "id": "OPS-11",
       "level": "Senior",
-      "question": "A remote approval succeeded, but the RAP caller timed out. How should an operator recover?",
+      "question": "A remote system created an approval request, but the RAP caller timed out. How should an operator recover?",
       "answer": "Treat the timeout as an unknown outcome. Look up the original request by its stable reference. Reuse an existing approval if found. If its status is unavailable, keep a visible recovery case with a named owner and avoid a blind retry.",
-      "detail": "The workflow created approval 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.\n\nRecord the resolved link locally. Handle duplicate callbacks and replies for an older version. If lookup is impossible, use the agreed operator or compensation procedure.",
+      "detail": "The workflow created approval request 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.\n\nRecord the resolved link locally. Handle duplicate callbacks and replies for an older version. If lookup is impossible, use the agreed operator or compensation procedure.",
       "pitfall": "A local rollback cannot reverse an approval already committed in another system.",
       "followups": [
         "Which stable reference identifies the original request?",
@@ -446,7 +461,7 @@
     {
       "id": "OPS-18",
       "level": "Senior",
-      "question": "How would you communicate senior readiness when you can review code locally but cannot run SAP checks?",
+      "question": "How would you report release readiness after a local review without access to SAP?",
       "answer": "Report the source revision, what you reviewed, what actually ran and which checks remain. Give each pending check a target environment, prerequisites, steps and expected result. Keep SAP activation, ATC and runtime behavior unverified until there is evidence from that system.",
       "detail": "For Submit, report a completed source review and prepared tests for a valid request, a denied user and a rejected save. Specify roles and expected statuses for each case. Add a two-session update conflict and an actual service call.\n\nAsk the person with target access to retain activation results, ATC findings, test logs and system version for the same source revision. Record any differences from the local source.",
       "pitfall": "A working screen backed by test doubles leaves the RAP integration unverified.",
@@ -509,6 +524,18 @@
     {
       "title": "SAP application job catalog and template",
       "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt"
+    },
+    {
+      "title": "RAP optimistic concurrency control",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control"
+    },
+    {
+      "title": "RAP response parameters",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter"
+    },
+    {
+      "title": "ABAP Unit execution sequence",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US"
     }
   ]
 }

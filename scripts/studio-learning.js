@@ -64,7 +64,7 @@ function learningContext(q){
 function learningCheckpoint(q){
  const path=activePathFor(q);if(!path||path.questionIds.at(-1)!==q.id)return '';
  const check=path.checkpoint;
- return `<section class="learning-checkpoint"><h4>Check your understanding</h4><p>${esc(learningText(check,'prompt'))}</p><details><summary>Compare your explanation</summary><p>${esc(learningText(check,'answer'))}</p></details><p class="small subtle">Explain your reasoning before revealing the answer. Opening a question does not mean you have mastered it.</p><button data-practice-path="${path.topic}">Practice this path</button></section>`;
+ return `<section class="learning-checkpoint"><h3>Check your understanding</h3><p>${esc(learningText(check,'prompt'))}</p><details><summary>Compare your explanation</summary><p>${esc(learningText(check,'answer'))}</p></details><p class="small subtle">Explain your reasoning before revealing the answer. Opening a question does not mean you have mastered it.</p><button data-practice-path="${path.topic}">Practice this path</button></section>`;
 }
 function bindLearningControls(){
  document.querySelector('[data-clear-catalog-level]')?.addEventListener('click',()=>{

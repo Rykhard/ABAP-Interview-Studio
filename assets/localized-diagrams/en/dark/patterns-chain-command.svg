@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" preserveAspectRatio="xMinYMin meet" viewBox="0 0 880 560" version="1.0" fill-rule="evenodd" role="img" aria-labelledby="patterns-chain-command-en-title" lang="en" class="selectable-diagram">
-	<title id="patterns-chain-command-en-title">First-match routing and idempotent command execution</title><desc>The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The selected operation then needs its own durable identity to handle duplicate delivery safely.</desc><clipPath id="patterns-chain-command-en-clip">
+	<title id="patterns-chain-command-en-title">First-match routing and idempotent command execution</title><desc>The 700 EUR request exceeds the team lead’s 500 EUR limit and goes to the manager. The selected operation then needs its own durable identity to handle duplicate delivery safely.</desc><clipPath id="patterns-chain-command-en-clip">
 		<rect x="0" y="0" width="880" height="560" />
 	</clipPath>
 	<g id="patterns-chain-command-en-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#patterns-chain-command-en-clip)">

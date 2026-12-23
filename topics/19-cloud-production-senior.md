@@ -119,7 +119,7 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** Match all ten results by identity. Assert the two exact FAILED entries, their message fields and the expected state of the other eight. Check the agreed partial-success policy. Test a separate save-time rejection after successful interaction.
+**Short answer:** Check each input key. Verify the two rejected keys in FAILED, messages and field links in REPORTED, and the buffered state of the other eight. Check the partial-success policy. Test a save-time rejection separately.
 
 **Reasoning and example:** Give requests 17 and 42 different errors, then shuffle the ten inputs. The same two keys should fail with the right messages. No other request should inherit their errors.
 
@@ -143,6 +143,7 @@ For independent changes, verify the accepted rows after save. For an all-or-noth
 **Read and verify this answer:**
 
 - [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter) - Identify the purpose of failed keys and reported messages.
 
 <details>
 <summary>Visual: FAILED, REPORTED, and MAPPED in a worked create</summary>
@@ -174,11 +175,11 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 
 **Level:** Senior
 
-**Short answer:** Look for shared draft or active records, locks, transactional buffers and double responses. Give each test its own fixtures. In an EML consumer test, use ROLLBACK ENTITIES in teardown for pending state and reset doubles separately. Then reverse the test order.
+**Short answer:** Check for shared drafts, active records, locks, transactional buffers and test doubles. Isolate each test’s data. In EML consumer tests, clear pending state with ROLLBACK ENTITIES in teardown. Reset doubles separately. Compare individual and suite runs.
 
 **Reasoning and example:** Both tests use request 4711. One leaves a draft behind and the next expects only an active request. Distinct test keys help confirm the cause. Check setup and teardown for both identities.
 
-Run each test alone, in both orders and in the suite. Check cleanup after a failed assertion. Establish persistence isolation before any real save.
+ABAP Unit leaves the order of test methods undefined. If necessary, reproduce both operation sequences explicitly in an isolated scenario. Check cleanup after a failed assertion. Isolate persistence before any real save.
 
 **Avoid this mistake:** A rollback cannot undo a committed write. Adding extra commits can hide the isolation defect.
 
@@ -193,11 +194,12 @@ Run each test alone, in both orders and in the suite. Check cleanup after a fail
 - Resets the test resources correctly
 - Proves tests do not depend on their order
 
-**Verification evidence:** Run the tests separately, in both orders and in the suite. Keep results showing they behave consistently.
+**Verification evidence:** Run each test alone and in the full suite. Show identical results and confirm that no draft or lock remains.
 
 **Read and verify this answer:**
 
 - [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [ABAP Unit execution sequence](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US) - Test methods must run independently of their order.
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -253,6 +255,7 @@ Test draft locking separately. Let the exclusive lock expire, change only an act
 **Read and verify this answer:**
 
 - [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html) - Use the documented framework rules to design these checks. These examples are proposed tests, not claimed SAP runtime results.
+- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) - Compare the original ETag with the current state when updating an active entity.
 
 <details>
 <summary>Visual: Two ETag boundaries</summary>
@@ -516,13 +519,13 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 </details>
 
-## OPS-11 A remote approval succeeded, but the RAP caller timed out. How should an operator recover?
+## OPS-11 A remote system created an approval request, but the RAP caller timed out. How should an operator recover?
 
 **Level:** Senior
 
 **Short answer:** Treat the timeout as an unknown outcome. Look up the original request by its stable reference. Reuse an existing approval if found. If its status is unavailable, keep a visible recovery case with a named owner and avoid a blind retry.
 
-**Reasoning and example:** The workflow created approval 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.
+**Reasoning and example:** The workflow created approval request 9001, but the response was lost. Query by the original reference or use a documented idempotent retry to recover 9001. A fresh creation request could create 9002 for the same submission.
 
 Record the resolved link locally. Handle duplicate callbacks and replies for an older version. If lookup is impossible, use the agreed operator or compensation procedure.
 
@@ -840,7 +843,7 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 </details>
 
-## OPS-18 How would you communicate senior readiness when you can review code locally but cannot run SAP checks?
+## OPS-18 How would you report release readiness after a local review without access to SAP?
 
 **Level:** Senior
 
@@ -907,3 +910,6 @@ Practice a 60-second version first, then expand the mechanism and evidence when 
 - [SAP total ETag and draft concurrency](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html)
 - [SAP RAP side effects](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects)
 - [SAP application job catalog and template](https://help.sap.com/docs/btp/sap-business-technology-platform/creating-job-catalog-entry-and-job-template-in-adt)
+- [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control)
+- [RAP response parameters](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-response-parameter)
+- [ABAP Unit execution sequence](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit-test-execution-sequence?locale=en-US)

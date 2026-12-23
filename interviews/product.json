@@ -1,0 +1,534 @@
+[
+  {
+    "questionId": "FIORI-01",
+    "correct": true,
+    "en": {
+      "question": "Does SAP Fiori elements use SAPUI5 to render a standard List Report?",
+      "why": "Fiori elements builds the page with SAPUI5 controls using service metadata, annotations and app settings.",
+      "probe": "Which layer would you check first for a missing column?"
+    },
+    "ru": {
+      "question": "Использует ли SAP Fiori elements библиотеку SAPUI5 для стандартного List Report?",
+      "why": "Fiori elements собирает страницу из элементов SAPUI5 по метаданным сервиса, аннотациям и настройкам приложения.",
+      "probe": "С какого слоя начнёте поиск причины пропавшей колонки?"
+    }
+  },
+  {
+    "questionId": "FIORI-02",
+    "correct": false,
+    "en": {
+      "question": "Does one custom button on a standard page require a rewrite in freestyle SAPUI5?",
+      "why": "A supported action or extension can often cover the difference while retaining the standard page.",
+      "probe": "Which interaction would make a standard page impractical?"
+    },
+    "ru": {
+      "question": "Требует ли одна нестандартная кнопка переписывать типовую страницу на freestyle SAPUI5?",
+      "why": "Часто достаточно поддерживаемого действия или расширения. Типовую страницу можно сохранить.",
+      "probe": "При каком сценарии типовая страница уже будет мешать?"
+    }
+  },
+  {
+    "questionId": "FIORI-03",
+    "correct": false,
+    "en": {
+      "question": "Does @UI.selectionField by itself define a column in a List Report?",
+      "why": "It proposes a filter field. Use @UI.lineItem for the column.",
+      "probe": "How would you expose the same property in both places?"
+    },
+    "ru": {
+      "question": "Задаёт ли одна аннотация @UI.selectionField колонку в List Report?",
+      "why": "Она предлагает поле для фильтра. Колонку задаёт @UI.lineItem.",
+      "probe": "Как вывести одно поле и в таблице, и в фильтре?"
+    }
+  },
+  {
+    "questionId": "FIORI-04",
+    "correct": false,
+    "en": {
+      "question": "Does a visible tile on a launchpad page prove the user can approve an order?",
+      "why": "The launchpad arranges available apps. The backend checks permission for the operation on the order.",
+      "probe": "What would you check if display works but approval fails?"
+    },
+    "ru": {
+      "question": "Доказывает ли видимая плитка в launchpad, что пользователь может согласовать заказ?",
+      "why": "Launchpad показывает доступные приложения. Право на действие с заказом проверяет бэкенд.",
+      "probe": "Что проверите, если просмотр работает, а согласование нет?"
+    }
+  },
+  {
+    "questionId": "FIORI-05",
+    "correct": true,
+    "en": {
+      "question": "Can an intent pass an order number to the target app?",
+      "why": "The semantic object and action identify the intent. Parameters carry context for the target.",
+      "probe": "What would you check if only one role resolves the intent?"
+    },
+    "ru": {
+      "question": "Можно ли при переходе по intent передать номер заказа целевому приложению?",
+      "why": "Семантический объект и действие задают intent. Контекст для приложения передают в параметрах.",
+      "probe": "Что проверите, если переход работает только у одной роли?"
+    }
+  },
+  {
+    "questionId": "FIORI-06",
+    "correct": true,
+    "en": {
+      "question": "Can a selected plant narrow a storage location value help using an additional binding?",
+      "why": "Map the local plant to the provider’s plant with additionalBinding. Use #FILTER to restrict the list without copying the plant back.",
+      "probe": "What if the current storage location belongs to the previous plant?"
+    },
+    "ru": {
+      "question": "Можно ли через additionalBinding ограничить список складов выбранным заводом?",
+      "why": "Свяжите поле завода с соответствующим полем источника справки. Режим #FILTER сузит список без обратной подстановки завода.",
+      "probe": "Что делать, если уже выбранный склад относится к прежнему заводу?"
+    }
+  },
+  {
+    "questionId": "FIORI-07",
+    "correct": false,
+    "en": {
+      "question": "Does declaring a RAP side effect perform the price calculation?",
+      "why": "The declaration tells a supporting client what to refresh. The backend still needs logic that computes the price.",
+      "probe": "How would you distinguish a stale UI from a stale service result?"
+    },
+    "ru": {
+      "question": "Вычисляет ли цену само объявление side effect в RAP?",
+      "why": "Оно сообщает клиенту, какие данные перечитать. Цену должна рассчитать серверная логика.",
+      "probe": "Как отличить устаревшие данные на экране от устаревшего ответа сервиса?"
+    }
+  },
+  {
+    "questionId": "FIORI-08",
+    "correct": true,
+    "en": {
+      "question": "Can a SAPUI5 app declare its data source and model in manifest.json?",
+      "why": "The descriptor holds configuration such as data sources, models and routes. The controller handles view events.",
+      "probe": "Where would you handle a button press?"
+    },
+    "ru": {
+      "question": "Можно ли в SAPUI5 объявить источник данных и модель в manifest.json?",
+      "why": "В дескрипторе задают источники, модели и маршруты. События представления обрабатывает контроллер.",
+      "probe": "Где разместите обработку нажатия кнопки?"
+    }
+  },
+  {
+    "questionId": "FIORI-09",
+    "correct": true,
+    "en": {
+      "question": "Can one relative binding to Amount show different values in different list rows?",
+      "why": "Each row gets its own binding context. The relative path resolves against that context.",
+      "probe": "What changes if you add a leading slash to the path?"
+    },
+    "ru": {
+      "question": "Может ли одна относительная привязка к Amount показывать разные суммы в строках списка?",
+      "why": "У каждой строки свой контекст привязки. Относительный путь вычисляется в этом контексте.",
+      "probe": "Что изменится, если в начало пути добавить косую черту?"
+    }
+  },
+  {
+    "questionId": "FIORI-10",
+    "correct": false,
+    "en": {
+      "question": "In SAPUI5 OData V4, can you confirm every save just because the submitBatch promise resolved?",
+      "why": "Individual updates can fail. Check service messages and hasPendingChanges for the update group. Explicit operations have their own promises.",
+      "probe": "What should the user see if one edit needs correction?"
+    },
+    "ru": {
+      "question": "Можно ли в SAPUI5 OData V4 подтвердить все сохранения, если промис submitBatch успешно завершился?",
+      "why": "Отдельные изменения могут завершиться ошибкой. Проверьте сообщения сервиса и hasPendingChanges для группы обновления. У явно вызванных операций свои промисы.",
+      "probe": "Что показать пользователю, если одну правку нужно исправить?"
+    }
+  },
+  {
+    "questionId": "HTTP-04",
+    "correct": false,
+    "en": {
+      "question": "After a timeout, is retrying an order-creation POST safe just because no response arrived?",
+      "why": "The first call might have created the order. Reconcile by business reference or use a supported idempotency mechanism before retrying.",
+      "probe": "Which identifier would you reuse on the retry?"
+    },
+    "ru": {
+      "question": "Безопасно ли повторить POST создания заказа только потому, что ответ не пришёл вовремя?",
+      "why": "Первый запрос мог создать заказ. Перед повтором сверьте внешний номер или используйте предусмотренный сервисом механизм идемпотентности.",
+      "probe": "Какой идентификатор сохраните при повторе?"
+    }
+  },
+  {
+    "questionId": "HTTP-06",
+    "correct": true,
+    "en": {
+      "question": "Can a client send JSON and request an XML response in the same HTTP call?",
+      "why": "Content-Type describes the submitted JSON. Accept expresses a preference for XML. The server must support that representation to return it.",
+      "probe": "Which header tells the client what it actually received?"
+    },
+    "ru": {
+      "question": "Можно ли в одном HTTP-запросе отправить JSON и запросить ответ в XML?",
+      "why": "Content-Type описывает отправленный JSON. Через Accept клиент запрашивает XML. Для такого ответа сервер должен поддерживать XML.",
+      "probe": "По какому заголовку клиент определит фактический формат ответа?"
+    }
+  },
+  {
+    "questionId": "HTTP-07",
+    "correct": false,
+    "en": {
+      "question": "Can a partial update safely treat an omitted JSON property as an explicit empty string by default?",
+      "why": "An omitted field may mean leave unchanged. An empty string may clear a value. Preserve presence according to the contract.",
+      "probe": "How would you represent a third case, explicit null, in ABAP?"
+    },
+    "ru": {
+      "question": "Можно ли при частичном обновлении по умолчанию считать пропущенное свойство JSON переданной пустой строкой?",
+      "why": "Пропуск может означать «оставить как есть», а пустая строка — очистку. Сохраняйте признак передачи поля по правилам контракта.",
+      "probe": "Как отразите в ABAP третий случай, когда явно передан null?"
+    }
+  },
+  {
+    "questionId": "ODATA-02",
+    "correct": true,
+    "en": {
+      "question": "Can an OData client discover entity keys from the service metadata?",
+      "why": "The $metadata document describes entity types and their key properties. A sample response alone can hide that distinction.",
+      "probe": "How would you check whether an action is exposed?"
+    },
+    "ru": {
+      "question": "Может ли клиент OData узнать ключи сущности из метаданных сервиса?",
+      "why": "Документ $metadata описывает типы сущностей и их ключевые свойства. По примеру ответа ключи можно не отличить от остальных полей.",
+      "probe": "Как проверите, опубликовано ли действие?"
+    }
+  },
+  {
+    "questionId": "ODATA-03",
+    "correct": false,
+    "en": {
+      "question": "Does $select restrict an OData order list to open orders?",
+      "why": "$select limits the fields returned. Use $filter for the order status.",
+      "probe": "Which option would you add to include related items?"
+    },
+    "ru": {
+      "question": "Оставит ли $select в списке OData только открытые заказы?",
+      "why": "$select ограничивает набор полей. Для отбора по статусу нужен $filter.",
+      "probe": "Как добавить связанные позиции в тот же ответ?"
+    }
+  },
+  {
+    "questionId": "ODATA-06",
+    "correct": true,
+    "en": {
+      "question": "Can a service reject an update with HTTP 412 when If-Match carries a stale ETag?",
+      "why": "The version no longer satisfies the precondition. Reload the current state and resolve the conflict before resubmitting.",
+      "probe": "Why would a blind retry with the newest tag be risky?"
+    },
+    "ru": {
+      "question": "Может ли сервис отклонить обновление с HTTP 412, если в If-Match устаревший ETag?",
+      "why": "Текущая версия не соответствует условию запроса. Перечитайте данные и разрешите конфликт перед повторным сохранением.",
+      "probe": "Чем опасен автоматический повтор с новым ETag?"
+    }
+  },
+  {
+    "questionId": "ODATA-07",
+    "correct": true,
+    "en": {
+      "question": "Must two writes in the same OData changeset succeed or fail together?",
+      "why": "The changeset is atomic. Other changesets in the same batch can have different outcomes.",
+      "probe": "Where would you look for a failed operation inside a successful batch response?"
+    },
+    "ru": {
+      "question": "Должны ли две записи в одном changeset OData выполняться или отклоняться вместе?",
+      "why": "Один changeset атомарен. Другой changeset в том же пакете может получить иной результат.",
+      "probe": "Где найдёте ошибку операции при успешном ответе на пакет?"
+    }
+  },
+  {
+    "questionId": "ODATA-13",
+    "correct": false,
+    "en": {
+      "question": "Does marking a function module as remote-enabled publish it as an OData endpoint?",
+      "why": "The flag allows RFC calls through the module’s parameters. An OData service exposes a separate HTTP contract with entities and operations.",
+      "probe": "Which interface would you consider for a Fiori list with paging?"
+    },
+    "ru": {
+      "question": "Публикует ли флаг Remote-Enabled функциональный модуль как сервис OData?",
+      "why": "Флаг разрешает вызов по RFC через параметры модуля. Для OData нужен отдельный HTTP-контракт с сущностями и операциями.",
+      "probe": "Какой интерфейс рассмотрите для списка Fiori с постраничной загрузкой?"
+    }
+  },
+  {
+    "questionId": "RFC-02",
+    "correct": true,
+    "en": {
+      "question": "Can qRFC preserve execution order for units in the same queue?",
+      "why": "qRFC adds ordering within a queue to transactional processing. Decide which business objects actually require a shared order.",
+      "probe": "What happens to later units if one queue is blocked?"
+    },
+    "ru": {
+      "question": "Может ли qRFC сохранить порядок выполнения в пределах одной очереди?",
+      "why": "qRFC добавляет упорядочивание внутри очереди к транзакционной обработке. Определите, для каких объектов важен общий порядок.",
+      "probe": "Что будет со следующими записями при блокировке очереди?"
+    }
+  },
+  {
+    "questionId": "RFC-03",
+    "correct": false,
+    "en": {
+      "question": "Is every RFC-enabled function module a BAPI?",
+      "why": "RFC defines the call mechanism. A BAPI represents a defined business operation. Remote enablement alone only makes the module callable.",
+      "probe": "How would you check whether the operation is supported for your caller?"
+    },
+    "ru": {
+      "question": "Любой ли функциональный модуль с поддержкой RFC является BAPI?",
+      "why": "RFC задаёт механизм вызова. BAPI описывает бизнес-операцию. Флаг удалённого вызова сам по себе такого контракта не создаёт.",
+      "probe": "Как проверите, поддерживается ли операция для вашего сценария?"
+    }
+  },
+  {
+    "questionId": "RFC-05",
+    "correct": false,
+    "en": {
+      "question": "Will a local ROLLBACK WORK undo a commit already completed in a remote RFC system?",
+      "why": "The remote execution has its own transaction context. An already committed remote change needs separate recovery or compensation.",
+      "probe": "Who should complete a transaction spanning several calls in one remote session?"
+    },
+    "ru": {
+      "question": "Отменит ли локальный ROLLBACK WORK уже зафиксированное по RFC изменение в другой системе?",
+      "why": "У удалённого выполнения свой транзакционный контекст. Для уже зафиксированного изменения нужна отдельная процедура восстановления или компенсации.",
+      "probe": "Кто должен завершить транзакцию из нескольких вызовов в одном удалённом сеансе?"
+    }
+  },
+  {
+    "questionId": "INTF-04",
+    "correct": false,
+    "en": {
+      "question": "Does outbound IDoc status 03 prove that the receiver posted the business document?",
+      "why": "Status 03 confirms handoff to the port. Verify posting on the receiving side through its status history and document link.",
+      "probe": "What would inbound status 51 tell you?"
+    },
+    "ru": {
+      "question": "Доказывает ли статус 03 исходящего IDoc, что получатель провёл документ?",
+      "why": "Статус 03 подтверждает передачу порту. Проведение у получателя проверьте по истории статусов и ссылке на документ.",
+      "probe": "Что означает статус 51 входящего IDoc?"
+    }
+  },
+  {
+    "questionId": "INTF-06",
+    "correct": true,
+    "en": {
+      "question": "Should you look for an existing document before reprocessing a failed inbound IDoc?",
+      "why": "A business document may already exist. Check the external reference before restarting the affected message to avoid duplicate posting.",
+      "probe": "What would you verify after reprocessing?"
+    },
+    "ru": {
+      "question": "Нужно ли перед повторной обработкой ошибочного входящего IDoc искать уже созданный документ?",
+      "why": "Документ мог появиться до ошибки. Сверка по внешнему номеру помогает избежать повторного проведения.",
+      "probe": "Что проверите после повторной обработки?"
+    }
+  },
+  {
+    "questionId": "BTP-06",
+    "correct": true,
+    "en": {
+      "question": "Can the target system deny a request even when the Cloud Connector route works?",
+      "why": "The route provides connectivity to exposed resources. The target still checks the caller’s identity and permissions.",
+      "probe": "Which identity reaches the target when the destination uses a technical account?"
+    },
+    "ru": {
+      "question": "Может ли целевая система отказать в доступе при рабочем маршруте через Cloud Connector?",
+      "why": "Маршрут даёт соединение с открытым ресурсом. Целевая система всё равно проверяет, кто обращается и какие у него права.",
+      "probe": "Кого увидит целевая система, если destination использует техническую учётную запись?"
+    }
+  },
+  {
+    "questionId": "BTP-07",
+    "correct": false,
+    "en": {
+      "question": "After RAP commits, a worker calls another system. Does a timeout prove the remote data is unchanged?",
+      "why": "A response can be lost after a remote commit. Treat the outcome as unknown until you reconcile it.",
+      "probe": "Which lookup could distinguish a lost response from a failed operation?"
+    },
+    "ru": {
+      "question": "После фиксации RAP фоновый процесс вызывает другую систему. Доказывает ли тайм-аут, что данные в ней не изменились?",
+      "why": "Ответ мог потеряться после удалённой фиксации. До сверки результат неизвестен.",
+      "probe": "Какой запрос поможет отличить потерю ответа от сбоя операции?"
+    }
+  },
+  {
+    "questionId": "BTP-08",
+    "correct": true,
+    "en": {
+      "question": "The broker missed an acknowledgement. Can a consumer receive an event it already processed?",
+      "why": "A lost acknowledgement can trigger another delivery. Use a stable event identifier and make duplicate handling safe.",
+      "probe": "When would you record the event as processed?"
+    },
+    "ru": {
+      "question": "Брокер не получил подтверждение. Может ли потребитель повторно получить уже обработанное событие?",
+      "why": "Потеря подтверждения может вызвать повторную доставку. Сохраните стабильный идентификатор события и предусмотрите обработку дублей.",
+      "probe": "В какой момент отметите событие как обработанное?"
+    }
+  },
+  {
+    "questionId": "ARCH-01",
+    "correct": false,
+    "en": {
+      "question": "Is an average response time of one second enough to verify a two-second target for 95% of orders?",
+      "why": "Averages hide slow requests. Measure the agreed percentile for the critical operation under representative load.",
+      "probe": "What mix of orders would you include at peak load?"
+    },
+    "ru": {
+      "question": "Достаточно ли среднего времени в одну секунду, чтобы подтвердить цель в две секунды для 95% заказов?",
+      "why": "Среднее скрывает медленные запросы. Измерьте согласованный процентиль для критичной операции при реалистичной нагрузке.",
+      "probe": "Какие заказы включите в проверку пиковой нагрузки?"
+    }
+  },
+  {
+    "questionId": "ARCH-02",
+    "correct": false,
+    "en": {
+      "question": "Will a Fiori-only validation enforce an order rule for imports through a separate API?",
+      "why": "An API can bypass the screen. Enforce the rule at a supported point in the backend that covers both entry paths.",
+      "probe": "How would you verify a third entry path through a background job?"
+    },
+    "ru": {
+      "question": "Сработает ли проверка, реализованная только в Fiori, при импорте заказов через отдельный API?",
+      "why": "API может обходить экран. Правило нужно применить в поддерживаемой точке бэкенда, общей для обоих путей.",
+      "probe": "Как проверите третий путь через фоновое задание?"
+    }
+  },
+  {
+    "questionId": "ARCH-03",
+    "correct": true,
+    "en": {
+      "question": "Should an architecture decision record explain why a viable alternative was rejected?",
+      "why": "Recording alternatives and constraints makes the decision reviewable when assumptions change.",
+      "probe": "Which change would trigger a new review?"
+    },
+    "ru": {
+      "question": "Стоит ли записать в ADR, почему отказались от подходящей альтернативы?",
+      "why": "По списку альтернатив и ограничений проще пересмотреть решение, если исходные условия изменятся.",
+      "probe": "Какое изменение станет поводом для пересмотра?"
+    }
+  },
+  {
+    "questionId": "ARCH-04",
+    "correct": true,
+    "en": {
+      "question": "Can different systems be authoritative for different attributes of one customer?",
+      "why": "Assign ownership per attribute, agree on common keys and define how conflicting updates are resolved.",
+      "probe": "Who resolves a disputed change to a delivery address?"
+    },
+    "ru": {
+      "question": "Могут ли разные системы отвечать за разные атрибуты одного клиента?",
+      "why": "Закрепите источник за каждым атрибутом, согласуйте общие ключи и порядок разрешения конфликтов.",
+      "probe": "Кто разбирает спорное изменение адреса доставки?"
+    }
+  },
+  {
+    "questionId": "ARCH-05",
+    "correct": false,
+    "en": {
+      "question": "Does fast paging on a Fiori screen prove the same API is suited to a nightly five-million-row export?",
+      "why": "Bulk extraction has different load and restart requirements. Check change tracking, deletions and recovery after partial transfers.",
+      "probe": "How would you resume an export if data changed during the outage?"
+    },
+    "ru": {
+      "question": "Доказывает ли быстрая загрузка страниц Fiori, что тот же API подходит для ночной выгрузки пяти миллионов строк?",
+      "why": "У массовой выгрузки другие требования к нагрузке и перезапуску. Проверьте отслеживание изменений, удалений и восстановление после неполной передачи.",
+      "probe": "Как продолжите выгрузку, если за время сбоя данные изменились?"
+    }
+  },
+  {
+    "questionId": "ARCH-06",
+    "correct": true,
+    "en": {
+      "question": "Can recording publication intent in the order transaction cover a crash between commit and event delivery?",
+      "why": "The pending event survives the crash with the order. A dispatcher can retry delivery and the consumer must tolerate repeats.",
+      "probe": "How would you detect orders waiting too long for publication?"
+    },
+    "ru": {
+      "question": "Поможет ли запись намерения отправить событие в транзакции заказа при сбое между фиксацией и доставкой?",
+      "why": "Запись об отправке сохранится вместе с заказом. Отправитель сможет повторить доставку, а получатель должен учитывать повторы.",
+      "probe": "Как найдёте заказы, для которых событие долго не отправляется?"
+    }
+  },
+  {
+    "questionId": "ARCH-07",
+    "correct": false,
+    "en": {
+      "question": "Does a log entry containing only a shared technical account identify the person who approved an order?",
+      "why": "The log identifies only the account used for the call. Establish a trusted link to the authenticated user and retain the audit trail across systems.",
+      "probe": "How would you handle an integration that cannot propagate a user identity?"
+    },
+    "ru": {
+      "question": "Можно ли установить согласовавшего заказ человека по записи только с общей технической учётной записью?",
+      "why": "Запись показывает только учётную запись вызова. Нужна проверяемая связь с пользователем, прошедшим аутентификацию, и история действий во всех системах.",
+      "probe": "Что предложите, если передать идентификатор пользователя по всей цепочке нельзя?"
+    }
+  },
+  {
+    "questionId": "ARCH-08",
+    "correct": false,
+    "en": {
+      "question": "With retries, does a two-second timeout per tax call guarantee an order preview within two seconds?",
+      "why": "Retries and other processing add time. Budget the entire preview and agree on a safe provisional result if the final calculation can wait.",
+      "probe": "What if final posting requires the tax service to respond?"
+    },
+    "ru": {
+      "question": "Гарантирует ли тайм-аут в две секунды на каждый расчёт налога предпросмотр за две секунды при повторных вызовах?",
+      "why": "Повторы и обработка ответа требуют времени. Задайте лимит на весь предпросмотр и согласуйте допустимую предварительную оценку, если окончательный расчёт может подождать.",
+      "probe": "Что изменится, если проведение требует ответа налогового сервиса?"
+    }
+  },
+  {
+    "questionId": "ARCH-09",
+    "correct": true,
+    "en": {
+      "question": "Can missing warehouse confirmations reveal a delivery problem while all technical monitors are green?",
+      "why": "Healthy components can still lose a business outcome. Correlate orders with confirmations and alert on overdue items.",
+      "probe": "Who owns recovery after the alert fires?"
+    },
+    "ru": {
+      "question": "Могут ли отсутствующие подтверждения склада указать на проблему при зелёных технических индикаторах?",
+      "why": "Исправность компонентов не гарантирует завершения процесса. Сопоставьте заказы с подтверждениями и настройте оповещения о просрочке.",
+      "probe": "Кто отвечает за восстановление после оповещения?"
+    }
+  },
+  {
+    "questionId": "ARCH-10",
+    "correct": true,
+    "en": {
+      "question": "Is selective data transition worth evaluating when only some company codes and their history should move to S/4HANA?",
+      "why": "A defined organizational and historical scope is a reason to compare this option. Verify feasibility for the target edition and landscape.",
+      "probe": "How would you reconcile documents crossing the chosen boundary?"
+    },
+    "ru": {
+      "question": "Стоит ли рассмотреть выборочный перенос данных в S/4HANA для части балансовых единиц и их истории?",
+      "why": "Ограничение по организациям и истории даёт основание сравнить этот вариант с другими. Проверьте применимость для целевой редакции и систем.",
+      "probe": "Как сверите документы, затрагивающие и переносимые, и оставшиеся подразделения?"
+    }
+  },
+  {
+    "questionId": "ARCH-11",
+    "correct": false,
+    "en": {
+      "question": "Will shortening a task outside the critical path by one hour necessarily shorten the cutover by an hour?",
+      "why": "The longest dependent sequence sets the finish time. Measure that sequence and repeat the rehearsal after changing it.",
+      "probe": "Which checks must finish before the fallback decision?"
+    },
+    "ru": {
+      "question": "Сократит ли ускорение шага вне критического пути на час общее время перехода ровно на час?",
+      "why": "Момент завершения определяет самая длинная цепочка зависимых шагов. Измерьте её и повторите репетицию после изменений.",
+      "probe": "Какие проверки нужны до решения об откате?"
+    }
+  },
+  {
+    "questionId": "ARCH-12",
+    "correct": true,
+    "en": {
+      "question": "An outage starts at 10:00. With data restored through 09:57, is a five-minute RPO met?",
+      "why": "The recoverable point is three minutes before the outage, within the five-minute limit. Restoration time is measured separately against RTO.",
+      "probe": "What evidence would confirm end-to-end recovery within the RTO?"
+    },
+    "ru": {
+      "question": "Сбой начался в 10:00. Данные восстановлены по состоянию на 09:57. Выполнена ли цель RPO в пять минут?",
+      "why": "Между точкой восстановления и сбоем три минуты. Это укладывается в пять минут. Время восстановления сервиса отдельно сравнивают с RTO.",
+      "probe": "Как подтвердите, что весь процесс восстановился в пределах RTO?"
+    }
+  }
+]

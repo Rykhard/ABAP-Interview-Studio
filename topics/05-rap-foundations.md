@@ -675,7 +675,7 @@ Read by association follows the declared relationship and can include pending it
 
 **Short answer:** EML types are derived from the entity and its behavior for a particular operation. They include transactional identities and field flags. On update, %control distinguishes an omitted field from one explicitly cleared to its initial value.
 
-**Reasoning and example:** The stored Comment is 'Rush'. Send an empty Comment with %control-Comment = if_abap_behv=>mk-on to clear it. If the flag is off, the existing comment stays. FIELDS sets the flags for the listed fields.
+**Reasoning and example:** The stored Comment is 'Rush'. Send an empty Comment with %control-Comment = if_abap_behv=>mk-on to clear it. If only another writable field is marked, the update omits Comment. An update with no marked non-key field is invalid. FIELDS sets the flags for the listed fields.
 
 Use TYPE TABLE FOR UPDATE for input and TYPE TABLE FOR READ RESULT for read results. Carry %tky to preserve draft identity. Correlate creates with %cid. A database row alone lacks those operation-specific fields.
 
@@ -684,6 +684,7 @@ Use TYPE TABLE FOR UPDATE for input and TYPE TABLE FOR READ RESULT for read resu
 **Read and verify this answer:**
 
 - [SAP Learning: EML derived types and flags](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Follow the linked lesson and verify the feature set in your target ABAP release.
+- [SAP: RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - For each update, mark at least one non-key field in %control.
 
 ## RAP-23 What must change when a managed RAP BO becomes draft-enabled?
 
@@ -727,3 +728,4 @@ Check trigger conditions, execution optimizations and any applicable always sett
 - [SAP RAP determinations and unmanaged scope](https://help.sap.com/docs/abap-cloud/abap-rap/determinations)
 - [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers)
 - [SAP BAPI consumption in RAP: late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US)
+- [SAP: RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules)

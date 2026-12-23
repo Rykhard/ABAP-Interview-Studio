@@ -8,7 +8,7 @@ main>#progress{display:none}
 .question-routebar button{border:0;padding:4px 0;color:var(--link);min-height:36px}
 .question-routebar button+button{margin-left:auto}
 .question-group .focused-card{margin:0;border:0;box-shadow:none;padding:28px 32px}
-.focused-card>h3{font-size:28px;line-height:1.35;margin:16px 0 12px;max-width:72ch}
+.focused-card>h2{font-size:28px;line-height:1.35;margin:16px 0 12px;max-width:72ch}
 .question-next-actions{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
 .question-next-actions button{font-size:13px;min-height:44px}
 .route-controls{display:flex;align-items:center;gap:10px}.route-position{font-size:12px;color:var(--muted)}
@@ -69,12 +69,12 @@ main>#progress{display:none}
 .default-format p{font-size:12px;line-height:1.6;color:var(--muted)}
 .study-experience[data-study-view=developer] .code-panel{border:0;padding:0;background:transparent}
 .study-experience[data-study-view=developer] .code-window{max-height:600px;font-size:14px}
-.lesson-intro h4{font-size:20px;margin:0 0 8px}.lesson-intro p{font-size:15px;line-height:1.7;max-width:85ch}
+.lesson-intro h3{font-size:20px;margin:0 0 8px}.lesson-intro p{font-size:15px;line-height:1.7;max-width:85ch}
 .lesson-body{display:block}.lesson-step-list{display:flex;gap:0;margin:20px 0 24px;overflow:visible;border-bottom:1px solid var(--line)}
 .lesson-step-list button{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 8px;font-size:11px;border-radius:0;border-bottom:2px solid transparent}
 .lesson-step-list button[aria-current=step]{border-bottom-color:var(--green);background:transparent}
 .lesson-step-number{flex:none;width:28px;height:28px}.lesson-step-heading>.lesson-kicker{display:none}
-.lesson-step-heading h5{font-size:22px;margin:0 0 12px}.lesson-explanation{margin-bottom:20px}
+.lesson-step-heading h4{font-size:22px;margin:0 0 12px}.lesson-explanation{margin-bottom:20px}
 .lesson-state-board{border:0;padding:18px;background:var(--paper)}.lesson-state-heading{margin-bottom:12px}
 .lesson-state-values>div{border:0;border-radius:0;border-top:1px solid var(--line);padding:12px 4px;background:transparent}
 .lesson-state-values>div.state-changed{border-top-color:var(--green)}
@@ -105,7 +105,7 @@ main>#progress{display:none}
  aside{padding:14px 16px;overflow:visible}aside h1{font-size:18px;padding-right:96px;line-height:1.45}
  #menuToggle{top:12px;right:12px;font-size:11px;padding:8px;min-height:36px}
  main{padding:16px}.app-bar{margin-bottom:16px}
- .question-group .focused-card{padding:20px}.focused-card>h3{font-size:25px}
+ .question-group .focused-card{padding:20px}.focused-card>h2{font-size:25px}
 }
 @media(max-width:700px){
  .app-bar{display:flex;align-items:center;gap:6px;padding:8px 0;margin-top:0;flex-wrap:wrap}
@@ -116,7 +116,7 @@ main>#progress{display:none}
  #resumePractice{order:5;flex-basis:100%;text-align:right;border:0;background:transparent;padding:4px 0;min-height:30px}
  .focus-home{order:4;font-size:12px;min-height:40px}
  .question-routebar{margin-bottom:8px}.question-group .focused-card{padding:0;border-radius:0;background:transparent}
- .focused-card>h3{font-size:24px;margin:12px 0}.focused-card .meta{min-height:38px}
+ .focused-card>h2{font-size:24px;margin:12px 0}.focused-card .meta{min-height:38px}
  .question-sources{margin-bottom:14px;font-size:11px}.source-more>summary{min-height:28px;padding:4px 0}
  .study-view-toolbar{margin:12px 0 20px}.study-view-picker{display:flex;gap:18px;width:100%}.study-view-picker button{font-size:13px;text-align:center;padding:8px 0;flex:0 1 auto}
  .question-next-actions{gap:14px;padding-bottom:52px}.question-next-actions>button{width:100%}.route-controls{width:100%;justify-content:space-between}
@@ -124,8 +124,8 @@ main>#progress{display:none}
  .question-row{gap:4px;align-items:flex-start}.question-row-link{grid-template-columns:minmax(0,1fr) 16px;gap:5px;font-size:16px;padding:16px 0}
  .question-row-id{grid-column:1 / -1}.question-row .question-toolbar{padding-top:12px}.question-row .question-toolbar button{font-size:11px;min-height:44px;padding:5px}
  .lesson-step-list{margin:14px 0 18px;gap:4px}.lesson-step-list button{align-items:center;flex:1;padding:6px 0;min-height:44px}
- .lesson-step-name{display:none}.lesson-step-heading>.lesson-kicker{display:block;font-size:11px}.lesson-step-heading h5{font-size:21px}
- .lesson-intro h4{font-size:18px}.lesson-intro p{font-size:14px;line-height:1.65}
+ .lesson-step-name{display:none}.lesson-step-heading>.lesson-kicker{display:block;font-size:11px}.lesson-step-heading h4{font-size:21px}
+ .lesson-intro h3{font-size:18px}.lesson-intro p{font-size:14px;line-height:1.65}
  .lesson-state-board{padding:12px}.lesson-state-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lesson-state-values dd{font-size:13px;line-height:1.6}
  .lesson-navigation{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:10px 0;border-top:1px solid var(--line)}
  .lesson-navigation>span{display:block;font-size:11px}.lesson-navigation button{font-size:12px;padding:8px}

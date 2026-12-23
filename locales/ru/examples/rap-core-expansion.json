@@ -278,8 +278,8 @@
     "title": "Явно очистить комментарий",
     "intro": "Для очистки нужно передать пустое значение и отметить поле для изменения.",
     "context": "Фрагмент внешнего вызова EML. В ls_order хранится ранее прочитанный заказ с полным %tky. Поле Comment можно менять. Таблица lt_orders показывает тип результата чтения. За обработку ответа, сохранение и откат отвечает вызывающая программа.",
-    "outcome": "Запрошена очистка Comment. При выключенном флаге это поле не изменилось бы.",
-    "caveat": "До продолжения разберите FAILED и REPORTED. Затем отдельно проверьте результат сохранения. В примере показана только часть транзакции.",
+    "outcome": "Запрошена очистка Comment. Если отметить только другое доступное для записи поле, обновление не затронет Comment.",
+    "caveat": "Если не отмечено ни одно неключевое поле, пропустите UPDATE. Перед продолжением разберите FAILED и REPORTED. Затем отдельно проверьте результат сохранения.",
     "highlights": [
       {
         "lines": [
@@ -303,6 +303,10 @@
       {
         "title": "SAP Learning о реализации RAP",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
+      },
+      {
+        "title": "SAP: RAP implementation rules",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules"
       }
     ]
   },
@@ -391,7 +395,7 @@
     "title": "Обработать все выбранные заказы",
     "intro": "Обновите допустимые заказы, верните причины отказов и включите в результат только успешные изменения.",
     "language": "ABAP",
-    "context": "Пример действия SetComment для экземпляров объекта ZI_Order с одной сущностью и псевдонимом Order. Параметр ZI_CommentInput содержит Comment. Результат объявлен как [1] $self. Доступны keys, result, failed и reported. Предполагаются разные ключи заказов и проверенное право менять комментарии.",
+    "context": "Фрагмент действия SetComment для разных существующих заказов, переданных по %tky. У объекта ZI_Order одна сущность с псевдонимом Order. Параметр ZI_CommentInput содержит Comment, результат — [1] $self. Права и бизнес-условия проверены. Сценарий с %cid_ref здесь не рассматривается.",
     "code": "MODIFY ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order UPDATE FIELDS ( Comment )\n  WITH VALUE #( FOR ls_key IN keys\n    ( %tky = ls_key-%tky Comment = ls_key-%param-Comment ) )\n  FAILED DATA(ls_update_failed)\n  REPORTED DATA(ls_update_reported).\nfailed-order = VALUE #( FOR ls_failure IN ls_update_failed-order\n  ( %tky = ls_failure-%tky\n    %fail-cause = ls_failure-%fail-cause\n    %action-SetComment = if_abap_behv=>mk-on ) ).\nAPPEND LINES OF ls_update_reported-order TO reported-order.\nDATA(lt_successful_keys) = keys.\nLOOP AT ls_update_failed-order INTO DATA(ls_update_failure).\n  DELETE lt_successful_keys WHERE %tky = ls_update_failure-%tky.\nENDLOOP.\nREAD ENTITIES OF zi_order IN LOCAL MODE\n  ENTITY Order ALL FIELDS\n  WITH CORRESPONDING #( lt_successful_keys )\n  RESULT DATA(lt_orders)\n  FAILED DATA(ls_read_failed)\n  REPORTED DATA(ls_read_reported).\nLOOP AT ls_read_failed-order INTO DATA(ls_read_failure).\n  APPEND VALUE #( %tky = ls_read_failure-%tky\n    %fail-cause = ls_read_failure-%fail-cause\n    %action-SetComment = if_abap_behv=>mk-on ) TO failed-order.\nENDLOOP.\nAPPEND LINES OF ls_read_reported-order TO reported-order.\nresult = VALUE #( FOR ls_order IN lt_orders\n  ( %tky = ls_order-%tky %param = ls_order ) ).",
     "highlights": [
       {
@@ -402,7 +406,7 @@
           4
         ],
         "label": "Прочитать параметры всех заказов",
-        "explanation": "Для каждого ключа из keys обработчик формирует своё обновление. Одной строки keys[1] недостаточно."
+        "explanation": "Для каждого ключа из keys формируется своё обновление. IN LOCAL MODE пропускает часть проверок внутри объекта. Условия самого действия проверяйте отдельно."
       },
       {
         "lines": [
@@ -431,11 +435,19 @@
       }
     ],
     "outcome": "При выборе нескольких заказов клиент получит результаты и отказы по отдельным экземплярам.",
-    "caveat": "IN LOCAL MODE пропускает часть проверок внутри объекта. Само действие должно проверять права и бизнес-условия. Возвращённый результат ещё не подтверждает сохранение.",
+    "caveat": "Фрагмент передаёт внутренние сообщения. В полном обработчике привяжите ошибки операции к SetComment. Для каждого отказа, кроме not_found, верните сообщение об ошибке. Если заказ создан в том же запросе, перенесите %cid_ref в %cid отказа. Сохранение ещё может завершиться ошибкой.",
     "references": [
       {
         "title": "SAP Learning о действиях и сообщениях",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages"
+      },
+      {
+        "title": "SAP: Action implementation contract",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementation-contract-action"
+      },
+      {
+        "title": "SAP: RAP implementation contract",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract"
       }
     ]
   }

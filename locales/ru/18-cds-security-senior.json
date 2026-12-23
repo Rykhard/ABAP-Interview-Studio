@@ -24,7 +24,7 @@
         {
           "title": "SAP Learning: проверки прав и DCL",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -32,7 +32,7 @@
       "id": "MODEL-02",
       "level": "Senior",
       "question": "Пользователь может менять заказы организации A. Достаточно ли проверки прав на текущий экземпляр для переноса заказа из A в B?",
-      "answer": "Нет. Проверка полномочий экземпляра видит текущее состояние заказа в A. Проверьте предложенную организацию B отдельно в precheck до изменения буфера. Учтите создание заказов и изменения, которые вносит внутренняя логика.",
+      "answer": "Недостаточно. Проверка полномочий экземпляра видит текущую организацию A. Отдельно проверьте право на перенос в B через precheck до изменения буфера. Учтите создание заказов и изменения, которые вносит внутренняя логика.",
       "detail": "Пользователь может исправить дату поставки в A. В следующем запросе он передаёт Organization = B. Первое изменение допустимо, второе нужно отклонить, если у него нет прав на B.\n\nПроверьте пропущенное и пустое значение, смешанный запрос и вычисление организации в determination. Публичная операция должна проверять права даже при внутренних вызовах IN LOCAL MODE. При создании нужны отдельные проверки, поскольку заказа ещё нет.",
       "pitfall": "По текущей записи нельзя определить, допустимы ли все предложенные изменения.",
       "followups": [
@@ -49,7 +49,12 @@
         {
           "title": "SAP RAP: управление правами",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
+        },
+        {
+          "title": "Полномочия на уровне экземпляра RAP",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization",
+          "note": "Какое состояние видит обработчик полномочий при изменении."
         }
       ]
     },
@@ -74,7 +79,7 @@
         {
           "title": "SAP: запрос и возврат данных или count",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query",
-          "note": "Обрабатывайте запросы строк и count независимо, применяя одинаковые права и фильтры. Проверьте count-only."
+          "note": "Обрабатывайте чтение строк и подсчёт независимо. Применяйте одинаковые ограничения доступа и фильтры. Проверьте запрос только количества строк."
         }
       ]
     },
@@ -99,7 +104,7 @@
         {
           "title": "SAP: фильтрация unmanaged query",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query",
-          "note": "Проверьте корректно переводимые filter expressions. Неподдерживаемый filter не должен снимать пользовательские или обязательные ограничения."
+          "note": "Проверьте преобразование условий фильтрации. Неподдерживаемое выражение не должно отменять пользовательские или обязательные ограничения."
         }
       ]
     },
@@ -124,7 +129,7 @@
         {
           "title": "SAP: интерфейс IF_RAP_QUERY_PAGING",
           "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us",
-          "note": "Отдельно проверьте offset, запрос нуля строк и PAGE_SIZE_UNLIMITED. Интерфейс сам не замораживает dataset между запросами."
+          "note": "Отдельно проверьте смещение, запрос нуля строк и PAGE_SIZE_UNLIMITED. Данные могут измениться между запросами."
         }
       ]
     },
@@ -149,7 +154,7 @@
         {
           "title": "SAP: курс моделирования CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -172,9 +177,9 @@
       "evidence": "Сравнить ожидаемые итоги для одной валюты, разных валют и отсутствующего курса.",
       "references": [
         {
-          "title": "SAP: курс моделирования CDS",
-          "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "title": "SAP: CDS unit and currency conversion functions",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions",
+          "note": "Сверьте дату курса, округление и обработку ошибок. Различайте пересчёт валюты и перевод единиц измерения."
         }
       ]
     },
@@ -199,7 +204,7 @@
         {
           "title": "SAP: курс моделирования CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -224,7 +229,7 @@
         {
           "title": "SAP RAP: сортировка virtual elements",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements",
-          "note": "Описывает supported перевод сортировки virtual element до чтения данных. Проверьте projection, protocol, released interface и реального client на целевой версии."
+          "note": "Проверьте, как преобразовать сортировку по виртуальному полю до чтения данных. Уточните поддержку в проекции, протоколе, доступном API и клиенте."
         }
       ]
     },
@@ -249,7 +254,7 @@
         {
           "title": "SAP: курс моделирования CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -274,7 +279,7 @@
         {
           "title": "SAP Learning: проверки прав и DCL",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -299,7 +304,7 @@
         {
           "title": "SAP EML: local и privileged modes",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         },
         {
           "title": "Документация SAP о PRIVILEGED в EML",
@@ -329,7 +334,7 @@
         {
           "title": "SAP EML: local и privileged modes",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         },
         {
           "title": "SAP о связях объектов RAP",
@@ -359,7 +364,7 @@
         {
           "title": "SAP: тесты CDS контроль доступа",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -384,7 +389,7 @@
         {
           "title": "SAP RAP: управление правами",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -409,7 +414,7 @@
         {
           "title": "SAP: интерфейсы BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -434,7 +439,7 @@
         {
           "title": "SAP: интерфейсы BO",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/business-object-interface",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     },
@@ -459,7 +464,7 @@
         {
           "title": "SAP: моделирование analytical projection",
           "url": "https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view",
-          "note": "Проверяйте реально используемые entity и service: запрещённых пользователей, фильтры и попытки выйти за разрешённую область."
+          "note": "Проверяйте права на используемой сущности и через реальный сервис. Включите пользователя без нужных полномочий, фильтры и запросы данных за пределами разрешённой области."
         }
       ]
     }
@@ -500,6 +505,14 @@
     {
       "title": "SAP RAP: сортировка virtual elements",
       "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements"
+    },
+    {
+      "title": "Полномочия на уровне экземпляра RAP",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization"
+    },
+    {
+      "title": "SAP: CDS unit and currency conversion functions",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions"
     }
   ]
 }

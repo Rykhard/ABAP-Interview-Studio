@@ -42,7 +42,7 @@
 			<rect x="227.85714285714286" y="211" width="287.2857142857142" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,94%,92%); fill-rule: evenodd;"/>
 			<text x="237.85714285714286" y="224" style="font-family: Helvetica; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,448) scale(1,-1)">Consumer has saved key</text>
 			<rect x="517.1428571428571" y="211" width="325.8571428571429" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,94%,92%); fill-rule: evenodd;"/>
-			<text x="527.1428571428571" y="224" style="font-family: Helvetica; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,448) scale(1,-1)">Consumer resolves final key</text>
+			<text x="527.1428571428571" y="224" style="font-family: Helvetica; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,448) scale(1,-1)">Consumer can use saved key</text>
 			<text x="45" y="157" style="font-family: Helvetica; font-size: 15px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,314) scale(1,-1)">A generated UUID and a gap-sensitive business document number solve different requirements. Do not</text>
 			<text x="45" y="137" style="font-family: Helvetica; font-size: 15px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,274) scale(1,-1)">return a preliminary identifier as a saved final document number.</text>
 			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,88%); fill-rule: evenodd;"/>

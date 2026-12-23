@@ -116,7 +116,7 @@ function interactiveLesson(q,lesson){
  const scene=interactiveSceneRenderers[kind](state,c),related=lessonsByQuestion.get(q.id)||[];
  return `<section class="lesson-player interactive-scene" data-lesson="${lesson.id}" data-lesson-question="${q.id}" data-scene-kind="${kind}" data-scene-index="${i}" aria-label="${esc(c.title)}">
  ${related.length>1?`<label class="lesson-choice-label">${esc(common.example)}<select data-lesson-choice>${related.map(item=>`<option value="${item.id}" ${item.id===lesson.id?'selected':''}>${esc(item.title)}</option>`).join('')}</select></label>`:''}
- <header class="lesson-intro"><div><span class="lesson-kicker">${esc(common.simulation)}</span><h4>${esc(c.title)}</h4><p>${esc(c.intro)}</p></div></header>
+ <header class="lesson-intro"><div><span class="lesson-kicker">${esc(common.simulation)}</span><h3>${esc(c.title)}</h3><p>${esc(c.intro)}</p></div></header>
  <div class="scene-controls">${scene.controls}</div>
  <nav class="scene-step-nav" aria-label="${esc(common.steps)}">${c.steps.map((title,index)=>`<button data-scene-step="${index}" ${i===index?'aria-current="step"':''}><span>${index+1}</span>${esc(title)}</button>`).join('')}</nav>
  <div class="scene-stage"><div class="scene-board">${scene.board}</div><div class="scene-commentary" aria-live="polite" aria-atomic="true"><span class="lesson-kicker">${esc(sceneText(common.step,{current:i+1,total:c.steps.length}))}</span><p>${esc(scene.explanation)}</p></div></div>

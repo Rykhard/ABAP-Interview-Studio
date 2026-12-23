@@ -21,7 +21,7 @@
 .learning-answer > summary { min-height: 32px; padding: 6px 0; }
 .learning-answer:not([open]) > summary { margin: 0; }
 .question-group .card[id] { scroll-margin-top: 95px; }
-.question-group .card h3[tabindex]:focus { outline: none; }
+.question-group .card :is(h2,h3)[tabindex]:focus { outline: none; }
 .question-group .card:focus-within { border-color: var(--line); }
 .question-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .question-links button { min-height: 36px; font-size: 13px; color: var(--link); background: transparent; }

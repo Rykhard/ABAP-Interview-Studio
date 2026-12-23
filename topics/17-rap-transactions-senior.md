@@ -356,7 +356,7 @@ Test an omitted comment, an explicit empty comment and new text. Apply the same 
 
 ![EML update intent: absent versus clear](../visuals/senior-control-presence.svg)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 
@@ -706,7 +706,7 @@ Read each card as a separate design question; this is not an execution sequence.
 
 ![EML update intent: absent versus clear](../visuals/senior-control-presence.svg)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 

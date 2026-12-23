@@ -9,8 +9,10 @@ for (const source of sources) {
   if (result.status !== 0) process.exit(1);
 }
 // Check both compiled locale branches, including source-expression translations.
-const html = fs.readFileSync('START_HERE.html', 'utf8');
-for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
-  if (!match[1].includes('application/json')) new vm.Script(match[2]);
+for (const filename of ['START_HERE.html', 'coding.html', 'interview.html']) {
+  const html = fs.readFileSync(filename, 'utf8');
+  for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (!match[1].includes('application/json')) new vm.Script(match[2], {filename});
+  }
 }
 console.log('Source and generated JavaScript syntax passed.');

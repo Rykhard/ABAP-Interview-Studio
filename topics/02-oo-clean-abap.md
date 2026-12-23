@@ -356,7 +356,7 @@ I test the controller's response to a rejection and separately call the service 
 
 **Level:** Core
 
-**Short answer:** A Factory decides which object to create. A Singleton controls how many instances are shared in a given scope. A Facade simplifies a sequence of calls. I choose the pattern that solves the actual creation, lifetime or coordination problem.
+**Short answer:** A Factory decides which object to create. A Singleton provides one shared instance within a defined scope. A Facade simplifies a sequence of calls. I choose the pattern that solves the actual creation, lifetime or coordination problem.
 
 **Reasoning and example:** A delivery facade reads an order, calculates packaging and requests a quote. A factory chooses the carrier calculator. A singleton could cache read-only settings within the internal session if refresh rules are clear.
 

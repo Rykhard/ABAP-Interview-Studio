@@ -543,8 +543,8 @@
       },
       {
         "id": "b",
-        "text": "Send it again immediately with a new correlation key",
-        "explanation": "A new reference can bypass duplicate detection and turn a retry into a second posting."
+        "text": "Resend immediately with a new external order number",
+        "explanation": "A new business reference can bypass duplicate detection and turn a retry into a second posting."
       },
       {
         "id": "c",

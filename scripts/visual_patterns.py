@@ -140,7 +140,7 @@ def _routing_command():
     note(d, 'First-match routing differs from execute-all validation. The Command pattern alone supplies neither persistent queuing nor idempotency nor an undo operation.')
     return make('patterns-chain-command', 'First-match routing and idempotent command execution',
                 'PAT-05 PAT-07',
-                'The 700 EUR fixture passes the team-lead rule and stops at the manager rule. The selected operation then needs its own durable identity to handle duplicate delivery safely.',
+                'The 700 EUR request exceeds the team lead’s 500 EUR limit and goes to the manager. The selected operation then needs its own durable identity to handle duplicate delivery safely.',
                 'What changes if all rules must run, and what must a repeated SUBMIT-42 return?',
                 'Routing thresholds and command identity are fictional. The actual business transition, persistence and compensation contracts must be designed separately.', d)
 

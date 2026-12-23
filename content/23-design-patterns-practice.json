@@ -376,7 +376,7 @@
         "Passes request-specific context explicitly",
         "Separates isolated tests from a correct production cache"
       ],
-      "evidence": "Run tests in several orders. Simulate two user contexts in one session and ensure each decision uses the correct context.",
+      "evidence": "Process companies A then B in one session. In a separate scenario, process B then A. Each decision must use the right company regardless of which test method runs first.",
       "references": [
         {
           "title": "SAP ABAP pattern examples: Singleton",

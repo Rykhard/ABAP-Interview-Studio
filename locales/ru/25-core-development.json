@@ -78,12 +78,12 @@
         {
           "title": "SAP Learning: roles and authorization profiles",
           "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles",
-          "note": "Управление ролями в классическом AS ABAP; не универсальная процедура для Cloud."
+          "note": "Эти правила управления ролями относятся к классическому AS ABAP. Для облачной системы уточните её порядок настройки."
         },
         {
           "title": "SAP BTP ABAP environment: authorization basics",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/authorization-basics",
-          "note": "IAM apps, catalogs, roles и restrictions для business users; проверки чтения и операций остаются отдельными."
+          "note": "Рассмотрите приложения IAM, каталоги, роли и ограничения для бизнес-пользователей. Отдельно проверяйте права на чтение и выполнение операций."
         }
       ]
     },
@@ -103,17 +103,17 @@
         {
           "title": "SAP: Access to shared object area instances",
           "url": "https://help.sap.com/saphelp_ewm900/helpdata/en/4a/024f8fa216088ee10000000a421937/content.htm",
-          "note": "Описывает подключение для чтения, записи и изменения, а также отключение. Версионирование и настройки transactional area влияют на жизненный цикл."
+          "note": "Сравните подключение для чтения, записи и изменения. Учтите, как версии области и её транзакционные настройки влияют на отключение."
         },
         {
           "title": "SAP: Shared Objects example",
           "url": "https://help.sap.com/docs/SAP_NETWEAVER_731_BW_ABAP/82df8bac7dc8428bbc4c733e0de4ba60/4a0128aea23736eae10000000a421937.html",
-          "note": "Показывает SHMA, корневой объект и минимальный цикл создания и чтения в classic ABAP. Учитывай версию и область действия сервера."
+          "note": "Изучите SHMA, корневой объект и цикл создания и чтения в классическом ABAP. Уточните версию и границы памяти сервера приложений."
         },
         {
           "title": "SAP: Shared Objects introduction",
           "url": "https://help.sap.com/saphelp_gbt10/helpdata/en/4a/0150f7a23736eae10000000a421937/content.htm?no_cache=true",
-          "note": "Определяет общую память одного сервера приложений и классы с поддержкой shared memory."
+          "note": "Проверьте область действия общей памяти на сервере приложений и требования к классам, которые её используют."
         }
       ]
     },
@@ -168,17 +168,17 @@
         {
           "title": "OpenTelemetry: Signals",
           "url": "https://opentelemetry.io/docs/concepts/signals/",
-          "note": "Определяет назначение logs, metrics и traces. Сценарий ABAP-запроса — авторский пример, независимый от продукта мониторинга."
+          "note": "Сопоставьте журналы, метрики и трассировку. Пример запроса ABAP не привязан к конкретной системе мониторинга."
         },
         {
           "title": "OpenTelemetry: Metrics",
           "url": "https://opentelemetry.io/docs/concepts/signals/metrics/",
-          "note": "Объясняет агрегированные измерения и атрибуты; для метрик приложения выбирай ограниченные наборы значений."
+          "note": "Изучите агрегированные измерения и атрибуты. Для метрик приложения выбирайте признаки с ограниченным числом значений."
         },
         {
           "title": "OpenTelemetry: Traces",
           "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
-          "note": "Объясняет spans и путь запроса. Реальная поддержка зависит от инструментирования системы."
+          "note": "Рассмотрите этапы трассировки (spans) и путь запроса. Доступные данные зависят от того, как в системе настроен сбор телеметрии."
         },
         {
           "title": "OpenTelemetry: Log timestamps",

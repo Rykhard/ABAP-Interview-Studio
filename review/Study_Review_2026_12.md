@@ -10,12 +10,12 @@ This revision compares the study bank with commit `4d11fe65`. The library is for
 | Revised short answers | 353 | 353 |
 | Revised explanations and examples | 353 | 353 |
 | Previous mean short answer length in words | 57.1 | 45.6 |
-| Revised mean for those same questions | 37.8 | 32.5 |
+| Revised mean for those same questions | 37.7 | 32.5 |
 | Original quiz prompts reviewed and rewritten | 123 | 123 |
 | Revised option explanations | 492 | 492 |
 | New study questions | 23 | 23 |
 
-Word counts split on whitespace, including technical identifiers. They measure length, not technical accuracy. The reference bank now contains 376 questions across 12 topics, 132 optional multiple-choice scenarios, 111 code examples and 28 guided lessons. Six personal experience prompts require the reader's own evidence. The other 370 questions include references.
+Word counts split on whitespace, including technical identifiers. Technical accuracy was reviewed separately. The reference bank now contains 376 questions across 12 topics, 132 optional multiple-choice scenarios, 111 code examples and 28 guided lessons. Six personal experience prompts require the reader's own evidence. The other 370 questions include references.
 
 ## What changed
 
@@ -26,6 +26,12 @@ Word counts split on whitespace, including technical identifiers. They measure l
 - Added [SAP Fiori and SAPUI5](../topics/26-fiori-ui5.md) with ten questions, three code walkthroughs, a reading path and five scenarios. The descriptor example assumes [SAPUI5 1.110 or newer](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/71a855cfc8ad43b2b19f03bcce65bef4.html?locale=en-US&state=PRODUCTION&version=1.149).
 - Added [architect interviews](../topics/27-sap-architecture.md) with twelve original scenarios, follow-ups, assessment criteria, a reading path and four optional quizzes. The cases draw on [SAP requirements and risk management](https://learning.sap.com/courses/intelligent-enterprise-architecture-fundamentals/handling-requirements-risk-and-decision-management), [integration assessment](https://learning.sap.com/courses/introducing-the-architectural-methodologies/exploring-sap-integration-solution-advisory-methodology_cebaef26-ccb1-4686-9454-d43915ded270), migration, service resilience and operations. They represent recurring responsibilities. No interview frequency ranking is implied.
 - Preserved question IDs, original quiz keys and existing Anki first fields. The importer can recognize older cards even where the browser and handbook now use a more precise title.
+
+## Second review
+
+The final pass covered all 376 question pairs, all 528 multiple-choice options, 111 worked examples, 135 lesson steps and 70 visuals. We checked cases where the order of operations changes the answer. These include the difference between activating a draft and saving it, when to resolve a late number with `CONVERT KEY OF`, which requests in an OData batch succeed together, and what to do when an update has no changed fields. The Russian texts, labels and descriptions were reviewed against the same examples as the English originals.
+
+The [optional interview tools](../docs/Interview_Tools.md) add 108 coding tasks and 140 yes/no prompts. The rapid prompts split evenly between yes and no. Each points to a source question and includes an explanation and a follow-up. Coding checks compare the result for 975 input sets. We also exercised the fixed reference solutions using a local ABAP transpiler. Neither checker provides SAP runtime validation.
 
 ## Verification and limits
 

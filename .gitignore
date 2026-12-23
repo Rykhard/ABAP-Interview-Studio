@@ -19,6 +19,9 @@ wrangler.local.jsonc
 *.jks
 .npmrc
 *.secrets.json
+id_rsa
+id_ed25519
+default-env.json
 abap-study-progress.json
 originals/
 tasks/

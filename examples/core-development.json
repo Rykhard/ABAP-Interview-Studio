@@ -9,7 +9,7 @@
     "title": "Check the change permission before acting",
     "intro": "A denied check leaves the result false.",
     "context": "Method body of a boolean authorization helper with IMPORTING company_code TYPE bukrs and RETURNING VALUE(allowed) TYPE abap_bool. Prerequisite: custom authorization object ZORDER already exists with exactly ACTVT and BUKRS and appropriate role values. The caller must reject false before any protected work.",
-    "outcome": "With company_code 1000, a display-only user remains denied; a user authorized for activity 02 in company 1000 passes this check.",
+    "outcome": "With the check active and before update processing, a display-only user fails the check for company code 1000. A user authorized for activity 02 in that company passes.",
     "caveat": "This helper only evaluates permission; it performs no business write. Do not trust a caller-supplied company without resolving it from the protected object. Framework operations still need their own authorization response contract.",
     "highlights": [
       {

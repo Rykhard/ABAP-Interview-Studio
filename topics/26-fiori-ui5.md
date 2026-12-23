@@ -143,7 +143,7 @@ For a missing value, I compare the model name in the binding with sap.ui5/models
 
 **Short answer:** I use a JSONModel for small local state and an ODataModel for service data. A list binding supplies a context for each row. A relative property binding reads from that context, while an absolute path starts at the model root.
 
-**Reasoning and example:** A table binds its items to /Orders and each row displays {OrderID}. The first two rows show 4711 and 4712. A separate named JSONModel can hold {ui>/busy} for the whole table.
+**Reasoning and example:** A table binds its items to /Orders and each row displays {OrderID}. The first two rows show 4711 and 4712. A JSONModel named ui stores a Boolean at /busy. The table binds its busy property with {ui>/busy}.
 
 For an empty cell I check the model name, row context, property spelling and fields returned by the service. An OData model may hold just the requested part of a collection.
 
@@ -158,9 +158,11 @@ For an empty cell I check the model name, row context, property spelling and fie
 
 **Level:** Advanced
 
-**Short answer:** No. The promise covers the batch request as a whole. A change inside it can still fail. I check the individual responses, service messages and pending changes for the relevant update group before showing success.
+**Short answer:** No. submitBatch returns a promise for the whole batch. Individual changes can fail. I check service messages and hasPendingChanges for the update group. I also handle each explicit operation’s own promise.
 
-**Reasoning and example:** The service accepts the batch but rejects a price update during validation. I leave the edited price available, show the error on that field and let the user correct it.
+**Reasoning and example:** submitBatch returns Promise<void>. It does not return the individual responses.
+
+The service accepts the batch but rejects a price update during validation. I leave the edited price available, show the error on that field and let the user correct it.
 
 For a draft I also distinguish saving a draft from activating it. If the result is uncertain, I read the relevant record before retrying an operation with side effects.
 
@@ -169,6 +171,7 @@ For a draft I also distinguish saving a draft from activating it. If the result 
 **Read and verify this answer:**
 
 - [SAPUI5 OData V4 create and edit flow](https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html) - Check the promise returned by submitBatch and the handling of individual errors.
+- [SAPUI5 OData V4 batch control](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120) - Separate the batch request from updates and retries in the same group.
 
 ## Official references
 
@@ -186,3 +189,4 @@ For a draft I also distinguish saving a draft from activating it. If the result 
 - [SAPUI5 models](https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/d2c8cf7ae19d447aad5b5ce40e3b14e3.html)
 - [List binding in SAPUI5](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html)
 - [SAPUI5 OData V4 create and edit flow](https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html)
+- [SAPUI5 OData V4 batch control](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120)

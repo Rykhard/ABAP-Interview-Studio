@@ -158,7 +158,7 @@
         {
           "title": "SAP: ABAP Doc class example and method uniqueness",
           "url": "https://help.sap.com/docs/SAP_NETWEAVER_740/468a97775123488ab3345a0c48cadd8f/f6fba4c6e1cb49c7b355319ac9c8d1cd.html",
-          "note": "The ABAP Doc example explicitly distinguishes ABAP's lack of method overloading from JavaDoc."
+          "note": "ABAP does not support overloading a method by changing its parameter list."
         }
       ]
     },
@@ -240,7 +240,7 @@
     {
       "id": "OODEEP-08",
       "question": "A test passes alone but fails after another test changes CLASS-DATA. Why does NEW not reliably isolate it?",
-      "answer": "NEW creates a fresh instance while CLASS-DATA remains shared within the internal session. A previous test can leave cached values behind. I prefer an instance dependency per test or reset unavoidable shared state explicitly, then test in different orders.",
+      "answer": "NEW creates a fresh instance, but CLASS-DATA remains shared within an internal session. A previous test can leave cached values behind. I inject a fresh dependency per test or explicitly reset shared state, then exercise both call sequences.",
       "detail": "The first test caches an approval limit of 100. The second supplies a limit of 200 and creates a new service. If that service still reads the cached 100, a request for 150 follows the wrong path.\n\nI can inject a new limit provider for each test. If the application needs a cache, I check its lifetime, refresh rules and keys, including relevant user and organizational context. Resetting the test cache alone cannot fix incorrect production behavior.",
       "pitfall": "CLASS-DATA is shared by instances within an internal session. It provides no automatic synchronization across application servers.",
       "followups": [
@@ -252,7 +252,7 @@
         "Does not assume NEW resets shared test state",
         "Defines cache keys, lifetime and refresh rules"
       ],
-      "evidence": "The suite passes individually, together, and with varied order without stale shared state.",
+      "evidence": "Exercise calls A then B and B then A in separate scenarios. Both must give each call its expected result regardless of the order in which ABAP Unit runs the test methods.",
       "level": "Senior",
       "references": [
         {

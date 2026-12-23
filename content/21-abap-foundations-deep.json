@@ -414,7 +414,7 @@
       "question": "An optional limit parameter is omitted in one call and explicitly set to zero in another. How can a method distinguish them?",
       "answer": "IS SUPPLIED tells me whether this caller passed an argument. IS INITIAL tests its value. An omitted numeric parameter and an explicit zero can both be initial. A wrapper that always forwards its variable makes the argument supplied to the next method.",
       "detail": "A helper uses the configured limit when the caller omits it. Explicit zero means return no rows. I check IS SUPPLIED before interpreting the number and handle zero before issuing the query.\n\nI test omission, zero and a positive limit both directly and through a wrapper. I can forward the argument conditionally or pass a separate presence flag if the API needs one.",
-      "pitfall": "An API that treats zero as “no rows” needs an explicit check. In ABAP SQL, UP TO 0 ROWS does not request an empty result.",
+      "pitfall": "If zero means no rows, return before SELECT. With UP TO @limit ROWS, a zero variable allows up to 2,147,483,647 rows. Strict syntax checking from ABAP 7.63 rejects literal or constant zero.",
       "followups": [
         "What happens when a wrapper always forwards an optional argument?",
         "Would an explicit request structure with a presence flag be clearer?"

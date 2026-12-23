@@ -18,6 +18,10 @@
     {
       "title": "SAP: документация по ключевым словам ABAP",
       "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm"
+    },
+    {
+      "title": "Проверочные таблицы DDIC",
+      "url": "https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest"
     }
   ],
   "questions": [
@@ -110,9 +114,9 @@
       "level": "Core",
       "references": [
         {
-          "title": "SAP: документация по ключевым словам ABAP",
-          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Проверьте поведение конструкции языка. Пример для классического ABAP не доказывает допустимость его API в ABAP Cloud."
+          "title": "Проверочные таблицы DDIC",
+          "url": "https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest",
+          "note": "Как таблица значений домена становится предложением для внешнего ключа."
         }
       ]
     },
@@ -224,7 +228,7 @@
     {
       "id": "ABAP-13",
       "question": "Когда нужны RTTI, RTTC и динамический ABAP?",
-      "answer": "RTTI позволяет узнать свойства существующего типа во время выполнения. RTTC создаёт описание типа, когда набор полей становится известен только при запуске. Динамический ABAP полезен для настраиваемого экспорта. При фиксированных полях статическая типизация помогает найти больше ошибок заранее.",
+      "answer": "RTTI позволяет узнать свойства уже существующего типа. RTTC создаёт описание типа, когда набор полей становится известен только во время выполнения. Динамический ABAP полезен для настраиваемого экспорта. При фиксированных полях статическая типизация помогает найти больше ошибок заранее.",
       "detail": "Пользователь выбирает столбцы для выгрузки. С помощью RTTI получаю список полей исходной структуры. Проверяю, какие из них пользователь вправе выгружать. Через RTTC строю тип с выбранными полями, а через CREATE DATA создаю объект этого типа.",
       "pitfall": "В динамическом SQL отдельно проверяйте имена таблиц, полей и разрешённые операции. Экранирование значения не проверяет всё условие SQL.",
       "level": "Advanced",

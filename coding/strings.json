@@ -1,0 +1,1811 @@
+[
+  {
+    "id": "TXT-01",
+    "group": "strings",
+    "level": "core",
+    "minutes": 3,
+    "related": [
+      "RICEFW-07",
+      "INTF-08"
+    ],
+    "en": {
+      "title": "Normalize a supplier label",
+      "task": "supplier_name is ASCII text. Remove outer spaces, collapse runs of spaces to one and convert letters to uppercase. Keep digits and punctuation. Empty input gives an empty string.",
+      "hint": "A single ABAP statement can fix both outer and repeated spaces.",
+      "why": "CONDENSE preserves word boundaries. Uppercasing then gives a consistent search label while the original name stays available.",
+      "probe": "What would change if the import contained tabs or nonbreaking spaces?"
+    },
+    "ru": {
+      "title": "Привести название поставщика к единому виду",
+      "task": "В supplier_name записан текст в ASCII. Уберите пробелы по краям, замените несколько пробелов подряд одним и переведите буквы в верхний регистр. Сохраните цифры и знаки препинания. Для пустого ввода верните пустую строку.",
+      "hint": "Одна команда ABAP умеет убрать пробелы по краям и сжать повторяющиеся пробелы.",
+      "why": "CONDENSE сохраняет границы слов. После перевода в верхний регистр получаем единый формат для поиска и сохраняем исходное название.",
+      "probe": "Что изменится, если в файле будут табуляции или неразрывные пробелы?"
+    },
+    "inputs": {
+      "supplier_name": "string"
+    },
+    "output": "string",
+    "solution": "result = supplier_name.\nCONDENSE result.\nTRANSLATE result TO UPPER CASE.",
+    "cases": [
+      {
+        "in": {
+          "supplier_name": "  Delta   Parts-7"
+        },
+        "out": "DELTA PARTS-7"
+      },
+      {
+        "in": {
+          "supplier_name": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "supplier_name": "US"
+        },
+        "out": "US"
+      },
+      {
+        "in": {
+          "supplier_name": "o'neil &  co."
+        },
+        "out": "O'NEIL & CO."
+      },
+      {
+        "in": {
+          "supplier_name": "x"
+        },
+        "out": "X"
+      },
+      {
+        "in": {
+          "supplier_name": "  0042 - ab"
+        },
+        "out": "0042 - AB"
+      },
+      {
+        "in": {
+          "supplier_name": "A  B   C"
+        },
+        "out": "A B C"
+      }
+    ]
+  },
+  {
+    "id": "TXT-02",
+    "group": "strings",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "HTTP-02",
+      "ODATA-10"
+    ],
+    "en": {
+      "title": "Extract an attachment name",
+      "task": "Given resource_path, remove the first question mark and everything after it. Return the part after the last slash, preserving case. With no slash return the remaining text. A final slash or an empty path gives an empty string. Do not decode escapes.",
+      "hint": "Remove the query first. It may contain a slash of its own.",
+      "why": "A scan of the path remembers the offset after each slash. The last offset identifies the filename, even if a folder name repeats.",
+      "probe": "What would you do with a percent-encoded slash inside a filename?"
+    },
+    "ru": {
+      "title": "Извлечь имя вложения",
+      "task": "В resource_path отбросьте первый вопросительный знак и всё после него. Верните часть после последней косой черты, сохранив регистр. Если черты нет, верните оставшийся текст. Конечная черта или пустой путь дают пустую строку. Экранированные символы не декодируйте.",
+      "hint": "Сначала отбросьте параметры запроса. В них тоже может встретиться косая черта.",
+      "why": "Проход по пути запоминает смещение после каждой черты. Последнее смещение указывает на имя файла, даже если названия папок повторяются.",
+      "probe": "Как обработать косую черту, закодированную внутри имени файла?"
+    },
+    "inputs": {
+      "resource_path": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_query TYPE string VALUE `?`.\nCONSTANTS co_slash TYPE string VALUE `/`.\n\nDATA(path_length) = find( val = resource_path sub = co_query ).\nIF path_length < 0.\n  path_length = strlen( resource_path ).\nENDIF.\nDATA(name_start) = 0.\nDO path_length TIMES.\n  DATA(position) = sy-index - 1.\n  IF substring( val = resource_path off = position len = 1 ) = co_slash.\n    name_start = sy-index.\n  ENDIF.\nENDDO.\nIF name_start < path_length.\n  result = substring( val = resource_path off = name_start len = path_length - name_start ).\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "resource_path": "/po/9021/Pack.PDF?next=/a/b"
+        },
+        "out": "Pack.PDF"
+      },
+      {
+        "in": {
+          "resource_path": "readme.txt"
+        },
+        "out": "readme.txt"
+      },
+      {
+        "in": {
+          "resource_path": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "resource_path": "/a/b/"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "resource_path": "/orders/?id=AB"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "resource_path": "?name=x"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "resource_path": "//bin//67.png"
+        },
+        "out": "67.png"
+      },
+      {
+        "in": {
+          "resource_path": "ab%2Fcd?a?b"
+        },
+        "out": "ab%2Fcd"
+      },
+      {
+        "in": {
+          "resource_path": "/f"
+        },
+        "out": "f"
+      }
+    ]
+  },
+  {
+    "id": "TXT-03",
+    "group": "strings",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "HTTP-07",
+      "BASE-06"
+    ],
+    "en": {
+      "title": "Pad numeric supplier IDs",
+      "task": "For this import, pad supplier_id on the left with zeros to eight characters only if it contains one to eight ASCII digits. Preserve empty, longer and mixed IDs exactly. No trimming or number conversion.",
+      "hint": "Check the whole identifier with CO or CN before padding.",
+      "why": "A text check keeps leading zeros intact. This is a fixed import rule and does not implement every SAP conversion exit.",
+      "probe": "How would you distinguish an invalid ID from one already in the target format?"
+    },
+    "ru": {
+      "title": "Дополнить числовой код поставщика нулями",
+      "task": "Для этого импорта дополните supplier_id слева нулями до восьми знаков, только если код содержит от одной до восьми цифр ASCII и никаких других символов. Пустые, длинные и смешанные коды сохраните без изменений. Пробелы не удаляйте, код в число не преобразуйте.",
+      "hint": "Перед добавлением нулей проверьте, что код состоит только из цифр. Для этого подойдут CO или CN.",
+      "why": "Проверка текста сохраняет ведущие нули. Это условие данного импорта, оно не воспроизводит все правила преобразования SAP.",
+      "probe": "Как отличить ошибочный код от кода, который уже соответствует целевому формату?"
+    },
+    "inputs": {
+      "supplier_id": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_digits TYPE string VALUE `0123456789`.\nCONSTANTS co_zero TYPE string VALUE `0`.\nCONSTANTS co_width TYPE i VALUE 8.\n\nresult = supplier_id.\nIF result IS INITIAL OR result CN co_digits.\n  RETURN.\nENDIF.\nWHILE strlen( result ) < co_width.\n  result = co_zero && result.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "supplier_id": "4711"
+        },
+        "out": "00004711"
+      },
+      {
+        "in": {
+          "supplier_id": "0"
+        },
+        "out": "00000000"
+      },
+      {
+        "in": {
+          "supplier_id": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "supplier_id": "0032"
+        },
+        "out": "00000032"
+      },
+      {
+        "in": {
+          "supplier_id": "12345678"
+        },
+        "out": "12345678"
+      },
+      {
+        "in": {
+          "supplier_id": "123456789"
+        },
+        "out": "123456789"
+      },
+      {
+        "in": {
+          "supplier_id": "K15"
+        },
+        "out": "K15"
+      },
+      {
+        "in": {
+          "supplier_id": "12 3"
+        },
+        "out": "12 3"
+      },
+      {
+        "in": {
+          "supplier_id": "-1"
+        },
+        "out": "-1"
+      },
+      {
+        "in": {
+          "supplier_id": "12 "
+        },
+        "out": "12 "
+      }
+    ]
+  },
+  {
+    "id": "TXT-04",
+    "group": "strings",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "INTF-08",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Validate a storage bin code",
+      "task": "Return true only when bin_code has three uppercase ASCII letters, one hyphen and four ASCII digits in that order. All four digits may be zero. Reject spaces, lowercase letters and any other length.",
+      "hint": "Check the length before extracting fixed sections.",
+      "why": "The guard keeps every substring inside the input. CO checks each section against its own allowed character set.",
+      "probe": "How would you support two approved bin formats without accepting a mixture of them?"
+    },
+    "ru": {
+      "title": "Проверить код складской ячейки",
+      "task": "Верните истину, только если bin_code состоит по порядку из трёх заглавных латинских букв, дефиса и четырёх цифр ASCII. Все цифры могут быть нулями. Пробелы, строчные буквы и другая длина недопустимы.",
+      "hint": "До извлечения частей фиксированной длины проверьте общую длину.",
+      "why": "Первая проверка защищает от выхода за границы строки. CO проверяет каждый фрагмент по своему набору допустимых символов.",
+      "probe": "Как поддержать два допустимых формата ячейки и отсечь их смешанные варианты?"
+    },
+    "inputs": {
+      "bin_code": "string"
+    },
+    "output": "abap_bool",
+    "solution": "CONSTANTS co_letters TYPE string VALUE `ABCDEFGHIJKLMNOPQRSTUVWXYZ`.\nCONSTANTS co_digits TYPE string VALUE `0123456789`.\nCONSTANTS co_separator TYPE string VALUE `-`.\n\nIF strlen( bin_code ) <> 8.\n  RETURN.\nENDIF.\nDATA(zone) = substring( val = bin_code off = 0 len = 3 ).\nDATA(separator) = substring( val = bin_code off = 3 len = 1 ).\nDATA(slot) = substring( val = bin_code off = 4 len = 4 ).\nresult = xsdbool( zone CO co_letters AND separator = co_separator AND slot CO co_digits ).",
+    "cases": [
+      {
+        "in": {
+          "bin_code": "RCK-0042"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "bin_code": "ABC-0000"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "bin_code": ""
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "AB-1234"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "ABC-12345"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "AaC-0042"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "ABC/1234"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "ABC-00A2"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "A B-0042"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "bin_code": "XYZ-9999"
+        },
+        "out": true
+      }
+    ]
+  },
+  {
+    "id": "TXT-05",
+    "group": "strings",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "RICEFW-08",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Format a dispatch contact",
+      "task": "Format nonempty last_name and first_name as Last, First. With only one name, show it alone. Add a nonempty department in parentheses after a space when a name exists. Otherwise show department alone. All inputs are already trimmed. If all are empty, return an empty string.",
+      "hint": "Build the name first. Add punctuation only when both sides exist.",
+      "why": "Separators belong to the branch that adds the next field. This avoids orphan commas and empty parentheses.",
+      "probe": "How would you make name order and punctuation configurable by locale?"
+    },
+    "ru": {
+      "title": "Составить строку получателя",
+      "task": "Из непустых last_name и first_name составьте строку «Фамилия, Имя». Одно имя или фамилию выведите без запятой. Добавьте непустой department в скобках через пробел. Если имени и фамилии нет, выведите отдел без скобок. Входные строки уже обрезаны по краям. Три пустые строки дают пустой результат.",
+      "hint": "Сначала соберите имя. Добавляйте знаки препинания только между непустыми частями.",
+      "why": "Добавляйте разделитель вместе со следующим непустым полем. Тогда в результате не останутся лишние запятые и пустые скобки.",
+      "probe": "Как настраивать порядок имени и знаки препинания в зависимости от языка?"
+    },
+    "inputs": {
+      "first_name": "string",
+      "last_name": "string",
+      "department": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_comma TYPE string VALUE `, `.\nCONSTANTS co_open TYPE string VALUE ` (`.\nCONSTANTS co_close TYPE string VALUE `)`.\n\nresult = last_name.\nIF first_name IS NOT INITIAL.\n  IF result IS NOT INITIAL.\n    result = result && co_comma.\n  ENDIF.\n  result = result && first_name.\nENDIF.\nIF department IS NOT INITIAL.\n  IF result IS INITIAL.\n    result = department.\n  ELSE.\n    result = result && co_open && department && co_close.\n  ENDIF.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "first_name": "Mia",
+          "last_name": "Lane",
+          "department": "Sales"
+        },
+        "out": "Lane, Mia (Sales)"
+      },
+      {
+        "in": {
+          "first_name": "",
+          "last_name": "",
+          "department": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "first_name": "",
+          "last_name": "",
+          "department": "Receiving"
+        },
+        "out": "Receiving"
+      },
+      {
+        "in": {
+          "first_name": "Ira",
+          "last_name": "",
+          "department": ""
+        },
+        "out": "Ira"
+      },
+      {
+        "in": {
+          "first_name": "",
+          "last_name": "Chen",
+          "department": "QA"
+        },
+        "out": "Chen (QA)"
+      },
+      {
+        "in": {
+          "first_name": "Erin",
+          "last_name": "Van Holt",
+          "department": ""
+        },
+        "out": "Van Holt, Erin"
+      },
+      {
+        "in": {
+          "first_name": "Sam",
+          "last_name": "",
+          "department": "Dock 3"
+        },
+        "out": "Sam (Dock 3)"
+      },
+      {
+        "in": {
+          "first_name": "",
+          "last_name": "Olsen",
+          "department": ""
+        },
+        "out": "Olsen"
+      }
+    ]
+  },
+  {
+    "id": "TXT-06",
+    "group": "strings",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "RICEFW-07",
+      "BASE-06"
+    ],
+    "en": {
+      "title": "Read a fixed-width field safely",
+      "task": "Read at most width characters of record_text starting at the one-based start_col. Return the available part if the line ends early. Return an empty string for a nonpositive start_col or width, or a start beyond the last character. Preserve case and spaces.",
+      "hint": "ABAP substring offsets begin at zero.",
+      "why": "Reject invalid coordinates before subtracting one. Limit the requested width to the remaining text so short records stay safe.",
+      "probe": "What if a partial field must reject the entire upload row?"
+    },
+    "ru": {
+      "title": "Извлечь поле фиксированной ширины",
+      "task": "Извлеките из record_text не более width символов, начиная с позиции start_col. Позиции считаются с единицы. Если строка закончилась раньше, верните доступную часть. Для неположительных start_col или width и для позиции за концом строки верните пустую строку. Сохраните регистр и пробелы.",
+      "hint": "В substring смещение отсчитывается с нуля.",
+      "why": "Отсеките неверные координаты перед вычитанием единицы. Ограничьте ширину остатком строки, чтобы безопасно читать короткие записи.",
+      "probe": "Как изменится решение, если неполное поле требует отклонить всю строку загрузки?"
+    },
+    "inputs": {
+      "record_text": "string",
+      "start_col": "i",
+      "width": "i"
+    },
+    "output": "string",
+    "solution": "DATA(length) = strlen( record_text ).\nIF start_col < 1 OR start_col > length OR width < 1.\n  RETURN.\nENDIF.\nDATA(position) = start_col - 1.\nDATA(available) = length - position.\nDATA(take) = nmin( val1 = width val2 = available ).\nresult = substring( val = record_text off = position len = take ).",
+    "cases": [
+      {
+        "in": {
+          "record_text": "DE004271ABC",
+          "start_col": 3,
+          "width": 6
+        },
+        "out": "004271"
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": 2,
+          "width": 7
+        },
+        "out": "3P"
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": 3,
+          "width": 1
+        },
+        "out": "P"
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": 4,
+          "width": 1
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": 0,
+          "width": 2
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": -1,
+          "width": 3
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": 1,
+          "width": 0
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "record_text": "L3P",
+          "start_col": 1,
+          "width": -2
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "record_text": "",
+          "start_col": 1,
+          "width": 1
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "record_text": "A BC-7",
+          "start_col": 1,
+          "width": 4
+        },
+        "out": "A BC"
+      },
+      {
+        "in": {
+          "record_text": "A B  ",
+          "start_col": 2,
+          "width": 4
+        },
+        "out": " B  "
+      }
+    ]
+  },
+  {
+    "id": "TXT-07",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "INTF-08",
+      "HTTP-07"
+    ],
+    "en": {
+      "title": "Read the first matching setting",
+      "task": "settings contains key=value entries separated by |. Keys and setting_name use ASCII. An empty setting_name never matches. Match the entire key ignoring case. Return everything after the first = of the first match up to the next |, even if empty. Skip malformed entries without =. No match gives an empty string.",
+      "hint": "Split entries first. A value may contain another equals sign.",
+      "why": "The lookup compares only the key. An early return preserves the first match and leaves the original case of its value intact.",
+      "probe": "What would you change if the last matching entry had priority?"
+    },
+    "ru": {
+      "title": "Найти первое значение настройки",
+      "task": "В settings записаны пары ключ=значение через |. Ключи и setting_name заданы в ASCII. При пустом setting_name совпадений нет. Сравнивайте весь ключ без учёта регистра. При первом совпадении верните всё между первым = и следующей чертой, даже если значение пустое. Пропускайте записи без =. Нет совпадения — верните пустую строку.",
+      "hint": "Сначала разделите записи. В значении может быть ещё один знак равенства.",
+      "why": "Сравнивается только ключ. Выход при первом совпадении сохраняет первое значение и его исходный регистр.",
+      "probe": "Что изменить, если приоритет имеет последняя запись с таким ключом?"
+    },
+    "inputs": {
+      "settings": "string",
+      "setting_name": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_bar TYPE string VALUE `|`.\nCONSTANTS co_equals TYPE string VALUE `=`.\nDATA lt_entries TYPE STANDARD TABLE OF string WITH EMPTY KEY.\n\nIF setting_name IS INITIAL.\n  RETURN.\nENDIF.\nDATA(wanted) = to_upper( setting_name ).\nSPLIT settings AT co_bar INTO TABLE lt_entries.\nLOOP AT lt_entries INTO DATA(entry).\n  IF find( val = entry sub = co_equals ) <= 0.\n    CONTINUE.\n  ENDIF.\n  DATA(entry_name) = substring_before( val = entry sub = co_equals ).\n  IF to_upper( entry_name ) = wanted.\n    result = substring_after( val = entry sub = co_equals ).\n    RETURN.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "settings": "site=EU|Plant=A=7|plant=B",
+          "setting_name": "PLANT"
+        },
+        "out": "A=7"
+      },
+      {
+        "in": {
+          "settings": "A=1|AB=2",
+          "setting_name": "ab"
+        },
+        "out": "2"
+      },
+      {
+        "in": {
+          "settings": "flag|flag=ON",
+          "setting_name": "flag"
+        },
+        "out": "ON"
+      },
+      {
+        "in": {
+          "settings": "K=|K=second",
+          "setting_name": "K"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "settings": "=ABC|L=5",
+          "setting_name": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "settings": "site=2||unit=Pc",
+          "setting_name": "unit"
+        },
+        "out": "Pc"
+      },
+      {
+        "in": {
+          "settings": "area=West",
+          "setting_name": "a"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "settings": "",
+          "setting_name": "size"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "settings": "KEY=ABC==",
+          "setting_name": "key"
+        },
+        "out": "ABC=="
+      }
+    ]
+  },
+  {
+    "id": "TXT-08",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 6,
+    "related": [
+      "RICEFW-08",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Build a team abbreviation",
+      "task": "Words in team_label contain ASCII letters or digits and are separated by spaces or hyphens. Take the first character of each nonempty word except “and” and “of”, ignoring case for those two words. Join the initials in order and uppercase them. Preserve repeated initials. No remaining words means an empty result.",
+      "hint": "Normalize the two separators before you split the label.",
+      "why": "Converting hyphens to spaces and condensing them avoids empty words. The stop-word check compares complete words.",
+      "probe": "How would you support a different list of ignored words for each language?"
+    },
+    "ru": {
+      "title": "Составить сокращение названия команды",
+      "task": "Слова в team_label состоят из латинских букв и цифр и разделены пробелами или дефисами. Возьмите первый символ каждого непустого слова, кроме «and» и «of» в любом регистре. Соедините символы в исходном порядке и приведите буквы к верхнему регистру. Повторы сохраните. Если слов не осталось, верните пустую строку.",
+      "hint": "Перед разделением строки замените оба вида разделителей одним.",
+      "why": "Замените дефисы пробелами и сожмите повторы, чтобы убрать пустые слова. Исключения проверяйте по целому слову.",
+      "probe": "Как поддержать отдельный список исключений для каждого языка?"
+    },
+    "inputs": {
+      "team_label": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_dash TYPE string VALUE `-`.\nCONSTANTS co_gap TYPE string VALUE ` `.\nCONSTANTS co_and TYPE string VALUE `AND`.\nCONSTANTS co_of TYPE string VALUE `OF`.\nDATA lt_words TYPE STANDARD TABLE OF string WITH EMPTY KEY.\n\nDATA(label) = to_upper( team_label ).\nREPLACE ALL OCCURRENCES OF co_dash IN label WITH co_gap.\nCONDENSE label.\nSPLIT label AT co_gap INTO TABLE lt_words.\nLOOP AT lt_words INTO DATA(word).\n  IF word IS INITIAL OR word = co_and OR word = co_of.\n    CONTINUE.\n  ENDIF.\n  result = result && substring( val = word off = 0 len = 1 ).\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "team_label": "Sales and Order-Processing"
+        },
+        "out": "SOP"
+      },
+      {
+        "in": {
+          "team_label": "Office OF Operations"
+        },
+        "out": "OO"
+      },
+      {
+        "in": {
+          "team_label": "and-OF"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "team_label": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "team_label": "  Customer--Care   Unit"
+        },
+        "out": "CCU"
+      },
+      {
+        "in": {
+          "team_label": "B2B 3rd-party"
+        },
+        "out": "B3P"
+      },
+      {
+        "in": {
+          "team_label": "Android office"
+        },
+        "out": "AO"
+      },
+      {
+        "in": {
+          "team_label": "----"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "team_label": "logistics"
+        },
+        "out": "L"
+      }
+    ]
+  },
+  {
+    "id": "TXT-09",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "RICEFW-07",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Locate the first changed character",
+      "task": "Compare source_code and target_code exactly, including case. Return the one-based position of the first difference, or zero when identical. If one string is a proper prefix of the other, return the position of the first extra character.",
+      "hint": "Scan only the length shared by both strings.",
+      "why": "The first mismatch ends the search. If none appears, the lengths distinguish equal strings from a missing suffix.",
+      "probe": "How would you return both conflicting characters without reading past the shorter string?"
+    },
+    "ru": {
+      "title": "Найти первый изменённый символ",
+      "task": "Сравните source_code и target_code с учётом регистра. Верните позицию первого различия, считая с единицы. Если строки равны, верните ноль. Если одна строка целиком совпала с началом другой, верните позицию первого лишнего символа.",
+      "hint": "При посимвольном сравнении ограничьтесь длиной более короткой строки.",
+      "why": "Первое несовпадение завершает поиск. Если его нет, по длинам можно отличить равенство строк от пропущенного окончания.",
+      "probe": "Как вернуть оба несовпадающих символа без выхода за границы короткой строки?"
+    },
+    "inputs": {
+      "source_code": "string",
+      "target_code": "string"
+    },
+    "output": "i",
+    "solution": "DATA(source_length) = strlen( source_code ).\nDATA(target_length) = strlen( target_code ).\nDATA(shared_length) = nmin( val1 = source_length val2 = target_length ).\nDO shared_length TIMES.\n  DATA(position) = sy-index - 1.\n  DATA(source_char) = substring( val = source_code off = position len = 1 ).\n  DATA(target_char) = substring( val = target_code off = position len = 1 ).\n  IF source_char <> target_char.\n    result = sy-index.\n    RETURN.\n  ENDIF.\nENDDO.\nIF source_length <> target_length.\n  result = shared_length + 1.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "source_code": "PO-072620",
+          "target_code": "PO-072820"
+        },
+        "out": 7
+      },
+      {
+        "in": {
+          "source_code": "",
+          "target_code": ""
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "source_code": "A",
+          "target_code": ""
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "source_code": "",
+          "target_code": "abc"
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "source_code": "a",
+          "target_code": "A"
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "source_code": "ABC",
+          "target_code": "ABC"
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "source_code": "ABCD",
+          "target_code": "ABC"
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "source_code": "INV",
+          "target_code": "INV/17"
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "source_code": "A B",
+          "target_code": "A-B"
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "source_code": "01233",
+          "target_code": "01234"
+        },
+        "out": 5
+      },
+      {
+        "in": {
+          "source_code": "AB",
+          "target_code": "AB "
+        },
+        "out": 3
+      }
+    ]
+  },
+  {
+    "id": "TXT-10",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "INTF-08",
+      "DEVCORE-05"
+    ],
+    "en": {
+      "title": "Remove repeated words from a note",
+      "task": "Split the ASCII string note_text on spaces. Collapse adjacent repetitions of a word ignoring case. Keep the first spelling in each run, punctuation and nonadjacent repetitions. Join the remaining words with single spaces. Empty input gives an empty string.",
+      "hint": "Remember the normalized previous word separately from the text you output.",
+      "why": "Only the previous word matters, so a global set of seen words would remove valid repetitions.",
+      "probe": "How would you treat a comma after an otherwise matching word?"
+    },
+    "ru": {
+      "title": "Убрать повторы соседних слов",
+      "task": "Разделите ASCII-строку note_text по пробелам. Из одинаковых слов подряд оставьте первое в исходном написании. Не учитывайте регистр. Сохраните знаки препинания как часть слова и несоседние повторы. Соедините слова одиночными пробелами. Пустая строка даёт пустой результат.",
+      "hint": "Запоминайте предыдущее слово в едином регистре отдельно от текста результата.",
+      "why": "Для сравнения нужно лишь предыдущее слово. Общий список встреченных слов мог бы удалить нужные повторы.",
+      "probe": "Как учитывать запятую после слова, которое в остальном совпадает с предыдущим?"
+    },
+    "inputs": {
+      "note_text": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_gap TYPE string VALUE ` `.\nDATA lt_words TYPE STANDARD TABLE OF string WITH EMPTY KEY.\nDATA previous_word TYPE string.\n\nSPLIT note_text AT co_gap INTO TABLE lt_words.\nLOOP AT lt_words INTO DATA(word).\n  IF word IS INITIAL.\n    CONTINUE.\n  ENDIF.\n  DATA(normalized) = to_upper( word ).\n  IF normalized = previous_word.\n    CONTINUE.\n  ENDIF.\n  IF result IS NOT INITIAL.\n    result = result && co_gap.\n  ENDIF.\n  result = result && word.\n  previous_word = normalized.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "note_text": "Hold hold HOLD for QA qa"
+        },
+        "out": "Hold for QA"
+      },
+      {
+        "in": {
+          "note_text": "Ready"
+        },
+        "out": "Ready"
+      },
+      {
+        "in": {
+          "note_text": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "note_text": "A a B a"
+        },
+        "out": "A B a"
+      },
+      {
+        "in": {
+          "note_text": "Ship Ship, ship, NOW"
+        },
+        "out": "Ship Ship, NOW"
+      },
+      {
+        "in": {
+          "note_text": "  one   TWO two   three"
+        },
+        "out": "one TWO three"
+      },
+      {
+        "in": {
+          "note_text": "301 301 302 301"
+        },
+        "out": "301 302 301"
+      },
+      {
+        "in": {
+          "note_text": "x X X X x"
+        },
+        "out": "x"
+      }
+    ]
+  },
+  {
+    "id": "TXT-11",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "INTF-08",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Count overlapping scan markers",
+      "task": "Count every case-sensitive occurrence of marker in scan_text, including overlaps. A match can begin at any character. Return zero for an empty marker, an empty scan or a marker longer than the scan.",
+      "hint": "Move the starting position by one character after a match.",
+      "why": "The final possible start is the text length minus the marker length, counting from zero. Testing every start up to that offset keeps overlapping matches.",
+      "probe": "Why might a count of nonoverlapping matches be correct for a different scanner protocol?"
+    },
+    "ru": {
+      "title": "Посчитать пересекающиеся метки",
+      "task": "Посчитайте все вхождения marker в scan_text с учётом регистра, включая пересечения. Совпадение может начинаться с любого символа. Верните ноль, если одна из строк пуста или метка длиннее сканированной строки.",
+      "hint": "После совпадения сдвигайте начало поиска только на один символ.",
+      "why": "Разница длин даёт последнее допустимое смещение от начала строки. Если проверить все смещения от нуля до этой границы, пересекающиеся совпадения сохранятся.",
+      "probe": "Для какого протокола сканера было бы правильно считать только непересекающиеся совпадения?"
+    },
+    "inputs": {
+      "scan_text": "string",
+      "marker": "string"
+    },
+    "output": "i",
+    "solution": "DATA(marker_length) = strlen( marker ).\nDATA(text_length) = strlen( scan_text ).\nIF marker_length = 0 OR marker_length > text_length.\n  RETURN.\nENDIF.\nDATA(windows) = text_length - marker_length + 1.\nDO windows TIMES.\n  DATA(position) = sy-index - 1.\n  IF substring( val = scan_text off = position len = marker_length ) = marker.\n    result += 1.\n  ENDIF.\nENDDO.",
+    "cases": [
+      {
+        "in": {
+          "scan_text": "ABABA",
+          "marker": "ABA"
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "scan_text": "AAAAA",
+          "marker": "AA"
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "scan_text": "ABC",
+          "marker": "ABC"
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "scan_text": "AB",
+          "marker": "ABC"
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "scan_text": "abcABCabc",
+          "marker": "ABC"
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "scan_text": "xyz",
+          "marker": ""
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "scan_text": "",
+          "marker": "X"
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "scan_text": "",
+          "marker": ""
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "scan_text": "12121121",
+          "marker": "121"
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "scan_text": "-A--",
+          "marker": "-"
+        },
+        "out": 3
+      }
+    ]
+  },
+  {
+    "id": "TXT-12",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "HTTP-07",
+      "INTF-08"
+    ],
+    "en": {
+      "title": "Extract the longest document number",
+      "task": "Find the longest uninterrupted run of ASCII digits in reference_text. Return its exact text, including leading zeros. On a tie keep the earliest run. Return an empty string if no digit occurs.",
+      "hint": "The current run can become the best before the next separator arrives.",
+      "why": "A single pass tracks the current and best lengths. A strict comparison keeps the first run on a tie. Extracting only the winning substring also preserves zeros.",
+      "probe": "How would you collect all longest numbers in their original order?"
+    },
+    "ru": {
+      "title": "Выделить самый длинный номер документа",
+      "task": "Найдите в reference_text самую длинную непрерывную последовательность цифр ASCII. Верните её текст вместе с ведущими нулями. При равной длине выберите первую последовательность. Если цифр нет, верните пустую строку.",
+      "hint": "Текущий фрагмент может стать самым длинным ещё до появления разделителя.",
+      "why": "За один проход отслеживайте текущую и максимальную длину. Строгое сравнение сохранит первое совпадение при равенстве. Извлечение фрагмента строки сохранит нули.",
+      "probe": "Как собрать все самые длинные номера в исходном порядке?"
+    },
+    "inputs": {
+      "reference_text": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_digits TYPE string VALUE `0123456789`.\nDATA run_length TYPE i.\nDATA best_length TYPE i.\nDATA best_start TYPE i.\n\nDATA(text_length) = strlen( reference_text ).\nDO text_length TIMES.\n  DATA(position) = sy-index - 1.\n  DATA(symbol) = substring( val = reference_text off = position len = 1 ).\n  IF symbol CO co_digits.\n    run_length += 1.\n    IF run_length > best_length.\n      best_length = run_length.\n      best_start = sy-index - best_length.\n    ENDIF.\n  ELSE.\n    CLEAR run_length.\n  ENDIF.\nENDDO.\nIF best_length > 0.\n  result = substring( val = reference_text off = best_start len = best_length ).\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "reference_text": "PO 004711/12 rev 8"
+        },
+        "out": "004711"
+      },
+      {
+        "in": {
+          "reference_text": "A123B456"
+        },
+        "out": "123"
+      },
+      {
+        "in": {
+          "reference_text": "AB"
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "reference_text": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "reference_text": "4"
+        },
+        "out": "4"
+      },
+      {
+        "in": {
+          "reference_text": "12-x-00345"
+        },
+        "out": "00345"
+      },
+      {
+        "in": {
+          "reference_text": "00:1:000"
+        },
+        "out": "000"
+      },
+      {
+        "in": {
+          "reference_text": "99999-A2"
+        },
+        "out": "99999"
+      },
+      {
+        "in": {
+          "reference_text": "7A7"
+        },
+        "out": "7"
+      }
+    ]
+  },
+  {
+    "id": "TXT-13",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "BASE-06",
+      "HTTP-07"
+    ],
+    "en": {
+      "title": "Validate a signed amount before import",
+      "task": "Check amount_text without converting it to a number. Allow one optional leading minus, one to seven ASCII digits, a decimal point and exactly two more digits. Leading zeros and negative zero are valid. Reject all other text, including plus signs, spaces and grouping separators.",
+      "hint": "Once the optional sign is accounted for, the decimal point has a fixed position relative to the end.",
+      "why": "A length check guarantees a nonempty whole part. Testing both digit ranges separately rejects a second point or a misplaced sign without rounding the input.",
+      "probe": "How would you distinguish a decimal comma from a thousands separator in a multilingual import?"
+    },
+    "ru": {
+      "title": "Проверить текст суммы до импорта",
+      "task": "Проверьте amount_text без преобразования в число. Разрешены один необязательный минус в начале, от одной до семи цифр ASCII, точка и ещё ровно две цифры. Допустимы ведущие нули и отрицательный ноль. Отклоните всё остальное, включая плюс, пробелы и разделители тысяч.",
+      "hint": "После учёта знака положение точки можно определить от конца строки.",
+      "why": "Проверка длины гарантирует непустую целую часть. Отдельная проверка обеих групп цифр отсечёт лишнюю точку или неверно поставленный знак без округления.",
+      "probe": "Как отличить десятичную запятую от разделителя тысяч при импорте из разных стран?"
+    },
+    "inputs": {
+      "amount_text": "string"
+    },
+    "output": "abap_bool",
+    "solution": "CONSTANTS co_digits TYPE string VALUE `0123456789`.\nCONSTANTS co_minus TYPE string VALUE `-`.\nCONSTANTS co_point TYPE string VALUE `.`.\nDATA first_digit TYPE i.\n\nDATA(length) = strlen( amount_text ).\nIF length < 4.\n  RETURN.\nENDIF.\nIF substring( val = amount_text off = 0 len = 1 ) = co_minus.\n  first_digit = 1.\nENDIF.\nDATA(point_pos) = length - 3.\nDATA(whole_length) = point_pos - first_digit.\nIF whole_length < 1 OR whole_length > 7.\n  RETURN.\nENDIF.\nIF substring( val = amount_text off = point_pos len = 1 ) <> co_point.\n  RETURN.\nENDIF.\nDATA(whole) = substring( val = amount_text off = first_digit len = whole_length ).\nDATA(fraction) = substring( val = amount_text off = point_pos + 1 len = 2 ).\nresult = xsdbool( whole CO co_digits AND fraction CO co_digits ).",
+    "cases": [
+      {
+        "in": {
+          "amount_text": "-0042.75"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "amount_text": "0.00"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "amount_text": "-0.00"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "amount_text": "1234567.89"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "amount_text": "-1234567.89"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "amount_text": "12345678.90"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": ".99"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "-.99"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "21.1"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "1.023"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "1,23"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": ""
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "+2.50"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": " 2.50"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "12.3A"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "3.4.99"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "amount_text": "--1.50"
+        },
+        "out": false
+      }
+    ]
+  },
+  {
+    "id": "TXT-14",
+    "group": "strings",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "INTF-09",
+      "DEVCORE-05"
+    ],
+    "en": {
+      "title": "Mask digits in a support log",
+      "task": "In reference_text leave only the last four ASCII digits visible. Replace every earlier digit with an asterisk. Preserve all letters, punctuation and spaces in place. If there are at most four digits, return the original text.",
+      "hint": "Count the digits first. Separators must never reduce the count.",
+      "why": "The second pass tracks the number of digits left, including the current one. Appending characters in order keeps punctuation in place and avoids repeatedly copying the result to add a prefix.",
+      "probe": "If the log arrived as a stream, what would you have to buffer before emitting a digit?"
+    },
+    "ru": {
+      "title": "Скрыть цифры в журнале поддержки",
+      "task": "В reference_text оставьте видимыми последние четыре цифры ASCII. Каждую более раннюю цифру замените звёздочкой. Буквы, знаки препинания и пробелы оставьте на своих местах. Если цифр не больше четырёх, верните исходный текст.",
+      "hint": "Сначала посчитайте цифры. Разделители не должны уменьшать счётчик.",
+      "why": "На втором проходе счётчик хранит число оставшихся цифр, включая текущую. Символы добавляются в конец по порядку, поэтому разделители остаются на месте и не приходится каждый раз сдвигать начало строки.",
+      "probe": "Какие данные пришлось бы хранить до вывода очередной цифры, если журнал поступает потоком?"
+    },
+    "inputs": {
+      "reference_text": "string"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_digits TYPE string VALUE `0123456789`.\nCONSTANTS co_mask TYPE string VALUE `*`.\nCONSTANTS co_visible TYPE i VALUE 4.\nDATA remaining TYPE i.\n\nDATA(length) = strlen( reference_text ).\nDO length TIMES.\n  DATA(position) = sy-index - 1.\n  IF substring( val = reference_text off = position len = 1 ) CO co_digits.\n    remaining += 1.\n  ENDIF.\nENDDO.\n\nDO length TIMES.\n  position = sy-index - 1.\n  DATA(symbol) = substring( val = reference_text off = position len = 1 ).\n  IF symbol CO co_digits.\n    IF remaining > co_visible.\n      symbol = co_mask.\n    ENDIF.\n    remaining -= 1.\n  ENDIF.\n  result = result && symbol.\nENDDO.",
+    "cases": [
+      {
+        "in": {
+          "reference_text": "AC-12/345-67"
+        },
+        "out": "AC-**/*45-67"
+      },
+      {
+        "in": {
+          "reference_text": ""
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "reference_text": "AB-12"
+        },
+        "out": "AB-12"
+      },
+      {
+        "in": {
+          "reference_text": "A3B4C56"
+        },
+        "out": "A3B4C56"
+      },
+      {
+        "in": {
+          "reference_text": "LOG-A"
+        },
+        "out": "LOG-A"
+      },
+      {
+        "in": {
+          "reference_text": "12345"
+        },
+        "out": "*2345"
+      },
+      {
+        "in": {
+          "reference_text": "9 87 654 3"
+        },
+        "out": "* ** 654 3"
+      },
+      {
+        "in": {
+          "reference_text": "00001234"
+        },
+        "out": "****1234"
+      },
+      {
+        "in": {
+          "reference_text": "12.34.56X"
+        },
+        "out": "**.34.56X"
+      },
+      {
+        "in": {
+          "reference_text": "12  345"
+        },
+        "out": "*2  345"
+      }
+    ]
+  },
+  {
+    "id": "TXT-15",
+    "group": "strings",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "INTF-08",
+      "RICEFW-05"
+    ],
+    "en": {
+      "title": "Serialize a CSV record",
+      "task": "Join lt_fields in order using commas. Enclose a field in double quotes only if it contains a comma or double quote. Inside a quoted field, double every double quote. Keep empty fields and duplicates. No line breaks occur. Return an empty string for an empty table.",
+      "hint": "The separator depends on the field position, even when the previous field was empty.",
+      "why": "Check for special characters before escaping quotes. Using the row index preserves delimiters around empty fields, including the first one.",
+      "probe": "What extra cases would you need before using the serializer for multiline addresses?"
+    },
+    "ru": {
+      "title": "Собрать строку CSV",
+      "task": "Соедините элементы lt_fields по порядку через запятую. Заключите поле в двойные кавычки, только если в нём есть запятая или двойная кавычка. Внутри такого поля удвойте каждую двойную кавычку. Сохраните пустые поля и повторы. Переносов строк нет. Для пустой таблицы верните пустую строку.",
+      "hint": "Разделитель зависит от позиции поля, даже если предыдущее поле было пустым.",
+      "why": "Проверьте специальные символы до удвоения кавычек. Индекс строки помогает сохранить разделители у пустых полей, в том числе у первого.",
+      "probe": "Какие дополнительные случаи нужно проверить перед выгрузкой многострочных адресов?"
+    },
+    "inputs": {
+      "lt_fields": "string[]"
+    },
+    "output": "string",
+    "solution": "CONSTANTS co_comma TYPE string VALUE `,`.\nCONSTANTS co_quote TYPE string VALUE `\"`.\nCONSTANTS co_escaped TYPE string VALUE `\"\"`.\nCONSTANTS co_special TYPE string VALUE `,\"`.\n\nLOOP AT lt_fields INTO DATA(field_text).\n  IF sy-tabix > 1.\n    result = result && co_comma.\n  ENDIF.\n  IF field_text CA co_special.\n    REPLACE ALL OCCURRENCES OF co_quote IN field_text WITH co_escaped.\n    field_text = co_quote && field_text && co_quote.\n  ENDIF.\n  result = result && field_text.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_fields": [
+            "P42",
+            "Bolt, large",
+            "size \"L\""
+          ]
+        },
+        "out": "P42,\"Bolt, large\",\"size \"\"L\"\"\""
+      },
+      {
+        "in": {
+          "lt_fields": []
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_fields": [
+            ""
+          ]
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_fields": [
+            "",
+            "A",
+            ""
+          ]
+        },
+        "out": ",A,"
+      },
+      {
+        "in": {
+          "lt_fields": [
+            "A",
+            "A"
+          ]
+        },
+        "out": "A,A"
+      },
+      {
+        "in": {
+          "lt_fields": [
+            "\""
+          ]
+        },
+        "out": "\"\"\"\""
+      },
+      {
+        "in": {
+          "lt_fields": [
+            ",",
+            ","
+          ]
+        },
+        "out": "\",\",\",\""
+      },
+      {
+        "in": {
+          "lt_fields": [
+            "A",
+            "",
+            "B"
+          ]
+        },
+        "out": "A,,B"
+      },
+      {
+        "in": {
+          "lt_fields": [
+            "Alice Smith",
+            "0123"
+          ]
+        },
+        "out": "Alice Smith,0123"
+      },
+      {
+        "in": {
+          "lt_fields": [
+            "a,\"b\"",
+            "q"
+          ]
+        },
+        "out": "\"a,\"\"b\"\"\",q"
+      },
+      {
+        "in": {
+          "lt_fields": [
+            " A  B ",
+            "C"
+          ]
+        },
+        "out": " A  B ,C"
+      }
+    ]
+  },
+  {
+    "id": "TXT-16",
+    "group": "strings",
+    "level": "advanced",
+    "minutes": 13,
+    "related": [
+      "INTF-08",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Check nested formula delimiters",
+      "task": "Validate only parentheses and square brackets in formula_text. Each closing symbol must match the most recent unmatched opening symbol. Ignore every other character. Return true for a balanced expression, including an empty string or text without brackets.",
+      "hint": "Store the closing symbol you expect next. A single depth counter misses crossed pairs.",
+      "why": "A stack records the expected closers in reverse opening order. An unexpected closer fails immediately, and unclosed pairs leave a nonempty stack.",
+      "probe": "How would you ignore brackets inside quoted text while still validating the rest?"
+    },
+    "ru": {
+      "title": "Проверить вложенность скобок в формуле",
+      "task": "В formula_text проверьте только круглые и квадратные скобки. Каждая закрывающая скобка должна соответствовать последней незакрытой скобке. Остальные символы игнорируйте. Верните истину при правильной вложенности, в том числе для пустой строки и текста без скобок.",
+      "hint": "Запоминайте ожидаемую закрывающую скобку. Один счётчик глубины не обнаружит пересечение пар.",
+      "why": "Стек хранит ожидаемые закрывающие скобки в обратном порядке открытия. Неверная закрывающая скобка сразу даёт отказ, а незакрытые пары оставят непустой стек.",
+      "probe": "Как пропускать скобки внутри кавычек и проверять остальной текст?"
+    },
+    "inputs": {
+      "formula_text": "string"
+    },
+    "output": "abap_bool",
+    "solution": "CONSTANTS co_open_round TYPE string VALUE `(`.\nCONSTANTS co_close_round TYPE string VALUE `)`.\nCONSTANTS co_open_square TYPE string VALUE `[`.\nCONSTANTS co_close_square TYPE string VALUE `]`.\nDATA expected TYPE string.\n\nDATA(length) = strlen( formula_text ).\nDO length TIMES.\n  DATA(position) = sy-index - 1.\n  DATA(symbol) = substring( val = formula_text off = position len = 1 ).\n  CASE symbol.\n    WHEN co_open_round.\n      expected = expected && co_close_round.\n    WHEN co_open_square.\n      expected = expected && co_close_square.\n    WHEN co_close_round OR co_close_square.\n      IF expected IS INITIAL.\n        RETURN.\n      ENDIF.\n      DATA(last) = strlen( expected ) - 1.\n      IF substring( val = expected off = last len = 1 ) <> symbol.\n        RETURN.\n      ENDIF.\n      IF last = 0.\n        CLEAR expected.\n      ELSE.\n        expected = substring( val = expected off = 0 len = last ).\n      ENDIF.\n  ENDCASE.\nENDDO.\nresult = xsdbool( expected IS INITIAL ).",
+    "cases": [
+      {
+        "in": {
+          "formula_text": "(net[1]+tax[2])"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "formula_text": "([)]"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "formula_text": ""
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "formula_text": "ABC+1"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "formula_text": ")("
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "formula_text": "[()"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "formula_text": "[[]]()"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "formula_text": "invoice[3]]"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "formula_text": "((a+[b]))"
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "formula_text": "(]"
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "formula_text": "[]()[]"
+        },
+        "out": true
+      }
+    ]
+  },
+  {
+    "id": "TXT-17",
+    "group": "strings",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "INTF-08",
+      "RICEFW-07"
+    ],
+    "en": {
+      "title": "Parse escaped warehouse fields",
+      "task": "Split payload_text at unescaped vertical bars. A caret (^) makes the very next character literal, including another caret. Preserve a final unmatched caret as text. Keep every empty field, including the first and last. An empty payload represents one empty field.",
+      "hint": "Keep a flag for whether the previous character started an escape.",
+      "why": "An escaped separator belongs to the field. Appending the current field once after the loop also preserves an empty final field.",
+      "probe": "How would you reject a dangling escape and report its position without returning a partial record?"
+    },
+    "ru": {
+      "title": "Разобрать поля с экранированием",
+      "task": "Разделите payload_text по неэкранированным вертикальным чертам. Символ ^ делает следующий символ обычным текстом, даже если это ещё один ^. Одинокий ^ в конце сохраните. Оставьте все пустые поля, в том числе первое и последнее. Пустая строка означает одно пустое поле.",
+      "hint": "Храните признак того, что предыдущий символ начал экранирование.",
+      "why": "Экранированный разделитель входит в поле. После цикла добавьте последнее поле, даже если оно пустое.",
+      "probe": "Как отклонить одиночный знак экранирования в конце и сообщить его позицию без возврата части записи?"
+    },
+    "inputs": {
+      "payload_text": "string"
+    },
+    "output": "string[]",
+    "solution": "CONSTANTS co_bar TYPE string VALUE `|`.\nCONSTANTS co_escape TYPE string VALUE `^`.\nDATA escaped TYPE abap_bool.\nDATA field_text TYPE string.\n\nDATA(length) = strlen( payload_text ).\nDO length TIMES.\n  DATA(position) = sy-index - 1.\n  DATA(symbol) = substring( val = payload_text off = position len = 1 ).\n  IF escaped = abap_true.\n    field_text = field_text && symbol.\n    escaped = abap_false.\n  ELSEIF symbol = co_escape.\n    escaped = abap_true.\n  ELSEIF symbol = co_bar.\n    APPEND field_text TO result.\n    CLEAR field_text.\n  ELSE.\n    field_text = field_text && symbol.\n  ENDIF.\nENDDO.\nIF escaped = abap_true.\n  field_text = field_text && co_escape.\nENDIF.\nAPPEND field_text TO result.",
+    "cases": [
+      {
+        "in": {
+          "payload_text": "A^|B|C^^D|E"
+        },
+        "out": [
+          "A|B",
+          "C^D",
+          "E"
+        ]
+      },
+      {
+        "in": {
+          "payload_text": ""
+        },
+        "out": [
+          ""
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "|"
+        },
+        "out": [
+          "",
+          ""
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "|A||B|"
+        },
+        "out": [
+          "",
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "no bars"
+        },
+        "out": [
+          "no bars"
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "A^"
+        },
+        "out": [
+          "A^"
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "^^|^|"
+        },
+        "out": [
+          "^",
+          "|"
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "^A|B"
+        },
+        "out": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "^^^|"
+        },
+        "out": [
+          "^|"
+        ]
+      },
+      {
+        "in": {
+          "payload_text": "x|x|x"
+        },
+        "out": [
+          "x",
+          "x",
+          "x"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TXT-18",
+    "group": "strings",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "RICEFW-08",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Wrap a packing label by word",
+      "task": "Wrap caption into lines of at most max_width characters. Words are separated by ordinary spaces. In order, fit as many words as possible per line using one space between words. Keep a word wider than max_width intact on its own line. Return an empty table if caption has no words or max_width is nonpositive.",
+      "hint": "Account for the separating space and remember the last unfinished line.",
+      "why": "A greedy pass keeps one unfinished line. It emits that line only when the next word would exceed the available width or no words remain.",
+      "probe": "How would the algorithm change for a printer that must split every overlong word?"
+    },
+    "ru": {
+      "title": "Разбить надпись на этикетке по словам",
+      "task": "Разбейте caption на строки шириной до max_width символов. Слова разделены обычными пробелами. Сохраняйте порядок и помещайте в строку как можно больше слов через один пробел. Слово длиннее max_width выведите целиком на отдельной строке. Если слов нет или max_width неположителен, верните пустую таблицу.",
+      "hint": "Учитывайте пробел между словами и не забудьте последнюю незавершённую строку.",
+      "why": "За один проход собирайте текущую строку. Выведите её, когда следующее слово уже не помещается или слова закончились.",
+      "probe": "Как изменить алгоритм для принтера, который требует делить каждое слишком длинное слово?"
+    },
+    "inputs": {
+      "caption": "string",
+      "max_width": "i"
+    },
+    "output": "string[]",
+    "solution": "CONSTANTS co_gap TYPE string VALUE ` `.\nDATA lt_words TYPE STANDARD TABLE OF string WITH EMPTY KEY.\nDATA pending_line TYPE string.\n\nIF max_width <= 0.\n  RETURN.\nENDIF.\nSPLIT caption AT co_gap INTO TABLE lt_words.\nLOOP AT lt_words INTO DATA(word).\n  IF word IS INITIAL.\n    CONTINUE.\n  ENDIF.\n  IF pending_line IS INITIAL.\n    pending_line = word.\n  ELSEIF strlen( pending_line ) + 1 + strlen( word ) <= max_width.\n    pending_line = pending_line && co_gap && word.\n  ELSE.\n    APPEND pending_line TO result.\n    pending_line = word.\n  ENDIF.\nENDLOOP.\nIF pending_line IS NOT INITIAL.\n  APPEND pending_line TO result.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "caption": "Keep dry this side up",
+          "max_width": 9
+        },
+        "out": [
+          "Keep dry",
+          "this side",
+          "up"
+        ]
+      },
+      {
+        "in": {
+          "caption": "",
+          "max_width": 6
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "caption": "seal",
+          "max_width": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "caption": "A B",
+          "max_width": -1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "caption": "A B",
+          "max_width": 3
+        },
+        "out": [
+          "A B"
+        ]
+      },
+      {
+        "in": {
+          "caption": "A B",
+          "max_width": 2
+        },
+        "out": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "caption": "  do    not   stack",
+          "max_width": 6
+        },
+        "out": [
+          "do not",
+          "stack"
+        ]
+      },
+      {
+        "in": {
+          "caption": "LUBRICANT in box",
+          "max_width": 5
+        },
+        "out": [
+          "LUBRICANT",
+          "in",
+          "box"
+        ]
+      },
+      {
+        "in": {
+          "caption": "x x x",
+          "max_width": 1
+        },
+        "out": [
+          "x",
+          "x",
+          "x"
+        ]
+      },
+      {
+        "in": {
+          "caption": "one oversize",
+          "max_width": 4
+        },
+        "out": [
+          "one",
+          "oversize"
+        ]
+      }
+    ]
+  }
+]

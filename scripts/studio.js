@@ -30,14 +30,23 @@ function filtered(includeSelection=true){
  const candidates=term?globalMatches(term).map(item=>item.q):topics.flatMap(topicQuestions);
  return candidates.filter(q=>(mode!=='learn'||!learningCollection||learningCollection.questionIds.includes(q.id))&&(mode!=='learn'||!savedOnly||savedQuestions.has(q.id))&&(!topic||topic===q.topic)&&(!section||section===q.section)&&(scope==='all'||scope===learningLevel(q))&&(mode==='learn'||!includeSelection||selection==='all'||questionStatus(q)===selection));
 }
-function focusDestination(id){const target=id?document.querySelector('#q-'+id+' h3, #q-'+id+' .question-row-link'):$('heading');if(!target)return;target.tabIndex=-1;target.focus({preventScroll:true});if(id&&!target.closest('.focused-card'))document.querySelector('#q-'+id).scrollIntoView({block:'start'});else window.scrollTo({top:0,behavior:'instant'});animateDestination();}
+function focusDestination(id){
+ const target=id?document.querySelector('#q-'+id+' :is(h2,h3), #q-'+id+' .question-row-link'):$('heading');
+ if(!target)return;
+ if(!target.matches('a,button'))target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ if(id&&!target.closest('.focused-card'))document.querySelector('#q-'+id).scrollIntoView({block:'start'});
+ else window.scrollTo({top:0,behavior:'instant'});
+ if(id&&questionFromSearch)markReadingPosition(target);
+ else animateDestination();
+}
 function setMode(next,resume=false){if(next==='learn'&&mode==='train'&&jobCollections.find(activeSession?.collectionId)){jobCollections.study(activeSession.collectionId);return;}if(next==='train'&&learningCollection&&!resume){const item=learningCollection;learningCollection=null;mode='train';savedOnly=false;lessonLibrary=false;beginPractice(item.questionIds,'recall',item.title,'collection',item.id);return;}storeFilters();if(next==='train'&&mode==='learn'&&!resume){prefs.train={...prefs.learn};activeSession=null;}mode=next;if(next==='train'){savedOnly=false;lessonLibrary=false;}restoreFilters();render();routeSelection();focusDestination();}
 function route(hash,replace=false){if(restoringRoute)return;const next=hash||location.pathname+location.search;if((hash&&location.hash===hash)||(!hash&&!location.hash))return;try{history[replace?'replaceState':'pushState'](null,'',next);}catch{/* Local file contexts may restrict history updates. */}}
 function routeSelection(replace=false){const params=new URLSearchParams();if(mode==='learn'&&learningCollection)params.set('collection',learningCollection.id);if(mode==='train'){params.set('mode','train');params.set('kind',practiceKind);params.set('size',$('sessionLength').value);}else if(lessonLibrary)params.set('view','lessons');else if(savedOnly)params.set('view','saved');else if(libraryList&&!$('topic').value)params.set('view','list');for(const key of (mode==='train'?['topic','section','scope','selection','search']:['topic','section','scope','search'])){const value=$(key).value;if(value&&(value!=='all'||key==='scope'&&learningSettings.level!=='all'))params.set(key,value);}route(params.size?'#'+params:'',replace);}
 function openTopic(id,section=''){learningCollection=null;expandSelectedTopic(id);activeLearningPath='';lessonLibrary=false;savedOnly=false;if(!topicById.has(id))id='';storeFilters();questionFromSearch=false;mode='learn';prefs.learn={search:'',topic:id,section,scope:learningSettings.level,selection:'all'};restoreFilters();libraryList=!!id;render();routeSelection();focusDestination();}
 function selectTopic(id,section=''){expandSelectedTopic(id);if(mode==='learn'){openTopic(id,section);return;}storeFilters();prefs.train={...prefs.train,search:'',topic:id,section};activeSession=null;restoreFilters();render();routeSelection();focusDestination();}
 function openQuestion(id,fromSearch=false){if(!byId.has(id))return;if(fromSearch||!learningCollection?.questionIds.includes(id))learningCollection=null;if(fromSearch||!learningPaths.get(activeLearningPath)?.questionIds.includes(id))activeLearningPath='';markQuestionVisited(id);captureQuestionReturn();lessonLibrary=false;savedOnly=false;rememberQuestion(id);const q=byId.get(id);storeFilters();questionFromSearch=fromSearch;mode='learn';prefs.learn={search:id,topic:q.topic,section:q.section,scope:'all',selection:'all'};answerOverrides.set(id,true);restoreFilters();libraryList=true;render();route('#q-'+id+(activeLearningPath?'&path='+activeLearningPath:'')+(learningCollection?'&collection='+encodeURIComponent(learningCollection.id):''));focusDestination(id);}
-for(const t of topics){const option=document.createElement('option');option.value=t.id;option.textContent=t.title;$('topic').append(option);}
+__LIBRARY_APP__
 // Original topic glyphs: one 24px grid, consistent strokes and recognizable SAP/ABAP concepts.
 const iconPaths={
  library:'M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z',
@@ -76,8 +85,10 @@ function nav(animate=true){
  const selected=$('topic').value,section=$('section').value;
  // Topic changes reveal their sections; manual collapse survives unrelated renders.
  if(selected!==lastNavTopic){lastNavTopic=selected;expandSelectedTopic(selected);}
- let output=`<div class="nav-library"><button class="nav-home ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'active':''}" data-topic="" ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'aria-current="page"':''}>${icon("library")}<span>All topics</span></button><button id="savedQuestionsNav" class="nav-saved ${savedOnly?'active':''}" ${savedOnly?'aria-current="page"':''}>${icon("saved")}<span>Saved questions</span><span class="nav-count">${savedQuestions.size}</span></button><button id="guidedLessonsNav" class="nav-saved ${lessonLibrary?'active':''}" ${lessonLibrary?'aria-current="page"':''}>${icon("lessons")}<span>Guided lessons</span><span class="nav-count">${lessons.length}</span></button><button id="jobCollectionsNav" class="nav-saved ${learningCollection?'active':''}" aria-haspopup="dialog">${icon("folder")}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button></div>`;
- for(const t of topics){
+ let output=`<div class="nav-library"><button class="nav-home ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'active':''}" data-topic="" ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'aria-current="page"':''}>${icon("library")}<span>All topics</span></button><button id="savedQuestionsNav" class="nav-saved ${savedOnly?'active':''}" ${savedOnly?'aria-current="page"':''}>${icon("saved")}<span>Saved questions</span><span class="nav-count">${savedQuestions.size}</span></button><button id="guidedLessonsNav" class="nav-saved ${lessonLibrary?'active':''}" ${lessonLibrary?'aria-current="page"':''}>${icon("lessons")}<span>Guided lessons</span><span class="nav-count">${lessons.length}</span></button><button id="jobCollectionsNav" class="nav-saved ${learningCollection?'active':''}" aria-haspopup="dialog">${icon("folder")}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
+  <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>
+  <a class="nav-tool" href="interview${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('interview')}<span>${studioLocale==='ru'?'Интервьюер':'Interviewer'}</span>${icon('arrow')}</a></div>`;
+ for(const t of libraryTopics){
   const expanded=expandedNavTopic===t.id,current=selected===t.id,active=current&&(!section||!expanded);
   output+=`<div class="nav-topic-row ${current?'is-current-topic':''}"><button data-topic="${t.id}" class="nav-topic ${active?'active':''}" ${active?'aria-current="page"':''}>${icon(t.icon)}<span class="nav-title">${esc(t.title)}</span><span class="nav-count">${topicQuestions(t).length}</span></button><button class="nav-disclosure" data-expand-topic="${t.id}" aria-expanded="${expanded}" aria-controls="subtopics-${t.id}" aria-label="Subtopics: ${esc(t.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div><div class="nav-subtopics" id="subtopics-${t.id}" ${expanded?'':'hidden'}>${t.sections.map(x=>`<button data-topic="${t.id}" data-section="${x.id}" class="nav-section ${current&&section===x.id?'active':''}" ${current&&section===x.id&&expanded?'aria-current="page"':''}><span class="nav-section-title">${esc(x.title)}</span><span class="nav-count">${x.questionIds.length}</span></button>`).join('')}</div>`;
  }
@@ -112,44 +123,13 @@ function setAnswerDisplay(value){
  render();
  $(answerViews[value]).focus({preventScroll:true});
 }
-function questionListRow(q){
- const brief=answerDefault==='summary';
- const code=brief&&examplesByQuestion.has(q.id)
-  ?`<button class="row-code" data-review-code="${q.id}" aria-label="${studioLocale==='ru'?'Открыть код':'Open code'} ${q.id}">${icon('code')}Code</button>`:'';
- return `<article class="question-row${brief?' quick-row':''}" id="q-${q.id}">
-  <a class="question-row-link" href="#q-${q.id}" data-open-question="${q.id}"><span class="question-row-id">${q.id}${learningBadge(q)}</span><span>${esc(q.question)}</span>${icon('arrow')}</a>
-  ${questionActions(q)}
-  ${brief?`<div class="row-summary">${readingParagraphs(q.answer)}${code}</div>`:''}
- </article>`;
-}
-function renderCatalog(qs){
- const ids=new Set(qs.map(q=>q.id));
- const visibleTopics=topics.filter(t=>topicQuestions(t).some(q=>ids.has(q.id)));
- const recent=byId.get(lastQuestion);
- const resume=recent?`<button class="catalog-continue" id="continueReading">${icon('history')}<span><span class="continue-label">Continue reading &middot; ${recent.id}</span><strong>${esc(recent.question)}</strong></span>${icon('arrow')}</button>`:'';
- const rows=visibleTopics.map(t=>{
-  const matched=topicQuestions(t).filter(q=>ids.has(q.id));
-  return `<li><a href="#topic=${t.id}" class="topic-card" data-open="${t.id}">
-   ${icon(t.icon)}<strong>${esc(t.title)}</strong><span class="topic-scope">${esc(t.description)}</span>
-   <span class="card-count">${matched.length} questions</span>${icon('arrow')}
-  </a></li>`;
- }).join('');
- $('view').innerHTML=`<div class="controls"><p class="subtle">${qs.length} questions &middot; ${visibleTopics.length} topics</p><button id="allQuestions">Browse all questions${icon('arrow')}</button></div>
-  ${catalogLevelStatus()}${resume}<ul class="topic-index">${rows}</ul>${learningEntry()}`;
- document.querySelectorAll('[data-open]').forEach(link=>link.onclick=event=>{
-  if(!isPlainLinkClick(event))return;
-  event.preventDefault();
-  openTopic(link.dataset.open);
- });
- $('allQuestions').onclick=()=>{libraryList=true;render();routeSelection();focusDestination();};
-}
 function learn(){
  listedQuestionIds=[];
  if(lessonLibrary){renderLessonLibrary();return;}
  const qs=filtered(),topic=topicById.get($('topic').value),showList=savedOnly||libraryList||topic||$('search').value.trim();
  if(!showList){renderCatalog(qs);return;}
  const ranked=$('search').value.trim()&&learningSettings.sort!=='id';
- const groups=[];for(const t of topics)for(const section of t.sections){const members=qs.filter(q=>q.topic===t.id&&q.section===section.id);if(members.length)groups.push({topic:t,section,questions:ranked?members:orderedLearningQuestions(members)});}
+ const groups=[];for(const t of (learningCollection?topics:libraryTopics))for(const section of t.sections){const members=qs.filter(q=>q.topic===t.id&&q.section===section.id);if(members.length)groups.push({topic:t,section,questions:ranked?members:orderedLearningQuestions(members)});}
  if(ranked)groups.sort((a,b)=>qs.indexOf(a.questions[0])-qs.indexOf(b.questions[0]));
  const exact=qs.length===1&&byId.has($('search').value.trim().toUpperCase())?qs[0]:null;
  if(exact){$('view').innerHTML=focusedQuestion(exact);bindFocusedQuestion(exact);return;}

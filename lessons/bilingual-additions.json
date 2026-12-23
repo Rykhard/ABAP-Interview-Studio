@@ -72,7 +72,7 @@
       },
       {
         "title": "B fails; A and C succeed",
-        "explanation": "The date check rejects B. Its failure does not require rollback of the two independent successful changesets.",
+        "explanation": "B fails the date check. The service processes all three independent changesets in this run. A and C can succeed without being rolled back with B.",
         "active": [
           "check",
           "result"
@@ -139,7 +139,7 @@
         "outcome": "Verify persisted data, not just a successful HTTP response for the batch envelope."
       }
     ],
-    "takeaway": "$batch groups transport. A changeset groups the atomic local outcome.",
+    "takeaway": "$batch carries requests together. A changeset defines which local changes must succeed or fail together.",
     "limitation": "Illustrative supported Fiori elements service, not a live SAP execution. Actual request layout depends on the client and service version. Remote commits are outside this rollback boundary.",
     "references": [
       {

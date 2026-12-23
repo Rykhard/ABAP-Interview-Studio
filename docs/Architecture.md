@@ -16,8 +16,11 @@ Question IDs are durable keys for bookmarks, progress, routing and translations.
 | Data access | `scripts/studio-data.js` | Parse each embedded payload once, select locale by reference, index question associations |
 | Navigation/state | `scripts/studio.js`, `studio-calm.js`, `studio-language.js` | Routes, filters, saved preferences and session handoff |
 | Features | `studio-search.js`, `studio-reading.js`, `studio-code.js`, `studio-lessons.js`, `studio-scenes.js`, `studio-quiz.js` | Search, learning formats and practice |
+| Shared search | `scripts/search-terms.js` | Normalize bilingual terms, support common spellings and resolve exact IDs before keyword matches |
+| Live coding | `coding/`, `abap-simulator.js`, `live-coding.js` | Review a task, run a bounded interpreter and compare expected results |
+| Interviewer | `interviews/`, `interview-planner.js`, `interviewer.js` | Build and edit local plans, ask questions and review yes/no prompts |
 | Presentation | `study-template.html`, `library.css` and component styles, `studio-motion.js` | Semantic controls, responsive layout and reduced-motion support |
-| Compilation | `scripts/build_web.py` | Validate translations and assemble the portable document |
+| Compilation | `scripts/build_web.py`, `scripts/build_tools.py` | Validate translations and assemble three portable documents |
 | Publication | `scripts/publication.py` | Validate allowlist/links, copy assets, hash manifest and deterministic ZIP |
 
 Source JavaScript fragments are composed at build time in a deliberate order.
@@ -26,6 +29,8 @@ selection, which precedes feature initialization. Source-expression localization
 still compiles an EN and RU branch; syntax checks cover both branches. Changing
 that localization system is a separate migration, not a prerequisite for these
 performance improvements.
+
+The [two optional tools](Interview_Tools.md) use separate generated documents, `coding.html` and `interview.html`. The planner consumes the canonical short answers and assessment guidance. The coding page contains both the exercise bank and a bounded ABAP interpreter. On HTTPS a fresh worker runs each submission, with a timeout. Portable files fall back to the same interpreter in the page. No remote execution or matching service is involved. The planning inputs, notes, attempts and drafts have page lifetime.
 
 ## Performance decisions
 
@@ -56,7 +61,7 @@ study guides as their source.
 The packager is importable without side effects. It rejects escaped source and
 destination paths, missing local links, hidden publication files and unexpected
 files in `dist`. It does not delete unexpected user files. The manifest records
-every published asset hash. Publication checks text files for likely credentials before copying. The generated `_headers` contains hashes of the inline scripts and styles. With identical input bytes and the same Python/zlib
+every published asset hash. Publication checks text files for likely credentials before copying. The generated `_headers` contains hashes of all three pages’ inline scripts and styles. Only the simulator is additionally published as a standalone worker script. With identical input bytes and the same Python/zlib
 toolchain, ZIP metadata and ordering are deterministic. PDF regeneration has its
 own toolchain and metadata; byte-identical PDFs are not claimed.
 

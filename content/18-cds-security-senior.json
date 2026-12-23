@@ -31,8 +31,8 @@
     {
       "id": "MODEL-02",
       "level": "Senior",
-      "question": "An approver may update organization A. Can an update move an order from A to B using only existing-instance authorization?",
-      "answer": "No. Instance authorization checks the order's existing state in A. Check the proposed organization B separately in a supported precheck before the change enters the buffer. Also cover creation and changes produced by internal logic.",
+      "question": "An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?",
+      "answer": "Checking A alone can let an unauthorized move slip through. Instance authorization sees the current order in A. Check the proposed organization B in an update precheck before buffering the change. Check creation and internal changes separately.",
       "detail": "An approver may correct the delivery date in A. The same user submits Organization = B. The first edit is allowed, but the second must be rejected if the user lacks permission for B.\n\nTest missing and initial values, mixed requests and a determination that derives the organization. Preserve authorization on the public operation even if it uses IN LOCAL MODE internally. Creation needs its own checks because there is no existing order.",
       "pitfall": "An existing-instance check cannot decide whether every proposed change is permitted.",
       "followups": [
@@ -50,6 +50,11 @@
           "title": "SAP RAP authorization control",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control",
           "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+        },
+        {
+          "title": "RAP instance authorization",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization",
+          "note": "Which state the authorization handler can access during a modification."
         }
       ]
     },
@@ -172,9 +177,9 @@
       "evidence": "Compare expected totals for same-currency, mixed-currency and missing-rate fixtures.",
       "references": [
         {
-          "title": "SAP CDS modeling course",
-          "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Test the entity and service callers actually use. Include denied users, filters, and attempts to cross the allowed access boundary."
+          "title": "SAP: CDS unit and currency conversion functions",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions",
+          "note": "Check exchange rate date, rounding, error handling and the difference between currency and unit conversions."
         }
       ]
     },
@@ -500,6 +505,14 @@
     {
       "title": "SAP RAP: implementing sorting of virtual elements",
       "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements"
+    },
+    {
+      "title": "RAP instance authorization",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization"
+    },
+    {
+      "title": "SAP: CDS unit and currency conversion functions",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions"
     }
   ]
 }

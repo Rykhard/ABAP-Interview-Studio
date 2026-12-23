@@ -18,6 +18,10 @@
     {
       "title": "SAP ABAP Keyword Documentation",
       "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm"
+    },
+    {
+      "title": "DDIC check tables",
+      "url": "https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest"
     }
   ],
   "questions": [
@@ -110,9 +114,9 @@
       "level": "Core",
       "references": [
         {
-          "title": "SAP ABAP Keyword Documentation",
-          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
-          "note": "Check how the language feature behaves. A classic example does not prove that its APIs are allowed in ABAP Cloud."
+          "title": "DDIC check tables",
+          "url": "https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest",
+          "note": "How a domain value table proposes a check table for a foreign key."
         }
       ]
     },

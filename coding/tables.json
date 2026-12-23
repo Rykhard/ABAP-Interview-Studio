@@ -1,0 +1,2449 @@
+[
+  {
+    "id": "TAB-01",
+    "group": "tables",
+    "level": "core",
+    "minutes": 4,
+    "related": [
+      "ABAP-03",
+      "ABAP-02"
+    ],
+    "en": {
+      "title": "Locate a shipment in the queue",
+      "task": "Return the first 1-based position of wanted in lt_codes. Match exactly, including case. An empty string is a valid code. Return 0 if no row matches, including an empty queue.",
+      "hint": "A table expression can use table_line as its search field.",
+      "why": "line_index returns 0 for a miss and the first matching index in this standard table. An empty primary key does not accelerate the search.",
+      "probe": "What would line_index return for a successful lookup using a hashed key?"
+    },
+    "ru": {
+      "title": "Позиция отправления в очереди",
+      "task": "Верните позицию первого точного совпадения wanted в lt_codes. Нумерация с 1, регистр важен. Пустая строка допустима. Если совпадения нет или очередь пуста, верните 0.",
+      "hint": "Для поиска в таблице простых значений используйте поле table_line.",
+      "why": "В стандартной таблице line_index возвращает индекс первого совпадения или 0 при отсутствии строки. Пустой первичный ключ не ускоряет поиск.",
+      "probe": "Что вернёт line_index при успешном поиске по хешированному ключу?"
+    },
+    "inputs": {
+      "lt_codes": "string[]",
+      "wanted": "string"
+    },
+    "output": "i",
+    "solution": "result = line_index( lt_codes[ table_line = wanted ] ).",
+    "cases": [
+      {
+        "in": {
+          "lt_codes": [
+            "S9",
+            "S4",
+            "S2",
+            "S4"
+          ],
+          "wanted": "S4"
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_codes": [],
+          "wanted": "S1"
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "A"
+          ],
+          "wanted": "A"
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "A"
+          ],
+          "wanted": "a"
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "AB",
+            "ABC",
+            "B"
+          ],
+          "wanted": "B"
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "N",
+            "",
+            "N"
+          ],
+          "wanted": ""
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "x",
+            "X",
+            "X"
+          ],
+          "wanted": "X"
+        },
+        "out": 2
+      }
+    ]
+  },
+  {
+    "id": "TAB-02",
+    "group": "tables",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "ABAP-03",
+      "BASE-05"
+    ],
+    "en": {
+      "title": "Read a measurement from the end",
+      "task": "Count backwards in lt_readings from 1 at the last row. Return the reading at position from_end. Return fallback when from_end is below 1 or exceeds the row count. A stored zero is a valid reading.",
+      "hint": "Convert the requested position to a 1-based index only after checking both bounds.",
+      "why": "A valid position gives one indexed read. Testing whether the reading itself is initial would mistake a valid zero for a missing row.",
+      "probe": "How would the caller distinguish an actual reading equal to fallback from a missing row?"
+    },
+    "ru": {
+      "title": "Измерение с конца таблицы",
+      "task": "Отсчитайте from_end позиций с конца lt_readings. Позиция 1 соответствует последней строке. Верните найденное значение, включая 0. Если from_end меньше 1 или больше числа строк, верните fallback.",
+      "hint": "Проверьте обе границы до пересчёта позиции в индекс с начала таблицы.",
+      "why": "Для допустимой позиции достаточно одного чтения по индексу. Проверка самого значения на IS INITIAL ошибочно приняла бы ноль за отсутствие строки.",
+      "probe": "Как отличить сохранённое значение, равное fallback, от отсутствия строки?"
+    },
+    "inputs": {
+      "lt_readings": "i[]",
+      "from_end": "i",
+      "fallback": "i"
+    },
+    "output": "i",
+    "solution": "result = fallback.\nIF from_end >= 1 AND from_end <= lines( lt_readings ).\n  DATA(row_index) = lines( lt_readings ) - from_end + 1.\n  result = lt_readings[ row_index ].\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_readings": [
+            11,
+            0,
+            9
+          ],
+          "from_end": 2,
+          "fallback": -1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_readings": [],
+          "from_end": 1,
+          "fallback": 99
+        },
+        "out": 99
+      },
+      {
+        "in": {
+          "lt_readings": [
+            -7
+          ],
+          "from_end": 1,
+          "fallback": 100
+        },
+        "out": -7
+      },
+      {
+        "in": {
+          "lt_readings": [
+            4,
+            9,
+            13
+          ],
+          "from_end": 3,
+          "fallback": -1
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "lt_readings": [
+            4,
+            9
+          ],
+          "from_end": 3,
+          "fallback": -1
+        },
+        "out": -1
+      },
+      {
+        "in": {
+          "lt_readings": [
+            8,
+            3
+          ],
+          "from_end": 0,
+          "fallback": 99
+        },
+        "out": 99
+      },
+      {
+        "in": {
+          "lt_readings": [
+            8,
+            3
+          ],
+          "from_end": -2,
+          "fallback": 99
+        },
+        "out": 99
+      },
+      {
+        "in": {
+          "lt_readings": [
+            2,
+            8,
+            2
+          ],
+          "from_end": 1,
+          "fallback": 0
+        },
+        "out": 2
+      }
+    ]
+  },
+  {
+    "id": "TAB-03",
+    "group": "tables",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-01",
+      "ABAP-03"
+    ],
+    "en": {
+      "title": "Copy a route segment",
+      "task": "Copy the rows of lt_stops at 1-based positions from first_pos through last_pos, inclusive. Keep order, empty names and repeats. Use only positions that exist. A reversed range, no overlap or an empty table gives an empty result.",
+      "hint": "Intersect the requested interval with the range from 1 to the row count.",
+      "why": "Clip the requested interval to the table bounds. APPEND LINES OF then copies just the overlapping block. The guard skips an empty interval.",
+      "probe": "Why could forcing both endpoints into the table return a stop for a range entirely past the end?"
+    },
+    "ru": {
+      "title": "Участок маршрута",
+      "task": "Скопируйте из lt_stops строки с позиций от first_pos до last_pos включительно. Нумерация с 1. Сохраните порядок, пустые названия и повторы. Берите только существующие позиции. При обратном диапазоне, отсутствии пересечения или пустой таблице верните пустой результат.",
+      "hint": "Найдите пересечение заданного диапазона с позициями от 1 до числа строк.",
+      "why": "Границы пересечения вычисляются независимо. APPEND LINES OF копирует нужный блок только при непустом пересечении.",
+      "probe": "Почему при замене обоих слишком больших индексов на последний можно ошибочно вернуть остановку?"
+    },
+    "inputs": {
+      "lt_stops": "string[]",
+      "first_pos": "i",
+      "last_pos": "i"
+    },
+    "output": "string[]",
+    "solution": "DATA(first_row) = nmax( val1 = 1 val2 = first_pos ).\nDATA(last_row) = nmin( val1 = lines( lt_stops ) val2 = last_pos ).\nIF first_row <= last_row.\n  APPEND LINES OF lt_stops FROM first_row TO last_row TO result.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_stops": [
+            "BER",
+            "POZ",
+            "POZ",
+            "WAW"
+          ],
+          "first_pos": 2,
+          "last_pos": 3
+        },
+        "out": [
+          "POZ",
+          "POZ"
+        ]
+      },
+      {
+        "in": {
+          "lt_stops": [],
+          "first_pos": 1,
+          "last_pos": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_stops": [
+            "A"
+          ],
+          "first_pos": 1,
+          "last_pos": 1
+        },
+        "out": [
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_stops": [
+            "A",
+            "B",
+            "C"
+          ],
+          "first_pos": -3,
+          "last_pos": 2
+        },
+        "out": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_stops": [
+            "A",
+            "",
+            "C"
+          ],
+          "first_pos": 2,
+          "last_pos": 7
+        },
+        "out": [
+          "",
+          "C"
+        ]
+      },
+      {
+        "in": {
+          "lt_stops": [
+            "A",
+            "B"
+          ],
+          "first_pos": 3,
+          "last_pos": 4
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_stops": [
+            "A",
+            "B"
+          ],
+          "first_pos": -2,
+          "last_pos": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_stops": [
+            "A",
+            "B",
+            "C"
+          ],
+          "first_pos": 3,
+          "last_pos": 2
+        },
+        "out": []
+      }
+    ]
+  },
+  {
+    "id": "TAB-04",
+    "group": "tables",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-02",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Ignore repeated scanner signals",
+      "task": "In lt_scans, consecutive identical nonempty scans count as one scan. An empty string resets the scanner and is never returned. Keep the first scan of each run in input order. Empty input gives an empty table.",
+      "hint": "A reset separates equal values. Decide whether to remove resets before or after collapsing runs.",
+      "why": "Comparing all fields collapses adjacent equal rows even with an empty primary key. Removing reset markers afterwards keeps two scans of the same item on opposite sides of a reset.",
+      "probe": "What changes if you sort the scans before removing adjacent duplicates?"
+    },
+    "ru": {
+      "title": "Повторные сигналы сканера",
+      "task": "В lt_scans несколько одинаковых непустых сигналов подряд считаются одним сканированием. Пустая строка сбрасывает сканер и в ответ не входит. Оставьте первый сигнал каждой серии в исходном порядке. Для пустого ввода верните пустую таблицу.",
+      "hint": "Сброс разделяет одинаковые сигналы. Подумайте, на каком этапе удалять пустые строки.",
+      "why": "Явное сравнение всех полей позволяет удалить дубли в каждой серии даже при пустом первичном ключе. Если затем убрать метки сброса, сигналы по обе стороны сброса сохранятся.",
+      "probe": "Что изменится, если перед удалением соседних дублей отсортировать сигналы?"
+    },
+    "inputs": {
+      "lt_scans": "string[]"
+    },
+    "output": "string[]",
+    "solution": "result = lt_scans.\nDELETE ADJACENT DUPLICATES FROM result COMPARING ALL FIELDS.\nDELETE result WHERE table_line IS INITIAL.",
+    "cases": [
+      {
+        "in": {
+          "lt_scans": [
+            "P",
+            "P",
+            "",
+            "P",
+            "Q",
+            "Q",
+            "P"
+          ]
+        },
+        "out": [
+          "P",
+          "P",
+          "Q",
+          "P"
+        ]
+      },
+      {
+        "in": {
+          "lt_scans": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_scans": [
+            "Z"
+          ]
+        },
+        "out": [
+          "Z"
+        ]
+      },
+      {
+        "in": {
+          "lt_scans": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_scans": [
+            "B",
+            "B",
+            "B"
+          ]
+        },
+        "out": [
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_scans": [
+            "A",
+            "B",
+            "A"
+          ]
+        },
+        "out": [
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_scans": [
+            "",
+            "X",
+            "",
+            "",
+            "X",
+            ""
+          ]
+        },
+        "out": [
+          "X",
+          "X"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-05",
+    "group": "tables",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "ABAP-02",
+      "BASE-15"
+    ],
+    "en": {
+      "title": "Prepare a unique list of valid IDs",
+      "task": "Return every positive ID from lt_ids exactly once, in ascending numeric order. Discard zero and negative values. If none qualify, return an empty table.",
+      "hint": "Duplicate IDs may be far apart. Make equal values neighbors before deleting duplicates.",
+      "why": "Sorting by table_line brings all equal IDs together. The explicit comparison is important because the standard table has an empty primary key.",
+      "probe": "If you collect unique IDs in a hashed table first, how would you guarantee the requested order?"
+    },
+    "ru": {
+      "title": "Список уникальных допустимых ID",
+      "task": "Соберите положительные ID из lt_ids без повторов и верните их по возрастанию. Пропустите нули и отрицательные числа. Если подходящих ID нет, верните пустую таблицу.",
+      "hint": "Дубли могут находиться далеко друг от друга. Перед удалением сделайте одинаковые значения соседними.",
+      "why": "Сортировка по table_line собирает одинаковые ID рядом. Явное сравнение важно, поскольку у стандартной таблицы пустой первичный ключ.",
+      "probe": "Если сначала собрать ID в хешированной таблице, понадобится ли сортировка результата?"
+    },
+    "inputs": {
+      "lt_ids": "i[]"
+    },
+    "output": "i[]",
+    "solution": "result = lt_ids.\nDELETE result WHERE table_line <= 0.\nSORT result BY table_line.\nDELETE ADJACENT DUPLICATES FROM result COMPARING ALL FIELDS.",
+    "cases": [
+      {
+        "in": {
+          "lt_ids": [
+            12,
+            3,
+            0,
+            3,
+            -7,
+            12,
+            2
+          ]
+        },
+        "out": [
+          2,
+          3,
+          12
+        ]
+      },
+      {
+        "in": {
+          "lt_ids": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_ids": [
+            5
+          ]
+        },
+        "out": [
+          5
+        ]
+      },
+      {
+        "in": {
+          "lt_ids": [
+            0,
+            -4,
+            -1
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        "out": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "in": {
+          "lt_ids": [
+            8,
+            8,
+            8
+          ]
+        },
+        "out": [
+          8
+        ]
+      },
+      {
+        "in": {
+          "lt_ids": [
+            100,
+            10,
+            1,
+            0,
+            10
+          ]
+        },
+        "out": [
+          1,
+          10,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-06",
+    "group": "tables",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-03",
+      "ABAP-04"
+    ],
+    "en": {
+      "title": "Exchange two shelf labels",
+      "task": "Exchange the labels at left_pos and right_pos in a copy of lt_bins. Positions start at 1. Keep empty labels, duplicates and all other positions. If either position is invalid or both are equal, return the original table.",
+      "hint": "Save both original labels before changing either position.",
+      "why": "Bounds checks prevent an invalid table expression. The two indexed writes touch only the selected rows, even when the same label occurs elsewhere.",
+      "probe": "Why would keeping a field symbol on the first row be unsafe as a temporary copy?"
+    },
+    "ru": {
+      "title": "Обмен двух меток на стеллаже",
+      "task": "В копии lt_bins поменяйте местами метки на позициях left_pos и right_pos. Нумерация с 1. Если хотя бы одна позиция неверна или позиции совпадают, верните исходную таблицу. Пустые и повторяющиеся метки допустимы. Остальные строки остаются на месте.",
+      "hint": "Сохраните обе исходные метки до первого изменения.",
+      "why": "Проверка границ защищает от неверного индекса. Две записи по индексу меняют только выбранные строки, даже если такие же метки встречаются в других местах.",
+      "probe": "Почему полевой символ, привязанный к первой строке, не подходит для хранения её временной копии?"
+    },
+    "inputs": {
+      "lt_bins": "string[]",
+      "left_pos": "i",
+      "right_pos": "i"
+    },
+    "output": "string[]",
+    "solution": "result = lt_bins.\nDATA(row_count) = lines( lt_bins ).\nIF left_pos < 1 OR left_pos > row_count OR right_pos < 1 OR right_pos > row_count.\n  RETURN.\nENDIF.\nDATA(left_label) = lt_bins[ left_pos ].\nDATA(right_label) = lt_bins[ right_pos ].\nMODIFY result FROM right_label INDEX left_pos.\nMODIFY result FROM left_label INDEX right_pos.",
+    "cases": [
+      {
+        "in": {
+          "lt_bins": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ],
+          "left_pos": 1,
+          "right_pos": 3
+        },
+        "out": [
+          "C",
+          "B",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [],
+          "left_pos": 1,
+          "right_pos": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_bins": [
+            "Q"
+          ],
+          "left_pos": 1,
+          "right_pos": 1
+        },
+        "out": [
+          "Q"
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "left_pos": 3,
+          "right_pos": 1
+        },
+        "out": [
+          "R",
+          "Q",
+          "P"
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            "",
+            "B"
+          ],
+          "left_pos": 2,
+          "right_pos": 1
+        },
+        "out": [
+          "B",
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            "P",
+            "Q"
+          ],
+          "left_pos": 0,
+          "right_pos": 2
+        },
+        "out": [
+          "P",
+          "Q"
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            "P",
+            "Q"
+          ],
+          "left_pos": 1,
+          "right_pos": 3
+        },
+        "out": [
+          "P",
+          "Q"
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            "P",
+            "Q"
+          ],
+          "left_pos": 2,
+          "right_pos": -1
+        },
+        "out": [
+          "P",
+          "Q"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-07",
+    "group": "tables",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-01",
+      "BASE-05"
+    ],
+    "en": {
+      "title": "Remove one occurrence from a queue",
+      "task": "Number exact matches of wanted in lt_codes from 1. Remove only the match numbered occurrence. Empty strings can match. Keep all other rows in order. If occurrence is below 1 or exceeds the match count, return the original table.",
+      "hint": "Count matching rows separately from the table index.",
+      "why": "LOOP with WHERE visits matching rows while sy-tabix still refers to each row's original position. Deleting from a separate copy keeps the traversal stable.",
+      "probe": "What happens to sy-tabix if a helper reads another table before you delete the row?"
+    },
+    "ru": {
+      "title": "Удаление одного вхождения из очереди",
+      "task": "Пронумеруйте точные совпадения wanted в lt_codes с 1. Удалите только совпадение под номером occurrence. Пустая строка допустима. Сохраните порядок остальных строк. Если occurrence меньше 1 или больше числа совпадений, верните исходную таблицу.",
+      "hint": "Различайте порядковый номер совпадения и индекс строки в таблице.",
+      "why": "LOOP с WHERE пропускает неподходящие строки, а sy-tabix хранит исходный индекс найденной строки. Удаление из копии не меняет обходимую таблицу.",
+      "probe": "Как изменится sy-tabix, если перед удалением вызвать метод, читающий другую таблицу?"
+    },
+    "inputs": {
+      "lt_codes": "string[]",
+      "wanted": "string",
+      "occurrence": "i"
+    },
+    "output": "string[]",
+    "solution": "DATA matches_found TYPE i.\n\nresult = lt_codes.\nIF occurrence <= 0.\n  RETURN.\nENDIF.\nLOOP AT lt_codes INTO DATA(code) WHERE table_line = wanted.\n  matches_found += 1.\n  IF matches_found = occurrence.\n    DELETE result INDEX sy-tabix.\n    EXIT.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_codes": [
+            "X",
+            "A",
+            "X",
+            "B",
+            "X"
+          ],
+          "wanted": "X",
+          "occurrence": 2
+        },
+        "out": [
+          "X",
+          "A",
+          "B",
+          "X"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [],
+          "wanted": "X",
+          "occurrence": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "Q"
+          ],
+          "wanted": "Q",
+          "occurrence": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "Q"
+          ],
+          "wanted": "Q",
+          "occurrence": 2
+        },
+        "out": [
+          "Q"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "P",
+            "R"
+          ],
+          "wanted": "P",
+          "occurrence": 0
+        },
+        "out": [
+          "P",
+          "R"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "X",
+            "Y",
+            "X"
+          ],
+          "wanted": "X",
+          "occurrence": -1
+        },
+        "out": [
+          "X",
+          "Y",
+          "X"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "A",
+            "",
+            "B",
+            "",
+            "C"
+          ],
+          "wanted": "",
+          "occurrence": 2
+        },
+        "out": [
+          "A",
+          "",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "in": {
+          "lt_codes": [
+            "Q",
+            "q",
+            "Q"
+          ],
+          "wanted": "Q",
+          "occurrence": 2
+        },
+        "out": [
+          "Q",
+          "q"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-08",
+    "group": "tables",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-01",
+      "ABAP-03"
+    ],
+    "en": {
+      "title": "Reschedule one job",
+      "task": "Move the row at old_pos in lt_queue to final position new_pos. Both positions start at 1 and must exist in the original queue. For invalid or equal positions, return the original queue. Preserve the relative order of every other row, including duplicate job names.",
+      "hint": "The destination is the position after the move. Remove the selected row before inserting it.",
+      "why": "After deletion, the last legal destination is one past the shortened table. Using the final position directly avoids an off-by-one error when moving forward.",
+      "probe": "How would the calculation change if new_pos meant the original row before which to insert?"
+    },
+    "ru": {
+      "title": "Перенос задания в очереди",
+      "task": "Переместите строку lt_queue с позиции old_pos на итоговую позицию new_pos. Нумерация с 1. Обе позиции должны существовать в исходной очереди. При неверных или равных позициях ничего не меняйте. Сохраните взаимный порядок остальных строк, включая повторяющиеся имена.",
+      "hint": "Позиция назначения задана после переноса. Сначала удалите выбранную строку.",
+      "why": "После удаления последняя допустимая позиция для вставки на единицу больше размера очереди. При переносе вперёд уменьшать итоговый индекс не нужно.",
+      "probe": "Как изменится расчёт, если new_pos задаёт исходную строку, перед которой нужно вставить задание?"
+    },
+    "inputs": {
+      "lt_queue": "string[]",
+      "old_pos": "i",
+      "new_pos": "i"
+    },
+    "output": "string[]",
+    "solution": "result = lt_queue.\nDATA(row_count) = lines( lt_queue ).\nIF old_pos < 1 OR old_pos > row_count OR new_pos < 1 OR new_pos > row_count.\n  RETURN.\nENDIF.\nIF old_pos = new_pos.\n  RETURN.\nENDIF.\nDATA(job) = lt_queue[ old_pos ].\nDELETE result INDEX old_pos.\nINSERT job INTO result INDEX new_pos.",
+    "cases": [
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "old_pos": 2,
+          "new_pos": 4
+        },
+        "out": [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [],
+          "old_pos": 1,
+          "new_pos": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A"
+          ],
+          "old_pos": 1,
+          "new_pos": 1
+        },
+        "out": [
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "old_pos": 4,
+          "new_pos": 2
+        },
+        "out": [
+          "A",
+          "D",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "A",
+            "B",
+            "C"
+          ],
+          "old_pos": 2,
+          "new_pos": 3
+        },
+        "out": [
+          "A",
+          "B",
+          "A",
+          "C"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B"
+          ],
+          "old_pos": 0,
+          "new_pos": 1
+        },
+        "out": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B"
+          ],
+          "old_pos": 1,
+          "new_pos": 3
+        },
+        "out": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_queue": [
+            "A",
+            "B",
+            "C"
+          ],
+          "old_pos": 3,
+          "new_pos": 1
+        },
+        "out": [
+          "C",
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-09",
+    "group": "tables",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "ABAP-01",
+      "ABAP-02",
+      "BASE-15"
+    ],
+    "en": {
+      "title": "Insert a missing threshold",
+      "task": "The standard table lt_limits is already in ascending order. If new_limit is missing, insert it once in the correct position. Preserve existing duplicates. For an empty input, return just new_limit.",
+      "hint": "Stop scanning at the first value that is at least new_limit.",
+      "why": "Equality requires no change. A larger value marks the insertion point. Reaching the end means the new threshold belongs at the tail.",
+      "probe": "Would finding the position by binary search also make an insertion in the middle constant time?"
+    },
+    "ru": {
+      "title": "Вставка недостающего порога",
+      "task": "Стандартная таблица lt_limits уже отсортирована по возрастанию и может содержать повторы. Вставьте new_limit в нужную позицию ровно один раз, только если его ещё нет. Существующие дубли оставьте. В пустую таблицу добавьте один порог.",
+      "hint": "Остановитесь на первом значении, которое не меньше new_limit.",
+      "why": "При равенстве ничего менять не нужно. Большее значение указывает место вставки. Если такого значения нет, новый порог добавляется в конец.",
+      "probe": "Станет ли вставка в середину операцией постоянной сложности, если найти позицию двоичным поиском?"
+    },
+    "inputs": {
+      "lt_limits": "i[]",
+      "new_limit": "i"
+    },
+    "output": "i[]",
+    "solution": "result = lt_limits.\nLOOP AT lt_limits INTO DATA(threshold).\n  IF threshold = new_limit.\n    RETURN.\n  ELSEIF threshold > new_limit.\n    INSERT new_limit INTO result INDEX sy-tabix.\n    RETURN.\n  ENDIF.\nENDLOOP.\nAPPEND new_limit TO result.",
+    "cases": [
+      {
+        "in": {
+          "lt_limits": [
+            -5,
+            0,
+            10,
+            10
+          ],
+          "new_limit": 4
+        },
+        "out": [
+          -5,
+          0,
+          4,
+          10,
+          10
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [],
+          "new_limit": 0
+        },
+        "out": [
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            4
+          ],
+          "new_limit": 4
+        },
+        "out": [
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            1,
+            1,
+            3
+          ],
+          "new_limit": 1
+        },
+        "out": [
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            1,
+            4,
+            7
+          ],
+          "new_limit": 9
+        },
+        "out": [
+          1,
+          4,
+          7,
+          9
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            1,
+            4,
+            7
+          ],
+          "new_limit": -2
+        },
+        "out": [
+          -2,
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "in": {
+          "lt_limits": [
+            -7,
+            -1,
+            2
+          ],
+          "new_limit": 0
+        },
+        "out": [
+          -7,
+          -1,
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-10",
+    "group": "tables",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-01",
+      "ABAP-04"
+    ],
+    "en": {
+      "title": "Keep arrival order within two queues",
+      "task": "Put values from lt_priorities at or above urgent_from ahead of all lower values. Preserve arrival order and duplicates within both parts. Empty input gives an empty result.",
+      "hint": "Instead of sorting priority values, append each row to one of two destinations.",
+      "why": "One scan separates urgent and regular jobs. Appending the regular queue afterwards keeps both orders intact in linear time.",
+      "probe": "How could you trade a second pass over the input for less temporary memory?"
+    },
+    "ru": {
+      "title": "Сохранение порядка в двух очередях",
+      "task": "Сначала верните значения lt_priorities, которые не меньше urgent_from, затем все меньшие значения. В обеих частях сохраните порядок поступления и повторы. Для пустого ввода верните пустой результат.",
+      "hint": "Вместо сортировки приоритетов выберите для каждой строки одну из двух таблиц.",
+      "why": "За один проход задания разделяются на срочные и обычные. В конце обычная очередь добавляется к срочной. Оба порядка сохраняются за линейное время.",
+      "probe": "Как сократить расход временной памяти, если разрешён второй проход по исходной таблице?"
+    },
+    "inputs": {
+      "lt_priorities": "i[]",
+      "urgent_from": "i"
+    },
+    "output": "i[]",
+    "solution": "DATA lt_regular LIKE lt_priorities.\n\nLOOP AT lt_priorities INTO DATA(priority).\n  IF priority >= urgent_from.\n    APPEND priority TO result.\n  ELSE.\n    APPEND priority TO lt_regular.\n  ENDIF.\nENDLOOP.\nAPPEND LINES OF lt_regular TO result.",
+    "cases": [
+      {
+        "in": {
+          "lt_priorities": [
+            3,
+            7,
+            2,
+            9,
+            7,
+            1
+          ],
+          "urgent_from": 7
+        },
+        "out": [
+          7,
+          9,
+          7,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "in": {
+          "lt_priorities": [],
+          "urgent_from": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_priorities": [
+            4
+          ],
+          "urgent_from": 4
+        },
+        "out": [
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_priorities": [
+            7,
+            9,
+            5
+          ],
+          "urgent_from": 5
+        },
+        "out": [
+          7,
+          9,
+          5
+        ]
+      },
+      {
+        "in": {
+          "lt_priorities": [
+            3,
+            2,
+            4
+          ],
+          "urgent_from": 5
+        },
+        "out": [
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_priorities": [
+            -1,
+            0,
+            -2,
+            7,
+            0
+          ],
+          "urgent_from": 0
+        },
+        "out": [
+          0,
+          7,
+          0,
+          -1,
+          -2
+        ]
+      },
+      {
+        "in": {
+          "lt_priorities": [
+            1,
+            4,
+            1,
+            4,
+            1
+          ],
+          "urgent_from": 4
+        },
+        "out": [
+          4,
+          4,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-11",
+    "group": "tables",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "ABAP-02",
+      "ABAP-03",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Validate a complete set of slot numbers",
+      "task": "A nonempty lt_positions is valid exactly when each integer from 1 through its row count occurs once, in any order. Return true for a valid set. Return false for an empty table, a duplicate, a gap or an out-of-range value.",
+      "hint": "After sorting, what number must occupy each 1-based position?",
+      "why": "The sorted values must equal their indices. A mismatch detects invalid slots even when duplicates and gaps happen to leave the sum unchanged.",
+      "probe": "How would an auxiliary table of visited positions change time and memory use?"
+    },
+    "ru": {
+      "title": "Проверка полного набора номеров мест",
+      "task": "Проверьте, что в lt_positions каждое число от 1 до количества строк встречается ровно один раз. Порядок любой. Для правильного набора верните abap_true. Для пустой таблицы, дублей, пропусков или выхода за диапазон верните abap_false.",
+      "hint": "Какое число должно стоять на каждой позиции после сортировки?",
+      "why": "После сортировки значения должны совпадать с индексами. Так обнаруживаются даже дубли и пропуски, которые не влияют на общую сумму.",
+      "probe": "Как изменятся время работы и расход памяти при использовании отдельной таблицы посещённых позиций?"
+    },
+    "inputs": {
+      "lt_positions": "i[]"
+    },
+    "output": "abap_bool",
+    "solution": "IF lt_positions IS INITIAL.\n  RETURN.\nENDIF.\nDATA(lt_sorted) = lt_positions.\nSORT lt_sorted BY table_line.\nLOOP AT lt_sorted INTO DATA(slot).\n  IF slot <> sy-tabix.\n    RETURN.\n  ENDIF.\nENDLOOP.\nresult = abap_true.",
+    "cases": [
+      {
+        "in": {
+          "lt_positions": [
+            3,
+            1,
+            4,
+            2
+          ]
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "lt_positions": []
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_positions": [
+            1
+          ]
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "lt_positions": [
+            0
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_positions": [
+            1,
+            1,
+            4,
+            4
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_positions": [
+            1,
+            2,
+            4
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_positions": [
+            -1,
+            2,
+            3
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_positions": [
+            1,
+            2,
+            3
+          ]
+        },
+        "out": true
+      }
+    ]
+  },
+  {
+    "id": "TAB-12",
+    "group": "tables",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-01",
+      "ABAP-03",
+      "SQL-16"
+    ],
+    "en": {
+      "title": "Include everyone tied at the cutoff",
+      "task": "Sort lt_scores from highest to lowest. Take up to places rows, then include everyone tied with the last selected score. Repeated scores occupy separate places. Keep every score if there are enough places. Empty input or places below 1 gives no rows.",
+      "hint": "Find the score at the last requested position before removing lower scores.",
+      "why": "Sorting gives one cutoff value. Removing strictly smaller values retains the whole tie, including ties at a negative score.",
+      "probe": "How would the cutoff change if places counted distinct scores rather than rows?"
+    },
+    "ru": {
+      "title": "Отбор участников с одинаковыми баллами",
+      "task": "Отсортируйте lt_scores по убыванию. Верните первые places строк и все следующие с тем же баллом, что у последнего прошедшего участника. Каждый повтор занимает отдельное место. Если мест достаточно, оставьте все баллы. При places меньше 1 или пустом вводе верните пустую таблицу.",
+      "hint": "До удаления меньших баллов найдите значение на последней запрошенной позиции.",
+      "why": "После сортировки известен проходной балл. Удаление только меньших значений сохраняет всех с равным результатом, даже при отрицательном пороге.",
+      "probe": "Каким был бы порог, если бы places означал число разных баллов?"
+    },
+    "inputs": {
+      "lt_scores": "i[]",
+      "places": "i"
+    },
+    "output": "i[]",
+    "solution": "IF places <= 0.\n  RETURN.\nENDIF.\nresult = lt_scores.\nSORT result BY table_line DESCENDING.\nIF lines( result ) > places.\n  DATA(cutoff) = result[ places ].\n  DELETE result WHERE table_line < cutoff.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_scores": [
+            55,
+            90,
+            75,
+            60,
+            75
+          ],
+          "places": 2
+        },
+        "out": [
+          90,
+          75,
+          75
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [],
+          "places": 2
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_scores": [
+            8
+          ],
+          "places": 5
+        },
+        "out": [
+          8
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            8,
+            9,
+            9,
+            7
+          ],
+          "places": 2
+        },
+        "out": [
+          9,
+          9
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            4,
+            4,
+            4
+          ],
+          "places": 1
+        },
+        "out": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            -3,
+            -7,
+            -3,
+            -1
+          ],
+          "places": 2
+        },
+        "out": [
+          -1,
+          -3,
+          -3
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            1,
+            4,
+            2
+          ],
+          "places": 3
+        },
+        "out": [
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            6,
+            8
+          ],
+          "places": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_scores": [
+            6
+          ],
+          "places": -1
+        },
+        "out": []
+      }
+    ]
+  },
+  {
+    "id": "TAB-13",
+    "group": "tables",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "ABAP-01",
+      "ABAP-02",
+      "BASE-15"
+    ],
+    "en": {
+      "title": "Keep the last visit to each page",
+      "task": "In the chronological table lt_views, keep only the last occurrence of each nonempty page code. Return those codes in the order of their last visits, oldest to newest. Match case exactly. Empty input or only empty codes gives no rows.",
+      "hint": "Pair each code with its original index before sorting. The index can restore the required order later.",
+      "why": "Sorting by code and descending position brings the newest visit to the front of each group. Removing adjacent duplicates and sorting survivors by position avoids repeated scans of a growing result.",
+      "probe": "How would the sort keys change if the first visit had to survive instead?"
+    },
+    "ru": {
+      "title": "Последний просмотр каждой страницы",
+      "task": "В хронологической таблице lt_views оставьте только последнее вхождение каждого непустого кода страницы. Верните коды в порядке последних просмотров, от старых к новым. Учитывайте регистр. При пустом вводе или только пустых кодах верните пустую таблицу.",
+      "hint": "Перед сортировкой сохраните рядом с кодом исходный индекс. По нему можно восстановить нужный порядок.",
+      "why": "При сортировке по коду и убыванию индекса последний просмотр оказывается первым в своей группе. После удаления дублей остаётся отсортировать строки по исходной позиции.",
+      "probe": "Как изменить ключи сортировки, чтобы сохранялся первый просмотр?"
+    },
+    "types": {
+      "ty_visit": {
+        "code": "string",
+        "pos": "i"
+      }
+    },
+    "inputs": {
+      "lt_views": "string[]"
+    },
+    "output": "string[]",
+    "solution": "DATA lt_visits TYPE STANDARD TABLE OF ty_visit WITH EMPTY KEY.\n\nLOOP AT lt_views INTO DATA(page_code).\n  IF page_code IS NOT INITIAL.\n    APPEND VALUE #( code = page_code pos = sy-tabix ) TO lt_visits.\n  ENDIF.\nENDLOOP.\nSORT lt_visits BY code pos DESCENDING.\nDELETE ADJACENT DUPLICATES FROM lt_visits COMPARING code.\nSORT lt_visits BY pos.\nLOOP AT lt_visits INTO DATA(ls_visit).\n  APPEND ls_visit-code TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_views": [
+            "K",
+            "B",
+            "K",
+            "C",
+            "B"
+          ]
+        },
+        "out": [
+          "K",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_views": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_views": [
+            "Q"
+          ]
+        },
+        "out": [
+          "Q"
+        ]
+      },
+      {
+        "in": {
+          "lt_views": [
+            "",
+            ""
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_views": [
+            "X",
+            "X",
+            "X"
+          ]
+        },
+        "out": [
+          "X"
+        ]
+      },
+      {
+        "in": {
+          "lt_views": [
+            "B",
+            "A",
+            "C"
+          ]
+        },
+        "out": [
+          "B",
+          "A",
+          "C"
+        ]
+      },
+      {
+        "in": {
+          "lt_views": [
+            "A",
+            "",
+            "B",
+            "A",
+            "a",
+            ""
+          ]
+        },
+        "out": [
+          "B",
+          "A",
+          "a"
+        ]
+      },
+      {
+        "in": {
+          "lt_views": [
+            "Z",
+            "C",
+            "Z",
+            "Z",
+            "X",
+            "C",
+            "A"
+          ]
+        },
+        "out": [
+          "Z",
+          "X",
+          "C",
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-14",
+    "group": "tables",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "ABAP-03",
+      "ABAP-01",
+      "BASE-05"
+    ],
+    "en": {
+      "title": "Replace the first marked block",
+      "task": "In lt_tokens find the first opening and the next closing. Replace all rows between them with one replacement row, even for an empty block. Keep both markers and the remaining order. Markers are distinct exact values. Ignore nesting. Without a complete pair, return the original table.",
+      "hint": "Search for the closing marker only after the first opening. Save its index before appending rows.",
+      "why": "A prefix, one replacement and a suffix rebuild the table in order. Waiting for both markers prevents a partial edit when a closing marker is missing.",
+      "probe": "What additional state would you need to support nested blocks?"
+    },
+    "ru": {
+      "title": "Замена первого отмеченного блока",
+      "task": "Найдите в lt_tokens первое вхождение opening и первое closing после него. Вместо содержимого между ними вставьте одну строку replacement, даже если блок пуст. Сохраните обе метки и порядок остальных строк. Метки разные, сравнение точное, вложенность не учитывается. Без полной пары верните исходную таблицу.",
+      "hint": "Ищите закрывающую метку только после первой открывающей. Сохраните её индекс до добавления строк.",
+      "why": "Из начала таблицы, одной новой строки и оставшейся части собирается результат. Если сначала найти обе метки, незакрытый блок останется без изменений.",
+      "probe": "Что дополнительно придётся отслеживать для поддержки вложенных блоков?"
+    },
+    "inputs": {
+      "lt_tokens": "string[]",
+      "opening": "string",
+      "closing": "string",
+      "replacement": "string"
+    },
+    "output": "string[]",
+    "solution": "result = lt_tokens.\nDATA(open_pos) = line_index( lt_tokens[ table_line = opening ] ).\nDATA(row_count) = lines( lt_tokens ).\nIF open_pos = 0 OR open_pos = row_count.\n  RETURN.\nENDIF.\nDATA(next_pos) = open_pos + 1.\nLOOP AT lt_tokens INTO DATA(token) FROM next_pos.\n  IF token = closing.\n    DATA(close_pos) = sy-tabix.\n    CLEAR result.\n    APPEND LINES OF lt_tokens FROM 1 TO open_pos TO result.\n    APPEND replacement TO result.\n    APPEND LINES OF lt_tokens FROM close_pos TO row_count TO result.\n    EXIT.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_tokens": [
+            "H",
+            "IN",
+            "p",
+            "q",
+            "OUT",
+            "T"
+          ],
+          "opening": "IN",
+          "closing": "OUT",
+          "replacement": "X"
+        },
+        "out": [
+          "H",
+          "IN",
+          "X",
+          "OUT",
+          "T"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [],
+          "opening": "A",
+          "closing": "B",
+          "replacement": "X"
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "A"
+          ],
+          "opening": "A",
+          "closing": "B",
+          "replacement": "X"
+        },
+        "out": [
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "B",
+            "x",
+            "A",
+            "q"
+          ],
+          "opening": "A",
+          "closing": "B",
+          "replacement": "r"
+        },
+        "out": [
+          "B",
+          "x",
+          "A",
+          "q"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "B",
+            "y",
+            "A",
+            "B"
+          ],
+          "opening": "A",
+          "closing": "B",
+          "replacement": "x"
+        },
+        "out": [
+          "B",
+          "y",
+          "A",
+          "x",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "A",
+            "q",
+            "A",
+            "B",
+            "w",
+            "B"
+          ],
+          "opening": "A",
+          "closing": "B",
+          "replacement": "x"
+        },
+        "out": [
+          "A",
+          "x",
+          "B",
+          "w",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "A",
+            "q",
+            "B",
+            "A",
+            "p",
+            "B"
+          ],
+          "opening": "A",
+          "closing": "B",
+          "replacement": ""
+        },
+        "out": [
+          "A",
+          "",
+          "B",
+          "A",
+          "p",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "x",
+            "B"
+          ],
+          "opening": "A",
+          "closing": "B",
+          "replacement": "y"
+        },
+        "out": [
+          "x",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_tokens": [
+            "A",
+            "",
+            "X",
+            "END",
+            "B"
+          ],
+          "opening": "",
+          "closing": "END",
+          "replacement": "R"
+        },
+        "out": [
+          "A",
+          "",
+          "R",
+          "END",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-15",
+    "group": "tables",
+    "level": "advanced",
+    "minutes": 13,
+    "related": [
+      "ABAP-03",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Find the last applicable tariff step",
+      "task": "The standard table lt_steps is sorted in ascending order and may contain ties. Return the last 1-based position with a value at most target, or 0 if none qualifies. Aim for logarithmic indexed reads without sorting again.",
+      "hint": "When the middle value qualifies, save its position and keep searching to the right, even on equality.",
+      "why": "Binary search discards half the remaining interval on each pass. Continuing past an equal value finds the last matching threshold instead of an arbitrary duplicate.",
+      "probe": "Which assumption would break if a new threshold were appended without preserving order?"
+    },
+    "ru": {
+      "title": "Последняя подходящая ступень тарифа",
+      "task": "Стандартная таблица lt_steps отсортирована по возрастанию, повторы допустимы. Верните последний индекс со значением не выше target. Нумерация с 1. Если подходящих строк нет, верните 0. Постарайтесь найти позицию за логарифмическое число чтений без повторной сортировки.",
+      "hint": "Если середина подходит, запомните её индекс и продолжите поиск справа даже при точном совпадении.",
+      "why": "Двоичный поиск на каждом шаге исключает половину оставшегося диапазона. Продолжение поиска вправо позволяет найти последнюю строку среди одинаковых порогов.",
+      "probe": "Какое условие поиска нарушится, если новый порог просто добавить в конец без проверки порядка?"
+    },
+    "inputs": {
+      "lt_steps": "i[]",
+      "target": "i"
+    },
+    "output": "i",
+    "solution": "DATA(low_pos) = 1.\nDATA(high_pos) = lines( lt_steps ).\nWHILE low_pos <= high_pos.\n  DATA(mid_pos) = low_pos + ( high_pos - low_pos ) DIV 2.\n  IF lt_steps[ mid_pos ] <= target.\n    result = mid_pos.\n    low_pos = mid_pos + 1.\n  ELSE.\n    high_pos = mid_pos - 1.\n  ENDIF.\nENDWHILE.",
+    "cases": [
+      {
+        "in": {
+          "lt_steps": [
+            5,
+            10,
+            10,
+            10,
+            30
+          ],
+          "target": 10
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "lt_steps": [],
+          "target": 100
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_steps": [
+            8
+          ],
+          "target": 7
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_steps": [
+            8
+          ],
+          "target": 8
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_steps": [
+            -10,
+            -2,
+            0,
+            9
+          ],
+          "target": -3
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_steps": [
+            -10,
+            -2,
+            0,
+            9
+          ],
+          "target": 7
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_steps": [
+            1,
+            1,
+            1
+          ],
+          "target": 2
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_steps": [
+            0,
+            2,
+            6,
+            9,
+            10,
+            20
+          ],
+          "target": -1
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_steps": [
+            3,
+            7,
+            9,
+            15,
+            16,
+            19,
+            21
+          ],
+          "target": 22
+        },
+        "out": 7
+      }
+    ]
+  },
+  {
+    "id": "TAB-16",
+    "group": "tables",
+    "level": "advanced",
+    "minutes": 11,
+    "related": [
+      "ABAP-01",
+      "ABAP-11",
+      "SQL-16"
+    ],
+    "en": {
+      "title": "Suggest the closest available sizes",
+      "task": "Sort lt_sizes by increasing absolute distance from requested. Preserve input order for equal distances and keep duplicates. Return at most take_count sizes. Empty input or nonpositive take_count gives no rows. Sizes and requested are between 0 and 10000.",
+      "hint": "Store the distance with each size. A stable sort preserves the arrival order of ties.",
+      "why": "The sort key contains only the distance. Sorting by size as a second key would change the outcome when two equally close sizes arrive in reverse numeric order.",
+      "probe": "If only one size is needed, how can you find it in one pass without sorting?"
+    },
+    "ru": {
+      "title": "Ближайшие доступные размеры",
+      "task": "Расположите lt_sizes по возрастанию абсолютной разницы с requested. При равной разнице сохраните исходный порядок. Повторы не удаляйте. Верните до take_count размеров. Если строк нет или take_count меньше 1, верните пустую таблицу. Размеры и requested лежат в диапазоне от 0 до 10000.",
+      "hint": "Сохраните расстояние рядом с каждым размером. Устойчивая сортировка сохранит порядок при равенстве.",
+      "why": "Ключ сортировки содержит только расстояние. Дополнительная сортировка по размеру изменила бы порядок двух равноудалённых вариантов, если больший из них поступил первым.",
+      "probe": "Как найти один ближайший размер за один проход без сортировки?"
+    },
+    "types": {
+      "ty_size": {
+        "size": "i",
+        "distance": "i"
+      }
+    },
+    "inputs": {
+      "lt_sizes": "i[]",
+      "requested": "i",
+      "take_count": "i"
+    },
+    "output": "i[]",
+    "solution": "DATA lt_ranked TYPE STANDARD TABLE OF ty_size WITH EMPTY KEY.\n\nIF take_count <= 0.\n  RETURN.\nENDIF.\nLOOP AT lt_sizes INTO DATA(size_value).\n  DATA(gap) = abs( size_value - requested ).\n  APPEND VALUE #( size = size_value distance = gap ) TO lt_ranked.\nENDLOOP.\nSORT lt_ranked STABLE BY distance.\nLOOP AT lt_ranked INTO DATA(ls_size).\n  APPEND ls_size-size TO result.\n  IF lines( result ) = take_count.\n    EXIT.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_sizes": [
+            13,
+            7,
+            10,
+            9,
+            11
+          ],
+          "requested": 10,
+          "take_count": 4
+        },
+        "out": [
+          10,
+          9,
+          11,
+          13
+        ]
+      },
+      {
+        "in": {
+          "lt_sizes": [],
+          "requested": 5,
+          "take_count": 3
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_sizes": [
+            0
+          ],
+          "requested": 0,
+          "take_count": 2
+        },
+        "out": [
+          0
+        ]
+      },
+      {
+        "in": {
+          "lt_sizes": [
+            13,
+            7,
+            13,
+            7
+          ],
+          "requested": 10,
+          "take_count": 3
+        },
+        "out": [
+          13,
+          7,
+          13
+        ]
+      },
+      {
+        "in": {
+          "lt_sizes": [
+            9,
+            8,
+            7
+          ],
+          "requested": 7,
+          "take_count": 9
+        },
+        "out": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "in": {
+          "lt_sizes": [
+            3,
+            3,
+            4
+          ],
+          "requested": 3,
+          "take_count": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_sizes": [
+            4,
+            7
+          ],
+          "requested": 6,
+          "take_count": -1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_sizes": [
+            10000,
+            0,
+            5000
+          ],
+          "requested": 5000,
+          "take_count": 3
+        },
+        "out": [
+          5000,
+          10000,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TAB-17",
+    "group": "tables",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "ABAP-01",
+      "ABAP-02",
+      "BASE-15"
+    ],
+    "en": {
+      "title": "Flag the first repeated serial number",
+      "task": "Return the earliest 1-based position in lt_serials whose exact value has appeared before. Empty strings count as values. Return 0 when there is no repeat. Do not repeatedly search an expanding standard table.",
+      "hint": "Keep each serial with its position. Sort equal serials together while preserving their original order.",
+      "why": "After a stable sort, every row equal to its predecessor represents a repeat. Taking the smallest original position among these rows finds the first collision in the input.",
+      "probe": "With a hashed set available, how could you stop as soon as the first duplicate arrives?"
+    },
+    "ru": {
+      "title": "Первый повтор серийного номера",
+      "task": "Найдите в lt_serials первую строку, значение которой уже встречалось. Верните её индекс, считая с 1. Пустая строка тоже считается значением. Сравнение точное. Если повторов нет, верните 0. Избегайте повторного поиска в растущей стандартной таблице.",
+      "hint": "Сохраните для каждого номера его позицию. Соберите равные номера рядом с помощью устойчивой сортировки.",
+      "why": "После сортировки каждая строка, равная предыдущей, соответствует повтору. Наименьшая исходная позиция среди таких строк и будет первым повтором.",
+      "probe": "Как с помощью хешированной таблицы остановиться сразу при появлении первого дубля?"
+    },
+    "types": {
+      "ty_scan": {
+        "code": "string",
+        "pos": "i"
+      }
+    },
+    "inputs": {
+      "lt_serials": "string[]"
+    },
+    "output": "i",
+    "solution": "DATA lt_indexed TYPE STANDARD TABLE OF ty_scan WITH EMPTY KEY.\nDATA previous_serial TYPE string.\n\nLOOP AT lt_serials INTO DATA(serial).\n  APPEND VALUE #( code = serial pos = sy-tabix ) TO lt_indexed.\nENDLOOP.\nSORT lt_indexed STABLE BY code.\nLOOP AT lt_indexed INTO DATA(ls_scan).\n  IF sy-tabix > 1 AND ls_scan-code = previous_serial.\n    IF result = 0 OR ls_scan-pos < result.\n      result = ls_scan-pos.\n    ENDIF.\n  ENDIF.\n  previous_serial = ls_scan-code.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_serials": [
+            "Z",
+            "A",
+            "Z",
+            "B",
+            "A"
+          ]
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_serials": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_serials": [
+            ""
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_serials": [
+            "",
+            "A",
+            ""
+          ]
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_serials": [
+            "B",
+            "B",
+            "B"
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_serials": [
+            "A",
+            "a",
+            "b",
+            "B"
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_serials": [
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "lt_serials": [
+            "T",
+            "U",
+            "V",
+            "W",
+            "T"
+          ]
+        },
+        "out": 5
+      }
+    ]
+  },
+  {
+    "id": "TAB-18",
+    "group": "tables",
+    "level": "advanced",
+    "minutes": 10,
+    "related": [
+      "ABAP-01",
+      "BASE-05",
+      "SQL-17"
+    ],
+    "en": {
+      "title": "Build a bounded label print queue",
+      "task": "Each value in lt_copies specifies how many times to print its 1-based row number. Return those numbers in input order, stopping after capacity labels. Skip nonpositive copy counts. Empty input or nonpositive capacity gives no rows. The maximum capacity is 1000.",
+      "hint": "Save the source index before the first APPEND. Stop generating labels once the queue is full.",
+      "why": "APPEND changes sy-tabix, so reusing it inside the inner loop can print the wrong position. Stopping at capacity bounds both memory and the number of generated rows.",
+      "probe": "What happens if a row requests a million copies but only two queue slots remain?"
+    },
+    "ru": {
+      "title": "Очередь печати этикеток с ограничением",
+      "task": "Каждое значение lt_copies задаёт, сколько раз напечатать номер этой строки. Нумерация с 1. Верните номера по порядку строк в пределах лимита capacity. Пропускайте нули и отрицательные количества. Если таблица пуста или лимит меньше 1, верните пустой результат. Максимальный лимит — 1000.",
+      "hint": "Сохраните исходный индекс до первого APPEND. Завершите обработку, как только заполните очередь.",
+      "why": "APPEND меняет sy-tabix, поэтому его повторное чтение во внутреннем цикле может дать неверный номер позиции. Остановка по лимиту ограничивает память и число создаваемых строк.",
+      "probe": "Что произойдёт, если строка запрашивает миллион копий, а в очереди осталось два места?"
+    },
+    "inputs": {
+      "lt_copies": "i[]",
+      "capacity": "i"
+    },
+    "output": "i[]",
+    "solution": "IF capacity <= 0.\n  RETURN.\nENDIF.\nLOOP AT lt_copies INTO DATA(copies).\n  IF copies <= 0.\n    CONTINUE.\n  ENDIF.\n  DATA(source_pos) = sy-tabix.\n  DO copies TIMES.\n    APPEND source_pos TO result.\n    IF lines( result ) = capacity.\n      RETURN.\n    ENDIF.\n  ENDDO.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_copies": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "capacity": 4
+        },
+        "out": [
+          1,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_copies": [],
+          "capacity": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_copies": [
+            3
+          ],
+          "capacity": 3
+        },
+        "out": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "in": {
+          "lt_copies": [
+            0,
+            -2,
+            2,
+            1
+          ],
+          "capacity": 9
+        },
+        "out": [
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "in": {
+          "lt_copies": [
+            10,
+            3
+          ],
+          "capacity": 2
+        },
+        "out": [
+          1,
+          1
+        ]
+      },
+      {
+        "in": {
+          "lt_copies": [
+            1,
+            1,
+            1
+          ],
+          "capacity": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_copies": [
+            5
+          ],
+          "capacity": -1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_copies": [
+            -4,
+            0,
+            0
+          ],
+          "capacity": 4
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_copies": [
+            1,
+            1000000,
+            1
+          ],
+          "capacity": 3
+        },
+        "out": [
+          1,
+          2,
+          2
+        ]
+      }
+    ]
+  }
+]

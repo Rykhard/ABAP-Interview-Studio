@@ -618,7 +618,7 @@
           9
         ],
         "label": "Separate draft work from active data",
-        "explanation": "Edit starts draft editing, Activate attempts the active save, Discard drops draft work and Resume continues editing an existing draft.",
+        "explanation": "Edit starts editing. Activate transfers the validated draft into the active buffer. Discard drops the draft and Resume continues editing it. Persistence requires a successful save.",
         "questions": [
           "RAP-12"
         ]
@@ -634,6 +634,10 @@
       {
         "title": "SAP sample: draft and ETag declarations",
         "url": "https://github.com/SAP-samples/abap-platform-rap120/blob/main/exercises/ex04/README.md"
+      },
+      {
+        "title": "SAP: Draft actions",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/draft-actions"
       }
     ]
   },
@@ -646,7 +650,7 @@
     ],
     "intro": "A side effect refreshes a value on the screen after another value changes.",
     "language": "BDEF",
-    "context": "First block: inside the base Order BDEF entity body. Final line: inside its projection BDEF entity body. Quantity and Total exist; a backend determination already recalculates Total.",
+    "context": "Place the first block inside the base Order entity body. Put use side effects in the projection BDEF header before its first define behavior. Quantity and Total exist, and a determination already recalculates Total.",
     "code": "// Base behavior: what must be reloaded?\nside effects\n{\n  field Quantity affects field Total;\n}\n\n// Projection behavior: expose that rule.\nuse side effects;",
     "highlights": [
       {
@@ -671,6 +675,10 @@
       {
         "title": "SAP: RAP side effect syntax",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-side-effect?locale=en-US&state=PRODUCTION&version=latest"
+      },
+      {
+        "title": "SAP: Projecting draft behavior",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/projecting-draft-bo-behavior"
       }
     ]
   },
@@ -684,7 +692,7 @@
     ],
     "intro": "A composition models the child entities that belong to one business object.",
     "language": "CDS",
-    "context": "Root CDS entity for custom table zorder. ZI_OrderItem already declares an association to parent ZI_Order as _Order, with its parent UUID join. Activate the dependent CDS definitions together.",
+    "context": "To build this model, activate ZI_Order without _Items first. Activate ZI_OrderItem with its association to parent ZI_Order as _Order on the order UUID. Then add _Items and activate the root as shown.",
     "code": "define root view entity ZI_Order\n  as select from zorder\n  composition [0..*] of ZI_OrderItem as _Items\n{\n  key order_uuid as OrderUUID,\n      order_comment as Comment,\n      _Items\n}",
     "highlights": [
       {
@@ -709,6 +717,10 @@
       {
         "title": "SAP sample: parent and child composition model",
         "url": "https://github.com/SAP-samples/abap-platform-rap-opensap/blob/main/week2/unit3.md"
+      },
+      {
+        "title": "CDS composition activation order",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/cds-compositions"
       }
     ]
   },

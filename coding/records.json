@@ -1,0 +1,4167 @@
+[
+  {
+    "id": "ROW-01",
+    "group": "records",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-02",
+      "ABAP-03",
+      "BASE-05"
+    ],
+    "en": {
+      "title": "Distinguish zero stock from a missing row",
+      "task": "Find the first row in lt_stock matching wanted_plant and wanted_sku exactly. Set result-found to true and copy qty to result-qty, even when zero. If no row matches, return false and 0.",
+      "hint": "Read by the two fields together and check sy-subrc immediately.",
+      "why": "One free-key read returns the first matching row. A separate flag keeps the meaning of zero intact without reading the table twice.",
+      "probe": "What key would you add for many such lookups if the pair must be unique?"
+    },
+    "ru": {
+      "title": "Нулевой остаток или отсутствие записи",
+      "task": "Найдите в lt_stock первую строку, где plant и sku точно совпадают с wanted_plant и wanted_sku. Верните result-found = abap_true и скопируйте qty в result-qty, даже если это ноль. Если строки нет, верните abap_false и 0.",
+      "hint": "Ищите сразу по двум полям и проверьте sy-subrc после чтения.",
+      "why": "Один поиск по двум полям возвращает первое совпадение. Отдельный признак позволяет отличить нулевой остаток от отсутствия записи без повторного чтения.",
+      "probe": "Какой ключ вы добавите для частых поисков, если сочетание полей должно быть уникальным?"
+    },
+    "types": {
+      "ty_stock": {
+        "plant": "string",
+        "sku": "string",
+        "qty": "i"
+      },
+      "ty_lookup": {
+        "found": "abap_bool",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_stock": "ty_stock[]",
+      "wanted_plant": "string",
+      "wanted_sku": "string"
+    },
+    "output": "ty_lookup",
+    "solution": "READ TABLE lt_stock INTO DATA(ls_stock)\n  WITH KEY plant = wanted_plant sku = wanted_sku.\nIF sy-subrc = 0.\n  result-found = abap_true.\n  result-qty = ls_stock-qty.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_stock": [
+            {
+              "plant": "P1",
+              "sku": "X",
+              "qty": 8
+            },
+            {
+              "plant": "P2",
+              "sku": "X",
+              "qty": 0
+            },
+            {
+              "plant": "P2",
+              "sku": "Y",
+              "qty": 3
+            }
+          ],
+          "wanted_plant": "P2",
+          "wanted_sku": "X"
+        },
+        "out": {
+          "found": true,
+          "qty": 0
+        }
+      },
+      {
+        "in": {
+          "lt_stock": [],
+          "wanted_plant": "P1",
+          "wanted_sku": "A"
+        },
+        "out": {
+          "found": false,
+          "qty": 0
+        }
+      },
+      {
+        "in": {
+          "lt_stock": [
+            {
+              "plant": "P1",
+              "sku": "A",
+              "qty": 12
+            }
+          ],
+          "wanted_plant": "P1",
+          "wanted_sku": "A"
+        },
+        "out": {
+          "found": true,
+          "qty": 12
+        }
+      },
+      {
+        "in": {
+          "lt_stock": [
+            {
+              "plant": "P1",
+              "sku": "A",
+              "qty": 12
+            }
+          ],
+          "wanted_plant": "P1",
+          "wanted_sku": "B"
+        },
+        "out": {
+          "found": false,
+          "qty": 0
+        }
+      },
+      {
+        "in": {
+          "lt_stock": [
+            {
+              "plant": "P1",
+              "sku": "A",
+              "qty": 3
+            },
+            {
+              "plant": "P1",
+              "sku": "A",
+              "qty": 9
+            }
+          ],
+          "wanted_plant": "P1",
+          "wanted_sku": "A"
+        },
+        "out": {
+          "found": true,
+          "qty": 3
+        }
+      },
+      {
+        "in": {
+          "lt_stock": [
+            {
+              "plant": "P1",
+              "sku": "A",
+              "qty": 3
+            },
+            {
+              "plant": "P2",
+              "sku": "B",
+              "qty": 7
+            }
+          ],
+          "wanted_plant": "P1",
+          "wanted_sku": "B"
+        },
+        "out": {
+          "found": false,
+          "qty": 0
+        }
+      },
+      {
+        "in": {
+          "lt_stock": [
+            {
+              "plant": "P2",
+              "sku": "A",
+              "qty": 8
+            },
+            {
+              "plant": "P2",
+              "sku": "a",
+              "qty": 5
+            }
+          ],
+          "wanted_plant": "P2",
+          "wanted_sku": "a"
+        },
+        "out": {
+          "found": true,
+          "qty": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ROW-02",
+    "group": "records",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-01",
+      "BASE-10"
+    ],
+    "en": {
+      "title": "List orders ready for picking",
+      "task": "Return the id of each unblocked row in lt_orders where status is OPEN and qty is at least min_qty. Preserve input order and repeated IDs. An empty table or no eligible orders gives an empty list.",
+      "hint": "Use the row fields in a LOOP condition, then append only the ID.",
+      "why": "One pass evaluates all three conditions. Projecting just the ID avoids carrying unused fields into the result.",
+      "probe": "Why might a FILTER expression require a different table key for these inputs?"
+    },
+    "ru": {
+      "title": "Заказы для комплектации",
+      "task": "Верните id всех строк lt_orders, где status = OPEN, блокировка blocked снята и qty не меньше min_qty. Сохраните порядок и повторы ID. Если подходящих заказов нет, верните пустой список.",
+      "hint": "Задайте условия по полям строки в LOOP и добавляйте в ответ только ID.",
+      "why": "Один проход проверяет три условия. В результат попадают только нужные идентификаторы без остальных полей заказа.",
+      "probe": "Почему для выражения FILTER здесь может понадобиться другой ключ таблицы?"
+    },
+    "types": {
+      "ty_order": {
+        "id": "string",
+        "status": "string",
+        "blocked": "abap_bool",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_orders": "ty_order[]",
+      "min_qty": "i"
+    },
+    "output": "string[]",
+    "solution": "CONSTANTS co_open TYPE string VALUE `OPEN`.\n\nLOOP AT lt_orders INTO DATA(ls_order)\n  WHERE status = co_open AND blocked = abap_false AND qty >= min_qty.\n  APPEND ls_order-id TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_orders": [
+            {
+              "id": "B",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 4
+            },
+            {
+              "id": "A",
+              "status": "OPEN",
+              "blocked": true,
+              "qty": 6
+            },
+            {
+              "id": "C",
+              "status": "DONE",
+              "blocked": false,
+              "qty": 9
+            },
+            {
+              "id": "D",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 7
+            }
+          ],
+          "min_qty": 4
+        },
+        "out": [
+          "B",
+          "D"
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [],
+          "min_qty": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            {
+              "id": "A",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 6
+            }
+          ],
+          "min_qty": 7
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            {
+              "id": "X",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 0
+            }
+          ],
+          "min_qty": 0
+        },
+        "out": [
+          "X"
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            {
+              "id": "X",
+              "status": "open",
+              "blocked": false,
+              "qty": 5
+            },
+            {
+              "id": "Y",
+              "status": "OPEN",
+              "blocked": true,
+              "qty": 8
+            }
+          ],
+          "min_qty": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_orders": [
+            {
+              "id": "Q",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 5
+            },
+            {
+              "id": "Z",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 3
+            },
+            {
+              "id": "Q",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 4
+            }
+          ],
+          "min_qty": 3
+        },
+        "out": [
+          "Q",
+          "Z",
+          "Q"
+        ]
+      },
+      {
+        "in": {
+          "lt_orders": [
+            {
+              "id": "P",
+              "status": "NEW",
+              "blocked": true,
+              "qty": 9
+            },
+            {
+              "id": "R",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 2
+            },
+            {
+              "id": "S",
+              "status": "OPEN",
+              "blocked": false,
+              "qty": 3
+            }
+          ],
+          "min_qty": 3
+        },
+        "out": [
+          "S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-03",
+    "group": "records",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-01",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "Purge expired unprotected passes",
+      "task": "Remove unprotected rows from lt_passes if expires_day is positive and strictly earlier than today. Keep protected rows, passes expiring today and passes with no expiry (day 0). Days are nonnegative. Preserve all remaining fields, duplicates and order. Empty input stays empty.",
+      "hint": "Write the condition for deletion. A protected pass always stays.",
+      "why": "A single conditional deletion expresses every exclusion together. Testing only whether the date is before today would wrongly delete passes without an expiry.",
+      "probe": "What additional information is needed if expiry is defined as midnight in a local time zone?"
+    },
+    "ru": {
+      "title": "Удаление просроченных пропусков",
+      "task": "Удалите из lt_passes незащищённые строки, где expires_day больше нуля и меньше today. Сохраните строки с признаком protected, бессрочные пропуска (день 0) и пропуска, действующие сегодня или дольше. Дни неотрицательны. Сохраните все поля, порядок и дубли оставшихся строк. Пустая таблица остаётся пустой.",
+      "hint": "Запишите условие удаления. Защищённый пропуск остаётся в любом случае.",
+      "why": "Одна операция удаления учитывает все исключения. Если сравнивать срок только с сегодняшним днём, будут ошибочно удалены бессрочные пропуска.",
+      "probe": "Какие данные понадобятся, если срок истекает в полночь по местному времени?"
+    },
+    "types": {
+      "ty_pass": {
+        "id": "string",
+        "expires_day": "i",
+        "protected": "abap_bool"
+      }
+    },
+    "inputs": {
+      "lt_passes": "ty_pass[]",
+      "today": "i"
+    },
+    "output": "ty_pass[]",
+    "solution": "result = lt_passes.\nDELETE result WHERE expires_day > 0\n                AND expires_day < today\n                AND protected = abap_false.",
+    "cases": [
+      {
+        "in": {
+          "lt_passes": [
+            {
+              "id": "A",
+              "expires_day": 4,
+              "protected": false
+            },
+            {
+              "id": "B",
+              "expires_day": 5,
+              "protected": false
+            },
+            {
+              "id": "C",
+              "expires_day": 2,
+              "protected": true
+            },
+            {
+              "id": "D",
+              "expires_day": 0,
+              "protected": false
+            }
+          ],
+          "today": 5
+        },
+        "out": [
+          {
+            "id": "B",
+            "expires_day": 5,
+            "protected": false
+          },
+          {
+            "id": "C",
+            "expires_day": 2,
+            "protected": true
+          },
+          {
+            "id": "D",
+            "expires_day": 0,
+            "protected": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_passes": [],
+          "today": 8
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_passes": [
+            {
+              "id": "A",
+              "expires_day": 1,
+              "protected": false
+            }
+          ],
+          "today": 2
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_passes": [
+            {
+              "id": "B",
+              "expires_day": 0,
+              "protected": false
+            }
+          ],
+          "today": 5
+        },
+        "out": [
+          {
+            "id": "B",
+            "expires_day": 0,
+            "protected": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_passes": [
+            {
+              "id": "Q",
+              "expires_day": 8,
+              "protected": false
+            },
+            {
+              "id": "Q",
+              "expires_day": 8,
+              "protected": false
+            }
+          ],
+          "today": 8
+        },
+        "out": [
+          {
+            "id": "Q",
+            "expires_day": 8,
+            "protected": false
+          },
+          {
+            "id": "Q",
+            "expires_day": 8,
+            "protected": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_passes": [
+            {
+              "id": "A",
+              "expires_day": 1,
+              "protected": false
+            },
+            {
+              "id": "B",
+              "expires_day": 0,
+              "protected": true
+            }
+          ],
+          "today": 0
+        },
+        "out": [
+          {
+            "id": "A",
+            "expires_day": 1,
+            "protected": false
+          },
+          {
+            "id": "B",
+            "expires_day": 0,
+            "protected": true
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_passes": [
+            {
+              "id": "A",
+              "expires_day": 1,
+              "protected": true
+            },
+            {
+              "id": "A",
+              "expires_day": 1,
+              "protected": false
+            },
+            {
+              "id": "B",
+              "expires_day": 8,
+              "protected": false
+            }
+          ],
+          "today": 3
+        },
+        "out": [
+          {
+            "id": "A",
+            "expires_day": 1,
+            "protected": true
+          },
+          {
+            "id": "B",
+            "expires_day": 8,
+            "protected": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-04",
+    "group": "records",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-01",
+      "ABAP-02",
+      "SQL-08"
+    ],
+    "en": {
+      "title": "Order tickets without losing arrival order",
+      "task": "Return every row of lt_tickets sorted by priority from highest to lowest, then due_day from earliest to latest. When both values tie, keep arrival order. IDs are labels and must not break ties. Keep duplicates. Empty input gives an empty table.",
+      "hint": "Name both sort fields and preserve the original order of rows with equal keys.",
+      "why": "STABLE preserves the incoming sequence only for rows equal on every specified sort field. Explicit directions prevent the secondary date order from being reversed.",
+      "probe": "What would you need if the input came from a database query with no defined order?"
+    },
+    "ru": {
+      "title": "Порядок заявок по приоритету и сроку",
+      "task": "Верните все строки lt_tickets по убыванию priority, а при равенстве — по возрастанию due_day. При совпадении обоих значений сохраните порядок поступления. ID не участвует в сортировке. Сохраните дубли. Для пустого ввода верните пустую таблицу.",
+      "hint": "Перечислите оба поля сортировки и сохраните порядок строк с одинаковым ключом.",
+      "why": "STABLE сохраняет исходный порядок при совпадении всех заданных полей. Явное направление для каждого поля помогает не развернуть порядок дат.",
+      "probe": "Что потребуется, если строки пришли из базы без заданного порядка?"
+    },
+    "types": {
+      "ty_ticket": {
+        "id": "string",
+        "priority": "i",
+        "due_day": "i"
+      }
+    },
+    "inputs": {
+      "lt_tickets": "ty_ticket[]"
+    },
+    "output": "ty_ticket[]",
+    "solution": "result = lt_tickets.\nSORT result STABLE BY priority DESCENDING due_day ASCENDING.",
+    "cases": [
+      {
+        "in": {
+          "lt_tickets": [
+            {
+              "id": "L",
+              "priority": 1,
+              "due_day": 2
+            },
+            {
+              "id": "Z",
+              "priority": 3,
+              "due_day": 4
+            },
+            {
+              "id": "A",
+              "priority": 3,
+              "due_day": 4
+            },
+            {
+              "id": "H",
+              "priority": 3,
+              "due_day": 1
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "H",
+            "priority": 3,
+            "due_day": 1
+          },
+          {
+            "id": "Z",
+            "priority": 3,
+            "due_day": 4
+          },
+          {
+            "id": "A",
+            "priority": 3,
+            "due_day": 4
+          },
+          {
+            "id": "L",
+            "priority": 1,
+            "due_day": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_tickets": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_tickets": [
+            {
+              "id": "K",
+              "priority": 1,
+              "due_day": 4
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "K",
+            "priority": 1,
+            "due_day": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_tickets": [
+            {
+              "id": "Z",
+              "priority": 2,
+              "due_day": 1
+            },
+            {
+              "id": "X",
+              "priority": 2,
+              "due_day": 1
+            },
+            {
+              "id": "A",
+              "priority": 2,
+              "due_day": 1
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "Z",
+            "priority": 2,
+            "due_day": 1
+          },
+          {
+            "id": "X",
+            "priority": 2,
+            "due_day": 1
+          },
+          {
+            "id": "A",
+            "priority": 2,
+            "due_day": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_tickets": [
+            {
+              "id": "P",
+              "priority": 1,
+              "due_day": 1
+            },
+            {
+              "id": "P",
+              "priority": 1,
+              "due_day": 1
+            },
+            {
+              "id": "R",
+              "priority": 2,
+              "due_day": 7
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "R",
+            "priority": 2,
+            "due_day": 7
+          },
+          {
+            "id": "P",
+            "priority": 1,
+            "due_day": 1
+          },
+          {
+            "id": "P",
+            "priority": 1,
+            "due_day": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_tickets": [
+            {
+              "id": "Y",
+              "priority": 7,
+              "due_day": 8
+            },
+            {
+              "id": "A",
+              "priority": 6,
+              "due_day": 1
+            },
+            {
+              "id": "X",
+              "priority": 6,
+              "due_day": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "Y",
+            "priority": 7,
+            "due_day": 8
+          },
+          {
+            "id": "A",
+            "priority": 6,
+            "due_day": 1
+          },
+          {
+            "id": "X",
+            "priority": 6,
+            "due_day": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_tickets": [
+            {
+              "id": "R",
+              "priority": 0,
+              "due_day": 9
+            },
+            {
+              "id": "A",
+              "priority": 0,
+              "due_day": 2
+            },
+            {
+              "id": "C",
+              "priority": 1,
+              "due_day": 6
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "C",
+            "priority": 1,
+            "due_day": 6
+          },
+          {
+            "id": "A",
+            "priority": 0,
+            "due_day": 2
+          },
+          {
+            "id": "R",
+            "priority": 0,
+            "due_day": 9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-05",
+    "group": "records",
+    "level": "core",
+    "minutes": 7,
+    "related": [
+      "ABAP-04",
+      "BASE-02"
+    ],
+    "en": {
+      "title": "Refresh available stock in editable bins",
+      "task": "Return a copy of lt_bins. For each unfrozen row set available to stock minus held, never below zero. Keep frozen rows unchanged, even if available looks stale. Preserve all other fields, duplicates and input order. Empty input stays empty.",
+      "hint": "Assign a field symbol to each eligible row of the result table.",
+      "why": "Updating through a field symbol changes the selected row directly. A lower bound of zero prevents over-reservation from showing negative availability.",
+      "probe": "If you used INTO instead of ASSIGNING, what extra step would persist a changed work area in the result?"
+    },
+    "ru": {
+      "title": "Пересчёт доступного остатка",
+      "task": "Верните копию lt_bins. Если признак frozen не установлен, запишите в available разность stock и held, но не меньше нуля. Замороженные строки не меняйте. Сохраните остальные поля, дубли и исходный порядок. Пустой ввод даёт пустой результат.",
+      "hint": "Привяжите полевой символ к каждой подходящей строке таблицы результата.",
+      "why": "Через полевой символ можно изменить саму строку. Нижняя граница 0 не позволяет показать отрицательный остаток, если резерв превышает запас.",
+      "probe": "Если заменить ASSIGNING на INTO, как сохранить изменения рабочей области в таблице результата?"
+    },
+    "types": {
+      "ty_bin": {
+        "id": "string",
+        "stock": "i",
+        "held": "i",
+        "available": "i",
+        "frozen": "abap_bool"
+      }
+    },
+    "inputs": {
+      "lt_bins": "ty_bin[]"
+    },
+    "output": "ty_bin[]",
+    "solution": "result = lt_bins.\nLOOP AT result ASSIGNING FIELD-SYMBOL(<ls_bin>) WHERE frozen = abap_false.\n  <ls_bin>-available = nmax( val1 = 0 val2 = <ls_bin>-stock - <ls_bin>-held ).\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_bins": [
+            {
+              "id": "A",
+              "stock": 12,
+              "held": 3,
+              "available": 1,
+              "frozen": false
+            },
+            {
+              "id": "B",
+              "stock": 5,
+              "held": 8,
+              "available": 7,
+              "frozen": false
+            },
+            {
+              "id": "C",
+              "stock": 9,
+              "held": 0,
+              "available": 2,
+              "frozen": true
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "A",
+            "stock": 12,
+            "held": 3,
+            "available": 9,
+            "frozen": false
+          },
+          {
+            "id": "B",
+            "stock": 5,
+            "held": 8,
+            "available": 0,
+            "frozen": false
+          },
+          {
+            "id": "C",
+            "stock": 9,
+            "held": 0,
+            "available": 2,
+            "frozen": true
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_bins": [
+            {
+              "id": "X",
+              "stock": 0,
+              "held": 0,
+              "available": 9,
+              "frozen": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "X",
+            "stock": 0,
+            "held": 0,
+            "available": 0,
+            "frozen": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            {
+              "id": "Y",
+              "stock": 3,
+              "held": 3,
+              "available": 2,
+              "frozen": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "Y",
+            "stock": 3,
+            "held": 3,
+            "available": 0,
+            "frozen": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            {
+              "id": "Z",
+              "stock": 1,
+              "held": 8,
+              "available": 6,
+              "frozen": true
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "Z",
+            "stock": 1,
+            "held": 8,
+            "available": 6,
+            "frozen": true
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            {
+              "id": "A",
+              "stock": 10,
+              "held": 1,
+              "available": 8,
+              "frozen": false
+            },
+            {
+              "id": "A",
+              "stock": 6,
+              "held": 2,
+              "available": 9,
+              "frozen": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "A",
+            "stock": 10,
+            "held": 1,
+            "available": 9,
+            "frozen": false
+          },
+          {
+            "id": "A",
+            "stock": 6,
+            "held": 2,
+            "available": 4,
+            "frozen": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_bins": [
+            {
+              "id": "T",
+              "stock": 9,
+              "held": 0,
+              "available": 0,
+              "frozen": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": "T",
+            "stock": 9,
+            "held": 0,
+            "available": 9,
+            "frozen": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-06",
+    "group": "records",
+    "level": "core",
+    "minutes": 7,
+    "related": [
+      "ABAP-01",
+      "TEST-01",
+      "BASE-16"
+    ],
+    "en": {
+      "title": "Require every mandatory check to pass",
+      "task": "Return true if lt_checks has at least one mandatory check and every mandatory check passed. Ignore optional checks, even failed ones. Repeated IDs count as separate attempts. Return false for any mandatory failure or no mandatory checks, including empty input.",
+      "hint": "Track whether a mandatory row exists. A single mandatory failure settles the answer.",
+      "why": "The solution stops at the first required failure. Recording that at least one required check was seen prevents empty or optional-only input from being accepted.",
+      "probe": "How would the implementation change if only the latest attempt per check ID counted?"
+    },
+    "ru": {
+      "title": "Все обязательные проверки пройдены",
+      "task": "В lt_checks учитывайте только строки с признаком mandatory. Верните abap_true, если есть хотя бы одна такая строка и во всех установлен passed. Повторы ID считаются отдельными попытками. Если обязательных проверок нет или хотя бы одна не пройдена, верните abap_false.",
+      "hint": "Отметьте, встретилась ли обязательная проверка. Одной неудачной обязательной попытки достаточно для отказа.",
+      "why": "При первой обязательной ошибке метод заканчивает работу. Отдельный признак не позволяет считать успешным пустой набор или набор только из необязательных проверок.",
+      "probe": "Как изменится решение, если для каждого ID учитывать только последнюю попытку?"
+    },
+    "types": {
+      "ty_check": {
+        "id": "string",
+        "mandatory": "abap_bool",
+        "passed": "abap_bool"
+      }
+    },
+    "inputs": {
+      "lt_checks": "ty_check[]"
+    },
+    "output": "abap_bool",
+    "solution": "DATA seen_required TYPE abap_bool.\n\nLOOP AT lt_checks INTO DATA(ls_check) WHERE mandatory = abap_true.\n  IF ls_check-passed = abap_false.\n    RETURN.\n  ENDIF.\n  seen_required = abap_true.\nENDLOOP.\nresult = seen_required.",
+    "cases": [
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "M",
+              "mandatory": true,
+              "passed": true
+            },
+            {
+              "id": "X",
+              "mandatory": false,
+              "passed": false
+            },
+            {
+              "id": "N",
+              "mandatory": true,
+              "passed": true
+            }
+          ]
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "lt_checks": []
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "A",
+              "mandatory": false,
+              "passed": true
+            }
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "A",
+              "mandatory": true,
+              "passed": false
+            }
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "A",
+              "mandatory": true,
+              "passed": true
+            }
+          ]
+        },
+        "out": true
+      },
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "X",
+              "mandatory": true,
+              "passed": false
+            },
+            {
+              "id": "X",
+              "mandatory": true,
+              "passed": true
+            }
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "A",
+              "mandatory": false,
+              "passed": false
+            },
+            {
+              "id": "Z",
+              "mandatory": true,
+              "passed": true
+            },
+            {
+              "id": "B",
+              "mandatory": true,
+              "passed": false
+            }
+          ]
+        },
+        "out": false
+      },
+      {
+        "in": {
+          "lt_checks": [
+            {
+              "id": "X",
+              "mandatory": false,
+              "passed": false
+            },
+            {
+              "id": "X",
+              "mandatory": true,
+              "passed": true
+            }
+          ]
+        },
+        "out": true
+      }
+    ]
+  },
+  {
+    "id": "ROW-07",
+    "group": "records",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "ABAP-04",
+      "BASE-06",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Report the first import error",
+      "task": "For the first invalid row of lt_lines, return its 1-based result-pos and error code in result-field. Check id, qty and price in that order. An empty id gives ID, qty below 1 gives QTY, a negative price gives PRICE. For valid or empty input return 0 and an empty string.",
+      "hint": "Check a row's fields in priority order and exit as soon as the error is known.",
+      "why": "The first faulty row takes precedence over a more severe error later. The order of the branches decides which field to report when one row has several issues.",
+      "probe": "How would you return every error while retaining its original row number?"
+    },
+    "ru": {
+      "title": "Первая ошибка импорта",
+      "task": "Для первой неверной строки lt_lines запишите её номер (с 1) в result-pos и код ошибки в result-field. Проверяйте поля в порядке id, qty, price. Пустой id даёт ID, qty меньше 1 даёт QTY, отрицательная цена даёт PRICE. Если ошибок или строк нет, верните 0 и пустую строку.",
+      "hint": "Проверяйте поля по приоритету. Как только ошибка определена, завершите поиск.",
+      "why": "Первая неверная строка важнее более серьёзной ошибки в следующей строке. Порядок ветвей определяет, какое поле указать при нескольких ошибках в одной строке.",
+      "probe": "Как вернуть все ошибки и сохранить исходные номера строк?"
+    },
+    "types": {
+      "ty_line": {
+        "id": "string",
+        "qty": "i",
+        "price": "i"
+      },
+      "ty_issue": {
+        "pos": "i",
+        "field": "string"
+      }
+    },
+    "inputs": {
+      "lt_lines": "ty_line[]"
+    },
+    "output": "ty_issue",
+    "solution": "CONSTANTS co_id TYPE string VALUE `ID`.\nCONSTANTS co_qty TYPE string VALUE `QTY`.\nCONSTANTS co_price TYPE string VALUE `PRICE`.\n\nLOOP AT lt_lines INTO DATA(ls_line).\n  IF ls_line-id IS INITIAL.\n    result-field = co_id.\n  ELSEIF ls_line-qty < 1.\n    result-field = co_qty.\n  ELSEIF ls_line-price < 0.\n    result-field = co_price.\n  ELSE.\n    CONTINUE.\n  ENDIF.\n  result-pos = sy-tabix.\n  EXIT.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "A",
+              "qty": 1,
+              "price": 0
+            },
+            {
+              "id": "B",
+              "qty": 0,
+              "price": -2
+            },
+            {
+              "id": "",
+              "qty": 1,
+              "price": 5
+            }
+          ]
+        },
+        "out": {
+          "pos": 2,
+          "field": "QTY"
+        }
+      },
+      {
+        "in": {
+          "lt_lines": []
+        },
+        "out": {
+          "pos": 0,
+          "field": ""
+        }
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "P",
+              "qty": 1,
+              "price": 0
+            }
+          ]
+        },
+        "out": {
+          "pos": 0,
+          "field": ""
+        }
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "",
+              "qty": 0,
+              "price": -1
+            }
+          ]
+        },
+        "out": {
+          "pos": 1,
+          "field": "ID"
+        }
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "A",
+              "qty": 2,
+              "price": 3
+            },
+            {
+              "id": "Y",
+              "qty": 7,
+              "price": -1
+            },
+            {
+              "id": "B",
+              "qty": 0,
+              "price": 2
+            }
+          ]
+        },
+        "out": {
+          "pos": 2,
+          "field": "PRICE"
+        }
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "U",
+              "qty": -1,
+              "price": 0
+            }
+          ]
+        },
+        "out": {
+          "pos": 1,
+          "field": "QTY"
+        }
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "T",
+              "qty": 2,
+              "price": 7
+            },
+            {
+              "id": "T",
+              "qty": 2,
+              "price": 8
+            }
+          ]
+        },
+        "out": {
+          "pos": 0,
+          "field": ""
+        }
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "X",
+              "qty": 1,
+              "price": 1
+            },
+            {
+              "id": "Z",
+              "qty": 2,
+              "price": 2
+            },
+            {
+              "id": "",
+              "qty": 1,
+              "price": 1
+            }
+          ]
+        },
+        "out": {
+          "pos": 3,
+          "field": "ID"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ROW-08",
+    "group": "records",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "ABAP-11",
+      "ABAP-12",
+      "BASE-08"
+    ],
+    "en": {
+      "title": "Project order lines into a packing list",
+      "task": "For every row of lt_items with qty at least zero and pack_size above zero, return a row containing sku, full_boxes and loose_units. Use as many complete boxes as possible. Skip invalid rows. Keep zero quantities, repeated SKUs and input order. Empty input gives no rows.",
+      "hint": "Use separate integer operations for complete boxes and the leftover units. Build a fresh output row for each valid input.",
+      "why": "DIV and MOD divide a nonnegative quantity without rounding. Checking pack_size first also avoids division by zero.",
+      "probe": "Which additional field would you return to let a user trace a rejected row back to the original input?"
+    },
+    "ru": {
+      "title": "Упаковочный лист по позициям заказа",
+      "task": "Для каждой строки lt_items с неотрицательным qty и положительным pack_size верните sku, максимальное число полных коробок full_boxes и остаток loose_units. Пропустите неверные строки. Сохраните нулевые количества, повторяющиеся SKU и порядок ввода. Для пустого ввода верните пустую таблицу.",
+      "hint": "Для полных коробок и остатка нужны разные целочисленные операции. Создавайте новую строку для каждой подходящей позиции.",
+      "why": "DIV и MOD делят неотрицательное количество без округления. Предварительная проверка pack_size исключает деление на ноль.",
+      "probe": "Какое поле поможет пользователю найти отклонённую позицию в исходном файле?"
+    },
+    "types": {
+      "ty_item": {
+        "sku": "string",
+        "qty": "i",
+        "pack_size": "i"
+      },
+      "ty_packing": {
+        "sku": "string",
+        "full_boxes": "i",
+        "loose_units": "i"
+      }
+    },
+    "inputs": {
+      "lt_items": "ty_item[]"
+    },
+    "output": "ty_packing[]",
+    "solution": "LOOP AT lt_items INTO DATA(ls_item).\n  IF ls_item-qty < 0 OR ls_item-pack_size <= 0.\n    CONTINUE.\n  ENDIF.\n  DATA(boxes) = ls_item-qty DIV ls_item-pack_size.\n  DATA(loose) = ls_item-qty MOD ls_item-pack_size.\n  APPEND VALUE #( sku = ls_item-sku full_boxes = boxes loose_units = loose ) TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_items": [
+            {
+              "sku": "K",
+              "qty": 17,
+              "pack_size": 6
+            },
+            {
+              "sku": "B",
+              "qty": 12,
+              "pack_size": 4
+            },
+            {
+              "sku": "C",
+              "qty": 5,
+              "pack_size": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "K",
+            "full_boxes": 2,
+            "loose_units": 5
+          },
+          {
+            "sku": "B",
+            "full_boxes": 3,
+            "loose_units": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "sku": "P",
+              "qty": 0,
+              "pack_size": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "P",
+            "full_boxes": 0,
+            "loose_units": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "sku": "X",
+              "qty": 2,
+              "pack_size": 8
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "X",
+            "full_boxes": 0,
+            "loose_units": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "sku": "A",
+              "qty": -1,
+              "pack_size": 4
+            },
+            {
+              "sku": "B",
+              "qty": 2,
+              "pack_size": -3
+            },
+            {
+              "sku": "Y",
+              "qty": 0,
+              "pack_size": 0
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "sku": "R",
+              "qty": 8,
+              "pack_size": 3
+            },
+            {
+              "sku": "R",
+              "qty": 9,
+              "pack_size": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "R",
+            "full_boxes": 2,
+            "loose_units": 2
+          },
+          {
+            "sku": "R",
+            "full_boxes": 3,
+            "loose_units": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "sku": "U",
+              "qty": 42,
+              "pack_size": 1
+            }
+          ]
+        },
+        "out": [
+          {
+            "sku": "U",
+            "full_boxes": 42,
+            "loose_units": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-09",
+    "group": "records",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-04",
+      "OO-01",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Reclassify open requests",
+      "task": "Update only NEW and REVIEW rows in a copy of lt_requests. Give blocked requests status HOLD. Otherwise use REVIEW if amount exceeds review_limit and READY in all other cases. Preserve order, duplicates, unknown statuses and other fields. Empty input stays empty.",
+      "hint": "Select the states that can change first. Check the blocking flag before the amount threshold.",
+      "why": "The CASE restricts transitions to two source states. An explicit branch for blocked requests prevents a large blocked request from being routed to ordinary review.",
+      "probe": "Would repeating the same operation on its own output produce any further changes?"
+    },
+    "ru": {
+      "title": "Пересмотр статусов открытых заявок",
+      "task": "В копии lt_requests пересчитайте status только для NEW и REVIEW. При установленном blocked присвойте HOLD. Иначе при amount строго больше review_limit присвойте REVIEW, в остальных случаях READY. Другие статусы, включая неизвестные, и остальные поля не меняйте. Сохраните порядок и повторы. Пустая таблица остаётся пустой.",
+      "hint": "Сначала определите допустимые исходные статусы. Проверяйте блокировку перед сравнением с лимитом.",
+      "why": "CASE ограничивает переходы двумя исходными статусами. Приоритет блокировки не позволит крупной заблокированной заявке попасть на обычное рассмотрение.",
+      "probe": "Если повторно обработать результат с тем же лимитом, изменится ли что-нибудь?"
+    },
+    "types": {
+      "ty_request": {
+        "id": "string",
+        "status": "string",
+        "amount": "i",
+        "blocked": "abap_bool"
+      }
+    },
+    "inputs": {
+      "lt_requests": "ty_request[]",
+      "review_limit": "i"
+    },
+    "output": "ty_request[]",
+    "solution": "CONSTANTS co_new TYPE string VALUE `NEW`.\nCONSTANTS co_review TYPE string VALUE `REVIEW`.\nCONSTANTS co_hold TYPE string VALUE `HOLD`.\nCONSTANTS co_ready TYPE string VALUE `READY`.\n\nresult = lt_requests.\nLOOP AT result ASSIGNING FIELD-SYMBOL(<ls_request>).\n  CASE <ls_request>-status.\n    WHEN co_new OR co_review.\n      IF <ls_request>-blocked = abap_true.\n        <ls_request>-status = co_hold.\n      ELSEIF <ls_request>-amount > review_limit.\n        <ls_request>-status = co_review.\n      ELSE.\n        <ls_request>-status = co_ready.\n      ENDIF.\n  ENDCASE.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "A",
+              "status": "NEW",
+              "amount": 200,
+              "blocked": true
+            },
+            {
+              "id": "B",
+              "status": "NEW",
+              "amount": 101,
+              "blocked": false
+            },
+            {
+              "id": "C",
+              "status": "REVIEW",
+              "amount": 100,
+              "blocked": false
+            }
+          ],
+          "review_limit": 100
+        },
+        "out": [
+          {
+            "id": "A",
+            "status": "HOLD",
+            "amount": 200,
+            "blocked": true
+          },
+          {
+            "id": "B",
+            "status": "REVIEW",
+            "amount": 101,
+            "blocked": false
+          },
+          {
+            "id": "C",
+            "status": "READY",
+            "amount": 100,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requests": [],
+          "review_limit": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "A",
+              "status": "REVIEW",
+              "amount": 2,
+              "blocked": true
+            }
+          ],
+          "review_limit": 5
+        },
+        "out": [
+          {
+            "id": "A",
+            "status": "HOLD",
+            "amount": 2,
+            "blocked": true
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "A",
+              "status": "DONE",
+              "amount": 9,
+              "blocked": true
+            },
+            {
+              "id": "B",
+              "status": "OTHER",
+              "amount": 2,
+              "blocked": false
+            }
+          ],
+          "review_limit": 3
+        },
+        "out": [
+          {
+            "id": "A",
+            "status": "DONE",
+            "amount": 9,
+            "blocked": true
+          },
+          {
+            "id": "B",
+            "status": "OTHER",
+            "amount": 2,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "A",
+              "status": "NEW",
+              "amount": 0,
+              "blocked": false
+            }
+          ],
+          "review_limit": 0
+        },
+        "out": [
+          {
+            "id": "A",
+            "status": "READY",
+            "amount": 0,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "B",
+              "status": "REVIEW",
+              "amount": 300,
+              "blocked": false
+            }
+          ],
+          "review_limit": 10
+        },
+        "out": [
+          {
+            "id": "B",
+            "status": "REVIEW",
+            "amount": 300,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "X",
+              "status": "NEW",
+              "amount": 1,
+              "blocked": true
+            },
+            {
+              "id": "X",
+              "status": "NEW",
+              "amount": 1,
+              "blocked": false
+            }
+          ],
+          "review_limit": 5
+        },
+        "out": [
+          {
+            "id": "X",
+            "status": "HOLD",
+            "amount": 1,
+            "blocked": true
+          },
+          {
+            "id": "X",
+            "status": "READY",
+            "amount": 1,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_requests": [
+            {
+              "id": "L",
+              "status": "HOLD",
+              "amount": 12,
+              "blocked": false
+            },
+            {
+              "id": "R",
+              "status": "READY",
+              "amount": 30,
+              "blocked": true
+            }
+          ],
+          "review_limit": 20
+        },
+        "out": [
+          {
+            "id": "L",
+            "status": "HOLD",
+            "amount": 12,
+            "blocked": false
+          },
+          {
+            "id": "R",
+            "status": "READY",
+            "amount": 30,
+            "blocked": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-10",
+    "group": "records",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "BASE-05",
+      "TEST-07",
+      "ABAP-04"
+    ],
+    "en": {
+      "title": "Release only the expected version",
+      "task": "Check only the first row of lt_docs with id equal to wanted_id. If its status is DRAFT and version equals expected_version, change status to RELEASED and increment version by one. Keep all other rows and order. For a failed check or missing ID, return lt_docs unchanged.",
+      "hint": "First locate the ID alone, then check its state and version. Do not put those checks into the lookup key.",
+      "why": "A lookup with all three conditions could skip a stale first row and update a later duplicate. A targeted MODIFY writes the changed copy back at its original index.",
+      "probe": "What additional concurrency control would be needed if two sessions could update the same persisted document?"
+    },
+    "ru": {
+      "title": "Выпуск только ожидаемой версии",
+      "task": "В lt_docs найдите первую строку с id = wanted_id. Если status = DRAFT и version = expected_version, смените статус на RELEASED и увеличьте версию на 1. Остальные строки, дубли и порядок сохраните. При отказе или отсутствии строки верните исходную таблицу.",
+      "hint": "Найдите строку только по ID. Проверяйте версию и статус уже после поиска.",
+      "why": "Поиск сразу по трём условиям мог бы пропустить устаревшую первую версию и изменить более поздний дубль. MODIFY записывает изменённую копию по исходному индексу.",
+      "probe": "Какая защита от параллельных изменений нужна, если документ в базе могут обновить две сессии?"
+    },
+    "types": {
+      "ty_doc": {
+        "id": "string",
+        "status": "string",
+        "version": "i"
+      }
+    },
+    "inputs": {
+      "lt_docs": "ty_doc[]",
+      "wanted_id": "string",
+      "expected_version": "i"
+    },
+    "output": "ty_doc[]",
+    "solution": "CONSTANTS co_draft TYPE string VALUE `DRAFT`.\nCONSTANTS co_released TYPE string VALUE `RELEASED`.\n\nresult = lt_docs.\nREAD TABLE lt_docs INTO DATA(ls_doc) WITH KEY id = wanted_id.\nIF sy-subrc <> 0.\n  RETURN.\nENDIF.\nDATA(row_index) = sy-tabix.\nIF ls_doc-status = co_draft AND ls_doc-version = expected_version.\n  ls_doc-status = co_released.\n  ls_doc-version += 1.\n  MODIFY result FROM ls_doc INDEX row_index.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_docs": [
+            {
+              "id": "A",
+              "status": "DRAFT",
+              "version": 2
+            },
+            {
+              "id": "B",
+              "status": "DRAFT",
+              "version": 4
+            }
+          ],
+          "wanted_id": "B",
+          "expected_version": 4
+        },
+        "out": [
+          {
+            "id": "A",
+            "status": "DRAFT",
+            "version": 2
+          },
+          {
+            "id": "B",
+            "status": "RELEASED",
+            "version": 5
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_docs": [],
+          "wanted_id": "A",
+          "expected_version": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_docs": [
+            {
+              "id": "S",
+              "status": "DRAFT",
+              "version": 2
+            }
+          ],
+          "wanted_id": "S",
+          "expected_version": 1
+        },
+        "out": [
+          {
+            "id": "S",
+            "status": "DRAFT",
+            "version": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_docs": [
+            {
+              "id": "P",
+              "status": "RELEASED",
+              "version": 1
+            }
+          ],
+          "wanted_id": "P",
+          "expected_version": 1
+        },
+        "out": [
+          {
+            "id": "P",
+            "status": "RELEASED",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_docs": [
+            {
+              "id": "P",
+              "status": "DRAFT",
+              "version": 1
+            }
+          ],
+          "wanted_id": "X",
+          "expected_version": 1
+        },
+        "out": [
+          {
+            "id": "P",
+            "status": "DRAFT",
+            "version": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_docs": [
+            {
+              "id": "D",
+              "status": "DRAFT",
+              "version": 2
+            },
+            {
+              "id": "D",
+              "status": "DRAFT",
+              "version": 3
+            }
+          ],
+          "wanted_id": "D",
+          "expected_version": 3
+        },
+        "out": [
+          {
+            "id": "D",
+            "status": "DRAFT",
+            "version": 2
+          },
+          {
+            "id": "D",
+            "status": "DRAFT",
+            "version": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_docs": [
+            {
+              "id": "A",
+              "status": "DRAFT",
+              "version": 0
+            },
+            {
+              "id": "A",
+              "status": "DRAFT",
+              "version": 0
+            }
+          ],
+          "wanted_id": "A",
+          "expected_version": 0
+        },
+        "out": [
+          {
+            "id": "A",
+            "status": "RELEASED",
+            "version": 1
+          },
+          {
+            "id": "A",
+            "status": "DRAFT",
+            "version": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-11",
+    "group": "records",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "ABAP-02",
+      "BASE-15",
+      "RICEFW-05"
+    ],
+    "en": {
+      "title": "Apply a newer quote or append one",
+      "task": "Rows in lt_quotes have unique pairs of sku and currency. Match ls_new by that pair. Replace a match in place only for a higher revision. Ignore equal or older revisions, even if the price differs. Append missing pairs, including to an empty table. Preserve all other rows.",
+      "hint": "Use one lookup for both key fields and keep the found index for the replacement path.",
+      "why": "The branch on revision makes a replay harmless. An ordinary INSERT on a standard table with an empty key would allow another row for the same business key.",
+      "probe": "If equal revisions carried different prices, when would you flag a conflict instead of ignoring it?"
+    },
+    "ru": {
+      "title": "Обновление цены по версии",
+      "task": "В lt_quotes каждая пара sku и currency уникальна. Найдите пару из ls_new. Если новая версия revision выше, замените строку на месте. Равную или старую версию игнорируйте даже при другой цене. Если пары нет, добавьте ls_new в конец. Сохраните порядок остальных строк.",
+      "hint": "Ищите по двум полям сразу. Для замены используйте индекс найденной строки.",
+      "why": "Проверка версии делает повтор той же операции безопасным. Простой INSERT в стандартную таблицу с пустым ключом допустил бы вторую цену для той же пары.",
+      "probe": "В каком случае при разных ценах одной версии стоит сообщить о конфликте?"
+    },
+    "types": {
+      "ty_quote": {
+        "sku": "string",
+        "currency": "string",
+        "revision": "i",
+        "price": "i"
+      }
+    },
+    "inputs": {
+      "lt_quotes": "ty_quote[]",
+      "ls_new": "ty_quote"
+    },
+    "output": "ty_quote[]",
+    "solution": "result = lt_quotes.\nREAD TABLE lt_quotes INTO DATA(ls_current)\n  WITH KEY sku = ls_new-sku currency = ls_new-currency.\nIF sy-subrc <> 0.\n  APPEND ls_new TO result.\nELSEIF ls_new-revision > ls_current-revision.\n  MODIFY result FROM ls_new INDEX sy-tabix.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_quotes": [
+            {
+              "sku": "A",
+              "currency": "EUR",
+              "revision": 1,
+              "price": 80
+            },
+            {
+              "sku": "A",
+              "currency": "USD",
+              "revision": 3,
+              "price": 85
+            }
+          ],
+          "ls_new": {
+            "sku": "A",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 75
+          }
+        },
+        "out": [
+          {
+            "sku": "A",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 75
+          },
+          {
+            "sku": "A",
+            "currency": "USD",
+            "revision": 3,
+            "price": 85
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_quotes": [],
+          "ls_new": {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 6
+          }
+        },
+        "out": [
+          {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 6
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_quotes": [
+            {
+              "sku": "P",
+              "currency": "EUR",
+              "revision": 2,
+              "price": 6
+            }
+          ],
+          "ls_new": {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 7
+          }
+        },
+        "out": [
+          {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 6
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_quotes": [
+            {
+              "sku": "P",
+              "currency": "EUR",
+              "revision": 2,
+              "price": 6
+            }
+          ],
+          "ls_new": {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 1,
+            "price": 1
+          }
+        },
+        "out": [
+          {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 6
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_quotes": [
+            {
+              "sku": "P",
+              "currency": "EUR",
+              "revision": 2,
+              "price": 6
+            }
+          ],
+          "ls_new": {
+            "sku": "P",
+            "currency": "GBP",
+            "revision": 1,
+            "price": 1
+          }
+        },
+        "out": [
+          {
+            "sku": "P",
+            "currency": "EUR",
+            "revision": 2,
+            "price": 6
+          },
+          {
+            "sku": "P",
+            "currency": "GBP",
+            "revision": 1,
+            "price": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_quotes": [
+            {
+              "sku": "A",
+              "currency": "USD",
+              "revision": 2,
+              "price": 20
+            },
+            {
+              "sku": "B",
+              "currency": "USD",
+              "revision": 4,
+              "price": 99
+            }
+          ],
+          "ls_new": {
+            "sku": "B",
+            "currency": "USD",
+            "revision": 8,
+            "price": 0
+          }
+        },
+        "out": [
+          {
+            "sku": "A",
+            "currency": "USD",
+            "revision": 2,
+            "price": 20
+          },
+          {
+            "sku": "B",
+            "currency": "USD",
+            "revision": 8,
+            "price": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_quotes": [
+            {
+              "sku": "B",
+              "currency": "EUR",
+              "revision": 3,
+              "price": 2
+            }
+          ],
+          "ls_new": {
+            "sku": "A",
+            "currency": "EUR",
+            "revision": 7,
+            "price": 1
+          }
+        },
+        "out": [
+          {
+            "sku": "B",
+            "currency": "EUR",
+            "revision": 3,
+            "price": 2
+          },
+          {
+            "sku": "A",
+            "currency": "EUR",
+            "revision": 7,
+            "price": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-12",
+    "group": "records",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "BASE-08",
+      "BASE-14",
+      "ABAP-04"
+    ],
+    "en": {
+      "title": "Apply a partial edit with explicit field flags",
+      "task": "Edit only the first row in lt_lines with id equal to ls_patch-id. Copy qty when set_qty is true and note when set_note is true, including explicit zero or empty text. Preserve unflagged fields, order and later duplicates. Return the original table if the ID is missing.",
+      "hint": "Treat each presence flag separately. Exit after the first matching ID.",
+      "why": "Explicit flags distinguish a field the caller omitted from one the caller wants to clear. The matching line is changed directly without rebuilding it.",
+      "probe": "What could go wrong if you tested the new field values with IS NOT INITIAL instead?"
+    },
+    "ru": {
+      "title": "Частичное изменение позиции",
+      "task": "В копии lt_lines измените первую строку, у которой id равен ls_patch-id. Копируйте qty только при установленном set_qty, а note только при установленном set_note. При установленном признаке ноль или пустая строка очищает старое значение. Остальные поля, порядок и последующие дубли сохраните. Если ID не найден, ничего не меняйте.",
+      "hint": "Проверьте каждый признак отдельно. После первого совпадения ID завершите поиск.",
+      "why": "Явные признаки отличают пропущенное поле от поля, которое пользователь хочет очистить. Нужная строка меняется напрямую без пересоздания.",
+      "probe": "К какой ошибке привела бы проверка новых значений через IS NOT INITIAL?"
+    },
+    "types": {
+      "ty_line": {
+        "id": "string",
+        "qty": "i",
+        "note": "string"
+      },
+      "ty_patch": {
+        "id": "string",
+        "set_qty": "abap_bool",
+        "qty": "i",
+        "set_note": "abap_bool",
+        "note": "string"
+      }
+    },
+    "inputs": {
+      "lt_lines": "ty_line[]",
+      "ls_patch": "ty_patch"
+    },
+    "output": "ty_line[]",
+    "solution": "result = lt_lines.\nLOOP AT result ASSIGNING FIELD-SYMBOL(<ls_line>) WHERE id = ls_patch-id.\n  IF ls_patch-set_qty = abap_true.\n    <ls_line>-qty = ls_patch-qty.\n  ENDIF.\n  IF ls_patch-set_note = abap_true.\n    <ls_line>-note = ls_patch-note.\n  ENDIF.\n  EXIT.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "B",
+              "qty": 2,
+              "note": "Keep"
+            },
+            {
+              "id": "A",
+              "qty": 8,
+              "note": "Old"
+            }
+          ],
+          "ls_patch": {
+            "id": "A",
+            "set_qty": true,
+            "qty": 0,
+            "set_note": false,
+            "note": "Ignored"
+          }
+        },
+        "out": [
+          {
+            "id": "B",
+            "qty": 2,
+            "note": "Keep"
+          },
+          {
+            "id": "A",
+            "qty": 0,
+            "note": "Old"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lines": [],
+          "ls_patch": {
+            "id": "Z",
+            "set_qty": true,
+            "qty": 4,
+            "set_note": true,
+            "note": "New"
+          }
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "P",
+              "qty": 7,
+              "note": "Old"
+            }
+          ],
+          "ls_patch": {
+            "id": "P",
+            "set_qty": false,
+            "qty": 12,
+            "set_note": true,
+            "note": ""
+          }
+        },
+        "out": [
+          {
+            "id": "P",
+            "qty": 7,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "P",
+              "qty": 7,
+              "note": "Old"
+            }
+          ],
+          "ls_patch": {
+            "id": "P",
+            "set_qty": false,
+            "qty": 9,
+            "set_note": false,
+            "note": "Ignored"
+          }
+        },
+        "out": [
+          {
+            "id": "P",
+            "qty": 7,
+            "note": "Old"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "R",
+              "qty": 1,
+              "note": "A"
+            },
+            {
+              "id": "R",
+              "qty": 2,
+              "note": "B"
+            }
+          ],
+          "ls_patch": {
+            "id": "R",
+            "set_qty": true,
+            "qty": 3,
+            "set_note": true,
+            "note": "C"
+          }
+        },
+        "out": [
+          {
+            "id": "R",
+            "qty": 3,
+            "note": "C"
+          },
+          {
+            "id": "R",
+            "qty": 2,
+            "note": "B"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "P",
+              "qty": 8,
+              "note": "Old"
+            }
+          ],
+          "ls_patch": {
+            "id": "X",
+            "set_qty": true,
+            "qty": 3,
+            "set_note": true,
+            "note": "New"
+          }
+        },
+        "out": [
+          {
+            "id": "P",
+            "qty": 8,
+            "note": "Old"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lines": [
+            {
+              "id": "P",
+              "qty": 8,
+              "note": "Old"
+            }
+          ],
+          "ls_patch": {
+            "id": "P",
+            "set_qty": true,
+            "qty": 0,
+            "set_note": true,
+            "note": ""
+          }
+        },
+        "out": [
+          {
+            "id": "P",
+            "qty": 0,
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-13",
+    "group": "records",
+    "level": "advanced",
+    "minutes": 11,
+    "related": [
+      "ABAP-02",
+      "BASE-15",
+      "DEVCORE-03"
+    ],
+    "en": {
+      "title": "Build the current catalog from revisions",
+      "task": "For each numeric id in lt_changes keep the highest revision. On a tie keep the earliest input row. If the chosen row is marked removed, drop the ID entirely. Return surviving rows by ascending id. Empty input gives an empty catalog.",
+      "hint": "Decide which revision wins before considering the removal flag.",
+      "why": "A stable sort by ID and descending revision puts the winner first. Deleting removed rows before resolving duplicates would restore an obsolete revision.",
+      "probe": "What additional key could replace arrival order if the source cannot guarantee a stable order?"
+    },
+    "ru": {
+      "title": "Актуальный каталог по истории версий",
+      "task": "Для каждого числового id в lt_changes выберите строку с наибольшей revision. При равенстве оставьте первую по порядку ввода. Если у выбранной строки установлен removed, исключите этот ID целиком. Верните оставшиеся строки по возрастанию id. Пустой ввод даёт пустой каталог.",
+      "hint": "Сначала выберите нужную версию, затем учитывайте признак удаления.",
+      "why": "Устойчивая сортировка по ID и убыванию версии ставит нужную строку первой. Если удалить помеченные строки до разбора дублей, можно восстановить устаревшую версию.",
+      "probe": "Какое дополнительное поле использовать при равенстве версий, если источник не гарантирует порядок строк?"
+    },
+    "types": {
+      "ty_change": {
+        "id": "i",
+        "revision": "i",
+        "name": "string",
+        "removed": "abap_bool"
+      }
+    },
+    "inputs": {
+      "lt_changes": "ty_change[]"
+    },
+    "output": "ty_change[]",
+    "solution": "result = lt_changes.\nSORT result STABLE BY id revision DESCENDING.\nDELETE ADJACENT DUPLICATES FROM result COMPARING id.\nDELETE result WHERE removed = abap_true.",
+    "cases": [
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 7,
+              "revision": 1,
+              "name": "Old",
+              "removed": false
+            },
+            {
+              "id": 2,
+              "revision": 3,
+              "name": "Two",
+              "removed": false
+            },
+            {
+              "id": 7,
+              "revision": 2,
+              "name": "Gone",
+              "removed": true
+            },
+            {
+              "id": 1,
+              "revision": 4,
+              "name": "One",
+              "removed": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": 1,
+            "revision": 4,
+            "name": "One",
+            "removed": false
+          },
+          {
+            "id": 2,
+            "revision": 3,
+            "name": "Two",
+            "removed": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_changes": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 3,
+              "revision": 9,
+              "name": "X",
+              "removed": true
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 8,
+              "revision": 2,
+              "name": "First",
+              "removed": false
+            },
+            {
+              "id": 8,
+              "revision": 2,
+              "name": "Later",
+              "removed": true
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": 8,
+            "revision": 2,
+            "name": "First",
+            "removed": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 8,
+              "revision": 2,
+              "name": "Gone",
+              "removed": true
+            },
+            {
+              "id": 8,
+              "revision": 2,
+              "name": "Retry",
+              "removed": false
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 4,
+              "revision": 2,
+              "name": "Live",
+              "removed": false
+            },
+            {
+              "id": 4,
+              "revision": 1,
+              "name": "Old",
+              "removed": true
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": 4,
+            "revision": 2,
+            "name": "Live",
+            "removed": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 9,
+              "revision": 3,
+              "name": "B",
+              "removed": false
+            },
+            {
+              "id": 2,
+              "revision": 2,
+              "name": "C",
+              "removed": false
+            },
+            {
+              "id": 9,
+              "revision": 5,
+              "name": "A",
+              "removed": false
+            },
+            {
+              "id": 2,
+              "revision": 1,
+              "name": "D",
+              "removed": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": 2,
+            "revision": 2,
+            "name": "C",
+            "removed": false
+          },
+          {
+            "id": 9,
+            "revision": 5,
+            "name": "A",
+            "removed": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_changes": [
+            {
+              "id": 1,
+              "revision": 0,
+              "name": "A",
+              "removed": false
+            },
+            {
+              "id": 4,
+              "revision": 0,
+              "name": "D",
+              "removed": false
+            }
+          ]
+        },
+        "out": [
+          {
+            "id": 1,
+            "revision": 0,
+            "name": "A",
+            "removed": false
+          },
+          {
+            "id": 4,
+            "revision": 0,
+            "name": "D",
+            "removed": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-14",
+    "group": "records",
+    "level": "advanced",
+    "minutes": 13,
+    "related": [
+      "DEVCORE-03",
+      "SQL-08",
+      "ABAP-03"
+    ],
+    "en": {
+      "title": "Resume a change feed without skipping ties",
+      "task": "From unsorted lt_events, return at most page_size rows in ascending order of changed_at, then id. Each pair is unique. Start strictly after the pair (after_time, after_id). Include rows through upper_time, inclusive. For nonpositive page_size, empty input or no match, return no rows.",
+      "hint": "Treat time and ID as one ordered pair. An equal time is still eligible when the ID is larger.",
+      "why": "Sorting and filtering use the same pair. A time-only cursor could skip the rest of a page boundary. An inclusive upper bound limits this run.",
+      "probe": "How would you handle a late commit whose timestamp is already behind the saved cursor?"
+    },
+    "ru": {
+      "title": "Продолжение выгрузки при совпадении времени",
+      "task": "Из неотсортированной lt_events верните не более page_size строк по возрастанию changed_at, затем id. Каждая пара уникальна. Начните строго после пары (after_time, after_id). Включите записи до upper_time включительно. При неположительном page_size, пустом вводе или отсутствии совпадений верните пустую таблицу.",
+      "hint": "Сравнивайте время и ID как одну упорядоченную пару. При одинаковом времени подходят строки с большим ID.",
+      "why": "Сортировка и отбор используют одну пару полей. Продолжение только по времени пропустило бы часть записей на границе страницы. Верхняя граница ограничивает текущую выгрузку.",
+      "probe": "Как обработать позднюю фиксацию записи, время которой уже осталось позади сохранённой позиции?"
+    },
+    "types": {
+      "ty_event": {
+        "changed_at": "i",
+        "id": "i"
+      }
+    },
+    "inputs": {
+      "lt_events": "ty_event[]",
+      "after_time": "i",
+      "after_id": "i",
+      "upper_time": "i",
+      "page_size": "i"
+    },
+    "output": "ty_event[]",
+    "solution": "IF page_size <= 0.\n  RETURN.\nENDIF.\nDATA(lt_ordered) = lt_events.\nSORT lt_ordered BY changed_at id.\nLOOP AT lt_ordered INTO DATA(ls_event).\n  IF ls_event-changed_at > upper_time.\n    EXIT.\n  ENDIF.\n  IF ls_event-changed_at < after_time.\n    CONTINUE.\n  ENDIF.\n  IF ls_event-changed_at = after_time AND ls_event-id <= after_id.\n    CONTINUE.\n  ENDIF.\n  APPEND ls_event TO result.\n  IF lines( result ) = page_size.\n    EXIT.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 11,
+              "id": 3
+            },
+            {
+              "changed_at": 10,
+              "id": 9
+            },
+            {
+              "changed_at": 10,
+              "id": 7
+            },
+            {
+              "changed_at": 11,
+              "id": 1
+            },
+            {
+              "changed_at": 12,
+              "id": 4
+            }
+          ],
+          "after_time": 10,
+          "after_id": 7,
+          "upper_time": 11,
+          "page_size": 2
+        },
+        "out": [
+          {
+            "changed_at": 10,
+            "id": 9
+          },
+          {
+            "changed_at": 11,
+            "id": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_events": [],
+          "after_time": 2,
+          "after_id": 1,
+          "upper_time": 9,
+          "page_size": 5
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 5,
+              "id": 1
+            }
+          ],
+          "after_time": 5,
+          "after_id": 1,
+          "upper_time": 5,
+          "page_size": 3
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 8,
+              "id": 2
+            },
+            {
+              "changed_at": 8,
+              "id": 1
+            },
+            {
+              "changed_at": 8,
+              "id": 5
+            }
+          ],
+          "after_time": 8,
+          "after_id": 1,
+          "upper_time": 8,
+          "page_size": 7
+        },
+        "out": [
+          {
+            "changed_at": 8,
+            "id": 2
+          },
+          {
+            "changed_at": 8,
+            "id": 5
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 2,
+              "id": 1
+            },
+            {
+              "changed_at": 3,
+              "id": 2
+            }
+          ],
+          "after_time": 1,
+          "after_id": 99,
+          "upper_time": 3,
+          "page_size": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 3,
+              "id": 3
+            },
+            {
+              "changed_at": 2,
+              "id": 4
+            }
+          ],
+          "after_time": 2,
+          "after_id": 7,
+          "upper_time": 9,
+          "page_size": 1
+        },
+        "out": [
+          {
+            "changed_at": 3,
+            "id": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 7,
+              "id": 1
+            },
+            {
+              "changed_at": 8,
+              "id": 2
+            }
+          ],
+          "after_time": 8,
+          "after_id": 0,
+          "upper_time": 7,
+          "page_size": 3
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 5,
+              "id": 1
+            },
+            {
+              "changed_at": 2,
+              "id": 3
+            },
+            {
+              "changed_at": 2,
+              "id": 2
+            }
+          ],
+          "after_time": 1,
+          "after_id": 9,
+          "upper_time": 5,
+          "page_size": 6
+        },
+        "out": [
+          {
+            "changed_at": 2,
+            "id": 2
+          },
+          {
+            "changed_at": 2,
+            "id": 3
+          },
+          {
+            "changed_at": 5,
+            "id": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "changed_at": 1,
+              "id": 2
+            }
+          ],
+          "after_time": 0,
+          "after_id": 0,
+          "upper_time": 5,
+          "page_size": -2
+        },
+        "out": []
+      }
+    ]
+  },
+  {
+    "id": "ROW-15",
+    "group": "records",
+    "level": "advanced",
+    "minutes": 11,
+    "related": [
+      "ABAP-04",
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Reserve stock from eligible lots in order",
+      "task": "Reserve up to demand units by reducing qty in a copy of lt_lots. Use unblocked rows in order, exhausting each before continuing. Never take more than available. Quantities are nonnegative. Keep all rows, IDs, repeats and order. Nonpositive demand or empty input changes nothing.",
+      "hint": "Track remaining demand. Take the smaller of the remaining demand and the current lot quantity.",
+      "why": "A single forward pass avoids double counting and stops when demand is met. Updating the current row directly keeps unrelated lots intact.",
+      "probe": "How would you guarantee all-or-nothing reservation when eligible stock is insufficient?"
+    },
+    "ru": {
+      "title": "Резервирование запасов по партиям",
+      "task": "В копии lt_lots уменьшите qty суммарно не более чем на demand единиц. Берите незаблокированные партии по порядку, исчерпывая каждую до перехода к следующей. Количества неотрицательны. Сохраните все строки и ID, включая повторы и пустые партии. При нехватке возьмите только доступное. При неположительном спросе или пустом вводе ничего не меняйте.",
+      "hint": "Следите за оставшейся потребностью. Из партии можно взять меньшее из остатка потребности и количества в партии.",
+      "why": "Один проход не позволяет дважды учесть одну партию и заканчивается, когда потребность покрыта. Изменение текущей строки сохраняет остальные партии.",
+      "probe": "Как обеспечить резервирование по принципу «всё или ничего», если доступного запаса недостаточно?"
+    },
+    "types": {
+      "ty_lot": {
+        "id": "string",
+        "qty": "i",
+        "blocked": "abap_bool"
+      }
+    },
+    "inputs": {
+      "lt_lots": "ty_lot[]",
+      "demand": "i"
+    },
+    "output": "ty_lot[]",
+    "solution": "result = lt_lots.\nDATA(remaining) = demand.\nLOOP AT result ASSIGNING FIELD-SYMBOL(<ls_lot>) WHERE blocked = abap_false.\n  IF remaining <= 0.\n    EXIT.\n  ENDIF.\n  DATA(taken) = nmin( val1 = remaining val2 = <ls_lot>-qty ).\n  <ls_lot>-qty -= taken.\n  remaining -= taken.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "A",
+              "qty": 4,
+              "blocked": false
+            },
+            {
+              "id": "B",
+              "qty": 8,
+              "blocked": true
+            },
+            {
+              "id": "C",
+              "qty": 6,
+              "blocked": false
+            },
+            {
+              "id": "D",
+              "qty": 5,
+              "blocked": false
+            }
+          ],
+          "demand": 7
+        },
+        "out": [
+          {
+            "id": "A",
+            "qty": 0,
+            "blocked": false
+          },
+          {
+            "id": "B",
+            "qty": 8,
+            "blocked": true
+          },
+          {
+            "id": "C",
+            "qty": 3,
+            "blocked": false
+          },
+          {
+            "id": "D",
+            "qty": 5,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lots": [],
+          "demand": 9
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "P",
+              "qty": 8,
+              "blocked": false
+            }
+          ],
+          "demand": 3
+        },
+        "out": [
+          {
+            "id": "P",
+            "qty": 5,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "M",
+              "qty": 1,
+              "blocked": false
+            },
+            {
+              "id": "N",
+              "qty": 2,
+              "blocked": false
+            }
+          ],
+          "demand": 7
+        },
+        "out": [
+          {
+            "id": "M",
+            "qty": 0,
+            "blocked": false
+          },
+          {
+            "id": "N",
+            "qty": 0,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "R",
+              "qty": 8,
+              "blocked": true
+            }
+          ],
+          "demand": 20
+        },
+        "out": [
+          {
+            "id": "R",
+            "qty": 8,
+            "blocked": true
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "Z",
+              "qty": 2,
+              "blocked": false
+            }
+          ],
+          "demand": 0
+        },
+        "out": [
+          {
+            "id": "Z",
+            "qty": 2,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "X",
+              "qty": 2,
+              "blocked": false
+            }
+          ],
+          "demand": -1
+        },
+        "out": [
+          {
+            "id": "X",
+            "qty": 2,
+            "blocked": false
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_lots": [
+            {
+              "id": "A",
+              "qty": 0,
+              "blocked": false
+            },
+            {
+              "id": "P",
+              "qty": 5,
+              "blocked": false
+            },
+            {
+              "id": "P",
+              "qty": 6,
+              "blocked": false
+            }
+          ],
+          "demand": 5
+        },
+        "out": [
+          {
+            "id": "A",
+            "qty": 0,
+            "blocked": false
+          },
+          {
+            "id": "P",
+            "qty": 0,
+            "blocked": false
+          },
+          {
+            "id": "P",
+            "qty": 6,
+            "blocked": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-16",
+    "group": "records",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "ABAP-12",
+      "SQL-08",
+      "BASE-11"
+    ],
+    "en": {
+      "title": "Select a rate from overlapping validity periods",
+      "task": "Select the rate for product on on_day from lt_rates. Match product exactly and ignore rows with an empty code. Days are nonnegative. Include both start_day and end_day. Zero end_day means no expiry. Return the code with the latest valid start_day, the first on ties, or an empty string if none.",
+      "hint": "First reject ineligible rates. A later valid start replaces the current choice, but an equal start does not.",
+      "why": "A one-pass selection needs no sorting. The initially empty result distinguishes no match from a valid rate whose start day is zero.",
+      "probe": "What new rule would you need if two rates starting on the same day had different priorities?"
+    },
+    "ru": {
+      "title": "Выбор тарифа при пересечении сроков",
+      "task": "Найдите в lt_rates тариф для product на день on_day. Сравнивайте product точно, пропустите строки с пустым code. Дни неотрицательны. Границы start_day и end_day включаются. Ноль в end_day означает бессрочный тариф. Верните code с самым поздним действующим start_day, при равенстве — первый. Нет совпадений — верните пустую строку.",
+      "hint": "Сначала отберите действующие тарифы. Заменяйте текущий выбор только при более поздней дате начала.",
+      "why": "Достаточно одного прохода без сортировки. Пустой результат до первого совпадения позволяет выбрать и тариф, действующий с нулевого дня.",
+      "probe": "Какое правило добавить, если у тарифов с одинаковой датой начала могут быть разные приоритеты?"
+    },
+    "types": {
+      "ty_rate": {
+        "product": "string",
+        "start_day": "i",
+        "end_day": "i",
+        "code": "string"
+      }
+    },
+    "inputs": {
+      "lt_rates": "ty_rate[]",
+      "product": "string",
+      "on_day": "i"
+    },
+    "output": "string",
+    "solution": "DATA best_start TYPE i.\n\nLOOP AT lt_rates INTO DATA(ls_rate).\n  IF ls_rate-code IS INITIAL OR ls_rate-product <> product OR ls_rate-start_day > on_day.\n    CONTINUE.\n  ENDIF.\n  IF ls_rate-end_day <> 0 AND ls_rate-end_day < on_day.\n    CONTINUE.\n  ENDIF.\n  IF result IS INITIAL OR ls_rate-start_day > best_start.\n    best_start = ls_rate-start_day.\n    result = ls_rate-code.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "A",
+              "start_day": 1,
+              "end_day": 0,
+              "code": "BASE"
+            },
+            {
+              "product": "A",
+              "start_day": 3,
+              "end_day": 7,
+              "code": "PROMO"
+            },
+            {
+              "product": "A",
+              "start_day": 5,
+              "end_day": 6,
+              "code": "OLD"
+            },
+            {
+              "product": "B",
+              "start_day": 7,
+              "end_day": 0,
+              "code": "OTHER"
+            }
+          ],
+          "product": "A",
+          "on_day": 7
+        },
+        "out": "PROMO"
+      },
+      {
+        "in": {
+          "lt_rates": [],
+          "product": "P",
+          "on_day": 4
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "P",
+              "start_day": 0,
+              "end_day": 0,
+              "code": "ZERO"
+            }
+          ],
+          "product": "P",
+          "on_day": 0
+        },
+        "out": "ZERO"
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "P",
+              "start_day": 5,
+              "end_day": 10,
+              "code": "START"
+            }
+          ],
+          "product": "P",
+          "on_day": 5
+        },
+        "out": "START"
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "A",
+              "start_day": 3,
+              "end_day": 8,
+              "code": "FIRST"
+            },
+            {
+              "product": "A",
+              "start_day": 3,
+              "end_day": 0,
+              "code": "SECOND"
+            }
+          ],
+          "product": "A",
+          "on_day": 6
+        },
+        "out": "FIRST"
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "K",
+              "start_day": 4,
+              "end_day": 6,
+              "code": "END"
+            },
+            {
+              "product": "K",
+              "start_day": 9,
+              "end_day": 0,
+              "code": "FUTURE"
+            }
+          ],
+          "product": "K",
+          "on_day": 7
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "X",
+              "start_day": 1,
+              "end_day": 0,
+              "code": "OPEN"
+            },
+            {
+              "product": "X",
+              "start_day": 3,
+              "end_day": 4,
+              "code": "SHORT"
+            }
+          ],
+          "product": "X",
+          "on_day": 5
+        },
+        "out": "OPEN"
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "A",
+              "start_day": 6,
+              "end_day": 6,
+              "code": "DAY"
+            },
+            {
+              "product": "A",
+              "start_day": 2,
+              "end_day": 9,
+              "code": "LONG"
+            }
+          ],
+          "product": "A",
+          "on_day": 6
+        },
+        "out": "DAY"
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "P",
+              "start_day": 1,
+              "end_day": 0,
+              "code": "X"
+            }
+          ],
+          "product": "p",
+          "on_day": 1
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_rates": [
+            {
+              "product": "A",
+              "start_day": 1,
+              "end_day": 0,
+              "code": "BASE"
+            },
+            {
+              "product": "A",
+              "start_day": 2,
+              "end_day": 0,
+              "code": ""
+            }
+          ],
+          "product": "A",
+          "on_day": 3
+        },
+        "out": "BASE"
+      }
+    ]
+  },
+  {
+    "id": "ROW-17",
+    "group": "records",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "ABAP-04",
+      "BASE-15",
+      "ABAP-03"
+    ],
+    "en": {
+      "title": "Split an order line without changing the total",
+      "task": "IDs in lt_items are unique and nonempty. Take split_qty units from source_id. Reduce its qty and insert a copy immediately after it with new_id and split_qty, preserving SKU and order. Return the original table if the source is missing, new_id is empty or taken, or split_qty is nonpositive or at least the source qty.",
+      "hint": "Check all preconditions before writing. Copy the original row before changing its ID or quantity.",
+      "why": "A free-key read identifies the source index and a separate lookup prevents a conflicting new ID. Updating the original then inserting its copy preserves the total quantity.",
+      "probe": "How would a sorted primary key on id change the requirement to insert directly after the source?"
+    },
+    "ru": {
+      "title": "Разделение позиции без изменения общего количества",
+      "task": "В lt_items все id уникальны и непусты. Уменьшите qty строки source_id на split_qty и сразу за ней вставьте копию с new_id и количеством split_qty. Сохраните SKU и порядок. Исходная строка должна существовать, new_id должен быть непустым и свободным, а split_qty — больше нуля и меньше исходного qty. Иначе верните исходную таблицу.",
+      "hint": "Проверьте все условия до записи. Скопируйте исходную строку до изменения её ID и количества.",
+      "why": "Поиск находит индекс исходной позиции. Отдельная проверка не допускает конфликта нового ID. Изменение исходной строки и вставка копии сохраняют общее количество.",
+      "probe": "Что изменится в требовании вставить копию сразу за исходной позицией, если первичный ключ по id сортированный?"
+    },
+    "types": {
+      "ty_item": {
+        "id": "string",
+        "sku": "string",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_items": "ty_item[]",
+      "source_id": "string",
+      "new_id": "string",
+      "split_qty": "i"
+    },
+    "output": "ty_item[]",
+    "solution": "result = lt_items.\nIF new_id IS INITIAL OR split_qty <= 0.\n  RETURN.\nENDIF.\nIF line_exists( lt_items[ id = new_id ] ).\n  RETURN.\nENDIF.\nREAD TABLE lt_items INTO DATA(ls_item) WITH KEY id = source_id.\nIF sy-subrc <> 0.\n  RETURN.\nENDIF.\nDATA(source_pos) = sy-tabix.\nIF split_qty >= ls_item-qty.\n  RETURN.\nENDIF.\nDATA(ls_part) = ls_item.\nls_part-id = new_id.\nls_part-qty = split_qty.\nls_item-qty -= split_qty.\nMODIFY result FROM ls_item INDEX source_pos.\nDATA(insert_pos) = source_pos + 1.\nINSERT ls_part INTO result INDEX insert_pos.",
+    "cases": [
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "A",
+              "sku": "P",
+              "qty": 8
+            },
+            {
+              "id": "B",
+              "sku": "T",
+              "qty": 3
+            }
+          ],
+          "source_id": "A",
+          "new_id": "C",
+          "split_qty": 3
+        },
+        "out": [
+          {
+            "id": "A",
+            "sku": "P",
+            "qty": 5
+          },
+          {
+            "id": "C",
+            "sku": "P",
+            "qty": 3
+          },
+          {
+            "id": "B",
+            "sku": "T",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [],
+          "source_id": "P",
+          "new_id": "R",
+          "split_qty": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "P",
+          "new_id": "R",
+          "split_qty": 1
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 3
+          },
+          {
+            "id": "R",
+            "sku": "Z",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "P",
+          "new_id": "R",
+          "split_qty": 4
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "P",
+          "new_id": "R",
+          "split_qty": 7
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "P",
+          "new_id": "",
+          "split_qty": 1
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            },
+            {
+              "id": "R",
+              "sku": "T",
+              "qty": 7
+            }
+          ],
+          "source_id": "P",
+          "new_id": "R",
+          "split_qty": 2
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          },
+          {
+            "id": "R",
+            "sku": "T",
+            "qty": 7
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "X",
+          "new_id": "R",
+          "split_qty": 2
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "P",
+          "new_id": "R",
+          "split_qty": 0
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "P",
+              "sku": "Z",
+              "qty": 4
+            }
+          ],
+          "source_id": "P",
+          "new_id": "P",
+          "split_qty": 1
+        },
+        "out": [
+          {
+            "id": "P",
+            "sku": "Z",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "A",
+              "sku": "X",
+              "qty": 1
+            },
+            {
+              "id": "B",
+              "sku": "X",
+              "qty": 6
+            }
+          ],
+          "source_id": "B",
+          "new_id": "D",
+          "split_qty": 5
+        },
+        "out": [
+          {
+            "id": "A",
+            "sku": "X",
+            "qty": 1
+          },
+          {
+            "id": "B",
+            "sku": "X",
+            "qty": 1
+          },
+          {
+            "id": "D",
+            "sku": "X",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "id": "B",
+              "sku": "Y",
+              "qty": 3
+            }
+          ],
+          "source_id": "B",
+          "new_id": "Q",
+          "split_qty": -1
+        },
+        "out": [
+          {
+            "id": "B",
+            "sku": "Y",
+            "qty": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ROW-18",
+    "group": "records",
+    "level": "advanced",
+    "minutes": 15,
+    "related": [
+      "ABAP-04",
+      "ABAP-12",
+      "TEST-01"
+    ],
+    "en": {
+      "title": "Assign parcels to loads in arrival order",
+      "task": "Reassign load_no in lt_parcels from 1 in arrival order. Never split parcels or reopen older loads. Use the current load until a valid parcel would exceed capacity, then open the next one. Weights outside 1 through capacity get 0 and consume no space. Preserve all rows, including duplicates. Empty input stays empty.",
+      "hint": "Track only the current load number and used capacity. An invalid parcel must not close a partly filled load.",
+      "why": "Sequential packing takes one pass. Testing whether the next weight exceeds the remaining capacity allows an exact fit and keeps rejected parcels outside the numbering.",
+      "probe": "When could sorting by weight reduce the number of loads, and which arrival-order guarantee would you lose?"
+    },
+    "ru": {
+      "title": "Распределение посылок по рейсам",
+      "task": "Присвойте load_no заново в порядке строк lt_parcels, начиная с 1. Посылки не делите. Посылкам с весом вне диапазона от 1 до capacity присвойте 0 без расхода места. Если на следующую допустимую посылку в рейсе не хватит места, откройте новый рейс. К прежним рейсам не возвращайтесь. Сохраните повторы. Пустая таблица остаётся пустой.",
+      "hint": "Храните номер текущего рейса и занятый вес. Неверная посылка не должна закрывать частично заполненный рейс.",
+      "why": "Достаточно одного прохода. Сравнение веса со свободной вместимостью позволяет полностью заполнить рейс, а отклонённые посылки не влияют на нумерацию.",
+      "probe": "Когда сортировка по весу может сократить число рейсов и какое требование к порядку при этом нарушится?"
+    },
+    "types": {
+      "ty_parcel": {
+        "id": "string",
+        "weight": "i",
+        "load_no": "i"
+      }
+    },
+    "inputs": {
+      "lt_parcels": "ty_parcel[]",
+      "capacity": "i"
+    },
+    "output": "ty_parcel[]",
+    "solution": "DATA load_number TYPE i.\nDATA used_weight TYPE i.\n\nresult = lt_parcels.\nLOOP AT result ASSIGNING FIELD-SYMBOL(<ls_parcel>).\n  IF <ls_parcel>-weight <= 0 OR <ls_parcel>-weight > capacity.\n    <ls_parcel>-load_no = 0.\n    CONTINUE.\n  ENDIF.\n  IF load_number = 0 OR <ls_parcel>-weight > capacity - used_weight.\n    load_number += 1.\n    CLEAR used_weight.\n  ENDIF.\n  used_weight += <ls_parcel>-weight.\n  <ls_parcel>-load_no = load_number.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "A",
+              "weight": 6,
+              "load_no": 0
+            },
+            {
+              "id": "B",
+              "weight": 4,
+              "load_no": 0
+            },
+            {
+              "id": "C",
+              "weight": 7,
+              "load_no": 0
+            },
+            {
+              "id": "D",
+              "weight": 4,
+              "load_no": 0
+            }
+          ],
+          "capacity": 10
+        },
+        "out": [
+          {
+            "id": "A",
+            "weight": 6,
+            "load_no": 1
+          },
+          {
+            "id": "B",
+            "weight": 4,
+            "load_no": 1
+          },
+          {
+            "id": "C",
+            "weight": 7,
+            "load_no": 2
+          },
+          {
+            "id": "D",
+            "weight": 4,
+            "load_no": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [],
+          "capacity": 8
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "A",
+              "weight": 3,
+              "load_no": 9
+            }
+          ],
+          "capacity": 3
+        },
+        "out": [
+          {
+            "id": "A",
+            "weight": 3,
+            "load_no": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "A",
+              "weight": 5,
+              "load_no": 3
+            },
+            {
+              "id": "R",
+              "weight": 99,
+              "load_no": 2
+            },
+            {
+              "id": "B",
+              "weight": 3,
+              "load_no": 0
+            }
+          ],
+          "capacity": 8
+        },
+        "out": [
+          {
+            "id": "A",
+            "weight": 5,
+            "load_no": 1
+          },
+          {
+            "id": "R",
+            "weight": 99,
+            "load_no": 0
+          },
+          {
+            "id": "B",
+            "weight": 3,
+            "load_no": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "X",
+              "weight": 0,
+              "load_no": 7
+            },
+            {
+              "id": "P",
+              "weight": -1,
+              "load_no": 2
+            },
+            {
+              "id": "Q",
+              "weight": 12,
+              "load_no": 4
+            }
+          ],
+          "capacity": 10
+        },
+        "out": [
+          {
+            "id": "X",
+            "weight": 0,
+            "load_no": 0
+          },
+          {
+            "id": "P",
+            "weight": -1,
+            "load_no": 0
+          },
+          {
+            "id": "Q",
+            "weight": 12,
+            "load_no": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "A",
+              "weight": 2,
+              "load_no": 7
+            },
+            {
+              "id": "A",
+              "weight": 2,
+              "load_no": 7
+            }
+          ],
+          "capacity": 0
+        },
+        "out": [
+          {
+            "id": "A",
+            "weight": 2,
+            "load_no": 0
+          },
+          {
+            "id": "A",
+            "weight": 2,
+            "load_no": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "A",
+              "weight": 6,
+              "load_no": 1
+            },
+            {
+              "id": "B",
+              "weight": 8,
+              "load_no": 1
+            },
+            {
+              "id": "A",
+              "weight": 3,
+              "load_no": 1
+            }
+          ],
+          "capacity": 10
+        },
+        "out": [
+          {
+            "id": "A",
+            "weight": 6,
+            "load_no": 1
+          },
+          {
+            "id": "B",
+            "weight": 8,
+            "load_no": 2
+          },
+          {
+            "id": "A",
+            "weight": 3,
+            "load_no": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "R",
+              "weight": 20,
+              "load_no": 8
+            },
+            {
+              "id": "K",
+              "weight": 2,
+              "load_no": 0
+            },
+            {
+              "id": "K",
+              "weight": 2,
+              "load_no": 0
+            }
+          ],
+          "capacity": 4
+        },
+        "out": [
+          {
+            "id": "R",
+            "weight": 20,
+            "load_no": 0
+          },
+          {
+            "id": "K",
+            "weight": 2,
+            "load_no": 1
+          },
+          {
+            "id": "K",
+            "weight": 2,
+            "load_no": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_parcels": [
+            {
+              "id": "Q",
+              "weight": 1,
+              "load_no": 1
+            }
+          ],
+          "capacity": -5
+        },
+        "out": [
+          {
+            "id": "Q",
+            "weight": 1,
+            "load_no": 0
+          }
+        ]
+      }
+    ]
+  }
+]

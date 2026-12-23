@@ -34,6 +34,10 @@
     {
       "title": "SAP: BAPI в RAP — late numbering и save sequence",
       "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US"
+    },
+    {
+      "title": "SAP: RAP implementation rules",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules"
     }
   ],
   "questions": [
@@ -113,22 +117,22 @@
         {
           "title": "SAP: выполнение save sequence",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime",
-          "note": "Порядок фаз, последняя фаза изменения буфера, point of no return и обработка ранних ошибок."
+          "note": "Уточните, когда ещё можно менять буфер, как обрабатываются ранние ошибки и с какого момента отказаться от сохранения уже нельзя."
         },
         {
           "title": "SAP: варианты сохранения",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/save",
-          "note": "Managed persistence, additional save и замена persistence — разные варианты."
+          "note": "Сравните штатное сохранение в managed RAP, дополнение логики (additional save) и её замену (unmanaged save)."
         },
         {
           "title": "SAP: реализация additional save",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-additional-save",
-          "note": "Hook save_modified дополняет managed persistence и получает сведения об изменениях."
+          "note": "Метод save_modified получает сведения об изменениях и дополняет штатное сохранение в managed RAP."
         },
         {
           "title": "SAP: TYPE REQUEST FOR",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/type-request-for",
-          "note": "Оба расширения сохранения managed BO используют save_modified с входными create, update и delete."
+          "note": "В обоих вариантах расширения сохранения метод save_modified получает входные данные create, update и delete."
         },
         {
           "title": "SAP: CLEANUP_FINALIZE",
@@ -138,7 +142,7 @@
         {
           "title": "SAP: интеграция BAPI и late numbering",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap",
-          "note": "Особая интеграция BAPI может требовать saver с поддержкой отказа. Проверьте продукт и релиз."
+          "note": "Для некоторых BAPI нужен класс сохранения с поддержкой отказа. Уточните доступность в целевом продукте и версии."
         }
       ],
       "defaultExplanation": "diagram"
@@ -304,17 +308,17 @@
         {
           "title": "SAP: полномочия при использовании BAPI в RAP",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-authorizations",
-          "note": "Изучайте authorization-context pattern вместе с RAP authorization. Если в ограниченной фазе нужно подавить повторную проверку, настоящая проверка прав всё равно должна выполняться на разрешённой границе."
+          "note": "Сопоставьте контекст полномочий с проверками RAP. Если повторная проверка в определённой фазе запрещена, проверьте права заранее на допустимом этапе."
         },
         {
           "title": "SAP: RAP action со встроенной бизнес-логикой BAPI",
           "url": "https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic",
-          "note": "Сравните сохранение намерения action и вызов совместимого BAPI на этапе late save."
+          "note": "Сравните регистрацию намерения при выполнении действия с вызовом совместимого BAPI на поздней фазе сохранения."
         },
         {
           "title": "Практикум SAP RAP640: реализация unmanaged save",
           "url": "https://github.com/SAP-samples/abap-platform-rap640/blob/main/exercises/ex4/README.md",
-          "note": "Практический пример managed BO с unmanaged save. До адаптации изучите требования сценария."
+          "note": "Пример объекта managed RAP с собственной логикой сохранения (unmanaged save). Сверьте его предпосылки со своим сценарием."
         },
         {
           "title": "SAP: транзакционная модель BAPI",
@@ -339,7 +343,7 @@
         {
           "title": "SAPUI5: группировка вызовов action",
           "url": "https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/cbf16c599f2d4b8796e3702f7d4aae6c.html",
-          "note": "Различайте общий batch request и changesets внутри него."
+          "note": "Различайте общий запрос $batch и входящие в него наборы изменений (changeset)."
         }
       ]
     },
@@ -364,12 +368,12 @@
         {
           "title": "SAP: CALL FUNCTION IN BACKGROUND UNIT",
           "url": "https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcall_function_background_unit.htm",
-          "note": "Изучите ограничения транзакций внутри bgRFC unit."
+          "note": "Проверьте ограничения на управление транзакцией внутри единицы обработки bgRFC."
         },
         {
           "title": "SAP: Controlled SAP LUW",
           "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/controlled-sap-luw",
-          "note": "RAP использует controlled SAP LUW. Правила выбранного варианта операции bgPF нужно проверить отдельно."
+          "note": "RAP управляет транзакцией по правилам контролируемой SAP LUW. Для каждого варианта операции bgPF проверьте ограничения отдельно."
         },
         {
           "title": "SAP: варианты операций bgPF — controlled и uncontrolled",
@@ -379,7 +383,7 @@
         {
           "title": "Пример SAP: выполнение bgPF controlled и uncontrolled",
           "url": "https://github.com/SAP-samples/abap-platform-bgpf-appl-log-events-side-effects/blob/main/src/zbgpfcl_calc_inventory_006.clas.abap",
-          "note": "Пример различает интерфейсы операций и показывает регистрацию через set_operation_tx_uncontrolled. Проверь свою версию и правила обработки ошибок и повторов."
+          "note": "Сравните интерфейсы операций и регистрацию через set_operation_tx_uncontrolled. Уточните правила обработки ошибок и повторов для своей версии."
         }
       ]
     },
@@ -448,13 +452,18 @@
       "level": "Core",
       "question": "Зачем в EML нужны производные типы и %control, если есть строка таблицы?",
       "answer": "Типы EML выводятся из модели сущности и её поведения для конкретной операции. Они содержат ключи транзакции и признаки передачи полей. При изменении %control позволяет отличить пропущенное поле от поля, которое явно очистили.",
-      "detail": "В Comment хранится 'Rush'. Если передать пустую строку и %control-Comment = if_abap_behv=>mk-on, комментарий очистится. При выключенном признаке останется 'Rush'. Дополнение FIELDS включает признаки для перечисленных полей.\n\nДля обновления используйте TYPE TABLE FOR UPDATE, для результата чтения — TYPE TABLE FOR READ RESULT. Передавайте %tky, чтобы сохранить признак черновика. Для связи операций создания служит %cid. В строке таблицы базы этих полей нет.",
+      "detail": "В Comment хранится 'Rush'. Если передать пустую строку и %control-Comment = if_abap_behv=>mk-on, комментарий очистится. Если отметить только другое доступное для записи поле, изменение не затронет Comment. В каждом UPDATE нужно отметить хотя бы одно неключевое поле. Дополнение FIELDS включает признаки для перечисленных полей.\n\nДля обновления используйте TYPE TABLE FOR UPDATE, для результата чтения — TYPE TABLE FOR READ RESULT. Передавайте %tky, чтобы сохранить признак черновика. Для связи операций создания служит %cid. В строке таблицы базы этих полей нет.",
       "pitfall": "Для %control используйте if_abap_behv=>mk-on. У abap_true другой тип.",
       "references": [
         {
           "title": "SAP Learning: EML derived types and flags",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
           "note": "Разберите урок по ссылке и проверьте поддержку возможностей в своей версии ABAP."
+        },
+        {
+          "title": "SAP: RAP implementation rules",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules",
+          "note": "В каждой изменяемой строке нужно отметить в %control хотя бы одно неключевое поле."
         }
       ]
     },

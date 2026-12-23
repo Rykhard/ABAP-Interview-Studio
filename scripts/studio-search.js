@@ -1,41 +1,11 @@
 // Global search has its own state and never narrows or resets a practice session.
 let searchShowBroader=false;
 let searchQuery='',searchLimit=20,searchOpener=null,searchDestination=null,questionFromSearch=false,searchRouteClosing=false;
-// Normalize both languages with the same vocabulary. Keep short symbols such as API
-// separate from BAPI. Treat common spellings of a product as one token.
-const searchAliases=new Map(Object.entries({
- 'абап':'abap','рап':'rap','сдс':'cds','цдс':'cds','емл':'eml','эмл':'eml',
- 'одата':'odata','одатa':'odata','оdata':'odata','рфс':'rfc','рфц':'rfc','эрэфси':'rfc',
- 'бапи':'bapi','бади':'badi','апи':'api','айдиок':'idoc','идок':'idoc','идоки':'idoc',
- 'фиори':'fiori','фьори':'fiori','файори':'fiori','sapui5':'ui5','уи5':'ui5','юай5':'ui5',
- 'сап':'sap','оо':'oo','ооп':'oop','скл':'sql','бтп':'btp','хaна':'hana','хана':'hana',
- 'apis':'api','bapis':'bapi','badis':'badi','idocs':'idoc','rfcs':'rfc','etags':'etag',
- 'drafts':'draft','черновик':'draft','драфт':'draft','locks':'lock','блокировка':'lock',
- 'архитектор':'architect','архитектура':'architecture','индексы':'индекс'
-}));
-const searchWord=word=>{
- const known=searchAliases.get(word);
- if(known)return known;
- if(/^[а-я]+$/.test(word)){
-  // Inflections of frequent interview terms, without conflating unrelated short words.
-  if(/^внутренн(яя|юю|ей|их|им|ими|ие|его|ему|ий|ее|ем)$/.test(word))return 'внутренний';
-  if(/^таблиц(а|ы|у|е|ей|ами|ам|ах)?$/.test(word))return 'таблица';
-  if(/^(черновик|драфт)(а|у|ом|е|и|ов|ам|ами|ах)$/.test(word))return 'draft';
-  if(/^блокиров(к[ауие]|ок|кой|ках|ками|кам)$/.test(word))return 'lock';
-  if(/^архитектор(а|у|ом|е|ы|ов|ами|ам|ах)$/.test(word))return 'architect';
-  if(/^архитектур(ы|у|е|ой|ные|ный|ных)$/.test(word))return 'architecture';
- }
- return word;
-};
-const searchTokens=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е')
- .replace(/\bs\s*\/?\s*4\s*hana\b/g,'s4hana').replace(/\bsap\s*ui\s*5\b/g,'ui5')
- .replace(/\bo[\s-]+data\b/g,'odata').replace(/\bfae\b/g,'for all entries')
- .match(/[\p{L}\p{N}]+/gu)?.map(searchWord)||[];
+const {searchTokens} = StudyTerms;
 // Prefer a section's own questions for broad topic names.
 const searchSubjects=new Map(Object.entries({
  architecture:'ARCH',architect:'ARCH',ui5:'FIORI',draft:'RAP',oop:'OO',hana:'SQL',s4hana:'ARCH'
 }));
-const searchFillers=new Set('разница различие отличия отличие сравнение сравнить отличается отличаются чем в между от с и или как что такое по для на vs versus difference differences between and or compare with what is the'.split(' '));
 const alternateSearchQuestions=new Map((studioLocale==='ru'?englishStudyModules:otherLocalePayloads['study-data']).flatMap(module=>module.questions.map(q=>[q.id,q])));
 let searchIndex,previousSearch;
 const searchVocabulary=new Map();
@@ -65,36 +35,20 @@ function getSearchIndex(){
   return {q,fields,keys:new Set(fields.flatMap(field=>[...field.keys]))};
  });
 }
-// One insertion, deletion, substitution or adjacent transposition. Only suggest
-// known longer words if no exact spelling or prefix exists in the catalogue.
-function searchNear(a,b){
- if(Math.abs(a.length-b.length)>1)return false;
- let i=0;
- while(i<a.length&&a[i]===b[i])i++;
- if(a.length!==b.length)return a.slice(i+Number(a.length>b.length))===b.slice(i+Number(b.length>a.length));
- return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
-}
-function searchVariants(word){
- const prefix=word.length>=4&&!/^(?:rest|bapi|badi|abap|html|json|http|soap|core|oo|data|view|read|save|test|loop|type|form|open)$/.test(word)?[...searchVocabulary.keys()].filter(key=>key!==word&&key.startsWith(word)):[];
- if(searchVocabulary.has(word)||prefix.length||word.length<5||word.length>32||/\d/.test(word))return {word,keys:[word,...prefix]};
- const guess=[...searchVocabulary.keys()].filter(key=>key.length>=4&&searchNear(key,word))
-  .sort((a,b)=>searchVocabulary.get(b)-searchVocabulary.get(a)||a.localeCompare(b,'en'))[0];
- return guess?{word:guess,keys:[guess],corrected:true}:{word,keys:[word]};
-}
 function globalMatches(query){
  const words=searchTokens(String(query).slice(0,160));
  if(!words.length)return [];
  const key=words.join(' ');
  if(previousSearch?.key===key)return previousSearch.matches;
- const id=key.match(/^([a-zа-я]+)\s*0*(\d{1,3})$/);
+ const id=StudyTerms.identifier(key);
  if(id){
-  const prefix=searchWord(id[1]).toUpperCase()+'-';
-  const exact=all.find(q=>q.id===prefix+id[2].padStart(2,'0'));
+  const prefix=id.split('-')[0]+'-';
+  const exact=all.find(q=>q.id===id);
   if(exact)return [{q:exact,match:{label:'Answer',text:exact.answer},score:1000,tier:0,terms:[]}];
   if(all.some(q=>q.id.startsWith(prefix)))return [];
  }
- const index=getSearchIndex(),important=words.filter(word=>!searchFillers.has(word));
- const variants=[...new Set(important.length?important:words)].map(searchVariants);
+ const index=getSearchIndex();
+ const variants=StudyTerms.terms(words).map(term=>StudyTerms.searchVariants(term,searchVocabulary));
  const terms=variants.map(item=>item.word),corrected=variants.filter(item=>item.corrected).map(item=>item.word);
  const covers=(keys,item)=>item.keys.some(key=>keys.has(key));
  const phrase=' '+terms.join(' ')+' ';

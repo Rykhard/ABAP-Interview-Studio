@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" preserveAspectRatio="xMinYMin meet" viewBox="0 0 880 560" version="1.0" fill-rule="evenodd" role="img" aria-labelledby="senior-control-presence-en-title" lang="en" class="selectable-diagram">
-	<title id="senior-control-presence-en-title">EML update intent: absent versus clear</title><desc>The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.</desc><clipPath id="senior-control-presence-en-clip">
+	<title id="senior-control-presence-en-title">EML update intent: absent versus clear</title><desc>The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.</desc><clipPath id="senior-control-presence-en-clip">
 		<rect x="0" y="0" width="880" height="560" />
 	</clipPath>
 	<g id="senior-control-presence-en-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#senior-control-presence-en-clip)">
@@ -48,8 +48,8 @@
 			<text x="475" y="180" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,360) scale(1,-1)" data-label-width="358.0">Amount remains 120 EUR in all three cases.</text>
 			<text x="475" y="157" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,314) scale(1,-1)" data-label-width="358.0">Do not turn every control flag on.</text>
 			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,88%); fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Use the generated field control or UPDATE FIELDS contract. Trace payload mapping and determinations; do</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">not use IS INITIAL as a universal presence test.</text>
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Mark at least one writable non-key field per updated row. Skip UPDATE when no such field is marked. IS</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">INITIAL alone cannot show whether a field was supplied.</text>
 		</g>
 	</g>
 </svg>

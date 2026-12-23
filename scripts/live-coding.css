@@ -1,0 +1,137 @@
+:root {
+  --editor: #102532; --editor-ink: #e5f1f5; --editor-sub: #9fb8c8;
+  --editor-line: #2b4350; --syntax-key: #9cd6ff; --syntax-lit: #f3cb97;
+  --syntax-num: #e4bafc; --syntax-system: #7de1c6; --code-pad: 17px
+}
+:root[data-theme=dark] { --editor: #0a161e }
+.task-nav { margin-bottom: 26px; gap: 20px }
+.task-nav > .flex { gap: 14px }
+.task-nav > .flex.pager { gap: 8px; font-variant-numeric: tabular-nums }
+.task-nav .pager span { min-width: 70px; text-align: center }
+#browseTasks > span { font-size: .79rem; background: var(--tint); padding: 1px 5px; border-radius: 4px }
+.lab-grid { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.33fr); gap: clamp(24px, 4vw, 72px); align-items: start }
+.problem { min-width: 0; padding-block: 4px }
+.problem h1 { margin-top: 15px; line-height: 1.19; letter-spacing: -.037em; overflow-wrap: anywhere }
+.problem .statement { margin: 14px 0 25px; max-width: 63ch; line-height: 1.58 }
+.example { margin-bottom: 20px; padding: 18px 20px 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 13px }
+.example h2,#caseView h3 { font-size: .88rem; font-weight: 610; color: var(--sub); margin-bottom: 8px; letter-spacing: 0 }
+.values { display: grid; gap: 7px; color: var(--ink); font: .9rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+.example .values + h2 { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line) }
+.value-pair { display: flex; flex-wrap: wrap; gap: 4px 8px; min-width: 0 }
+.value-pair dt { color: var(--blue); max-width: 100% }
+.value-pair dt::after { content: ' ='; color: var(--sub) }
+.value-pair dd { min-width: 0; flex: 1 1 130px }
+.values.expected dt { color: var(--accent) }
+.problem details { padding-block: 14px }
+.problem summary { padding-block: 3px }
+.problem .related { display: grid; gap: 8px; font-size: .95rem }
+.signature { padding: 14px; color: var(--ink); background: var(--pale); border: 1px solid var(--line); border-radius: 8px; margin-top: 12px }
+.lab-column { min-width: 0 }
+.lab { overflow: clip }
+.lab-header { padding: 10px 15px 3px 20px }
+.lab-header h2 { display: flex; align-items: center; gap: 9px; font-size: 1.1rem }
+.lab-header h2 .icon { width: 21px; height: 21px; color: var(--accent) }
+.lab-header .flex { gap: 4px }
+.lab-header .icon-button { border-color: transparent; background: transparent }
+.lab-header button { color: var(--sub) }
+#methodNote { padding: 0 20px 15px; color: var(--sub); font-size: .925rem }
+#methodNote code { color: var(--ink); font-weight: 650 }
+.editor-wrap {
+  background: var(--editor); color: var(--editor-ink); height: clamp(270px,37vh,440px);
+  display: grid; grid-template-columns: 53px minmax(0,1fr); grid-template-rows: minmax(0,1fr);
+  position: relative; overflow: hidden; resize: vertical; min-height: 196px; max-height: 80vh
+}
+.editor-wrap:focus-within { outline: 2px solid var(--focus); outline-offset: -2px }
+.editor-wrap textarea,.editor-wrap pre,.editor-wrap code {
+  white-space: pre; font: 16px/1.65 var(--mono); font-variant-ligatures: none; letter-spacing: 0;
+  tab-size: 2; text-transform: none; text-align: left; text-indent: 0; border: 0; border-radius: 0;
+  margin: 0; overflow-wrap: normal; word-break: normal
+}
+#paint,#source { grid-column: 2; grid-row: 1; min-height: 0; max-height: none; width: 100%; height: 100%; padding: 0; background: transparent }
+#paint { pointer-events: none; overflow: hidden; color: var(--editor-ink) }
+#paintBody { display: block; min-width: max-content; padding: var(--code-pad) }
+#source {
+  resize: none; z-index: 1; outline: none; color: transparent; caret-color: #e8fbff;
+  padding: var(--code-pad); overflow: auto; scrollbar-color: #607786 transparent; scrollbar-width: thin
+}
+#source::placeholder { color: var(--editor-sub); opacity: 1 }
+#source::selection { color: white; background: #245c76 }
+.gutter { grid-column: 1; grid-row: 1; border-right: 1px solid var(--editor-line); padding-top: var(--code-pad); overflow: hidden; user-select: none }
+.gutter pre { font-size: 16px; text-align: right; padding-right: 12px; color: var(--editor-sub) }
+.syn-keyword { color: var(--syntax-key) }
+.syn-literal { color: var(--syntax-lit) }
+.syn-number { color: var(--syntax-num) }
+.syn-special { color: var(--syntax-system) }
+.syn-comment { color: var(--editor-sub) }
+.editor-status { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 17px; font-size: .76rem; background: var(--editor); color: #b6cbd6; border-top: 1px solid var(--editor-line) }
+.run-bar { padding: 16px 19px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line) }
+.run-bar .primary { padding-inline: 20px }
+.run-bar button { min-height: 44px }
+.run-bar kbd { color: inherit; background: transparent; opacity: .9; border-color: currentColor; margin-left: 6px }
+.lab-notice { margin: 12px 12px 0; color: var(--sub); font-size: .825rem }
+#runSummary { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 15px 20px 17px; font-size: .925rem }
+#testReport:not(:empty) { padding: 0 20px 18px }
+.cases { display: flex; flex-wrap: wrap; gap: 6px }
+.cases button { min-width: 44px; padding: 6px 9px; gap: 5px; min-height: 38px; font-variant-numeric: tabular-nums }
+.cases button .icon { width: 14px; height: 14px }
+.cases button[aria-pressed=true] { border-color: currentColor; background: var(--tint) }
+.cases button.warn[aria-pressed=true] { background: var(--faint-warning) }
+#caseView,.probe { background: var(--pale); border-radius: 10px; padding: 15px 17px; margin-top: 14px }
+#caseView .values+h3 { margin-top: 9px; padding-top: 9px }
+.probe { background: var(--tint); color: var(--ink) }
+.probe p { font-size: .95rem; margin-top: 5px }
+.debug .jump { color: inherit; min-height: 32px; border: 0; padding: 2px 6px 2px 0; text-decoration: underline; text-underline-offset: 3px }
+#solution { border-top: 1px solid var(--line); padding: 19px; display: grid; gap: 14px; font-size: .96rem }
+#solution > * { min-width: 0 }
+.reference:focus-visible,.signature:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+.reference { background: var(--editor); color: var(--editor-ink); padding: 16px; border-radius: 10px; white-space: pre; overflow-x: auto; font-size: 1rem; line-height: 1.6 }
+#referenceStatus { margin-right: auto }
+#help .signature { margin-top: 0; background: var(--editor); color: var(--editor-ink) }
+.wide-editor #siteHeader,.wide-editor .problem,.wide-editor .task-nav,.wide-editor .lab-notice { display: none }
+.wide-editor main { max-width: 1480px; padding: 6px 12px; margin-block: 0 }
+.wide-editor .lab-grid { display: block }
+.wide-editor .editor-wrap { height: calc(100dvh - 260px); max-height: none }
+@media (max-width: 1000px) {
+  .lab-grid { grid-template-columns: minmax(0,.84fr) minmax(0,1.1fr); gap: 25px }
+  .run-bar kbd { display: none }
+  .run-bar button { flex: auto }
+}
+@media (max-width: 860px) {
+  .lab-grid { grid-template-columns: minmax(0,1fr); gap: 10px; max-width: 700px; margin-inline: auto }
+  .task-nav { max-width: 700px; margin: 0 auto 15px }
+  .problem h1 { margin-top: 10px }
+  .problem .statement { margin: 10px 0 16px; max-width: none }
+  .example { margin-bottom: 12px; padding: 14px 16px }
+  .problem details { padding-block: 8px }
+  .editor-wrap { height: 250px; grid-template-columns: 40px minmax(0,1fr) }
+  .gutter pre { padding-right: 9px }
+}
+@media (max-width: 560px) {
+  :root { --code-pad: 12px }
+  .task-nav,.task-nav>.flex,.task-nav>.flex.pager { gap: 6px }
+  #progressCount { display: none }
+  .task-nav .pager span { min-width: 54px; font-size: .8rem }
+  .lab-header { padding: 7px 7px 0 14px }
+  .lab-header h2 { font-size: 1rem; gap: 5px }
+  .lab-header button { padding: 7px }
+  .lab-header .flex { gap: 0 }
+  .lab-header .icon-button { width: 37px }
+  .editor-wrap textarea,.editor-wrap pre,.editor-wrap code { line-height: 1.5 }
+  #methodNote { padding: 4px 14px 12px; font-size: .875rem }
+  .editor-status { font-size: .7rem; padding-inline: 11px }
+  .run-bar { padding: 12px; gap: 8px }
+  .run-bar button { font-size: .875rem; padding: 8px }
+  #runSummary { padding: 13px 14px }
+  #solution { padding: 14px }
+  #testReport:not(:empty) { padding: 0 14px 13px }
+  .lab-notice { margin-bottom: 12px }
+  .wide-editor .editor-wrap { height: calc(100dvh - 310px) }
+}
+@media (max-width: 370px) {
+  .task-nav .pager span,.task-nav #browseTasks span { display: none }
+  .run-bar button { width: 100% }
+}
+@media (forced-colors:active) {
+  #source { color: CanvasText; background: Canvas }
+  #paint { visibility: hidden }
+}

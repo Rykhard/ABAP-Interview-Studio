@@ -80,7 +80,12 @@
  function showMatches(result,source,maximum){
   const rows=result?.matches;
   if(!Array.isArray(rows)||rows.length>(maximum??60)||new Set(rows.map(row=>row?.id)).size!==rows.length||rows.some(row=>!row||!byId.has(row.id)||!['required','preferred'].includes(row.requirement_type)||(row.relationship!==undefined&&!['direct','foundation'].includes(row.relationship))||typeof row.relevance_reason!=='string'||!row.relevance_reason.trim()||typeof row.requirement_evidence!=='string'||!row.requirement_evidence.trim()||!source.includes(row.requirement_evidence))){notify(t.invalid_output,true);return;}
-  rows.sort((a,b)=>topics.findIndex(t=>t.id===byId.get(a.id).topic)-topics.findIndex(t=>t.id===byId.get(b.id).topic)||Number(a.requirement_type==='preferred')-Number(b.requirement_type==='preferred')||learningLevelOrder.indexOf(learningLevel(byId.get(a.id)))-learningLevelOrder.indexOf(learningLevel(byId.get(b.id))));
+  // Vacancy requirements take priority over the catalog's display order.
+  const topicRank=new Map(topics.map((topic,i)=>[topic.id,i]));
+  rows.sort((a,b)=>
+   Number(a.requirement_type==='preferred')-Number(b.requirement_type==='preferred') ||
+   topicRank.get(byId.get(a.id).topic)-topicRank.get(byId.get(b.id).topic) ||
+   learningLevelOrder.indexOf(learningLevel(byId.get(a.id)))-learningLevelOrder.indexOf(learningLevel(byId.get(b.id))));
   matches=rows;
   if(!rows.length){notify(t.empty);return;}
   list.replaceChildren();

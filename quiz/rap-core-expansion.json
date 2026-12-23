@@ -86,7 +86,7 @@
   {
     "id": "QUIZ-CORE-RAP-22",
     "questionId": "RAP-22",
-    "prompt": "Comment currently contains Rush. An EML UPDATE FROM supplies an empty Comment with its %control flag off. What does the caller request?",
+    "prompt": "Comment contains Rush. An EML UPDATE FROM marks another writable field for update and supplies an empty Comment with its %control flag off. What is requested for Comment?",
     "options": [
       {
         "id": "a",
@@ -96,7 +96,7 @@
       {
         "id": "b",
         "text": "Leave Comment out of the update",
-        "explanation": "An inactive %control flag omits this field from the request. The stored value remains Rush."
+        "explanation": "The inactive flag omits Comment. The update requests a change to the other field only."
       },
       {
         "id": "c",

@@ -459,7 +459,7 @@ The table names three exit paths that require separate reasoning. The exception 
 
 I test omission, zero and a positive limit both directly and through a wrapper. I can forward the argument conditionally or pass a separate presence flag if the API needs one.
 
-**Avoid this mistake:** An API that treats zero as “no rows” needs an explicit check. In ABAP SQL, UP TO 0 ROWS does not request an empty result.
+**Avoid this mistake:** If zero means no rows, return before SELECT. With UP TO @limit ROWS, a zero variable allows up to 2,147,483,647 rows. Strict syntax checking from ABAP 7.63 rejects literal or constant zero.
 
 **Read and verify this answer:**
 

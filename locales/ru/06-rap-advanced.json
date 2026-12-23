@@ -67,12 +67,12 @@
         {
           "title": "SAP: определение authorization и precheck",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/2a26db5640364b46b843dca786c495d1.html?version=s4_hana",
-          "note": "Global не зависит от записи; instance учитывает существующие данные; precheck проверяет входящие значения."
+          "note": "Глобальная проверка не зависит от записи. Проверка экземпляра учитывает текущие данные, а precheck проверяет новые значения."
         },
         {
           "title": "SAP Learning: реализация проверок полномочий",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "DCL ограничивает чтение, RAP authorization — операции. Instance-проверка не заменяет проверку новых входящих значений."
+          "note": "DCL ограничивает чтение, полномочия RAP регулируют операции. Проверяйте и существующую запись, и новые значения."
         }
       ]
     },
@@ -172,7 +172,7 @@
         {
           "title": "SAP RAP: state messages",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/state-messages",
-          "note": "Сравните сообщения о состоянии объекта и об отдельной операции. Проверьте принадлежность экземпляру и удаление устаревших state messages."
+          "note": "Сравните сообщения о состоянии объекта и об отдельной операции. Уточните привязку к экземпляру и порядок удаления устаревших сообщений состояния."
         }
       ]
     },

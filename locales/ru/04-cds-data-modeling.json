@@ -26,6 +26,14 @@
     {
       "title": "SAP RAP: реализация сортировки virtual elements",
       "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements"
+    },
+    {
+      "title": "SAP: Table Maintenance Generator and events",
+      "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523936.html"
+    },
+    {
+      "title": "SAP: Defaulting input parameters for operations",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations"
     }
   ],
   "questions": [
@@ -40,7 +48,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -55,7 +63,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -70,7 +78,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -85,7 +93,7 @@
         {
           "title": "SAP Learning: compositions",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -100,7 +108,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -115,7 +123,7 @@
         {
           "title": "SAP: CDS abstract entities",
           "url": "https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -130,7 +138,7 @@
         {
           "title": "SAP Learning: наследование DCL",
           "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -145,7 +153,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -160,7 +168,7 @@
         {
           "title": "SAP RAP: реализация сортировки virtual elements",
           "url": "https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements",
-          "note": "Описаны поддерживаемые способы преобразовать сортировку по virtual element до чтения данных. Проверьте projection, protocol, released interface и реального клиента целевого релиза."
+          "note": "Сортировку по виртуальному полю нужно преобразовать до чтения данных. Проверьте поддержку в проекции, протоколе, доступном API и клиенте."
         }
       ]
     },
@@ -175,7 +183,7 @@
         {
           "title": "SAP: аналитические projection views",
           "url": "https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -190,7 +198,7 @@
         {
           "title": "SAP Learning: понятия CDS",
           "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "note": "Уточните тип сущности CDS, ограничения её контракта (provider contract) и поддержку в вашей версии."
         }
       ]
     },
@@ -203,14 +211,14 @@
       "pitfall": "Аннотации @Metadata.defaultValue и @Metadata.ignore нельзя использовать как универсальный способ задать такое поведение.",
       "references": [
         {
-          "title": "SAP Learning: понятия CDS",
-          "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "title": "SAP: Table Maintenance Generator and events",
+          "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523936.html",
+          "note": "Проверьте, какое событие классического диалога срабатывает при создании записи."
         },
         {
-          "title": "SAP Learning: наследование DCL",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
-          "note": "Проверьте тип CDS entity, ограничения provider contract и поддержку целевого релиза."
+          "title": "SAP: Defaulting input parameters for operations",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations",
+          "note": "Проверьте, какие операции и клиенты поддерживают предложение начальных значений в вашей версии."
         }
       ]
     }

@@ -95,7 +95,7 @@ def build_modern_visuals():
     d=base('Draft lifecycle: edit now, activate when consistent','Persistent draft and active instance are distinct states')
     panel(d,40,317,228,112,'Active instance','A saved business record exists.')
     panel(d,326,317,228,112,'Edit draft','A persistent working version survives individual requests.')
-    panel(d,613,317,228,112,'Activate','Validate and transfer the accepted state to active data.')
+    panel(d,613,317,228,112,'Activate','Validate and transfer to the active buffer. Save persists the change.')
     arrow(d,275,365,318,365);arrow(d,561,365,605,365)
     panel(d,326,137,228,105,'Discard','Abandon the draft; an existing active version remains.')
     arrow(d,440,309,440,250)
@@ -116,7 +116,7 @@ def build_modern_visuals():
     panel(d,61,182,235,181,'Atomic group A','Update order + create item. A failure inside this group prevents partial success within the group.')
     panel(d,324,182,235,181,'Atomic group B','A separate group has its own atomicity boundary. Do not assume group A can roll it back.')
     panel(d,587,182,230,181,'Other request','A read or another request may also appear in the envelope, subject to protocol rules.')
-    note(d,'OData V2 changesets and OData V4 atomicity grouping are protocol-specific. Confirm service support and dependencies.')
+    note(d,'Multipart OData batches use changesets. OData 4.01 JSON batches use atomicityGroup. Check service support and dependencies.')
     out.append(make('odata-batch-envelope','OData batch envelope and atomic groups','ODATA-07 BTP-07 TEST-07','The outer envelope reduces HTTP packaging overhead; it does not establish one universal database transaction.','If a later independent group fails, must an earlier successful group be rolled back?','Conceptual grouping, not an exact multipart or JSON batch payload.',d))
 
     d=base('Count describes the filtered set; a page is a slice','Example: 100 orders, 23 match, the current page contains 5')

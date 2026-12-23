@@ -9,6 +9,7 @@ from diagram_assets import build_diagram_assets, diagram_theme_css
 from guided_lessons import load_lessons, write_lesson_guide
 from localization import localized_payloads, read_json, translate_app
 from job_catalog import write_catalog
+from build_tools import build_tools
 
 
 def write_studio(root, modules, visual_metadata, quiz_items):
@@ -19,6 +20,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
         return json.dumps(data,ensure_ascii=False,separators=(',', ':')).replace('<','\\u003c')
     template=(root/'scripts/study-template.html').read_text(encoding='utf-8-sig')
     app=(root/'scripts/studio.js').read_text(encoding='utf-8-sig').replace('__READING_APP__',(root/'scripts/studio-reading.js').read_text(encoding='utf-8-sig')).replace('__SEARCH_APP__',(root/'scripts/studio-search.js').read_text(encoding='utf-8-sig')).replace('__QUIZ_APP__',(root/'scripts/studio-quiz.js').read_text(encoding='utf-8-sig'))
+    app=app.replace('__LIBRARY_APP__', (root/'scripts/studio-library.js').read_text(encoding='utf-8'))
     app=app.replace('__CODE_APP__', (root/'scripts/studio-code.js').read_text(encoding='utf-8'))
     app=app.replace('__MOTION_APP__', (root/'scripts/studio-motion.js').read_text(encoding='utf-8'))
     app=app.replace('__CALM_APP__', (root/'scripts/studio-calm.js').read_text(encoding='utf-8'))
@@ -40,6 +42,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     app+='\n'+job_app
     ru_app+='\n'+job_app
     bootstrap=(root/'scripts/studio-data.js').read_text(encoding='utf-8')+'\n'+(root/'scripts/studio-locale-bootstrap.js').read_text(encoding='utf-8')
+    bootstrap+='\n'+(root/'scripts/search-terms.js').read_text(encoding='utf-8')
     app=bootstrap+'\nif(studioLocale===\'ru\'){\n'+ru_app+'\n}else{\n'+app+'\n}'
     template=template.replace('__RU_DATA__',payload(russian)).replace('__UI_RU_DATA__',payload(ui_translations))
     template=template.replace('__LANGUAGE_CSS__',(root/'scripts/language.css').read_text(encoding='utf-8'))
@@ -61,6 +64,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     if re.search(r'__(?!INSTANCE__)[A-Z][A-Z_]+__', template):
         raise ValueError('Unresolved application template token')
     (root/'START_HERE.html').write_text(template,encoding='utf-8',newline='\n')
+    build_tools(root,modules,russian,topic_data,learning)
     questions={q['id']:(m,q) for m in modules for q in m['questions']}
     lines=['# Study topic map', '', 'Learning levels describe the task: Core (basics), Applied (application), Advanced (complex scenarios). They are independent of the original interview rubric. The app offers optional topic paths; source documents keep their stable names for printable exports.', '']
     for topic in topic_catalog(modules):

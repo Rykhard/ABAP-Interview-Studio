@@ -624,7 +624,7 @@
     "intro": "Перед ожиданием определите, какие изменения уже допустимо фиксировать.",
     "language": "ABAP",
     "context": "Фрагмент классического ABAP без незавершённых записей и открытого курсора. Обработчики aRFC увеличивают callbacks_received, а tasks_started учитывает только запущенные задачи.",
-    "code": "CONSTANTS co_timeout_seconds TYPE i VALUE 10.\n\nWAIT UNTIL callbacks_received = tasks_started\n  UP TO co_timeout_seconds SECONDS.\nDATA(wait_result) = sy-subrc.\n\nIF callbacks_received < tasks_started.\n  RETURN.\nENDIF.",
+    "code": "CONSTANTS co_timeout_seconds TYPE i VALUE 10.\n\nWAIT FOR ASYNCHRONOUS TASKS UNTIL callbacks_received = tasks_started\n  UP TO co_timeout_seconds SECONDS.\nDATA(wait_result) = sy-subrc.\n\nIF callbacks_received < tasks_started.\n  RETURN.\nENDIF.",
     "highlights": [
       {
         "lines": [
@@ -648,8 +648,8 @@
     "caveat": "WAIT может привести к неявной фиксации в базе. У COMMIT WORK AND WAIT иное назначение. RETURN здесь лишь завершает этот путь. Не переносите фрагмент в обработчик RAP. В SAP пример не запускался.",
     "references": [
       {
-        "title": "SAP: WAIT UNTIL",
-        "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm"
+        "title": "Ожидание асинхронных задач в ABAP",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/wait-for-asynchronous-tasks"
       }
     ]
   },
@@ -933,48 +933,49 @@
     "intro": "Различайте исключение при вызове, код ответа сервера и ошибку закрытия.",
     "context": "Метод уже получил destination типа IF_HTTP_DESTINATION. Учебный API по адресу /api/orders/4711 возвращает заказ в JSON с кодом 200. Результат передаётся вызывающему коду.",
     "language": "ABAP",
-    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
+    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nCONSTANTS co_content_type TYPE string VALUE 'Content-Type'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    DATA(content_type) = response->get_header_field( co_content_type ).\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
     "highlights": [
       {
         "lines": [
-          13,
           14,
           15,
           16,
-          17
+          17,
+          18
         ],
         "label": "Подготовка запроса",
         "explanation": "Создайте клиент для указанного подключения. Задайте путь, формат ожидаемого ответа и тайм-аут вызова."
       },
       {
         "lines": [
-          18,
           19,
           20,
           21,
           22,
           23,
-          24
+          24,
+          25,
+          26
         ],
         "label": "Чтение ответа",
-        "explanation": "При получении ответа сохраните статус, тело и ETag. В случае исключения сохраните причину отдельно в failure."
+        "explanation": "Сохраните статус, Content-Type, тело и исходный ETag. Ответы 404 и 500 отличаются от исключений клиента или сообщения. Исключения сохраняйте отдельно в failure."
       },
       {
         "lines": [
-          27,
-          28,
           29,
           30,
           31,
           32,
           33,
-          34
+          34,
+          35,
+          36
         ],
         "label": "Освобождение клиента",
         "explanation": "Если клиент успел создаться, закройте его и при успехе, и при ошибке. Исключение при закрытии сохраните в cleanup_failure."
       }
     ],
-    "outcome": "read_succeeded требует статуса 200 и отсутствия ошибки основного вызова. До использования данных проверьте тип и содержимое ответа.",
+    "outcome": "read_succeeded означает статус 200 без исключения основного вызова. Передайте content_type и response_text вызывающему коду для проверки формата и содержимого.",
     "caveat": "Передайте ошибки вызывающему коду. Сообщите о сбое закрытия отдельно, не записывайте секреты в журнал. У прокси и сервера могут быть свои тайм-ауты. Пример не запускался в SAP.",
     "references": [
       {

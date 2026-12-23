@@ -21,13 +21,13 @@ The deployment build uses Python's standard library only. Generated PDF and Anki
 
 ## Local preview and upload alternative
 
-Run `python scripts/build_site.py`, then `python -m http.server 8780 --bind 127.0.0.1 --directory dist`. Open `http://127.0.0.1:8780/`.
+Run `python scripts/build_site.py`, then `node tests/serve.cjs`. Open `http://127.0.0.1:8794/`. This loopback preview applies the built static headers and resolves the extensionless tool URLs. Press Ctrl+C to stop the preview before running browser tests. The Pages Function requires the separate runtime described in the [job preparation guide](Job_Preparation.md).
 
 The build also produces `dist.zip` for dashboard upload. Choose Git integration for automatic repository deployments. A Direct Upload project cannot later switch to Git integration without creating another project.
 
 ## Publication boundary
 
-The allowlist in `scripts/publication.py` publishes the entry pages, visuals, PDFs, flashcards, study/topic guides, public review notes and deployment guide. The site does not publish original personal documents, previous private Git history, task records, credentials or local progress exports. `deployment-manifest.json` records the published paths and hashes.
+The allowlist in `scripts/publication.py` publishes the entry pages, the single ABAP simulator worker at `assets/abap-simulator.js`, visuals, PDFs, flashcards, study/topic guides, public review notes and deployment guide. The site does not publish original personal documents, previous private Git history, task records, credentials or local progress exports. `deployment-manifest.json` records the published paths and hashes.
 
 This repository and a normal Pages deployment are public. Learner progress is stored in that browser on the site's origin, not sent to a server. The app has no progress import/export interface. Local HTML, different browsers and different devices keep separate progress until an account/synchronization feature is implemented.
 
@@ -39,7 +39,7 @@ Pages serves a [content security policy](https://developer.mozilla.org/en-US/doc
 
 ## Verification after deployment
 
-Open the production root and a question URL such as `/#q-CLOUD-01`. Test search, topic browsing, answer-display selection, both practice formats, diagram zoom and PDF/Anki downloads. Verify a nonexistent URL returns a real 404. Check the production deployment points to the intended Git commit and uses the requested hostname.
+Open the production root and a question URL such as `/#q-CLOUD-01`. Test search, topic browsing, answer-display selection, both practice formats, diagram zoom and PDF/Anki downloads. Open `/coding` and `/interview` in both languages and run a task under the production CSP. Verify a nonexistent URL returns a real 404. Check the production deployment points to the intended Git commit and uses the requested hostname.
 
 ## Official guidance
 

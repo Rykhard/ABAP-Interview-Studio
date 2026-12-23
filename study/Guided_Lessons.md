@@ -34,7 +34,7 @@ One HTTP request can carry independent outcomes.
 
 ### 3. B fails; A and C succeed
 
-The date check rejects B. Its failure does not require rollback of the two independent successful changesets.
+B fails the date check. The service processes all three independent changesets in this run. A and C can succeed without being rolled back with B.
 
 - **Order A:** Approved
 - **Order B:** Rejected
@@ -62,7 +62,7 @@ B fails again. None of the approvals from this shared changeset is committed. Co
 
 Verify persisted data, not just a successful HTTP response for the batch envelope.
 
-**Remember:** $batch groups transport. A changeset groups the atomic local outcome.
+**Remember:** $batch carries requests together. A changeset defines which local changes must succeed or fail together.
 
 **Scope:** Illustrative supported Fiori elements service, not a live SAP execution. Actual request layout depends on the client and service version. Remote commits are outside this rollback boundary.
 
@@ -1176,7 +1176,7 @@ Late numbering needs a complete identity mapping.
 
 ### 4. Return the saved identity
 
-The transaction saves successfully and the external consumer obtains the final key using the supported commit/key-conversion contract. It can now address order 4702; it must not treat H1 as a persistent key.
+The external EML consumer uses CONVERT KEY OF inside COMMIT ENTITIES BEGIN … END. Once the save succeeds, the consumer can use order key 4702. H1 was local to the original request.
 
 - **Parent content ID:** H1 was request-local
 - **Child relation:** 4702 / item 10 saved
@@ -1193,6 +1193,7 @@ Publish the final identity after successful saving.
 
 - [SAP: ADJUST_NUMBERS](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers)
 - [SAP: EML examples and derived identities](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md)
+- [SAP: COMMIT ENTITIES BEGIN, END](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html)
 
 ## Persist unfinished work without changing the active order
 
@@ -1248,7 +1249,7 @@ Correction must update both values and validation feedback.
 
 ### 5. Activate and save successfully
 
-The valid draft is activated and the active save succeeds. The draft is removed by the framework and 90 EUR becomes the committed business value.
+Activate transfers the validated draft values to the active buffer. In this example the save succeeds. The draft is removed and the active order now holds 90 EUR.
 
 - **Active amount:** 90 EUR committed
 - **Draft amount:** No remaining draft
@@ -1257,7 +1258,7 @@ The valid draft is activated and the active save succeeds. The draft is removed 
 
 Only successful activation and saving replace active state.
 
-**Remember:** Draft persistence protects unfinished work; successful activation makes the corrected values active.
+**Remember:** A draft preserves unfinished work. Activate transfers the validated change to the active buffer. A successful save persists it.
 
 **Scope:** Illustrative managed exclusive draft. Exact prepare execution, validation reuse, draft retention and lock timing depend on the release and BO configuration; applications must not directly edit draft tables.
 

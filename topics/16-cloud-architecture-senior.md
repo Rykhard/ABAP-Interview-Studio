@@ -179,7 +179,7 @@ Document call direction, allowed component relations and import order. A relatio
 - Distinguishes permission to call an interface from a promise of compatibility
 - Matches component boundaries to how releases actually work
 
-**Verification evidence:** A dependency graph without cycles, explicit component relations, a transport/import sequence, and compatibility checks against the prior delivered API snapshot.
+**Verification evidence:** Check for dependency cycles, document component relations and import order, compare released APIs with the last delivered snapshot and run regression tests using an existing consumer.
 
 **Read and verify this answer:**
 

@@ -145,7 +145,7 @@ I test the call through the base reference. If callers need a downcast or an und
 **Read and verify this answer:**
 
 - [SAP: Extending a subclass](https://help.sap.com/saphelp_em900/helpdata/en/2f/8bbf7bbb4111d2958600a0c94260a5/content.htm?no_cache=true) - Redefinition preserves the inherited method signature and applies to eligible instance methods.
-- [SAP: ABAP Doc class example and method uniqueness](https://help.sap.com/docs/SAP_NETWEAVER_740/468a97775123488ab3345a0c48cadd8f/f6fba4c6e1cb49c7b355319ac9c8d1cd.html) - The ABAP Doc example explicitly distinguishes ABAP's lack of method overloading from JavaDoc.
+- [SAP: ABAP Doc class example and method uniqueness](https://help.sap.com/docs/SAP_NETWEAVER_740/468a97775123488ab3345a0c48cadd8f/f6fba4c6e1cb49c7b355319ac9c8d1cd.html) - ABAP does not support overloading a method by changing its parameter list.
 
 <details>
 <summary>Visual: A concrete counterexample to substitutability</summary>
@@ -277,7 +277,7 @@ Invalid dependencies are rejected before use. In the successful test, the input 
 
 **Level:** Senior
 
-**Short answer:** NEW creates a fresh instance while CLASS-DATA remains shared within the internal session. A previous test can leave cached values behind. I prefer an instance dependency per test or reset unavoidable shared state explicitly, then test in different orders.
+**Short answer:** NEW creates a fresh instance, but CLASS-DATA remains shared within an internal session. A previous test can leave cached values behind. I inject a fresh dependency per test or explicitly reset shared state, then exercise both call sequences.
 
 **Reasoning and example:** The first test caches an approval limit of 100. The second supplies a limit of 200 and creates a new service. If that service still reads the cached 100, a request for 150 follows the wrong path.
 
@@ -296,7 +296,7 @@ I can inject a new limit provider for each test. If the application needs a cach
 - Does not assume NEW resets shared test state
 - Defines cache keys, lifetime and refresh rules
 
-**Verification evidence:** The suite passes individually, together, and with varied order without stale shared state.
+**Verification evidence:** Exercise calls A then B and B then A in separate scenarios. Both must give each call its expected result regardless of the order in which ABAP Unit runs the test methods.
 
 **Read and verify this answer:**
 

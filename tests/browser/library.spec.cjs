@@ -28,6 +28,8 @@ for (const [locale, width] of [['ru', 320], ['en', 768], ['ru', 1366]]) {
     await expect(page.locator('#q-FIORI-09 .row-summary')).toContainText('JSONModel');
     await fits(page);
     await page.locator('[data-review-code=FIORI-09]').click();
+    await expect(page.locator('.focused-card > h2')).toBeVisible();
+    await expect(page.locator('.focused-card h3.code-example-title')).toBeVisible();
     await expect(page.locator('.code-window')).toContainText('mvc:View');
     await fits(page);
     await page.locator('#questionTopic').click();
@@ -123,6 +125,68 @@ for (const locale of ['en', 'ru']) {
       return {incorrect, missing: [...expected.keys()]};
     });
     expect(counts).toEqual({incorrect:[], missing:[]});
+    expect(issues).toEqual([]);
+  });
+}
+
+for (const [locale,width] of [['ru',320],['en',1440]]) {
+  test(locale + ' topic families, sorting, subtopics and inline reading preserve context', async ({page}) => {
+    const issues = listen(page);
+    await page.setViewportSize({width,height:830});
+    await page.goto('/?lang=' + locale);
+    const order = page.locator('#topicOrder');
+    const cards = page.locator('.topic-card');
+    const ids = () => cards.evaluateAll(links => links.map(link => link.dataset.open));
+    const library = modules.paths.map(path=>path.topic).sort();
+    await expect(page.locator('.subject-group')).toHaveCount(4);
+    expect((await ids()).sort()).toEqual(library);
+    await expect(cards.first()).toHaveAttribute('data-open','abap');
+    await order.selectOption('title');
+    await expect(order).toBeFocused();
+    const titles = await cards.locator('strong').allTextContents();
+    expect(titles).toEqual([...titles].sort(new Intl.Collator(locale,{numeric:true,sensitivity:'base'}).compare));
+    expect((await ids()).sort()).toEqual(library);
+    await fits(page);
+    await order.selectOption('count');
+    const counts = (await cards.locator('.card-count').allTextContents()).map(s=>parseInt(s,10));
+    expect(counts).toEqual([...counts].sort((a,b)=>b-a));
+    await page.reload();
+    await expect(order).toHaveValue('count');
+    const sidebar = await page.locator('.nav-topic').evaluateAll(all=>all.map(x=>x.dataset.topic));
+    expect(await ids()).toEqual(sidebar);
+    await order.selectOption('subject');
+    await page.locator('[data-open=abap]').click();
+    await page.locator('#learnFilters summary').click();
+    await page.locator('#section').selectOption('abap-tables');
+    await expect(page).toHaveURL(/section=abap-tables/);
+    await page.locator('#learnFilters summary').click();
+    const button = page.locator('#q-ABAP-01 .row-more');
+    const block = page.locator('#brief-ABAP-01');
+    await expect(block).toBeHidden();
+    await button.focus();
+    await button.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded','true');
+    await expect(button).toBeFocused();
+    const question = await page.evaluate(()=>readStudioData('study-data').flatMap(x=>x.questions).find(q=>q.id==='ABAP-01'));
+    await expect(block).toContainText(question.detail.split('\n')[0]);
+    await expect(block).toContainText(question.pitfall);
+    await expect(page.locator('.brief-detail:visible')).toHaveCount(1);
+    await fits(page);
+    await page.locator('[data-review-code=ABAP-01]').click();
+    await page.locator('#questionTopic').click();
+    await expect(block).toBeVisible();
+    await button.press('Space');
+    await expect(block).toBeHidden();
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await button.click();
+    await expect(block).toBeVisible();
+    const animations = await page.locator('#q-ABAP-01').evaluate(row=>row.getAnimations({subtree:true})
+      .map(animation=>animation.animationName||animation.transitionProperty));
+    expect(animations).not.toContain('explain-rule');
+    expect(animations).not.toContain('transform');
+    await button.click();
+    await button.click();
+    await expect(block.locator('.brief-pitfall')).toHaveCount(1);
     expect(issues).toEqual([]);
   });
 }

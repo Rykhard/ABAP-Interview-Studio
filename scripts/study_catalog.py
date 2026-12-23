@@ -30,6 +30,9 @@ def catalog(modules):
 # Anki's TSV importer identifies an existing note by its first field. Keep
 # imported fronts stable when polishing a prompt in the app and handbook.
 LEGACY_ANKI_PROMPTS = {
+    "MODEL-02": "An approver may update organization A. Can an update move an order from A to B using only existing-instance authorization?",
+    "OPS-11": "A remote approval succeeded, but the RAP caller timed out. How should an operator recover?",
+    "OPS-18": "How would you communicate senior readiness when you can review code locally but cannot run SAP checks?",
     "CDS-03": "Association or join and how do you select cardinality?",
     "CDS-04": "Association versus composition in RAP?",
     "CDS-05": "What do interface composite consumption and projection mean?",

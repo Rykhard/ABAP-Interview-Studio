@@ -1,0 +1,2847 @@
+[
+  {
+    "id": "AGG-01",
+    "group": "aggregates",
+    "level": "core",
+    "minutes": 4,
+    "related": [
+      "ABAP-11",
+      "BASE-11"
+    ],
+    "en": {
+      "title": "Net movement in cents",
+      "task": "Sum every signed posting in lt_postings. Credits are negative. Return zero for an empty batch.",
+      "hint": "Start with the identity for addition.",
+      "why": "A REDUCE expression carries one running total. An empty table leaves its initial value untouched.",
+      "probe": "What would you group by if the file contained multiple currencies?"
+    },
+    "ru": {
+      "title": "Сальдо проводок в центах",
+      "task": "Сложите все значения lt_postings с учётом знака. Кредитовые суммы отрицательные. Для пустого пакета верните ноль.",
+      "hint": "Выберите начальное значение, которое не изменит сумму.",
+      "why": "В REDUCE на каждом шаге меняется только накопленная сумма. Для пустой таблицы остаётся начальное значение.",
+      "probe": "Как изменится группировка, если в файле несколько валют?"
+    },
+    "inputs": {
+      "lt_postings": "i[]"
+    },
+    "output": "i",
+    "solution": "result = REDUCE i(\n  INIT balance = 0\n  FOR amount IN lt_postings\n  NEXT balance = balance + amount ).",
+    "cases": [
+      {
+        "in": {
+          "lt_postings": [
+            120,
+            -30,
+            0,
+            85
+          ]
+        },
+        "out": 175
+      },
+      {
+        "in": {
+          "lt_postings": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_postings": [
+            -8
+          ]
+        },
+        "out": -8
+      },
+      {
+        "in": {
+          "lt_postings": [
+            -1,
+            -7
+          ]
+        },
+        "out": -8
+      },
+      {
+        "in": {
+          "lt_postings": [
+            -2,
+            2
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_postings": [
+            9,
+            9,
+            9
+          ]
+        },
+        "out": 27
+      },
+      {
+        "in": {
+          "lt_postings": [
+            0
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_postings": [
+            100,
+            -50,
+            -15
+          ]
+        },
+        "out": 35
+      }
+    ]
+  },
+  {
+    "id": "AGG-02",
+    "group": "aggregates",
+    "level": "core",
+    "minutes": 5,
+    "related": [
+      "BASE-11",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Largest signed price change",
+      "task": "Find the highest signed value in lt_changes. Return zero only for an empty list or a maximum of zero. Negative changes are valid.",
+      "hint": "Initialize from a real reading before comparing the rest.",
+      "why": "Using the first row avoids inventing a zero that defeats every negative change.",
+      "probe": "How would you return the row number of the first maximum as well?"
+    },
+    "ru": {
+      "title": "Наибольшее изменение цены",
+      "task": "Верните максимальное значение lt_changes с учётом знака. Если таблица пуста, верните ноль. Все изменения могут быть отрицательными.",
+      "hint": "Начните с первого реального значения.",
+      "why": "Если приравнять максимум к нулю, все отрицательные изменения проиграют значению, которого в таблице не было.",
+      "probe": "Как вместе с максимумом вернуть номер его первого появления?"
+    },
+    "inputs": {
+      "lt_changes": "i[]"
+    },
+    "output": "i",
+    "solution": "IF lt_changes IS INITIAL.\n  RETURN.\nENDIF.\nresult = lt_changes[ 1 ].\nLOOP AT lt_changes INTO DATA(change) FROM 2.\n  IF change > result.\n    result = change.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_changes": [
+            -8,
+            -2,
+            -6
+          ]
+        },
+        "out": -2
+      },
+      {
+        "in": {
+          "lt_changes": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_changes": [
+            -15
+          ]
+        },
+        "out": -15
+      },
+      {
+        "in": {
+          "lt_changes": [
+            3,
+            7,
+            5
+          ]
+        },
+        "out": 7
+      },
+      {
+        "in": {
+          "lt_changes": [
+            -5,
+            0
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_changes": [
+            12,
+            12,
+            1
+          ]
+        },
+        "out": 12
+      },
+      {
+        "in": {
+          "lt_changes": [
+            -1,
+            3,
+            14
+          ]
+        },
+        "out": 14
+      },
+      {
+        "in": {
+          "lt_changes": [
+            1,
+            0,
+            -12
+          ]
+        },
+        "out": 1
+      }
+    ]
+  },
+  {
+    "id": "AGG-03",
+    "group": "aggregates",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-12",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Separate receipts from issues",
+      "task": "In lt_moves positive quantities are receipts and negative quantities are issues. Return both totals as nonnegative values in inbound and outbound. Zeros change neither total.",
+      "hint": "For issues accumulate the magnitude, not the signed quantity.",
+      "why": "Separate accumulators preserve gross movement. Netting first would hide offsetting quantities.",
+      "probe": "How would unit conversion affect when you add a line?"
+    },
+    "ru": {
+      "title": "Приход и расход по отдельности",
+      "task": "В lt_moves положительное количество означает приход, отрицательное — расход. Верните две неотрицательные суммы в полях inbound и outbound. Нули можно пропустить.",
+      "hint": "Для расхода складывайте абсолютные значения.",
+      "why": "Две суммы сохраняют обороты по каждому направлению. Общее сальдо скрыло бы взаимно погашающие движения.",
+      "probe": "На каком этапе вы привели бы количества к одной единице измерения?"
+    },
+    "types": {
+      "ty_flow": {
+        "inbound": "i",
+        "outbound": "i"
+      }
+    },
+    "inputs": {
+      "lt_moves": "i[]"
+    },
+    "output": "ty_flow",
+    "solution": "LOOP AT lt_moves INTO DATA(qty).\n  IF qty > 0.\n    result-inbound += qty.\n  ELSEIF qty < 0.\n    result-outbound += abs( qty ).\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_moves": [
+            2,
+            -2,
+            3,
+            -4
+          ]
+        },
+        "out": {
+          "inbound": 5,
+          "outbound": 6
+        }
+      },
+      {
+        "in": {
+          "lt_moves": []
+        },
+        "out": {
+          "inbound": 0,
+          "outbound": 0
+        }
+      },
+      {
+        "in": {
+          "lt_moves": [
+            -5
+          ]
+        },
+        "out": {
+          "inbound": 0,
+          "outbound": 5
+        }
+      },
+      {
+        "in": {
+          "lt_moves": [
+            -5,
+            -2,
+            0
+          ]
+        },
+        "out": {
+          "inbound": 0,
+          "outbound": 7
+        }
+      },
+      {
+        "in": {
+          "lt_moves": [
+            10,
+            10
+          ]
+        },
+        "out": {
+          "inbound": 20,
+          "outbound": 0
+        }
+      },
+      {
+        "in": {
+          "lt_moves": [
+            0
+          ]
+        },
+        "out": {
+          "inbound": 0,
+          "outbound": 0
+        }
+      },
+      {
+        "in": {
+          "lt_moves": [
+            -100,
+            100
+          ]
+        },
+        "out": {
+          "inbound": 100,
+          "outbound": 100
+        }
+      },
+      {
+        "in": {
+          "lt_moves": [
+            30,
+            0,
+            14,
+            -3
+          ]
+        },
+        "out": {
+          "inbound": 44,
+          "outbound": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "AGG-04",
+    "group": "aggregates",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "ABAP-12",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Stock after each movement",
+      "task": "Start at opening. Apply the signed lt_deltas in order. Return the stock after each movement, excluding the opening balance. Keep zero movements and negative balances.",
+      "hint": "The balance lives across iterations. The output needs a new row on every pass.",
+      "why": "A running balance avoids recomputing each prefix. Each result depends on the order of the input.",
+      "probe": "If two postings have the same timestamp, which extra ordering rule would you ask for?"
+    },
+    "ru": {
+      "title": "Остаток после каждого движения",
+      "task": "Начните с opening. По порядку примените изменения из lt_deltas и верните остаток после каждого движения. Начальный остаток отдельно не добавляйте. Сохраняйте нулевые движения и отрицательные остатки.",
+      "hint": "Обновляйте один остаток и добавляйте строку на каждом шаге.",
+      "why": "Накопление за один проход избавляет от повторного суммирования с начала. Порядок входных строк влияет на результат.",
+      "probe": "Что определит порядок двух проводок с одинаковым временем?"
+    },
+    "inputs": {
+      "opening": "i",
+      "lt_deltas": "i[]"
+    },
+    "output": "i[]",
+    "solution": "DATA(balance) = opening.\nLOOP AT lt_deltas INTO DATA(delta).\n  balance += delta.\n  APPEND balance TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "opening": 10,
+          "lt_deltas": [
+            3,
+            -6,
+            0,
+            -8
+          ]
+        },
+        "out": [
+          13,
+          7,
+          7,
+          -1
+        ]
+      },
+      {
+        "in": {
+          "opening": 0,
+          "lt_deltas": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "opening": 7,
+          "lt_deltas": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "opening": -4,
+          "lt_deltas": [
+            5,
+            6
+          ]
+        },
+        "out": [
+          1,
+          7
+        ]
+      },
+      {
+        "in": {
+          "opening": 0,
+          "lt_deltas": [
+            0
+          ]
+        },
+        "out": [
+          0
+        ]
+      },
+      {
+        "in": {
+          "opening": 1,
+          "lt_deltas": [
+            5,
+            -5
+          ]
+        },
+        "out": [
+          6,
+          1
+        ]
+      },
+      {
+        "in": {
+          "opening": 4,
+          "lt_deltas": [
+            -4,
+            -3,
+            2
+          ]
+        },
+        "out": [
+          0,
+          -3,
+          -1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-05",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "ABAP-01",
+      "BASE-11"
+    ],
+    "en": {
+      "title": "First capacity breach",
+      "task": "Apply lt_usage in order. A positive entry reserves space and a negative entry releases space. Starting from zero, return the first one-based row where usage strictly exceeds capacity. Return zero if it never does.",
+      "hint": "Check the running total before moving to the next row.",
+      "why": "The first breach can disappear after a release. Stop as soon as the condition is true, even if the final total would fit.",
+      "probe": "What if you need to report the largest breach instead?"
+    },
+    "ru": {
+      "title": "Первое превышение лимита",
+      "task": "В lt_usage положительное значение занимает место, отрицательное освобождает его. Начните с нуля. Верните номер первой строки с единицы, после которой сумма строго больше capacity. Если превышения нет, верните ноль.",
+      "hint": "Сверяйте накопленное значение с лимитом после каждой строки.",
+      "why": "Позднее освобождение места может скрыть нарушение. Как только сумма превысила лимит, сохраните индекс и завершите цикл.",
+      "probe": "Что изменится, если нужен размер максимального превышения?"
+    },
+    "inputs": {
+      "lt_usage": "i[]",
+      "capacity": "i"
+    },
+    "output": "i",
+    "solution": "DATA usage TYPE i.\n\nLOOP AT lt_usage INTO DATA(delta).\n  usage += delta.\n  IF usage > capacity.\n    result = sy-tabix.\n    EXIT.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_usage": [
+            3,
+            2,
+            1,
+            -6
+          ],
+          "capacity": 5
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_usage": [],
+          "capacity": 3
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_usage": [
+            3
+          ],
+          "capacity": 3
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_usage": [
+            1
+          ],
+          "capacity": 0
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_usage": [
+            0,
+            0
+          ],
+          "capacity": 0
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_usage": [
+            7,
+            -7,
+            8
+          ],
+          "capacity": 6
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_usage": [
+            5,
+            -2,
+            2
+          ],
+          "capacity": 5
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_usage": [
+            3,
+            -1,
+            3,
+            1
+          ],
+          "capacity": 5
+        },
+        "out": 4
+      }
+    ]
+  },
+  {
+    "id": "AGG-06",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "ABAP-01",
+      "BASE-11"
+    ],
+    "en": {
+      "title": "Longest run of failed jobs",
+      "task": "lt_results is chronological. Return the longest uninterrupted run of ERROR statuses. Any other status ends a run, including SKIPPED. An empty log gives zero.",
+      "hint": "Track both the current length and the best length seen.",
+      "why": "Updating the maximum on each failure handles a run that reaches the end of the file.",
+      "probe": "What state would you retain when the log arrives in pages?"
+    },
+    "ru": {
+      "title": "Самая длинная серия сбоев",
+      "task": "В lt_results статусы идут по времени. Верните максимальное число ERROR подряд. Любой другой статус, включая SKIPPED, прерывает серию. Для пустого журнала верните ноль.",
+      "hint": "Храните длину текущей серии и лучший результат.",
+      "why": "Если обновлять максимум при каждом сбое, последняя серия тоже попадёт в расчёт.",
+      "probe": "Что нужно сохранить между страницами журнала?"
+    },
+    "inputs": {
+      "lt_results": "string[]"
+    },
+    "output": "i",
+    "solution": "CONSTANTS co_error TYPE string VALUE `ERROR`.\nDATA run_length TYPE i.\n\nLOOP AT lt_results INTO DATA(status).\n  IF status = co_error.\n    run_length += 1.\n    result = nmax( val1 = result val2 = run_length ).\n  ELSE.\n    CLEAR run_length.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_results": [
+            "ERROR",
+            "SKIPPED",
+            "ERROR",
+            "ERROR"
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_results": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_results": [
+            "ERROR"
+          ]
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_results": [
+            "OK"
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_results": [
+            "ERROR",
+            "ERROR",
+            "ERROR"
+          ]
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_results": [
+            "ERROR",
+            "ERROR",
+            "OK",
+            "ERROR"
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_results": [
+            "OK",
+            "SKIPPED",
+            "ERROR",
+            "OK"
+          ]
+        },
+        "out": 1
+      }
+    ]
+  },
+  {
+    "id": "AGG-07",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-01",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Compress occupied slots",
+      "task": "Return occupied slot numbers as ascending, inclusive runs in fields first and last. lt_slots may be unsorted, contain duplicates and include zero. Represent a lone slot as a one-number run.",
+      "hint": "Sort once. Extend the current run or emit it when a gap appears.",
+      "why": "Initialize from the first slot and flush the last run after the loop. Repeated numbers never start a fresh run.",
+      "probe": "How would the algorithm change for intervals that already have a start and end?"
+    },
+    "ru": {
+      "title": "Сжатие занятых слотов",
+      "task": "Соберите номера из lt_slots в интервалы без пропусков. Верните их по возрастанию, включая обе границы first и last. Возможны повторы, ноль и любой порядок. У одиночного номера границы совпадают.",
+      "hint": "Отсортируйте номера. При разрыве сохраните текущий интервал.",
+      "why": "Начните с первого номера и не забудьте последний интервал после цикла. Повтор номера не открывает новый интервал.",
+      "probe": "Как объединить входные строки, если в каждой уже есть начало и конец?"
+    },
+    "types": {
+      "ty_span": {
+        "first": "i",
+        "last": "i"
+      }
+    },
+    "inputs": {
+      "lt_slots": "i[]"
+    },
+    "output": "ty_span[]",
+    "solution": "DATA ls_span TYPE ty_span.\n\nSORT lt_slots BY table_line.\nLOOP AT lt_slots INTO DATA(slot).\n  IF sy-tabix = 1.\n    ls_span-first = slot.\n  ELSEIF slot > ls_span-last + 1.\n    APPEND ls_span TO result.\n    ls_span-first = slot.\n  ENDIF.\n  ls_span-last = slot.\nENDLOOP.\nIF lt_slots IS NOT INITIAL.\n  APPEND ls_span TO result.\nENDIF.",
+    "cases": [
+      {
+        "in": {
+          "lt_slots": [
+            4,
+            2,
+            2,
+            5,
+            1,
+            7
+          ]
+        },
+        "out": [
+          {
+            "first": 1,
+            "last": 2
+          },
+          {
+            "first": 4,
+            "last": 5
+          },
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_slots": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_slots": [
+            0
+          ]
+        },
+        "out": [
+          {
+            "first": 0,
+            "last": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_slots": [
+            3,
+            3
+          ]
+        },
+        "out": [
+          {
+            "first": 3,
+            "last": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_slots": [
+            2,
+            1,
+            0
+          ]
+        },
+        "out": [
+          {
+            "first": 0,
+            "last": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_slots": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "out": [
+          {
+            "first": 1,
+            "last": 1
+          },
+          {
+            "first": 3,
+            "last": 3
+          },
+          {
+            "first": 5,
+            "last": 5
+          },
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_slots": [
+            9,
+            8,
+            4,
+            0,
+            4
+          ]
+        },
+        "out": [
+          {
+            "first": 0,
+            "last": 0
+          },
+          {
+            "first": 4,
+            "last": 4
+          },
+          {
+            "first": 8,
+            "last": 9
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_slots": [
+            -3,
+            -2,
+            0
+          ]
+        },
+        "out": [
+          {
+            "first": -3,
+            "last": -2
+          },
+          {
+            "first": 0,
+            "last": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-08",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "ABAP-11",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Rolling meter totals",
+      "task": "For each complete window of width rows in lt_readings, append its sum. Keep input order. Return an empty table if width is less than one or exceeds the row count.",
+      "hint": "Once a window is full, subtract the value leaving it.",
+      "why": "Each reading enters the total once and leaves at most once. Window width no longer multiplies the work.",
+      "probe": "Can you keep the same running time when earlier readings are available only as a stream?"
+    },
+    "ru": {
+      "title": "Сумма в скользящем окне",
+      "task": "Для каждого полного окна шириной width строк в lt_readings добавьте его сумму. Сохраните входной порядок. Если width меньше единицы или больше числа строк, верните пустую таблицу.",
+      "hint": "Для нового окна вычтите значение, которое из него вышло.",
+      "why": "Каждое показание прибавляется один раз и вычитается максимум один раз. Время работы растёт линейно с числом строк.",
+      "probe": "Как хранить предыдущие значения, если данные приходят потоком?"
+    },
+    "inputs": {
+      "lt_readings": "i[]",
+      "width": "i"
+    },
+    "output": "i[]",
+    "solution": "DATA window_sum TYPE i.\n\nIF width < 1 OR width > lines( lt_readings ).\n  RETURN.\nENDIF.\nLOOP AT lt_readings INTO DATA(reading).\n  IF sy-tabix > width.\n    window_sum -= lt_readings[ sy-tabix - width ].\n  ENDIF.\n  window_sum += reading.\n  IF sy-tabix >= width.\n    APPEND window_sum TO result.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_readings": [
+            1,
+            2,
+            -1,
+            4,
+            0
+          ],
+          "width": 3
+        },
+        "out": [
+          2,
+          5,
+          3
+        ]
+      },
+      {
+        "in": {
+          "lt_readings": [],
+          "width": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_readings": [
+            1,
+            2
+          ],
+          "width": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_readings": [
+            7,
+            8,
+            9
+          ],
+          "width": 1
+        },
+        "out": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "in": {
+          "lt_readings": [
+            7,
+            -7,
+            2
+          ],
+          "width": 3
+        },
+        "out": [
+          2
+        ]
+      },
+      {
+        "in": {
+          "lt_readings": [
+            5
+          ],
+          "width": 2
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_readings": [
+            6,
+            0,
+            2,
+            5
+          ],
+          "width": 2
+        },
+        "out": [
+          6,
+          2,
+          7
+        ]
+      },
+      {
+        "in": {
+          "lt_readings": [
+            -1,
+            -1,
+            -1
+          ],
+          "width": 2
+        },
+        "out": [
+          -2,
+          -2
+        ]
+      },
+      {
+        "in": {
+          "lt_readings": [
+            2147483647,
+            1
+          ],
+          "width": 1
+        },
+        "out": [
+          2147483647,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-09",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "BASE-09",
+      "ABAP-02"
+    ],
+    "en": {
+      "title": "Net quantity per plant",
+      "task": "Sum signed qty by plant in lt_moves. Return one row per plant in ascending plant order, including a blank plant or a zero total. All quantities use the same unit.",
+      "hint": "A sorted table with a unique plant key can accumulate a numeric non-key field.",
+      "why": "COLLECT inserts a new key or adds the numeric non-key fields. The sorted key determines output order.",
+      "probe": "What happens if someone adds a second numeric field that must not be summed?"
+    },
+    "ru": {
+      "title": "Количество по заводам",
+      "task": "Сложите qty из lt_moves по каждому plant с учётом знака. Верните по одной строке на завод в порядке возрастания plant. Сохраните пустой ключ и нулевые итоги. Единица измерения общая.",
+      "hint": "Попробуйте сортированную таблицу с уникальным ключом plant.",
+      "why": "COLLECT добавляет новую строку или суммирует числовые поля вне ключа. Порядок задаёт ключ сортированной таблицы.",
+      "probe": "Что произойдёт при добавлении числового поля, которое нельзя суммировать?"
+    },
+    "types": {
+      "ty_move": {
+        "plant": "string",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "lt_moves": "ty_move[]"
+    },
+    "output": "ty_move[]",
+    "solution": "DATA lt_totals TYPE SORTED TABLE OF ty_move WITH UNIQUE KEY plant.\n\nLOOP AT lt_moves INTO DATA(ls_move).\n  COLLECT ls_move INTO lt_totals.\nENDLOOP.\nresult = lt_totals.",
+    "cases": [
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "B",
+              "qty": 6
+            },
+            {
+              "plant": "A",
+              "qty": 3
+            },
+            {
+              "plant": "B",
+              "qty": -4
+            },
+            {
+              "plant": "C",
+              "qty": 2
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "A",
+            "qty": 3
+          },
+          {
+            "plant": "B",
+            "qty": 2
+          },
+          {
+            "plant": "C",
+            "qty": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "Z",
+              "qty": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "Z",
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "X",
+              "qty": 1
+            },
+            {
+              "plant": "X",
+              "qty": 2
+            },
+            {
+              "plant": "X",
+              "qty": -3
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "X",
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "D",
+              "qty": -5
+            },
+            {
+              "plant": "C",
+              "qty": -7
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "C",
+            "qty": -7
+          },
+          {
+            "plant": "D",
+            "qty": -5
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "A",
+              "qty": -1
+            },
+            {
+              "plant": "B",
+              "qty": -3
+            },
+            {
+              "plant": "A",
+              "qty": -8
+            },
+            {
+              "plant": "B",
+              "qty": -1
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "A",
+            "qty": -9
+          },
+          {
+            "plant": "B",
+            "qty": -4
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "R",
+              "qty": 7
+            },
+            {
+              "plant": "Q",
+              "qty": 7
+            },
+            {
+              "plant": "R",
+              "qty": 7
+            },
+            {
+              "plant": "B",
+              "qty": 14
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "B",
+            "qty": 14
+          },
+          {
+            "plant": "Q",
+            "qty": 7
+          },
+          {
+            "plant": "R",
+            "qty": 14
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "",
+              "qty": 0
+            },
+            {
+              "plant": "H",
+              "qty": 1
+            },
+            {
+              "plant": "",
+              "qty": 5
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "",
+            "qty": 5
+          },
+          {
+            "plant": "H",
+            "qty": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-10",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 11,
+    "related": [
+      "BASE-09",
+      "BASE-11"
+    ],
+    "en": {
+      "title": "Range of quantities at each plant",
+      "task": "For each plant in lt_moves return its lowest and highest signed qty. Keep the order of the first appearance of each plant, even when its rows are interleaved.",
+      "hint": "Group in the original order and initialize both bounds from a member of the group.",
+      "why": "The representative row supplies real starting values. The member loop never mixes measurements from different plants.",
+      "probe": "How would a blank plant be handled if it meant unknown rather than a real key?"
+    },
+    "ru": {
+      "title": "Диапазон количеств по заводам",
+      "task": "Для каждого plant из lt_moves верните минимум lowest и максимум highest поля qty. Порядок заводов задаёт их первое появление, даже если строки перемешаны.",
+      "hint": "Обходите группы в исходном порядке. Начните обе границы со значения внутри группы.",
+      "why": "Первая строка группы даёт реальные начальные значения. Внутренний цикл видит только строки текущего завода.",
+      "probe": "Что изменить, если пустой завод означает неизвестное значение и такие строки нельзя объединять?"
+    },
+    "types": {
+      "ty_move": {
+        "plant": "string",
+        "qty": "i"
+      },
+      "ty_stats": {
+        "plant": "string",
+        "lowest": "i",
+        "highest": "i"
+      }
+    },
+    "inputs": {
+      "lt_moves": "ty_move[]"
+    },
+    "output": "ty_stats[]",
+    "solution": "LOOP AT lt_moves INTO DATA(ls_move) GROUP BY ls_move-plant.\n  DATA(ls_stats) = VALUE ty_stats( plant   = ls_move-plant\n                                   lowest  = ls_move-qty\n                                   highest = ls_move-qty ).\n  LOOP AT GROUP ls_move INTO DATA(ls_member).\n    ls_stats-lowest = nmin( val1 = ls_stats-lowest val2 = ls_member-qty ).\n    ls_stats-highest = nmax( val1 = ls_stats-highest val2 = ls_member-qty ).\n  ENDLOOP.\n  APPEND ls_stats TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "B",
+              "qty": 6
+            },
+            {
+              "plant": "A",
+              "qty": 3
+            },
+            {
+              "plant": "B",
+              "qty": -4
+            },
+            {
+              "plant": "C",
+              "qty": 2
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "B",
+            "lowest": -4,
+            "highest": 6
+          },
+          {
+            "plant": "A",
+            "lowest": 3,
+            "highest": 3
+          },
+          {
+            "plant": "C",
+            "lowest": 2,
+            "highest": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "Z",
+              "qty": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "Z",
+            "lowest": 0,
+            "highest": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "X",
+              "qty": 1
+            },
+            {
+              "plant": "X",
+              "qty": 2
+            },
+            {
+              "plant": "X",
+              "qty": -3
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "X",
+            "lowest": -3,
+            "highest": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "D",
+              "qty": -5
+            },
+            {
+              "plant": "C",
+              "qty": -7
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "D",
+            "lowest": -5,
+            "highest": -5
+          },
+          {
+            "plant": "C",
+            "lowest": -7,
+            "highest": -7
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "A",
+              "qty": -1
+            },
+            {
+              "plant": "B",
+              "qty": -3
+            },
+            {
+              "plant": "A",
+              "qty": -8
+            },
+            {
+              "plant": "B",
+              "qty": -1
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "A",
+            "lowest": -8,
+            "highest": -1
+          },
+          {
+            "plant": "B",
+            "lowest": -3,
+            "highest": -1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "R",
+              "qty": 7
+            },
+            {
+              "plant": "Q",
+              "qty": 7
+            },
+            {
+              "plant": "R",
+              "qty": 7
+            },
+            {
+              "plant": "B",
+              "qty": 14
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "R",
+            "lowest": 7,
+            "highest": 7
+          },
+          {
+            "plant": "Q",
+            "lowest": 7,
+            "highest": 7
+          },
+          {
+            "plant": "B",
+            "lowest": 14,
+            "highest": 14
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_moves": [
+            {
+              "plant": "",
+              "qty": 0
+            },
+            {
+              "plant": "H",
+              "qty": 1
+            },
+            {
+              "plant": "",
+              "qty": 5
+            }
+          ]
+        },
+        "out": [
+          {
+            "plant": "",
+            "lowest": 0,
+            "highest": 5
+          },
+          {
+            "plant": "H",
+            "lowest": 1,
+            "highest": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-11",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "BASE-09",
+      "ABAP-02"
+    ],
+    "en": {
+      "title": "Orders with a duplicate product",
+      "task": "Return each order_id that contains the same sku on at least two lines of lt_items. Return each qualifying order once, sorted by order_id. Reuse across different orders is allowed.",
+      "hint": "Sort by both fields so identical pairs sit together.",
+      "why": "The previous pair detects a duplicate. A separate flag suppresses further duplicates for the same order, including a different repeated product.",
+      "probe": "How would this change if you could not reorder the input?"
+    },
+    "ru": {
+      "title": "Заказы с повтором товара",
+      "task": "Верните order_id заказов, в которых один sku встречается хотя бы дважды в lt_items. Каждый заказ выведите один раз, по возрастанию order_id. Повтор sku в разных заказах допустим.",
+      "hint": "Отсортируйте по обоим полям, чтобы одинаковые пары оказались рядом.",
+      "why": "Предыдущая пара позволяет обнаружить повтор, а флаг исключает второй вывод заказа, даже если в нём повторился другой товар.",
+      "probe": "Как решить задачу, если менять порядок входных строк нельзя?"
+    },
+    "types": {
+      "ty_item": {
+        "order_id": "string",
+        "sku": "string"
+      }
+    },
+    "inputs": {
+      "lt_items": "ty_item[]"
+    },
+    "output": "string[]",
+    "solution": "DATA ls_previous TYPE ty_item.\nDATA listed TYPE abap_bool.\n\nSORT lt_items BY order_id sku.\nLOOP AT lt_items INTO DATA(ls_item).\n  IF sy-tabix = 1 OR ls_item-order_id <> ls_previous-order_id.\n    CLEAR listed.\n  ELSEIF ls_item-sku = ls_previous-sku AND listed = abap_false.\n    APPEND ls_item-order_id TO result.\n    listed = abap_true.\n  ENDIF.\n  ls_previous = ls_item.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_items": [
+            {
+              "order_id": "B",
+              "sku": "P"
+            },
+            {
+              "order_id": "A",
+              "sku": "X"
+            },
+            {
+              "order_id": "B",
+              "sku": "P"
+            },
+            {
+              "order_id": "A",
+              "sku": "Y"
+            },
+            {
+              "order_id": "A",
+              "sku": "X"
+            }
+          ]
+        },
+        "out": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "in": {
+          "lt_items": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "order_id": "A",
+              "sku": "X"
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "order_id": "B",
+              "sku": "X"
+            },
+            {
+              "order_id": "A",
+              "sku": "X"
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "order_id": "A",
+              "sku": "X"
+            },
+            {
+              "order_id": "A",
+              "sku": "X"
+            },
+            {
+              "order_id": "A",
+              "sku": "X"
+            },
+            {
+              "order_id": "A",
+              "sku": "Y"
+            },
+            {
+              "order_id": "A",
+              "sku": "Y"
+            }
+          ]
+        },
+        "out": [
+          "A"
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "order_id": "",
+              "sku": ""
+            },
+            {
+              "order_id": "",
+              "sku": ""
+            }
+          ]
+        },
+        "out": [
+          ""
+        ]
+      },
+      {
+        "in": {
+          "lt_items": [
+            {
+              "order_id": "B",
+              "sku": "Q"
+            },
+            {
+              "order_id": "B",
+              "sku": "P"
+            },
+            {
+              "order_id": "B",
+              "sku": "Q"
+            }
+          ]
+        },
+        "out": [
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-12",
+    "group": "aggregates",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "BASE-09",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Dense ranking for a dispatch board",
+      "task": "Sort lt_scores by descending points and ascending agent within ties. Return agent and ranking. Start at one, use the same rank for equal scores, then increase by one without gaps. Each agent occurs once.",
+      "hint": "A change in score advances the rank. A change in row number alone does not.",
+      "why": "Sorting gives adjacent ties a common boundary. Comparing scores avoids skipping a rank after a tie.",
+      "probe": "How would you implement competition ranking, where two first places are followed by third?"
+    },
+    "ru": {
+      "title": "Рейтинг без пропусков",
+      "task": "Расположите lt_scores по убыванию points, при равенстве по возрастанию agent. Верните agent и место ranking с единицы. Одинаковые баллы дают одинаковое место. Следующее место идёт без пропусков. Строка на участника одна.",
+      "hint": "Меняйте место только при смене числа баллов.",
+      "why": "Сортировка собирает равные баллы рядом. Сравнение с предыдущим значением позволяет увеличить место один раз на всю группу.",
+      "probe": "Как получить спортивный рейтинг, где после двух первых мест идёт третье?"
+    },
+    "types": {
+      "ty_score": {
+        "agent": "string",
+        "points": "i"
+      },
+      "ty_rank": {
+        "agent": "string",
+        "ranking": "i"
+      }
+    },
+    "inputs": {
+      "lt_scores": "ty_score[]"
+    },
+    "output": "ty_rank[]",
+    "solution": "DATA ranking TYPE i.\nDATA previous_points TYPE i.\n\nSORT lt_scores BY points DESCENDING agent ASCENDING.\nLOOP AT lt_scores INTO DATA(ls_score).\n  IF sy-tabix = 1 OR ls_score-points <> previous_points.\n    ranking += 1.\n    previous_points = ls_score-points.\n  ENDIF.\n  APPEND VALUE #( agent = ls_score-agent ranking = ranking ) TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": 4
+            },
+            {
+              "agent": "Y",
+              "points": 7
+            },
+            {
+              "agent": "X",
+              "points": 7
+            },
+            {
+              "agent": "W",
+              "points": 1
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "X",
+            "ranking": 1
+          },
+          {
+            "agent": "Y",
+            "ranking": 1
+          },
+          {
+            "agent": "Z",
+            "ranking": 2
+          },
+          {
+            "agent": "W",
+            "ranking": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "Z",
+            "ranking": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": 0
+            },
+            {
+              "agent": "Y",
+              "points": 0
+            },
+            {
+              "agent": "X",
+              "points": 0
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "X",
+            "ranking": 1
+          },
+          {
+            "agent": "Y",
+            "ranking": 1
+          },
+          {
+            "agent": "Z",
+            "ranking": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": -5
+            },
+            {
+              "agent": "Y",
+              "points": 0
+            },
+            {
+              "agent": "X",
+              "points": -1
+            },
+            {
+              "agent": "W",
+              "points": -5
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "Y",
+            "ranking": 1
+          },
+          {
+            "agent": "X",
+            "ranking": 2
+          },
+          {
+            "agent": "W",
+            "ranking": 3
+          },
+          {
+            "agent": "Z",
+            "ranking": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": 1
+            },
+            {
+              "agent": "Y",
+              "points": 2
+            },
+            {
+              "agent": "X",
+              "points": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "X",
+            "ranking": 1
+          },
+          {
+            "agent": "Y",
+            "ranking": 2
+          },
+          {
+            "agent": "Z",
+            "ranking": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": -1
+            },
+            {
+              "agent": "Y",
+              "points": -3
+            },
+            {
+              "agent": "X",
+              "points": -5
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "Z",
+            "ranking": 1
+          },
+          {
+            "agent": "Y",
+            "ranking": 2
+          },
+          {
+            "agent": "X",
+            "ranking": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_scores": [
+            {
+              "agent": "Z",
+              "points": 0
+            },
+            {
+              "agent": "Y",
+              "points": 4
+            },
+            {
+              "agent": "X",
+              "points": 0
+            },
+            {
+              "agent": "W",
+              "points": 2
+            },
+            {
+              "agent": "V",
+              "points": 4
+            },
+            {
+              "agent": "U",
+              "points": 8
+            }
+          ]
+        },
+        "out": [
+          {
+            "agent": "U",
+            "ranking": 1
+          },
+          {
+            "agent": "V",
+            "ranking": 2
+          },
+          {
+            "agent": "Y",
+            "ranking": 2
+          },
+          {
+            "agent": "W",
+            "ranking": 3
+          },
+          {
+            "agent": "X",
+            "ranking": 4
+          },
+          {
+            "agent": "Z",
+            "ranking": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-13",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-01",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Lower median for delivery times",
+      "task": "Sort delivery times in lt_durations conceptually. Return the middle observation or the lower of the two middle observations for an even count. Return zero for an empty table.",
+      "hint": "Derive a one-based index from the number of observations. Use integer division.",
+      "why": "The index (n + 1) DIV 2 is valid for both nonempty cases. Taking an actual row avoids inventing an unobserved duration.",
+      "probe": "When would a percentile be more useful than this median?"
+    },
+    "ru": {
+      "title": "Нижняя медиана времени доставки",
+      "task": "Расположите lt_durations по возрастанию и верните значение в середине списка. При чётном числе строк берите меньшее из двух центральных значений. Для пустой таблицы верните ноль.",
+      "hint": "Рассчитайте позицию с единицы, используя целочисленное деление.",
+      "why": "Формула (n + 1) DIV 2 подходит для обоих вариантов с непустой таблицей. Результат всегда встречался в исходных данных.",
+      "probe": "В каком случае время доставки лучше описать другим процентилем?"
+    },
+    "inputs": {
+      "lt_durations": "i[]"
+    },
+    "output": "i",
+    "solution": "IF lt_durations IS INITIAL.\n  RETURN.\nENDIF.\nSORT lt_durations BY table_line.\nDATA(middle) = ( lines( lt_durations ) + 1 ) DIV 2.\nresult = lt_durations[ middle ].",
+    "cases": [
+      {
+        "in": {
+          "lt_durations": [
+            14,
+            8,
+            1,
+            9
+          ]
+        },
+        "out": 8
+      },
+      {
+        "in": {
+          "lt_durations": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_durations": [
+            11
+          ]
+        },
+        "out": 11
+      },
+      {
+        "in": {
+          "lt_durations": [
+            8,
+            2,
+            3
+          ]
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_durations": [
+            2,
+            2,
+            2,
+            99
+          ]
+        },
+        "out": 2
+      },
+      {
+        "in": {
+          "lt_durations": [
+            1,
+            40
+          ]
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_durations": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        "out": 3
+      },
+      {
+        "in": {
+          "lt_durations": [
+            0,
+            0,
+            9
+          ]
+        },
+        "out": 0
+      }
+    ]
+  },
+  {
+    "id": "AGG-14",
+    "group": "aggregates",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "BASE-09",
+      "ABAP-01"
+    ],
+    "en": {
+      "title": "Total downtime without overlap",
+      "task": "Each lt_windows row covers [start_at, end_at) in minutes, with end_at at least start_at. Compute the number of minutes covered by any outage. Intervals can overlap, be nested or touch. Count a minute only once.",
+      "hint": "After sorting by start, keep the farthest covered end.",
+      "why": "An overlapping row contributes only its tail beyond the current end. A contained interval must never shrink that end.",
+      "probe": "How could you return the merged intervals as well as their total length?"
+    },
+    "ru": {
+      "title": "Длительность простоя без двойного счёта",
+      "task": "В lt_windows заданы интервалы простоя в минутах от start_at включительно до end_at исключительно. Конец не раньше начала. Найдите общую длительность. Интервалы могут пересекаться, соприкасаться или входить друг в друга.",
+      "hint": "После сортировки по началу храните самую дальнюю правую границу.",
+      "why": "У пересекающегося интервала учитывайте только часть за правой границей. Вложенный интервал не должен сдвинуть её назад.",
+      "probe": "Как вместе с длительностью вернуть объединённые интервалы?"
+    },
+    "types": {
+      "ty_window": {
+        "start_at": "i",
+        "end_at": "i"
+      }
+    },
+    "inputs": {
+      "lt_windows": "ty_window[]"
+    },
+    "output": "i",
+    "solution": "DATA covered_until TYPE i.\n\nSORT lt_windows BY start_at.\nLOOP AT lt_windows INTO DATA(ls_window).\n  IF sy-tabix = 1 OR ls_window-start_at > covered_until.\n    covered_until = ls_window-start_at.\n  ENDIF.\n  IF ls_window-end_at > covered_until.\n    result += ls_window-end_at - covered_until.\n    covered_until = ls_window-end_at.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": 6,
+              "end_at": 11
+            },
+            {
+              "start_at": 1,
+              "end_at": 4
+            },
+            {
+              "start_at": 3,
+              "end_at": 7
+            },
+            {
+              "start_at": 9,
+              "end_at": 9
+            }
+          ]
+        },
+        "out": 10
+      },
+      {
+        "in": {
+          "lt_windows": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": 4,
+              "end_at": 4
+            }
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": 4,
+              "end_at": 8
+            },
+            {
+              "start_at": 0,
+              "end_at": 4
+            }
+          ]
+        },
+        "out": 8
+      },
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": 2,
+              "end_at": 12
+            },
+            {
+              "start_at": 5,
+              "end_at": 7
+            },
+            {
+              "start_at": 8,
+              "end_at": 11
+            }
+          ]
+        },
+        "out": 10
+      },
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": 1,
+              "end_at": 4
+            },
+            {
+              "start_at": 8,
+              "end_at": 11
+            }
+          ]
+        },
+        "out": 6
+      },
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": 1,
+              "end_at": 2
+            },
+            {
+              "start_at": 1,
+              "end_at": 2
+            }
+          ]
+        },
+        "out": 1
+      },
+      {
+        "in": {
+          "lt_windows": [
+            {
+              "start_at": -2,
+              "end_at": 1
+            },
+            {
+              "start_at": -1,
+              "end_at": 3
+            }
+          ]
+        },
+        "out": 5
+      }
+    ]
+  },
+  {
+    "id": "AGG-15",
+    "group": "aggregates",
+    "level": "advanced",
+    "minutes": 12,
+    "related": [
+      "BASE-11",
+      "ABAP-11"
+    ],
+    "en": {
+      "title": "Largest cumulative overrun",
+      "task": "Each lt_variances entry is a signed daily overrun. Return the largest sum over consecutive days. Taking no days is allowed, so an all-negative or empty list yields zero.",
+      "hint": "A negative subtotal cannot improve any future range that starts with it.",
+      "why": "Track the best nonnegative sum ending today and the best across all days. Each input is processed once.",
+      "probe": "What state would let you return first and last day with the earliest range winning ties?"
+    },
+    "ru": {
+      "title": "Самый большой перерасход за период",
+      "task": "В lt_variances записаны отклонения от бюджета по дням со знаком. Верните наибольшую сумму за непрерывный период. Можно не выбрать ни одного дня, поэтому для пустого списка или одних отрицательных значений ответ равен нулю.",
+      "hint": "Отрицательная начальная часть только уменьшит сумму будущего периода.",
+      "why": "Храните лучшую неотрицательную сумму периода, который заканчивается сегодня, и общий максимум. Достаточно одного прохода.",
+      "probe": "Что хранить, чтобы вернуть границы периода, а при равенстве выбрать самый ранний?"
+    },
+    "inputs": {
+      "lt_variances": "i[]"
+    },
+    "output": "i",
+    "solution": "DATA subtotal TYPE i.\n\nLOOP AT lt_variances INTO DATA(variance).\n  subtotal = nmax( val1 = 0 val2 = subtotal + variance ).\n  result = nmax( val1 = result val2 = subtotal ).\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_variances": [
+            -4,
+            6,
+            -2,
+            5,
+            -12,
+            7
+          ]
+        },
+        "out": 9
+      },
+      {
+        "in": {
+          "lt_variances": []
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_variances": [
+            -8,
+            -1
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_variances": [
+            -1,
+            4
+          ]
+        },
+        "out": 4
+      },
+      {
+        "in": {
+          "lt_variances": [
+            0
+          ]
+        },
+        "out": 0
+      },
+      {
+        "in": {
+          "lt_variances": [
+            2,
+            3,
+            4
+          ]
+        },
+        "out": 9
+      },
+      {
+        "in": {
+          "lt_variances": [
+            -2,
+            3,
+            5,
+            -7,
+            9
+          ]
+        },
+        "out": 10
+      },
+      {
+        "in": {
+          "lt_variances": [
+            7,
+            -7,
+            9,
+            -2
+          ]
+        },
+        "out": 9
+      }
+    ]
+  },
+  {
+    "id": "AGG-16",
+    "group": "aggregates",
+    "level": "advanced",
+    "minutes": 14,
+    "related": [
+      "BASE-09",
+      "ABAP-12"
+    ],
+    "en": {
+      "title": "Unbalanced documents by currency",
+      "task": "Each row in lt_postings has doc, currency and signed cents. Return only (doc, currency) pairs with a nonzero sum, once each, sorted by doc and then currency. Both keys matter.",
+      "hint": "Keep each currency separate even when the document matches.",
+      "why": "An explicit composite key stops a credit in one currency from masking a debit in another. Filter only after accumulating all entries.",
+      "probe": "In a currency with three decimal places, what would you change about the input contract?"
+    },
+    "ru": {
+      "title": "Несбалансированные документы по валюте",
+      "task": "В lt_postings указаны doc, currency и сумма cents со знаком. Верните только пары (doc, currency) с ненулевой суммой. Каждую пару выведите один раз, по возрастанию doc, затем currency.",
+      "hint": "Один и тот же документ может содержать несколько валют.",
+      "why": "Составной ключ исключает взаимное погашение сумм в разных валютах. Проверяйте итог после обработки всех строк.",
+      "probe": "Что изменится во входных данных для валюты с тремя десятичными знаками?"
+    },
+    "types": {
+      "ty_posting": {
+        "doc": "string",
+        "currency": "string",
+        "cents": "i"
+      },
+      "ty_key": {
+        "doc": "string",
+        "currency": "string"
+      }
+    },
+    "inputs": {
+      "lt_postings": "ty_posting[]"
+    },
+    "output": "ty_key[]",
+    "solution": "DATA lt_totals TYPE SORTED TABLE OF ty_posting WITH UNIQUE KEY doc currency.\n\nLOOP AT lt_postings INTO DATA(ls_posting).\n  COLLECT ls_posting INTO lt_totals.\nENDLOOP.\nLOOP AT lt_totals INTO DATA(ls_total) WHERE cents <> 0.\n  APPEND VALUE #( doc = ls_total-doc currency = ls_total-currency ) TO result.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_postings": [
+            {
+              "doc": "2",
+              "currency": "USD",
+              "cents": 2
+            },
+            {
+              "doc": "1",
+              "currency": "EUR",
+              "cents": 4
+            },
+            {
+              "doc": "1",
+              "currency": "USD",
+              "cents": -4
+            },
+            {
+              "doc": "2",
+              "currency": "USD",
+              "cents": -2
+            }
+          ]
+        },
+        "out": [
+          {
+            "doc": "1",
+            "currency": "EUR"
+          },
+          {
+            "doc": "1",
+            "currency": "USD"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_postings": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_postings": [
+            {
+              "doc": "2",
+              "currency": "PLN",
+              "cents": 0
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_postings": [
+            {
+              "doc": "1",
+              "currency": "EUR",
+              "cents": 1
+            },
+            {
+              "doc": "1",
+              "currency": "EUR",
+              "cents": -1
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_postings": [
+            {
+              "doc": "1",
+              "currency": "EUR",
+              "cents": 4
+            },
+            {
+              "doc": "2",
+              "currency": "EUR",
+              "cents": -4
+            }
+          ]
+        },
+        "out": [
+          {
+            "doc": "1",
+            "currency": "EUR"
+          },
+          {
+            "doc": "2",
+            "currency": "EUR"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_postings": [
+            {
+              "doc": "A",
+              "currency": "USD",
+              "cents": 7
+            },
+            {
+              "doc": "A",
+              "currency": "EUR",
+              "cents": 1
+            },
+            {
+              "doc": "A",
+              "currency": "USD",
+              "cents": 2
+            }
+          ]
+        },
+        "out": [
+          {
+            "doc": "A",
+            "currency": "EUR"
+          },
+          {
+            "doc": "A",
+            "currency": "USD"
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_postings": [
+            {
+              "doc": "3",
+              "currency": "GBP",
+              "cents": -1
+            },
+            {
+              "doc": "1",
+              "currency": "USD",
+              "cents": 3
+            },
+            {
+              "doc": "3",
+              "currency": "GBP",
+              "cents": 2
+            }
+          ]
+        },
+        "out": [
+          {
+            "doc": "1",
+            "currency": "USD"
+          },
+          {
+            "doc": "3",
+            "currency": "GBP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AGG-17",
+    "group": "aggregates",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "ABAP-01",
+      "BASE-09"
+    ],
+    "en": {
+      "title": "Most frequent return reason",
+      "task": "lt_reasons contains uppercase A–Z codes and empty strings. Ignore empty strings. Return the most frequent code, breaking ties in ascending code order. Return an empty string if no code remains.",
+      "hint": "Sort the codes first. Update the best only for a strictly greater count.",
+      "why": "Equal codes become adjacent in alphabetical order. Keeping the earlier winner for ties produces the required tie-break.",
+      "probe": "How would you keep the original first occurrence as the tie-break instead?"
+    },
+    "ru": {
+      "title": "Самая частая причина возврата",
+      "task": "В lt_reasons встречаются коды из заглавных букв A–Z и пустые строки. Пропустите пустые строки. Верните самый частый код, при равенстве выберите первый по алфавиту. Если кодов нет, верните пустую строку.",
+      "hint": "Сначала отсортируйте коды. Меняйте лучший результат только при строгом превышении.",
+      "why": "После сортировки одинаковые коды идут подряд. При равном числе повторений остаётся более ранний код по алфавиту.",
+      "probe": "Как при равенстве сохранить первый код в исходном порядке?"
+    },
+    "inputs": {
+      "lt_reasons": "string[]"
+    },
+    "output": "string",
+    "solution": "DATA previous TYPE string.\nDATA current_count TYPE i.\nDATA best_count TYPE i.\n\nSORT lt_reasons BY table_line.\nLOOP AT lt_reasons INTO DATA(reason) WHERE table_line IS NOT INITIAL.\n  IF previous <> reason.\n    previous = reason.\n    CLEAR current_count.\n  ENDIF.\n  current_count += 1.\n  IF current_count > best_count.\n    best_count = current_count.\n    result = reason.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_reasons": [
+            "B",
+            "A",
+            "A",
+            "B",
+            ""
+          ]
+        },
+        "out": "A"
+      },
+      {
+        "in": {
+          "lt_reasons": []
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_reasons": [
+            "",
+            ""
+          ]
+        },
+        "out": ""
+      },
+      {
+        "in": {
+          "lt_reasons": [
+            "Q"
+          ]
+        },
+        "out": "Q"
+      },
+      {
+        "in": {
+          "lt_reasons": [
+            "Z",
+            "B",
+            "C"
+          ]
+        },
+        "out": "B"
+      },
+      {
+        "in": {
+          "lt_reasons": [
+            "",
+            "Z",
+            "Z",
+            "A"
+          ]
+        },
+        "out": "Z"
+      },
+      {
+        "in": {
+          "lt_reasons": [
+            "M",
+            "A",
+            "M",
+            "A",
+            "M"
+          ]
+        },
+        "out": "M"
+      },
+      {
+        "in": {
+          "lt_reasons": [
+            "BAD",
+            "LATE",
+            "LATE"
+          ]
+        },
+        "out": "LATE"
+      }
+    ]
+  },
+  {
+    "id": "AGG-18",
+    "group": "aggregates",
+    "level": "advanced",
+    "minutes": 15,
+    "related": [
+      "ABAP-01",
+      "BASE-09"
+    ],
+    "en": {
+      "title": "Missing sensor updates",
+      "task": "For each machine, compare consecutive minute readings after sorting lt_events. Return one alert per machine only if its longest gap strictly exceeds max_gap. Include that gap and sort by machine. max_gap is nonnegative.",
+      "hint": "Keep earlier timestamps within each machine separate from its worst gap.",
+      "why": "Sorting makes neighboring timestamps comparable. Only the last row of a machine closes its aggregate, and a single observation has no gap.",
+      "probe": "How would you include downtime from the last update to the end of the observation window?"
+    },
+    "ru": {
+      "title": "Пропущенные показания датчиков",
+      "task": "По каждой machine упорядочьте lt_events по minute и сравните соседние моменты. Если самый длинный перерыв строго больше неотрицательного max_gap, верните machine и этот gap один раз. Отсортируйте по machine.",
+      "hint": "Для каждой машины храните время прошлого события и максимальный перерыв отдельно.",
+      "why": "После сортировки можно сравнивать соседние моменты. Итог формируется в конце группы. Для одного показания перерыва нет.",
+      "probe": "Как учесть время с последнего события до конца наблюдения?"
+    },
+    "types": {
+      "ty_event": {
+        "machine": "string",
+        "minute": "i"
+      },
+      "ty_alert": {
+        "machine": "string",
+        "gap": "i"
+      }
+    },
+    "inputs": {
+      "lt_events": "ty_event[]",
+      "max_gap": "i"
+    },
+    "output": "ty_alert[]",
+    "solution": "DATA ls_last TYPE ty_event.\nDATA longest TYPE i.\n\nSORT lt_events BY machine minute.\nLOOP AT lt_events INTO DATA(ls_event).\n  IF sy-tabix = 1 OR ls_event-machine <> ls_last-machine.\n    CLEAR longest.\n  ELSE.\n    longest = nmax( val1 = longest val2 = ls_event-minute - ls_last-minute ).\n  ENDIF.\n  ls_last = ls_event.\n  IF sy-tabix = lines( lt_events ) OR lt_events[ sy-tabix + 1 ]-machine <> ls_event-machine.\n    IF longest > max_gap.\n      APPEND VALUE #( machine = ls_event-machine gap = longest ) TO result.\n    ENDIF.\n  ENDIF.\nENDLOOP.",
+    "cases": [
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "B",
+              "minute": 12
+            },
+            {
+              "machine": "A",
+              "minute": 3
+            },
+            {
+              "machine": "B",
+              "minute": 2
+            },
+            {
+              "machine": "A",
+              "minute": 8
+            },
+            {
+              "machine": "B",
+              "minute": 15
+            }
+          ],
+          "max_gap": 5
+        },
+        "out": [
+          {
+            "machine": "B",
+            "gap": 10
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_events": [],
+          "max_gap": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "A",
+              "minute": 9
+            }
+          ],
+          "max_gap": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "A",
+              "minute": 9
+            },
+            {
+              "machine": "A",
+              "minute": 9
+            }
+          ],
+          "max_gap": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "Z",
+              "minute": 0
+            },
+            {
+              "machine": "A",
+              "minute": 40
+            }
+          ],
+          "max_gap": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "B",
+              "minute": 0
+            },
+            {
+              "machine": "A",
+              "minute": 0
+            },
+            {
+              "machine": "A",
+              "minute": 12
+            },
+            {
+              "machine": "B",
+              "minute": 10
+            },
+            {
+              "machine": "A",
+              "minute": 18
+            }
+          ],
+          "max_gap": 3
+        },
+        "out": [
+          {
+            "machine": "A",
+            "gap": 12
+          },
+          {
+            "machine": "B",
+            "gap": 10
+          }
+        ]
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "A",
+              "minute": 20
+            },
+            {
+              "machine": "A",
+              "minute": 5
+            },
+            {
+              "machine": "A",
+              "minute": 17
+            },
+            {
+              "machine": "A",
+              "minute": 9
+            }
+          ],
+          "max_gap": 8
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "lt_events": [
+            {
+              "machine": "M",
+              "minute": 0
+            },
+            {
+              "machine": "M",
+              "minute": 3
+            },
+            {
+              "machine": "M",
+              "minute": 6
+            }
+          ],
+          "max_gap": 2
+        },
+        "out": [
+          {
+            "machine": "M",
+            "gap": 3
+          }
+        ]
+      }
+    ]
+  }
+]

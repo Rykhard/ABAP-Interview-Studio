@@ -207,7 +207,7 @@ These are two explicitly designed representations of the same sample values, not
 
 ![EML update intent: absent versus clear](../visuals/senior-control-presence.svg)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 
@@ -281,7 +281,7 @@ These are two explicitly designed representations of the same sample values, not
 
 ![EML update intent: absent versus clear](../visuals/senior-control-presence.svg)
 
-The first two requests carry the same initial ABAP value but differ in update intent. The field control decides whether the old comment is preserved or explicitly cleared.
+The first two requests pass the same blank value. With Comment off, another writable non-key field must be marked or the caller must skip the update. With Comment on, blank requests a clear.
 
 **Explain it:** How would you preserve Amount while clearing Comment, and how could an adapter lose that distinction?
 

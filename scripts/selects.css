@@ -10,7 +10,7 @@ select option{background:var(--surface);color:var(--ink)}
  select::picker-icon{content:"";width:8px;height:8px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;color:var(--green);rotate:45deg;translate:0 -2px;margin-inline:auto 2px;transition:rotate 180ms ease;flex:none}
  select:open{border-color:var(--green);box-shadow:0 0 0 3px var(--soft)}
  select:open::picker-icon{rotate:225deg;translate:0 2px}
- select::picker(select){background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px #071d2926;max-block-size:min(360px,55dvh);max-inline-size:calc(100vw - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-block:6px;font:inherit;font-size:14px}
+ select::picker(select){background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgb(0 0 0 / 15%);max-block-size:min(360px,55dvh);max-inline-size:calc(100vw - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-block:6px;font:inherit;font-size:14px}
  select option{display:flex;align-items:center;gap:12px;min-height:44px;line-height:1.45;padding:10px 12px;border-radius:7px;border:1px solid transparent;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
  select option:checked{background:var(--soft);color:var(--green);font-weight:650}
  select option:hover,select option:focus{background:var(--soft-blue);color:var(--ink);outline:none;border-color:var(--focus)}

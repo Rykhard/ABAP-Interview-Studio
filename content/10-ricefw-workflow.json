@@ -34,6 +34,14 @@
     {
       "title": "SAP IDoc communication status and application outcome",
       "url": "https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html"
+    },
+    {
+      "title": "SAP BAdI filters",
+      "url": "https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353523884.html"
+    },
+    {
+      "title": "SAP ALE status monitoring",
+      "url": "https://help.sap.com/docs/SAP_ERP/83ae2fb47d3f45099dc6d121b0a7706c/669ecf535b804808e10000000a174cb4.html?version=6.17.latest"
     }
   ],
   "questions": [
@@ -84,6 +92,11 @@
           "title": "SAP explicit and implicit enhancement options",
           "url": "https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm",
           "note": "Describes classic systems. Check which alternatives your target product supports."
+        },
+        {
+          "title": "SAP BAdI filters",
+          "url": "https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353523884.html",
+          "note": "Check how filter values determine which implementations are selected."
         }
       ]
     },
@@ -129,6 +142,11 @@
           "title": "SAP IDoc control and message structure",
           "url": "https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm",
           "note": "Read the IDoc control and message structure, then check the partner and processing settings of the actual interface."
+        },
+        {
+          "title": "SAP ALE status monitoring",
+          "url": "https://help.sap.com/docs/SAP_ERP/83ae2fb47d3f45099dc6d121b0a7706c/669ecf535b804808e10000000a174cb4.html?version=6.17.latest",
+          "note": "Check the scope of BD87 for status monitoring and manual processing."
         }
       ]
     },
@@ -151,7 +169,7 @@
       "id": "RICEFW-08",
       "question": "How do you choose between SAPscript, Smart Forms, and Adobe output forms?",
       "answer": "I check which output framework the application supports. Existing forms may use SAPscript or Smart Forms. For Adobe forms I verify the rendering setup. The choice also depends on required layouts, languages, print and email channels, and the cost of replacing existing forms.",
-      "detail": "An invoice PDF looks correct, but the customer receives nothing. I check what triggers output, how data reaches the form and whether the email or print queue processed it. Rebuilding the layout would leave a routing error untouched.\n\nI test long item lists, page breaks, totals, fonts, languages, attachments and reprints. Before recommending BRF+ or Adobe, I check the output options for the actual S/4HANA application and edition.",
+      "detail": "An invoice PDF looks correct, but the customer receives nothing. I check what triggers output, how data reaches the form and whether the email or print queue processed it. Rebuilding the layout would leave a routing error untouched.\n\nI test long item lists, page breaks, totals, fonts, languages, attachments and reprints. Where supported, BRFplus rules select output parameters such as recipient, channel or template. Adobe Forms renders the document. I check the application and edition.",
       "pitfall": "Output options differ across S/4HANA applications. Adobe forms can also be used for ordinary non-interactive output.",
       "level": "Core",
       "references": [

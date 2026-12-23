@@ -153,7 +153,7 @@
     {
       "id": "SQL-08",
       "question": "Does SELECT SINGLE return a predictable first row?",
-      "answer": "SELECT SINGLE returns one match. It is suitable when the key is unique or any matching row will do. If I need the latest row, I use ORDER BY with a deterministic tie-breaker and UP TO 1 ROWS.",
+      "answer": "SELECT SINGLE returns at most one row. With no match, sy-subrc is 4. Use it for a unique key or when any match will do. For the latest row, use ORDER BY with a unique tie-breaker and UP TO 1 ROWS.",
       "detail": "Two status changes have the same timestamp. If the higher event sequence marks the later change, I sort first by time descending, then by sequence descending. Limiting the result to one row now gives the expected status.\n\nI also test an order with no events. Without explicit ordering, an index or plan change could alter which matching row the query returns.",
       "pitfall": "The primary key definition or a convenient current execution plan is not an implicit ORDER BY guarantee.",
       "level": "Core",

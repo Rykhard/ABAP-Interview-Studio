@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f8f8;
+  --paper: #fff;
+  --pale: #f3f6f7;
+  --ink: #122b3e;
+  --sub: #516779;
+  --line: #d7e2e6;
+  --accent: #006a62;
+  --action: #006961;
+  --on-action: white;
+  --tint: #e2f2ef;
+  --blue: #005e91;
+  --warning: #a2351c;
+  --faint-warning: #fff1eb;
+  --focus: #007ca6;
+  --mono: 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  scrollbar-color: var(--sub) transparent;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0e1920; --paper: #15252f; --pale: #1b303a; --ink: #edf5f5; --sub: #aec4cd;
+  --line: #304852; --accent: #84ded1; --action: #9ce1d7; --on-action: #062b2e; --tint: #193a39;
+  --blue: #90d4ff; --warning: #ffb79b; --faint-warning: #44291f; --focus: #92d3f0;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,h4,p,ol,ul,pre,dl,dd { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+[hidden] { display: none !important }
+button,select,input,textarea { font: inherit; color: inherit }
+button,select,input,textarea,.button {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 9px;
+  min-height: 42px; padding: 8px 13px; max-width: 100%; min-width: 0
+}
+button,a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button,.button {
+  display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+  font-size: .9rem; font-weight: 580; line-height: 1.35; cursor: pointer; text-decoration: none; color: var(--accent)
+}
+button[disabled] { opacity: .48; cursor: default }
+button:not([disabled]):hover,.button:hover,select:hover { border-color: var(--accent); background: var(--tint) }
+button.primary,.button.primary { background: var(--action); color: var(--on-action); border-color: var(--action) }
+button.primary:not(:disabled):hover,.button.primary:hover { background: color-mix(in srgb, var(--action),var(--ink) 24%); color: var(--on-action) }
+button.ghost { border-color: transparent; background: transparent }
+button.icon-button { padding: 8px; width: 42px; flex: none; color: var(--sub) }
+select { cursor: pointer; font-size: .93rem }
+input[type=checkbox],input[type=radio] { padding: 0; min-height: 0; width: 18px; height: 18px; margin: 0; accent-color: var(--action); flex: none }
+:is(button,a,summary,input,textarea,select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+a { color: var(--accent); text-underline-offset: .21em }
+a:visited { color: var(--accent) }
+.icon { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle }
+h1,h2,h3,h4 { line-height: 1.23; text-wrap: pretty; letter-spacing: -.025em }
+h1 { font-size: clamp(1.55rem,2.1vw,2rem); font-weight: 680 }
+h2 { font-size: 1.24rem; font-weight: 670 }
+h3 { font-size: 1.03rem; font-weight: 650 }
+small,.muted { color: var(--sub); font-size: .875rem }
+p,li,label,details,dd,pre,.break { overflow-wrap: anywhere }
+code,pre,kbd { font-family: var(--mono); font-variant-ligatures: none }
+pre { white-space: pre-wrap; font-size: .9rem; line-height: 1.5 }
+code { font-size: .94em }
+kbd { font-size: .72rem; white-space: nowrap; padding: 2px 4px; background: var(--pale); border: 1px solid var(--line); border-radius: 4px }
+details { border-top: 1px solid var(--line); padding-block: 12px }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: .93rem }
+summary:hover { text-decoration: underline; text-underline-offset: 3px }
+details[open] summary { margin-bottom: 12px }
+:where(ol,ul) { padding-left: 1.3em }
+li + li { margin-top: 6px }
+.actions,.meta,.top-settings,.languages,.brand,.dialog-head,.flex { display: flex; align-items: center; gap: 10px }
+.actions,.meta { flex-wrap: wrap }
+.actions { justify-content: flex-end }
+.spread,.dialog-head { justify-content: space-between }
+.flex > :where(div,span,strong),.actions > * { min-width: 0 }
+.meta { color: var(--sub); font-size: .85rem; font-variant-numeric: tabular-nums }
+.meta span { display: inline-flex; align-items: center; gap: 4px }
+.meta .icon { width: 15px; height: 15px }
+.badge { padding: 3px 8px; border-radius: 5px; background: var(--tint); color: var(--accent); font-size: .8rem; font-weight: 660 }
+.good { color: var(--accent) }
+.warn { color: var(--warning) }
+.sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+#siteHeader { background: var(--paper); border-bottom: 1px solid var(--line) }
+.topbar, main { max-width: 1480px; margin-inline: auto; padding-inline: clamp(18px,3.8vw,64px) }
+.topbar { min-height: 74px; display: flex; align-items: center; gap: clamp(20px,4.2vw,72px); justify-content: space-between }
+.brand,.brand:visited { font-size: 1.1rem; text-decoration: none; color: var(--ink); letter-spacing: -.035em; font-weight: 700; white-space: nowrap }
+.brand img { width: 34px; height: 34px }
+.topbar nav { display: flex; gap: 5px; flex: auto; align-items: center }
+.topbar nav a { display: flex; gap: 7px; align-items: center; justify-content: center; padding: 11px 15px; font-size: .925rem; font-weight: 570; line-height: 1.35; border-radius: 9px; color: var(--sub); text-decoration: none }
+.topbar nav a[aria-current],.topbar nav a:hover { background: var(--tint); color: var(--accent) }
+.top-settings { gap: 9px; margin-left: auto }
+.languages { gap: 0; padding: 2px; border: 1px solid var(--line); border-radius: 22px }
+.languages button { border: 0; background: transparent; border-radius: 50%; min-height: 36px; width: 38px; padding: 0; color: var(--sub); font-size: .815rem }
+.languages button[aria-pressed=true] { color: var(--paper); background: var(--ink) }
+#toolTheme { border-radius: 50% }
+main { margin-bottom: 48px; padding-top: 24px }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; min-width: 0 }
+dialog { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; max-height: 88vh; max-height: 88dvh; padding: 0; width: min(720px,94vw); color: var(--ink); overscroll-behavior: contain }
+dialog::backdrop { background: rgb(7 22 32 / .66) }
+.dialog-head { padding: 16px 21px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 3; background: var(--paper) }
+.dialog-copy { padding: 20px 24px 24px; display: grid; gap: 16px }
+.dialog-copy p { font-size: .965rem }
+#confirm { width: min(460px,94vw) }
+#picker { width: min(850px,96vw) }
+.picker-body { display: flex; flex-direction: column; min-height: 0; max-height: calc(86dvh - 75px) }
+.picker-filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 16px 22px }
+.picker-filters input[type=search] { flex: 1 1 180px }
+.picker-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding: 7px }
+.picker-list li { margin: 0; border-bottom: 1px solid var(--line) }
+.picker-list button { width: 100%; text-align: left; border: 0; border-radius: 0; gap: 14px; justify-content: flex-start; padding: 14px 22px; color: var(--ink) }
+.picker-list button[aria-current=true] { background: var(--tint) }
+.picker-list button:focus-visible { outline-offset: -4px }
+.picker-list button > span:nth-child(2) { flex: 1; display: grid; gap: 4px; min-width: 0 }
+.picker-list button small { font-size: .8rem; font-weight: 450 }
+.picker-list .empty { color: var(--sub); padding: 24px }
+.picker-count { padding: 0 22px 13px }
+@media (max-width: 950px) {
+  .topbar { gap: 14px; padding: 10px 20px }
+  .topbar nav a { font-size: .875rem; padding: 10px }
+  .topbar nav a .icon { display: none }
+}
+@media (max-width: 810px) {
+  .topbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px }
+  .topbar nav { grid-row: 2; grid-column: 1/-1; justify-content: stretch; gap: 4px }
+  .topbar nav a { flex: auto; padding-inline: 5px; min-height: 40px }
+  .brand { white-space: normal; font-size: 1rem; line-height: 1.1 }
+  .brand img { width: 29px; height: 29px }
+  main { padding: 16px 14px; margin-bottom: 0 }
+  .picker-filters { padding: 12px; gap: 8px }
+  .picker-filters input[type=search] { flex-basis: 100% }
+  .picker-filters select { flex: 1 1 120px }
+  .picker-count { padding: 0 12px 10px }
+  .picker-list button { padding: 12px; gap: 9px }
+  .dialog-head { padding: 11px 14px }
+  .dialog-copy { padding: 16px }
+}
+@media (max-width: 480px) {
+  .topbar { padding: 8px 14px }
+  .top-settings,.brand { gap: 6px }
+  .brand { font-size: .9375rem }
+  .brand img { width: 26px; height: 26px }
+  .topbar nav a { font-size: .84rem }
+  button,.button { padding: 8px 11px }
+  #toolTheme { border: 0; width: 35px }
+  .languages button { width: 34px }
+}
+@media (max-width: 359px) {
+  .topbar { padding-inline: 10px }
+  .topbar nav a { font-size: .78rem }
+  .languages button { width: 31px }
+  main { padding-inline: 10px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(button,.button,nav a) { transition: color .14s, background-color .14s, border-color .14s }
+  dialog[open] { animation: open .16s ease-out }
+  @keyframes open { from { opacity: .3; transform: translateY(6px) } }
+}
+@media (forced-colors:active) {
+  [aria-current=page],button[aria-pressed=true] { outline: 2px solid Highlight }
+}
