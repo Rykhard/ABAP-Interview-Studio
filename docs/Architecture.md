@@ -1,76 +1,39 @@
 # Architecture and maintenance
 
-## Runtime
+The [library](../START_HERE.html), [coding workspace](../coding.html) and [interviewer](../interview.html) are independent static pages. They work over HTTPS and from an extracted folder. Stable question IDs connect the pages, browser progress, URLs, translations and printable editions.
 
-Reading, search, saved lists and practice work in a static, offline-first app.
-The generated `START_HERE.html` works over HTTPS and directly through `file://`.
-An optional [Pages Function](Job_Preparation.md) can match a job description
-to published questions. Reading needs no API key or account.
-Question IDs are durable keys for bookmarks, progress, routing and translations.
+## Source layout
 
-| Layer | Source of truth | Responsibility |
+| Area | Source | Responsibility |
 | --- | --- | --- |
-| Curriculum | `content/`, `quiz/`, `examples/`, `lessons/`, `visuals/` | Authored teaching records and primary references |
-| Learning design | `curriculum/learning.json`, `scripts/studio-learning.js` | Independent learning levels, optional ordered paths, prerequisites and checkpoints |
-| Translation | `locales/ru/` | Reviewed text; preserve technical IDs and code |
-| Data access | `scripts/studio-data.js` | Parse each embedded payload once, select locale by reference, index question associations |
-| Navigation/state | `scripts/studio.js`, `studio-calm.js`, `studio-language.js` | Routes, filters, saved preferences and session handoff |
-| Features | `studio-search.js`, `studio-reading.js`, `studio-code.js`, `studio-lessons.js`, `studio-scenes.js`, `studio-quiz.js` | Search, learning formats and practice |
-| Shared search | `scripts/search-terms.js` | Normalize bilingual terms, support common spellings and resolve exact IDs before keyword matches |
-| Live coding | `coding/`, `abap-simulator.js`, `live-coding.js` | Review a task, run a bounded interpreter and compare expected results |
-| Interviewer | `interviews/`, `interview-planner.js`, `interviewer.js` | Build and edit local plans, ask questions and review yes/no prompts |
-| Presentation | `study-template.html`, `library.css` and component styles, `studio-motion.js` | Semantic controls, responsive layout and reduced-motion support |
-| Compilation | `scripts/build_web.py`, `scripts/build_tools.py` | Validate translations and assemble three portable documents |
-| Publication | `scripts/publication.py` | Validate allowlist/links, copy assets, hash manifest and deterministic ZIP |
+| Reading | `content/en/`, `content/ru/` | Paired question modules, quizzes, lessons and code walkthroughs |
+| Curriculum | `curriculum/learning.json`, `scripts/study_topics.py` | Topic membership, levels, prerequisites and optional paths |
+| Library | `src/library/` | Reading modes, navigation, diagrams, practice and saved collections |
+| Styles | `src/library/styles/` | Theme, responsive layout, code, diagrams and reduced motion |
+| Shared code | `src/shared/` | Term normalization and bilingual search, common tool markup and interaction |
+| Live coding | `content/coding/`, `src/coding/` | Exercise data, editor and bounded ABAP interpreter |
+| Interviewer | `content/interview/`, `src/interview/` | Local ranking, editable plans and rapid rounds |
+| Diagrams | `scripts/illustrations/`, `visuals/`, `scripts/diagram_assets.py` | Original examples, accessible descriptions, SVG validation and language variants |
+| Optional service | `functions/api/`, `server/` | Match an anonymous role description to existing question IDs |
+| Tests | `tests/` | Browser and unit checks, local preview and synthetic evaluation fixtures |
 
-Source JavaScript fragments are composed at build time in a deliberate order.
-They are not independently loadable ES modules. Data helpers precede locale
-selection, which precedes feature initialization. Source-expression localization
-still compiles an EN and RU branch; syntax checks cover both branches. Changing
-that localization system is a separate migration, not a prerequisite for these
-performance improvements.
+## Build sequence
 
-The [two optional tools](Interview_Tools.md) use separate generated documents, `coding.html` and `interview.html`. The planner consumes the canonical short answers and assessment guidance. The coding page contains both the exercise bank and a bounded ABAP interpreter. On HTTPS a fresh worker runs each submission, with a timeout. Portable files fall back to the same interpreter in the page. No remote execution or matching service is involved. The planning inputs, notes, attempts and drafts have page lifetime.
+1. `scripts/build.py` loads the English bank, rebuilds illustrations and writes the English study and print exports. It builds the browser pages after rendering diagrams so the localized labels match the current images.
+2. `scripts/build_web.py` loads the curriculum, validates translations, indexes code and lesson associations, and assembles `START_HERE.html`. Feature scripts share the library's page scope. The compiler joins them in a defined order and translates reviewed expressions before adding bilingual components. Both language branches receive syntax checks.
+3. `scripts/build_tools.py` assembles `coding.html` and `interview.html`. The latter gets the current study answers and evaluation criteria by ID. The [tool guide](Interview_Tools.md) describes the two local workflows.
+4. `scripts/build_site.py` rebuilds the web layer with the standard library, then runs `scripts/publication.py`. The packager selects public files, checks local links, scans for recognizable credential patterns, generates the content security policy, and writes the manifest and ZIP. Cloudflare publishes only the generated `dist/` directory and the configured Pages Function.
 
-## Performance decisions
+## Client behavior
 
-- Embedded JSON uses compact serialization and escapes `<` before insertion.
-- The data cache avoids repeated parse/stringify cycles during locale selection.
-- Diagram data is parsed when a diagram is first needed. It remains embedded for
-  offline use; this defers CPU work rather than eliminating its download bytes.
-- Global search and within-topic filtering share a lazy bilingual index. Both run locally.
-- Code and visual associations are indexed once by question ID rather than
-  scanning all records on each rendered answer.
-- Motion updates existing scene objects and respects `prefers-reduced-motion`.
-- Tests budget portable HTML at 5.4 MB raw and 1.08 MB gzip. These are regression
-  limits, not a promise about page speed on every device.
+The main page caches parsed JSON and builds its bilingual search index on demand. Local filtering and whole-library search use the same normalized vocabulary. Technical IDs have priority over partial matches. Reading order is independent of the order used to assemble practice sessions. The full diagram payload is embedded for offline use and parsed on demand. The library has regression budgets of 5.4 MB raw and 1.08 MB gzip.
 
-The current payload still includes both languages and all diagram sources.
-If curriculum growth exceeds the budget, introduce a separate hosted loader with
-versioned assets while preserving the portable artifact. Avoid adding asynchronous
-network dependencies to `file://` mode incidentally.
+Saved questions, private collections, preferences and progress belong to the current browser and origin. The [job assistant](Job_Preparation.md) sends text only on submission. Interview planning and live coding run locally. On the hosted site the browser runs the interpreter in a dedicated Web Worker with a timeout. The offline page runs the same interpreter with operation limits. Drafts and interview notes stay in page memory.
 
-## Build and publication boundary
+## Maintenance boundaries
 
-`python scripts/build_site.py` builds the web artifact using the Python standard
-library. Full PDF/Anki regeneration is separate: `python scripts/build.py` needs
-the pinned dependencies in `requirements.txt`. Generated exports remain committed
-because offline downloads are a product feature. Do not edit generated HTML or
-study guides as their source.
+Generated HTML and exports are tracked so the repository archive works offline. Edit source data or templates and regenerate the outputs. The packager rejects missing assets, paths outside the project, hidden public files and unexpected files in `dist/`. It leaves unexpected files in place for inspection.
 
-The packager is importable without side effects. It rejects escaped source and
-destination paths, missing local links, hidden publication files and unexpected
-files in `dist`. It does not delete unexpected user files. The manifest records
-every published asset hash. Publication checks text files for likely credentials before copying. The generated `_headers` contains hashes of all three pages’ inline scripts and styles. Only the simulator is additionally published as a standalone worker script. With identical input bytes and the same Python/zlib
-toolchain, ZIP metadata and ordering are deterministic. PDF regeneration has its
-own toolchain and metadata; byte-identical PDFs are not claimed.
+The ZIP uses a fixed entry order and timestamps. The PDF builder defaults its metadata to the review date and honors `SOURCE_DATE_EPOCH`. Reproducibility still depends on the rendering toolchain. The [development guide](Development.md) lists the checks.
 
-## Remaining technical debt
-
-The client still has shared feature state, dense legacy source formatting and CSS
-overrides accumulated during design iterations. A future feature should extract
-the state it owns behind a small interface and consolidate the CSS it touches.
-Do not reformat or replace the entire app without behavior coverage. Source-text
-localization is guarded against stale replacements but remains more fragile than
-explicit message keys; a gradual message-key migration is the preferred next
-architectural step. These limitations are documented, not represented as fixed.
+The original library uses shared state and some translations depend on matching source expressions. Preserve the stale-expression checks in `scripts/localization.py`. Prefer explicit bilingual strings or stable message keys for new interactions.

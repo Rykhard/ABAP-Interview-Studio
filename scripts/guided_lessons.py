@@ -4,7 +4,7 @@ import re
 
 
 def load_lessons(root, question_ids):
-    lessons = [item for path in sorted((root / 'lessons').glob('*.json'))
+    lessons = [item for path in sorted((root / 'content/en/lessons').glob('*.json'))
                for item in json.loads(path.read_text(encoding='utf-8'))]
     seen = set()
     for lesson in lessons:

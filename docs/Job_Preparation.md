@@ -70,7 +70,7 @@ Server validation rejects extra fields, unknown/duplicate IDs, too many matches,
 
 ## Reproducible model evaluation
 
-`evals/job-preparation.json` contains synthetic specific-match, exclusion, no-match, optional-skill, embedded-instruction, realistic longer-vacancy and bilingual cases. `npm run eval:job` checks shortlist recall without credentials or model calls. Expected IDs are evaluation assertions, never application matching rules.
+`tests/evals/job-preparation.json` contains synthetic specific-match, exclusion, no-match, optional-skill, embedded-instruction, realistic longer-vacancy and bilingual cases. `npm run eval:job` checks shortlist recall without credentials or model calls. Expected IDs are evaluation assertions, never application matching rules.
 
 For a live evaluation, securely supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the process environment, then explicitly run:
 
@@ -83,7 +83,7 @@ The runner stops on a provider error, limits calls, uses exactly the production 
 
 ## Historical validation of the initial matching version (13 October 2026)
 
-The final live run is preserved in `evals/job-preparation-results.json` with seven synthetic cases, exact prompt/catalog hashes and original model selections. All seven returned structurally valid, literal-evidence results; six met the strict expected-ID assertions. In the longer vacancy, the model chose PAT-10 for dependency injection instead of the fixture's TEST-01/TEST-02/OO-07 group. Independent review of the canonical answer accepted PAT-10 as relevant: it explicitly discusses testing real logic with injected doubles. The original automated failure remains recorded rather than being rewritten as a pass.
+An earlier model evaluation is preserved in `tests/evals/job-preparation-results.json` with seven synthetic cases, exact prompt/catalog hashes and original model selections. All seven returned structurally valid, literal-evidence results; six met the strict expected-ID assertions. In the longer vacancy, the model chose PAT-10 for dependency injection instead of the fixture's TEST-01/TEST-02/OO-07 group. Independent review of the canonical answer accepted PAT-10 as relevant: it explicitly discusses testing real logic with injected doubles. The original automated failure remains recorded rather than being rewritten as a pass.
 
 Human review also found redundant Factory/Facade coverage in one selection and a preferred question before a required one in another. The preview now groups required matches before preferences. Redundant selections remain a model limitation that users can remove during review. No complete-coverage or general prompt-injection-resistance claim follows from these seven cases. The first evaluation exposed rejected outputs and weak/empty selections; stronger prompts and constrained source excerpts improved the subsequent samples, without establishing universal reliability.
 

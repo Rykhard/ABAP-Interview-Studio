@@ -1,10 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const simulator = require('../scripts/abap-simulator.js');
+const simulator = require('../src/coding/abap-simulator.js');
 
-const exercises = fs.readdirSync('coding').filter(file=>file.endsWith('.json'))
-  .flatMap(file=>JSON.parse(fs.readFileSync('coding/'+file,'utf8')));
+const exercises = fs.readdirSync('content/coding').filter(file=>file.endsWith('.json'))
+  .flatMap(file=>JSON.parse(fs.readFileSync('content/coding/'+file,'utf8')));
 const tasks = new Map(exercises.map(x=>[x.id,x]));
 const run = (id,source) => simulator.check(tasks.get(id),source);
 function pass(id,source) {

@@ -1,10 +1,11 @@
 """Editorial checks for the two published versions of the study library."""
 import json
+import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGES = {'en': ROOT / 'content', 'ru': ROOT / 'locales' / 'ru'}
+LANGUAGES = {lang: ROOT / 'content' / lang for lang in ('en', 'ru')}
 
 
 def normalize(text):
@@ -20,7 +21,7 @@ class StudyCopyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.questions = {
-            lang: [item for path in sorted(folder.glob('[0-9][0-9]-*.json'))
+            lang: [item for path in sorted((folder / 'questions').glob('[0-9][0-9]-*.json'))
                    for item in read(path)['questions']]
             for lang, folder in LANGUAGES.items()
         }
@@ -45,7 +46,7 @@ class StudyCopyTests(unittest.TestCase):
                     self.assertNotEqual(normalize(item['answer']), normalize(item['pitfall']))
 
     def test_distinct_choices_with_explanations_in_both_languages(self):
-        for lang, folder in [('en', ROOT), ('ru', LANGUAGES['ru'])]:
+        for lang, folder in LANGUAGES.items():
             items = [item for path in (folder / 'quiz').glob('*.json') for item in read(path)]
             self.assertTrue(items, lang)
             for item in items:
@@ -56,6 +57,20 @@ class StudyCopyTests(unittest.TestCase):
                     for option in choices:
                         self.assertTrue(normalize(option['explanation']))
                         self.assertNotEqual(normalize(option['text']), normalize(option['explanation']))
+
+    def test_topic_map_links_resolve_to_the_correct_exported_heading(self):
+        index = (ROOT / 'study/Topic_Map.md').read_text(encoding='utf-8')
+        links = re.findall(r'^\| \[([\w-]+) - .*?\]\(\.\./topics/([^/#]+\.md)#([^)]+)\)', index, re.M)
+        self.assertCountEqual([row[0] for row in links], [q['id'] for q in self.questions['en']])
+        headings = {}
+        for path in (ROOT / 'topics').glob('*.md'):
+            for line in path.read_text(encoding='utf-8').splitlines():
+                if line.startswith('## '):
+                    title = line[3:]
+                    anchor = re.sub(r'[^\w -]', '', title).lower().replace(' ', '-')
+                    headings[(path.name, anchor)] = title.split()[0]
+        for ident, path, anchor in links:
+            self.assertEqual(headings.get((path, anchor)), ident, (ident, path))
 
 
 if __name__ == '__main__':

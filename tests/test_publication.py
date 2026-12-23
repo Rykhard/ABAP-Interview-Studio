@@ -21,7 +21,7 @@ class PublicationTests(unittest.TestCase):
             (self.root / name).write_text('Public fixture', encoding='utf-8')
 
     def test_private_sources_are_not_selected(self):
-        for name in ('tasks/note.md', 'content/question.json', '.env', 'tests/test.js'):
+        for name in ('tasks/note.md', 'content/en/questions/module.json', 'src/library/template.html', '.env', 'tests/test.js'):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('Private fixture', encoding='utf-8')

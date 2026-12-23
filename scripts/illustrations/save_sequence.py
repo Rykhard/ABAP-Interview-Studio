@@ -1,6 +1,6 @@
 """Concrete RAP save phases and implementation ownership for RAP-05."""
 from reportlab.graphics.shapes import Drawing, Line
-from visual_modern import rect, txt, lines, arrow, make, INK, TEAL, AMBER, PALE, BG, MUTED, white
+from .modern import rect, txt, lines, arrow, make, INK, TEAL, AMBER, PALE, BG, MUTED, white
 
 
 def build_save_sequence_visuals():

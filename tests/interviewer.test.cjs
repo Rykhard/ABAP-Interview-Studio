@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const planner = require('../scripts/interview-planner.js');
+const planner = require('../src/interview/interview-planner.js');
 
 const html=fs.readFileSync('interview.html','utf8');
 const bank=JSON.parse(html.match(/<script id="toolData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
@@ -123,7 +123,7 @@ test('all canonical IDs resolve exactly before a title containing the same token
 });
 
 test('both task pickers share a bilingual ID and title index',()=>{
-  const terms=require('../scripts/search-terms.js');
+  const terms=require('../src/shared/search-terms.js');
   const tasks=JSON.parse(fs.readFileSync('coding.html','utf8')
     .match(/<script id="toolData" type="application\/json">([\s\S]*?)<\/script>/)[1]).tasks;
   for (const list of [tasks,bank.exercises]) for (const item of list) {

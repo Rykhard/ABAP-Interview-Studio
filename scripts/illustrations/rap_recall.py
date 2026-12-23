@@ -1,5 +1,5 @@
 ﻿"""Worked RAP comparisons for the questions that previously lacked a clear picture."""
-from visual_modern import base,panel,table,note,make,txt,rect,arrow,lines,INK,TEAL,AMBER,PALE,white
+from .modern import base,panel,table,note,make,txt,rect,arrow,lines,INK,TEAL,AMBER,PALE,white
 
 def build_rap_recall_visuals():
  out=[]

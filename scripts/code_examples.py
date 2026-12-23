@@ -4,7 +4,7 @@ import re
 
 
 def load_examples(root, question_ids):
-    examples = [item for path in sorted((root / 'examples').glob('*.json'))
+    examples = [item for path in sorted((root / 'content/en/examples').glob('*.json'))
                 for item in json.loads(path.read_text(encoding='utf-8'))]
     seen = set()
     for item in examples:

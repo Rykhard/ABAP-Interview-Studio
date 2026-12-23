@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildInference, DEFAULT_MODEL, parseStrictJSON, decodeMatches } from '../server/job-matching.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const fixtures = JSON.parse(await readFile(resolve(root, 'evals/job-preparation.json'), 'utf8'));
+const fixtures = JSON.parse(await readFile(resolve(root, 'tests/evals/job-preparation.json'), 'utf8'));
 const catalog = JSON.parse(await readFile(resolve(root, 'server/catalog.json'), 'utf8'));
 const args = process.argv.slice(2);
 const option = name => args.includes(name) ? args[args.indexOf(name) + 1] : undefined;

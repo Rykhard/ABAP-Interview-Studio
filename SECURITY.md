@@ -1,0 +1,22 @@
+# Security and privacy
+
+## Report a concern
+
+Use [GitHub private vulnerability reporting](https://github.com/Rykhard/ABAP-Interview-Studio/security/advisories/new) for this repository. Include the affected page or commit, the observed behavior and a minimal example using invented data. Omit real credentials, job descriptions, candidate information and customer code. Avoid posting sensitive details in a public issue.
+
+If a credential may have been published, revoke or rotate it at the provider, replace the relevant deployment secret and check access records. Removing a string from the current branch leaves earlier copies in history. See [GitHub's remediation guide](https://docs.github.com/en/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/remediating-a-leaked-secret).
+
+## Data boundaries
+
+- Reading, search and ordinary practice work locally. Saved lists, preferences and progress belong to the browser. People who share a browser profile may see them. Treat progress exports as private.
+- Live coding uses a bounded parser and interpreter. On the hosted site the browser runs it in a dedicated Web Worker. Portable files use the embedded interpreter. Stay within the published subset and use synthetic examples.
+- The interviewer matches keywords locally. Notes and source drafts live in page memory. Presentation mode hides guidance for screen sharing. The solution bank remains public.
+- The optional job assistant sends text to a Pages Function and Workers AI after submission. Use anonymous requirements. The [service guide](docs/Job_Preparation.md) describes the request, provider boundary, pseudonymous rate limits, logging and retention.
+
+## Before publishing
+
+Keep `JOB_RATE_SECRET` in a Pages secret and bind Workers AI on the server. Keep production and preview separate. Never put access keys in HTML, browser JavaScript, example configuration or build logs.
+
+Run `python scripts/public_safety.py` after staging changes, then review the diff. This filter checks tracked file names and recognizable credential patterns in text. It cannot recognize every credential or inspect arbitrary binary content. Run `npm audit` for the pinned development toolchain. Follow the [deployment checks](docs/Deployment.md) after publication.
+
+The site build allowlists published assets, hashes inline scripts and style sheets, and limits worker and network origins. Function responses set their own security headers. These controls cover the application code and its deployment artifacts. They cannot establish that an external account or device is uncompromised.

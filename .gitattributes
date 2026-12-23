@@ -1,4 +1,26 @@
-# Preserve the exact bytes of the delivered artifacts and archived originals.
+# Preserve exact bytes across operating systems, including portable exports.
 * -text
 *.pdf binary
 *.png binary
+*.ico binary
+
+# Review the sources by default. Generated files remain in downloadable checkouts.
+START_HERE.html linguist-generated=true
+coding.html linguist-generated=true
+interview.html linguist-generated=true
+README.md linguist-generated=true
+server/catalog.json linguist-generated=true
+assets/dark-diagrams/** linguist-generated=true
+assets/localized-diagrams/** linguist-generated=true
+visuals/*.svg linguist-generated=true
+visuals/*.png linguist-generated=true
+visuals/catalog.json linguist-generated=true
+visuals/README.md linguist-generated=true
+topics/*.md linguist-generated=true
+study/Code_Examples.md linguist-generated=true
+study/Guided_Lessons.md linguist-generated=true
+study/Quick_Revision.md linguist-generated=true
+study/Topic_Map.md linguist-generated=true
+review/Sources.md linguist-generated=true
+flashcards/** linguist-generated=true
+pdf/** linguist-generated=true

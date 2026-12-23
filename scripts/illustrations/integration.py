@@ -1,5 +1,5 @@
 """Original HTTP, payload, RFC and operational integration teaching examples."""
-from visual_modern import base, panel, table, note, make, txt, rect, arrow, lines, INK, TEAL, AMBER, PALE, white
+from .modern import base, panel, table, note, make, txt, rect, arrow, lines, INK, TEAL, AMBER, PALE, white
 
 def build_integration_visuals():
     out=[]

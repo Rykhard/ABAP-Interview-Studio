@@ -4,6 +4,8 @@ Run from any directory with the dependencies in requirements.txt installed.
 The content JSON files and study Markdown files are the editable sources.
 """
 import csv
+import os
+from datetime import datetime, timezone
 import html
 import json
 import re
@@ -18,19 +20,22 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, 
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 from reportlab.graphics import renderSVG, renderPDF
 import pymupdf as fitz
-from visual_classic import build_classic_visuals
-from visual_modern import build_modern_visuals
-from visual_integration import build_integration_visuals
-from visual_senior import build_senior_visuals
-from visual_rap_recall import build_rap_recall_visuals
-from visual_foundations_deep import build_foundations_deep_visuals
-from visual_patterns import build_pattern_visuals
-from visual_delivery_hana import build_delivery_hana_visuals
-from visual_save_sequence import build_save_sequence_visuals
+from illustrations.classic import build_classic_visuals
+from illustrations.modern import build_modern_visuals
+from illustrations.integration import build_integration_visuals
+from illustrations.senior import build_senior_visuals
+from illustrations.rap_recall import build_rap_recall_visuals
+from illustrations.foundations_deep import build_foundations_deep_visuals
+from illustrations.patterns import build_pattern_visuals
+from illustrations.delivery_hana import build_delivery_hana_visuals
+from illustrations.save_sequence import build_save_sequence_visuals
 from study_catalog import anki_front, ordered_modules, is_cloud, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = '23 December 2026'
+REVIEWED = datetime(2026, 12, 23, tzinfo=timezone.utc)
+DATE = REVIEWED.strftime('%d %B %Y').lstrip('0')
+# Keep PDF timestamps and document IDs stable when rebuilding the same edition.
+os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(REVIEWED.timestamp())))
 INK = colors.HexColor('#122b3e')
 MUTED = colors.HexColor('#536b7c')
 TEAL = colors.HexColor('#126554')
@@ -38,7 +43,7 @@ ORANGE = colors.HexColor('#bf531f')
 LINE = colors.HexColor('#d9e0df')
 for folder in ['topics','pdf','flashcards','visuals','review','study']:
     (ROOT/folder).mkdir(exist_ok=True)
-modules = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'content').glob('*.json'))]
+modules = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'content/en/questions').glob('*.json'))]
 modules = ordered_modules(modules)
 questions = [dict(q, module=m['id'], moduleTitle=m['title']) for m in modules for q in m['questions']]
 lookup = {q['id']:q for q in questions}
@@ -107,7 +112,7 @@ with (ROOT/'flashcards'/'ABAP_Interview_Anki.tsv').open(encoding='utf-8',newline
     writer.writerows(row for row in csv.reader(source,delimiter='\t') if row[2].endswith(' Senior') and any(m['id'].replace('-','_') in row[2] for m in modules if is_cloud(m)))
 
 from build_web import write_studio
-quiz_items=[item for path in sorted((ROOT/'quiz').glob('*.json')) for item in json.loads(path.read_text(encoding='utf-8-sig'))]
+quiz_items=[item for path in sorted((ROOT/'content/en/quiz').glob('*.json')) for item in json.loads(path.read_text(encoding='utf-8-sig'))]
 
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='CoverTitle',fontName='Helvetica-Bold',fontSize=31,leading=36,textColor=INK,spaceAfter=20))

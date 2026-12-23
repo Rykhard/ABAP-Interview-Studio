@@ -13,7 +13,7 @@ from publication import publication_files
 class JobCatalogTests(unittest.TestCase):
     def test_catalog_contains_every_question_once_without_answers(self):
         modules = [json.loads(path.read_text(encoding='utf-8-sig'))
-                   for path in (ROOT / 'content').glob('*.json')]
+                   for path in (ROOT / 'content/en/questions').glob('*.json')]
         result = make_catalog(ROOT, modules)
         ids = [item['id'] for item in result]
         self.assertEqual(len(ids), len(set(ids)))
@@ -24,7 +24,7 @@ class JobCatalogTests(unittest.TestCase):
     def test_only_api_route_configuration_is_public(self):
         files = publication_files(ROOT)
         self.assertIn('_routes.json', files)
-        self.assertFalse(any(name.startswith(('server/', 'functions/', 'evals/')) for name in files))
+        self.assertFalse(any(name.startswith(('server/', 'functions/', 'tests/', 'src/', 'content/')) for name in files))
         self.assertEqual(json.loads((ROOT / '_routes.json').read_text())['include'], ['/api/prepare-job'])
 
 

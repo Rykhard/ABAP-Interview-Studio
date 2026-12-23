@@ -52,7 +52,7 @@ def exercises(root, questions):
     result = []
     ids = set()
     for group in GROUPS:
-        for item in read(root / 'coding' / f'{group}.json'):
+        for item in read(root / 'content/coding' / f'{group}.json'):
             key = item['id']
             require(re.fullmatch(r'[A-Z]{2,4}-\d\d', key) and key not in ids, key)
             ids.add(key)
@@ -95,7 +95,9 @@ def exercises(root, questions):
 
 def page(root, name, title, source_name, data, programs):
     def source(filename):
-        return (root / 'scripts' / filename).read_text(encoding='utf-8-sig')
+        folder = 'shared' if filename.startswith('tools-') or filename == 'search-terms.js' else name
+        return (root / 'src' / folder / filename).read_text(encoding='utf-8-sig')
+
     script = '\n'.join(source(file) for file in ('search-terms.js', 'tools-common.js', *programs))
     css = source('tools-common.css') + '\n' + source(source_name + '.css')
     require('</script' not in script.lower() and '</style' not in css.lower(), name + ' unsafe embed')
@@ -132,7 +134,7 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
     rapid = []
     used = set()
     for source in ('foundations', 'platform', 'product'):
-        for item in read(root / 'interviews' / f'{source}.json'):
+        for item in read(root / 'content/interview' / f'{source}.json'):
             key = item['questionId']
             require(key in membership and key not in used and en[key].get('references'), key + ' rapid source')
             used.add(key)

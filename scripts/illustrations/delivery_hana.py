@@ -1,6 +1,6 @@
 """Worked HANA review and source-to-runtime evidence plates."""
 
-from visual_modern import (
+from .modern import (
     base, panel, table, note, make, txt, rect, arrow, lines,
     INK, TEAL, AMBER, PALE, white,
 )

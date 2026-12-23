@@ -80,7 +80,7 @@ def story_svg(story, title, description):
 
 
 def build_diagram_assets(root, visuals, write_files=True):
-    translations = [record for file in sorted((root/'locales/ru/diagram-labels').glob('*.json'))
+    translations = [record for file in sorted((root/'content/ru/diagram-labels').glob('*.json'))
                     for record in load_json(file)]
     lookup = {item['id']: item for item in translations}
     if len(lookup) != len(translations):
@@ -91,7 +91,7 @@ def build_diagram_assets(root, visuals, write_files=True):
     stories = {item['id']: item for item in load_json(root/'visuals/accessible-stories.json')}
     if set(stories) != {v['id'] for v in visuals if not v['image'].endswith('.svg')}:
         raise ValueError('Missing accessible illustration replacement')
-    ru_visuals = {v['id']: v for v in load_json(root/'locales/ru/visuals.json')}
+    ru_visuals = {v['id']: v for v in load_json(root/'content/ru/visuals.json')}
     metrics = load_json(root/'scripts/diagram-font-metrics.json')
     result = {'en': {}, 'ru': {}}
     for visual in visuals:

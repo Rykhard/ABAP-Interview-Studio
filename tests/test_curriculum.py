@@ -13,7 +13,7 @@ class CurriculumTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.modules = [json.loads(path.read_text(encoding='utf-8'))
-                       for path in sorted((ROOT / 'content').glob('*.json'))]
+                       for path in sorted((ROOT / 'content/en/questions').glob('*.json'))]
         cls.canonical = {question['id']: question
                          for module in cls.modules for question in module['questions']}
         cls.topics = {topic['id']: topic for topic in topic_catalog(cls.modules)}

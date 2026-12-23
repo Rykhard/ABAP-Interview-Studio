@@ -18,9 +18,9 @@ from publication import publication_files, static_headers
 class ExerciseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.questions = {q['id']: q for path in (ROOT / 'content').glob('[0-9][0-9]-*.json')
+        cls.questions = {q['id']: q for path in (ROOT / 'content/en/questions').glob('[0-9][0-9]-*.json')
                          for q in build_tools.read(path)['questions']}
-        cls.bank = {group: build_tools.read(ROOT / 'coding' / (group + '.json'))
+        cls.bank = {group: build_tools.read(ROOT / 'content/coding' / (group + '.json'))
                     for group in build_tools.GROUPS}
 
     def reject(self, mutate, reason):
@@ -67,14 +67,14 @@ class ToolPublicationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ('scripts', 'assets'):
-            (self.root / directory).mkdir()
+        for directory in ('src/coding', 'src/shared', 'assets'):
+            (self.root / directory).mkdir(parents=True)
         for name in ('README.md', 'START_HERE.html', '404.html'):
             (self.root / name).write_text('Reading page', encoding='utf-8')
         (self.root / '_headers').write_bytes((ROOT / '_headers').read_bytes())
 
     def test_worker_is_explicit_and_other_scripts_stay_private(self):
-        for name in ('scripts/abap-simulator.js', 'scripts/other.js', 'assets/other.js'):
+        for name in ('src/coding/abap-simulator.js', 'src/shared/other.js', 'assets/other.js'):
             (self.root / name).write_text('/* test */', encoding='utf-8')
         self.assertFalse(any(k.endswith('.js') for k in publication_files(self.root)))
         for page in ('coding', 'interview'):
@@ -82,7 +82,7 @@ class ToolPublicationTests(unittest.TestCase):
                 f'<style>.{page}{{display:block}}</style><script>{page}()</script>', encoding='utf-8')
         files = publication_files(self.root)
         self.assertEqual([k for k in files if k.endswith('.js')], ['assets/abap-simulator.js'])
-        self.assertEqual(files['assets/abap-simulator.js'], (self.root / 'scripts/abap-simulator.js').resolve())
+        self.assertEqual(files['assets/abap-simulator.js'], (self.root / 'src/coding/abap-simulator.js').resolve())
         policy = static_headers(files).decode()
         self.assertIn("worker-src 'self'", policy)
         for page in ('coding', 'interview'):
@@ -98,7 +98,8 @@ class ToolPublicationTests(unittest.TestCase):
     def test_instructions_are_embedded_as_data_even_when_they_contain_markup(self):
         for name in ('tools-template.html', 'tools-common.css', 'tools-common.js', 'search-terms.js',
                      'live-coding.css', 'live-coding.js'):
-            (self.root / 'scripts' / name).write_bytes((ROOT / 'scripts' / name).read_bytes())
+            folder = 'src/coding' if name.startswith('live-coding') else 'src/shared'
+            (self.root / folder / name).write_bytes((ROOT / folder / name).read_bytes())
         payload = {'tasks': ['</script><em>sample</em>']}
         build_tools.page(self.root, 'coding', 'Live coding', 'live-coding', payload, ['live-coding.js'])
         page = (self.root / 'coding.html').read_text(encoding='utf-8')

@@ -2,7 +2,7 @@
 
 Reviewed 12 October 2026. All 70 teaching visuals were created for this preparation pack. No external screenshots, stock artwork or SAP documentation figures were copied.
 
-- 68 vector diagrams and worked examples: authored in Python with ReportLab; source files are `scripts/build.py`, `scripts/visual_classic.py` `scripts/visual_modern.py` `scripts/visual_integration.py` `scripts/visual_senior.py`, `scripts/visual_rap_recall.py`, `scripts/visual_foundations_deep.py`, `scripts/visual_patterns.py` `scripts/visual_delivery_hana.py` and `scripts/visual_save_sequence.py`. Supplied as SVG and PNG.
+- The 68 vector diagrams and worked examples are generated with Python and ReportLab in `scripts/build.py` and `scripts/illustrations/`. The exports include SVG and PNG.
 - 2 raster illustrations: created with the built-in image_gen tool, inspected for the required story and labels, and copied into this repository. They illustrate analogies, not literal SAP architecture. Supplied as PNG.
 - Technical source references are attached to the relevant question modules and visual atlas pages. These original visuals summarize teaching concepts; they are not official SAP diagrams.
 - The catalog maps every visual to existing question IDs. An image may support several questions; that does not replace the full answer.

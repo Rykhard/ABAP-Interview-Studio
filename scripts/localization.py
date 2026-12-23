@@ -16,7 +16,7 @@ def translate_ui(source, translations):
 
 
 def translate_app(source, root, translations):
-    for item in read_json(root/'locales/ru/source.json'):
+    for item in read_json(root/'content/ru/source.json'):
         if item['from'] not in source:
             raise ValueError('Stale localized UI expression: ' + item['from'])
         source=source.replace(item['from'], item['to'])
@@ -24,10 +24,10 @@ def translate_app(source, root, translations):
 
 
 def localized_payloads(root, modules, topics, examples, lessons, quizzes, visuals):
-    locale = root / 'locales/ru'
+    locale = root / 'content/ru'
     def collection(directory):
         return [item for path in sorted((locale / directory).glob('*.json')) for item in read_json(path)]
-    translated_modules = [read_json(locale / (module['id'] + '.json')) for module in modules]
+    translated_modules = [read_json(locale / 'questions' / (module['id'] + '.json')) for module in modules]
     translated_topics = read_json(locale / 'topics.json')
     result = {'study-data': translated_modules, 'topic-data': translated_topics,
               'code-data': collection('examples'), 'lesson-data': collection('lessons'),

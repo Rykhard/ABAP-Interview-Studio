@@ -14,7 +14,7 @@ from publication import publication_files
 
 root=Path(__file__).resolve().parents[1]
 errors=[]
-modules=[json.loads(p.read_text(encoding='utf-8')) for p in sorted((root/'content').glob('*.json'))]
+modules=[json.loads(p.read_text(encoding='utf-8')) for p in sorted((root/'content/en/questions').glob('*.json'))]
 modules=ordered_modules(modules)
 questions=[q for m in modules for q in m['questions']]
 ids=[q['id'] for q in questions]
@@ -30,7 +30,7 @@ track_counts={key:sum(len(m['questions']) for m in modules if track_key(m)==key)
 if track_counts['cloud']<=max(track_counts['foundation'],track_counts['integration']):errors.append('Cloud is not the largest curriculum track')
 senior_rows=list(csv.reader((root/'flashcards'/'ABAP_Cloud_Senior_Anki.tsv').open(encoding='utf-8'),delimiter='\t'))
 if len(senior_rows)!=sum(q['level']=='Senior' for m in modules if is_cloud(m) for q in m['questions']):errors.append('Senior flashcard count mismatch')
-quiz_items=[item for path in sorted((root/'quiz').glob('*.json')) for item in json.loads(path.read_text(encoding='utf-8-sig'))]
+quiz_items=[item for path in sorted((root/'content/en/quiz').glob('*.json')) for item in json.loads(path.read_text(encoding='utf-8-sig'))]
 if len({q['id'] for q in quiz_items})!=len(quiz_items):errors.append('Duplicate quiz IDs')
 for item in quiz_items:
     opts=item.get('options',[])
@@ -103,7 +103,7 @@ if any(token in html for token in ['__QUIZ__','__APP__','__QUIZ_APP__','__READIN
 if '__DATA__' in html:errors.append('HTML template placeholder remains')
 # Interactive lessons are shipped offline with complete bilingual copy.
 interactive_copy={locale:json.loads((root/path).read_text(encoding='utf-8')) for locale,path in
-                  [('en','visuals/interactive-scenes.json'),('ru','locales/ru/interactive-scenes.json')]}
+                  [('en','visuals/interactive-scenes.json'),('ru','content/ru/interactive-scenes.json')]}
 interactive_match=re.search(r'<script id="interactive-data" type="application/json">(.*?)</script>',html,re.S)
 if not interactive_match or json.loads(interactive_match.group(1))!=interactive_copy:
     errors.append('Interactive lesson payload mismatch')

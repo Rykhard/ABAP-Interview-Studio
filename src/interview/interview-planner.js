@@ -240,7 +240,7 @@ const InterviewPlanner = (() => {
   function quick(bank,opts={}) {
     return pick(context(bank,opts),[10,15,20].includes(opts.count)?opts.count:10,bank.rapid);
   }
-  const searchTerms=typeof StudyTerms==='undefined' ? require('./search-terms.js') : StudyTerms;
+  const searchTerms=typeof StudyTerms==='undefined' ? require('../shared/search-terms.js') : StudyTerms;
   function search(questions,query,topic) {
     return searchTerms.search(questions,query).filter(q=>!topic || q.topic===topic);
   }

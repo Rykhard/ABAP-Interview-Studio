@@ -9,7 +9,7 @@ test('data cache reuses parsed records and selects locale without rewriting the 
     reads++;
     return {textContent: '[{"id":"A-01","question":"English"}]'};
   }}});
-  vm.runInContext(fs.readFileSync('scripts/studio-data.js', 'utf8'), context);
+  vm.runInContext(fs.readFileSync('src/library/studio-data.js', 'utf8'), context);
   assert.equal(vm.runInContext("readStudioData('study-data')===readStudioData('study-data')", context), true);
   assert.equal(reads, 1);
   vm.runInContext("selectStudioData({'study-data':[{id:'A-01',question:'Russian'}]})", context);
@@ -26,8 +26,8 @@ test('search stays lazy, ranks related answers first and respects acronym bounda
     studioLocale: 'en', englishStudyModules: [], otherLocalePayloads: {'study-data': []},
     lessonsByQuestion: new Map(), visualsByQuestion: new Map(),
   });
-  vm.runInContext(fs.readFileSync('scripts/search-terms.js', 'utf8'), context);
-  vm.runInContext(fs.readFileSync('scripts/studio-search.js', 'utf8').split('function searchExcerpt')[0], context);
+  vm.runInContext(fs.readFileSync('src/shared/search-terms.js', 'utf8'), context);
+  vm.runInContext(fs.readFileSync('src/library/studio-search.js', 'utf8').split('function searchExcerpt')[0], context);
   assert.equal(vm.runInContext('searchIndex', context), undefined);
   assert.equal(vm.runInContext("globalMatches('save sequence')[0].q.id", context), 'RAP-05');
   assert.equal(vm.runInContext("globalMatches('save sequence').find(x=>x.q.id==='A-02').tier", context), 2);

@@ -13,7 +13,7 @@ def make_catalog(root, modules):
     learning = json.loads((root / 'curriculum/learning.json').read_text(encoding='utf-8'))
     result = []
     for module in modules:
-        russian = json.loads((root / 'locales/ru' / (module['id'] + '.json')).read_text(encoding='utf-8-sig'))
+        russian = json.loads((root / 'content/ru/questions' / (module['id'] + '.json')).read_text(encoding='utf-8-sig'))
         translated = {question['id']: question['question'] for question in russian['questions']}
         for question in module['questions']:
             ident = question['id']
@@ -33,5 +33,5 @@ def write_catalog(root, modules):
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     modules = ordered_modules([json.loads(path.read_text(encoding='utf-8-sig'))
-                               for path in sorted((root / 'content').glob('*.json'))])
+                               for path in sorted((root / 'content/en/questions').glob('*.json'))])
     write_catalog(root, modules)

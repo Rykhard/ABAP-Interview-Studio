@@ -138,7 +138,7 @@ test('foundation density favors Core concepts without dropping direct requiremen
 test('long vacancies retain skill coverage without duplicate evidence or metadata', async () => {
   const [matching] = await modules;
   const canonical = JSON.parse(fs.readFileSync(path.join(__dirname, '../server/catalog.json'), 'utf8'));
-  const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, '../evals/job-preparation.json'), 'utf8')).find(item => item.name === 'logistics-lead-en');
+  const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'evals/job-preparation.json'), 'utf8')).find(item => item.name === 'logistics-lead-en');
   const description = fixture.description + '\n' + 'Work with colleagues across international locations and explain decisions clearly. '.repeat(24);
   const built = matching.buildInference(canonical, {description, count:null, language:'en'});
   const ids = new Set(built.candidates.map(item => item.id));

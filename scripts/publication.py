@@ -74,7 +74,7 @@ def publication_files(root):
             files[name] = root / name
     # Keep worker publication explicit. No arbitrary scripts or source trees.
     if 'coding.html' in files:
-        files['assets/abap-simulator.js'] = root / 'scripts/abap-simulator.js'
+        files['assets/abap-simulator.js'] = root / 'src/coding/abap-simulator.js'
     if (root / '_routes.json').is_file():
         files['_routes.json'] = root / '_routes.json'
     for directory, extensions in PUBLIC_DIRECTORIES.items():
@@ -88,7 +88,7 @@ def publication_files(root):
             raise ValueError('Missing publication asset: ' + name)
         if source.stat().st_size > 25 * 1024 * 1024:
             raise ValueError('Cloudflare asset exceeds 25 MiB: ' + name)
-        if any(part.startswith('.') or part in {'originals', 'tasks', 'scripts', 'content', 'quiz'}
+        if any(part.startswith('.') or part in {'originals', 'tasks', 'scripts', 'src', 'content', 'tests'}
                for part in Path(name).parts):
             raise ValueError('Non-public path selected: ' + name)
     if len(files) + 1 > 1000:
