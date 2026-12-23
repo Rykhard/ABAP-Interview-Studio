@@ -2872,62 +2872,6 @@
     "level": "Applied"
   },
   {
-    "id": "STORY-01",
-    "title": "How would you introduce yourself for an ABAP role?",
-    "title_ru": "Как представиться на собеседовании на позицию ABAP-разработчика?",
-    "topic": "Interview stories & judgment",
-    "section": "Project stories & results",
-    "level": "Core"
-  },
-  {
-    "id": "STORY-02",
-    "title": "How do you explain a project you owned?",
-    "title_ru": "Как рассказать о проекте, за который вы отвечали?",
-    "topic": "Interview stories & judgment",
-    "section": "Project stories & results",
-    "level": "Applied"
-  },
-  {
-    "id": "STORY-03",
-    "title": "How do you answer a question when the SAP release is unknown?",
-    "title_ru": "Как отвечать, если релиз SAP неизвестен?",
-    "topic": "Interview stories & judgment",
-    "section": "Decisions & interviewer questions",
-    "level": "Core"
-  },
-  {
-    "id": "STORY-04",
-    "title": "How do you discuss a performance improvement?",
-    "title_ru": "Как рассказать об улучшении производительности?",
-    "topic": "Interview stories & judgment",
-    "section": "Project stories & results",
-    "level": "Applied"
-  },
-  {
-    "id": "STORY-05",
-    "title": "How would you defend an architecture trade-off?",
-    "title_ru": "Как обосновать архитектурный компромисс?",
-    "topic": "Interview stories & judgment",
-    "section": "Decisions & interviewer questions",
-    "level": "Advanced"
-  },
-  {
-    "id": "STORY-06",
-    "title": "What should you ask the interviewer?",
-    "title_ru": "Какие вопросы задать интервьюеру?",
-    "topic": "Interview stories & judgment",
-    "section": "Decisions & interviewer questions",
-    "level": "Core"
-  },
-  {
-    "id": "STORY-07",
-    "title": "How do you estimate an ABAP or RAP task when some requirements are still unclear?",
-    "title_ru": "Как оценить задачу на ABAP или RAP, если часть требований ещё неясна?",
-    "topic": "Interview stories & judgment",
-    "section": "Decisions & interviewer questions",
-    "level": "Applied"
-  },
-  {
     "id": "TEST-01",
     "title": "What makes a useful ABAP Unit test?",
     "title_ru": "Что делает тест ABAP Unit полезным?",

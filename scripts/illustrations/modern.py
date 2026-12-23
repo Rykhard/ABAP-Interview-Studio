@@ -181,5 +181,5 @@ def build_modern_visuals():
         y=376-i*61;d.add(Circle(58,y+24,20,fillColor=TEAL,strokeColor=None));txt(d,53,y+18,str(i+1),17,white,True)
         rect(d,96,y,742,50);txt(d,111,y+29,title,14,TEAL,True);txt(d,239,y+20,body,13)
     note(d,'Use your own experience. If you only prepared a test or proposed a design, say so explicitly.')
-    out.append(make('interview-evidence-story','Explain decisions with evidence','STORY-01 STORY-02 STORY-03 STORY-04 STORY-05 STORY-06 TEST-10','Practice a 60-second version first, then expand the mechanism and evidence when prompted.','Can you name the decision, trade-off and evidence without inventing metrics?','A rehearsal structure, not a scripted personal history or a substitute for technical depth.',d))
+    out.append(make('interview-evidence-story','Explain decisions with evidence','TEST-10','Practice a 60-second version first, then expand the mechanism and evidence when prompted.','Can you name the decision, trade-off and evidence without inventing metrics?','A rehearsal structure, not a scripted personal history or a substitute for technical depth.',d))
     return out

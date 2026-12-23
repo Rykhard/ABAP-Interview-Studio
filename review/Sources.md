@@ -1,6 +1,6 @@
 # Study sources by topic
 
-The library uses **405 distinct source URLs**. Choose a topic, then open a source or follow a question ID, example or lesson to see how it is used. A shared document appears once in each relevant section.
+The library uses **402 distinct source URLs**. Choose a topic, then open a source or follow a question ID, example or lesson to see how it is used. A shared document appears once in each relevant section.
 
 [Study library](../README.md) · [Question map](../study/Topic_Map.md) · [Content review](Study_Review_2026_12.md) · [Interview tools](../docs/Interview_Tools.md)
 
@@ -19,7 +19,6 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 | [Testing, delivery & operations](#testing-delivery--operations) | 43 |
 | [Enhancements & workflow](#enhancements--workflow) | 15 |
 | [SAP architect interviews](#sap-architect-interviews) | 20 |
-| [Interview stories & judgment](#interview-stories--judgment) | 3 |
 | [Further reading](#further-reading) | 2 |
 
 ## ABAP Cloud architecture
@@ -549,16 +548,6 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 | [SAP side-by-side extensibility](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/12354e1b9ec04cfd97b99e1402a741f6.html) | [ARCH-02](../topics/27-sap-architecture.md#arch-02-where-should-a-rule-live-if-it-must-reject-an-invalid-s4hana-order-from-every-channel) |
 | [SAP workload availability goals on AWS](https://docs.aws.amazon.com/wellarchitected/latest/sap-lens/best-practice-10-1.html) | [ARCH-12](../topics/27-sap-architecture.md#arch-12-a-portal-has-a-60-minute-rto-and-a-5-minute-rpo-what-would-prove-that-the-sap-process-can-recover) |
 | [Timeouts on SAP BTP](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/timeout?locale=en-US) | [ARCH-08](../topics/27-sap-architecture.md#arch-08-a-tax-service-sometimes-takes-30-seconds-how-do-you-keep-a-two-second-order-preview-responsive) |
-
-[Back to sections](#study-sources-by-topic)
-
-## Interview stories & judgment
-
-| Source | Used in |
-| --- | --- |
-| [PMI: Practice Standard for Scheduling, three-point estimates](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/practice-standard-scheduling.pdf?rev=eed9ee4249bf49df8b40fc2c54bb8000&v=c7ca2721-8c26-4e07-ba47-069d0987bc0c) | [STORY-07](../topics/12-interview-stories.md#story-07-how-do-you-estimate-an-abap-or-rap-task-when-some-requirements-are-still-unclear) |
-| [SAP Activate: release planning and Planning Poker](https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/analyzing-release-planning_d23953f4-0805-4eb6-8711-f723d8d84954) | [STORY-07](../topics/12-interview-stories.md#story-07-how-do-you-estimate-an-abap-or-rap-task-when-some-requirements-are-still-unclear) |
-| [Scrum.org: story-point estimation pitfalls](https://www.scrum.org/resources/blog/story-points-estimate-or-not-estimate) | [STORY-07](../topics/12-interview-stories.md#story-07-how-do-you-estimate-an-abap-or-rap-task-when-some-requirements-are-still-unclear) |
 
 [Back to sections](#study-sources-by-topic)
 

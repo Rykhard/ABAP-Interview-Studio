@@ -40,7 +40,7 @@ for item in quiz_items:
     if any(not x.get('explanation') for x in opts):errors.append('Quiz explanation absent '+item['id'])
 for m in modules:
     for q in m['questions']:
-        if not q['id'].startswith('STORY-') and not q.get('references'):errors.append('No question reference '+q['id'])
+        if not q.get('references'):errors.append('No question reference '+q['id'])
         for ref in q.get('references',[]):
             if not ref.get('title') or not ref.get('url','').startswith('https://') or not ref.get('note'):errors.append('Invalid reference '+q['id'])
 if len({item['questionId'] for item in quiz_items})!=len(quiz_items):errors.append('Duplicate quiz question mapping')

@@ -2,7 +2,7 @@
 
 [![Quality](https://github.com/Rykhard/ABAP-Interview-Studio/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Rykhard/ABAP-Interview-Studio/actions/workflows/quality.yml)
 
-An English and Russian study library for SAP developers and technical interviewers. Browse **376 questions in 12 topics**, read the short answer, then open a worked example, a common pitfall or the source documentation.
+An English and Russian study library for SAP developers and technical interviewers. Browse **369 questions in 11 topics**, read the short answer, then open a worked example, a common pitfall or the source documentation.
 
 **[Open in English](https://abap-interview-studio.pages.dev/?lang=en) · [Open in Russian](https://abap-interview-studio.pages.dev/?lang=ru) · [Live coding](https://abap-interview-studio.pages.dev/coding) · [Interviewer](https://abap-interview-studio.pages.dev/interview)**
 
@@ -20,7 +20,7 @@ Start with the [topic map](study/Topic_Map.md) or press `Ctrl/Cmd + K` in the ap
 | [OData or RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13) | Service contracts, messages and transaction boundaries |
 | [SAP architecture](https://abap-interview-studio.pages.dev/#topic=architect) | Integration choices, migrations, recovery and trade-offs |
 
-The [study plan](study/Study_Plan.md) helps navigate 49 sections. Explore 111 [code walkthroughs](study/Code_Examples.md), 28 [guided lessons](study/Guided_Lessons.md), 70 [visuals](visuals/README.md) and 132 optional multiple-choice scenarios. Find [sources by topic](review/Sources.md) or see the [bilingual review](review/Study_Review_2026_12.md) for checks and limitations. Study content reviewed 23 December 2026.
+The [study plan](study/Study_Plan.md) helps navigate 47 sections. Explore 111 [code walkthroughs](study/Code_Examples.md), 28 [guided lessons](study/Guided_Lessons.md), 70 [visuals](visuals/README.md) and 132 optional multiple-choice scenarios. Find [sources by topic](review/Sources.md) or see the [bilingual review](review/Study_Review_2026_12.md) for checks and limitations. Study content reviewed 23 December 2026.
 
 ## Practice and interviews
 

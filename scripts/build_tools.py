@@ -145,7 +145,7 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
     for field in ('question', 'why', 'probe'):
         for lang in ('en', 'ru'):
             require(len({x[lang][field] for x in rapid}) == len(rapid), f'{lang} duplicate rapid {field}')
-    for family in set(membership.values()) - {'interview'}:
+    for family in set(membership.values()):
         items = [q for q in rapid if membership[q['questionId']] == family]
         require(len(items) >= 10 and abs(2 * sum(q['correct'] for q in items) - len(items)) <= 1,
                 family + ' rapid coverage and balance')

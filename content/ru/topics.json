@@ -737,32 +737,5 @@
         ]
       }
     ]
-  },
-  {
-    "id": "interview",
-    "title": "Опыт проектов и выбор решений",
-    "icon": "interview",
-    "description": "Примеры из проектов, оценка трудозатрат и выбор решений",
-    "sections": [
-      {
-        "id": "interview-stories",
-        "title": "Примеры проектов и результаты",
-        "questionIds": [
-          "STORY-01",
-          "STORY-02",
-          "STORY-04"
-        ]
-      },
-      {
-        "id": "interview-decisions",
-        "title": "Выбор решений и вопросы интервьюеру",
-        "questionIds": [
-          "STORY-06",
-          "STORY-03",
-          "STORY-05",
-          "STORY-07"
-        ]
-      }
-    ]
   }
 ]

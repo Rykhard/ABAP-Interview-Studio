@@ -488,24 +488,6 @@
     "TEST-10": {
       "level": "Core"
     },
-    "STORY-01": {
-      "level": "Core"
-    },
-    "STORY-02": {
-      "level": "Applied"
-    },
-    "STORY-03": {
-      "level": "Core"
-    },
-    "STORY-04": {
-      "level": "Applied"
-    },
-    "STORY-05": {
-      "level": "Advanced"
-    },
-    "STORY-06": {
-      "level": "Core"
-    },
     "HTTP-01": {
       "level": "Core"
     },
@@ -1077,9 +1059,6 @@
       "level": "Core"
     },
     "SQL-17": {
-      "level": "Applied"
-    },
-    "STORY-07": {
       "level": "Applied"
     },
     "FIORI-01": {
@@ -1674,43 +1653,6 @@
         "promptRu": "Создание заказов восстановилось через 40 минут, но за последние 20 минут заказов нет. Целевые RTO и RPO — 60 и 5 минут. Что сообщить?",
         "answer": "The service time is within target if order entry works end to end. The missing 20 minutes exceed the data-loss target. Reconcile orders from the gap and check for duplicates before declaring recovery complete.",
         "answerRu": "Если весь процесс создания заказа работает, цель по времени достигнута. Пропуск в 20 минут превышает допустимую потерю данных. Сверьте заказы за этот период и исключите дубли до завершения восстановления."
-      }
-    },
-    {
-      "topic": "interview",
-      "title": "Prepare an evidence-based interview story",
-      "titleRu": "Как рассказать о проекте на собеседовании",
-      "goal": "Explain your own contribution, support one decision with evidence and ask focused questions about the role.",
-      "goalRu": "Опишите свой вклад, подкрепите одно решение фактами и подготовьте вопросы о роли.",
-      "questionIds": [
-        "STORY-01",
-        "STORY-02",
-        "STORY-03",
-        "STORY-04",
-        "STORY-05",
-        "STORY-06"
-      ],
-      "prerequisites": {
-        "STORY-02": [
-          "STORY-01"
-        ],
-        "STORY-04": [
-          "STORY-02"
-        ],
-        "STORY-05": [
-          "STORY-02",
-          "STORY-03"
-        ],
-        "STORY-06": [
-          "STORY-03"
-        ]
-      },
-      "checkpoint": {
-        "questionId": "STORY-06",
-        "prompt": "The job title is ABAP Developer. What three questions would reveal the actual work better than asking for a list of technologies?",
-        "promptRu": "Вакансия называется ABAP Developer. Какие три вопроса помогут понять, чем предстоит заниматься?",
-        "answer": "Ask which products and releases the team supports, what you would build or maintain in the first few months, and how changes reach production. Request an example of a recent review and release.",
-        "answerRu": "Какие продукты и версии поддерживает команда? Что нужно будет создать или сопровождать в первые месяцы? Как изменения доходят до рабочей системы? Попросите привести пример проверки и выпуска недавней доработки."
       }
     }
   ]

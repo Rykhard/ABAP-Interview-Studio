@@ -177,7 +177,7 @@ header .modes button:not(.active):hover { background: var(--soft); color: var(--
 .topic-index .topic-card .card-count { color: var(--muted); font-size: 13px; font-weight: 500; text-align: right; margin: 0; white-space: nowrap }
 .topic-index .topic-card .topic-icon { box-sizing: border-box; margin: 0; padding: 7px; border-radius: 9px; width: 36px; height: 36px; background: var(--soft); color: var(--green) }
 .topic-index .topic-card :is([data-topic-icon=cds],[data-topic-icon=performance],[data-topic-icon=abap],[data-topic-icon=integration]) { background: var(--soft-blue); color: var(--link) }
-.topic-index .topic-card :is([data-topic-icon=interview],[data-topic-icon=fiori],[data-topic-icon=quality],[data-topic-icon=extension]) { background: var(--accent-soft); color: var(--accent-ink) }
+.topic-index .topic-card :is([data-topic-icon=fiori],[data-topic-icon=quality],[data-topic-icon=extension]) { background: var(--accent-soft); color: var(--accent-ink) }
 .topic-index .topic-card [data-topic-icon=arrow] { height: 16px; width: 16px; background: transparent; padding: 0; color: var(--muted) }
 .topic-index .topic-card:hover [data-topic-icon=arrow] { color: var(--green) }
 #learnFilters { margin: 8px 0; font-size: 14px }

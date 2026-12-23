@@ -203,16 +203,18 @@ test('logistics and general development cannot authorize unrelated technology ev
   for (const pair of built.selections.filter(item => /^(RAP|SRAP|CDS|ODATA|BTP|CORE)-/.test(item))) {
     assert.equal(built.evidence[Number(pair.split('@')[1])].priority, 'preferred', pair);
   }
-  const estimation = built.selections.filter(item => item.startsWith('STORY-07@'));
-  assert.ok(estimation.length > 0);
-  assert.ok(estimation.every(item => built.evidence[Number(item.split('@')[1])].text.includes('Estimate')));
+  assert.ok(!canonical.some(q=>q.id.startsWith('STORY-')));
+  assert.ok(!built.selections.some(item=>item.startsWith('STORY-')));
+  const odata = built.selections.filter(item => item.startsWith('ODATA-01@'));
+  assert.ok(odata.length > 0);
+  assert.ok(odata.every(item => built.evidence[Number(item.split('@')[1])].text.includes('OData')));
   const support = (id,text)=>matching.evidenceSupport(canonical.find(item=>item.id===id),text);
   assert.equal(support('ABAP-04','Analyze customer requirements in the areas of inbound and outbound logistics.'),0);
   assert.equal(support('OPS-03','Design, develop, test and deploy SAP logistics modules.'),0);
   assert.equal(support('OODEEP-11','Turn complex requirements into scalable solutions while shaping technical direction.'),0);
   assert.equal(support('BASE-04',"Bachelor's degree in Computer Science or a comparable field."),0);
   assert.equal(support('OPS-13','A pragmatic approach balances delivery speed and long-term sustainability.'),0);
-  assert.equal(support('STORY-04','Support continuous improvement of development practices and solution quality.'),0);
+  assert.equal(support('SQL-09','Support continuous improvement of development practices and solution quality.'),0);
 });
 
 test('evidence schema offers bounded exact excerpts without rewriting language or punctuation', async () => {

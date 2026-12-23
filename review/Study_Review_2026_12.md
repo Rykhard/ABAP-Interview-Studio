@@ -2,6 +2,8 @@
 
 This revision compares the study bank with commit `4d11fe65`. The library is for developers refreshing a topic before a technical conversation. Reading, looking up a specific question and inspecting code are the primary activities.
 
+> This audit records the library at `e17d89e`. Retiring the interview stories topic later the same day left 369 questions across 11 topics and 47 sections. The current counts and links are in the [source register](Sources.md).
+
 ## Coverage
 
 | Check | English | Russian |

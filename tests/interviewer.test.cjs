@@ -21,8 +21,7 @@ test('interview prompts use canonical IDs, reasons, probes and bilingual answer 
   }
   for(const topic of bank.topics) {
     const rows=bank.rapid.filter(r=>byId.get(r.questionId).topic===topic.id);
-    if (topic.id==='interview') assert.equal(rows.length,0);
-    else assert.ok(rows.length>=10);
+    assert.ok(rows.length>=10);
     assert.equal(rows.filter(r=>r.correct).length*2,rows.length);
   }
   assert.ok(bank.exercises.every(q=>q.en && q.ru && !q.solution && !q.cases));
@@ -36,7 +35,7 @@ test('each position and level offers stable unique plans and a matching exercise
         const plan=planner.build(bank,opts);
         assert.equal(plan.questions.length,count);
         assert.equal(new Set(plan.questions.map(q=>q.id)).size,count);
-        assert.ok(!plan.questions.some(q=>q.id==='STORY-06'));
+        assert.ok(plan.questions.every(q=>byId.has(q.id)));
         assert.equal(plan.exercise.level,role==='junior'?'core':role==='middle'?'applied':'advanced');
         assert.deepEqual(planner.build(bank,opts),plan);
         assert.ok(plan.questions.some(q=>q.topic===planner.profiles[profile][0]),profile+' '+role+' '+count);

@@ -3,6 +3,7 @@ const {pathToFileURL} = require('node:url');
 const path = require('node:path');
 const fs = require('node:fs');
 
+const curriculum=require('../../curriculum/learning.json');
 const taskData=JSON.parse(fs.readFileSync('coding.html','utf8')
   .match(/<script id="toolData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const byId=new Map(taskData.tasks.map(item=>[item.id,item]));
@@ -49,7 +50,7 @@ test('library navigation, language, contrast and links to related questions', as
   await expect(page.locator('html')).toHaveAttribute('data-theme',scheme);
   await expect(page.locator('#startInterview')).toBeVisible();
   await page.locator('nav a').first().click();
-  await expect(page.locator('.topic-card')).toHaveCount(12);
+  await expect(page.locator('.topic-card')).toHaveCount(curriculum.paths.length);
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   expect(issues).toEqual([]);
 });
@@ -334,7 +335,7 @@ test('portable files work with storage unavailable, without network or a worker'
   await page.locator('#build').click();
   await expect(page.locator('#currentRole')).toHaveText('Junior');
   await page.locator('nav a').first().click();
-  await expect(page.locator('.topic-card')).toHaveCount(12);
+  await expect(page.locator('.topic-card')).toHaveCount(curriculum.paths.length);
   await expect(page.locator('html')).toHaveAttribute('lang','ru');
   expect(issues).toEqual([]);
 });

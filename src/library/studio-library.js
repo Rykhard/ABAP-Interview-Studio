@@ -4,7 +4,7 @@ const topicFamilies = [
   {en:'Language and data', ru:'Язык и данные', ids:['abap', 'sql', 'cds']},
   {en:'Applications and services', ru:'Приложения и сервисы', ids:['rap', 'fiori', 'integration']},
   {en:'Cloud and architecture', ru:'Облако и архитектура', ids:['cloud', 'clean-core', 'architect']},
-  {en:'Project delivery', ru:'Работа на проекте', ids:['extensions', 'quality', 'interview']}
+  {en:'Project delivery', ru:'Работа на проекте', ids:['extensions', 'quality']}
 ];
 const familyOrder = new Map(topicFamilies.flatMap(family=>family.ids).map((id,i)=>[id,i]));
 const catalogPreference = 'abap-studio-topic-order-v1';

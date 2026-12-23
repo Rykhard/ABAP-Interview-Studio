@@ -376,7 +376,7 @@ Practice a 60-second version first, then expand the mechanism and evidence when 
 
 **Limit:** A rehearsal structure, not a scripted personal history or a substitute for technical depth.
 
-**Questions:** STORY-01, STORY-02, STORY-03, STORY-04, STORY-05, STORY-06, TEST-10, OPS-18
+**Questions:** TEST-10, OPS-18
 
 [Full-size PNG](interview-evidence-story.png) | [Editable SVG](interview-evidence-story.svg)
 

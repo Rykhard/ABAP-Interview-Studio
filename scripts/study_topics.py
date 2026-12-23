@@ -67,10 +67,7 @@ def topic_catalog(modules):
             section('architect-decisions', 'Design decisions and trade-offs', 'ARCH-01 ARCH-02 ARCH-03'),
             section('architect-data', 'Data ownership and integration', 'ARCH-04 ARCH-05 ARCH-06'),
             section('architect-reliability', 'Identity, resilience and monitoring', 'ARCH-07 ARCH-08 ARCH-09'),
-            section('architect-change', 'Migration, cutover and recovery', 'ARCH-10 ARCH-11 ARCH-12')]),
-        topic('interview', 'Interview stories & judgment', 'interview', 'Project examples, estimates and design decisions', [
-            section('interview-stories', 'Project stories & results', 'STORY-01 STORY-02 STORY-04'),
-            section('interview-decisions', 'Decisions & interviewer questions', 'STORY-03 STORY-05 STORY-06 STORY-07')])]
+            section('architect-change', 'Migration, cutover and recovery', 'ARCH-10 ARCH-11 ARCH-12')])]
     expected={q['id'] for m in modules for q in m['questions']}
     actual=Counter(ident for t in result for s in t['sections'] for ident in s['questionIds'])
     if set(actual)!=expected or any(n!=1 for n in actual.values()):

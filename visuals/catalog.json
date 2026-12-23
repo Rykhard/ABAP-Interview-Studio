@@ -461,12 +461,6 @@
     "id": "interview-evidence-story",
     "title": "Explain decisions with evidence",
     "questions": [
-      "STORY-01",
-      "STORY-02",
-      "STORY-03",
-      "STORY-04",
-      "STORY-05",
-      "STORY-06",
       "TEST-10",
       "OPS-18"
     ],

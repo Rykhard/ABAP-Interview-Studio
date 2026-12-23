@@ -127,7 +127,7 @@ const InterviewPlanner = (() => {
     const anchors=profiles[profile];
     const rng=random(seed+2453);
     const rapidMap=rapid && new Map(rapid.map(r=>[r.questionId,r]));
-    const all=pool.filter(q=>rapidMap ? rapidMap.has(q.id) : q.id!=='STORY-06');
+    const all=rapidMap ? pool.filter(q=>rapidMap.has(q.id)) : pool;
     const count=Math.min(limit,all.length);
     const chosen=[], used=new Set();
     const counts=new Map();
@@ -140,7 +140,6 @@ const InterviewPlanner = (() => {
       let score=fit(q,role);
       if (rank>=0) score+=primary ? (profile==='general'?35:58) : 25-rank*2;
       if (q.topic==='architect' && role!=='architect') score-=role==='senior'?13:70;
-      if (q.topic==='interview') score-=15;
       if (q.topic==='architect' && profile==='integration' && ['architect-data','architect-reliability'].includes(q.section)) score+=21;
       if (q.topic==='architect' && profile==='modernization' && q.section==='architect-change') score+=35;
       if (profile==='fiori' && q.section==='integration-odata') score+=33;

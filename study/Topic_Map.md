@@ -649,24 +649,3 @@ Learning levels describe the task: Core (basics), Applied (application), Advance
 | [ARCH-10 - How would you choose between system conversion, a new S/4HANA implementation and selective data transition?](../topics/27-sap-architecture.md#arch-10-how-would-you-choose-between-system-conversion-a-new-s4hana-implementation-and-selective-data-transition) | Advanced |
 | [ARCH-11 - A dress rehearsal takes three hours, but go-live allows two. What must change before cutover?](../topics/27-sap-architecture.md#arch-11-a-dress-rehearsal-takes-three-hours-but-go-live-allows-two-what-must-change-before-cutover) | Advanced |
 | [ARCH-12 - A portal has a 60-minute RTO and a 5-minute RPO. What would prove that the SAP process can recover?](../topics/27-sap-architecture.md#arch-12-a-portal-has-a-60-minute-rto-and-a-5-minute-rpo-what-would-prove-that-the-sap-process-can-recover) | Advanced |
-
-## Interview stories & judgment
-
-7 questions. Project examples, estimates and design decisions
-
-### Project stories & results
-
-| Question | Level |
-| --- | --- |
-| [STORY-01 - How would you introduce yourself for an ABAP role?](../topics/12-interview-stories.md#story-01-how-would-you-introduce-yourself-for-an-abap-role) | Core |
-| [STORY-02 - How do you explain a project you owned?](../topics/12-interview-stories.md#story-02-how-do-you-explain-a-project-you-owned) | Applied |
-| [STORY-04 - How do you discuss a performance improvement?](../topics/12-interview-stories.md#story-04-how-do-you-discuss-a-performance-improvement) | Applied |
-
-### Decisions & interviewer questions
-
-| Question | Level |
-| --- | --- |
-| [STORY-06 - What should you ask the interviewer?](../topics/12-interview-stories.md#story-06-what-should-you-ask-the-interviewer) | Core |
-| [STORY-03 - How do you answer a question when the SAP release is unknown?](../topics/12-interview-stories.md#story-03-how-do-you-answer-a-question-when-the-sap-release-is-unknown) | Core |
-| [STORY-05 - How would you defend an architecture trade-off?](../topics/12-interview-stories.md#story-05-how-would-you-defend-an-architecture-trade-off) | Advanced |
-| [STORY-07 - How do you estimate an ABAP or RAP task when some requirements are still unclear?](../topics/12-interview-stories.md#story-07-how-do-you-estimate-an-abap-or-rap-task-when-some-requirements-are-still-unclear) | Applied |

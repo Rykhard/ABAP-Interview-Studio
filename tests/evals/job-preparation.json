@@ -83,7 +83,7 @@
     "count": null,
     "description": "Job description\nLead an international S/4HANA logistics development team. Work with stakeholders, business experts and architects on warehouse and transport processes.\nResponsibilities:\nAnalyze inbound and outbound logistics requirements for EWM, LE and TM. Design, develop, test and deploy solutions. Validate solution concepts through proof of concepts. Evaluate implementation feasibility, risks, costs, effort and maintainability. Estimate custom development scope and technical debt. Lead code reviews and design reviews, mentor developers and support global rollout.\nRequired:\nStrong ABAP development skills. Experience implementing EWM, LE and TM. Explain technical options to business stakeholders. Agile delivery and written and spoken English.\nNice to have:\nBOPF, RAP, CDS, OData services, SAP Fiori, Key User Extensibility, SAP BTP.\nWorking style:\nBalance standard functionality with business needs. Explain assumptions, technical alternatives and tradeoffs. Support users during rollout. Share knowledge and improve code quality without unnecessary complexity.",
     "must_include": [
-      "STORY-07",
+      "FIORI-01",
       "RAP-01",
       "ODATA-01",
       "BTP-01"
@@ -110,7 +110,7 @@
       "ODATA-",
       "BTP-"
     ],
-    "review": "Logistics does not imply IDoc. Generic ABAP does not imply MVC. Retain estimation and each explicitly named preferred technology; never cite a heading as evidence."
+    "review": "Logistics does not imply IDoc. Generic ABAP does not imply MVC. Retain the explicitly named preferred technologies, including SAP Fiori. Never cite a heading as evidence."
   },
   {
     "name": "broad-classic-skills-en",

@@ -1,6 +1,6 @@
 # Choose a learning route
 
-The library has 376 questions in 12 topics, 28 guided lessons and 132 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
+The library has 369 questions in 11 topics, 28 guided lessons and 132 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
 
 ## Find a question
 
