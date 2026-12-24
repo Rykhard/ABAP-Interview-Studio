@@ -84,7 +84,7 @@ function renderCatalog(qs){
   const visibleTopics = libraryTopics.filter(t=>counts.has(t.id));
   if (catalogOrder==='count') visibleTopics.sort((a,b)=>counts.get(b.id)-counts.get(a.id));
   const recent = byId.get(lastQuestion);
-  const resume = recent?`<button class="catalog-continue" id="continueReading">${icon('history')}<span><span class="continue-label">Continue reading &middot; ${recent.id}</span><strong>${esc(recent.question)}</strong></span>${icon('arrow')}</button>`:'';
+  const resume = recent?`<button class="catalog-continue" id="continueReading">${icon('history')}<span><span class="continue-label">Continue reading &middot; ${recent.id}</span><strong>${technicalText(recent.question)}</strong></span>${icon('arrow')}</button>`:'';
   $('view').innerHTML=`<div class="controls"><p class="subtle">${qs.length} questions &middot; ${visibleTopics.length} topics</p>${reader.subjectLevels()}${topicSorter()}<button id="allQuestions">Browse all questions${icon('arrow')}</button></div>
     ${catalogLevelStatus()}${resume}${topicIndex(visibleTopics,counts)}${learningEntry()}`;
   $('topicOrder').onchange = event=>{
@@ -105,7 +105,7 @@ function renderCatalog(qs){
 const expandedBriefs = new Set();
 
 function inlineDetail(q){
-  return `<div class="brief-clip"><div class="brief-notes">${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>Keep in mind</strong> ${esc(q.pitfall)}</p>${questionReferences(q)}${reader.relatedLinks(q)}</div></div>`;
+  return `<div class="brief-clip"><div class="brief-notes"><h3 class="label">How it works</h3>${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>Keep in mind</strong> ${technicalText(q.pitfall)}</p>${questionReferences(q)}${reader.relatedLinks(q)}</div></div>`;
 }
 
 function questionListRow(q){
@@ -115,7 +115,7 @@ function questionListRow(q){
   const code = brief && examplesByQuestion.has(q.id)
     ? `<button class="row-code" data-review-code="${q.id}" aria-label="${studioLocale==='ru'?'Открыть код':'Open code'} ${q.id}">${icon('code')}Code</button>` : '';
   return `<article class="question-row${brief?' quick-row':''}" id="q-${q.id}">
-    <a class="question-row-link" href="#q-${q.id}" data-open-question="${q.id}"><span class="question-row-id">${q.id}${learningBadge(q)}</span><span>${esc(q.question)}</span>${icon('arrow')}</a>
+    <a class="question-row-link" href="#q-${q.id}" data-open-question="${q.id}"><span class="question-row-id">${q.id}${learningBadge(q)}</span><span>${technicalText(q.question)}</span>${icon('arrow')}</a>
     ${questionActions(q)}
     ${brief?`<div class="brief-content">
       <div class="row-summary">${readingParagraphs(q.answer)}</div>

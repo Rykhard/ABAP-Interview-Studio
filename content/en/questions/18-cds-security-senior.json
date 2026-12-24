@@ -139,7 +139,7 @@
       "question": "Adding a language-dependent text association doubles order totals. Would DISTINCT be a good fix?",
       "answer": "First determine what one row represents. Fix the text association so only the intended language and validity interval match, or separate text lookup from aggregation. DISTINCT may discard legitimate rows or leave an inflated total.",
       "detail": "An order for 100 EUR matches two language texts, so SUM returns 200 EUR. Restrict the match to one valid translation and verify the consumer now shows 100 EUR.\n\nTest missing translations and overlapping validity intervals. If several rows are legitimate, choose a separate aggregation level. Verify both the detailed rows and the total.",
-      "pitfall": "A false to-one cardinality can mislead the optimizer. It cannot remove duplicates.",
+      "pitfall": "A false to-one cardinality can mislead the optimizer. It does not enforce uniqueness.",
       "followups": [
         "What should one result row represent?",
         "Which condition ensures that only one related row matches?"

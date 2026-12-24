@@ -4,31 +4,31 @@
 	</clipPath>
 	<g id="clean-core-levels-ru-group" transform="scale(1,-1) translate(0,-460)" style="clip-path: url(#clean-core-levels-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="460" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
-			<text x="30" y="421" style="font-family:Arial,Helvetica,sans-serif; font-size: 26px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,842) scale(1,-1)" data-label-width="842.0">Уровни Clean Core</text>
-			<text x="30" y="395" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: #aabdc6; stroke:none;" transform="translate(0,790) scale(1,-1)" data-label-width="842.0">Определите, какие объекты SAP и расширения использует код</text>
-			<rect x="30" y="305" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="30" y="305" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="47" y="322" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,644) scale(1,-1)" data-label-width="33.0">A</text>
-			<text x="108" y="336" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,672) scale(1,-1)" data-label-width="734.0">Выпущенные API и точки расширения</text>
-			<text x="108" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #aabdc6; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="734.0">Замечаний по API нет</text>
-			<rect x="30" y="236" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="30" y="236" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #9bceeb; fill-rule: evenodd;" />
-			<text x="47" y="253" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,506) scale(1,-1)" data-label-width="33.0">B</text>
-			<text x="108" y="267" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,534) scale(1,-1)" data-label-width="734.0">Классические решения из списка SAP</text>
-			<text x="108" y="247" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #aabdc6; stroke:none;" transform="translate(0,494) scale(1,-1)" data-label-width="734.0">Приоритет 3 / информация</text>
-			<rect x="30" y="167" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="30" y="167" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #efc586; fill-rule: evenodd;" />
-			<text x="47" y="184" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,368) scale(1,-1)" data-label-width="33.0">C</text>
-			<text x="108" y="198" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,396) scale(1,-1)" data-label-width="734.0">Риск обновления из-за внутренних объектов</text>
-			<text x="108" y="178" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #aabdc6; stroke:none;" transform="translate(0,356) scale(1,-1)" data-label-width="734.0">Приоритет 2 / предупреждение</text>
-			<rect x="30" y="98" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="30" y="98" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #ffaba5; fill-rule: evenodd;" />
-			<text x="47" y="115" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,230) scale(1,-1)" data-label-width="33.0">D</text>
-			<text x="108" y="129" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,258) scale(1,-1)" data-label-width="734.0">SAP не рекомендует эти объекты и приёмы</text>
-			<text x="108" y="109" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #aabdc6; stroke:none;" transform="translate(0,218) scale(1,-1)" data-label-width="734.0">Приоритет 1 / ошибка</text>
-			<text x="30" y="51" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,102) scale(1,-1)" data-label-width="842.0">Уровни A–D относятся к проверкам Clean Core, а не ко всем замечаниям ATC.</text>
-			<text x="30" y="30" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #aabdc6; stroke:none;" transform="translate(0,60) scale(1,-1)" data-label-width="842.0">Сверьте редакцию, релиз, данные классификации и набор проверок.</text>
+			<rect x="0" y="0" width="880" height="460" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #121b25; fill-rule: evenodd;" />
+			<text x="30" y="421" style="font-family:Arial,Helvetica,sans-serif; font-size: 26px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,842) scale(1,-1)" data-label-width="842.0">Уровни Clean Core</text>
+			<text x="30" y="395" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: #c3d6ec; stroke:none;" transform="translate(0,790) scale(1,-1)" data-label-width="842.0">Определите, какие объекты SAP и расширения использует код</text>
+			<rect x="30" y="305" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="30" y="305" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #cbe5ff; fill-rule: evenodd;" />
+			<text x="47" y="322" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,644) scale(1,-1)" data-label-width="33.0">A</text>
+			<text x="108" y="336" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,672) scale(1,-1)" data-label-width="734.0">Выпущенные API и точки расширения</text>
+			<text x="108" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #c3d6ec; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="734.0">Замечаний по API нет</text>
+			<rect x="30" y="236" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="30" y="236" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #8edaff; fill-rule: evenodd;" />
+			<text x="47" y="253" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,506) scale(1,-1)" data-label-width="33.0">B</text>
+			<text x="108" y="267" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,534) scale(1,-1)" data-label-width="734.0">Классические решения из списка SAP</text>
+			<text x="108" y="247" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #c3d6ec; stroke:none;" transform="translate(0,494) scale(1,-1)" data-label-width="734.0">Приоритет 3 / информация</text>
+			<rect x="30" y="167" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="30" y="167" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #ffc87c; fill-rule: evenodd;" />
+			<text x="47" y="184" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,368) scale(1,-1)" data-label-width="33.0">C</text>
+			<text x="108" y="198" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,396) scale(1,-1)" data-label-width="734.0">Риск обновления из-за внутренних объектов</text>
+			<text x="108" y="178" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #c3d6ec; stroke:none;" transform="translate(0,356) scale(1,-1)" data-label-width="734.0">Приоритет 2 / предупреждение</text>
+			<rect x="30" y="98" width="820" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="30" y="98" width="58" height="58" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #ffadb4; fill-rule: evenodd;" />
+			<text x="47" y="115" style="font-family:Arial,Helvetica,sans-serif; font-size: 27px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,230) scale(1,-1)" data-label-width="33.0">D</text>
+			<text x="108" y="129" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,258) scale(1,-1)" data-label-width="734.0">SAP не рекомендует эти объекты и приёмы</text>
+			<text x="108" y="109" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #c3d6ec; stroke:none;" transform="translate(0,218) scale(1,-1)" data-label-width="734.0">Приоритет 1 / ошибка</text>
+			<text x="30" y="51" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,102) scale(1,-1)" data-label-width="842.0">Уровни A–D относятся к проверкам Clean Core, а не ко всем замечаниям ATC.</text>
+			<text x="30" y="30" style="font-family:Arial,Helvetica,sans-serif; font-size: 11px;fill: #c3d6ec; stroke:none;" transform="translate(0,60) scale(1,-1)" data-label-width="842.0">Сверьте редакцию, релиз, данные классификации и набор проверок.</text>
 		</g>
 	</g>
 </svg>

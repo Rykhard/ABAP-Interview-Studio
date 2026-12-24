@@ -376,12 +376,15 @@ These are two explicitly designed representations of the same sample values, not
 
 In a communication scenario, the communication arrangement supplies the configured target and authentication. Handle destination and client exceptions separately from HTTP responses such as 404. Preserve the original error if cleanup also fails.
 
+For a new outbound integration, check whether your release supports communication targets and application destinations.
+
 **Avoid this mistake:** A configured destination can still reach a service that refuses access. Verify the identity used by the remote system.
 
 **Read and verify this answer:**
 
 - [SAP: Outbound HTTP and released client APIs](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf#page=161) - Follow the communication arrangement, destination, client creation and cleanup for a GET request.
 - [IETF: HTTP conditional requests and If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) - Check how a received ETag can become a precondition for a later request.
+- [SAP communication targets](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/communication-target) - Check how an application destination connects the target to a communication arrangement.
 
 ## HTTP-14 How do you change remote data safely with PATCH or POST from ABAP?
 
@@ -415,3 +418,4 @@ If the service returns 412, reload and resolve the conflict. For a creation thro
 - [SAP ABAP integration and connectivity](https://help.sap.com/doc/92f2c1b209a243639a63769070b0dd58/s4hana_cloud/en-US/6e28a25c7dcd4aa395328b1784736547.pdf)
 - [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html)
 - [W3C SOAP 1.2 messaging framework](https://www.w3.org/TR/soap12-part1/)
+- [SAP communication targets](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/communication-target)

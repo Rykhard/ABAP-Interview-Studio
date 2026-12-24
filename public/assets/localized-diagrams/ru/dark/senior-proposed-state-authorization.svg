@@ -4,60 +4,60 @@
 	</clipPath>
 	<g id="senior-proposed-state-authorization-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#senior-proposed-state-authorization-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Можно ли перенести заказ в другую организацию?</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Пользователю разрешено менять заказы организации A, но запрещён перенос в B</text>
-			<rect x="36" y="410" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="46" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="81.85">Заказ</text>
-			<rect x="137.85436893203882" y="410" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="147.85436893203882" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="183.71">Текущая организация</text>
-			<rect x="341.5631067961165" y="410" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="351.5631067961165" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="199.38">Новая организация</text>
-			<rect x="560.9417475728155" y="410" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="570.9417475728155" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="262.06">Решение</text>
-			<rect x="36" y="363" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="46" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="81.85">4711</text>
-			<rect x="137.85436893203882" y="363" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="147.85436893203882" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="183.71">A</text>
-			<rect x="341.5631067961165" y="363" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="351.5631067961165" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="199.38">A</text>
-			<rect x="560.9417475728155" y="363" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="570.9417475728155" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="262.06">Если пройдены все проверки</text>
-			<rect x="36" y="316" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="46" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="81.85">4712</text>
-			<rect x="137.85436893203882" y="316" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="147.85436893203882" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="183.71">A</text>
-			<rect x="341.5631067961165" y="316" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="351.5631067961165" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="199.38">B</text>
-			<rect x="560.9417475728155" y="316" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="570.9417475728155" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="262.06">Отклонить перенос</text>
-			<rect x="36" y="269" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="46" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="81.85">4713</text>
-			<rect x="137.85436893203882" y="269" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="147.85436893203882" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="183.71">A</text>
-			<rect x="341.5631067961165" y="269" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="351.5631067961165" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="199.38">(не передано)</text>
-			<rect x="560.9417475728155" y="269" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="570.9417475728155" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="262.06">Оставить A, проверить правки</text>
-			<circle cx="143" cy="191" r="58" style="stroke: #9bdac1; stroke-linecap: butt; stroke-width: 3; fill: #203c35; fill-rule: evenodd;" />
-			<text x="97.656" y="210" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,420) scale(1,-1)" data-label-width="95.34" textLength="95.34" lengthAdjust="spacingAndGlyphs">ИСХОДНАЯ A</text>
-			<text x="108.5155" y="184" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,368) scale(1,-1)" data-label-width="84.48" textLength="84.48" lengthAdjust="spacingAndGlyphs">можно менять</text>
-			<text x="100.316" y="163" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: #9bdac1; stroke:none;" transform="translate(0,326) scale(1,-1)" data-label-width="92.68">текущую запись</text>
-			<path d="M 212,190 L 310,190 Z" style="stroke: #aabdc6; stroke-linecap: butt; stroke-width: 2;" />
-			<polygon points="310 190, 300 185, 300 195" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #aabdc6; fill-rule: evenodd;" />
-			<rect x="323" y="140" width="255" height="107" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="337" y="220" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,440) scale(1,-1)" data-label-width="233.0">Частичная правка</text>
-			<text x="337" y="195" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,390) scale(1,-1)" data-label-width="233.0">Текущая запись и полученные поля</text>
-			<text x="337" y="172" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,344) scale(1,-1)" data-label-width="233.0">Определите итоговые значения.</text>
-			<path d="M 586,190 L 639,190 Z" style="stroke: #aabdc6; stroke-linecap: butt; stroke-width: 2;" />
-			<polygon points="639 190, 629 185, 629 195" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #aabdc6; fill-rule: evenodd;" />
-			<circle cx="741" cy="191" r="59" style="stroke: #efb384; stroke-linecap: butt; stroke-width: 3; fill: #382c23; fill-rule: evenodd;" />
-			<text x="700.112" y="210" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #efb384; stroke:none;font-weight:700;" transform="translate(0,420) scale(1,-1)" data-label-width="91.89" textLength="91.89" lengthAdjust="spacingAndGlyphs">ЦЕЛЕВАЯ B</text>
-			<text x="693.0825" y="184" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #efb384; stroke:none;font-weight:700;" transform="translate(0,368) scale(1,-1)" data-label-width="98.92">нет права</text>
-			<text x="694.974" y="163" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: #efb384; stroke:none;" transform="translate(0,326) scale(1,-1)" data-label-width="97.03">на перенос</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #382c23; fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Проверьте полномочия на исходную запись и на изменение. Даже если поле скрыто или недоступно</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">на экране, сервер обязан проверить запрос.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #121b25; fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Можно ли перенести заказ в другую организацию?</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #c3d6ec; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Пользователю разрешено менять заказы организации A, но запрещён перенос в B</text>
+			<rect x="36" y="410" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="46" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="81.85">Заказ</text>
+			<rect x="137.85436893203882" y="410" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="147.85436893203882" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="183.71">Текущая организация</text>
+			<rect x="341.5631067961165" y="410" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="351.5631067961165" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="199.38">Новая организация</text>
+			<rect x="560.9417475728155" y="410" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="570.9417475728155" y="423" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,846) scale(1,-1)" data-label-width="262.06">Решение</text>
+			<rect x="36" y="363" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="46" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="81.85">4711</text>
+			<rect x="137.85436893203882" y="363" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="147.85436893203882" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="183.71">A</text>
+			<rect x="341.5631067961165" y="363" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="351.5631067961165" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="199.38">A</text>
+			<rect x="560.9417475728155" y="363" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="570.9417475728155" y="376" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,752) scale(1,-1)" data-label-width="262.06">Если пройдены все проверки</text>
+			<rect x="36" y="316" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="46" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="81.85">4712</text>
+			<rect x="137.85436893203882" y="316" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="147.85436893203882" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="183.71">A</text>
+			<rect x="341.5631067961165" y="316" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="351.5631067961165" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="199.38">B</text>
+			<rect x="560.9417475728155" y="316" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="570.9417475728155" y="329" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,658) scale(1,-1)" data-label-width="262.06">Отклонить перенос</text>
+			<rect x="36" y="269" width="99.85436893203882" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="46" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="81.85">4713</text>
+			<rect x="137.85436893203882" y="269" width="201.70873786407765" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="147.85436893203882" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="183.71">A</text>
+			<rect x="341.5631067961165" y="269" width="217.37864077669906" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="351.5631067961165" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="199.38">(не передано)</text>
+			<rect x="560.9417475728155" y="269" width="280.05825242718447" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="570.9417475728155" y="282" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,564) scale(1,-1)" data-label-width="262.06">Оставить A, проверить правки</text>
+			<circle cx="143" cy="191" r="58" style="stroke: #97caff; stroke-linecap: butt; stroke-width: 3; fill: #203f63; fill-rule: evenodd;" />
+			<text x="97.656" y="210" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #97caff; stroke:none;font-weight:700;" transform="translate(0,420) scale(1,-1)" data-label-width="95.34" textLength="95.34" lengthAdjust="spacingAndGlyphs">ИСХОДНАЯ A</text>
+			<text x="108.5155" y="184" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #97caff; stroke:none;font-weight:700;" transform="translate(0,368) scale(1,-1)" data-label-width="84.48" textLength="84.48" lengthAdjust="spacingAndGlyphs">можно менять</text>
+			<text x="100.316" y="163" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: #97caff; stroke:none;" transform="translate(0,326) scale(1,-1)" data-label-width="92.68">текущую запись</text>
+			<path d="M 212,190 L 310,190 Z" style="stroke: #c3d6ec; stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="310 190, 300 185, 300 195" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #c3d6ec; fill-rule: evenodd;" />
+			<rect x="323" y="140" width="255" height="107" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="337" y="220" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #97caff; stroke:none;font-weight:700;" transform="translate(0,440) scale(1,-1)" data-label-width="233.0">Частичная правка</text>
+			<text x="337" y="195" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,390) scale(1,-1)" data-label-width="233.0">Текущая запись и полученные поля</text>
+			<text x="337" y="172" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,344) scale(1,-1)" data-label-width="233.0">Определите итоговые значения.</text>
+			<path d="M 586,190 L 639,190 Z" style="stroke: #c3d6ec; stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="639 190, 629 185, 629 195" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #c3d6ec; fill-rule: evenodd;" />
+			<circle cx="741" cy="191" r="59" style="stroke: #ffc585; stroke-linecap: butt; stroke-width: 3; fill: #442d1c; fill-rule: evenodd;" />
+			<text x="700.112" y="210" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #ffc585; stroke:none;font-weight:700;" transform="translate(0,420) scale(1,-1)" data-label-width="91.89" textLength="91.89" lengthAdjust="spacingAndGlyphs">ЦЕЛЕВАЯ B</text>
+			<text x="693.0825" y="184" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #ffc585; stroke:none;font-weight:700;" transform="translate(0,368) scale(1,-1)" data-label-width="98.92">нет права</text>
+			<text x="694.974" y="163" style="font-family:Arial,Helvetica,sans-serif; font-size: 12px;fill: #ffc585; stroke:none;" transform="translate(0,326) scale(1,-1)" data-label-width="97.03">на перенос</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #442d1c; fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Проверьте полномочия на исходную запись и на изменение. Даже если поле скрыто или недоступно</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">на экране, сервер обязан проверить запрос.</text>
 		</g>
 	</g>
 </svg>

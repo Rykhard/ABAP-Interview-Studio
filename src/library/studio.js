@@ -38,7 +38,6 @@ function focusDestination(id){
  if(id&&!target.closest('.focused-card'))document.querySelector('#q-'+id).scrollIntoView({block:'start'});
  else window.scrollTo({top:0,behavior:'instant'});
  if(id&&questionFromSearch)markReadingPosition(target);
- else animateDestination();
 }
 function setMode(next,resume=false){if(next==='learn'&&mode==='train'&&jobCollections.find(activeSession?.collectionId)){jobCollections.study(activeSession.collectionId);return;}if(next==='train'&&learningCollection&&!resume){const item=learningCollection;learningCollection=null;mode='train';savedOnly=false;lessonLibrary=false;beginPractice(item.questionIds,'recall',item.title,'collection',item.id);return;}storeFilters();if(next==='train'&&mode==='learn'&&!resume){prefs.train={...prefs.learn};activeSession=null;}mode=next;if(next==='train'){savedOnly=false;lessonLibrary=false;}restoreFilters();render();routeSelection();focusDestination();}
 function route(hash,replace=false){if(restoringRoute)return;const next=hash||location.pathname+location.search;if((hash&&location.hash===hash)||(!hash&&!location.hash))return;try{history[replace?'replaceState':'pushState'](null,'',next);}catch{/* Local file contexts may restrict history updates. */}}
@@ -79,6 +78,7 @@ const iconPaths={
  performance:'M21 5.5c0 1.7-4 3-9 3s-9-1.3-9-3 4-3 9-3 9 1.3 9 3Z M3 5.5v12c0 1.7 4 3 9 3s9-1.3 9-3v-12 M13.5 10.5l-4 4h5l-4 4',
  integration:'M2.5 6h5v12h-5Z M16.5 6h5v12h-5Z M8 9h8 M13.5 6.5 16 9l-2.5 2.5 M16 15H8 M10.5 12.5 8 15l2.5 2.5',
  quality:'M8 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3 M8 2h8v4H8Z M8 13l3 3 6-7',
+ workflow:'M3 3h7v6H3Z M14 15h7v6h-7Z M6.5 9v7a2 2 0 0 0 2 2H14 M10 6h6a2 2 0 0 1 2 2v3 M15 8l3 3 3-3',
  extension:'M9 7H3v14h18v-2h-2a3 3 0 0 1 0-6h2V7h-6 M9 7V5a3 3 0 0 1 6 0v2',
  interview:'M4 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8l-5 4V4a1 1 0 0 1 1-1Z M8 17h8l5 4V9 M7 7h6 M7 10h3'
 };
@@ -94,44 +94,7 @@ __CODE_APP__
 __LESSON_APP__
 __READING_APP__
 function references(m){return `<details class="references"><summary>Official references for this topic</summary><ul class="small">${m.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')||'<li>Rehearsal prompts: use your own truthful experience.</li>'}</ul></details>`;}
-let expandedNavTopic='',lastNavOutput='',lastNavTopic=null;
-try{expandedNavTopic=localStorage.getItem('abap-studio-subtopics-v1')||'';}catch{/* Navigation remains usable without storage. */}
-function expandSelectedTopic(id){
- if(!topicById.has(id)||expandedNavTopic===id)return;
- expandedNavTopic=id;saveOptional('abap-studio-subtopics-v1',id);
-}
-function nav(animate=true){
- const scope=topicScope();
- if(scope!==catalogScope)orderTopics(scope);
- const selected=$('topic').value,section=$('section').value;
- // Topic changes reveal their sections; manual collapse survives unrelated renders.
- if(selected!==lastNavTopic){lastNavTopic=selected;expandSelectedTopic(selected);}
- let output=`<div class="nav-library"><button class="nav-home ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'active':''}" data-topic="" ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'aria-current="page"':''}>${icon("library")}<span>All topics</span></button><button id="savedQuestionsNav" class="nav-saved ${savedOnly?'active':''}" ${savedOnly?'aria-current="page"':''}>${icon("saved")}<span>Saved questions</span><span class="nav-count">${savedQuestions.size}</span></button><button id="guidedLessonsNav" class="nav-saved ${lessonLibrary?'active':''}" ${lessonLibrary?'aria-current="page"':''}>${icon("lessons")}<span>Guided lessons</span><span class="nav-count">${lessons.length}</span></button><button id="jobCollectionsNav" class="nav-saved ${learningCollection?'active':''}" aria-haspopup="dialog">${icon("folder")}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
-  ${reader.compareButton('',true)}
-  <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>
-  <a class="nav-tool" href="interview${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('interview')}<span>${studioLocale==='ru'?'Интервьюер':'Interviewer'}</span>${icon('arrow')}</a></div>`;
- const level=learningLevels.get(scope);
- if(level)output+=`<p class="nav-level">${studioLocale==='ru'?'Уровень':'Level'} · ${esc(learningText(level,'title'))}</p>`;
- for(const t of libraryTopics){
-  const expanded=expandedNavTopic===t.id,current=selected===t.id,active=current&&(!section||!expanded);
-  output+=`<div class="nav-topic-row ${current?'is-current-topic':''}"><button data-topic="${t.id}" class="nav-topic ${active?'active':''}" ${active?'aria-current="page"':''}>${icon(t.icon)}<span class="nav-title">${esc(t.title)}</span><span class="nav-count">${topicCounts.get(t.id)}</span></button><button class="nav-disclosure" data-expand-topic="${t.id}" aria-expanded="${expanded}" aria-controls="subtopics-${t.id}" aria-label="Subtopics: ${esc(t.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div><div class="nav-subtopics" id="subtopics-${t.id}" ${expanded?'':'hidden'}>${t.sections.map(x=>`<button data-topic="${t.id}" data-section="${x.id}" class="nav-section ${current&&section===x.id?'active':''}" ${current&&section===x.id&&expanded?'aria-current="page"':''}><span class="nav-section-title">${esc(x.title)}</span><span class="nav-count">${sectionCounts.get(x)}</span></button>`).join('')}</div>`;
- }
- // Preserve DOM, keyboard focus and scroll when only the main content changes.
- if(output===lastNavOutput)return;
- const previousNav=animate?navMotionSnapshot():null;
- const sidebar=document.querySelector('aside'),scrollTop=sidebar.scrollTop;
- const subtopicScroll=new Map([...$('segments').querySelectorAll('.nav-subtopics')].map(group=>[group.id,group.scrollTop]));
- $('segments').innerHTML=output;lastNavOutput=output;
- $('savedQuestionsNav').onclick=openSavedQuestions;$('guidedLessonsNav').onclick=openLessonLibrary;
- $('segments').querySelectorAll('.nav-subtopics').forEach(group=>{group.scrollTop=subtopicScroll.get(group.id)||0;});
- $('segments').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{selectTopic(b.dataset.topic,b.dataset.section||'');document.querySelector('aside').classList.remove('nav-open');$('menuToggle').setAttribute('aria-expanded','false');});
- $('segments').querySelectorAll('[data-expand-topic]').forEach(button=>button.onclick=()=>{
-  expandedNavTopic=expandedNavTopic===button.dataset.expandTopic?'':button.dataset.expandTopic;
-  saveOptional('abap-studio-subtopics-v1',expandedNavTopic);nav(false);
-  $('segments').querySelector(`[data-expand-topic="${button.dataset.expandTopic}"]`).focus({preventScroll:true});
- });
- sidebar.scrollTop=scrollTop;animateNavSelection(previousNav);
-}
+__NAVIGATION_APP__
 function breadcrumbs(){const topic=topicById.get($('topic').value),section=topic?.sections.find(x=>x.id===$('section').value);$('breadcrumbs').innerHTML='<button id="homeCrumb">Topics</button>'+(topic?`<span>/</span><button id="topicCrumb">${esc(topic.title)}</button>`:'')+(section?`<span>/</span><span>${esc(section.title)}</span>`:'');$('homeCrumb').onclick=()=>openTopic('');if(topic)$('topicCrumb').onclick=()=>openTopic(topic.id);}
 function answerIsOpen(id){return answerOverrides.has(id)?answerOverrides.get(id):answerDefault==='answers';}
 function syncAnswerDisplay(){
@@ -163,7 +126,7 @@ function learn(){
  const visibleGroups=groups.map(group=>{const questions=group.questions.slice(0,remaining);remaining=Math.max(0,remaining-questions.length);return {...group,totalQuestions:group.questions.length,questions};}).filter(group=>group.questions.length);
  const moreAnswers=answerDefault==='answers'&&qs.length>limit;
 
- $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${reader.relatedLinks(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
+ $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${technicalText(q.question)}</a></h3>${answer(q)}${reader.relatedLinks(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
  if(moreAnswers){
   $('view').insertAdjacentHTML('beforeend',`<div class="answer-pagination controls"><span><span>Answers shown</span> ${limit} / ${qs.length}</span><button id="moreAnswers">Load more answers</button></div>`);
   $('moreAnswers').onclick=()=>{const nextId=listedQuestionIds[limit];answerWindows.set(windowKey,limit+20);render();const next=document.querySelector(`#q-${nextId} [data-open-question]`);next?.focus({preventScroll:true});next?.scrollIntoView({block:'start'});};
@@ -209,7 +172,10 @@ function loadRoute(focus=false){
   const hash=location.hash;const collectionParams=new URLSearchParams(hash.startsWith('#q-')?hash.slice(3).split('&').slice(1).join('&'):hash.slice(1));if(learningCollection||collectionParams.has('collection'))questionReturn=null;learningCollection=jobCollections.find(collectionParams.get('collection'));if(hash.startsWith('#q-')){try{const [ident,...options]=hash.slice(3).split('&');activeLearningPath=new URLSearchParams(options.join('&')).get('path')||'';const id=decodeURIComponent(ident);if(byId.has(id)){openQuestion(id);return;}}catch{/* Fall back to a usable view for malformed external fragments. */}}
   const params=new URLSearchParams(hash.slice(1));if(!hash||['topic','mode','search','scope','view','collection'].some(key=>params.has(key))){
    // Older bookmarks grouped all OData questions under Integration.
-   if(params.get('topic')==='integration'){
+   if(params.get('topic')==='extensions'&&['extensions-scope','extensions-workflow'].includes(params.get('section'))){
+   params.set('topic','workflow');
+  }
+  if(params.get('topic')==='integration'){
     const section=params.get('section'),search=params.get('search')||'';
     if(section==='integration-odata'||(!section&&searchTokens(search).some(word=>/^odata[0-9]*$/.test(word)))){
      params.set('topic','odata');params.delete('section');

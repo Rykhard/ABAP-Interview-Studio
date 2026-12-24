@@ -10,6 +10,7 @@ from study_topics import topic_catalog
 from code_examples import load_examples
 from guided_lessons import load_lessons
 from study_catalog import anki_front, ordered_modules, is_cloud, catalog, track_key
+from study_assets import restore_assets
 from localization import localized_payloads
 from publication import publication_files
 
@@ -69,16 +70,18 @@ for visual in localized_visuals:
     if Path(visual['image']).suffix == '.svg':
         visual['darkImage']='assets/dark-diagrams/'+Path(visual['image']).name
 localized=localized_payloads(root,modules,topic_catalog(modules),load_examples(root,set(ids)),load_lessons(root,set(ids)),quiz_items,localized_visuals)
+shared_match=re.search(r'<script id="shared-data" type="application/json">(.*?)</script>',html,re.S)
+shared=json.loads(shared_match.group(1))
 localized_match=re.search(r'<script id="ru-data" type="application/json">(.*?)</script>',html,re.S)
-if not localized_match or json.loads(localized_match.group(1))!=localized:errors.append('Russian payload mismatch')
+if not localized_match or restore_assets(shared,json.loads(localized_match.group(1)))!=localized:errors.append('Russian payload mismatch')
 examples=load_examples(root,set(ids))
 code_match=re.search(r'<script id="code-data" type="application/json">(.*?)</script>',html,re.S)
-if not code_match or json.loads(code_match.group(1))!=examples:errors.append('Code example payload mismatch')
+if not code_match or restore_assets(shared,{'code-data':json.loads(code_match.group(1))})['code-data']!=examples:errors.append('Code example payload mismatch')
 if any(token in html for token in ['__CODE_DATA__','__CODE_CSS__','__CODE_APP__']):errors.append('Unresolved code example template')
 for example in examples:
     if example['code'] not in (public/'study/Code_Examples.md').read_text(encoding='utf-8'):errors.append('Code guide missing excerpt '+example['id'])
 match=re.search(r'<script id="study-data" type="application/json">(.*?)</script>',html,re.S)
-if not match or json.loads(match.group(1))!=modules:errors.append('HTML data does not match content')
+if not match or restore_assets(shared,{'study-data':json.loads(match.group(1))})['study-data']!=modules:errors.append('HTML data does not match content')
 track_match=re.search(r'<script id="track-data" type="application/json">(.*?)</script>',html,re.S)
 if not track_match or json.loads(track_match.group(1))!=catalog(modules):errors.append('Track configuration mismatch')
 learning_match=re.search(r'<script id="learning-data" type="application/json">(.*?)</script>',html,re.S)
@@ -135,7 +138,7 @@ check_interactive_copy(interactive_copy['en'],interactive_copy['ru'])
 
 lessons=load_lessons(root,set(ids))
 lesson_match=re.search(r'<script id="lesson-data" type="application/json">(.*?)</script>',html,re.S)
-if not lesson_match or json.loads(lesson_match.group(1))!=lessons:errors.append('Guided lesson payload mismatch')
+if not lesson_match or restore_assets(shared,{'lesson-data':json.loads(lesson_match.group(1))})['lesson-data']!=lessons:errors.append('Guided lesson payload mismatch')
 if any(token in html for token in ['__LESSON_APP__','__LESSON_DATA__','__LESSON_CSS__']):errors.append('Unresolved lesson template')
 catalog=json.loads((public/'visuals'/'catalog.json').read_text(encoding='utf-8'))
 from diagram_assets import build_diagram_assets

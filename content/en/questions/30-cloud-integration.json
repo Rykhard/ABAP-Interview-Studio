@@ -131,9 +131,9 @@
           "note": "Check which binding styles the adapter accepts and which service and port a chosen WSDL requires."
         },
         {
-          "title": "HTTP receiver adapter",
-          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
-          "note": "Compare the resource URL and HTTP method with the operation described by the SOAP contract."
+          "title": "HTTPS sender adapter",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter",
+          "note": "Check the incoming request URL and method before mapping it to the SOAP operation."
         }
       ]
     },

@@ -1,5 +1,6 @@
 const {test, expect} = require('@playwright/test');
 const reading = require('../../content/reading.json');
+const fioriQuestions = require('../../content/en/questions/26-fiori-ui5.json').questions;
 const skills = require('../../content/curriculum.json').skills;
 
 async function fits(page) {
@@ -187,7 +188,7 @@ test('practice paths run SQL and EML locally, retain drafts and fit a narrow scr
 test('a direct question opens the entire topic in reading order and respects keyboard ownership', async ({page}) => {
   await page.goto('/?lang=en#q-FIORI-03');
   const links = page.locator('#sequenceNav [data-sequence]');
-  await expect(links).toHaveCount(10);
+  await expect(links).toHaveCount(fioriQuestions.length);
   const ids = await links.evaluateAll(items => items.map(el => el.dataset.sequence));
   const index = ids.indexOf('FIORI-03');
   await page.locator('.focused-card h2').focus();
@@ -201,7 +202,7 @@ test('a direct question opens the entire topic in reading order and respects key
   await expect(page.locator('.focused-card')).toHaveId('answer-FIORI-03');
   await page.keyboard.press('Escape');
   await page.locator('#questionTopic').click();
-  await expect(page.locator('.question-row')).toHaveCount(10);
+  await expect(page.locator('.question-row')).toHaveCount(fioriQuestions.length);
   await expect(page.locator('#q-FIORI-03 .question-row-link')).toBeFocused();
 });
 

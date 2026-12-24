@@ -127,11 +127,12 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     document.body.classList.toggle('reader-open',!!question);
     document.body.classList.toggle('library-page',reading);
     document.body.classList.toggle('answer-list',reading && !!$('view').querySelector('.answer-toolbar'));
-    $('view').classList.toggle('long-list',reading && $('view').querySelectorAll('.question-row').length>20);
+    $('view').classList.toggle('long-list',reading && $('view').querySelectorAll('.question-row').length>6);
     const show = !!question && !previous;
     if (show) previousSidebarScroll=sidebar.scrollTop;
     if (!question) {
       if (previous) switchRail(false);
+      primary.querySelector('[data-switch-rail]')?.remove();
       return;
     }
     $('previousQuestion').setAttribute('aria-keyshortcuts','ArrowLeft');
@@ -163,7 +164,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
 
   function relatedLinks(q) {
     return `<section class="connections"><h3>${t('Related questions','Связанные вопросы')}</h3>
-      ${related[q.id].map(id=>`<a href="#q-${id}" data-related="${id}"><span>${id}</span>${esc(byId.get(id).question)}${icon('arrow')}</a>`).join('')}
+      ${related[q.id].map(id=>`<a href="#q-${id}" data-related="${id}"><span>${id}</span><span>${technicalText(byId.get(id).question)}</span>${icon('arrow')}</a>`).join('')}
     </section>`;
   }
   function compareButton(id,always=false) {
@@ -182,7 +183,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     const target=$(button.getAttribute('aria-controls'));
     if (!target.hasChildNodes()) {
       target.innerHTML=`${readingParagraphs(q.answer)}
-        <p><strong>${t('Keep in mind','Важно')}</strong> ${esc(q.pitfall)}</p>
+        <p class="brief-pitfall"><strong>${t('Keep in mind','Важный нюанс')}</strong> ${technicalText(q.pitfall)}</p>
         <button data-preview-open="${q.id}">${t('Open question','Открыть вопрос')}${icon('arrow')}</button>`;
       target.querySelector('[data-preview-open]').onclick=()=>button.parentElement.querySelector('[data-search-result]').click();
     }
@@ -256,9 +257,9 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     $('compareResults').innerHTML=`<table class="comparison">
       <thead><tr><th scope="col">${esc(heads[0])}</th>${heads.slice(1).map((text,i)=>`<th scope="col">${esc(text)}${!selected?change(i):''}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(([label,left,right])=>`<tr><th scope="row">${esc(label)}</th>
-        <td>${esc(left)}</td><td>${esc(right)}</td></tr>`).join('')}</tbody></table>
+        <td>${technicalText(left)}</td><td>${technicalText(right)}</td></tr>`).join('')}</tbody></table>
       <div class="connections"><h3>${t('Read the full answers','Полные ответы')}</h3>
-      ${links.map(id=>`<a href="#q-${id}" data-compared="${id}"><span>${id}</span>${esc(byId.get(id).question)}${icon('arrow')}</a>`).join('')}</div>
+      ${links.map(id=>`<a href="#q-${id}" data-compared="${id}"><span>${id}</span><span>${technicalText(byId.get(id).question)}</span>${icon('arrow')}</a>`).join('')}</div>
       ${selected?`<button id="customPair">${icon('compare')}${t('Choose two questions','Выбрать два вопроса')}</button>`:''}`;
     if(selected)$('customPair').onclick=()=>{
       choices=selected.ids.slice(0,2);

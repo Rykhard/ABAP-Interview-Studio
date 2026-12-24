@@ -17,9 +17,16 @@ function syncDiagramTheme(){
  document.querySelectorAll('img[data-visual-image]').forEach(img=>{const v=visualById.get(img.dataset.visualImage);if(v)img.src=visualImageSource(v);});
  const current=visualById.get($('visualDialog').dataset.visualId);if(current){$('visualOriginal').href=diagramDownload(current);$('visualDownload').href=diagramDownload(current);}
 }
-let themeTransitionTimer=0;
+let themeTransitionFrame=0;
 function applyTheme(choice,saveChoice=false,animate=false){
- if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('theme-changing');clearTimeout(themeTransitionTimer);themeTransitionTimer=setTimeout(()=>document.documentElement.classList.remove('theme-changing'),240);}
+ // Apply the palette once. Color transitions on every visible label made a
+ // theme switch animate hundreds of independent elements in a long list.
+ if(animate){
+  const root=document.documentElement;
+  root.classList.add('theme-changing');
+  cancelAnimationFrame(themeTransitionFrame);
+  themeTransitionFrame=requestAnimationFrame(()=>root.classList.remove('theme-changing'));
+ }
  const root=document.documentElement;root.dataset.themeChoice=choice;
  root.dataset.theme=choice==='system'?(themeMedia.matches?'dark':'light'):choice;
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--surface').trim();
@@ -70,7 +77,7 @@ function openSavedQuestions(){learningCollection=null;activeLearningPath='';less
 // from taking focus or scrolling away from a control at the end of a streamed response.
 function focusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
- return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="answer-${q.id}" data-answer-id="${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span><div class="detail-tools">${reader.compareButton(q.id,true)}${questionActions(q)}</div></div><h2 tabindex="-1">${esc(q.question)}</h2>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${reader.relatedLinks(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
+ return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="answer-${q.id}" data-answer-id="${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span><div class="detail-tools">${reader.compareButton(q.id,true)}${questionActions(q)}</div></div><h2 tabindex="-1">${technicalText(q.question)}</h2>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${reader.relatedLinks(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
 }
 function bindFocusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
@@ -116,7 +123,7 @@ $('view').addEventListener('click',event=>{
   return;
  }
  const saveButton=event.target.closest('[data-save-question]');
- if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?'Unsave':'Save')+' question '+id);saveButton.title=savedQuestions.has(id)?'Unsave':'Save';saveButton.querySelector('span:last-child').textContent=savedQuestions.has(id)?'Saved':'Save';playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();$('savedQuestionsNav').onclick=openSavedQuestions;$('guidedLessonsNav').onclick=openLessonLibrary;if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
+ if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?'Unsave':'Save')+' question '+id);saveButton.title=savedQuestions.has(id)?'Unsave':'Save';saveButton.querySelector('span:last-child').textContent=savedQuestions.has(id)?'Saved':'Save';playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
  const practiceButton=event.target.closest('[data-practice-question]');
  if(practiceButton){const q=byId.get(practiceButton.dataset.practiceQuestion);storeFilters();prefs.train={search:q.id,topic:q.topic,section:q.section,scope:'all',selection:'all'};mode='train';savedOnly=false;activeSession=null;restoreFilters();beginPractice([q.id],'recall');}
 });

@@ -16,6 +16,8 @@ The English content in `content/en/` defines the record structure. The same path
 
 `scripts/localization.py` validates field shape, record counts, stable technical values and basic encoding/prose coverage. The build fails on incomplete or structurally mismatched translations. `ui.json` contains authored presentation phrases; `source.json` contains reviewed replacements for dynamic UI expressions and Russian plural forms. These are not machine translations. Changing a source expression requires updating its exact localized counterpart.
 
+Keep syntax in ordinary text, including annotations such as `@Consumption.valueHelpDefinition`. The display layer recognizes these expressions in either language. Avoid adding HTML to the records. The offline build shares code listings and URLs across the two language packs and retains each localized source note alongside the question.
+
 Run the normal build and validation, then verify both languages in the browser. Check reading, global search, code steps, guided lessons, quiz choices and feedback, keyboard focus, narrow screens and both themes. Structural validation cannot replace editorial or technical review.
 
 Diagram labels and long descriptions are maintained in `content/ru/diagram-labels`; accessible replacements for raster illustrations are in `public/visuals/accessible-stories.json`. The compiler verifies every English source label against its SVG, including ordering and duplicate labels. It embeds sanitized SVG in the offline page and generates locale/theme downloads under `public/assets/localized-diagrams`. Update the exact source label and its translation together. Check text fitting after changing either language. Each inline instance gets unique accessibility and clipping IDs.

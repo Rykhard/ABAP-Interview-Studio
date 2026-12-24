@@ -27,7 +27,11 @@ The [library](../START_HERE.html), [coding workspace](../coding.html) and [inter
 
 ## Client behavior
 
-The main page caches parsed JSON and builds its bilingual search index on demand. Local filtering and whole-library search use the same normalized vocabulary. Technical IDs have priority over partial matches. Reading order is independent of the order used to assemble practice sessions. The full diagram payload is embedded for offline use and parsed on demand. The library has regression budgets of 5.4 MB raw and 1.08 MB gzip.
+The offline reader stores a shared URL index and the original source listings once. `scripts/study_assets.py` creates the table and `src/library/studio-data.js` restores references as each localized payload is parsed. The build compares the reconstructed data with the original records. Technical identifiers are formatted only at render time. The text formatter escapes the source before adding markup.
+
+The main page caches parsed JSON and prepares its bilingual search index during idle time. If the reader starts typing early, the same iterator continues in small scheduled steps. Only the latest query renders, and exact question IDs can open immediately. Local filtering and whole-library search use the same normalized vocabulary. Technical IDs have priority over partial matches. Reading order is independent of the order used to assemble practice sessions. The full diagram payload is embedded for offline use and parsed on demand. The library has regression budgets of 5.4 MB raw and 1.08 MB gzip.
+
+The sidebar updates the open sections and selection in place. Explicitly opening another branch leaves the previous one open, so the control stays under the pointer. The library still accepts earlier links to the workflow sections. A topic and its short answers share the same left edge. Zen centers the reader without the sidebar.
 
 Saved questions, private collections, preferences and progress belong to the current browser and origin. The [job assistant](Job_Preparation.md) sends text only on submission. Interview planning and live coding run locally. On the hosted site the browser runs the interpreter in a dedicated Web Worker with a timeout. The offline page runs the same interpreter with operation limits. Drafts and interview notes stay in page memory.
 

@@ -48,12 +48,6 @@ main>#progress{display:none}
 .diagram-link>span{display:grid;gap:6px}.diagram-link strong{font-size:14px;line-height:1.5;font-weight:550}.diagram-link span span{font-size:12px;line-height:1.7;color:var(--muted)}.diagram-link small{font-size:12px;color:var(--link)}
 .diagram-link:hover{background:var(--soft)}
 .reading-layout.reading-flow{display:block}
-.reading-flow>.answer-summary{max-width:78ch;margin-bottom:24px}
-.answer-example{display:grid;gap:24px;min-width:0}
-.answer-example>*{min-width:0}
-.reading-flow .answer-example>.visual-panel{grid-row:auto;margin:0;align-self:start}
-.answer-example>.answer-reasoning{grid-row:auto}
-.reading-flow>.trap,.reading-flow>.answer-details{max-width:78ch}
 .diagram-preview{margin:0;max-width:620px;padding:0;background:transparent}
 .diagram-title{font-size:16px;line-height:1.5;margin:0 0 12px}
 .diagram-preview-open{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
@@ -91,16 +85,6 @@ main>#progress{display:none}
 #practiceSetup .practice-fields{gap:16px}
 #practiceSetup .practice-start .small{font-size:12px}
 .topic-card{min-height:170px;padding:20px}.topic-card .topic-icon{width:28px;height:28px;padding:7px;margin-bottom:4px}.topic-card strong{font-size:18px}.topic-card p{font-size:13px;line-height:1.65}
-@media(min-width:1180px){
- .reading-layout.reading-flow.has-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:min-content min-content min-content 1fr;column-gap:32px;align-items:start}
- .reading-flow.has-visual>.answer-summary{grid-column:1;grid-row:1}
- .reading-flow.has-visual>.answer-example{display:contents}
- .reading-flow.has-visual>.answer-example>.visual-panel{grid-column:2;grid-row:1 / 5;max-width:none}
- .reading-flow.has-visual>.answer-example>.answer-reasoning{grid-column:1;grid-row:2}
- .reading-flow.has-visual>.trap{grid-column:1;grid-row:3}
- .reading-flow.has-visual>.answer-details{grid-column:1;grid-row:4}
- .study-experience[data-study-view] .reading-flow.has-visual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-}
 @media(max-width:900px){
  aside{padding:14px 16px;overflow:visible}aside h1{font-size:18px;padding-right:96px;line-height:1.45}
  #menuToggle{top:12px;right:12px;font-size:11px;padding:8px;min-height:36px}
@@ -140,8 +124,7 @@ main>#progress{display:none}
 /* A stable reading column makes changing the example feel like changing a lens. */
 .study-view-picker button:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
 .study-view-picker button[aria-pressed=true].study-motion-current{border-bottom-color:transparent}
-.study-content-transition{overflow:clip;overflow-anchor:none;will-change:height,opacity,transform}
-@media(prefers-reduced-motion:reduce){.study-content-transition{will-change:auto}}
+
 
 /* Topic navigation stays compact until the user deliberately asks for subtopics. */
 .nav-topic-row{display:flex;align-items:stretch;position:relative;z-index:1;min-width:0}
@@ -152,7 +135,7 @@ main>#progress{display:none}
 .nav-library{display:grid;gap:4px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:12px}
 aside nav .nav-library>button{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 3ch;align-items:center;gap:8px;width:calc(100% - 32px);min-width:0;margin:0;padding-right:5px;overflow-wrap:anywhere}
 aside nav .nav-disclosure{display:grid;place-items:center;width:32px;min-width:32px;padding:0;min-height:44px;margin:0;border:0;background:transparent;color:var(--muted)}
-.nav-disclosure svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform 180ms ease}
+.nav-disclosure svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform-origin:center}
 .nav-disclosure[aria-expanded=true] svg{transform:rotate(180deg)}
 .nav-topic-row.is-current-topic .nav-disclosure{color:var(--green)}
 .nav-subtopics{position:relative;z-index:1;max-height:230px;overflow:auto;overscroll-behavior:contain;margin-bottom:8px;scrollbar-width:thin}
@@ -173,11 +156,9 @@ aside nav .nav-disclosure{display:grid;place-items:center;width:32px;min-width:3
 @media(max-width:1000px){.topic-start ol{grid-template-columns:1fr}.topic-start{padding:16px}.topic-start a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.nav-disclosure svg{transition:none}}
 
-/* Stable text metrics and a single moving highlight prevent navigation jumps. */
+/* Reserve space for the active indicator before the reader selects a topic. */
 #segments button[data-topic],#segments .nav-saved{border:0;border-left:3px solid transparent;font-weight:600;transition:color 180ms ease}
 #segments .nav-section{border-left-color:var(--line)}
 #segments button.active{border-left-color:var(--green)}
-#segments .nav-motion-indicator{position:absolute;z-index:0;pointer-events:none;background:var(--soft);border-left:3px solid var(--green);border-radius:7px;box-sizing:border-box}
-#segments button.nav-motion-current{background:transparent;border-left-color:transparent!important;transition:none}
 #segments .nav-subtopics>button{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#segments button[data-topic],#segments .nav-saved{transition:none}}

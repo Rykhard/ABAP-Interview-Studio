@@ -131,9 +131,9 @@
           "note": "Уточните, какие привязки поддерживает адаптер и какой сервис и порт надо выбрать для WSDL."
         },
         {
-          "title": "Исходящий адаптер HTTP",
-          "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter",
-          "note": "Сравните адрес ресурса и метод HTTP с операцией из контракта SOAP."
+          "title": "Входящий адаптер HTTPS",
+          "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter",
+          "note": "Сверьте путь и метод входящего запроса до сопоставления с операцией SOAP."
         }
       ]
     },

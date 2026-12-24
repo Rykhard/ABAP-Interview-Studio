@@ -26,6 +26,10 @@
     {
       "title": "SAP: контракты выпуска API",
       "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis?locale=en-us"
+    },
+    {
+      "title": "Вариант проверки Clean Core в ATC",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58"
     }
   ],
   "questions": [
@@ -284,13 +288,18 @@
       "level": "Advanced",
       "question": "Как включить Clean Core в проверки перед выпуском?",
       "answer": "Запустите ATC для проверки API, способов расширения, безопасности и качества кода. Оцените влияние замечаний на бизнес. Для исключений назначьте ответственного и срок пересмотра. Перед обновлением повторите проверку с актуальной классификацией и выполните регрессионные тесты критичных процессов.",
-      "detail": "В транспорт попал вызов внутреннего объекта SAP. Команда должна заменить его или обосновать допустимое исключение. Для остальных изменений проверка продолжает работать.\n\nДополните результаты ATC архитектурным разбором. Перед следующим обновлением выясните, появилась ли поддерживаемая альтернатива, и повторите тесты процесса.",
+      "detail": "В транспорт попал вызов внутреннего объекта SAP. Команда должна заменить его или обосновать допустимое исключение. Для остальных изменений проверка продолжает работать.\n\nДополните результаты ATC архитектурным разбором. Перед следующим обновлением выясните, появилась ли поддерживаемая альтернатива, и повторите тесты процесса.\n\nЕсли в вашей системе ATC доступен вариант ABAP_CLEAN_CORE_READINESS, используйте его для оценки Clean Core. У ABAP_CLOUD_READINESS другая задача — проверить готовность к ABAP Cloud.",
       "pitfall": "Приоритет помогает сортировать замечания, но не показывает последствия отказа бизнес-операции.",
       "references": [
         {
           "title": "SAP: уровни Clean Core в ATC и настройка",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
           "note": "Сравните ABAP_CLOUD_DEVELOPMENT_DEFAULT и ABAP_CLOUD_READINESS. Какие проверки включить в регулярный запуск ATC?"
+        },
+        {
+          "title": "Вариант проверки Clean Core в ATC",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58",
+          "note": "Уточните, какие системы можно анализировать и какие проверки использования API включает этот вариант."
         }
       ]
     },

@@ -33,8 +33,33 @@
     "ODATA-02 ODATA-03 ODATA-04",
     "ODATA-09 IAM-06 TEST-06",
     "RFC-03 RFC-04 RAP-15",
+    "RICEFW-03 ENH-02 ENH-03 ENH-05",
+    "RICEFW-04 ENH-10 ENH-11 ENH-13",
+    "ENH-01 RICEFW-03 RICEFW-04 ENH-14",
+    "ENH-02 ENH-04 ENH-03",
+    "ENH-04 ENH-12 RICEFW-03",
+    "ENH-05 ENH-06 ENH-08",
+    "ENH-06 ENH-07 ENH-09",
+    "ENH-08 ENH-09 ENH-07",
+    "ENH-10 ENH-12 ENH-13",
+    "ENH-11 ENH-12 RICEFW-04",
+    "ENH-14 CLOUD-14 CORE-10",
+    "ENH-13 RICEFW-15 GOV-01",
     "RICEFW-03 RICEFW-04 CORE-10",
     "RICEFW-08 FORM-01 FORM-04 FORM-06",
+    "FIORI-11 FIORI-03 FIORI-12",
+    "FIORI-13 FIORI-03 FIORI-12",
+    "FIORI-14 FIORI-15 FIORI-02",
+    "FIORI-16 FIORI-03 FIORI-11",
+    "FIORI-17 FIORI-18 FIORI-08",
+    "FIORI-19 FIORI-05 FIORI-20",
+    "FIORI-20 FIORI-09 FIORI-21",
+    "FIORI-21 FIORI-22 FIORI-24",
+    "FIORI-23 FIORI-10 FIORI-24",
+    "FIORI-25 FIORI-23 ODATA-04",
+    "FIORI-26 FIORI-17 FIORI-25",
+    "FIORI-06 FIORI-16 FIORI-07",
+    "FIORI-02 FIORI-01 FIORI-15",
     "FIORI-01 FIORI-02 FIORI-03",
     "FIORI-04 FIORI-05 IAM-01",
     "FIORI-10 ODATA-07 RAP-16",
@@ -470,6 +495,215 @@
         ["Размещение", "В той же системе, что и бизнес-объект.", "В отдельном приложении, например на SAP BTP."],
         ["Пример", "Проверка через поддерживаемую точку расширения внутри исходной транзакции.", "Портал со своими данными, циклом выпуска и требованиями к масштабированию."],
         ["Что проверить", "Есть ли локальная точка расширения и разрешено ли её использовать.", "Контракты API, передачу идентичности, повторы и согласованность данных между системами."]
+      ]
+    },
+    {
+      "ids": [
+        "ENH-02",
+        "ENH-03",
+        "RICEFW-03"
+      ],
+      "en": [
+        ["Classic extension", "SD user exit", "Customer exit"],
+        ["Entry point", "A delivered FORM such as USEREXIT_SAVE_DOCUMENT_PREPARE.", "A predefined function, menu or screen exit in an SAP enhancement."],
+        ["Implementation", "Add logic in the designated routine of a customer include when supported.", "Identify the enhancement in SMOD and implement its components in a CMOD project."],
+        ["Check", "Trace the specific transaction and the data available at the call.", "Check project activation and whether the transaction reaches the exit."]
+      ],
+      "ru": [
+        ["Классическое расширение", "User exit в SD", "Customer exit"],
+        ["Где искать", "В поставляемой подпрограмме FORM, например USEREXIT_SAVE_DOCUMENT_PREPARE.", "В расширении SAP с function exit, screen exit или menu exit."],
+        ["Реализация", "Если система это допускает, добавьте код в предусмотренную подпрограмму include.", "Найдите расширение в SMOD и реализуйте его компоненты в проекте CMOD."],
+        ["Проверка", "Проследите вызов в нужной транзакции и проверьте доступные данные.", "Проверьте активацию проекта и выполнение вызова в транзакции."]
+      ]
+    },
+    {
+      "ids": [
+        "RICEFW-03",
+        "ENH-03",
+        "ENH-05"
+      ],
+      "en": [
+        ["Extension", "Customer exit", "BAdI"],
+        ["Contract", "SAP defines the exit component and, for a function exit, the function module interface.", "The BAdI definition specifies the interface, usage and any filters."],
+        ["Implementation", "For a function exit, add code in the customer include of the exit function module.", "Implement the interface methods in a class and activate the implementation."],
+        ["Selection", "For a classic function exit, check the CMOD project and the call site.", "Check the call site, activation and the filter values for the request."]
+      ],
+      "ru": [
+        ["Расширение", "Customer exit", "BAdI"],
+        ["Контракт", "SAP задаёт компонент расширения, а для function exit ещё и интерфейс функционального модуля.", "Определение BAdI задаёт интерфейс, режим использования и фильтры."],
+        ["Реализация", "Для function exit добавьте код в пользовательский include функционального модуля.", "Реализуйте методы интерфейса в классе и активируйте реализацию."],
+        ["Выбор", "Для классического function exit проверьте проект CMOD и место вызова.", "Проверьте место вызова, активацию и значения фильтров для запроса."]
+      ]
+    },
+    {
+      "ids": [
+        "RICEFW-04",
+        "ENH-10",
+        "ENH-11"
+      ],
+      "en": [
+        ["Source enhancement", "Explicit", "Implicit"],
+        ["Location", "The provider marks a place with ENHANCEMENT-POINT or ENHANCEMENT-SECTION.", "The framework offers positions at defined boundaries, for example before ENDMETHOD."],
+        ["Effect", "Insert logic at a point or replace the marked section.", "Insert logic at the available position."],
+        ["Risk", "A replacement can lose standard checks or a later SAP fix.", "An early RETURN can skip an enhancement at the end of a method."]
+      ],
+      "ru": [
+        ["Расширение кода", "Явное", "Неявное"],
+        ["Расположение", "Автор программы ставит ENHANCEMENT-POINT или ENHANCEMENT-SECTION.", "Платформа предлагает позиции на границах блоков, например перед ENDMETHOD."],
+        ["Эффект", "Вставить код в точке либо заменить выделенную секцию.", "Вставить код в доступной позиции."],
+        ["Риск", "При замене можно потерять стандартную проверку или более позднее исправление SAP.", "Из-за раннего RETURN расширение в конце метода может не выполниться."]
+      ]
+    },
+    {
+      "ids": [
+        "ENH-10",
+        "RICEFW-04",
+        "ENH-13"
+      ],
+      "en": [
+        ["Explicit option", "ENHANCEMENT-POINT", "ENHANCEMENT-SECTION"],
+        ["Effect", "Inserts an additional block in the original sequence.", "An effective replacement runs instead of the entire marked block."],
+        ["Example", "Add a check after a shipping cost calculation.", "Replace the shipping cost calculation and retain any required limits."],
+        ["After an upgrade", "Verify that the inputs are ready when the point runs.", "Compare the new original section with the replacement, including error paths."]
+      ],
+      "ru": [
+        ["Явный вариант", "ENHANCEMENT-POINT", "ENHANCEMENT-SECTION"],
+        ["Эффект", "Вставляет дополнительный блок в исходную последовательность.", "Вместо всего отмеченного блока выполняется его замена."],
+        ["Пример", "Добавить проверку после расчёта стоимости доставки.", "Заменить расчёт стоимости доставки и сохранить необходимые ограничения."],
+        ["После обновления", "Проверьте, что к моменту вызова уже доступны нужные данные.", "Сравните обновлённую секцию с заменой, включая обработку ошибок."]
+      ]
+    },
+    {
+      "ids": [
+        "ENH-06",
+        "ENH-05",
+        "ENH-09"
+      ],
+      "en": [
+        ["BAdI type", "Classic BAdI", "Kernel BAdI"],
+        ["Identification", "Look for CL_EXITHANDLER=>GET_INSTANCE and an interface method call.", "GET BADI selects implementations and CALL BADI invokes the method."],
+        ["Definition", "A separate classic BAdI definition describes the interface.", "The BAdI definition belongs to an enhancement spot."],
+        ["Diagnosis", "Check how the caller obtains the instance and the filter passed to the method, if any.", "Check the filters at GET BADI and the actual method at CALL BADI."]
+      ],
+      "ru": [
+        ["Тип BAdI", "Классический BAdI", "BAdI нового типа"],
+        ["Как узнать", "Найдите CL_EXITHANDLER=>GET_INSTANCE и вызов метода интерфейса.", "GET BADI выбирает реализации, CALL BADI вызывает метод."],
+        ["Определение", "Интерфейс описан в отдельном определении классического BAdI.", "Определение BAdI входит в enhancement spot."],
+        ["Диагностика", "Проверьте получение экземпляра и значение фильтра при вызове метода, если он предусмотрен.", "Проверьте фильтры в GET BADI и вызов нужного метода через CALL BADI."]
+      ]
+    },
+    {
+      "ids": [
+        "ENH-07",
+        "ENH-08",
+        "ENH-09"
+      ],
+      "en": [
+        ["Kernel BAdI", "Single use", "Multiple use"],
+        ["Matches", "Exactly one implementation must be selected.", "Zero, one or several implementations can be selected."],
+        ["Example", "Select one tax rule using a country filter.", "Run several independent checks for one document."],
+        ["Failure mode", "Overlapping filters can raise CX_BADI_MULTIPLY_IMPLEMENTED.", "A check that silently depends on another implementation running first is fragile."]
+      ],
+      "ru": [
+        ["Режим BAdI", "Single-use", "Multiple-use"],
+        ["Совпадения", "Должна быть выбрана ровно одна реализация.", "Допускается любое число реализаций, включая ноль."],
+        ["Пример", "Выбрать одно правило расчёта налога по стране.", "Выполнить несколько независимых проверок документа."],
+        ["Типичная ошибка", "При пересечении фильтров возможно исключение CX_BADI_MULTIPLY_IMPLEMENTED.", "Проверка может дать неверный результат, если рассчитывает, что другой обработчик отработает раньше."]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-13",
+        "FIORI-03",
+        "FIORI-12"
+      ],
+      "en": [
+        ["List Report", "UI.SelectionVariant", "UI.PresentationVariant"],
+        ["Purpose", "Defines filter conditions or parameters.", "Defines how to present the selected data."],
+        ["Example", "Select only open orders.", "Show the most recent orders first using SortOrder."],
+        ["Check", "Inspect the active variant and the filters sent with the request.", "Check the selected visualization, sort settings and user personalization."]
+      ],
+      "ru": [
+        ["Настройка списка", "UI.SelectionVariant", "UI.PresentationVariant"],
+        ["Назначение", "Задаёт условия отбора или параметры.", "Описывает, как показать выбранные записи."],
+        ["Пример", "Отобрать только открытые заказы.", "Вывести новые заказы первыми с помощью SortOrder."],
+        ["Проверка", "Сверьте активный вариант и фильтры, отправленные в запросе.", "Проверьте вид отображения, сортировку и персональные настройки."]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-21",
+        "FIORI-20",
+        "FIORI-22"
+      ],
+      "en": [
+        ["Binding mode", "OneWay", "TwoWay"],
+        ["Direction", "Model changes can update the control.", "Edits can also flow back to the model."],
+        ["Example", "Display an order total calculated by the service.", "Bind an editable quantity to a writable property in a supporting model."],
+        ["Check", "Use OneTime instead if a single initial value is sufficient.", "Verify validation and server-side persistence separately."]
+      ],
+      "ru": [
+        ["Привязка", "OneWay", "TwoWay"],
+        ["Направление", "Изменения модели попадают в элемент управления.", "Правки пользователя также могут попасть обратно в модель."],
+        ["Пример", "Показать рассчитанную сервисом сумму заказа.", "Связать редактируемое количество с доступным для записи свойством модели."],
+        ["Что проверить", "Если достаточно начального значения, рассмотрите OneTime.", "Отдельно проверьте валидацию и сохранение на сервере."]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-22",
+        "FIORI-21",
+        "FIORI-24"
+      ],
+      "en": [
+        ["SAPUI5", "Formatter", "Binding type"],
+        ["Direction", "Converts model values into a value for display.", "Can format output, parse user input and validate it."],
+        ["Example", "Combine an order ID and a customer name in one label.", "Use sap.ui.model.type.Integer to parse an editable quantity."],
+        ["Editing", "A formatter provides no reverse conversion for edits.", "Use a writable binding and handle parse or validation errors."]
+      ],
+      "ru": [
+        ["Обработка значений", "Форматтер", "Тип привязки"],
+        ["Направление", "Из значений модели получает значение для отображения.", "Может форматировать вывод, разбирать и проверять ввод."],
+        ["Пример", "Собрать номер заказа и имя клиента в одну подпись.", "Применить sap.ui.model.type.Integer для разбора введённого количества."],
+        ["Редактирование", "Форматтер не выполняет обратное преобразование введённого значения.", "Нужна привязка с возможностью записи и обработка ошибок разбора или проверки."]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-23",
+        "FIORI-09",
+        "FIORI-10"
+      ],
+      "en": [
+        ["SAPUI5 controller", "OData V2 model", "OData V4 model"],
+        ["First page", "A common explicit read uses model.read with URL parameters and callbacks.", "Create or reuse a list binding. Await requestContexts(0, 10) for ten rows."],
+        ["Result", "A collection response typically contains a results array.", "The promise resolves to an array of binding contexts."],
+        ["Check", "Handle the error callback and check the response shape.", "Handle rejection and request any properties missing from the context."]
+      ],
+      "ru": [
+        ["Чтение из контроллера", "Модель OData V2", "Модель OData V4"],
+        ["Первая страница", "Для явного чтения часто используют model.read с параметрами URL и функциями обратного вызова.", "Создайте или используйте привязку списка. Для десяти строк дождитесь requestContexts(0, 10)."],
+        ["Результат", "Ответ для коллекции обычно содержит массив results.", "После выполнения промиса доступен массив контекстов привязки."],
+        ["Что проверить", "Обработайте ошибку и проверьте структуру ответа.", "Обработайте отклонение промиса и запросите недостающие свойства контекста."]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-26",
+        "FIORI-17",
+        "FIORI-25"
+      ],
+      "en": [
+        ["Test scope", "QUnit", "OPA5 with QUnit"],
+        ["Focus", "A function or unit with controlled inputs and dependencies.", "A flow through real UI5 controls in the app."],
+        ["Example", "Pass a missing currency to a formatter and check the text.", "Select an order and wait for its details before checking the total."],
+        ["Boundary", "A passing unit test cannot confirm that the view uses the function.", "With a mock service, the test cannot confirm backend authorization or persistence."]
+      ],
+      "ru": [
+        ["Вид проверки", "QUnit", "OPA5 с QUnit"],
+        ["Что проверяем", "Функцию или отдельный компонент с заданными входными данными и зависимостями.", "Сценарий с элементами управления UI5 в приложении."],
+        ["Пример", "Передать в форматтер пустую валюту и проверить текст.", "Выбрать заказ, дождаться открытия карточки и проверить сумму."],
+        ["Ограничение", "Успех теста функции ещё не говорит, что представление её использует.", "С имитацией сервиса нельзя подтвердить проверку полномочий и запись данных на сервере."]
       ]
     }
   ]

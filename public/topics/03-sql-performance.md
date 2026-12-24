@@ -408,7 +408,7 @@ A COMMIT during a SELECT loop can close its cursor. If each chunk needs a commit
 
 - [SAP ABAP SQL: SELECT INTO and PACKAGE SIZE](https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending) - Read the PACKAGE SIZE restrictions, including FOR ALL ENTRIES and INTO versus APPENDING.
 - [SAP Memory Inspector: compare memory snapshots](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/49255f4629ac16b7e10000000a42189d.html?version=latest) - If available, use Memory Inspector to compare snapshots after each package. What keeps growing?
-- [SAP ABAP COMMIT WORK and open cursors](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000) - COMMIT WORK closes database cursors; a later fetch from that cursor can fail.
+- [SAP ABAP COMMIT WORK and open cursors](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000) - COMMIT WORK closes database cursors. A later fetch from that cursor can fail.
 
 ## Official references
 

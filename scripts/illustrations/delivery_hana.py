@@ -2,7 +2,7 @@
 
 from .modern import (
     base, panel, table, note, make, txt, rect, arrow, lines,
-    INK, TEAL, AMBER, PALE, white,
+    INK, ACCENT, AMBER, PALE, white,
 )
 
 
@@ -11,7 +11,7 @@ def _hana_review():
              'Fictional Order 4711: two items; each accidentally joins to two language texts')
     table(d, 36, 410, 340, ['Item', 'Amount EUR'],
           [['10', '40'], ['20', '60']], [1, 1.3], 40)
-    txt(d, 46, 297, 'Correct total: 100 EUR', 18, TEAL, True)
+    txt(d, 46, 297, 'Correct total: 100 EUR', 18, ACCENT, True)
     arrow(d, 385, 373, 445, 373, AMBER)
     txt(d, 391, 396, 'join', 14, AMBER, True)
     table(d, 456, 410, 388, ['Item', 'Language', 'Amount EUR'],
@@ -19,7 +19,7 @@ def _hana_review():
            ['20', 'EN', '60'], ['20', 'DE', '60']], [.7, 1, 1.3], 31)
     txt(d, 466, 263, 'Wrong total: 200 EUR', 18, AMBER, True)
     rect(d, 36, 123, 809, 117, PALE)
-    txt(d, 51, 210, 'Review gates before comparing SQL/CDS and AMDP', 18, TEAL, True)
+    txt(d, 51, 210, 'Review gates before comparing SQL/CDS and AMDP', 18, ACCENT, True)
     txt(d, 51, 183, '1  Restore result grain, client isolation and business authorization.', 14)
     txt(d, 51, 159, '2  For a CDS table function, verify read-only and target-specific client safety.', 14)
     txt(d, 51, 135, '3  Measure database work, returned rows and end-to-end time on equal results.', 14)

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "QUIZ-ENH-03",
+    "questionId": "ENH-03",
+    "prompt": "A classic transaction reaches CALL CUSTOMER-FUNCTION. The customer include is active, but its breakpoint never fires. What should you verify next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether the exit is active as a BAdI in SE19.",
+        "explanation": "SE19 manages BAdI implementations. This call uses a classic function exit."
+      },
+      {
+        "id": "b",
+        "text": "Whether a filter value matches the user’s company code.",
+        "explanation": "This exit is selected by the enhancement and the call site. BAdI filter selection is a different mechanism."
+      },
+      {
+        "id": "c",
+        "text": "Whether the developer activated the project in SMOD.",
+        "explanation": "SMOD displays the SAP enhancement and its components. Customer projects are managed in CMOD."
+      },
+      {
+        "id": "d",
+        "text": "Whether the correct enhancement belongs to an active CMOD project.",
+        "explanation": "CALL CUSTOMER-FUNCTION skips an inactive exit even if its include is active."
+      }
+    ],
+    "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-ENH-07",
+    "questionId": "ENH-07",
+    "prompt": "Two regular implementations of a single-use kernel BAdI both match the same country. What can happen at GET BADI?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The implementation activated last wins.",
+        "explanation": "Activation time gives no priority when both filter conditions match."
+      },
+      {
+        "id": "b",
+        "text": "Selection raises CX_BADI_MULTIPLY_IMPLEMENTED.",
+        "explanation": "Single use requires one match per call. Check where the two filter conditions overlap."
+      },
+      {
+        "id": "c",
+        "text": "Selection raises CX_BADI_NOT_IMPLEMENTED.",
+        "explanation": "That exception points to a missing implementation. Here two implementations qualify."
+      },
+      {
+        "id": "d",
+        "text": "Both implementations run when CALL BADI is reached.",
+        "explanation": "Invoking several matching implementations is a multiple-use scenario."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-ENH-10",
+    "questionId": "ENH-10",
+    "prompt": "An application offers a point after freight calculation and a section around the calculation. You only need to log the final charge. Which change preserves the standard calculation and its checks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace the section with the logging statement.",
+        "explanation": "The replacement would remove the original calculation and its checks."
+      },
+      {
+        "id": "b",
+        "text": "Use an implicit enhancement at method entry.",
+        "explanation": "At entry the calculation has yet to produce the final charge."
+      },
+      {
+        "id": "c",
+        "text": "Add logging at the supplied ENHANCEMENT-POINT.",
+        "explanation": "The point runs after the original calculation and leaves its code in place."
+      },
+      {
+        "id": "d",
+        "text": "Copy the calculation into a replacement section and add logging.",
+        "explanation": "The copy can drift from standard behavior when SAP updates the original section."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-ENH-12",
+    "questionId": "ENH-12",
+    "prompt": "A user exit writes an audit row that must disappear if the order is rolled back. Both writes use the same database transaction. Who should commit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The order application, after its checks succeed.",
+        "explanation": "Keeping both writes in the same transaction lets the application roll them back together."
+      },
+      {
+        "id": "b",
+        "text": "The exit, as soon as the audit row exists.",
+        "explanation": "A commit inside the exit can leave the audit row behind when the order fails."
+      },
+      {
+        "id": "c",
+        "text": "A helper method called by the exit.",
+        "explanation": "Moving COMMIT WORK into a helper still ends the same SAP LUW."
+      },
+      {
+        "id": "d",
+        "text": "The exit, using COMMIT WORK AND WAIT.",
+        "explanation": "Waiting for updates does not give the audit row a separate transaction boundary."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-FIORI-13",
+    "questionId": "FIORI-13",
+    "prompt": "A Fiori elements List Report should open with pending orders only, sorted by date. Which annotations assign these two jobs correctly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use UI.SelectionVariant for status and UI.PresentationVariant for sorting.",
+        "explanation": "The selection supplies a status filter. The presentation sets the initial sort order."
+      },
+      {
+        "id": "b",
+        "text": "Use UI.PresentationVariant for status and UI.SelectionVariant for sorting.",
+        "explanation": "The two responsibilities are reversed. Selection controls filter values."
+      },
+      {
+        "id": "c",
+        "text": "Sort by status first and date second in UI.PresentationVariant.",
+        "explanation": "Ordering by status leaves orders with other statuses in the list."
+      },
+      {
+        "id": "d",
+        "text": "Show the status filter and put the date column first.",
+        "explanation": "A visible filter can be empty, and column position does not sort the rows."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-FIORI-17",
+    "questionId": "FIORI-17",
+    "prompt": "A SAPUI5 controller subscribes to an event bus in onAfterRendering. After three renders, one event triggers three reads. What should change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the subscription to onBeforeRendering.",
+        "explanation": "This hook can also run several times during the life of one view."
+      },
+      {
+        "id": "b",
+        "text": "Keep the subscription and combine the reads into one batch.",
+        "explanation": "A batch can group the requests, but all three handlers still run."
+      },
+      {
+        "id": "c",
+        "text": "Subscribe in onInit and unsubscribe in onExit with the same handler and listener.",
+        "explanation": "Each view instance gets one subscription, which is removed when the view is destroyed."
+      },
+      {
+        "id": "d",
+        "text": "Keep subscribing after each render and unsubscribe only in onExit.",
+        "explanation": "Repeated subscriptions accumulate while the view is still alive."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-FIORI-20",
+    "questionId": "FIORI-20",
+    "prompt": "A page in a JSONModel switches from /Orders/0 to /Orders/1. The buyer name changes, but a table bound to /Orders/0/Items still shows the first order. How should the table follow the page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Refresh the same absolute list binding.",
+        "explanation": "Refreshing still reads the first order’s items from the fixed path."
+      },
+      {
+        "id": "b",
+        "text": "Bind the table’s items aggregation to the relative path Items.",
+        "explanation": "The table inherits the order context and resolves Items against the current order."
+      },
+      {
+        "id": "c",
+        "text": "Change the path to /Items.",
+        "explanation": "A leading slash starts at the model root, outside the selected order."
+      },
+      {
+        "id": "d",
+        "text": "Set TwoWay on the existing absolute binding.",
+        "explanation": "Binding direction controls data updates. It leaves the path unchanged."
+      }
+    ],
+    "correctOption": "b"
+  },
+  {
+    "id": "QUIZ-FIORI-23",
+    "questionId": "FIORI-23",
+    "prompt": "A SAPUI5 controller needs ten orders from an OData V4 collection. It has no existing table binding. Which approach yields an array of contexts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call read on the V4 model and take the results array.",
+        "explanation": "This uses the manual read pattern of the OData V2 model."
+      },
+      {
+        "id": "b",
+        "text": "Call requestContexts directly on the model.",
+        "explanation": "requestContexts belongs to the list binding created for the collection."
+      },
+      {
+        "id": "c",
+        "text": "Create a list binding and use requestContexts(0, 10) immediately as an array.",
+        "explanation": "That call returns a promise. Accessing it as an array skips the asynchronous result."
+      },
+      {
+        "id": "d",
+        "text": "Create a binding with bindList and await its requestContexts(0, 10).",
+        "explanation": "The list binding requests the range starting at index zero. Awaiting the promise yields the contexts."
+      }
+    ],
+    "correctOption": "d"
+  }
+]

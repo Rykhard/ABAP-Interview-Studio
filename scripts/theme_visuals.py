@@ -1,20 +1,36 @@
-"""Build dark diagram copies by mapping the authored semantic palette, not inverting images."""
+"""Pair the print and Horizon dark palettes for diagrams, exports and embedded SVG."""
 import re
 from pathlib import Path
 
-PALETTE = {
-    'rgb(7%,16%,24%)': '#e7eff2', 'rgb(100%,100%,100%)': '#192730',
-    'rgb(7%,39%,32%)': '#9bdac1', 'rgb(32%,41%,48%)': '#aabdc6',
-    'rgb(89%,94%,92%)': '#203c35', 'rgb(74%,32%,12%)': '#efb384',
-    'rgb(95%,96%,96%)': '#10191f', 'rgb(80%,84%,85%)': '#59707b',
-    'rgb(100%,94%,88%)': '#382c23', 'rgb(73%,80%,77%)': '#68877d',
-    'rgb(32%,40%,46%)': '#aabdc6', 'rgb(88%,93%,90%)': '#203c35',
-    'rgb(83%,87%,88%)': '#435961', 'rgb(97%,89%,84%)': '#463125',
-    'rgb(88%,91%,94%)': '#203540', 'rgb(7%,20%,28%)': '#e7eff2',
-    'rgb(9%,39%,47%)': '#9bceeb', 'rgb(65%,40%,9%)': '#efc586',
-    'rgb(65%,24%,19%)': '#ffaba5', 'rgb(89%,92%,94%)': '#203540',
-    'rgb(100%,94%,89%)': '#382c23',
+
+def svg_color(rgb):
+    # ReportLab serializes the 8-bit channels as truncated percentages.
+    channels = [int(rgb[i:i + 2], 16) for i in (1, 3, 5)]
+    return 'rgb(%d%%,%d%%,%d%%)' % tuple(c * 100 // 255 for c in channels)
+
+
+# Every color in the drawings has a dark counterpart. Keep white-on-blue labels
+# readable by swapping their foreground and background luminance together.
+COLORS = {
+    '#142d44': '#edf4fc',  # text
+    '#ffffff': '#1d2b3a',  # surface
+    '#0755b5': '#97caff',  # accent
+    '#455e77': '#c3d6ec',  # secondary text and arrows
+    '#ecf4ff': '#203f63',  # selected row
+    '#924008': '#ffc585',  # warning
+    '#f4f6fa': '#121b25',  # canvas
+    '#c6d5e7': '#627c98',
+    '#fff3e7': '#442d1c',
+    '#abc0d8': '#7694b3',
+    '#d7e3ef': '#4d6178',
+    '#ffe8ce': '#4a311b',
+    '#deebf9': '#253952',
+    '#18395c': '#cbe5ff',  # Clean Core A through D
+    '#086391': '#8edaff',
+    '#914800': '#ffc87c',
+    '#a02e37': '#ffadb4',
 }
+PALETTE = {svg_color(light): dark for light, dark in COLORS.items()}
 
 
 def build_dark_visuals(root: Path, metadata):

@@ -4,9 +4,9 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 
 | Subject | Jump to a topic |
 | --- | --- |
-| ABAP development | [ABAP, OO & patterns](#abap-oo--patterns) · [BAdIs & workflow](#badis--workflow) · [ABAP Unit & ATC](#abap-unit--atc) |
-| CDS, SQL & HANA | [CDS data models](#cds-data-models) · [ABAP SQL & performance](#abap-sql--performance) |
-| RAP & Fiori | [RAP business objects](#rap-business-objects) · [OData & SAP Gateway](#odata--sap-gateway) · [SAP Fiori & SAPUI5](#sap-fiori--sapui5) |
+| ABAP development | [ABAP, OO & patterns](#abap-oo--patterns) · [ABAP enhancements](#abap-enhancements) · [ABAP Unit & ATC](#abap-unit--atc) |
+| CDS, SQL & APIs | [CDS data models](#cds-data-models) · [ABAP SQL & performance](#abap-sql--performance) · [OData & SAP Gateway](#odata--sap-gateway) |
+| RAP, Fiori & workflow | [RAP business objects](#rap-business-objects) · [SAP Fiori & SAPUI5](#sap-fiori--sapui5) · [Workflow & RICEFW](#workflow--ricefw) |
 | Cloud & access | [ABAP Cloud](#abap-cloud) · [Clean Core & extensibility](#clean-core--extensibility) · [Security & IAM](#security--iam) |
 | Integration & output | [SAP interfaces & BTP](#sap-interfaces--btp) · [SAP Integration Suite](#sap-integration-suite) · [Adobe Forms](#adobe-forms) |
 | Architecture & delivery | [SAP solution architecture](#sap-solution-architecture) · [Technical leadership & delivery](#technical-leadership--delivery) · [AI tools for ABAP](#ai-tools-for-abap) |
@@ -24,7 +24,7 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 | [ABAP-06 - How do a foreign key, check table, and value table differ in classic DDIC?](../topics/01-abap-foundations.md#abap-06-how-do-a-foreign-key-check-table-and-value-table-differ-in-classic-ddic) | Core |
 | [ABAP-10 - How do you choose and propagate class-based exceptions?](../topics/01-abap-foundations.md#abap-10-how-do-you-choose-and-propagate-class-based-exceptions) | Applied |
 | [ABAP-12 - How do you handle amounts, quantities, dates, and timestamps correctly?](../topics/01-abap-foundations.md#abap-12-how-do-you-handle-amounts-quantities-dates-and-timestamps-correctly) | Applied |
-| [ABAP-14 - How would you investigate an ABAP failure without changing production behavior?](../topics/01-abap-foundations.md#abap-14-how-would-you-investigate-an-abap-failure-without-changing-production-behavior) | Applied |
+| [ABAP-14 - An ABAP report works in dialog but fails as a background job. Where do you start?](../topics/01-abap-foundations.md#abap-14-an-abap-report-works-in-dialog-but-fails-as-a-background-job-where-do-you-start) | Applied |
 | [ABAP-07 - How do you explain an SAP LUW versus a database LUW?](../topics/01-abap-foundations.md#abap-07-how-do-you-explain-an-sap-luw-versus-a-database-luw) | Core |
 | [ABAP-08 - Who should issue COMMIT WORK, and what does AND WAIT guarantee?](../topics/01-abap-foundations.md#abap-08-who-should-issue-commit-work-and-what-does-and-wait-guarantee) | Applied |
 | [ABAP-09 - Why do SAP enqueue locks exist in addition to database locks?](../topics/01-abap-foundations.md#abap-09-why-do-sap-enqueue-locks-exist-in-addition-to-database-locks) | Core |
@@ -114,39 +114,45 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 | [BOPF-01 - How do nodes and associations model an order in BOPF?](../topics/33-abap-tooling.md#bopf-01-how-do-nodes-and-associations-model-an-order-in-bopf) | Core |
 | [BOPF-02 - When would you use a BOPF determination instead of a validation?](../topics/33-abap-tooling.md#bopf-02-when-would-you-use-a-bopf-determination-instead-of-a-validation) | Applied |
 
-## BAdIs & workflow
+## ABAP enhancements
 
-15 questions. Enhancement points, user exits, workflows and approvals
+16 questions. User exits, customer exits, BAdIs and source code enhancements
 
-### Scoping, interfaces & migration
-
-| Question | Level |
-| --- | --- |
-| [RICEFW-01 - What does RICEFW mean, and how would you scope a deliverable?](../topics/10-ricefw-workflow.md#ricefw-01-what-does-ricefw-mean-and-how-would-you-scope-a-deliverable) | Core |
-| [RICEFW-02 - How do you choose between a standard API, IDoc, migration tooling, and BDC?](../topics/10-ricefw-workflow.md#ricefw-02-how-do-you-choose-between-a-standard-api-idoc-migration-tooling-and-bdc) | Applied |
-| [RICEFW-06 - How would you troubleshoot a failed IDoc in a classic system?](../topics/10-ricefw-workflow.md#ricefw-06-how-would-you-troubleshoot-a-failed-idoc-in-a-classic-system) | Applied |
-| [RICEFW-05 - How would you design a reliable interface?](../topics/10-ricefw-workflow.md#ricefw-05-how-would-you-design-a-reliable-interface) | Advanced |
-| [RICEFW-07 - What makes a data conversion safe and supportable?](../topics/10-ricefw-workflow.md#ricefw-07-what-makes-a-data-conversion-safe-and-supportable) | Advanced |
-| [RICEFW-15 - Which S/4HANA changes can affect existing ABAP developments?](../topics/10-ricefw-workflow.md#ricefw-15-which-s4hana-changes-can-affect-existing-abap-developments) | Applied |
-
-### Enhancements & forms
+### User exits & customer exits
 
 | Question | Level |
 | --- | --- |
-| [RICEFW-03 - How do BAdIs, customer exits, and user exits differ?](../topics/10-ricefw-workflow.md#ricefw-03-how-do-badis-customer-exits-and-user-exits-differ) | Core |
-| [RICEFW-04 - What is the difference between implicit and explicit enhancement options?](../topics/10-ricefw-workflow.md#ricefw-04-what-is-the-difference-between-implicit-and-explicit-enhancement-options) | Core |
-| [RICEFW-08 - How do you choose between SAPscript, Smart Forms, and Adobe output forms?](../topics/10-ricefw-workflow.md#ricefw-08-how-do-you-choose-between-sapscript-smart-forms-and-adobe-output-forms) | Applied |
+| [ENH-01 - How do you choose an ABAP enhancement for a business requirement?](../topics/10-ricefw-workflow.md#enh-01-how-do-you-choose-an-abap-enhancement-for-a-business-requirement) | Core |
+| [RICEFW-03 - How do a user exit, a customer exit and a BAdI differ?](../topics/10-ricefw-workflow.md#ricefw-03-how-do-a-user-exit-a-customer-exit-and-a-badi-differ) | Core |
+| [ENH-02 - What is a classic SD user exit and how do you find one?](../topics/10-ricefw-workflow.md#enh-02-what-is-a-classic-sd-user-exit-and-how-do-you-find-one) | Core |
+| [ENH-03 - What do SMOD and CMOD do for a classic customer exit?](../topics/10-ricefw-workflow.md#enh-03-what-do-smod-and-cmod-do-for-a-classic-customer-exit) | Core |
+| [ENH-04 - When do you use a function exit, a screen exit or a menu exit?](../topics/10-ricefw-workflow.md#enh-04-when-do-you-use-a-function-exit-a-screen-exit-or-a-menu-exit) | Applied |
 
-### Workflow & approval lifecycle
+### Explicit & implicit enhancements
 
 | Question | Level |
 | --- | --- |
-| [RICEFW-09 - How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?](../topics/10-ricefw-workflow.md#ricefw-09-how-do-classic-workflow-flexible-workflow-and-sap-build-process-automation-differ) | Core |
-| [RICEFW-10 - What are a workflow container, task, work item, and agent?](../topics/10-ricefw-workflow.md#ricefw-10-what-are-a-workflow-container-task-work-item-and-agent) | Core |
-| [RICEFW-11 - How should a RAP submit action start an approval process reliably?](../topics/10-ricefw-workflow.md#ricefw-11-how-should-a-rap-submit-action-start-an-approval-process-reliably) | Advanced |
-| [RICEFW-12 - How do you handle duplicate events, stale approvals, and callback retries?](../topics/10-ricefw-workflow.md#ricefw-12-how-do-you-handle-duplicate-events-stale-approvals-and-callback-retries) | Advanced |
-| [RICEFW-13 - How would you diagnose a workflow that did not start or is stuck?](../topics/10-ricefw-workflow.md#ricefw-13-how-would-you-diagnose-a-workflow-that-did-not-start-or-is-stuck) | Applied |
-| [RICEFW-14 - How would you test a workflow or enhancement end to end?](../topics/10-ricefw-workflow.md#ricefw-14-how-would-you-test-a-workflow-or-enhancement-end-to-end) | Advanced |
+| [RICEFW-04 - How do explicit and implicit enhancement options differ in ABAP?](../topics/10-ricefw-workflow.md#ricefw-04-how-do-explicit-and-implicit-enhancement-options-differ-in-abap) | Core |
+| [ENH-10 - When would you use ENHANCEMENT-POINT or ENHANCEMENT-SECTION?](../topics/10-ricefw-workflow.md#enh-10-when-would-you-use-enhancement-point-or-enhancement-section) | Applied |
+| [ENH-11 - Where are implicit enhancements available, and why might a method skip one?](../topics/10-ricefw-workflow.md#enh-11-where-are-implicit-enhancements-available-and-why-might-a-method-skip-one) | Applied |
+
+### BAdIs, filters & implementations
+
+| Question | Level |
+| --- | --- |
+| [ENH-05 - How do an enhancement spot, a BAdI definition and an implementation fit together?](../topics/10-ricefw-workflow.md#enh-05-how-do-an-enhancement-spot-a-badi-definition-and-an-implementation-fit-together) | Core |
+| [ENH-06 - How do you recognize a classic BAdI and a new kernel-based BAdI in code?](../topics/10-ricefw-workflow.md#enh-06-how-do-you-recognize-a-classic-badi-and-a-new-kernel-based-badi-in-code) | Applied |
+| [ENH-07 - Can a filter-dependent, single-use kernel BAdI have two active implementations?](../topics/10-ricefw-workflow.md#enh-07-can-a-filter-dependent-single-use-kernel-badi-have-two-active-implementations) | Applied |
+| [ENH-08 - How do filters select a BAdI implementation, and what if none matches?](../topics/10-ricefw-workflow.md#enh-08-how-do-filters-select-a-badi-implementation-and-what-if-none-matches) | Applied |
+| [ENH-09 - An active BAdI implementation never runs. How do you find the cause?](../topics/10-ricefw-workflow.md#enh-09-an-active-badi-implementation-never-runs-how-do-you-find-the-cause) | Advanced |
+
+### Transactions, upgrades & cloud
+
+| Question | Level |
+| --- | --- |
+| [ENH-12 - Can a BAdI or user exit call COMMIT WORK to save its own changes?](../topics/10-ricefw-workflow.md#enh-12-can-a-badi-or-user-exit-call-commit-work-to-save-its-own-changes) | Advanced |
+| [ENH-13 - What do you check in SPAU_ENH after an SAP upgrade?](../topics/10-ricefw-workflow.md#enh-13-what-do-you-check-in-spau_enh-after-an-sap-upgrade) | Advanced |
+| [ENH-14 - How would you replace a classic user exit in SAP S/4HANA Cloud Public Edition?](../topics/10-ricefw-workflow.md#enh-14-how-would-you-replace-a-classic-user-exit-in-sap-s4hana-cloud-public-edition) | Advanced |
 
 ## ABAP Unit & ATC
 
@@ -183,8 +189,8 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 | Question | Level |
 | --- | --- |
 | [DEVCORE-05 - How do logs, metrics and traces help explain a failing request?](../topics/25-core-development.md#devcore-05-how-do-logs-metrics-and-traces-help-explain-a-failing-request) | Core |
-| [TEST-09 - How would you investigate a production defect?](../topics/11-testing-security.md#test-09-how-would-you-investigate-a-production-defect) | Applied |
-| [OPS-06 - Fiori still displays an old total after a successful action. How do you separate UI refresh from backend correctness?](../topics/19-cloud-production-senior.md#ops-06-fiori-still-displays-an-old-total-after-a-successful-action-how-do-you-separate-ui-refresh-from-backend-correctness) | Applied |
+| [TEST-09 - A document was posted twice after a timeout. How do you investigate and test the fix?](../topics/11-testing-security.md#test-09-a-document-was-posted-twice-after-a-timeout-how-do-you-investigate-and-test-the-fix) | Applied |
+| [OPS-06 - Reprice succeeds, but Fiori shows the old total. Which responses tell you where the value was lost?](../topics/19-cloud-production-senior.md#ops-06-reprice-succeeds-but-fiori-shows-the-old-total-which-responses-tell-you-where-the-value-was-lost) | Applied |
 | [OPS-07 - A RAP list becomes slow after enabling count and expanding children. What do you measure first?](../topics/19-cloud-production-senior.md#ops-07-a-rap-list-becomes-slow-after-enabling-count-and-expanding-children-what-do-you-measure-first) | Advanced |
 | [OPS-08 - A custom entity calls a remote API once for every returned row. How would you remove the N+1 pattern?](../topics/19-cloud-production-senior.md#ops-08-a-custom-entity-calls-a-remote-api-once-for-every-returned-row-how-would-you-remove-the-n1-pattern) | Advanced |
 | [OPS-11 - A remote system created an approval request, but the RAP caller timed out. How should an operator recover?](../topics/19-cloud-production-senior.md#ops-11-a-remote-system-created-an-approval-request-but-the-rap-caller-timed-out-how-should-an-operator-recover) | Advanced |
@@ -316,6 +322,38 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 | [HANA-01 - How does a prepared SAP HANA plan differ from an executed plan in PlanViz?](../topics/33-abap-tooling.md#hana-01-how-does-a-prepared-sap-hana-plan-differ-from-an-executed-plan-in-planviz) | Core |
 | [HANA-02 - How do you use SQL Analyzer after an ABAP trace finds an expensive statement?](../topics/33-abap-tooling.md#hana-02-how-do-you-use-sql-analyzer-after-an-abap-trace-finds-an-expensive-statement) | Applied |
 
+## OData & SAP Gateway
+
+13 questions. V2 and V4, request options, changesets and service contracts
+
+### V2, V4 and protocol selection
+
+| Question | Level |
+| --- | --- |
+| [ODATA-01 - OData V2 vs V4: what really changes, and what are the benefits of each?](../topics/07-odata-fiori.md#odata-01-odata-v2-vs-v4-what-really-changes-and-what-are-the-benefits-of-each) | Core |
+| [ODATA-13 - How do OData and RFC differ, and when would you choose each?](../topics/07-odata-fiori.md#odata-13-how-do-odata-and-rfc-differ-and-when-would-you-choose-each) | Core |
+| [ODATA-02 - What does $metadata describe?](../topics/07-odata-fiori.md#odata-02-what-does-metadata-describe) | Core |
+| [ODATA-03 - How do $filter, $select, $expand and paging work in OData?](../topics/07-odata-fiori.md#odata-03-how-do-filter-select-expand-and-paging-work-in-odata) | Core |
+| [ODATA-04 - How do paging and total count work in V2 and V4?](../topics/07-odata-fiori.md#odata-04-how-do-paging-and-total-count-work-in-v2-and-v4) | Applied |
+
+### Actions, version checks and batches
+
+| Question | Level |
+| --- | --- |
+| [ODATA-05 - What is the difference between actions and functions?](../topics/07-odata-fiori.md#odata-05-what-is-the-difference-between-actions-and-functions) | Core |
+| [ODATA-06 - How do ETags prevent lost updates?](../topics/07-odata-fiori.md#odata-06-how-do-etags-prevent-lost-updates) | Applied |
+| [ODATA-09 - Why can SAP Gateway read an order but return HTTP 403 on save?](../topics/07-odata-fiori.md#odata-09-why-can-sap-gateway-read-an-order-but-return-http-403-on-save) | Core |
+| [ODATA-07 - Is a batch request one database transaction?](../topics/07-odata-fiori.md#odata-07-is-a-batch-request-one-database-transaction) | Applied |
+
+### Gateway, errors and API evolution
+
+| Question | Level |
+| --- | --- |
+| [ODATA-08 - What are MPC_EXT and DPC_EXT in classic Gateway?](../topics/07-odata-fiori.md#odata-08-what-are-mpc_ext-and-dpc_ext-in-classic-gateway) | Core |
+| [ODATA-10 - How do you model dates, files and errors in OData?](../topics/07-odata-fiori.md#odata-10-how-do-you-model-dates-files-and-errors-in-odata) | Applied |
+| [ODATA-11 - How do you troubleshoot a slow or failing Fiori request?](../topics/07-odata-fiori.md#odata-11-how-do-you-troubleshoot-a-slow-or-failing-fiori-request) | Applied |
+| [ODATA-12 - How do you evolve an existing API safely?](../topics/07-odata-fiori.md#odata-12-how-do-you-evolve-an-existing-api-safely) | Advanced |
+
 ## RAP business objects
 
 63 questions. Behavior, EML, drafts and the save sequence
@@ -406,78 +444,99 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 
 | Question | Level |
 | --- | --- |
-| [ADV-07 - What are side effects in a RAP UI?](../topics/06-rap-advanced.md#adv-07-what-are-side-effects-in-a-rap-ui) | Applied |
+| [ADV-07 - What does a RAP side effect declare, and where do you expose it?](../topics/06-rap-advanced.md#adv-07-what-does-a-rap-side-effect-declare-and-where-do-you-expose-it) | Applied |
 | [ADV-08 - How do state messages differ from transition messages?](../topics/06-rap-advanced.md#adv-08-how-do-state-messages-differ-from-transition-messages) | Applied |
-| [ADV-11 - How do RAP business events differ from ABAP Objects events?](../topics/06-rap-advanced.md#adv-11-how-do-rap-business-events-differ-from-abap-objects-events) | Advanced |
+| [ADV-11 - When can a RAP business object raise an event, and how does that differ from RAISE EVENT?](../topics/06-rap-advanced.md#adv-11-when-can-a-rap-business-object-raise-an-event-and-how-does-that-differ-from-raise-event) | Advanced |
 | [SRAP-18 - An Approved event should trigger an external workflow. Why is calling its HTTP endpoint from an on-save determination unreliable?](../topics/17-rap-transactions-senior.md#srap-18-an-approved-event-should-trigger-an-external-workflow-why-is-calling-its-http-endpoint-from-an-on-save-determination-unreliable) | Advanced |
-| [SRAP-21 - After a quantity change, the backend total is correct but the Fiori page displays the old value. Is this a transaction bug?](../topics/17-rap-transactions-senior.md#srap-21-after-a-quantity-change-the-backend-total-is-correct-but-the-fiori-page-displays-the-old-value-is-this-a-transaction-bug) | Applied |
+| [SRAP-21 - Changing an item quantity updates the order total only on draft activation. Where should you look in RAP?](../topics/17-rap-transactions-senior.md#srap-21-changing-an-item-quantity-updates-the-order-total-only-on-draft-activation-where-should-you-look-in-rap) | Applied |
 | [SRAP-24 - A validation reports the right error once, but the message remains after correction or appears on the wrong child. How would you debug it?](../topics/17-rap-transactions-senior.md#srap-24-a-validation-reports-the-right-error-once-but-the-message-remains-after-correction-or-appears-on-the-wrong-child-how-would-you-debug-it) | Applied |
-
-## OData & SAP Gateway
-
-13 questions. V2 and V4, request options, changesets and service contracts
-
-### V2, V4 and protocol selection
-
-| Question | Level |
-| --- | --- |
-| [ODATA-01 - OData V2 vs V4: what really changes, and what are the benefits of each?](../topics/07-odata-fiori.md#odata-01-odata-v2-vs-v4-what-really-changes-and-what-are-the-benefits-of-each) | Core |
-| [ODATA-13 - How do OData and RFC differ, and when would you choose each?](../topics/07-odata-fiori.md#odata-13-how-do-odata-and-rfc-differ-and-when-would-you-choose-each) | Core |
-| [ODATA-02 - What does $metadata describe?](../topics/07-odata-fiori.md#odata-02-what-does-metadata-describe) | Core |
-| [ODATA-03 - How do $filter, $select, $expand and paging work in OData?](../topics/07-odata-fiori.md#odata-03-how-do-filter-select-expand-and-paging-work-in-odata) | Core |
-| [ODATA-04 - How do paging and total count work in V2 and V4?](../topics/07-odata-fiori.md#odata-04-how-do-paging-and-total-count-work-in-v2-and-v4) | Applied |
-
-### Actions, version checks and batches
-
-| Question | Level |
-| --- | --- |
-| [ODATA-05 - What is the difference between actions and functions?](../topics/07-odata-fiori.md#odata-05-what-is-the-difference-between-actions-and-functions) | Core |
-| [ODATA-06 - How do ETags prevent lost updates?](../topics/07-odata-fiori.md#odata-06-how-do-etags-prevent-lost-updates) | Applied |
-| [ODATA-09 - Why can SAP Gateway read an order but return HTTP 403 on save?](../topics/07-odata-fiori.md#odata-09-why-can-sap-gateway-read-an-order-but-return-http-403-on-save) | Core |
-| [ODATA-07 - Is a batch request one database transaction?](../topics/07-odata-fiori.md#odata-07-is-a-batch-request-one-database-transaction) | Applied |
-
-### Gateway, errors and API evolution
-
-| Question | Level |
-| --- | --- |
-| [ODATA-08 - What are MPC_EXT and DPC_EXT in classic Gateway?](../topics/07-odata-fiori.md#odata-08-what-are-mpc_ext-and-dpc_ext-in-classic-gateway) | Core |
-| [ODATA-10 - How do you model dates, files and errors in OData?](../topics/07-odata-fiori.md#odata-10-how-do-you-model-dates-files-and-errors-in-odata) | Applied |
-| [ODATA-11 - How do you troubleshoot a slow or failing Fiori request?](../topics/07-odata-fiori.md#odata-11-how-do-you-troubleshoot-a-slow-or-failing-fiori-request) | Applied |
-| [ODATA-12 - How do you evolve an existing API safely?](../topics/07-odata-fiori.md#odata-12-how-do-you-evolve-an-existing-api-safely) | Advanced |
 
 ## SAP Fiori & SAPUI5
 
-10 questions. Fiori elements, launchpad, annotations and data binding
+26 questions. Fiori elements, annotations, navigation, SAPUI5 and OData models
 
-### Page design and annotations
+### Fiori elements & UI annotations
 
 | Question | Level |
 | --- | --- |
 | [FIORI-01 - How do SAP Fiori, SAPUI5 and SAP Fiori elements fit together?](../topics/26-fiori-ui5.md#fiori-01-how-do-sap-fiori-sapui5-and-sap-fiori-elements-fit-together) | Core |
 | [FIORI-03 - How do a List Report and an Object Page use CDS UI annotations?](../topics/26-fiori-ui5.md#fiori-03-how-do-a-list-report-and-an-object-page-use-cds-ui-annotations) | Core |
+| [FIORI-13 - How do UI.SelectionVariant and UI.PresentationVariant differ in a List Report?](../topics/26-fiori-ui5.md#fiori-13-how-do-uiselectionvariant-and-uipresentationvariant-differ-in-a-list-report) | Core |
 | [FIORI-02 - When would you choose SAP Fiori elements over freestyle SAPUI5?](../topics/26-fiori-ui5.md#fiori-02-when-would-you-choose-sap-fiori-elements-over-freestyle-sapui5) | Applied |
+| [FIORI-11 - When should a Fiori elements annotation go in CDS and when in local XML?](../topics/26-fiori-ui5.md#fiori-11-when-should-a-fiori-elements-annotation-go-in-cds-and-when-in-local-xml) | Applied |
+| [FIORI-12 - Why might a List Report column disappear for just one buyer or only on a phone?](../topics/26-fiori-ui5.md#fiori-12-why-might-a-list-report-column-disappear-for-just-one-buyer-or-only-on-a-phone) | Applied |
+| [FIORI-16 - A Fiori table shows 125 without a currency or unit. What should the CDS model provide?](../topics/26-fiori-ui5.md#fiori-16-a-fiori-table-shows-125-without-a-currency-or-unit-what-should-the-cds-model-provide) | Applied |
 
-### Launchpad and navigation
+### Launchpad, intents & routing
 
 | Question | Level |
 | --- | --- |
 | [FIORI-04 - How do catalogs, roles, spaces and pages work in SAP Fiori launchpad?](../topics/26-fiori-ui5.md#fiori-04-how-do-catalogs-roles-spaces-and-pages-work-in-sap-fiori-launchpad) | Core |
 | [FIORI-05 - How does intent-based navigation in SAP Fiori resolve an app?](../topics/26-fiori-ui5.md#fiori-05-how-does-intent-based-navigation-in-sap-fiori-resolve-an-app) | Applied |
+| [FIORI-19 - Why does the detail page in SAPUI5 open from a list but fail on a direct link?](../topics/26-fiori-ui5.md#fiori-19-why-does-the-detail-page-in-sapui5-open-from-a-list-but-fail-on-a-direct-link) | Applied |
 
-### Value help and side effects
+### Value help, actions & side effects
 
 | Question | Level |
 | --- | --- |
 | [FIORI-06 - How do you filter a value help by another field in SAP Fiori elements?](../topics/26-fiori-ui5.md#fiori-06-how-do-you-filter-a-value-help-by-another-field-in-sap-fiori-elements) | Applied |
-| [FIORI-07 - A total is correct after reopening. Why is it stale in SAP Fiori elements?](../topics/26-fiori-ui5.md#fiori-07-a-total-is-correct-after-reopening-why-is-it-stale-in-sap-fiori-elements) | Applied |
+| [FIORI-07 - A calculated field updates only after reopening a Fiori elements page. How do you trace the refresh?](../topics/26-fiori-ui5.md#fiori-07-a-calculated-field-updates-only-after-reopening-a-fiori-elements-page-how-do-you-trace-the-refresh) | Applied |
+| [FIORI-14 - Why is Approve disabled for a selected order in Fiori elements for OData V4?](../topics/26-fiori-ui5.md#fiori-14-why-is-approve-disabled-for-a-selected-order-in-fiori-elements-for-odata-v4) | Advanced |
+| [FIORI-15 - How would you add a custom action to a Fiori elements page without relying on generated controls?](../topics/26-fiori-ui5.md#fiori-15-how-would-you-add-a-custom-action-to-a-fiori-elements-page-without-relying-on-generated-controls) | Advanced |
 
-### SAPUI5 models, binding and saving
+### SAPUI5 views, models & binding
 
 | Question | Level |
 | --- | --- |
 | [FIORI-08 - How do MVC and manifest.json divide responsibilities in SAPUI5?](../topics/26-fiori-ui5.md#fiori-08-how-do-mvc-and-manifestjson-divide-responsibilities-in-sapui5) | Core |
+| [FIORI-17 - Why might a single click send several requests after a view is rendered again in SAPUI5?](../topics/26-fiori-ui5.md#fiori-17-why-might-a-single-click-send-several-requests-after-a-view-is-rendered-again-in-sapui5) | Core |
+| [FIORI-20 - When do you use element, property and list binding together in SAPUI5?](../topics/26-fiori-ui5.md#fiori-20-when-do-you-use-element-property-and-list-binding-together-in-sapui5) | Core |
+| [FIORI-21 - How do OneTime, OneWay and TwoWay binding differ in SAPUI5?](../topics/26-fiori-ui5.md#fiori-21-how-do-onetime-oneway-and-twoway-binding-differ-in-sapui5) | Core |
 | [FIORI-09 - How do JSONModel, ODataModel and data binding work together in SAPUI5?](../topics/26-fiori-ui5.md#fiori-09-how-do-jsonmodel-odatamodel-and-data-binding-work-together-in-sapui5) | Applied |
+| [FIORI-18 - How do you reuse a dialog fragment in SAPUI5 without duplicate IDs?](../topics/26-fiori-ui5.md#fiori-18-how-do-you-reuse-a-dialog-fragment-in-sapui5-without-duplicate-ids) | Applied |
+| [FIORI-22 - In SAPUI5, when should you use a formatter and when should you use a binding type?](../topics/26-fiori-ui5.md#fiori-22-in-sapui5-when-should-you-use-a-formatter-and-when-should-you-use-a-binding-type) | Applied |
+
+### OData V4, saving & messages
+
+| Question | Level |
+| --- | --- |
+| [FIORI-23 - What replaces model.read for a collection when moving from OData V2 to V4 in SAPUI5?](../topics/26-fiori-ui5.md#fiori-23-what-replaces-modelread-for-a-collection-when-moving-from-odata-v2-to-v4-in-sapui5) | Advanced |
 | [FIORI-10 - Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?](../topics/26-fiori-ui5.md#fiori-10-does-a-resolved-submitbatch-promise-in-sapui5-odata-v4-mean-save-succeeded) | Advanced |
+| [FIORI-24 - SAPUI5 shows an OData V4 error in the message list. Why is the input still unmarked?](../topics/26-fiori-ui5.md#fiori-24-sapui5-shows-an-odata-v4-error-in-the-message-list-why-is-the-input-still-unmarked) | Advanced |
+
+### UI performance & tests
+
+| Question | Level |
+| --- | --- |
+| [FIORI-25 - The service responds quickly but sap.m.Table freezes. What do you measure?](../topics/26-fiori-ui5.md#fiori-25-the-service-responds-quickly-but-sapmtable-freezes-what-do-you-measure) | Applied |
+| [FIORI-26 - When is a QUnit test enough in SAPUI5 and when would you add OPA5?](../topics/26-fiori-ui5.md#fiori-26-when-is-a-qunit-test-enough-in-sapui5-and-when-would-you-add-opa5) | Applied |
+
+## Workflow & RICEFW
+
+13 questions. Approvals, workflow diagnostics, interfaces and data conversion
+
+### Workflow & approvals
+
+| Question | Level |
+| --- | --- |
+| [RICEFW-09 - How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?](../topics/10-ricefw-workflow.md#ricefw-09-how-do-classic-workflow-flexible-workflow-and-sap-build-process-automation-differ) | Core |
+| [RICEFW-10 - What are a workflow container, task, work item, and agent?](../topics/10-ricefw-workflow.md#ricefw-10-what-are-a-workflow-container-task-work-item-and-agent) | Core |
+| [RICEFW-11 - How should a RAP submit action start an approval process reliably?](../topics/10-ricefw-workflow.md#ricefw-11-how-should-a-rap-submit-action-start-an-approval-process-reliably) | Advanced |
+| [RICEFW-12 - How do you handle duplicate events, stale approvals, and callback retries?](../topics/10-ricefw-workflow.md#ricefw-12-how-do-you-handle-duplicate-events-stale-approvals-and-callback-retries) | Advanced |
+| [RICEFW-13 - How would you diagnose a workflow that did not start or is stuck?](../topics/10-ricefw-workflow.md#ricefw-13-how-would-you-diagnose-a-workflow-that-did-not-start-or-is-stuck) | Applied |
+| [RICEFW-14 - How would you test a workflow or enhancement end to end?](../topics/10-ricefw-workflow.md#ricefw-14-how-would-you-test-a-workflow-or-enhancement-end-to-end) | Advanced |
+
+### RICEFW, interfaces & migration
+
+| Question | Level |
+| --- | --- |
+| [RICEFW-01 - What does RICEFW mean, and how would you scope a deliverable?](../topics/10-ricefw-workflow.md#ricefw-01-what-does-ricefw-mean-and-how-would-you-scope-a-deliverable) | Core |
+| [RICEFW-02 - How do you choose between a standard API, IDoc, migration tooling, and BDC?](../topics/10-ricefw-workflow.md#ricefw-02-how-do-you-choose-between-a-standard-api-idoc-migration-tooling-and-bdc) | Applied |
+| [RICEFW-06 - How would you troubleshoot a failed IDoc in a classic system?](../topics/10-ricefw-workflow.md#ricefw-06-how-would-you-troubleshoot-a-failed-idoc-in-a-classic-system) | Applied |
+| [RICEFW-08 - How do you choose between SAPscript, Smart Forms, and Adobe output forms?](../topics/10-ricefw-workflow.md#ricefw-08-how-do-you-choose-between-sapscript-smart-forms-and-adobe-output-forms) | Applied |
+| [RICEFW-05 - How would you design a reliable interface?](../topics/10-ricefw-workflow.md#ricefw-05-how-would-you-design-a-reliable-interface) | Advanced |
+| [RICEFW-07 - What makes a data conversion safe and supportable?](../topics/10-ricefw-workflow.md#ricefw-07-what-makes-a-data-conversion-safe-and-supportable) | Advanced |
+| [RICEFW-15 - Which S/4HANA changes can affect existing ABAP developments?](../topics/10-ricefw-workflow.md#ricefw-15-which-s4hana-changes-can-affect-existing-abap-developments) | Applied |
 
 ## ABAP Cloud
 
@@ -538,7 +597,7 @@ Choose a subject, then a topic or question. The learning levels describe the tas
 | [CORE-04 - Why is a classic API Level B rather than Level A?](../topics/08-clean-core.md#core-04-why-is-a-classic-api-level-b-rather-than-level-a) | Core |
 | [CORE-05 - What does responsible Level C use look like?](../topics/08-clean-core.md#core-05-what-does-responsible-level-c-use-look-like) | Applied |
 | [CORE-14 - Can a solution using both A and B dependencies be called entirely A?](../topics/08-clean-core.md#core-14-can-a-solution-using-both-a-and-b-dependencies-be-called-entirely-a) | Applied |
-| [GOV-01 - A project claims Level A because its frontend uses RAP. How would you assess the extension?](../topics/20-clean-core-senior.md#gov-01-a-project-claims-level-a-because-its-frontend-uses-rap-how-would-you-assess-the-extension) | Applied |
+| [GOV-01 - A team claims Level A because its UI consumes a RAP service. How would you assess the extension?](../topics/20-clean-core-senior.md#gov-01-a-team-claims-level-a-because-its-ui-consumes-a-rap-service-how-would-you-assess-the-extension) | Applied |
 | [GOV-16 - How would you assess a solution that uses a released CDS query, a classified classic BAPI, an internal class, and a modification?](../topics/20-clean-core-senior.md#gov-16-how-would-you-assess-a-solution-that-uses-a-released-cds-query-a-classified-classic-bapi-an-internal-class-and-a-modification) | Applied |
 | [GOV-18 - An interview panel shows an A-D chart with ATC priorities. What would you clarify before treating it as a release gate?](../topics/20-clean-core-senior.md#gov-18-an-interview-panel-shows-an-a-d-chart-with-atc-priorities-what-would-you-clarify-before-treating-it-as-a-release-gate) | Applied |
 

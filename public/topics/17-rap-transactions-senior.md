@@ -10,7 +10,7 @@ For each scenario, identify which changes share a transaction and when they can 
 
 **Short answer:** Use managed RAP for the approval tables. If a compatible API must replace persistence for an entity, consider managed interaction with unmanaged save. Use fully unmanaged RAP only when the application must also handle interaction and buffering. Treat remote posting as a separate transaction.
 
-**Reasoning and example:** An approval saves locally, but posting in another system is unavailable. Keep a pending status, queue the posting after a successful save and use a stable reference to avoid creating a second document on retry.
+**Reasoning and example:** An approval saves locally, but posting in another system is unavailable. Save the pending posting request in the same transaction as the approval. Send it after commit. Reuse its identifier on retry so the receiver can detect duplicates.
 
 For a local API, check locks, permissions, numbering, buffering, update tasks and internal commits. Trace both a successful and a rejected approval. Additional save supplements managed persistence. Unmanaged save replaces it for the affected entity.
 
@@ -391,7 +391,7 @@ Use BDEF-derived types. Verify the parent-child links after final numbering. The
 
 **Read and verify this answer:**
 
-- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - For a deep create, trace how an item’s %cid_ref refers to the order’s %cid in CREATE BY ASSOCIATION.
+- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) - In CREATE BY ASSOCIATION, %cid_ref on the source row points to the new order’s %cid. Each item in %target has its own %cid.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -735,7 +735,7 @@ Editing the current A instance and moving it into B are different authorization 
 
 **Reasoning and example:** Copy order A to B. Give B a fresh identity, reset approval, omit the original audit fields and copy only eligible items. Check that the action maps to B before debugging the UI.
 
-Test several source requests through EML and the UI. For multiple targets per source, check the exact feature set on your release and OData version. Returning $self alone does not create an object.
+An instance factory action with cardinality [1] creates one order per successful call. For several copies, use distinct calls or check which multi-result designs your release and OData version support. Returning $self alone does not create an object.
 
 **Avoid this mistake:** A hard-coded redirect can hide a missing or incorrect mapping.
 
@@ -1143,22 +1143,22 @@ Three input identities produce separate rejection, message, and key-correlation 
 
 </details>
 
-## SRAP-21 After a quantity change, the backend total is correct but the Fiori page displays the old value. Is this a transaction bug?
+## SRAP-21 Changing an item quantity updates the order total only on draft activation. Where should you look in RAP?
 
 **Level:** Senior
 
-**Short answer:** First confirm the total for the same draft or active instance the UI displays. If it is correct, inspect the action result, side-effect metadata, refresh requests and data binding. If it changes only at activation, check when the backend calculation runs.
+**Short answer:** Read the header of the same draft immediately after changing the item. If the total is still old, check when the calculation runs and which data it reads. If the draft total is correct, check the side effect from item to header.
 
-**Reasoning and example:** An item changes and the draft total becomes 45 in the service. Fiori still shows 30. Check whether the browser rereads the parent total when the child quantity changes. If the response contains 45, inspect the client binding.
+**Reasoning and example:** An order has two items, one unit each at 15 EUR. Change the first quantity to two. The draft should now total 45 EUR. A calculation that reads only active items could still return 30 EUR.
 
-Confirm the metadata includes the affected fields and operation availability. Measure follow-up requests and preserve the editing context. A full reload can mask the missing refresh.
+If the total is needed while editing, check the on modify determination and its quantity trigger. Read the current items through the business object. Test deleting an item as well as changing its quantity.
 
-**Avoid this mistake:** Side effects coordinate refreshes. Adding COMMIT WORK to a handler to update the screen violates RAP rules.
+**Avoid this mistake:** An on save calculation alone can leave a draft total stale during editing. Adding COMMIT WORK inside the handler is not a valid fix.
 
 **Interviewer follow-ups:**
 
-- What if the total is correct only after activation?
-- Which refresh targets and requests would you expect after an item quantity change?
+- How do you prove which instance the calculation read?
+- What should be reread when a draft item is deleted?
 
 **Strong answer criteria:**
 
@@ -1166,7 +1166,7 @@ Confirm the metadata includes the affected fields and operation availability. Me
 - Preserves transaction ownership
 - Validates metadata against real consumer behavior
 
-**Verification evidence:** Compare EML and service results with browser responses before and after the edit. Check the draft, updated total and request count.
+**Verification evidence:** Compare draft and active totals after editing the quantity, deleting an item and activating the draft. Check the header read in the browser.
 
 **Read and verify this answer:**
 

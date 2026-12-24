@@ -95,11 +95,14 @@ def exercises(root, questions):
 
 def page(root, name, title, source_name, data, programs):
     def source(filename):
-        folder = 'shared' if filename.startswith('tools-') or filename in ('search-terms.js', 'typography.css', 'theme.css') else name
+        folder = 'shared' if filename.startswith(('tools-', 'technical-text.')) or filename in ('search-terms.js', 'typography.css', 'theme.css') else name
         return (root / 'src' / folder / filename).read_text(encoding='utf-8-sig')
 
-    script = '\n'.join(source(file) for file in ('search-terms.js', 'tools-common.js', *programs))
-    css = '\n'.join(source(file) for file in ('typography.css', 'theme.css', 'tools-common.css', source_name + '.css'))
+    reading = name == 'interview'
+    helpers = ['technical-text.js'] if reading else []
+    styles = ['technical-text.css'] if reading else []
+    script = '\n'.join(source(file) for file in ('search-terms.js', 'tools-common.js', *helpers, *programs))
+    css = '\n'.join(source(file) for file in ('typography.css', 'theme.css', 'tools-common.css', *styles, source_name + '.css'))
     require('</script' not in script.lower() and '</style' not in css.lower(), name + ' unsafe embed')
     payload = json.dumps({'page': name, **data}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = (source('tools-template.html')
@@ -135,7 +138,8 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
 
     rapid = []
     used = set()
-    for source in ('foundations', 'platform', 'product', 'interfaces', 'forms', 'cpi', 'iam', 'ai', 'delivery', 'core-rap'):
+    for source in ('foundations', 'platform', 'product', 'interfaces', 'forms', 'cpi', 'iam', 'ai', 'delivery',
+                   'core-rap', 'enhancements', 'fiori-practice'):
         for item in read(root / 'content/interview' / f'{source}.json'):
             key = item['questionId']
             require(key in membership and key not in used and en[key].get('references'), key + ' rapid source')

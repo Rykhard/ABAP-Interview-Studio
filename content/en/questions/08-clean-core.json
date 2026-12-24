@@ -26,6 +26,10 @@
     {
       "title": "SAP API release contracts",
       "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis?locale=en-us"
+    },
+    {
+      "title": "SAP ATC check variant for Clean Core",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58"
     }
   ],
   "questions": [
@@ -284,13 +288,18 @@
       "level": "Advanced",
       "question": "What would your Clean Core governance pipeline contain?",
       "answer": "Run ATC checks for API usage, extension technologies, security and quality. Review findings against business impact. Assign exceptions an owner and review date. Repeat the checks with current classifications before upgrades and verify critical business processes with regression tests.",
-      "detail": "A transport adds a call to an internal SAP object. Route the finding to the responsible team for replacement or a documented exception. Keep the check active for other changes.\n\nReview the architecture as well as the findings. Before the next upgrade, verify whether a supported alternative has appeared and rerun the process tests.",
+      "detail": "A transport adds a call to an internal SAP object. Route the finding to the responsible team for replacement or a documented exception. Keep the check active for other changes.\n\nReview the architecture as well as the findings. Before the next upgrade, verify whether a supported alternative has appeared and rerun the process tests.\n\nWhere available, use ABAP_CLEAN_CORE_READINESS for Clean Core analysis. ABAP_CLOUD_READINESS checks suitability for ABAP Cloud. Confirm the variants in your ATC system.",
       "pitfall": "Priority helps sort findings. It cannot tell you the cost of a failed business operation.",
       "references": [
         {
           "title": "SAP Clean Core ATC levels and setup",
           "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad",
           "note": "Compare ABAP_CLOUD_DEVELOPMENT_DEFAULT with ABAP_CLOUD_READINESS. Which checks belong in your regular ATC run?"
+        },
+        {
+          "title": "SAP ATC check variant for Clean Core",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58",
+          "note": "Check which systems the Clean Core variant can analyze and which API checks it includes."
         }
       ]
     },

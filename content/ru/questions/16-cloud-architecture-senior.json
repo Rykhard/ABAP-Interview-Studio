@@ -34,6 +34,10 @@
     {
       "title": "SAP: ABAP-разработка и multitenancy",
       "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development"
+    },
+    {
+      "title": "Параметры SAP ABAP Solution Service",
+      "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/define-your-abap-solution"
     }
   ],
   "questions": [
@@ -243,7 +247,12 @@
         {
           "title": "SAP: ABAP-разработка и multitenancy",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development",
-          "note": "В разделе Multitenancy уточните условия для tenant_mode = multi. Затем проверьте изоляцию данных двух клиентов."
+          "note": "Уточните условия размещения нескольких клиентов в выбранном плане сервиса. Проверьте изоляцию данных двух клиентов."
+        },
+        {
+          "title": "Параметры SAP ABAP Solution Service",
+          "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/define-your-abap-solution",
+          "note": "Перед переносом конфигурации из старого проекта проверьте, какие параметры устарели."
         }
       ]
     },
@@ -468,7 +477,7 @@
         {
           "title": "SAP: released API, контракты, видимость и состояния",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis",
-          "note": "Сравните Deprecated и Decommissioned. При каком статусе API ещё доступен на время перехода к замене?"
+          "note": "Сравните Deprecated и Decommissioned. На уровне объектов статус Decommissioned сейчас предусмотрен для удалённых API (C2)."
         }
       ]
     },

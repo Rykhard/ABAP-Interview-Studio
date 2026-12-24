@@ -1,6 +1,7 @@
 const {test, expect} = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
+const fioriQuestions = require('../../content/en/questions/26-fiori-ui5.json').questions;
 const modules = require('../../content/curriculum.json');
 
 const listen = page => {
@@ -25,7 +26,7 @@ for (const [locale, width] of [['ru', 320], ['en', 768], ['ru', 1366]]) {
     await expect(page.locator('.topic-card').first()).toBeInViewport();
     await fits(page);
     await page.locator('.topic-card[data-open=fiori]').click();
-    await expect(page.locator('.quick-row')).toHaveCount(10);
+    await expect(page.locator('.quick-row')).toHaveCount(fioriQuestions.length);
     await expect(page.locator('#quickReview')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#q-FIORI-09 .row-summary')).toContainText('JSONModel');
     await fits(page);
@@ -38,7 +39,13 @@ for (const [locale, width] of [['ru', 320], ['en', 768], ['ru', 1366]]) {
     await page.locator('#collapseAll').click();
     await expect(page.locator('.row-summary')).toHaveCount(0);
     await page.locator('#expandAll').click();
-    await expect(page.locator('.question-group article')).toHaveCount(10);
+    const full = page.locator('.question-group article');
+    await expect(full).toHaveCount(Math.min(20, fioriQuestions.length));
+    for (let count=20; count<fioriQuestions.length; count+=20) {
+      await page.locator('#moreAnswers').click();
+      await expect(full).toHaveCount(Math.min(count+20, fioriQuestions.length));
+    }
+    await expect(page.locator('#moreAnswers')).toHaveCount(0);
     await page.locator('#quickReview').click();
     await page.goto('/?lang=' + locale + '#topic=architect');
     await expect(page.locator('.quick-row')).toHaveCount(12);
@@ -66,10 +73,20 @@ for (const locale of ['en', 'ru']) {
       'Fiori':'FIORI-01', 'фиори':'FIORI-01', 'SAP UI5':'FIORI-01', 'фьори elements':'FIORI-01',
       'CDS view entity':'CDS-02', 'внутренних таблиц':'ABAP-01', 'таблицы внутренние':'ABAP-01',
       'SELECT SINGLE':'SQL-08', 'FAE':'SQL-02', '@UI.lineItem':'FIORI-03', 'submitBatch':'FIORI-10',
+      'user exit vs BAdI':'RICEFW-03', 'отличие юзер экзитов от бади':'RICEFW-03',
+      'явные и неявные расширения':'RICEFW-04', 'имплисит эксплисит':'RICEFW-04',
+      'customer exit':'ENH-03', 'бади':'ENH-05', 'SMOD CMOD':'ENH-03', 'EXIT_SAPMV45A_003':'ENH-04',
+      'ENHANCEMENT-SECTION':'ENH-10', 'энхансменты':'ENH-01', 'SPAU_ENH':'ENH-13',
+      'справка по значениям':'FIORI-06', 'список значений':'FIORI-06',
+      'фильтр по другому полю':'FIORI-06', 'additionalBinding':'FIORI-06',
+      '@Consumption.valueHelpDefinition':'FIORI-06', '#FILTER':'FIORI-06',
+      'OneWay vs TwoWay':'FIORI-21', 'requestContexts':'FIORI-23', 'OPA5':'FIORI-26',
       'RFC vs OData':'ODATA-13', 'OData и РФЦ':'ODATA-13', 'разница одата с рфс':'ODATA-13',
       'OData $expand':'ODATA-03', '$select':'ODATA-03',
       'вопрос ODATA-13':'ODATA-13', 'о дата и рфс':'ODATA-13', 'REST vs SOAP':'HTTP-01',
       'чистое ядро':'CORE-01', 'синглтон':'OO-11', 'сап уи5':'FIORI-01', 'фьори элементы':'FIORI-01',
+      'бд':'SQL-10', 'индекс для таблиц':'SQL-11', 'ST22':'ABAP-14', 'короткий дамп':'ABAP-14',
+      'RAISE ENTITY EVENT':'ADV-11', 'use side effects':'ADV-07', 'duplicate posting':'TEST-09',
       'ABAP Unit':'TEST-01', '%control':'RAP-22', 'EML':'RAP-08', 'rap draft':'RAP-12',
       'оптимизация запросов':'SQL-09', 'SQL trace':'SQL-10', 'оптимизация SQL':'SQL-09',
       'вопросы для архитектора':'ARCH-01', 'архитектро':'ARCH-01', 'фоиори':'FIORI-01',
@@ -291,17 +308,18 @@ for (const locale of ['en','ru']) {
     const visible=await cards.evaluateAll(nodes=>nodes.map(node=>[node.dataset.open,parseInt(node.querySelector('.card-count').textContent,10)]));
     const menu=await page.locator('.nav-topic').evaluateAll(nodes=>nodes.map(node=>[node.dataset.topic,Number(node.querySelector('.nav-count').textContent)]));
     expect(menu.filter(([,n])=>n>0)).toEqual(visible);
-    expect(menu).toContainEqual(['fiori',4]);
+    const coreCount=fioriQuestions.filter(q=>modules.questions[q.id].level==='Core').length;
+    expect(menu).toContainEqual(['fiori',coreCount]);
     expect(menu).toContainEqual(['architect',0]);
     await page.locator('.nav-topic[data-topic=fiori]').click();
-    await expect(page.locator('.quick-row')).toHaveCount(4);
-    expect((await page.locator('#subtopics-fiori .nav-count').allTextContents()).reduce((a,b)=>a+Number(b),0)).toBe(4);
+    await expect(page.locator('.quick-row')).toHaveCount(coreCount);
+    expect((await page.locator('#subtopics-fiori .nav-count').allTextContents()).reduce((a,b)=>a+Number(b),0)).toBe(coreCount);
     await page.locator('.nav-topic[data-topic=architect]').click();
     await expect(page.locator('.topic-start')).toHaveCount(0);
     await page.locator('.empty [data-clear-catalog-level]').click();
     await expect(page.locator('#topic')).toHaveValue('architect');
     await expect(page.locator('.quick-row')).toHaveCount(12);
-    await expect(page.locator('.nav-topic[data-topic=fiori] .nav-count')).toHaveText('10');
+    await expect(page.locator('.nav-topic[data-topic=fiori] .nav-count')).toHaveText(String(fioriQuestions.length));
     expect(issues).toEqual([]);
   });
 

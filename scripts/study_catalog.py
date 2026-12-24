@@ -1,7 +1,7 @@
 """Shared review date and curriculum tracks for every format."""
 from datetime import datetime, timezone
 
-REVIEWED = datetime(2026, 12, 23, tzinfo=timezone.utc)
+REVIEWED = datetime(2026, 12, 24, tzinfo=timezone.utc)
 REVIEW_DATE = REVIEWED.strftime('%d %B %Y').lstrip('0')
 
 CLOUD_PREFIXES = ('16', '05', '17', '04', '18', '06', '19', '08', '20', '28')

@@ -188,7 +188,7 @@
       "question": "What is EML and when do you use it instead of SQL?",
       "answer": "Entity Manipulation Language (EML) lets ABAP use RAP business operations. READ ENTITIES sees transaction state and MODIFY ENTITIES requests changes or actions. Use SQL for database queries. Direct SQL updates bypass the object's behavior.",
       "detail": "To submit an expense request, a background program calls Submit through EML. Updating the status column directly could skip the action's checks, authorization and locking. The program checks both the action response and the eventual save result.\n\nUse a suitable list query for filtering, ordering and paging. An EML read normally starts from known keys or follows an association. It serves a different purpose from an OData list query with $filter and $orderby.",
-      "pitfall": "Choose by the state and behavior you need. Measure performance separately.",
+      "pitfall": "A SELECT can miss a change still in the RAP transactional buffer. Use READ ENTITIES if the next step depends on that change.",
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
@@ -332,7 +332,7 @@
       "level": "Advanced",
       "question": "How do you group a multi-select Fiori action into one changeset with InvocationGrouping?",
       "answer": "In supported Fiori elements versions, set invocationGrouping: #CHANGE_SET on the @UI.lineItem action. Selected rows then share an atomic changeset. With the default #ISOLATED, each can have its own changeset. Both forms can travel in a single HTTP $batch.",
-      "detail": "Approve orders A, B and C together. If B fails, a shared changeset should leave all three unchanged. With separate changesets A and C may succeed. Check the stored values after the request.\n\nIn the metadata extension, verify type: #FOR_ACTION and dataAction. In OData metadata, look for UI.InvocationGrouping with UI.OperationGroupingType/ChangeSet. Inspect the changeset boundaries inside $batch in the browser's Network tab.\n\nCheck the client and OData version. A freestyle SAPUI5 app controls request grouping through its OData model. The ABAP handler must support multiple keys regardless of how many times it runs.",
+      "detail": "Approve orders A, B and C together. If B fails, a shared changeset should leave all three unchanged. With separate changesets A and C may succeed. Check the stored values after the request.\n\nIn the metadata extension, verify type: #FOR_ACTION and dataAction. In $metadata, find the InvocationGrouping property of UI.DataFieldForAction. Check that it specifies UI.OperationGroupingType/ChangeSet. Inspect the changeset boundaries inside $batch in the browser's Network tab.\n\nCheck the client and OData version. A freestyle SAPUI5 app controls request grouping through its OData model. The ABAP handler must support multiple keys regardless of how many times it runs.",
       "pitfall": "One $batch can contain several changesets. A local rollback cannot undo work already committed in another system.",
       "references": [
         {
@@ -472,7 +472,7 @@
       "level": "Advanced",
       "question": "What must change when a managed RAP BO becomes draft-enabled?",
       "answer": "Enable draft in the base behavior and reuse it in the projection. Provide draft tables, administrative fields, draft actions and draft-aware associations. Configure lock dependencies, entity ETags and the root total ETag. Include the relevant validations in Prepare.",
-      "detail": "Edit an order and add an item. Reopen the app and check that both edits survive in the draft while the active order stays unchanged. Test Discard and Activate separately.\n\nGenerate draft tables from the actual entity definitions. Check that Prepare returns the expected validation feedback, including state messages read from the draft. Test a concurrent active change after lock expiry and verify draft and active keys in EML.",
+      "detail": "Edit an order and add an item. Reopen the app and check that both edits survive in the draft while the active order stays unchanged. Test Discard and Activate separately.\n\nGenerate draft tables from the actual entity definitions. Check REPORTED from PREPARE for transition messages. To retrieve state messages, read the same draft with READ ENTITIES and inspect REPORTED. Test a concurrent active change after lock expiry and verify draft and active keys in EML.",
       "pitfall": "Saving a draft and activating the business object are separate operations.",
       "references": [
         {

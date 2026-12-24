@@ -22,7 +22,7 @@ Readers switch between English and Russian, a desktop at work and a phone betwee
 
 ## Capabilities and constraints
 
-- The six subject areas are a directory. Data modeling and query performance are neighbors. Security has one main entry. Adobe Forms belongs with output and integration.
+- The six subject areas are a directory. Data modeling and query performance are neighbors. ABAP enhancements covers exits, BAdIs and explicit or implicit options. Workflow and project interfaces have their own route. Security has one main entry. Adobe Forms belongs with output and integration.
 - Quick view keeps the search query in place. The focused reader retains its source list and offers connected questions and comparisons. Zen removes navigation during reading.
 - Stable question IDs keep links, saved collections, ratings and translations connected.
 - Show a concise answer and an example. Keep technical caveats, references, code and guided steps available as needed.

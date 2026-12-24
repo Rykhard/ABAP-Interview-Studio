@@ -42,6 +42,118 @@
     {
       "title": "SAP ALE status monitoring",
       "url": "https://help.sap.com/docs/SAP_ERP/83ae2fb47d3f45099dc6d121b0a7706c/669ecf535b804808e10000000a174cb4.html?version=6.17.latest"
+    },
+    {
+      "title": "SAP BAdIs for sales documents",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/66a2f4107e754be68a458408eb332d91.html"
+    },
+    {
+      "title": "Comparing sales document BAdIs by timing and scope",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/520927d31e7a4b2580f6723c5e440541.html"
+    },
+    {
+      "title": "SAP examples of SD routines in MV45AFZZ",
+      "url": "https://help.sap.com/docs/sap-solution-sales-configuration/installation/sap-erp-implicit-enhancements"
+    },
+    {
+      "title": "SAP customer exits and CMOD projects",
+      "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353525722.html"
+    },
+    {
+      "title": "SD user exit for deriving a reference value",
+      "url": "https://help.sap.com/docs/SAP_FLEXIBLE_SOLUTION_BILLING/9f5a980d30254686ab069c1b30cfb20f/8ddb39520e793707e10000000a441470.html"
+    },
+    {
+      "title": "Material master checks with customer exits",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af7b53c5551645ef806bdca5d990bac5/9414c453f57eb44ce10000000a174cb4.html"
+    },
+    {
+      "title": "ABAP keyword documentation for CALL CUSTOMER-FUNCTION",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-customer-function"
+    },
+    {
+      "title": "SAP menu, screen and function module exits",
+      "url": "https://help.sap.com/saphelp_em700_ehp01/helpdata/en/c8/1975e643b111d1896f0000e8322d00/content.htm"
+    },
+    {
+      "title": "BAdIs in the Enhancement Framework",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/bd523842134bad04e10000000a1550b0.html?locale=en-US"
+    },
+    {
+      "title": "Implementing a BAdI in an enhancement spot",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f518d884056c30e10000000a114a6b.html"
+    },
+    {
+      "title": "Classic and kernel-based BAdIs",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/ee6f3b42ea85b26be10000000a155106.html"
+    },
+    {
+      "title": "Calling a classic BAdI through CL_EXITHANDLER",
+      "url": "https://help.sap.com/docs/SAP_ERP/d91b9ba4593d4466bfc484ac34ab743d/eb3e7cf1940e11d295df0000e82de14a.html"
+    },
+    {
+      "title": "ABAP keyword documentation for CALL BADI",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi"
+    },
+    {
+      "title": "Single and multiple use of a BAdI",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/e45c3642eca5033be10000000a1550b0.html"
+    },
+    {
+      "title": "ABAP kernel selection with GET BADI",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi"
+    },
+    {
+      "title": "Defining and applying BAdI filters",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f6cd83912541aae10000000a114a6b.html"
+    },
+    {
+      "title": "Default selection for a single-use BAdI",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_731_BW_ABAP/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f55e8acb460485e10000000a155369.html"
+    },
+    {
+      "title": "Finding a classic BAdI at runtime",
+      "url": "https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353525647.html"
+    },
+    {
+      "title": "Implicit enhancement options in ABAP source code",
+      "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html"
+    },
+    {
+      "title": "ABAP keyword documentation for ENHANCEMENT-POINT",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-point"
+    },
+    {
+      "title": "ABAP keyword documentation for ENHANCEMENT-SECTION",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-section"
+    },
+    {
+      "title": "ABAP keyword documentation for RETURN",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return"
+    },
+    {
+      "title": "SAP logical units of work and database commits",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap"
+    },
+    {
+      "title": "SAP adjustment tools for enhanced objects",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/46a2cfc13d25463b8b9a3d2a3c3ba0d9/5d503e423a95b36be10000000a155106.html"
+    },
+    {
+      "title": "Adjusting source code plug-ins after an upgrade",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/46a2cfc13d25463b8b9a3d2a3c3ba0d9/4640629da3155fa7e10000000a1553f7.html"
+    },
+    {
+      "title": "Cloud BAdIs for key users and developers",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/16de0a05b7b54d8f9471b8ae85bde29d.html"
+    },
+    {
+      "title": "Custom Logic in SAP S/4HANA Cloud Public Edition",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/186460fdc35a4b64a713da9bb00deb1e/3aa57e5b9a9f46218ef8cc38d703c8f4.html"
+    },
+    {
+      "title": "SAP upgrade adjustment sequence",
+      "url": "https://help.sap.com/docs/SLTOOLSET/2aca9192b1f0444ba0d3557ff4e16306/46ebfbd34e3c46918ab73cc6919971f2.html"
     }
   ],
   "questions": [
@@ -81,37 +193,337 @@
       ]
     },
     {
-      "id": "RICEFW-03",
-      "question": "How do BAdIs, customer exits, and user exits differ?",
-      "answer": "A BAdI provides an object-oriented extension through an interface. Classic customer exits extend functions, screens or menus through enhancement projects. A user exit often means an older application-specific routine. I check when the hook runs and what it may change.",
-      "detail": "An order with an invalid reference must be rejected before save. I look for a supported extension that can report an error at that point. A hook that runs only after posting is too late. For a BAdI I check its filters and whether it permits multiple implementations.\n\nIn classic systems SMOD lists the supplied customer enhancements, and CMOD manages implementation projects. Some SD routines named USEREXIT follow an older convention. For ABAP Cloud I check the release contract of the specific BAdI.",
-      "pitfall": "CMOD/SMOD exits and routines named USEREXIT are not the same mechanism. Filters and multiple implementations depend on the BAdI definition.",
+      "id": "ENH-01",
+      "question": "How do you choose an ABAP enhancement for a business requirement?",
+      "answer": "Check standard settings first. Then look for a supported extension that runs at the right moment, receives the required data and permits the intended change. Prefer a documented BAdI that meets those conditions.",
+      "detail": "An order must be rejected if an item lacks a required reference. Where available, SD_SLS_CHECK_BEFORE_SAVE can stop the save. SD_SLS_MODIFY_ITEM can populate custom item fields. Use the one whose purpose matches the requirement.\n\nTest both manual entry and any API used to create orders. Verify which paths reach the check.",
+      "pitfall": "A nearby source enhancement may expose the fields you need without providing a supported way to reject the document.",
       "level": "Core",
       "references": [
         {
-          "title": "SAP explicit and implicit enhancement options",
-          "url": "https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm",
-          "note": "Locate the classic extension points. Which ones does your product support before save?"
+          "title": "SAP BAdIs for sales documents",
+          "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/66a2f4107e754be68a458408eb332d91.html",
+          "note": "Check which sales document BAdI can cancel a save."
+        },
+        {
+          "title": "Comparing sales document BAdIs by timing and scope",
+          "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/520927d31e7a4b2580f6723c5e440541.html",
+          "note": "Compare when checks run and which fields can be changed."
+        }
+      ]
+    },
+    {
+      "id": "RICEFW-03",
+      "question": "How do a user exit, a customer exit and a BAdI differ?",
+      "answer": "A classic SD user exit is an application routine. A customer exit uses a CMOD project to extend a function, screen or menu. A Business Add-In (BAdI) lets a class implement an interface that the application calls.",
+      "detail": "Look at how the application calls your code. In classic SD, PERFORM can invoke a USEREXIT routine. CALL CUSTOMER-FUNCTION invokes a function module exit when the corresponding project is active. GET BADI and CALL BADI identify a kernel-based BAdI.\n\nFor a BAdI, check whether filters restrict the company codes for which the implementation runs.",
+      "pitfall": "Some teams call every extension a user exit. Ask for the actual call site before choosing a tool.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "SAP examples of SD routines in MV45AFZZ",
+          "url": "https://help.sap.com/docs/sap-solution-sales-configuration/installation/sap-erp-implicit-enhancements",
+          "note": "Find the routines supplied in the SD include MV45AFZZ."
+        },
+        {
+          "title": "SAP customer exits and CMOD projects",
+          "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353525722.html",
+          "note": "See how a customer enhancement connects to its CMOD project."
         },
         {
           "title": "SAP BAdI filters",
           "url": "https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353523884.html",
-          "note": "Check how filter values determine which implementations are selected."
+          "note": "Check how the BAdI interface, implementation class and filters work together."
+        }
+      ]
+    },
+    {
+      "id": "ENH-02",
+      "question": "What is a classic SD user exit and how do you find one?",
+      "answer": "An SD user exit is a routine SAP calls at a particular step in sales processing. Look up the relevant process and inspect its USEREXIT routines. For sales orders, a common include is MV45AFZZ.",
+      "detail": "For a reference needed before saving, check whether the order calls USEREXIT_SAVE_DOCUMENT_PREPARE. In a test system, set a breakpoint in the FORM routine, save a sample order and inspect the header and items available at that point.",
+      "pitfall": "A routine reached in the SAP GUI transaction may be skipped by an API. Trace the actual entry point.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "SD user exit for deriving a reference value",
+          "url": "https://help.sap.com/docs/SAP_FLEXIBLE_SOLUTION_BILLING/9f5a980d30254686ab069c1b30cfb20f/8ddb39520e793707e10000000a441470.html",
+          "note": "See how a before-save routine supplies a reference value in a specific SD scenario."
+        },
+        {
+          "title": "SAP examples of SD routines in MV45AFZZ",
+          "url": "https://help.sap.com/docs/sap-solution-sales-configuration/installation/sap-erp-implicit-enhancements",
+          "note": "Locate USEREXIT_SAVE_DOCUMENT_PREPARE in the list of SD routines."
+        }
+      ]
+    },
+    {
+      "id": "ENH-03",
+      "question": "What do SMOD and CMOD do for a classic customer exit?",
+      "answer": "Use SMOD to inspect an SAP customer enhancement, its documentation and components. In CMOD, assign the enhancement to a customer project, implement the required components and activate the project.",
+      "detail": "To add a material master check, inspect MGA00001 in SMOD. Its function module EXIT_SAPLMGMU_001 shows the interface and the customer include. In CMOD, open the assigned project, implement the check in that include and activate both the code and the project.",
+      "pitfall": "An active include alone is insufficient. CALL CUSTOMER-FUNCTION skips an inactive exit.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Material master checks with customer exits",
+          "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af7b53c5551645ef806bdca5d990bac5/9414c453f57eb44ce10000000a174cb4.html",
+          "note": "Follow the material master example from the enhancement to the function module."
+        },
+        {
+          "title": "ABAP keyword documentation for CALL CUSTOMER-FUNCTION",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-customer-function",
+          "note": "Check what the runtime does when the function module exit is inactive."
+        }
+      ]
+    },
+    {
+      "id": "ENH-04",
+      "question": "When do you use a function exit, a screen exit or a menu exit?",
+      "answer": "A function exit runs customer logic with predefined parameters. A screen exit embeds a customer subscreen in a reserved area. A menu exit exposes a customer command. The SAP application must supply the corresponding component.",
+      "detail": "Suppose a classic transaction needs a new field on a tab and a menu command to check it. A screen exit can host the field. A menu exit can expose the command. A function exit can handle the command if SAP provides that link.\n\nTrace how the subscreen exchanges data with the main program and how the application saves it.",
+      "pitfall": "Adding a field to a subscreen does not persist its value.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "SAP menu, screen and function module exits",
+          "url": "https://help.sap.com/saphelp_em700_ehp01/helpdata/en/c8/1975e643b111d1896f0000e8322d00/content.htm",
+          "note": "Check how SAP connects a menu command and its handler."
+        },
+        {
+          "title": "SAP customer exits and CMOD projects",
+          "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353525722.html",
+          "note": "Compare the kinds of components a customer enhancement can expose."
+        }
+      ]
+    },
+    {
+      "id": "ENH-05",
+      "question": "How do an enhancement spot, a BAdI definition and an implementation fit together?",
+      "answer": "An enhancement spot groups related extension definitions. A BAdI definition specifies the interface, allowed filters and whether multiple implementations can run. An implementation connects a class to that definition and sets any filter conditions.",
+      "detail": "In a classic system, inspect the definition in SE18 and maintain its implementation in SE19. For example, an enhancement spot for billing can contain separate BAdIs for checks and calculations. Choose the check BAdI, provide its implementation class and activate the enhancement implementation that contains it.",
+      "pitfall": "Implementing the interface in a class alone does not register that class as a BAdI implementation.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "BAdIs in the Enhancement Framework",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/bd523842134bad04e10000000a1550b0.html?locale=en-US",
+          "note": "Distinguish the definition container from the enhancement implementation that holds the customer code."
+        },
+        {
+          "title": "Implementing a BAdI in an enhancement spot",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f518d884056c30e10000000a114a6b.html",
+          "note": "Follow the selection of a BAdI and the assignment of its implementation class."
+        }
+      ]
+    },
+    {
+      "id": "ENH-06",
+      "question": "How do you recognize a classic BAdI and a new kernel-based BAdI in code?",
+      "answer": "A classic BAdI often uses CL_EXITHANDLER=>GET_INSTANCE followed by an interface method call. For a kernel-based BAdI, GET BADI selects implementations and returns a handle. CALL BADI invokes the method through that handle.",
+      "detail": "For a classic tax BAdI, inspect the country filter passed to the method. A kernel-based BAdI selects the implementation earlier.\n\nSuppose a BAdI filters by country and checks an amount. For a typed BAdI reference lo_check, selection happens at GET BADI lo_check FILTERS country = country_code. The next statement passes the amount to the method.\n\nCALL BADI lo_check->validate EXPORTING amount = net_amount.",
+      "pitfall": "A breakpoint in CL_EXITHANDLER can miss a kernel-based BAdI entirely.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Classic and kernel-based BAdIs",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/ee6f3b42ea85b26be10000000a155106.html",
+          "note": "Compare the moment at which the two BAdI technologies evaluate filter values."
+        },
+        {
+          "title": "Calling a classic BAdI through CL_EXITHANDLER",
+          "url": "https://help.sap.com/docs/SAP_ERP/d91b9ba4593d4466bfc484ac34ab743d/eb3e7cf1940e11d295df0000e82de14a.html",
+          "note": "Locate the factory method and the subsequent interface call in the classic example."
+        },
+        {
+          "title": "ABAP keyword documentation for CALL BADI",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi",
+          "note": "Check how CALL BADI invokes methods of the selected implementations."
+        }
+      ]
+    },
+    {
+      "id": "ENH-07",
+      "question": "Can a filter-dependent, single-use kernel BAdI have two active implementations?",
+      "answer": "Yes, if each GET BADI selects exactly one implementation. Overlapping filters can raise CX_BADI_MULTIPLY_IMPLEMENTED. A multiple-use BAdI allows zero, one or several matches.",
+      "detail": "A single-use BAdI determines a tax rate. One implementation covers Germany and another covers France. Each country selects its own calculation. A third implementation covering both countries would overlap the first two.\n\nFor independent checks, a multiple-use BAdI can call each selected implementation.",
+      "pitfall": "Do not rely on an execution order unless the BAdI explicitly guarantees one.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Single and multiple use of a BAdI",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/e45c3642eca5033be10000000a1550b0.html",
+          "note": "Read which selection raises an exception for a single-use BAdI."
+        },
+        {
+          "title": "ABAP keyword documentation for CALL BADI",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi",
+          "note": "See how several selected implementations run and when their order can be controlled."
+        }
+      ]
+    },
+    {
+      "id": "ENH-08",
+      "question": "How do filters select a BAdI implementation, and what if none matches?",
+      "answer": "GET BADI compares the supplied filter values with the conditions of active implementations. If no regular implementation matches, check for a matching default implementation or a fallback class. Without either, a single-use BAdI can raise CX_BADI_NOT_IMPLEMENTED.",
+      "detail": "Suppose the caller passes the shipping country to a kernel-based BAdI. A filter for Germany matches a delivery to Berlin, even when the buyer is in France. Test a matching value, a different value and a country with no dedicated implementation.",
+      "pitfall": "Test what happens when two conditions overlap. A working filter for one country may still fail for another.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "ABAP kernel selection with GET BADI",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi",
+          "note": "Trace selection from ordinary implementations to defaults and fallback behavior."
+        },
+        {
+          "title": "Defining and applying BAdI filters",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f6cd83912541aae10000000a114a6b.html",
+          "note": "Compare the filter in the definition, the condition on the implementation and the value passed by the caller."
+        },
+        {
+          "title": "Default selection for a single-use BAdI",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_731_BW_ABAP/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f55e8acb460485e10000000a155369.html",
+          "note": "See the country example with a default implementation and a fallback class."
+        }
+      ]
+    },
+    {
+      "id": "ENH-09",
+      "question": "An active BAdI implementation never runs. How do you find the cause?",
+      "answer": "Reproduce the exact business action and find the call site. Check whether execution reaches it, which implementation the framework selects and whether the expected method runs. Verify activation, filters and relevant switches in the affected system.",
+      "detail": "A check works in the dialog transaction but never runs during an import. In a test system, trace the import under the actual processing user. For a kernel-based BAdI, inspect GET BADI, the filter values and the subsequent CALL BADI. For a classic BAdI, start with CL_EXITHANDLER=>GET_INSTANCE.\n\nIf the import never calls the BAdI, look for a supported check on that path.",
+      "pitfall": "A breakpoint inside the implementation alone cannot distinguish a skipped call from a filter mismatch.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Finding a classic BAdI at runtime",
+          "url": "https://help.sap.com/docs/SUPPORT_CONTENT/ABAP/3353525647.html",
+          "note": "Use the classic BAdI discovery procedure only for matching call sites."
+        },
+        {
+          "title": "ABAP kernel selection with GET BADI",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi",
+          "note": "Inspect the selection rules applied by GET BADI at runtime."
         }
       ]
     },
     {
       "id": "RICEFW-04",
-      "question": "What is the difference between implicit and explicit enhancement options?",
-      "answer": "Explicit options are marked in the source. Implicit options exist at predefined positions, such as a procedure boundary. An ENHANCEMENT-POINT lets an implementation add code. An ENHANCEMENT-SECTION allows it to replace a defined block.",
-      "detail": "A report provides an explicit point after calculating a total. A customer implementation can add a check there. If I replace an entire section instead, I must verify which standard calculations and validations the replacement takes over.\n\nAn enhancement spot groups explicit options. The enhancement implementation holds the added code. I check the permitted extension mechanism for the target release, especially in ABAP Cloud.",
-      "pitfall": "Explicit enhancement does not simply mean modifying SAP source. Source modification is a separate technique.",
+      "question": "How do explicit and implicit enhancement options differ in ABAP?",
+      "answer": "The program author marks an explicit option with ENHANCEMENT-POINT or ENHANCEMENT-SECTION. ABAP provides implicit options at predefined positions, such as the start and end of a method. Both allow separate enhancement code.",
+      "detail": "A method checks a customer, then calculates a discount. If the author provided a point between the two steps, you can insert a check there. The implicit options at the method boundaries run at different times.\n\nIn the classic ABAP Editor, display implicit enhancement options to see the available positions.",
+      "pitfall": "ABAP offers implicit options only at defined positions. An empty line between two statements is insufficient.",
       "level": "Core",
       "references": [
         {
           "title": "SAP explicit and implicit enhancement options",
           "url": "https://help.sap.com/saphelp_SCM700_ehp02/helpdata/en/fb/e3d8403e37762ae10000000a155106/content.htm",
-          "note": "In classic ABAP, compare implicit options, explicit points and replaceable sections."
+          "note": "Compare explicitly declared options with the positions supplied by ABAP."
+        },
+        {
+          "title": "Implicit enhancement options in ABAP source code",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html",
+          "note": "Check the supported positions and the editor command that shows them."
+        }
+      ]
+    },
+    {
+      "id": "ENH-10",
+      "question": "When would you use ENHANCEMENT-POINT or ENHANCEMENT-SECTION?",
+      "answer": "ENHANCEMENT-POINT inserts extra code at the marked position. An active implementation of ENHANCEMENT-SECTION replaces the delimited block. Choose a point for an extra step and a section only when the entire block must behave differently.",
+      "detail": "A section calculates freight and checks a maximum charge. Replacing it to change the calculation also removes the original limit check. Preserve that check in the replacement and test both sides of the limit.\n\nIf you only need to log the final amount, a suitable point after the calculation leaves both steps intact.",
+      "pitfall": "After an upgrade, a fix inside the original section can be absent from your replacement.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "ABAP keyword documentation for ENHANCEMENT-POINT",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-point",
+          "note": "Check where a source code plug-in adds statements."
+        },
+        {
+          "title": "ABAP keyword documentation for ENHANCEMENT-SECTION",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-section",
+          "note": "Identify the original statements excluded by a replacement."
+        }
+      ]
+    },
+    {
+      "id": "ENH-11",
+      "question": "Where are implicit enhancements available, and why might a method skip one?",
+      "answer": "Classic ABAP provides implicit options at the start and end of procedures such as FORM, FUNCTION and METHOD, and at selected include boundaries. An early RETURN can skip executable enhancement code placed just before ENDMETHOD.",
+      "detail": "A method returns immediately when an order is already complete. An audit entry added at its end will miss that path. Test both a new order and a completed order. For a required business check, first seek an extension explicitly designed for that step.",
+      "pitfall": "A method’s local variables and control flow can change after an upgrade. Avoid depending on them when a stable interface exists.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Implicit enhancement options in ABAP source code",
+          "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html",
+          "note": "Find the exact positions ABAP supplies for procedures and includes."
+        },
+        {
+          "title": "ABAP keyword documentation for RETURN",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return",
+          "note": "Follow what happens to later statements when RETURN leaves a method."
+        }
+      ]
+    },
+    {
+      "id": "ENH-12",
+      "question": "Can a BAdI or user exit call COMMIT WORK to save its own changes?",
+      "answer": "Leave the commit to the application that owns the transaction. COMMIT WORK ends the current SAP LUW and can trigger updates registered by the caller. A later rollback cannot undo changes already committed.",
+      "detail": "An order check writes a tracking row and commits. A second check rejects the order. The tracking row can survive without an order. Use the supported save mechanism and return any validation failure through the extension’s error interface.\n\nTest a rejected save as well as a successful one.",
+      "pitfall": "Check helper methods as well. A commit inside a helper can split the caller’s transaction.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "SAP logical units of work and database commits",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap",
+          "note": "Review the difference between the application transaction and a database commit."
+        }
+      ]
+    },
+    {
+      "id": "ENH-13",
+      "question": "What do you check in SPAU_ENH after an SAP upgrade?",
+      "answer": "Use SPAU_ENH to review enhancements flagged for adjustment. Compare the changed SAP object with your implementation, resolve conflicts and activate the result. Retest the affected process, including any extension that depends on internal control flow.",
+      "detail": "Complete any required SPDD and SPAU adjustments before reviewing enhancements in SPAU_ENH.\n\nAn upgrade moves a currency conversion after your implicit check. The enhancement still compiles, but it compares amounts in different currencies. Locate the new calculation step and look for a supported extension that receives converted amounts.\n\nRun the test again with different source and target currencies.",
+      "pitfall": "An empty adjustment list cannot prove that the business result stayed the same.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "SAP adjustment tools for enhanced objects",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/46a2cfc13d25463b8b9a3d2a3c3ba0d9/5d503e423a95b36be10000000a155106.html",
+          "note": "Find the upgrade view and the enhancements marked for adjustment."
+        },
+        {
+          "title": "Adjusting source code plug-ins after an upgrade",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/46a2cfc13d25463b8b9a3d2a3c3ba0d9/4640629da3155fa7e10000000a1553f7.html",
+          "note": "Follow how to review a source code conflict and save the adjustment."
+        },
+        {
+          "title": "SAP upgrade adjustment sequence",
+          "url": "https://help.sap.com/docs/SLTOOLSET/2aca9192b1f0444ba0d3557ff4e16306/46ebfbd34e3c46918ab73cc6919971f2.html",
+          "note": "Check the order of adjustment for modifications and enhancements."
+        }
+      ]
+    },
+    {
+      "id": "ENH-14",
+      "question": "How would you replace a classic user exit in SAP S/4HANA Cloud Public Edition?",
+      "answer": "Identify what the exit does and when it runs. Find a BAdI released for that process and extensibility model. Key users implement supported BAdIs in Custom Logic. Developers use ABAP Development Tools (ADT) for developer extensibility.",
+      "detail": "A classic exit rejects orders with a missing reference. Check whether a released BAdI receives that reference and can stop the save in the target release. Test each order entry channel. If only a notification after save exists, the original rule still needs a design decision.",
+      "pitfall": "Finding a BAdI by name in another edition does not establish that it is released for your scenario.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Cloud BAdIs for key users and developers",
+          "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/16de0a05b7b54d8f9471b8ae85bde29d.html",
+          "note": "Check which tool SAP specifies for each extensibility model."
+        },
+        {
+          "title": "Custom Logic in SAP S/4HANA Cloud Public Edition",
+          "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/186460fdc35a4b64a713da9bb00deb1e/3aa57e5b9a9f46218ef8cc38d703c8f4.html",
+          "note": "Check which released extensions are available in the Custom Logic app."
         }
       ]
     },

@@ -5,7 +5,7 @@ const {searchTokens} = StudyTerms;
 // Prefer a section's own questions for broad topic names.
 const searchSubjects=new Map(Object.entries({
  architecture:'ARCH',architect:'ARCH',ui5:'FIORI',draft:'RAP',oop:'OO',hana:'SQL',s4hana:'ARCH',
- eml:'RAP',badi:'RICEFW',gateway:'ODATA',pattern:'PAT',save:'RAP',optimization:'SQL',
+ eml:'RAP',badi:'ENH',enhancement:'ENH',workflow:'RICEFW',gateway:'ODATA',pattern:'PAT',save:'RAP',optimization:'SQL',
  performance:'SQL',trace:'SQL',testing:'TEST',forms:'FORM',adobe:'FORM',planviz:'HANA',
  iflow:'CPI',groovy:'CPI',processdirect:'CPI',mcp:'AI',mentoring:'LEAD',sdd:'LEAD'
 }));
@@ -98,10 +98,10 @@ function warmSearch() {
  else setTimeout(resume, 16);
 }
 function globalMatches(query){
- const input=String(query).slice(0,160);
+ const input=String(query).slice(0,160).trim().replace(/^#q-(?=[a-z]+-?\d+$)/i,'');
  const words=searchTokens(input);
  if(!words.length)return [];
- const symbols=input.toLowerCase().match(/[%$][a-z_]\w*/g)||[];
+ const symbols=input.toLowerCase().match(/[%$][a-z_]\w*|#(?:filter(?:_and_result)?|result|check|change_set|isolated|for_action|composite)\b/g)||[];
  const key=words.join(' ')+'|'+symbols.join(' ');
  if(previousSearch?.key===key)return previousSearch.matches;
  const id=StudyTerms.identifier(words.join(' '));
@@ -127,7 +127,7 @@ function globalMatches(query){
  const matches=[];
  for(const entry of index){
   if(!variants.every(item=>covers(entry.keys,item)))continue;
-  // A typed OData option or RAP component is significant. The normalized
+  // An OData option, RAP component or CDS enum is significant. The normalized
   // keyword SELECT must not turn a $select query into a list of SQL examples.
   if(symbols.length&&!symbols.every(token=>entry.fields.some(field=>field.text.toLowerCase().includes(token))))continue;
   let best,score=0,tier=3;
@@ -209,16 +209,68 @@ function renderGlobalSearch(){
   if(b.dataset.searchCode){exampleChoices.set(searchDestination,b.dataset.searchCode);studyViewChoices.set(searchDestination,'developer');}
   $('searchDialog').close();});
 }
-function updateGlobalSearch(){$('searchDialog').scrollTop=0;searchQuery=$('globalSearchInput').value;searchLimit=20;searchShowBroader=false;renderGlobalSearch();}
+// A reader can type while the two-language index is still being prepared.
+// Finish the same iterator in small tasks and only display the latest query.
+let searchTimer=0, searchIntent='';
+function cancelPendingSearch(){
+ clearTimeout(searchTimer);
+ searchTimer=0;
+ searchIntent='';
+ $('globalResults').removeAttribute('aria-busy');
+}
+function finishPendingSearch(){
+ const input=$('globalSearchInput');
+ if(!$('searchDialog').open){cancelPendingSearch();return;}
+ const end=performance.now()+9;
+ if(!getSearchIndex({timeRemaining:()=>end-performance.now()+3})){
+  searchTimer=setTimeout(finishPendingSearch,0);
+  return;
+ }
+ const intent=searchIntent;
+ cancelPendingSearch();
+ renderGlobalSearch();
+ if(document.activeElement!==input)return;
+ const first=$('globalResults').querySelector('[data-search-result]');
+ if(intent==='open')first?.click();
+ if(intent==='focus')first?.focus();
+}
+function showLatestSearch(){
+ const term=searchQuery.trim().replace(/^#q-/i,'');
+ // Exact question links have no dependency on the text index.
+ if(!term||searchIndex||byId.has(StudyTerms.identifier(searchTokens(term).join(' ')))){
+  cancelPendingSearch();
+  renderGlobalSearch();
+  return;
+ }
+ searchIntent='';
+ if(searchTimer)return;
+ $('clearGlobalSearch').hidden=false;
+ $('moreSearchResults').hidden=true;
+ $('globalResults').replaceChildren();
+ $('globalResults').setAttribute('aria-busy','true');
+ $('globalSearchCount').textContent=studioLocale==='ru'?'Поиск по всем темам…':'Searching all topics…';
+ searchTimer=setTimeout(finishPendingSearch,0);
+}
+function updateGlobalSearch(){
+ $('searchDialog').scrollTop=0;
+ searchQuery=$('globalSearchInput').value;
+ searchLimit=20;
+ searchShowBroader=false;
+ showLatestSearch();
+}
 function openGlobalSearch(opener=document.activeElement){
  if(document.querySelector('dialog[open]:not(#searchDialog)'))return;
- searchOpener=opener;searchDestination=null;$('globalSearchInput').value=searchQuery;renderGlobalSearch();
+ searchOpener=opener;searchDestination=null;$('globalSearchInput').value=searchQuery;showLatestSearch();
  if(!$('searchDialog').open)$('searchDialog').showModal();$('globalSearchInput').focus();
 }
 $('openSearch').onclick=()=>openGlobalSearch($('openSearch'));
 $('closeSearch').onclick=()=>$('searchDialog').close();
-$('searchDialog').addEventListener('close',()=>{if(searchRouteClosing){searchRouteClosing=false;return;}if(searchDestination){const id=searchDestination;searchDestination=null;openQuestion(id,true);}else if(searchOpener?.isConnected)searchOpener.focus();else $('openSearch').focus();});
-$('globalSearchForm').onsubmit=e=>{e.preventDefault();document.querySelector('[data-search-result]')?.click();};
+$('searchDialog').addEventListener('close',()=>{cancelPendingSearch();if(searchRouteClosing){searchRouteClosing=false;return;}if(searchDestination){const id=searchDestination;searchDestination=null;openQuestion(id,true);}else if(searchOpener?.isConnected)searchOpener.focus();else $('openSearch').focus();});
+$('globalSearchForm').onsubmit=e=>{
+ e.preventDefault();
+ if(searchTimer){searchIntent='open';return;}
+ $('globalResults').querySelector('[data-search-result]')?.click();
+};
 $('globalSearchInput').addEventListener('input',updateGlobalSearch);
 $('clearGlobalSearch').onclick=()=>{$('globalSearchInput').value='';updateGlobalSearch();$('globalSearchInput').focus();};
 $('moreSearchResults').onclick=()=>{const firstNew=searchLimit;searchLimit+=20;renderGlobalSearch();document.querySelectorAll('[data-search-result]')[firstNew]?.focus();};
@@ -229,7 +281,11 @@ $('searchDialog').addEventListener('keydown',e=>{
   if(shown){shown.click();shown.focus();return;}
   $('searchDialog').close();return;
  }
- if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const buttons=[...document.querySelectorAll('[data-search-result]')];if(!buttons.length)return;
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ if(searchTimer&&e.key==='ArrowDown'&&e.target===$('globalSearchInput')){
+  e.preventDefault();searchIntent='focus';return;
+ }
+ const buttons=[...document.querySelectorAll('[data-search-result]')];if(!buttons.length)return;
  if(e.target===$('globalSearchInput')&&e.key==='ArrowDown'){e.preventDefault();buttons[0].focus();return;}
  const index=buttons.indexOf(e.target);if(index<0)return;e.preventDefault();const next=index+(e.key==='ArrowDown'?1:-1);if(next<0)$('globalSearchInput').focus();else buttons[Math.min(next,buttons.length-1)].focus();
 });

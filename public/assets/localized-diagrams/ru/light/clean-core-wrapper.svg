@@ -4,51 +4,51 @@
 	</clipPath>
 	<g id="clean-core-wrapper-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#clean-core-wrapper-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Что меняет обёртка над API SAP</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(32%,41%,48%); stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Проследите цепочку вызовов до исходного объекта SAP.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: rgb(7%,17%,26%); stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Что меняет обёртка над API SAP</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(27%,36%,46%); stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Проследите цепочку вызовов до исходного объекта SAP.</text>
 			<rect x="40" y="285" width="235" height="150" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<rect x="40" y="396" width="235" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<rect x="40" y="396" width="235" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<text x="54" y="409" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,818) scale(1,-1)" data-label-width="213.0">Ваше приложение</text>
-			<text x="54" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="213.0">Вызывает обёртку</text>
-			<text x="54" y="352" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,704) scale(1,-1)" data-label-width="213.0">по правилам её</text>
-			<text x="54" y="333" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,666) scale(1,-1)" data-label-width="213.0">интерфейса.</text>
+			<text x="54" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="213.0">Вызывает обёртку</text>
+			<text x="54" y="352" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,704) scale(1,-1)" data-label-width="213.0">по правилам её</text>
+			<text x="54" y="333" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,666) scale(1,-1)" data-label-width="213.0">интерфейса.</text>
 			<rect x="322" y="285" width="235" height="150" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<rect x="322" y="396" width="235" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<rect x="322" y="396" width="235" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<text x="336" y="409" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,818) scale(1,-1)" data-label-width="213.0">Ваша обёртка</text>
-			<text x="336" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="213.0">Изолирует вызов</text>
-			<text x="336" y="352" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,704) scale(1,-1)" data-label-width="213.0">и даёт стабильный</text>
-			<text x="336" y="333" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,666) scale(1,-1)" data-label-width="213.0">интерфейс.</text>
+			<text x="336" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="213.0">Изолирует вызов</text>
+			<text x="336" y="352" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,704) scale(1,-1)" data-label-width="213.0">и даёт стабильный</text>
+			<text x="336" y="333" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,666) scale(1,-1)" data-label-width="213.0">интерфейс.</text>
 			<rect x="605" y="285" width="235" height="150" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<rect x="605" y="396" width="235" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<rect x="605" y="396" width="235" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<text x="619" y="409" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,818) scale(1,-1)" data-label-width="213.0">Объект SAP</text>
-			<text x="619" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="213.0">Проверьте статус</text>
-			<text x="619" y="352" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,704) scale(1,-1)" data-label-width="213.0">выпуска объекта</text>
-			<text x="619" y="333" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,666) scale(1,-1)" data-label-width="213.0">и его уровень</text>
-			<text x="619" y="314" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,628) scale(1,-1)" data-label-width="213.0">Clean Core.</text>
-			<path d="M 282,357 L 314,357 Z" style="stroke: rgb(32%,41%,48%); stroke-linecap: butt; stroke-width: 2;" />
-			<polygon points="314 357, 304 352, 304 362" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,48%); fill-rule: evenodd;" />
-			<path d="M 564,357 L 597,357 Z" style="stroke: rgb(32%,41%,48%); stroke-linecap: butt; stroke-width: 2;" />
-			<polygon points="597 357, 587 352, 587 362" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,48%); fill-rule: evenodd;" />
-			<rect x="60" y="208" width="263.1162790697675" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,16%,24%); fill-rule: evenodd;" />
+			<text x="619" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="213.0">Проверьте статус</text>
+			<text x="619" y="352" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,704) scale(1,-1)" data-label-width="213.0">выпуска объекта</text>
+			<text x="619" y="333" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,666) scale(1,-1)" data-label-width="213.0">и его уровень</text>
+			<text x="619" y="314" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,628) scale(1,-1)" data-label-width="213.0">Clean Core.</text>
+			<path d="M 282,357 L 314,357 Z" style="stroke: rgb(27%,36%,46%); stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="314 357, 304 352, 304 362" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,36%,46%); fill-rule: evenodd;" />
+			<path d="M 564,357 L 597,357 Z" style="stroke: rgb(27%,36%,46%); stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="597 357, 587 352, 587 362" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,36%,46%); fill-rule: evenodd;" />
+			<rect x="60" y="208" width="263.1162790697675" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,17%,26%); fill-rule: evenodd;" />
 			<text x="70" y="221" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,442) scale(1,-1)" data-label-width="245.12">Утверждение</text>
-			<rect x="325.1162790697675" y="208" width="492.8837209302325" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,16%,24%); fill-rule: evenodd;" />
+			<rect x="325.1162790697675" y="208" width="492.8837209302325" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,17%,26%); fill-rule: evenodd;" />
 			<text x="335.1162790697675" y="221" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,442) scale(1,-1)" data-label-width="474.88">На практике</text>
 			<rect x="60" y="172" width="263.1162790697675" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="70" y="185" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,370) scale(1,-1)" data-label-width="245.12">Свой API выпущен</text>
+			<text x="70" y="185" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,370) scale(1,-1)" data-label-width="245.12">Свой API выпущен</text>
 			<rect x="325.1162790697675" y="172" width="492.8837209302325" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="335.1162790697675" y="185" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,370) scale(1,-1)" data-label-width="474.88">Статус объекта SAP не меняется</text>
-			<rect x="60" y="136" width="263.1162790697675" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,94%,92%); fill-rule: evenodd;" />
-			<text x="70" y="149" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,298) scale(1,-1)" data-label-width="245.12">Отдельное приложение</text>
-			<rect x="325.1162790697675" y="136" width="492.8837209302325" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,94%,92%); fill-rule: evenodd;" />
-			<text x="335.1162790697675" y="149" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,298) scale(1,-1)" data-label-width="474.88">Статус каждого API всё равно нужно проверить</text>
+			<text x="335.1162790697675" y="185" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,370) scale(1,-1)" data-label-width="474.88">Статус объекта SAP не меняется</text>
+			<rect x="60" y="136" width="263.1162790697675" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,100%); fill-rule: evenodd;" />
+			<text x="70" y="149" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,298) scale(1,-1)" data-label-width="245.12">Отдельное приложение</text>
+			<rect x="325.1162790697675" y="136" width="492.8837209302325" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,100%); fill-rule: evenodd;" />
+			<text x="335.1162790697675" y="149" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,298) scale(1,-1)" data-label-width="474.88">Статус каждого API всё равно нужно проверить</text>
 			<rect x="60" y="100" width="263.1162790697675" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="70" y="113" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,226) scale(1,-1)" data-label-width="245.12">Одна зависимость уровня A</text>
+			<text x="70" y="113" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,226) scale(1,-1)" data-label-width="245.12">Одна зависимость уровня A</text>
 			<rect x="325.1162790697675" y="100" width="492.8837209302325" height="34" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="335.1162790697675" y="113" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,226) scale(1,-1)" data-label-width="474.88">Остальные зависимости оценивают отдельно</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,88%); fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Уровни A–D нельзя напрямую сопоставить с прежней трёхуровневой моделью.</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Уточните правила для своей редакции продукта.</text>
+			<text x="335.1162790697675" y="113" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,226) scale(1,-1)" data-label-width="474.88">Остальные зависимости оценивают отдельно</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,95%,90%); fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Уровни A–D нельзя напрямую сопоставить с прежней трёхуровневой моделью.</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Уточните правила для своей редакции продукта.</text>
 		</g>
 	</g>
 </svg>

@@ -47,7 +47,7 @@ Follow an ABAP request through an iFlow. Choose adapters, map orders and their i
 **Read and verify this answer:**
 
 - [SOAP 1.x receiver adapter](https://help.sap.com/docs/CLOUD_INTEGRATION/368c481cd6954bdfa5d0435479fd4eaf/configure-soap-soap-1-x-receiver-adapter?locale=en-US&state=PRODUCTION&version=Cloud) - Check which binding styles the adapter accepts and which service and port a chosen WSDL requires.
-- [HTTP receiver adapter](https://help.sap.com/docs/integration-suite/sap-integration-suite/http-receiver-adapter) - Compare the resource URL and HTTP method with the operation described by the SOAP contract.
+- [HTTPS sender adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/https-sender-adapter) - Check the incoming request URL and method before mapping it to the SOAP operation.
 
 ## CPI-04 Why do items move between orders after Message Mapping?
 

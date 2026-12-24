@@ -8,7 +8,11 @@ const StudyTerms = (() => {
    'энтитис':'entities','ентитис':'entities','рид':'read','ред':'read','модифай':'modify','апдейт':'update','коммит':'commit',
    'клауд':'cloud','гейтвей':'gateway','в2':'v2','в4':'v4','биндинг':'binding','сиквел':'sql',
    'интернал':'internal','тейбл':'table','иннер':'inner','лефт':'left','аутер':'outer',
-   'локал':'local','экст':'ext','филд':'field','юзер':'user','экзит':'exit',
+   'локал':'local','экст':'ext','филд':'field','юзер':'user','кастомер':'customer',
+   'энх':'enh','имплити':'implicit','эксплитсит':'explicit','имплисит':'implicit','имплицит':'implicit','имплиситный':'implicit',
+   'эксплисит':'explicit','эксплицит':'explicit','эксплиситный':'explicit',
+   'смод':'smod','смоде':'smod','цмод':'cmod',
+   'exits':'exit','enhancements':'enhancement','points':'point','options':'option',
    'centre':'center','centres':'center','centers':'center',
    'одата':'odata','одатa':'odata','оdata':'odata','рфс':'rfc','рфц':'rfc','эрэфси':'rfc',
    'ии':'ai','мсп':'mcp','эмсипи':'mcp','бопф':'bopf','планвиз':'planviz','адоб':'adobe','адобе':'adobe','атс':'atc','иам':'iam',
@@ -31,6 +35,9 @@ const StudyTerms = (() => {
    if(/^[а-я]+$/.test(word)){
     // Inflections of frequent interview terms, without conflating unrelated short words.
     if(/^(?:джо[ий]н|селект)(?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return word.startsWith('дж')?'join':'select';
+    if(/^эк[зс]и[тзс](?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return 'exit';
+    if(/^юзер(?:а|у|ом|ы|ов|ские|ский|ских)$/.test(word))return 'user';
+    if(/^(?:не)?явн(?:ый|ое|ая|ые|ого|ых|ом|ыми|ую)$/.test(word))return word.startsWith('не')?'implicit':'explicit';
     if(/^энхансмент(?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return 'enhancement';
     if(/^экш[еэ]н(?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return 'action';
     if(/^валидаци(?:я|ю|и|ей|й|ям|ями|ях)$/.test(word))return 'validation';
@@ -72,10 +79,12 @@ const StudyTerms = (() => {
     if(text.includes('мвз'))text=text.replace(/(?<!\p{L})мвз(?!\p{L})/gu,'cost center');
     if(text.includes('фае')||text.includes('энтри'))text=text.replace(/(?<!\p{L})(?:фае|фор\s+олл?\s+энтри[сз])(?!\p{L})/gu,'fae');
     if(text.includes('хэш'))text=text.replace(/хэш/g,'хеш');
-    if(text.includes('дата'))text=text.replace(/(?<!\p{L})о[\s-]+дата(?!\p{L})/gu,'odata');
+    if(text.includes('мод'))text=text.replace(/(?<!\p{L})си[\s-]+мод(?!\p{L})/gu,'cmod').replace(/(?<!\p{L})эс[\s-]+мод(?!\p{L})/gu,'smod');
+   if(text.includes('дата'))text=text.replace(/(?<!\p{L})о[\s-]+дата(?!\p{L})/gu,'odata');
     if(text.includes('элемент'))text=text.replace(/(?<!\p{L})(?:фь?и?ори|fiori)\s+(?:элементы|элементс)(?!\p{L})/gu,'fiori elements');
     if(text.includes('ядр')||text.includes('клин'))text=text.replace(/(?<!\p{L})(?:чи[сc]т(?:ое|ого|ом|ому)\s+ядр[оаеу]|клин\s+кор)(?!\p{L})/gu,'clean core');
    }
+   if(text.includes('exit')||text.includes('exist'))text=text.replace(/\b(user|customer)[\s-]+exists?\b/g,'$1 exit');
    if(text.includes('cost')||text.includes('kostl'))text=text.replace(/\b(?:costcent(?:er|re)s?|kostl)\b/g,'cost center');
    if(text.includes('hana'))text=text.replace(/\bs\s*\/?\s*4\s*hana\b/g,'s4hana');
    if(text.includes('5'))text=text.replace(/\b(?:sap\s*)?ui\s*5\b/g,'ui5');
@@ -125,7 +134,7 @@ const StudyTerms = (() => {
   const conceptKey=words=>terms(words).join(' ');
   // A symbol label is distinct from a plain term. For example, %is_draft
   // describes a technical key while draft refers to the general RAP concept.
-  const concepts=labels=>(labels||[]).map(label=>/^[%$]/.test(label)?label.toLowerCase():conceptKey(searchTokens(label)));
+  const concepts=labels=>(labels||[]).map(label=>/^[%$#]/.test(label)?label.toLowerCase():conceptKey(searchTokens(label)));
   function search(list,query) {
     const words=searchTokens(String(query || '').slice(0,160));
     if (!words.length) return list.slice();
@@ -148,10 +157,11 @@ const StudyTerms = (() => {
     }
     const variants=terms(words).map(term=>searchVariants(term,index.vocabulary));
     const phrase=' '+variants.map(item=>item.word).join(' ')+' ';
+    const key=/^[%$#]\w+$/.test(String(query).trim())?String(query).trim().toLowerCase():phrase.trim();
     const hits=[];
     for (const {item,full,labels,title,phrase:label} of index.rows) {
       if (!variants.every(v=>v.keys.some(key=>full.has(key)))) continue;
-      let rank=labels.includes(phrase.trim())?400:label.includes(phrase)?100:0;
+      let rank=labels.includes(key)?400:label.includes(phrase)?100:0;
       for (const v of variants) rank+=title.has(v.word)?20:v.keys.some(key=>title.has(key))?12:full.has(v.word)?3:0;
       hits.push({item,rank});
     }

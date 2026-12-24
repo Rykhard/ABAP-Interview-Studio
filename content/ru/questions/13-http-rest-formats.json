@@ -50,6 +50,10 @@
     {
       "title": "Структура сообщения SOAP 1.2 по стандарту W3C",
       "url": "https://www.w3.org/TR/soap12-part1/"
+    },
+    {
+      "title": "Цели взаимодействия в SAP",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/communication-target"
     }
   ],
   "questions": [
@@ -297,7 +301,7 @@
       "id": "HTTP-13",
       "question": "Как отправить GET через разрешённые для ABAP Cloud API HTTP-клиента?",
       "answer": "Получите настроенное подключение IF_HTTP_DESTINATION. Создайте клиент через CL_WEB_HTTP_CLIENT_MANAGER, задайте путь и заголовки, затем выполните GET. Перед разбором проверьте статус и тип ответа. Закройте клиент и при успехе, и при ошибке.",
-      "detail": "Прочитайте заказ 4711 через настроенный исходящий сервис. Создайте клиент методом CREATE_BY_HTTP_DESTINATION, задайте путь и Accept. В EXECUTE передайте IF_WEB_HTTP_CLIENT=>GET.\n\nВ сценарии взаимодействия целевая система и способ аутентификации задаются в соглашении о взаимодействии (communication arrangement). Отделяйте исключения подключения и клиента от HTTP-ответов вроде 404. При ошибке закрытия сохраните и исходную причину сбоя.",
+      "detail": "Прочитайте заказ 4711 через настроенный исходящий сервис. Создайте клиент методом CREATE_BY_HTTP_DESTINATION, задайте путь и Accept. В EXECUTE передайте IF_WEB_HTTP_CLIENT=>GET.\n\nВ сценарии взаимодействия целевая система и способ аутентификации задаются в соглашении о взаимодействии (communication arrangement). Отделяйте исключения подключения и клиента от HTTP-ответов вроде 404. При ошибке закрытия сохраните и исходную причину сбоя.\n\nДля новой исходящей интеграции уточните, поддерживает ли ваш релиз объекты communication target и application destination.",
       "pitfall": "Даже при правильном подключении сервис может отказать в доступе. Проверьте пользователя, от имени которого приходит запрос.",
       "level": "Advanced",
       "references": [
@@ -310,6 +314,11 @@
           "title": "IETF: условные HTTP-запросы и If-Match",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1",
           "note": "Посмотрите, как полученный ETag задаёт условие для следующего запроса."
+        },
+        {
+          "title": "Цели взаимодействия в SAP",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/communication-target",
+          "note": "Проследите, как application destination связывает цель с соглашением о взаимодействии."
         }
       ]
     },

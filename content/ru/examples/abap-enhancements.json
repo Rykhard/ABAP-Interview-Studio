@@ -1,0 +1,266 @@
+[
+  {
+    "id": "enhancement-exit-call",
+    "title": "Вызов классического function exit при обработке заказа",
+    "questions": [
+      "ENH-04",
+      "ENH-03",
+      "RICEFW-03"
+    ],
+    "intro": "По месту вызова видно, какие данные доступны расширению.",
+    "language": "ABAP",
+    "context": "Пример показывает вызов из основной программы SAPMV45A в классическом SD. Формальные параметры соответствуют EXIT_SAPMV45A_003. Имена переменных справа условные, их типы должны соответствовать параметрам. Сверьте интерфейс в своём релизе.",
+    "code": "CALL CUSTOMER-FUNCTION '003'\n  EXPORTING\n    xvbak     = ls_header\n    xvbuk     = ls_status\n    xkomk     = ls_pricing\n  IMPORTING\n    lvf_subrc = result_code\n  TABLES\n    xvbfa     = lt_flow\n    xvbap     = lt_items\n    xvbup     = lt_item_status.",
+    "highlights": [
+      {
+        "lines": [
+          1
+        ],
+        "label": "Найти модуль",
+        "explanation": "По программе SAPMV45A и суффиксу 003 находим EXIT_SAPMV45A_003. Проверьте расширение в SMOD и связанный проект в CMOD.",
+        "questions": [
+          "ENH-03",
+          "RICEFW-03"
+        ]
+      },
+      {
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Передать заголовок",
+        "explanation": "Через EXPORTING передаются заголовок, статус и данные для расчёта цены. Function exit расширяет обработку без добавления экрана или команды меню.",
+        "questions": [
+          "ENH-04"
+        ]
+      },
+      {
+        "lines": [
+          6,
+          7
+        ],
+        "label": "Проверить ответ",
+        "explanation": "Результат приложения поступает в result_code. Системное поле sy-subrc имеет отдельное назначение."
+      },
+      {
+        "lines": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "label": "Передать таблицы",
+        "explanation": "Классические параметры TABLES передают поток документов, позиции и их статусы. Перед изменением строк проверьте документацию расширения."
+      }
+    ],
+    "outcome": "Если расширение неактивно, ABAP пропустит вызов. Точка останова внутри модуля не сработает, а sy-subrc сохранит прежнее значение.",
+    "caveat": "Код заказчика размещают в отведённом для него include через проект CMOD. Стандартное место вызова оставляют без изменений.",
+    "references": [
+      {
+        "title": "Customer exits и проекты CMOD",
+        "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353525722.html"
+      },
+      {
+        "title": "Документация ABAP по CALL CUSTOMER-FUNCTION",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-customer-function"
+      }
+    ]
+  },
+  {
+    "id": "enhancement-badi-dispatch",
+    "title": "Выбор реализации BAdI и вызов метода",
+    "questions": [
+      "ENH-06",
+      "ENH-05",
+      "ENH-07",
+      "ENH-08",
+      "ENH-09"
+    ],
+    "intro": "Чтобы проверить сумму через single-use BAdI, нужно выбрать ровно одну реализацию.",
+    "language": "ABAP",
+    "context": "Метод вызывает условный single-use BAdI Z_AMOUNT_CHECK с фильтром COUNTRY. Метод VALIDATE принимает параметр AMOUNT. Типы country_code и net_amount соответствуют фильтру и параметру. В сигнатуре вызывающего метода объявлено исключение ZCX_CHECK_CONFIG с параметром конструктора PREVIOUS.",
+    "code": "DATA lo_check TYPE REF TO z_amount_check.\n\nTRY.\n    GET BADI lo_check\n      FILTERS country = country_code.\n  CATCH cx_badi_not_implemented\n        cx_badi_multiply_implemented\n        INTO DATA(lx_selection).\n    RAISE EXCEPTION TYPE zcx_check_config\n      EXPORTING previous = lx_selection.\nENDTRY.\n\nCALL BADI lo_check->validate\n  EXPORTING amount = net_amount.",
+    "highlights": [
+      {
+        "lines": [
+          1
+        ],
+        "label": "Указать тип ссылки",
+        "explanation": "Тип ссылки задаёт определение BAdI. Вызывающему коду не нужно знать конкретный класс реализации.",
+        "questions": [
+          "ENH-05"
+        ]
+      },
+      {
+        "lines": [
+          4,
+          5
+        ],
+        "label": "Выбрать по стране",
+        "explanation": "GET BADI учитывает фильтр COUNTRY. В отладчике сопоставьте country_code с условиями активных реализаций.",
+        "questions": [
+          "ENH-06",
+          "ENH-08"
+        ]
+      },
+      {
+        "lines": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "label": "Разобрать ошибку выбора",
+        "explanation": "Если не нашлось ни одной реализации или подошло несколько, исходное исключение сохраняется в PREVIOUS. По нему можно различить причины.",
+        "questions": [
+          "ENH-07",
+          "ENH-09"
+        ]
+      },
+      {
+        "lines": [
+          13,
+          14
+        ],
+        "label": "Вызвать проверку",
+        "explanation": "CALL BADI вызывает VALIDATE у выбранной реализации. В метод передаётся сумма. Страна уже использована при выборе."
+      }
+    ],
+    "outcome": "При одном совпадении VALIDATE получает сумму. Если совпадений нет и нет подходящей реализации по умолчанию или резервного класса, вызывающий код получит ZCX_CHECK_CONFIG до вызова VALIDATE.",
+    "caveat": "Блок CATCH обрабатывает только ошибки выбора. Бизнес-ошибки VALIDATE обрабатываются по контракту метода. Для multiple-use BAdI правила выбора другие.",
+    "references": [
+      {
+        "title": "Выбор реализаций с помощью GET BADI",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi"
+      },
+      {
+        "title": "Однократное и многократное использование BAdI",
+        "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/e45c3642eca5033be10000000a1550b0.html"
+      },
+      {
+        "title": "Документация ABAP по CALL BADI",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi"
+      }
+    ]
+  },
+  {
+    "id": "enhancement-point-section",
+    "title": "Дополнительный шаг или замена расчёта доставки",
+    "questions": [
+      "ENH-10",
+      "RICEFW-04",
+      "ENH-13"
+    ],
+    "intro": "Секция охватывает расчёт и проверку предела. Точка вставки находится после обоих шагов.",
+    "language": "ABAP",
+    "context": "В собственной программе на классическом ABAP разработчик объявляет два явных расширения. Z_SHIPPING — условный простой enhancement spot для исходного кода. Все суммы заданы в одной валюте. Значение freight можно изменять.",
+    "code": "ENHANCEMENT-SECTION calculate_freight SPOTS z_shipping.\n  freight = base_fee + surcharge.\n  IF freight > fee_limit.\n    freight = fee_limit.\n  ENDIF.\nEND-ENHANCEMENT-SECTION.\n\nENHANCEMENT-POINT after_freight SPOTS z_shipping.",
+    "highlights": [
+      {
+        "lines": [
+          1,
+          6
+        ],
+        "label": "Найти границы секции",
+        "explanation": "Разработчик задаёт имя секции и связывает её с Z_SHIPPING. При активной замене вместо всех операторов между границами секции выполняется код расширения.",
+        "questions": [
+          "ENH-10"
+        ]
+      },
+      {
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Проверить ограничение",
+        "explanation": "Если ограничение остаётся в силе, его нужно сохранить в новой реализации. После обновления снова сравните содержимое блока.",
+        "questions": [
+          "ENH-13"
+        ]
+      },
+      {
+        "lines": [
+          8
+        ],
+        "label": "Найти точку вставки",
+        "explanation": "Разработчик явно указал место для дополнительного кода, например для записи итоговой суммы в журнал. Без реализации точка ничего не добавляет.",
+        "questions": [
+          "RICEFW-04"
+        ]
+      }
+    ],
+    "outcome": "При базовой цене 90, надбавке 25 и пределе 100 исходная секция вернёт 100. Если в новой реализации оставить только сложение, получится 115.",
+    "caveat": "В стандартной программе используйте предусмотренные SAP точки расширения. Добавление таких объявлений прямо в исходный код SAP будет модификацией.",
+    "references": [
+      {
+        "title": "Документация ABAP по ENHANCEMENT-POINT",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-point"
+      },
+      {
+        "title": "Документация ABAP по ENHANCEMENT-SECTION",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-section"
+      }
+    ]
+  },
+  {
+    "id": "enhancement-implicit-return",
+    "title": "Ранний выход до неявной точки расширения",
+    "questions": [
+      "ENH-11",
+      "RICEFW-04"
+    ],
+    "intro": "Запишет ли код перед ENDMETHOD в журнал каждый вызов метода?",
+    "language": "ABAP",
+    "context": "В этом методе классического ABAP неявная точка расширения находится перед ENDMETHOD. Метод принимает признак completed типа abap_bool и суммы saved_fee, base_fee и surcharge. Возвращаемое значение fee выражено в той же валюте.",
+    "code": "METHOD recalculate_fee.\n  fee = saved_fee.\n  IF completed = abap_true.\n    RETURN.\n  ENDIF.\n\n  fee = base_fee + surcharge.\nENDMETHOD.",
+    "highlights": [
+      {
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Завершённый заказ",
+        "explanation": "Для завершённого заказа метод возвращает сохранённую сумму. Оператор RETURN сразу завершает выполнение метода.",
+        "questions": [
+          "ENH-11"
+        ]
+      },
+      {
+        "lines": [
+          7
+        ],
+        "label": "Открытый заказ",
+        "explanation": "Для открытого заказа метод вычисляет сумму заново, складывая базовую цену и надбавку."
+      },
+      {
+        "lines": [
+          8
+        ],
+        "label": "Неявная точка",
+        "explanation": "Точка находится перед этой строкой. Включите показ неявных точек в редакторе ABAP, чтобы увидеть её. Отдельного объявления ENHANCEMENT-POINT здесь нет.",
+        "questions": [
+          "RICEFW-04"
+        ]
+      }
+    ],
+    "outcome": "При saved_fee = 80, base_fee = 90 и surcharge = 5 завершённый заказ вернёт 80 без записи в журнал. Открытый заказ дойдёт до точки расширения со значением 95.",
+    "caveat": "Показан исходный метод без кода журналирования. Расширение исходного кода в конце метода сработает только в тех ветках, которые дойдут до этой позиции.",
+    "references": [
+      {
+        "title": "Неявные точки расширения в исходном коде ABAP",
+        "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html"
+      },
+      {
+        "title": "Документация ABAP по RETURN",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return"
+      }
+    ]
+  }
+]

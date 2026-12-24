@@ -312,7 +312,7 @@ Arrows bring nonadjacent A rows into one group. The grouping total is computed f
 
 **Short answer:** No. Basic FILTER requires a sorted or hashed key. For a standard table, specify a suitable secondary key with USING KEY. Cover a leading part of a sorted key, or compare every component of a hash key for equality.
 
-**Reasoning and example:** Orders stay in arrival order in a standard table. A sorted secondary key starts with customer, followed by order ID. I can use that key to select all orders for one customer without reordering the source table.
+**Reasoning and example:** Orders stay in arrival order in a standard table. A sorted secondary key starts with customer, followed by order ID. FILTER uses that key to read one customer’s orders. A standard result table receives them in order ID sequence. The source keeps its original order.
 
 The basic FILTER condition combines key comparisons with AND. For an OR across unrelated fields I use a loop or FOR expression. For a single pass I weigh any speedup against creating and maintaining the key.
 

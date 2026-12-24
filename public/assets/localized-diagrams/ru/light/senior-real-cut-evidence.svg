@@ -4,53 +4,53 @@
 	</clipPath>
 	<g id="senior-real-cut-evidence-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#senior-real-cut-evidence-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: rgb(7%,16%,24%); stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Как проверить действие Submit через EML</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(32%,41%,48%); stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Тест должен вызвать саму проверяемую логику (CUT). Подмените только внешний сервис лимитов.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: rgb(7%,17%,26%); stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Как проверить действие Submit через EML</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(27%,36%,46%); stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Тест должен вызвать саму проверяемую логику (CUT). Подмените только внешний сервис лимитов.</text>
 			<rect x="36" y="276" width="252" height="176" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<rect x="36" y="413" width="252" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<rect x="36" y="413" width="252" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<text x="50" y="426" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,852) scale(1,-1)" data-label-width="230.0">ДАННЫЕ ТЕСТА</text>
-			<text x="51" y="383" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,766) scale(1,-1)" data-label-width="229.0">R1 с контировкой</text>
-			<text x="51" y="360" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,720) scale(1,-1)" data-label-width="229.0">R2 без контировки</text>
-			<text x="51" y="337" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,674) scale(1,-1)" data-label-width="229.0" />
-			<text x="51" y="314" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,628) scale(1,-1)" data-label-width="229.0">Вызов Submit через EML</text>
-			<rect x="339" y="276" width="234" height="176" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<text x="51" y="383" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,766) scale(1,-1)" data-label-width="229.0">R1 с контировкой</text>
+			<text x="51" y="360" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,720) scale(1,-1)" data-label-width="229.0">R2 без контировки</text>
+			<text x="51" y="337" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,674) scale(1,-1)" data-label-width="229.0" />
+			<text x="51" y="314" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,628) scale(1,-1)" data-label-width="229.0">Вызов Submit через EML</text>
+			<rect x="339" y="276" width="234" height="176" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<text x="358" y="415" style="font-family:Arial,Helvetica,sans-serif; font-size: 21px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,830) scale(1,-1)" data-label-width="207.0">РЕАЛЬНЫЙ КОД</text>
 			<text x="358" y="382" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,764) scale(1,-1)" data-label-width="207.0">Действие Submit</text>
 			<text x="358" y="356" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,712) scale(1,-1)" data-label-width="207.0">Проверка контировки</text>
 			<text x="358" y="330" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,660) scale(1,-1)" data-label-width="207.0">Смена статуса</text>
 			<text x="358" y="304" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,608) scale(1,-1)" data-label-width="207.0">FAILED / REPORTED</text>
-			<path d="M 295,361 L 331,361 Z" style="stroke: rgb(7%,39%,32%); stroke-linecap: butt; stroke-width: 2;" />
-			<polygon points="331 361, 321 356, 321 366" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<path d="M 295,361 L 331,361 Z" style="stroke: rgb(2%,33%,70%); stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="331 361, 321 356, 321 366" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<rect x="622" y="276" width="223" height="176" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<rect x="622" y="413" width="223" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,32%); fill-rule: evenodd;" />
+			<rect x="622" y="413" width="223" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,33%,70%); fill-rule: evenodd;" />
 			<text x="636" y="426" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,852) scale(1,-1)" data-label-width="201.0">ПОДСТАНОВКА</text>
-			<text x="638" y="382" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,764) scale(1,-1)" data-label-width="199.0">Внешний сервис лимитов</text>
-			<text x="638" y="359" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,718) scale(1,-1)" data-label-width="199.0">Заданный лимит 500 EUR</text>
-			<text x="638" y="336" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,672) scale(1,-1)" data-label-width="199.0">Или заданная ошибка</text>
-			<text x="638" y="313" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,626) scale(1,-1)" data-label-width="199.0" />
-			<text x="638" y="290" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,580) scale(1,-1)" data-label-width="199.0">Не подменяйте Submit.</text>
-			<path d="M 580,361 L 614,361 Z" style="stroke: rgb(32%,41%,48%); stroke-linecap: butt; stroke-width: 2;" />
-			<polygon points="614 361, 604 356, 604 366" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,48%); fill-rule: evenodd;" />
-			<rect x="39" y="220" width="229.97777777777776" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,16%,24%); fill-rule: evenodd;" />
+			<text x="638" y="382" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,764) scale(1,-1)" data-label-width="199.0">Внешний сервис лимитов</text>
+			<text x="638" y="359" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,718) scale(1,-1)" data-label-width="199.0">Заданный лимит 500 EUR</text>
+			<text x="638" y="336" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,672) scale(1,-1)" data-label-width="199.0">Или заданная ошибка</text>
+			<text x="638" y="313" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,626) scale(1,-1)" data-label-width="199.0" />
+			<text x="638" y="290" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,580) scale(1,-1)" data-label-width="199.0">Не подменяйте Submit.</text>
+			<path d="M 580,361 L 614,361 Z" style="stroke: rgb(27%,36%,46%); stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="614 361, 604 356, 604 366" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,36%,46%); fill-rule: evenodd;" />
+			<rect x="39" y="220" width="229.97777777777776" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,17%,26%); fill-rule: evenodd;" />
 			<text x="49" y="233" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,466) scale(1,-1)" data-label-width="211.98">Случай</text>
-			<rect x="270.97777777777776" y="220" width="569.0222222222224" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,16%,24%); fill-rule: evenodd;" />
+			<rect x="270.97777777777776" y="220" width="569.0222222222224" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,17%,26%); fill-rule: evenodd;" />
 			<text x="280.97777777777776" y="233" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(100%,100%,100%); stroke:none;font-weight:700;" transform="translate(0,466) scale(1,-1)" data-label-width="551.02">Что проверить</text>
 			<rect x="39" y="186" width="229.97777777777776" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="49" y="199" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,398) scale(1,-1)" data-label-width="211.98">R1 в пределах лимита</text>
+			<text x="49" y="199" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,398) scale(1,-1)" data-label-width="211.98">R1 в пределах лимита</text>
 			<rect x="270.97777777777776" y="186" width="569.0222222222224" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="280.97777777777776" y="199" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,398) scale(1,-1)" data-label-width="551.02">Новый статус и ответ для R1</text>
-			<rect x="39" y="152" width="229.97777777777776" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,94%,92%); fill-rule: evenodd;" />
-			<text x="49" y="165" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,330) scale(1,-1)" data-label-width="211.98">R2 без контировки</text>
-			<rect x="270.97777777777776" y="152" width="569.0222222222224" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,94%,92%); fill-rule: evenodd;" />
-			<text x="280.97777777777776" y="165" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,330) scale(1,-1)" data-label-width="551.02">Отказ по R2, сообщение и отсутствие смены статуса</text>
+			<text x="280.97777777777776" y="199" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,398) scale(1,-1)" data-label-width="551.02">Новый статус и ответ для R1</text>
+			<rect x="39" y="152" width="229.97777777777776" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,100%); fill-rule: evenodd;" />
+			<text x="49" y="165" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,330) scale(1,-1)" data-label-width="211.98">R2 без контировки</text>
+			<rect x="270.97777777777776" y="152" width="569.0222222222224" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,100%); fill-rule: evenodd;" />
+			<text x="280.97777777777776" y="165" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,330) scale(1,-1)" data-label-width="551.02">Отказ по R2, сообщение и отсутствие смены статуса</text>
 			<rect x="39" y="118" width="229.97777777777776" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="49" y="131" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,262) scale(1,-1)" data-label-width="211.98">В проверку внесли ошибку</text>
+			<text x="49" y="131" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,262) scale(1,-1)" data-label-width="211.98">В проверку внесли ошибку</text>
 			<rect x="270.97777777777776" y="118" width="569.0222222222224" height="32" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
-			<text x="280.97777777777776" y="131" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,262) scale(1,-1)" data-label-width="551.02">Тест для R2 должен выявить ошибку</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,88%); fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Тест с подстановками не проверяет реальную запись в базу, доступ к сервису и блокировки.</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,16%,24%); stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Проверьте их и интеграцию с внешней системой отдельно.</text>
+			<text x="280.97777777777776" y="131" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,262) scale(1,-1)" data-label-width="551.02">Тест для R2 должен выявить ошибку</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,95%,90%); fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Тест с подстановками не проверяет реальную запись в базу, доступ к сервису и блокировки.</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: rgb(7%,17%,26%); stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Проверьте их и интеграцию с внешней системой отдельно.</text>
 		</g>
 	</g>
 </svg>

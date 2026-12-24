@@ -54,18 +54,27 @@ function replaceStudyExperience(region,q,view){
  const previousTab=(marker||region.querySelector('[data-study-view][aria-pressed=true]'))?.getBoundingClientRect();
  region.querySelectorAll('.study-motion-indicator').forEach(line=>line.getAnimations().forEach(animation=>animation.cancel()));
  studyViewChoices.set(q.id,view);saveOptional('abap-studio-study-views-v1',JSON.stringify(Object.fromEntries(studyViewChoices)));
- const holder=document.createElement('div');holder.innerHTML=answer(q);
- const replacement=holder.firstElementChild;
- const currentBody=region.querySelector(':scope > .reading-flow,:scope > .lesson-player');
- const nextBody=replacement.querySelector(':scope > .reading-flow,:scope > .lesson-player');
- const currentPanel=currentBody?.querySelector('.visual-panel'),nextPanel=nextBody?.querySelector('.visual-panel');
+ const current=region.querySelector(':scope > .reading-flow,:scope > .lesson-player');
+ const holder=document.createElement('div');
  region.dataset.studyView=view;
  region.querySelectorAll('button[data-study-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.studyView===view)));
- if(currentBody?.matches('.reading-flow')&&nextBody?.matches('.reading-flow')&&currentPanel&&nextPanel){
-  // The shared answer and any expanded details survive a format switch.
-  replaceStudyContent(currentPanel,nextPanel);
- }else if(currentBody&&nextBody){
-  replaceStudyContent(currentBody,nextBody);
+ if(current?.matches('.reading-flow')&&view!=='guided'){
+  // Keep the summary, text selection and disclosures in place even for code without a diagram.
+  holder.innerHTML=visualPanel(q,view==='developer');
+  const panel=holder.firstElementChild;
+  current.querySelector('.visual-panel')?.remove();
+  current.classList.toggle('has-visual',!!panel);
+  if(panel){
+   if(view==='developer')current.prepend(panel);
+   else current.append(panel);
+   playMotion(panel,[{opacity:.82},{opacity:1}],120);
+  }
+ }else if(current){
+  if(view==='guided')region.toggleAttribute('data-open-details',!!current.querySelector('.answer-details')?.open);
+  holder.innerHTML=view==='guided'?guidedLesson(q):readingAnswer(q,view);
+  const next=holder.firstElementChild;
+  if(region.hasAttribute('data-open-details'))next.querySelector('.answer-details')?.setAttribute('open','');
+  replaceStudyContent(current,next);
  }
  animateStudySelection(region,previousTab);
 }

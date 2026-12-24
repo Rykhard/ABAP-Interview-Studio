@@ -302,40 +302,68 @@
     "id": "fiori",
     "title": "SAP Fiori и SAPUI5",
     "icon": "fiori",
-    "description": "Fiori elements, панель запуска, аннотации и привязка данных",
+    "description": "Fiori elements, аннотации, навигация, SAPUI5 и модели OData",
     "sections": [
       {
         "id": "fiori-pages",
-        "title": "Страницы и аннотации",
+        "title": "Fiori elements и UI-аннотации",
         "questionIds": [
           "FIORI-01",
           "FIORI-03",
-          "FIORI-02"
+          "FIORI-13",
+          "FIORI-02",
+          "FIORI-11",
+          "FIORI-12",
+          "FIORI-16"
         ]
       },
       {
         "id": "fiori-launchpad",
-        "title": "Панель запуска и навигация",
+        "title": "Launchpad, интенты и маршруты",
         "questionIds": [
           "FIORI-04",
-          "FIORI-05"
+          "FIORI-05",
+          "FIORI-19"
         ]
       },
       {
         "id": "fiori-behavior",
-        "title": "Справка по значениям и побочные эффекты",
+        "title": "Справка по значениям, действия и side effects",
         "questionIds": [
           "FIORI-06",
-          "FIORI-07"
+          "FIORI-07",
+          "FIORI-14",
+          "FIORI-15"
         ]
       },
       {
         "id": "fiori-ui5",
-        "title": "Модели, привязка и сохранение в SAPUI5",
+        "title": "SAPUI5, модели и привязка данных",
         "questionIds": [
           "FIORI-08",
+          "FIORI-17",
+          "FIORI-20",
+          "FIORI-21",
           "FIORI-09",
-          "FIORI-10"
+          "FIORI-18",
+          "FIORI-22"
+        ]
+      },
+      {
+        "id": "fiori-odata",
+        "title": "OData V4, сохранение и сообщения",
+        "questionIds": [
+          "FIORI-23",
+          "FIORI-10",
+          "FIORI-24"
+        ]
+      },
+      {
+        "id": "fiori-testing",
+        "title": "Скорость интерфейса и тесты",
+        "questionIds": [
+          "FIORI-25",
+          "FIORI-26"
         ]
       }
     ]
@@ -660,34 +688,61 @@
   },
   {
     "id": "extensions",
-    "title": "BAdI и workflow",
+    "title": "Расширения ABAP",
     "icon": "extension",
-    "description": "Точки расширения, user exit, процессы согласования",
+    "description": "User exit, customer exit, BAdI и расширения исходного кода",
     "sections": [
       {
-        "id": "extensions-scope",
-        "title": "Объём работ, интерфейсы и миграция",
+        "id": "extensions-hooks",
+        "title": "User exit и customer exit",
         "questionIds": [
-          "RICEFW-01",
-          "RICEFW-02",
-          "RICEFW-06",
-          "RICEFW-05",
-          "RICEFW-07",
-          "RICEFW-15"
+          "ENH-01",
+          "RICEFW-03",
+          "ENH-02",
+          "ENH-03",
+          "ENH-04"
         ]
       },
       {
-        "id": "extensions-hooks",
-        "title": "Расширения и формы",
+        "id": "extensions-source",
+        "title": "Явные и неявные расширения",
         "questionIds": [
-          "RICEFW-03",
           "RICEFW-04",
-          "RICEFW-08"
+          "ENH-10",
+          "ENH-11"
         ]
       },
+      {
+        "id": "extensions-badi",
+        "title": "BAdI, фильтры и реализации",
+        "questionIds": [
+          "ENH-05",
+          "ENH-06",
+          "ENH-07",
+          "ENH-08",
+          "ENH-09"
+        ]
+      },
+      {
+        "id": "extensions-upgrade",
+        "title": "Транзакции, обновления и облако",
+        "questionIds": [
+          "ENH-12",
+          "ENH-13",
+          "ENH-14"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "workflow",
+    "title": "Workflow и RICEFW",
+    "icon": "workflow",
+    "description": "Согласования, диагностика Workflow, интерфейсы и конвертация данных",
+    "sections": [
       {
         "id": "extensions-workflow",
-        "title": "Рабочие процессы и этапы согласования",
+        "title": "Workflow и согласования",
         "questionIds": [
           "RICEFW-09",
           "RICEFW-10",
@@ -695,6 +750,19 @@
           "RICEFW-12",
           "RICEFW-13",
           "RICEFW-14"
+        ]
+      },
+      {
+        "id": "extensions-scope",
+        "title": "RICEFW, интерфейсы и миграция",
+        "questionIds": [
+          "RICEFW-01",
+          "RICEFW-02",
+          "RICEFW-06",
+          "RICEFW-08",
+          "RICEFW-05",
+          "RICEFW-07",
+          "RICEFW-15"
         ]
       }
     ]

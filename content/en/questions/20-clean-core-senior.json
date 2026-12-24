@@ -39,7 +39,7 @@
   "questions": [
     {
       "id": "GOV-01",
-      "question": "A project claims Level A because its frontend uses RAP. How would you assess the extension?",
+      "question": "A team claims Level A because its UI consumes a RAP service. How would you assess the extension?",
       "answer": "Trace the extension from the RAP service through wrappers to SAP dependencies. Check the target edition, release and language version. Level A relies on released APIs, B permits designated classic options, C uses internal objects and D involves explicitly discouraged dependencies or techniques.",
       "detail": "A RAP handler calls a released customer wrapper. The wrapper calls an internal SAP class. Its public contract can protect callers, but the solution still contains an internal dependency.\n\nAssess the caller and the wrapper separately. Record the scope of each claim, API states, classifications, business impact, owners and ATC results for the same revision.",
       "pitfall": "Choosing RAP for the backend or Fiori for the frontend cannot establish the level of every dependency.",

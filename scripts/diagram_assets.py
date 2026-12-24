@@ -5,7 +5,7 @@ import textwrap
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
-from theme_visuals import PALETTE
+from theme_visuals import PALETTE, svg_color
 
 NS = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', NS)
@@ -67,14 +67,14 @@ def story_svg(story, title, description):
     tree = ET.Element('{' + NS + '}svg', {'width': '880', 'height': '580', 'viewBox': '0 0 880 580'})
     def element(tag, **attrs):
         return ET.SubElement(tree, '{' + NS + '}' + tag, {k: str(v) for k, v in attrs.items()})
-    element('rect', x=0, y=0, width=880, height=580, rx=8, fill='rgb(95%,96%,96%)')
+    element('rect', x=0, y=0, width=880, height=580, rx=8, fill=svg_color('#f4f6fa'))
     y = 35
     for panel in story['panels']:
         element('rect', x=24, y=y, width=832, height=154, rx=8, fill='rgb(100%,100%,100%)')
-        t = element('text', x=42, y=y+32, style='font-family:Arial; font-size:20px; font-weight:700;fill:rgb(7%,39%,32%);')
+        t = element('text', x=42, y=y+32, style=f'font-family:Arial; font-size:20px; font-weight:700;fill:{svg_color("#0755b5")};')
         t.text = panel['title']
         for index, line in enumerate(textwrap.wrap(panel['body'], 76)):
-            t = element('text', x=42, y=y+65+index*23, style='font-family:Arial; font-size:17px;fill:rgb(7%,16%,24%);')
+            t = element('text', x=42, y=y+65+index*23, style=f'font-family:Arial; font-size:17px;fill:{svg_color("#142d44")};')
             t.text = line
         y += 174
     return tree

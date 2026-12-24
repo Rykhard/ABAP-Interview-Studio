@@ -4,41 +4,41 @@
 	</clipPath>
 	<g id="rap-two-etag-boundaries-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#rap-two-etag-boundaries-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">ETag сущности и total ETag корня</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Проверьте отдельно обновление заказа и возобновление его черновика.</text>
-			<rect x="34" y="290" width="391" height="153" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="34" y="404" width="391" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #9bdac1; fill-rule: evenodd;" />
-			<text x="48" y="417" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,834) scale(1,-1)" data-label-width="369.0">Обновление с If-Match</text>
-			<text x="48" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="369.0">Анна и Бен читают одну версию. Анна</text>
-			<text x="48" y="360" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,720) scale(1,-1)" data-label-width="369.0">сохраняет заказ. У Бена старый If-Match.</text>
-			<rect x="456" y="290" width="391" height="153" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="456" y="404" width="391" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #9bdac1; fill-rule: evenodd;" />
-			<text x="470" y="417" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,834) scale(1,-1)" data-label-width="369.0">Черновик после истечения блокировки</text>
-			<text x="470" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="369.0">После истечения блокировки черновика</text>
-			<text x="470" y="360" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,720) scale(1,-1)" data-label-width="369.0">другой сеанс меняет активную позицию.</text>
-			<text x="470" y="341" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,682) scale(1,-1)" data-label-width="369.0">При Resume нужно обнаружить конфликт.</text>
-			<rect x="35" y="180" width="190.8571428571429" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="45" y="193" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,386) scale(1,-1)" data-label-width="172.86">Проверка</text>
-			<rect x="227.8571428571429" y="180" width="248.71428571428578" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="237.8571428571429" y="193" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,386) scale(1,-1)" data-label-width="230.71">Что сравнивают</text>
-			<rect x="478.57142857142867" y="180" width="364.42857142857156" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="488.57142857142867" y="193" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,386) scale(1,-1)" data-label-width="346.43">Ожидаемый результат</text>
-			<rect x="35" y="137" width="190.8571428571429" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="45" y="150" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,300) scale(1,-1)" data-label-width="172.86">ETag сущности</text>
-			<rect x="227.8571428571429" y="137" width="248.71428571428578" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="237.8571428571429" y="150" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,300) scale(1,-1)" data-label-width="230.71">Версию изменяемой записи</text>
-			<rect x="478.57142857142867" y="137" width="364.42857142857156" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="488.57142857142867" y="150" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,300) scale(1,-1)" data-label-width="346.43">Отказ при устаревшем If-Match</text>
-			<rect x="35" y="94" width="190.8571428571429" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="45" y="107" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,214) scale(1,-1)" data-label-width="172.86">total ETag</text>
-			<rect x="227.8571428571429" y="94" width="248.71428571428578" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="237.8571428571429" y="107" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,214) scale(1,-1)" data-label-width="230.71">Версию активного объекта</text>
-			<rect x="478.57142857142867" y="94" width="364.42857142857156" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="488.57142857142867" y="107" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,214) scale(1,-1)" data-label-width="346.43">Конфликт версий при Resume</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #382c23; fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Проведите две проверки в независимых сеансах. Измените только активную позицию заказа</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">и убедитесь, что total ETag корня тоже изменился.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #121b25; fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">ETag сущности и total ETag корня</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #c3d6ec; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Проверьте отдельно обновление заказа и возобновление его черновика.</text>
+			<rect x="34" y="290" width="391" height="153" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="34" y="404" width="391" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #97caff; fill-rule: evenodd;" />
+			<text x="48" y="417" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,834) scale(1,-1)" data-label-width="369.0">Обновление с If-Match</text>
+			<text x="48" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="369.0">Анна и Бен читают одну версию. Анна</text>
+			<text x="48" y="360" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,720) scale(1,-1)" data-label-width="369.0">сохраняет заказ. У Бена старый If-Match.</text>
+			<rect x="456" y="290" width="391" height="153" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="456" y="404" width="391" height="39" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #97caff; fill-rule: evenodd;" />
+			<text x="470" y="417" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,834) scale(1,-1)" data-label-width="369.0">Черновик после истечения блокировки</text>
+			<text x="470" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="369.0">После истечения блокировки черновика</text>
+			<text x="470" y="360" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,720) scale(1,-1)" data-label-width="369.0">другой сеанс меняет активную позицию.</text>
+			<text x="470" y="341" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,682) scale(1,-1)" data-label-width="369.0">При Resume нужно обнаружить конфликт.</text>
+			<rect x="35" y="180" width="190.8571428571429" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="45" y="193" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,386) scale(1,-1)" data-label-width="172.86">Проверка</text>
+			<rect x="227.8571428571429" y="180" width="248.71428571428578" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="237.8571428571429" y="193" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,386) scale(1,-1)" data-label-width="230.71">Что сравнивают</text>
+			<rect x="478.57142857142867" y="180" width="364.42857142857156" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="488.57142857142867" y="193" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,386) scale(1,-1)" data-label-width="346.43">Ожидаемый результат</text>
+			<rect x="35" y="137" width="190.8571428571429" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="45" y="150" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,300) scale(1,-1)" data-label-width="172.86">ETag сущности</text>
+			<rect x="227.8571428571429" y="137" width="248.71428571428578" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="237.8571428571429" y="150" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,300) scale(1,-1)" data-label-width="230.71">Версию изменяемой записи</text>
+			<rect x="478.57142857142867" y="137" width="364.42857142857156" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="488.57142857142867" y="150" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,300) scale(1,-1)" data-label-width="346.43">Отказ при устаревшем If-Match</text>
+			<rect x="35" y="94" width="190.8571428571429" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="45" y="107" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,214) scale(1,-1)" data-label-width="172.86">total ETag</text>
+			<rect x="227.8571428571429" y="94" width="248.71428571428578" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="237.8571428571429" y="107" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,214) scale(1,-1)" data-label-width="230.71">Версию активного объекта</text>
+			<rect x="478.57142857142867" y="94" width="364.42857142857156" height="41" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="488.57142857142867" y="107" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,214) scale(1,-1)" data-label-width="346.43">Конфликт версий при Resume</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #442d1c; fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Проведите две проверки в независимых сеансах. Измените только активную позицию заказа</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">и убедитесь, что total ETag корня тоже изменился.</text>
 		</g>
 	</g>
 </svg>

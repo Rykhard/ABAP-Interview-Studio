@@ -8,7 +8,7 @@ The first part of the HTML contains the localized topic directory. The links use
 
 Start with six areas and a single level selection. Show a short description of each area and an accessible count for each topic. Keep level and topic order visible on return. A compact link to the last question is the only personalized content on the home screen.
 
-Use the short-answer list for scanning a topic. Keep examples, errors, sources and code one action away. Opening a full question retains the order of the previous filter, path or collection. A direct link uses the whole topic, grouped by section. Related links appear after the answer. Preserve modified link clicks and browser navigation.
+Use the short-answer list for scanning a topic. Align its heading with the directory and limit reading text to 76ch. Let code and diagrams use the available width. Keep examples, errors, sources and code one action away. Opening a full question retains the order of the previous filter, path or collection. A direct link uses the whole topic, grouped by section. Related links appear after the answer. Preserve modified link clicks and browser navigation.
 
 Keep the query when a reader opens Quick view. Give the preview its own action to open the full answer. Compare shows short decision criteria for curated pairs and the original question text, short answer and pitfall for two custom choices. Keep column labels visible while scrolling on a phone.
 
@@ -18,9 +18,11 @@ Zen hides navigation and keeps its exit in the header. Interview planning, rapid
 
 For portable copies opened directly from disk, use system fonts. The hosted version can request the supplied font subsets from its own origin. Both variants use the same sizes and line spacing.
 
-The shared palette lives in [theme.css](shared/theme.css). Both light and dark themes use one action color and a distinct neutral surface for reading. The starting palette uses white, a #F4F6FA canvas, #142D44 text and #0064D9 for primary actions. A filled button indicates a choice or primary action. An inset line and a pale background mark the active navigation item. Reserve green for positive states and warm colors for pitfalls.
+The shared palette lives in [theme.css](shared/theme.css). Both light and dark themes use one action color and a distinct neutral surface for reading. The starting palette uses white, a #F4F6FA canvas, #142D44 text and #0064D9 for primary actions. A filled button indicates a choice or primary action. An inset line and a pale background mark the active navigation item. Reserve green for positive states. Use a single blue rule and a pale background for an answer caveat. Keep warning colors for actions that require attention.
 
 Use the system Segoe family where available. Host the fallback Latin and Cyrillic text and monospaced fonts with their licenses. Maintain a readable column at each text size. Preserve whitespace and horizontal scrolling inside code. A narrow screen gets a lower navigation bar, full-width lists and an optional drawer. At larger widths a dedicated question list replaces the topic index during focused reading.
+
+In Explanation, put the short answer first, then a worked situation and a pitfall. Longer notes, sources and interview prompts are optional disclosures. In Code, lead with the listing and keep the same answer below it. Preserve open details when changing formats. Use `technical-text.js` for syntax such as annotations, field references and ABAP statements. When there is no code, emphasize at most two key concepts per passage.
 
 ## Interaction checks
 

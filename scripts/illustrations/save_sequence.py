@@ -1,6 +1,6 @@
 """Concrete RAP save phases and implementation ownership for RAP-05."""
 from reportlab.graphics.shapes import Drawing, Line
-from .modern import rect, txt, lines, arrow, make, INK, TEAL, AMBER, PALE, BG, MUTED, white
+from .modern import rect, txt, lines, arrow, make, INK, ACCENT, AMBER, PALE, BG, MUTED, white
 
 
 def build_save_sequence_visuals():
@@ -17,7 +17,7 @@ def build_save_sequence_visuals():
     ]
     for y, title, first, second in steps:
         rect(d, 28, y, 530, 80, white)
-        txt(d, 42, y + 57, title, 16, TEAL, True)
+        txt(d, 42, y + 57, title, 16, ACCENT, True)
         txt(d, 42, y + 34, first, 14)
         txt(d, 42, y + 13, second, 12, MUTED)
     arrow(d, 290, 579, 290, 565)
@@ -25,9 +25,9 @@ def build_save_sequence_visuals():
     arrow(d, 290, 333, 290, 319)
     arrow(d, 290, 233, 290, 169)
     rect(d, 30, 434, 526, 35, PALE)
-    txt(d, 43, 446, 'POINT OF NO RETURN: after all checks pass', 14, TEAL, True)
+    txt(d, 43, 446, 'POINT OF NO RETURN: after all checks pass', 14, ACCENT, True)
     rect(d, 30, 187, 526, 35, PALE)
-    txt(d, 43, 199, 'Transaction owner completes the database commit', 13, TEAL, True)
+    txt(d, 43, 199, 'Transaction owner completes the database commit', 13, ACCENT, True)
     rect(d, 606, 460, 246, 196, white)
     txt(d, 620, 630, 'Early failure path', 17, AMBER, True)
     lines(d, 620, 601, 'FINALIZE or CHECK_BEFORE_SAVE fails in any involved BO.', 29, 13)
@@ -36,7 +36,7 @@ def build_save_sequence_visuals():
     arrow(d, 560, 623, 602, 623, AMBER)
     arrow(d, 560, 524, 602, 524, AMBER)
     rect(d, 606, 238, 246, 186, white)
-    txt(d, 620, 397, 'Late save', 17, TEAL, True)
+    txt(d, 620, 397, 'Late save', 17, ACCENT, True)
     lines(d, 620, 371, 'Ordinary business checks must already have passed. A technical failure is not impossible.', 29, 13)
     lines(d, 620, 287, 'Special BAPI failure handling needs the documented saver and release support.', 29, 12, MUTED)
     txt(d, 28, 48, 'Remember: calculate -> check -> number -> write -> clear.', 17, INK, True)
@@ -60,7 +60,7 @@ def build_save_sequence_visuals():
     for i, (title, owner, hook) in enumerate(rows):
         y = 336 - i * 83
         rect(d, 28, y, 824, 72, white)
-        txt(d, 44, y + 48, title, 17, TEAL, True)
+        txt(d, 44, y + 48, title, 17, ACCENT, True)
         txt(d, 44, y + 25, owner, 14)
         txt(d, 44, y + 7, hook, 12, MUTED)
     txt(d, 28, 54, 'Example: add an audit row with additional save; do not replace managed order persistence.', 14, INK, True)

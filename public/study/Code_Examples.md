@@ -2,6 +2,154 @@
 
 Read these excerpts alongside their linked questions in the app. Select a step there to highlight the important lines. These are teaching fragments with stated prerequisites, not complete activated SAP applications.
 
+## Trace a classic function exit in sales order processing
+
+Start at the call site to see which data the exit can use.
+
+Questions: [ENH-04](https://abap-interview-studio.pages.dev/#q-ENH-04), [ENH-03](https://abap-interview-studio.pages.dev/#q-ENH-03), [RICEFW-03](https://abap-interview-studio.pages.dev/#q-RICEFW-03)
+
+**Where this belongs:** The host is SAPMV45A in classic SD. This excerpt uses the documented interface of EXIT_SAPMV45A_003 with illustrative caller variables of the corresponding types. Verify the interface in your release.
+
+```abap
+CALL CUSTOMER-FUNCTION '003'
+  EXPORTING
+    xvbak     = ls_header
+    xvbuk     = ls_status
+    xkomk     = ls_pricing
+  IMPORTING
+    lvf_subrc = result_code
+  TABLES
+    xvbfa     = lt_flow
+    xvbap     = lt_items
+    xvbup     = lt_item_status.
+```
+
+**Read it step by step:**
+
+1. **Find the function module** (lines 1): The program name SAPMV45A and suffix 003 identify EXIT_SAPMV45A_003. Check its enhancement in SMOD and the assigned project in CMOD.
+2. **Supply the header** (lines 2, 3, 4, 5): EXPORTING supplies the order header, status and pricing data. A function exit extends the processing logic without adding a screen or menu item.
+3. **Read the reply** (lines 6, 7): The caller receives the application result in result_code. This field is separate from the ABAP system field sy-subrc.
+4. **Pass the item tables** (lines 8, 9, 10, 11): The classic TABLES parameters carry the document flow, items and their statuses. Check the exit documentation before changing any rows.
+
+**What happens:** If the exit is inactive, ABAP skips the call. A breakpoint inside the function module stays silent and sy-subrc retains its previous value.
+
+**Scope:** Implement the designated customer include in the CMOD project. Leave the delivered call site unchanged.
+
+**Primary references:**
+
+- [SAP customer exits and CMOD projects](https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353525722.html)
+- [ABAP keyword documentation for CALL CUSTOMER-FUNCTION](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-customer-function)
+
+## Distinguish BAdI selection from the method call
+
+A single-use BAdI must resolve to one implementation before the amount can be checked.
+
+Questions: [ENH-06](https://abap-interview-studio.pages.dev/#q-ENH-06), [ENH-05](https://abap-interview-studio.pages.dev/#q-ENH-05), [ENH-07](https://abap-interview-studio.pages.dev/#q-ENH-07), [ENH-08](https://abap-interview-studio.pages.dev/#q-ENH-08), [ENH-09](https://abap-interview-studio.pages.dev/#q-ENH-09)
+
+**Where this belongs:** The host method uses a fictional single-use BAdI Z_AMOUNT_CHECK with a COUNTRY filter. Its VALIDATE method imports AMOUNT. The caller has compatible country_code and net_amount values and declares ZCX_CHECK_CONFIG, a custom exception whose constructor accepts PREVIOUS.
+
+```abap
+DATA lo_check TYPE REF TO z_amount_check.
+
+TRY.
+    GET BADI lo_check
+      FILTERS country = country_code.
+  CATCH cx_badi_not_implemented
+        cx_badi_multiply_implemented
+        INTO DATA(lx_selection).
+    RAISE EXCEPTION TYPE zcx_check_config
+      EXPORTING previous = lx_selection.
+ENDTRY.
+
+CALL BADI lo_check->validate
+  EXPORTING amount = net_amount.
+```
+
+**Read it step by step:**
+
+1. **Type the reference** (lines 1): The reference is typed with the BAdI definition. The caller has no dependency on a particular implementation class.
+2. **Select by country** (lines 4, 5): GET BADI evaluates the COUNTRY filter. When debugging, compare country_code with the conditions on active implementations.
+3. **Handle selection errors** (lines 6, 7, 8, 9, 10): If selection yields no implementation or more than one, the wrapper preserves the original exception in PREVIOUS. The caller can distinguish both causes.
+4. **Run the check** (lines 13, 14): CALL BADI invokes VALIDATE on the selected implementation. The amount is method input, while the country was a selection criterion.
+
+**What happens:** With one match, VALIDATE receives the amount. With no match and no applicable default or fallback, the caller receives ZCX_CHECK_CONFIG before VALIDATE can run.
+
+**Scope:** The catch block covers selection only. Handle business errors from VALIDATE according to its interface. A multiple-use BAdI has different selection rules.
+
+**Primary references:**
+
+- [ABAP kernel selection with GET BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi)
+- [Single and multiple use of a BAdI](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/e45c3642eca5033be10000000a1550b0.html)
+- [ABAP keyword documentation for CALL BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi)
+
+## Insert a step or replace the freight calculation
+
+The section contains the calculation and its limit check. The point follows both steps.
+
+Questions: [ENH-10](https://abap-interview-studio.pages.dev/#q-ENH-10), [RICEFW-04](https://abap-interview-studio.pages.dev/#q-RICEFW-04), [ENH-13](https://abap-interview-studio.pages.dev/#q-ENH-13)
+
+**Where this belongs:** This is the provider’s source in a custom classic ABAP program. Z_SHIPPING is an illustrative simple enhancement spot for source code. The amount fields are declared in one currency and freight is writable.
+
+```abap
+ENHANCEMENT-SECTION calculate_freight SPOTS z_shipping.
+  freight = base_fee + surcharge.
+  IF freight > fee_limit.
+    freight = fee_limit.
+  ENDIF.
+END-ENHANCEMENT-SECTION.
+
+ENHANCEMENT-POINT after_freight SPOTS z_shipping.
+```
+
+**Read it step by step:**
+
+1. **Locate the section** (lines 1, 6): The provider gives the section a name and associates it with Z_SHIPPING. An active replacement takes over every statement between the two markers.
+2. **Check the limit** (lines 2, 3, 4, 5): A replacement needs to preserve the limit if the business rule still applies. Compare this block again after an upgrade.
+3. **Find the insertion point** (lines 8): The provider explicitly marks a position for extra code, such as a trace of the final amount. Without an implementation the point adds no behavior.
+
+**What happens:** With a base fee of 90, a surcharge of 25 and a limit of 100, the original section produces 100. A replacement that only adds the two amounts produces 115.
+
+**Scope:** In a delivered SAP program, use the options already provided. Adding these declarations directly to SAP source would be a modification.
+
+**Primary references:**
+
+- [ABAP keyword documentation for ENHANCEMENT-POINT](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-point)
+- [ABAP keyword documentation for ENHANCEMENT-SECTION](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-section)
+
+## Trace an early return before an implicit enhancement
+
+Would a log entry inserted just before ENDMETHOD record every call?
+
+Questions: [ENH-11](https://abap-interview-studio.pages.dev/#q-ENH-11), [RICEFW-04](https://abap-interview-studio.pages.dev/#q-RICEFW-04)
+
+**Where this belongs:** This classic ABAP method has an implicit enhancement option immediately before ENDMETHOD. The method imports completed of type abap_bool and the three amounts saved_fee, base_fee and surcharge. It returns fee in the same currency.
+
+```abap
+METHOD recalculate_fee.
+  fee = saved_fee.
+  IF completed = abap_true.
+    RETURN.
+  ENDIF.
+
+  fee = base_fee + surcharge.
+ENDMETHOD.
+```
+
+**Read it step by step:**
+
+1. **Follow the completed order** (lines 2, 3, 4, 5): For a completed order the method returns the saved fee. RETURN leaves the method immediately.
+2. **Follow the open order** (lines 7): For an open order the recalculation replaces the saved value with the base fee plus the surcharge.
+3. **Locate the implicit option** (lines 8): The option is just before this line. Display implicit enhancement options in the ABAP Editor to see the position. It has no ENHANCEMENT-POINT declaration.
+
+**What happens:** With saved_fee = 80, base_fee = 90 and surcharge = 5, a completed order returns 80 and skips the proposed log entry. An open order reaches that position with 95.
+
+**Scope:** The excerpt shows the original method. No logging code has been added. An end-of-method source enhancement only runs on paths that reach its position.
+
+**Primary references:**
+
+- [Implicit enhancement options in ABAP source code](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html)
+- [ABAP keyword documentation for RETURN](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return)
+
 ## Give the business rule business values
 
 The eligibility calculation can run without an HTTP request, database row or RAP message object.
@@ -317,6 +465,211 @@ ENDCLASS.
 
 - [SAP: ABAP Unit fixtures and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/14_ABAP_Unit_Tests.md)
 - [SAP: Test attributes](https://help.sap.com/saphelp_gbt10/helpdata/EN/49/25667929ac16b7e10000000a42189d/content.htm?no_cache=true)
+
+## Filter storage locations by plant
+
+Use the plant already entered on a goods receipt to narrow the storage location list.
+
+Questions: [FIORI-06](https://abap-interview-studio.pages.dev/#q-FIORI-06)
+
+**Where this belongs:** A RAP service exposes this projection and ZI_StorageLocationVH. The root entity ZI_GoodsReceipt has the single key ReceiptID. Both entities expose Plant and StorageLocation.
+
+```sql
+define root view entity ZC_GoodsReceipt
+  provider contract transactional_query
+  as projection on ZI_GoodsReceipt
+{
+  key ReceiptID,
+      Plant,
+      @Consumption.valueHelpDefinition: [{
+        entity: {
+          name: 'ZI_StorageLocationVH',
+          element: 'StorageLocation'
+        },
+        additionalBinding: [{
+          localElement: 'Plant',
+          element: 'Plant',
+          usage: #FILTER
+        }]
+      }]
+      StorageLocation
+}
+```
+
+**Read it step by step:**
+
+1. **Choose the return field** (lines 7, 8, 9, 10, 18): The annotation on StorageLocation names the value help provider and the field to copy back when the user selects a row.
+2. **Pass the plant as a filter** (lines 12, 13, 14, 15): localElement refers to the receipt. element refers to the provider. With #FILTER, selecting a row leaves the plant unchanged.
+
+**What happens:** With Plant set to 1000, the value help lists storage locations for plant 1000.
+
+**Scope:** Check the plant and storage location together on save. A user can change the plant after choosing a storage location.
+
+**Primary references:**
+
+- [CDS consumption annotations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002)
+- [Value help in a RAP projection](https://help.sap.com/docs/abap-cloud/abap-rap/creating-consumption-view-and-business-services)
+
+## Subscribe once per view
+
+Refresh an order list once per event, even after the table renders again.
+
+Questions: [FIORI-17](https://abap-interview-studio.pages.dev/#q-FIORI-17)
+
+**Where this belongs:** Component.js declares sap/ui/core/EventBus as a dependency. The view contains a read-only table with local ID orders and an absolute OData V4 items binding.
+
+```javascript
+sap.ui.define(["sap/ui/core/mvc/Controller"], function (Controller) {
+  "use strict";
+  return Controller.extend("demo.controller.Orders", {
+    onInit() {
+      this._bus = this.getOwnerComponent().getEventBus();
+      this._bus.subscribe("Orders", "Changed", this._refresh, this);
+    },
+
+    _refresh() {
+      this.byId("orders").getBinding("items").refresh();
+    },
+
+    onExit() {
+      this._bus.unsubscribe("Orders", "Changed", this._refresh, this);
+    }
+  });
+});
+```
+
+**Read it step by step:**
+
+1. **Register in onInit** (lines 4, 5, 6): The controller subscribes once on the component’s event bus. Rendering the view again adds no listeners.
+2. **Refresh the binding** (lines 9, 10): The final argument to subscribe sets this inside _refresh to the controller, so byId can find the table.
+3. **Remove the same listener** (lines 13, 14): Reuse the channel, event, function and listener instance. Calling bind again here would create a different function.
+
+**What happens:** One Changed event on the Orders channel calls _refresh once for this view, even after several renders.
+
+**Scope:** onExit runs when the view is destroyed. Navigating away can leave a cached view subscribed.
+
+**Primary references:**
+
+- [SAPUI5 controller lifecycle](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/121b8e6337d147af9819129e428f1f75.html?locale=en-US&state=PRODUCTION&version=202310.000)
+- [Component event bus dependencies](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/28fcd55b04654977b63dacbee0552712.html?version=1.143)
+
+## Reuse one edit dialog per view
+
+Cache the promise before the first load finishes so a second call can share it.
+
+Questions: [FIORI-18](https://abap-interview-studio.pages.dev/#q-FIORI-18)
+
+**Where this belongs:** In SAPUI5 1.93 or later, demo.view.EditOrder is an XML fragment with one sap.m.Dialog root. The caller awaits getEditDialog(), sets the order context, opens the dialog and handles errors.
+
+```javascript
+sap.ui.define(["sap/ui/core/mvc/Controller"], function (Controller) {
+  "use strict";
+  return Controller.extend("demo.controller.OrderEditor", {
+    getEditDialog() {
+      if (!this._pDialog) {
+        this._pDialog = this.loadFragment({
+          name: "demo.view.EditOrder"
+        }).catch((error) => {
+          this._pDialog = undefined;
+          throw error;
+        });
+      }
+      return this._pDialog;
+    }
+  });
+});
+```
+
+**Read it step by step:**
+
+1. **Start one load** (lines 5, 6, 7): The controller holds the pending promise. By default, loadFragment prefixes control IDs with the view ID and adds the dialog to the view’s dependents.
+2. **Allow a retry** (lines 8, 9, 10): If loading fails, clear the cached promise and pass the error to the caller. A later call can try again.
+3. **Return the same promise** (lines 13): Both the first caller and a second caller get the same dialog instance once loading succeeds.
+
+**What happens:** Two calls during one load create a single set of fragment controls in this view.
+
+**Scope:** Use close() for reuse. If you destroy the dialog manually, clear the cached promise as well.
+
+**Primary references:**
+
+- [XML fragments and reusable dialogs](https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-instantiating-xml-fragments_bd9dc4a9-7c9f-40dc-967e-ff555716c0f1)
+
+## Validate quantity before updating the model
+
+Compare a fixed label, a changing total and an editable quantity in one XML view.
+
+Questions: [FIORI-21](https://abap-interview-studio.pages.dev/#q-FIORI-21), [FIORI-22](https://abap-interview-studio.pages.dev/#q-FIORI-22)
+
+**Where this belongs:** The default JSONModel already contains BuildLabel, Total and the number 2 in Quantity. The i18n model supplies the quantity label.
+
+```xml
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+  <VBox>
+    <Text text="{path: '/BuildLabel', mode: 'OneTime'}" />
+    <Text text="{path: '/Total', mode: 'OneWay'}" />
+    <Label text="{i18n>quantity}" labelFor="quantity" />
+    <Input id="quantity" value="{
+      path: '/Quantity',
+      mode: 'TwoWay',
+      type: 'sap.ui.model.type.Integer',
+      constraints: { minimum: 1 }
+    }" />
+  </VBox>
+</mvc:View>
+```
+
+**Read it step by step:**
+
+1. **Read once or follow changes** (lines 3, 4): OneTime keeps the initial build label. OneWay updates the displayed total when the model changes.
+2. **Allow edits** (lines 6, 7, 8): TwoWay lets the model update the input and lets a valid edit update /Quantity.
+3. **Parse and check** (lines 9, 10): The Integer type parses the text and checks the minimum before writing the value. A display formatter alone cannot validate input.
+
+**What happens:** Enter 0 and leave the field. Quantity stays at 2 in the model. Enter 3 and leave the field again. The model now holds 3.
+
+**Scope:** The binding does not calculate Total. Application logic must update that property when the quantity changes.
+
+**Primary references:**
+
+- [Models and binding modes in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-models_e8a80842-2cb6-48e3-86b3-321d324f8f2f)
+- [SAPUI5 binding types and validation](https://learning.sap.com/courses/developing-uis-with-sapui5-1/using-data-types_d37f74ff-4075-405e-a0ca-7c05baf8bf7b)
+
+## Read the first ten order IDs with OData V4
+
+Request a short preview without attaching a table or keeping a list binding alive.
+
+Questions: [FIORI-23](https://abap-interview-studio.pages.dev/#q-FIORI-23)
+
+**Where this belongs:** The SAPUI5 OData V4 model exposes /Orders with a unique, sortable OrderID. The caller awaits readOrderPreview(model) and handles request failures.
+
+```javascript
+async function readOrderPreview(model) {
+  const binding = model.bindList(
+    "/Orders", undefined, undefined, undefined,
+    { $select: "OrderID", $orderby: "OrderID" }
+  );
+  try {
+    const contexts = await binding.requestContexts(0, 10);
+    return contexts.map(context => context.getProperty("OrderID"));
+  } finally {
+    binding.destroy();
+  }
+}
+```
+
+**Read it step by step:**
+
+1. **Create a dedicated binding** (lines 2, 3, 4): The fifth argument sets query options. Request OrderID and sort by that unique field for a predictable first page.
+2. **Read a range of contexts** (lines 7, 8): requestContexts takes a start index and a length. Once the contexts arrive, getProperty reads the requested ID from each one.
+3. **Release the binding** (lines 9, 10): The function returns plain IDs. It can destroy its own temporary binding even if the request fails.
+
+**What happens:** The result is an array of up to ten order IDs in ascending order. If there are no orders, the array is empty.
+
+**Scope:** Only destroy a binding you own. Destroying a table’s binding would interrupt its updates.
+
+**Primary references:**
+
+- [Reading OData V4 data in a controller](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/17b30ac2d5474078be31e695e97450cc.html)
+- [Sorting an OData V4 list](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/d2ce3f51e5e34198b0c1a7f6ddd98def.html)
 
 ## Show order fields in two places
 
@@ -2793,7 +3146,7 @@ MODIFY ENTITIES OF zi_order
 
 **Read it step by step:**
 
-1. **O1 means this new parent** (lines 1, 6, 9): The child's %cid_ref points to the parent's %cid within this request. O1 is not a database key.
+1. **O1 means this new parent** (lines 1, 6, 9): The association row’s %cid_ref points to the new order’s %cid. O1 links the operations in this request. Each new item has its own %cid.
 2. **Create through the composition** (lines 7, 10, 11): CREATE BY _Items creates an item under that order. The item gets its own request label I1.
 3. **Map labels to returned keys** (lines 12, 13, 14): MAPPED connects successful creates to their generated identities. FAILED identifies rejected operations and REPORTED carries messages.
 
@@ -3179,7 +3532,7 @@ ENDIF.
 
 **Read it step by step:**
 
-1. **Check the general activity** (lines 1, 2, 3, 4, 5): ACTVT 02 means Change. BUKRS DUMMY skips the company-code field; it does not test access to every company code.
+1. **Check the general activity** (lines 1, 2, 3, 4, 5): ACTVT 02 means Change. ID 'BUKRS' DUMMY skips the company-code field. It does not test access to every company code.
 2. **Return the RAP decision** (lines 6, 7, 8, 9): Read sy-subrc immediately. A user with Change authority for company 1000 can pass this general check; the separate instance check must still evaluate each project.
 
 **What happens:** The result answers Update globally. It contains no project key and does not grant access to all projects.

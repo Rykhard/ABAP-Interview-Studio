@@ -4,7 +4,7 @@ Evaluate extensions against the target release. Practice explaining Clean Core l
 
 [Return to the study guide](../README.md) | [Study plan](../study/Study_Plan.md)
 
-## GOV-01 A project claims Level A because its frontend uses RAP. How would you assess the extension?
+## GOV-01 A team claims Level A because its UI consumes a RAP service. How would you assess the extension?
 
 **Level:** Senior
 

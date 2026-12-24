@@ -353,7 +353,8 @@ Use the supported tenant context, separate provider administration from customer
 
 **Read and verify this answer:**
 
-- [SAP ABAP development and multitenancy guidance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development) - In Multitenancy, check the prerequisites for tenant_mode = multi. Then test isolation between two consumers.
+- [SAP ABAP development and multitenancy guidance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development) - Check the multitenancy prerequisites for the selected service plan. Test isolation between two consumers.
+- [SAP ABAP Solution Service parameters](https://help.sap.com/docs/btp/sap-business-technology-platform/define-your-abap-solution) - Check for deprecated settings before reusing a configuration from an older project.
 
 <details>
 <summary>Visual: BTP account and runtime map</summary>
@@ -705,7 +706,7 @@ If the successor is missing on an older target, define a compatibility path or r
 
 **Read and verify this answer:**
 
-- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare Deprecated and Decommissioned. Which state still permits use while you move to a successor?
+- [SAP released APIs, contracts, visibility, and states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) - Compare Deprecated with Decommissioned. At object level, SAP currently specifies Decommissioned for remote APIs (C2).
 
 <details>
 <summary>Visual: RAP release and consumption gates</summary>
@@ -772,3 +773,4 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 - [SAP software component organization and lifecycle boundaries](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/software-components)
 - [SAP communication arrangements and scenarios](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/communication-arrangements)
 - [SAP ABAP development and multitenancy guidance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development)
+- [SAP ABAP Solution Service parameters](https://help.sap.com/docs/btp/sap-business-technology-platform/define-your-abap-solution)

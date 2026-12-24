@@ -8,7 +8,7 @@ const bank=JSON.parse(html.match(/<script id="toolData" type="application\/json"
 const byId=new Map(bank.questions.map(q=>[q.id,q]));
 
 test('interview prompts use canonical IDs, reasons, probes and bilingual answer keys',()=>{
-  assert.equal(bank.rapid.length,248);
+  assert.equal(bank.rapid.length,280);
   assert.equal(new Set(bank.rapid.map(item=>item.questionId)).size,bank.rapid.length);
   assert.equal(bank.rapid.filter(item=>item.correct).length,bank.rapid.length/2);
   for (const item of bank.rapid) {

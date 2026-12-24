@@ -405,7 +405,7 @@
     <ol class="plan-list">${list.map((q,i)=>`<li>
       <span class="counter">${String(i+1).padStart(2,'0')}</span>
       <div class="line-text"><div class="meta">${esc(topicTitle(q.topic))} · ${q.id}${revisit.has(q.id)?' · '+t('Revisit','Уточнить'):''}</div>
-        <p>${esc(text(q).question)}</p></div>
+        <p>${technicalText(text(q).question)}</p></div>
       <div class="edit-actions">
         ${editButton('up',i,t('Move up','Выше'),'up',!i)}
         ${editButton('down',i,t('Move down','Ниже'),'down',i===list.length-1)}
@@ -534,7 +534,7 @@
     answer=false; probe=false; notesOpen=false;
     runView();focus('sessionTitle');
   }
-  const lines=items=>`<ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`;
+  const lines=items=>`<ul>${items.map(item=>`<li>${technicalText(item)}</li>`).join('')}</ul>`;
   function runView() {
     const questions=plan.questions;
     const q=questions[current];
@@ -544,17 +544,17 @@
       ${frame(questions.length)}
       <section class="panel stage">
         <div class="meta"><span class="badge">${q.id}</span>${esc(topicTitle(q.topic))}</div>
-        <h1 tabindex="-1" id="sessionTitle">${esc(v.question)}</h1>
+        <h1 tabindex="-1" id="sessionTitle">${technicalText(v.question)}</h1>
         ${!questionsOnly?`<div class="stage-actions actions">
           <button aria-expanded="${answer}" id="toggleAnswer" aria-controls="answer">${icon('eye')}${answer?t('Hide answer','Скрыть ответ'):t('Answer guide','Ориентир ответа')}</button>
           <button aria-expanded="${probe}" id="toggleProbe" aria-controls="probe">${t('Follow-up','Уточнение')}</button>
         </div>
         <div id="probe" class="discussion" ${probe?'':'hidden'}><h2>${t('Ask next','Уточните')}</h2>${lines(followups)}</div>
         <div id="answer" class="discussion" ${answer?'':'hidden'}>
-          <h2>${t('Answer guide','Ориентир ответа')}</h2><p>${esc(v.answer)}</p>
+          <h2>${t('Answer guide','Ориентир ответа')}</h2><p>${technicalText(v.answer)}</p>
           ${v.signals?.length?`<h3>${t('Listen for','На что обратить внимание')}</h3>${lines(v.signals)}`:''}
-          <h3>${t('Common pitfall','Типичная ошибка')}</h3><p>${esc(v.pitfall)}</p>
-          ${v.evidence?`<h3>${t('Evidence','Чем подтвердить')}</h3><p>${esc(v.evidence)}</p>`:''}
+          <h3>${t('Common pitfall','Типичная ошибка')}</h3><p>${technicalText(v.pitfall)}</p>
+          ${v.evidence?`<h3>${t('Evidence','Чем подтвердить')}</h3><p>${technicalText(v.evidence)}</p>`:''}
           <p>${libraryLink(q)}</p>
         </div>`:''}
         <div class="actions spread session-nav">
@@ -614,7 +614,7 @@
         <p class="muted">${t('Marked to revisit','Уточнить позже')} · ${revisit.size}. ${t('Notes last until you replace the plan or leave this page.','Заметки исчезнут после замены плана или ухода со страницы.')}</p>
         <ol>${plan.questions.map((q,i)=>`<li>
           ${revisit.has(q.id)?`<span class="badge">${t('Revisit','Уточнить')}</span>`:''}
-          <button class="inline" data-review="${i}">${esc(text(q).question)}</button>
+          <button class="inline" data-review="${i}">${technicalText(text(q).question)}</button>
           ${notes.has(q.id)?`<p>${esc(notes.get(q.id))}</p>`:''}
         </li>`).join('')}</ol>
         <div class="actions"><button id="clearNotes">${t('Clear notes & marks','Очистить заметки и отметки')}</button>
@@ -675,7 +675,7 @@
           ${timed&&!answered?`<div class="flex timer"><span id="timeLeft"></span>
             ${label('pauseTimer',paused?t('Resume timer','Продолжить отсчёт'):t('Pause timer','Пауза'),paused?'play':'pause')}</div>`:''}
         </div>
-        <h1 id="sessionTitle" tabindex="-1">${esc(v.question)}</h1>
+        <h1 id="sessionTitle" tabindex="-1">${technicalText(v.question)}</h1>
         ${!answered?`<div class="actions responses">
           <button id="yes">${t('Yes','Да')}</button><button id="no">${t('No','Нет')}</button>
         </div><div class="actions spread rapid-mode">
@@ -688,8 +688,8 @@
         `<div class="discussion" id="feedback" role="status" tabindex="-1">
           <h2 class="${ok?'good':'warn'}">${icon(ok?'check':'close')}${ok?t('Correct','Верно'):t('Incorrect','Неверно')}</h2>
           <p>${t('Answer','Ответ')} · <strong>${item.correct?t('Yes','Да'):t('No','Нет')}</strong></p>
-          <p>${esc(v.why)}</p>
-          <h3>${t('Follow-up','Уточнение')}</h3><p>${esc(v.probe)}</p>
+          <p>${technicalText(v.why)}</p>
+          <h3>${t('Follow-up','Уточнение')}</h3><p>${technicalText(v.probe)}</p>
           <p>${libraryLink(q)}</p>
         </div>
         <div class="actions"><button id="nextRapid" class="primary">${last?t('See results','Итоги'):t('Next question','Следующий вопрос')}${icon('right')}</button></div>`}
@@ -753,9 +753,9 @@
         <div class="actions"><button id="backPlan">${t('Back to plan','К плану')}</button>
           <button class="primary" id="again">${icon('swap')}${customRound?t('Repeat round','Повторить блиц'):t('New round','Новый блиц')}</button></div>
         <div class="breakdown">${rows.sort((a,b)=>a.ok-b.ok).map(({item,ok,i})=>`<details>
-          <summary class="${ok?'good':'warn'}"><span>${icon(ok?'check':'close')}${i+1}. ${esc(text(item).question)}</span></summary>
-          <p>${t('Answer','Ответ')} · <strong>${item.correct?t('Yes','Да'):t('No','Нет')}</strong>. ${esc(text(item).why)}</p>
-          <p>${esc(text(item).probe)}</p><p>${libraryLink(byId.get(item.questionId))}</p>
+          <summary class="${ok?'good':'warn'}"><span>${icon(ok?'check':'close')}${i+1}. ${technicalText(text(item).question)}</span></summary>
+          <p>${t('Answer','Ответ')} · <strong>${item.correct?t('Yes','Да'):t('No','Нет')}</strong>. ${technicalText(text(item).why)}</p>
+          <p>${technicalText(text(item).probe)}</p><p>${libraryLink(byId.get(item.questionId))}</p>
         </details>`).join('')}</div>
       </section></div>`;
     $('again').onclick=()=>startQuick(customRound);$('backPlan').onclick=backToPlan;

@@ -190,7 +190,7 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 
 **Short answer:** Use managed RAP for the approval tables. If a compatible API must replace persistence for an entity, consider managed interaction with unmanaged save. Use fully unmanaged RAP only when the application must also handle interaction and buffering. Treat remote posting as a separate transaction.
 
-**Reasoning and example:** An approval saves locally, but posting in another system is unavailable. Keep a pending status, queue the posting after a successful save and use a stable reference to avoid creating a second document on retry.
+**Reasoning and example:** An approval saves locally, but posting in another system is unavailable. Save the pending posting request in the same transaction as the approval. Send it after commit. Reuse its identifier on retry so the receiver can detect duplicates.
 
 For a local API, check locks, permissions, numbering, buffering, update tasks and internal commits. Trace both a successful and a rejected approval. Additional save supplements managed persistence. Unmanaged save replaces it for the affected entity.
 
@@ -1042,7 +1042,7 @@ Review eligibility, behavior and delivery as separate evidence gates.
 
 </details>
 
-## GOV-01 A project claims Level A because its frontend uses RAP. How would you assess the extension?
+## GOV-01 A team claims Level A because its UI consumes a RAP service. How would you assess the extension?
 
 **Level:** Senior
 
@@ -1910,7 +1910,7 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Reasoning and example:** A user may edit projects in company code 1000 only. Instance authorization allows an edit to a project in 1000. A precheck must also consider a proposed move to 2000 if that move is forbidden.
 
-For authorization master ( global, instance ), get_global_authorizations receives requested_authorizations. get_instance_authorizations also receives keys and returns decisions by %tky. In AUTHORITY-CHECK, BUKRS DUMMY skips that field. Use the actual company code when the check depends on it.
+For authorization master ( global, instance ), get_global_authorizations receives requested_authorizations. get_instance_authorizations also receives keys and returns decisions by %tky. In AUTHORITY-CHECK, ID 'BUKRS' DUMMY skips that field. Use the actual company code when the check depends on it.
 
 Test creation and updates with forbidden values through the service. Separately test an authorized user editing a closed project. Feature control can disable that operation for business reasons.
 
@@ -2631,7 +2631,7 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Reasoning and example:** Two compatible BAPIs form one unit of work. Check exceptions and RETURN messages for both before committing. For remote calls, keep the same transaction context until commit or rollback.
 
-With WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.
+With WAIT set, the caller waits for V1 updates. Check RETURN from BAPI_TRANSACTION_COMMIT itself for an update failure. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.
 
 **Avoid this mistake:** A local COMMIT WORK cannot commit an unrelated remote session. In a RAP behavior handler, leave transaction control to RAP.
 

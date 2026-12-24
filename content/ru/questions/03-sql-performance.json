@@ -346,7 +346,7 @@
         {
           "title": "SAP ABAP COMMIT WORK and open cursors",
           "url": "https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000",
-          "note": "Уточните ограничения PACKAGE SIZE, доступность инструмента и правила работы с открытым курсором в вашей версии."
+          "note": "COMMIT WORK закрывает курсоры базы данных. Следующая попытка чтения через такой курсор может завершиться ошибкой."
         }
       ]
     }

@@ -10,14 +10,14 @@ from reportlab.graphics.shapes import (
 from reportlab.lib.colors import HexColor, white
 
 
-NAVY = HexColor("#122b3e")
-TEAL = HexColor("#126554")
-ORANGE = HexColor("#bf531f")
-BG = HexColor("#f4f7f5")
-PALE = HexColor("#e1eee8")
-WARM = HexColor("#f8e5d7")
-MUTED = HexColor("#526776")
-LINE = HexColor("#bccdc5")
+NAVY = HexColor("#142d44")
+ACCENT = HexColor("#0755b5")
+ORANGE = HexColor("#924008")
+BG = HexColor("#f4f6fa")
+PALE = HexColor("#ecf4ff")
+WARM = HexColor("#ffe8ce")
+MUTED = HexColor("#455e77")
+LINE = HexColor("#abc0d8")
 
 
 def _text(d, x, y, text, size=14, color=NAVY, bold=False, anchor="start"):
@@ -39,7 +39,7 @@ def _line(d, x1, y1, x2, y2, color=LINE, width=2):
     d.add(Line(x1, y1, x2, y2, strokeColor=color, strokeWidth=width))
 
 
-def _arrow(d, x1, y1, x2, y2, color=TEAL, width=2):
+def _arrow(d, x1, y1, x2, y2, color=ACCENT, width=2):
     import math
     _line(d, x1, y1, x2, y2, color, width)
     angle = math.atan2(y2 - y1, x2 - x1)
@@ -52,7 +52,7 @@ def _arrow(d, x1, y1, x2, y2, color=TEAL, width=2):
 def _base(title, subtitle):
     d = Drawing(880, 560)
     _rect(d, 1, 1, 878, 558, BG, BG, 0)
-    _rect(d, 26, 512, 7, 24, TEAL, TEAL, 2)
+    _rect(d, 26, 512, 7, 24, ACCENT, ACCENT, 2)
     _text(d, 46, 514, title, 26, bold=True)
     _text(d, 28, 483, subtitle, 14, MUTED)
     return d
@@ -94,7 +94,7 @@ def _internal_tables():
                           (310, "SORTED", "Ordered key lookup"),
                           (592, "HASHED", "Complete unique key")]:
         _rect(d, x, 111, 260, 348)
-        _text(d, x + 17, 432, title, 19, TEAL, True)
+        _text(d, x + 17, 432, title, 19, ACCENT, True)
         _text(d, x + 17, 409, tag, 13, MUTED)
     linear = [(str(i + 1), str(key), "match" if key == 50 else "")
               for i, key in enumerate([30, 70, 10, 20, 50, 40, 60])]
@@ -109,10 +109,10 @@ def _internal_tables():
     _rect(d, 619, 352, 82, 38, WARM, ORANGE, 5)
     _text(d, 660, 365, "key 50", 15, ORANGE, True, "middle")
     _arrow(d, 701, 371, 737, 371)
-    d.add(Circle(774, 371, 30, fillColor=PALE, strokeColor=TEAL, strokeWidth=2))
-    _text(d, 774, 366, "hash", 14, TEAL, True, "middle")
+    d.add(Circle(774, 371, 30, fillColor=PALE, strokeColor=ACCENT, strokeWidth=2))
+    _text(d, 774, 366, "hash", 14, ACCENT, True, "middle")
     d.add(PolyLine([774, 339, 774, 316, 652, 316, 652, 287],
-                   strokeColor=TEAL, strokeWidth=2))
+                   strokeColor=ACCENT, strokeWidth=2))
     _arrow(d, 652, 294, 652, 281)
     _table(d, 610, 280, [78, 143], ["Bucket", "Record key"],
            [("...", "..."), ("h(50)", "50  [match]"), ("...", "...")], [1], 32)
@@ -128,34 +128,34 @@ def _internal_tables():
 def _ddic():
     d = _base("DDIC: technical shape, business meaning, stored value",
               "One domain can support different data elements; a table column chooses its business meaning.")
-    _rect(d, 28, 251, 244, 206, PALE, TEAL)
-    _text(d, 47, 425, "DOMAIN", 19, TEAL, True)
+    _rect(d, 28, 251, 244, 206, PALE, ACCENT)
+    _text(d, 47, 425, "DOMAIN", 19, ACCENT, True)
     _text(d, 47, 397, "ZDOC_ID", 18, bold=True)
     _text(d, 47, 371, "Technical shape: CHAR(10)", 14)
     # Ten ruler slots make the domain's length a visible physical constraint.
     for i, char in enumerate("0000001234"):
         x = 47 + 20 * i
-        _rect(d, x, 320, 20, 32, white, TEAL, 0)
-        _text(d, x + 10, 330, char, 12, TEAL, False, "middle")
-    _text(d, 47, 284, "10 character positions", 14, TEAL)
+        _rect(d, x, 320, 20, 32, white, ACCENT, 0)
+        _text(d, x + 10, 330, char, 12, ACCENT, False, "middle")
+    _text(d, 47, 284, "10 character positions", 14, ACCENT)
     # Two label tags share a shape but attach different semantics.
     for y, name, label in [(355, "ZSALES_ORDER_ID", "Label: Sales order"),
                             (249, "ZDELIVERY_ID", "Label: Delivery")]:
         points = [341, y, 555, y, 575, y + 39, 555, y + 78, 341, y + 78]
-        d.add(Polygon(points, fillColor=white, strokeColor=TEAL, strokeWidth=1.5))
-        d.add(Circle(555, y + 39, 5, fillColor=PALE, strokeColor=TEAL))
+        d.add(Polygon(points, fillColor=white, strokeColor=ACCENT, strokeWidth=1.5))
+        d.add(Circle(555, y + 39, 5, fillColor=PALE, strokeColor=ACCENT))
         _text(d, 356, y + 50, name, 15, bold=True)
-        _text(d, 356, y + 26, label, 14, TEAL)
-    _text(d, 341, 451, "DATA ELEMENTS", 16, TEAL, True)
+        _text(d, 356, y + 26, label, 14, ACCENT)
+    _text(d, 341, 451, "DATA ELEMENTS", 16, ACCENT, True)
     _arrow(d, 274, 382, 331, 394)
     _arrow(d, 274, 329, 331, 288)
-    _text(d, 623, 451, "TABLE COLUMNS", 16, TEAL, True)
+    _text(d, 623, 451, "TABLE COLUMNS", 16, ACCENT, True)
     _table(d, 621, 425, [108, 120], ["ORDER_ID", "DELIVERY_ID"],
            [("0000001234", "0080000456"), ("0000001235", "0080000457"),
             ("0000001236", "0080000458")], row_height=35)
     _arrow(d, 580, 394, 612, 393)
     d.add(PolyLine([576, 288, 608, 288, 608, 270, 790, 270],
-                   strokeColor=TEAL, strokeWidth=2))
+                   strokeColor=ACCENT, strokeWidth=2))
     _arrow(d, 790, 270, 790, 282)
     _rect(d, 28, 90, 821, 119, white, LINE)
     _text(d, 47, 179, "Keep the concepts separate", 18, bold=True)
@@ -172,13 +172,13 @@ def _ddic():
 def _luw():
     d = _base("One business change can span several database LUWs",
               "Classic dialog example: intermediate reads, user interaction, then a coordinated final save.")
-    _rect(d, 78, 390, 727, 53, TEAL, TEAL, 10)
+    _rect(d, 78, 390, 727, 53, ACCENT, ACCENT, 10)
     _text(d, 442, 410, "SAP LUW: edit one business document", 20, white, True, "middle")
     for x, width, title, subtitle in [(78, 171, "DB LUW 1", "Read current state"),
                                       (358, 183, "DB LUW 2", "Read / validate"),
                                       (650, 155, "DB LUW 3", "Final writes")]:
-        _rect(d, x, 258, width, 88, white, TEAL, 7)
-        _text(d, x + width / 2, 316, title, 18, TEAL, True, "middle")
+        _rect(d, x, 258, width, 88, white, ACCENT, 7)
+        _text(d, x + width / 2, 316, title, 18, ACCENT, True, "middle")
         _text(d, x + width / 2, 288, subtitle, 14, anchor="middle")
         _line(d, x + width, 247, x + width, 356, ORANGE, 3)
         _text(d, x + width, 232, "DB commit", 12, ORANGE, False, "middle")
@@ -228,26 +228,26 @@ def _oo():
         _line(d, 63, 275 - i * 12, 145, 275 - i * 12, PALE, 4)
     d.add(Circle(261, 259, 13, fillColor=PALE, strokeColor=PALE))
     _text(d, 174, 183, "Business rules", 16, bold=True, anchor="middle")
-    _rect(d, 306, 280, 118, 75, PALE, TEAL, 8)
+    _rect(d, 306, 280, 118, 75, PALE, ACCENT, 8)
     _rect(d, 401, 296, 8, 13, NAVY, NAVY, 1)
     _rect(d, 401, 326, 8, 13, NAVY, NAVY, 1)
-    _text(d, 365, 370, "INTERFACE", 14, TEAL, True, "middle")
-    _text(d, 365, 317, "read( )", 16, TEAL, True, "middle")
-    _text(d, 364, 257, "Same contract", 14, TEAL, True, "middle")
+    _text(d, 365, 370, "INTERFACE", 14, ACCENT, True, "middle")
+    _text(d, 365, 317, "read( )", 16, ACCENT, True, "middle")
+    _text(d, 364, 257, "Same contract", 14, ACCENT, True, "middle")
     # Only one dependency is selected for each service instance.
     d.add(PolyLine([427, 318, 468, 318, 468, 396, 522, 396],
-                   strokeColor=TEAL, strokeWidth=3))
+                   strokeColor=ACCENT, strokeWidth=3))
     d.add(PolyLine([468, 318, 468, 218, 522, 218],
                    strokeColor=ORANGE, strokeWidth=3))
     _text(d, 468, 286, "OR", 14, MUTED, True, "middle")
-    _plug(d, 540, 375, TEAL, "DB")
+    _plug(d, 540, 375, ACCENT, "DB")
     _plug(d, 540, 197, ORANGE, "TEST")
     # A database cylinder and a fixture tray show tangible different back ends.
-    _rect(d, 650, 339, 145, 76, PALE, TEAL, 0)
-    d.add(Ellipse(722.5, 415, 72.5, 17, fillColor=PALE, strokeColor=TEAL, strokeWidth=2))
-    d.add(Ellipse(722.5, 339, 72.5, 17, fillColor=PALE, strokeColor=TEAL, strokeWidth=2))
-    _text(d, 722, 375, "Database", 18, TEAL, True, "middle")
-    _text(d, 722, 303, "Production adapter", 16, TEAL, True, "middle")
+    _rect(d, 650, 339, 145, 76, PALE, ACCENT, 0)
+    d.add(Ellipse(722.5, 415, 72.5, 17, fillColor=PALE, strokeColor=ACCENT, strokeWidth=2))
+    d.add(Ellipse(722.5, 339, 72.5, 17, fillColor=PALE, strokeColor=ACCENT, strokeWidth=2))
+    _text(d, 722, 375, "Database", 18, ACCENT, True, "middle")
+    _text(d, 722, 303, "Production adapter", 16, ACCENT, True, "middle")
     _rect(d, 650, 171, 145, 89, WARM, ORANGE, 5)
     for i in range(3):
         _rect(d, 666, 229 - i * 21, 112, 14, white, ORANGE, 2)
@@ -263,24 +263,24 @@ def _oo():
 def _joins():
     d = _base("A join repeats the header once for every matching item",
               "Example: sum the order totals before and after a one-to-many join. All amounts are EUR.")
-    _text(d, 28, 448, "ORDERS: 2 rows", 18, TEAL, True)
+    _text(d, 28, 448, "ORDERS: 2 rows", 18, ACCENT, True)
     _table(d, 28, 432, [110, 156, 108], ["Order", "Header total", "Currency"],
            [(10, 100, "EUR"), (20, 80, "EUR")], row_height=30)
-    _text(d, 486, 448, "ITEMS: 3 rows", 18, TEAL, True)
+    _text(d, 486, 448, "ITEMS: 3 rows", 18, ACCENT, True)
     _table(d, 486, 432, [117, 118, 113], ["Order", "Item", "Product"],
            [(10, 1, "A"), (10, 2, "B"), (20, 1, "C")], row_height=30)
     _text(d, 28, 316, "JOIN ON order ID", 15, MUTED, True)
     _arrow(d, 211, 310, 211, 282)
-    _text(d, 28, 280, "RESULT: 3 rows", 18, TEAL, True)
+    _text(d, 28, 280, "RESULT: 3 rows", 18, ACCENT, True)
     _table(d, 28, 263, [110, 110, 156, 108], ["Order", "Item", "Header total", "Currency"],
            [(10, 1, 100, "EUR"), (10, 2, 100, "EUR"), (20, 1, 80, "EUR")], [0, 1], 31)
     # The duplicate is visible as two orange coins with the same label.
     for cx, value in [(584, "100"), (654, "100"), (724, "80")]:
         d.add(Circle(cx, 220, 28, fillColor=WARM if value == "100" else PALE,
-                     strokeColor=ORANGE if value == "100" else TEAL, strokeWidth=2))
-        _text(d, cx, 215, value, 16, ORANGE if value == "100" else TEAL, True, "middle")
+                     strokeColor=ORANGE if value == "100" else ACCENT, strokeWidth=2))
+        _text(d, cx, 215, value, 16, ORANGE if value == "100" else ACCENT, True, "middle")
     _text(d, 655, 169, "Joined sum = 280", 20, ORANGE, True, "middle")
-    _text(d, 655, 141, "Actual order total = 180", 16, TEAL, True, "middle")
+    _text(d, 655, 141, "Actual order total = 180", 16, ACCENT, True, "middle")
     _rect(d, 28, 64, 806, 56, white, LINE, 6)
     _text(d, 42, 99, "Fix the grain: aggregate at the intended business level before combining results.", 14, bold=True)
     _text(d, 42, 78, "SUM(DISTINCT amount) is not a general fix: different orders can have equal totals.", 13, ORANGE)
@@ -306,37 +306,37 @@ def _performance():
     titles = ["DATABASE", "ABAP CPU", "ROWS / MEMORY", "ROUND TRIPS"]
     for x, title in zip(xs, titles):
         _rect(d, x, 178, 190, 274, white, LINE, 12)
-        _text(d, x + 95, 427, title, 15, TEAL, True, "middle")
+        _text(d, x + 95, 427, title, 15, ACCENT, True, "middle")
     # SQL cylinder with magnifying lens.
-    _rect(d, 65, 335, 88, 57, PALE, TEAL, 0)
-    d.add(Ellipse(109, 392, 44, 12, fillColor=PALE, strokeColor=TEAL, strokeWidth=2))
-    d.add(Ellipse(109, 335, 44, 12, fillColor=PALE, strokeColor=TEAL, strokeWidth=2))
+    _rect(d, 65, 335, 88, 57, PALE, ACCENT, 0)
+    d.add(Ellipse(109, 392, 44, 12, fillColor=PALE, strokeColor=ACCENT, strokeWidth=2))
+    d.add(Ellipse(109, 335, 44, 12, fillColor=PALE, strokeColor=ACCENT, strokeWidth=2))
     d.add(Circle(147, 350, 23, fillColor=white, strokeColor=ORANGE, strokeWidth=3))
     _line(d, 163, 333, 177, 319, ORANGE, 5)
     _text(d, 147, 346, "SQL", 12, ORANGE, True, "middle")
     _lines(d, 43, 293, ["Trace + execution plan", "Calls, rows, total cost", "ST05 / SQL Monitor", "Inspect filters / joins"], 13, leading=25)
     # A chip plus stopwatch depicts computation rather than SQL speed.
-    _rect(d, 262, 342, 47, 48, PALE, TEAL, 4)
+    _rect(d, 262, 342, 47, 48, PALE, ACCENT, 4)
     for y in [349, 361, 373, 385]:
-        _line(d, 255, y, 262, y, TEAL)
-        _line(d, 309, y, 316, y, TEAL)
-    _text(d, 285, 361, "CPU", 12, TEAL, True, "middle")
+        _line(d, 255, y, 262, y, ACCENT)
+        _line(d, 309, y, 316, y, ACCENT)
+    _text(d, 285, 361, "CPU", 12, ACCENT, True, "middle")
     _stopwatch(d, 364, 362, ORANGE)
     _lines(d, 254, 293, ["Runtime + call tree", "SAT / supported profiler", "Loops, copies, calls", "Find repeated work"], 13, leading=25)
     # A stack of rows visually emphasizes volume and projection.
     for i in range(5):
         _rect(d, 475 + i * 5, 331 + i * 12, 123, 28, PALE if i < 4 else WARM,
-              TEAL if i < 4 else ORANGE, 3)
+              ACCENT if i < 4 else ORANGE, 3)
     _lines(d, 465, 293, ["Inspect result volume", "Needed rows / columns?", "Bounded payload?", "Check memory growth"], 13, leading=25)
     # Small endpoints and repeated packets illustrate chatty access.
-    _rect(d, 678, 341, 38, 54, PALE, TEAL, 4)
-    _rect(d, 810, 341, 25, 54, PALE, TEAL, 4)
+    _rect(d, 678, 341, 38, 54, PALE, ACCENT, 4)
+    _rect(d, 810, 341, 25, 54, PALE, ACCENT, 4)
     for y in [349, 367, 385]:
         _arrow(d, 720, y, 803, y, ORANGE, 1.4)
     _text(d, 697, 320, "Caller", 12, MUTED, False, "middle")
     _text(d, 817, 320, "Target", 12, MUTED, False, "middle")
     _lines(d, 676, 293, ["Trace request count", "Latency and payload", "Repeated small calls?", "Check safe batching"], 13, leading=25)
-    _rect(d, 28, 75, 823, 74, TEAL, TEAL, 8)
+    _rect(d, 28, 75, 823, 74, ACCENT, ACCENT, 8)
     _text(d, 440, 119, "Baseline  >  Locate the cost  >  Change one cause  >  Re-measure", 18,
           white, True, "middle")
     _text(d, 440, 92, "Use representative data and verify identical business results after the change.", 14,

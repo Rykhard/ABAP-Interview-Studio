@@ -39,7 +39,8 @@ class CurriculumTests(unittest.TestCase):
         skills = self.curriculum['skills']
         self.assertEqual(len(skills), 6)
         catalog = {s['id']: s['topics'] for s in skills}
-        self.assertEqual(catalog['data'], ['cds', 'sql'])
+        self.assertEqual(catalog['data'], ['cds', 'sql', 'odata'])
+        self.assertEqual(catalog['applications'], ['rap', 'fiori', 'workflow'])
         self.assertIn('forms', catalog['interfaces'])
         self.assertIn('iam', catalog['platform'])
         self.assertTrue(all(2 <= len(s['topics']) <= 3 for s in skills))

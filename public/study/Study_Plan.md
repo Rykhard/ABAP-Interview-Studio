@@ -1,6 +1,6 @@
 # Choose a learning route
 
-The library has 425 questions in 17 topics in six subject areas, 28 guided lessons and 148 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
+The library has 455 questions in 18 topics across six subject areas, 28 guided lessons and 156 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
 
 ## Find a question
 
@@ -22,7 +22,9 @@ The library has 425 questions in 17 topics in six subject areas, 28 guided lesso
 | --- | --- | --- |
 | Review language and SQL | [ABAP](https://abap-interview-studio.pages.dev/#topic=abap) and [SQL](https://abap-interview-studio.pages.dev/#topic=sql) | How would you choose a table key and avoid repeated database calls? |
 | Explain a RAP save | [RAP](https://abap-interview-studio.pages.dev/#topic=rap) | Which checks can reject the change, and who controls the commit? |
+| Extend an SAP process | [ABAP enhancements](https://abap-interview-studio.pages.dev/#topic=extensions) | Which exit, BAdI or enhancement option runs at the right point, and who owns the transaction? |
 | Discuss a Fiori screen | [SAP Fiori and SAPUI5](https://abap-interview-studio.pages.dev/#topic=fiori) | Which behavior comes from annotations, which from the binding, and which belongs on the server? |
+| Debug a UI5 app | [SAPUI5 lifecycle](https://abap-interview-studio.pages.dev/#q-FIORI-17) and [list bindings](https://abap-interview-studio.pages.dev/#q-FIORI-23) | Is the extra request caused by a second event handler or a second binding? |
 | Select an interface | [OData and RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13) | What does the consumer need, where does the transaction end, and how will it handle a partial failure? |
 | Prepare for an architect interview | [Architecture](https://abap-interview-studio.pages.dev/#topic=architect) | Which business constraints drive the design, what can fail, and what evidence will demonstrate recovery? |
 | Review access and identity | [IAM](https://abap-interview-studio.pages.dev/#topic=iam) | Is a missing tile a launchpad issue, a catalog issue or a restriction on data? |

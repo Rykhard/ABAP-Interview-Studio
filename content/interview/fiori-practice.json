@@ -1,0 +1,226 @@
+[
+  {
+    "questionId": "FIORI-11",
+    "correct": true,
+    "en": {
+      "question": "Can a local UI.LineItem in one Fiori elements app hide columns that the service supplies?",
+      "why": "A local annotation with the same target, term and qualifier can replace the whole list of columns.",
+      "probe": "Which two sources would you compare to find the missing columns?"
+    },
+    "ru": {
+      "question": "Могут ли в одном приложении Fiori elements пропасть столбцы сервиса из-за локальной аннотации UI.LineItem?",
+      "why": "При совпадении цели, термина и квалификатора локальная аннотация может заменить весь список столбцов.",
+      "probe": "Какие два источника вы сравните, чтобы найти пропавшие столбцы?"
+    }
+  },
+  {
+    "questionId": "FIORI-12",
+    "correct": true,
+    "en": {
+      "question": "A column disappears for one buyer. Could a saved table variant explain it?",
+      "why": "Personalization can change column visibility for an individual user.",
+      "probe": "What would you compare in the standard variant?"
+    },
+    "ru": {
+      "question": "Столбец пропал у одного закупщика. Может ли причина быть в сохранённом варианте таблицы?",
+      "why": "Пользователь может изменить видимость столбцов в своих настройках.",
+      "probe": "Что вы сравните в стандартном варианте?"
+    }
+  },
+  {
+    "questionId": "FIORI-13",
+    "correct": false,
+    "en": {
+      "question": "Will sorting by status in UI.PresentationVariant exclude closed orders from a List Report?",
+      "why": "Sorting changes the order of the rows. A filter selects which statuses to include.",
+      "probe": "Which annotation could supply the initial status filter?"
+    },
+    "ru": {
+      "question": "Исключит ли сортировка по статусу в UI.PresentationVariant закрытые заказы из List Report?",
+      "why": "Сортировка меняет порядок строк. Для отбора по статусу нужен фильтр.",
+      "probe": "В какой аннотации можно задать начальный фильтр по статусу?"
+    }
+  },
+  {
+    "questionId": "FIORI-14",
+    "correct": true,
+    "en": {
+      "question": "In Fiori elements for OData V4, can Core.OperationAvailable disable Approve for a single selected order?",
+      "why": "The annotation can point to a Boolean property that is false for that order.",
+      "probe": "Where would you look for the actual value returned for the selection?"
+    },
+    "ru": {
+      "question": "Может ли Core.OperationAvailable отключить действие «Согласовать» для выбранного заказа в Fiori elements для OData V4?",
+      "why": "Аннотация может ссылаться на логическое поле, которое для этого заказа содержит false.",
+      "probe": "Где посмотреть, какое значение пришло для выбранной записи?"
+    }
+  },
+  {
+    "questionId": "FIORI-15",
+    "correct": false,
+    "en": {
+      "question": "Is the generated ID of a Fiori elements toolbar button a stable extension API?",
+      "why": "An upgrade can change internal IDs. Use a documented extension point and public API for the supported page type.",
+      "probe": "How would you pass the selected order to a custom action?"
+    },
+    "ru": {
+      "question": "Можно ли использовать сгенерированный ID кнопки Fiori elements как стабильный API для расширений?",
+      "why": "После обновления внутренний ID может измениться. Для нужного типа страницы найдите документированную точку расширения и публичный API.",
+      "probe": "Как передать выбранный заказ в собственное действие?"
+    }
+  },
+  {
+    "questionId": "FIORI-16",
+    "correct": false,
+    "en": {
+      "question": "Does @Semantics.amount.currencyCode convert a CDS amount to the user’s currency?",
+      "why": "The annotation identifies the currency field that describes the amount. The numeric value stays in its original currency.",
+      "probe": "Which two fields would you check in the service response?"
+    },
+    "ru": {
+      "question": "Преобразует ли аннотация CDS @Semantics.amount.currencyCode сумму в валюту пользователя?",
+      "why": "Аннотация указывает на поле с кодом валюты суммы. Число остаётся в исходной валюте.",
+      "probe": "Какие два поля проверите в ответе сервиса?"
+    }
+  },
+  {
+    "questionId": "FIORI-17",
+    "correct": true,
+    "en": {
+      "question": "Can onAfterRendering run several times for the same SAPUI5 view instance?",
+      "why": "Each render can run the hook again. Repeating an event subscription there can create duplicate listeners.",
+      "probe": "Where would you subscribe once and detach the listener later?"
+    },
+    "ru": {
+      "question": "Может ли onAfterRendering выполниться несколько раз для одного экземпляра представления SAPUI5?",
+      "why": "Метод может вызываться при каждой отрисовке. Повторная подписка в нём может создать несколько обработчиков одного события.",
+      "probe": "Где оформить подписку один раз и где её снять?"
+    }
+  },
+  {
+    "questionId": "FIORI-18",
+    "correct": false,
+    "en": {
+      "question": "Two clicks start loading a dialog fragment. Does caching the dialog after loading prevent duplicate creation?",
+      "why": "A second click can arrive while the first load is pending. Cache the promise immediately and reuse it.",
+      "probe": "How would you test this with a slow first load?"
+    },
+    "ru": {
+      "question": "Двойной клик запускает загрузку фрагмента. Достаточно ли сохранить в кэше уже готовый диалог, чтобы он не создался дважды?",
+      "why": "Второе нажатие может произойти до конца первой загрузки. Сразу сохраните возвращённый промис и используйте его повторно.",
+      "probe": "Как проверить это при медленной первой загрузке?"
+    }
+  },
+  {
+    "questionId": "FIORI-19",
+    "correct": false,
+    "en": {
+      "question": "Can an SAPUI5 detail link opened in a fresh tab rely on the previous tab’s list selection to identify the order?",
+      "why": "The new tab has no previous list selection. Include the key in the route and bind the page when the route matches.",
+      "probe": "Why is a visible row number a poor choice for this route?"
+    },
+    "ru": {
+      "question": "Страницу заказа SAPUI5 открыли по ссылке в новой вкладке. Можно ли определять заказ по выбору строки в предыдущей вкладке?",
+      "why": "В новой вкладке нет выбранной строки. Передайте ключ в маршруте и привяжите страницу по параметру маршрута.",
+      "probe": "Чем плох номер строки на экране в качестве параметра маршрута?"
+    }
+  },
+  {
+    "questionId": "FIORI-20",
+    "correct": true,
+    "en": {
+      "question": "Can a relative Items binding follow a change of the parent order in a JSONModel?",
+      "why": "The list resolves its path against the inherited binding context of the order.",
+      "probe": "What would happen with the absolute path /Orders/0/Items?"
+    },
+    "ru": {
+      "question": "Может ли относительная привязка Items в JSONModel следовать за сменой родительского заказа?",
+      "why": "Путь списка вычисляется относительно контекста привязки, унаследованного от заказа.",
+      "probe": "Что изменится, если задать абсолютный путь /Orders/0/Items?"
+    }
+  },
+  {
+    "questionId": "FIORI-21",
+    "correct": false,
+    "en": {
+      "question": "With OneWay binding, does editing a quantity in the input write it back to the JSONModel?",
+      "why": "OneWay propagates model changes to the control. TwoWay also propagates valid edits back to the model.",
+      "probe": "How would you check the model value after the edit?"
+    },
+    "ru": {
+      "question": "Запишет ли привязка OneWay в JSONModel количество, которое пользователь изменил в поле ввода?",
+      "why": "При OneWay изменения передаются из модели в элемент управления. При TwoWay допустимые правки передаются и обратно.",
+      "probe": "Как проверить значение в модели после правки?"
+    }
+  },
+  {
+    "questionId": "FIORI-22",
+    "correct": false,
+    "en": {
+      "question": "Can a display formatter parse a user’s edited amount back into the bound model property?",
+      "why": "A formatter provides one-way conversion. A binding type can parse input and validate it.",
+      "probe": "Which input would you use to test a validation failure?"
+    },
+    "ru": {
+      "question": "Может ли форматтер SAPUI5 при редактировании суммы преобразовать ввод обратно в значение свойства модели?",
+      "why": "Форматтер преобразует данные в одну сторону. Тип привязки умеет разбирать ввод и проверять его.",
+      "probe": "Какое значение вы введёте, чтобы проверить ошибку валидации?"
+    }
+  },
+  {
+    "questionId": "FIORI-23",
+    "correct": true,
+    "en": {
+      "question": "In SAPUI5 OData V4, does await oBinding.requestContexts(0, 10) on a list binding return an array of contexts?",
+      "why": "The promise resolves to binding contexts. Each context represents a list entry.",
+      "probe": "How would you read a property that has already been loaded?"
+    },
+    "ru": {
+      "question": "В SAPUI5 OData V4 oBinding — привязка списка. Вернёт ли await oBinding.requestContexts(0, 10) массив контекстов?",
+      "why": "После выполнения промиса доступен массив. Каждый контекст соответствует записи списка.",
+      "probe": "Как прочитать уже загруженное свойство?"
+    }
+  },
+  {
+    "questionId": "FIORI-24",
+    "correct": true,
+    "en": {
+      "question": "Can an OData V4 error appear in the SAPUI5 message list without marking an input field?",
+      "why": "The message target must identify the bound property on the correct entity for the field to be marked.",
+      "probe": "What would you compare if only the quantity on order 4711 is invalid?"
+    },
+    "ru": {
+      "question": "Может ли ошибка OData V4 попасть в список сообщений SAPUI5 без подсветки поля ввода?",
+      "why": "Для подсветки поля сообщение должно указывать на привязанное свойство нужной записи.",
+      "probe": "Что вы сравните, если неверно только количество в заказе 4711?"
+    }
+  },
+  {
+    "questionId": "FIORI-25",
+    "correct": false,
+    "en": {
+      "question": "A JSONModel has already loaded 600 items. Will enabling growing on sap.m.Table reduce that initial download?",
+      "why": "The data has already reached the client. Growing can reduce the number of rows rendered at first.",
+      "probe": "How would you separate network time from rendering time?"
+    },
+    "ru": {
+      "question": "В JSONModel загрузили 600 позиций. Уменьшит ли включение growing для sap.m.Table объём этой загрузки?",
+      "why": "Данные уже пришли на клиент. С помощью growing можно сократить число строк при первой отрисовке.",
+      "probe": "Как отделить время передачи данных от времени отрисовки?"
+    }
+  },
+  {
+    "questionId": "FIORI-26",
+    "correct": true,
+    "en": {
+      "question": "Can OPA5 wait for a detail page to show a particular order before checking its status?",
+      "why": "Use waitFor with a condition that identifies the expected page and order.",
+      "probe": "What remains untested if the journey uses a mock service?"
+    },
+    "ru": {
+      "question": "Может ли OPA5 дождаться появления нужного заказа на странице и затем проверить его статус?",
+      "why": "В waitFor задайте условие, которое проверяет страницу и номер ожидаемого заказа.",
+      "probe": "Что останется непроверенным, если тест использует имитацию сервиса?"
+    }
+  }
+]

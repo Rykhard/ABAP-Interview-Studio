@@ -26,7 +26,7 @@
       "level": "Core",
       "question": "What makes a useful ABAP Unit test?",
       "answer": "A useful ABAP Unit test checks one observable rule with known inputs and an explicit expected result. I isolate external dependencies and give each test fresh data. I include boundaries and failures so the test can catch a realistic regression.",
-      "detail": "A booking may start and end on the same day. I test a normal range, two equal dates and an end date before the start. Only the last case should fail, and the assertion should check the reason for rejection.\n\nIf the rule depends on today's date, I supply a fixed date. I create mutable test data in setup so a test can run alone or in any order. The test name describes the expected behavior.",
+      "detail": "A booking may start and end on the same day. I test a normal range, two equal dates and an end date before the start. Only the last booking should be rejected. Check the reason for rejection in the assertion.\n\nIf the rule depends on today's date, I supply a fixed date. I create mutable test data in setup so a test can run alone or in any order. The test name describes the expected behavior.",
       "pitfall": "A test can execute every statement and still miss an incorrect total. Check the expected result and boundary cases.",
       "references": [
         {
@@ -169,10 +169,10 @@
     {
       "id": "TEST-09",
       "level": "Advanced",
-      "question": "How would you investigate a production defect?",
-      "answer": "I capture the symptom, time, affected users, inputs and deployed version. Authorized logs, dumps and traces help separate code defects from data or configuration problems. I reproduce the issue safely, then test the fix against the failure and the ordinary success path.",
-      "detail": "A user sees occasional duplicate documents. I compare request IDs, timeout logs and commit times. If the first request committed before its response timed out, retrying it may have created a second document. I collect only the evidence needed to follow that sequence.\n\nI reproduce the retry in a test and verify that it returns the first result without posting again. I record confirmed causes separately from remaining hypotheses.",
-      "pitfall": "A plausible explanation without evidence should not be presented as a confirmed root cause.",
+      "question": "A document was posted twice after a timeout. How do you investigate and test the fix?",
+      "answer": "Match the caller's attempts to the receiver’s postings by business key and request ID. Check whether the first attempt committed before the timeout. Reproduce the lost response in a test and verify that a retry creates no second document.",
+      "detail": "A caller sends request R7. The receiver saves document 42, but the reply is lost. For an idempotent API, replay R7 and check both the returned reference and the number of postings. A second success response alone proves little.\n\nAlso test a failure before the first save. A retry should still be able to create the missing document. Verify that a new, legitimate request with a different key is processed separately.",
+      "pitfall": "A timeout leaves the outcome uncertain. Check the original posting before retrying an operation that can create a duplicate.",
       "references": [
         {
           "title": "SAP RAP documentation",

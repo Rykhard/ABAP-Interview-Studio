@@ -1,0 +1,165 @@
+/* Explanation, full answers and recall use one reading measure.
+   Diagrams and code can use the full width of the card. */
+#view .reading-flow,
+#view .brief-notes {
+  --prose: var(--reading-size);
+  --measure: 76ch;
+  --block-gap: 20px;
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#view .reading-layout.reading-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--block-gap);
+  width: 100%;
+  margin: 0;
+}
+#view .reading-flow > * {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+#view .reading-flow :is(.answer-summary,.answer-reasoning,.answer-details,.trap),
+#view .brief-notes > :is(p,ol),
+#view .reading-flow .explanation-steps {
+  font-size: var(--prose);
+  line-height: 1.65;
+  max-width: var(--measure);
+}
+#view .reading-flow :is(.answer-summary,.answer-reasoning,.answer-details,.trap) p,
+#view .brief-notes > p,
+#view .explanation-steps p {
+  margin: 0 0 .8em;
+  font-size: var(--prose);
+  line-height: 1.65;
+}
+#view .reading-flow p:last-child,
+#view .explanation-steps p:last-child { margin-bottom: 0 }
+#view :is(.brief-notes,.reading-flow) .label,
+#view .trap > strong,
+#view .brief-pitfall > strong,
+.preview-answer .brief-pitfall > strong {
+  display: block;
+  margin: 0 0 6px;
+  font: 600 15px/1.45 var(--studio-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--deep);
+}
+#view :is(.brief-notes,.reading-flow) .rubric .label { margin-top: 16px }
+#view .reading-flow .rubric { margin: 0 }
+#view .reading-flow .answer-details ul { padding-inline-start: 1.25em; margin: 4px 0 12px }
+#view .reading-flow .answer-details li { font-size: inherit; line-height: 1.6; margin: 5px 0 }
+#view .reading-flow .answer-details li::marker { color: var(--action) }
+#view .explanation-steps { padding-left: 1.5em; margin: 0 }
+#view .explanation-steps li { padding-left: 4px; margin: 0 0 15px }
+#view .explanation-steps li > strong,
+#view .explanation-steps li::marker { color: var(--deep); font: 600 .92em/1.5 var(--studio-code) }
+#view .explanation-steps li p { margin-top: 4px }
+
+/* Keep the same cue for the one thing to watch in all reading modes. */
+#view .reading-flow .trap,
+#view .brief-notes > .brief-pitfall,
+.preview-answer .brief-pitfall {
+  background: var(--soft);
+  color: var(--ink);
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 0 10px 10px 0;
+  box-shadow: inset 3px 0 var(--action);
+  break-inside: avoid;
+}
+#view .brief-notes > .brief-pitfall { margin: 16px 0 }
+#view .reading-flow .trap p,
+#view .brief-notes > .brief-pitfall { font-size: max(16px,calc(var(--prose) - 1px)); line-height: 1.6 }
+body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--surface) }
+.preview-answer { background: var(--control-bg); border: 1px solid var(--line) }
+.preview-answer .brief-pitfall { margin: 12px 0 4px; padding: 10px 14px }
+#view .brief-notes { background: var(--surface); border: 1px solid var(--line); padding: 20px 22px }
+#view .reading-flow .answer-details { padding: 0; border-top: 1px solid var(--line); margin-top: -3px }
+#view :is(.answer-details,.source-more,.diagram-text,.code-context) > summary {
+  font: 550 14px/1.5 var(--studio-sans);
+  color: var(--action);
+  padding-block: 9px;
+  min-height: 40px;
+  margin: 0;
+}
+#view .answer-details[open] > summary { margin-bottom: 5px }
+#view .question-sources {
+  align-items: baseline;
+  gap: 1px 18px;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
+}
+#view .question-sources a { color: var(--deep); text-decoration-thickness: 1px }
+#view .question-sources > a { line-height: 1.55; min-height: 40px; padding-block: 9px }
+#view .source-more { font-size: 14px; max-width: 100% }
+#view .source-more[open] { padding-bottom: 4px }
+#view .source-more ul { margin-block: 0 12px }
+#view .source-more p { font-size: 15px; line-height: 1.6; margin: 4px 0 10px }
+#view .connections { margin-top: 15px; padding-top: 16px }
+#view .connections h3 { font-weight: 600; font-size: 16px; color: var(--ink) }
+#view .connections a { font-size: 15px; padding-inline: 5px; gap: 9px }
+#view .connections a:focus-visible { outline-offset: -2px; border-radius: 6px }
+#view .connections a > span:nth-child(2) { min-width: 0 }
+#view .connections a code.term { color: inherit; font-size: .92em; padding: 0; background: none }
+
+/* A document stays a document when changing tabs. Keep the code affordances
+   local to the snippet and leave the browser in charge of selection. */
+#view .reading-flow > .visual-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  align-self: stretch;
+  max-width: 100%;
+}
+#view .reading-flow .diagram-preview { margin: 0; max-width: none; width: 100% }
+#view .diagram-canvas { background: var(--canvas); border-radius: 12px }
+#view .diagram-title,
+#view .code-example-title { font-size: 17px; color: var(--ink); margin: 0 0 10px; font-weight: 600 }
+#view .diagram-preview figcaption { color: var(--muted); line-height: 1.6; font-size: 15px; margin: 9px 0 0 }
+#view .reading-flow .diagram-text { margin-top: 4px }
+#view .reading-flow .diagram-text p,
+#view .reading-flow .code-worked p { font-size: max(15px,calc(var(--prose) - 2px)); line-height: 1.58 }
+#view .reading-flow .code-worked .code-placement { color: var(--muted); font-size: 14px; margin-bottom: 12px }
+#view .reading-flow .code-panel { margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
+#view .reading-flow .code-explanation { background: var(--control-bg); border-radius: 10px }
+#view .reading-flow .code-worked .code-outcome p { margin: 4px 0 }
+#view .card:not(.focused-card) .learning-badge { background: var(--soft); color: var(--deep); border-radius: 5px }
+#view .card > h3 > a { display: block; text-wrap: pretty; line-height: 1.35 }
+#view .card > h3 > a:hover { color: var(--deep) }
+#view .study-view-picker { border-color: var(--line) }
+#view .study-view-picker > button { color: var(--muted); font-size: 15px; font-weight: 550 }
+#view .study-view-picker > button[aria-pressed=true] { color: var(--action) }
+#view .study-view-picker > button:hover { color: var(--deep) }
+@media (max-width: 700px) {
+  #view .reading-flow,
+  #view .brief-notes { --prose: max(16px,calc(var(--reading-size) - 1px)); --block-gap: 16px }
+  #view .brief-notes { padding: 14px; border-radius: 12px }
+  #view .brief-notes > .brief-pitfall,
+  #view .reading-flow .trap { padding: 12px 14px; font-size: 16px }
+  #view .question-sources { margin-top: 10px }
+  #view .connections a { padding-inline: 0; font-size: 14px }
+  #view .study-view-picker > button { font-size: 14px }
+}
+@media (max-width: 520px) {
+  #view .connections a { grid-template-columns: minmax(0,1fr) 16px; gap: 2px 6px; padding-block: 10px }
+  #view .connections a > span:first-child { grid-column: 1; grid-row: 1 }
+  #view .connections a > span:nth-child(2) { grid-column: 1; grid-row: 2 }
+  #view .connections a .topic-icon { grid-column: 2; grid-row: 1 / span 2 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view .reading-flow *, #view .brief-notes *, #view .study-view-picker * { transition: none; animation: none }
+}
+@media print {
+  #view .reading-layout.reading-flow { display: block }
+  #view .reading-flow > * { margin-bottom: 10pt }
+  #view .trap { border-left: 2pt solid currentColor; box-shadow: none }
+}

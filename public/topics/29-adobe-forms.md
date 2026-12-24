@@ -96,9 +96,9 @@ Follow an order from data binding to a PDF. The first six questions cover classi
 
 **Level:** Advanced
 
-**Short answer:** Change shared branding in the master form if the application template references it. Add the column to the application template and bind it to a field supplied for each item.
+**Short answer:** Use Manage Logos to update the shared image. The master form controls its placement. Add the column to the application template and bind it to a field supplied for each item.
 
-**Reasoning and example:** Two document types can use the same master page while displaying different line items. Test both after a logo change. For a new column, check that the data provider of the affected application supplies the value.
+**Reasoning and example:** An invoice and an order confirmation share a logo. Before replacing it, check where the image is used and which master templates are assigned. Preview both documents. For an invoice-only column, verify that the invoice data provider supplies the field on every row.
 
 **Avoid this mistake:** Some legal and special forms have their own master pages. Check whether a template actually references the shared master before changing it.
 

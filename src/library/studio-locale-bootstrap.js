@@ -8,7 +8,7 @@ function localeCount(count,kind){
 // The other language is only needed for cross-language search.
 function alternateSearchData(){
  if(studioLocale==='en')return readStudioData('ru-data');
- return Object.fromEntries(['study-data','topic-data'].map(key=>[key,JSON.parse(document.getElementById(key).textContent)]));
+ return Object.fromEntries(['study-data','topic-data'].map(key=>[key,restoreStudyAssets(key,JSON.parse(document.getElementById(key).textContent))]));
 }
 if(studioLocale==='ru'){
  selectStudioData(readStudioData('ru-data'));

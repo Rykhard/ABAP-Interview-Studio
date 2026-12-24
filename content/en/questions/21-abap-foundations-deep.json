@@ -308,7 +308,7 @@
       "id": "BASE-10",
       "question": "A FILTER expression is proposed for a standard table with an empty primary key. Is that enough?",
       "answer": "No. Basic FILTER requires a sorted or hashed key. For a standard table, specify a suitable secondary key with USING KEY. Cover a leading part of a sorted key, or compare every component of a hash key for equality.",
-      "detail": "Orders stay in arrival order in a standard table. A sorted secondary key starts with customer, followed by order ID. I can use that key to select all orders for one customer without reordering the source table.\n\nThe basic FILTER condition combines key comparisons with AND. For an OR across unrelated fields I use a loop or FOR expression. For a single pass I weigh any speedup against creating and maintaining the key.",
+      "detail": "Orders stay in arrival order in a standard table. A sorted secondary key starts with customer, followed by order ID. FILTER uses that key to read one customer’s orders. A standard result table receives them in order ID sequence. The source keeps its original order.\n\nThe basic FILTER condition combines key comparisons with AND. For an OR across unrelated fields I use a loop or FOR expression. For a single pass I weigh any speedup against creating and maintaining the key.",
       "pitfall": "A condition that works in LOOP or FOR can be invalid in FILTER. Check the chosen key and the operators it supports.",
       "followups": [
         "What must a hashed-key predicate provide?",

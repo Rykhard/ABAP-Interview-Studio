@@ -1,0 +1,266 @@
+[
+  {
+    "id": "enhancement-exit-call",
+    "title": "Trace a classic function exit in sales order processing",
+    "questions": [
+      "ENH-04",
+      "ENH-03",
+      "RICEFW-03"
+    ],
+    "intro": "Start at the call site to see which data the exit can use.",
+    "language": "ABAP",
+    "context": "The host is SAPMV45A in classic SD. This excerpt uses the documented interface of EXIT_SAPMV45A_003 with illustrative caller variables of the corresponding types. Verify the interface in your release.",
+    "code": "CALL CUSTOMER-FUNCTION '003'\n  EXPORTING\n    xvbak     = ls_header\n    xvbuk     = ls_status\n    xkomk     = ls_pricing\n  IMPORTING\n    lvf_subrc = result_code\n  TABLES\n    xvbfa     = lt_flow\n    xvbap     = lt_items\n    xvbup     = lt_item_status.",
+    "highlights": [
+      {
+        "lines": [
+          1
+        ],
+        "label": "Find the function module",
+        "explanation": "The program name SAPMV45A and suffix 003 identify EXIT_SAPMV45A_003. Check its enhancement in SMOD and the assigned project in CMOD.",
+        "questions": [
+          "ENH-03",
+          "RICEFW-03"
+        ]
+      },
+      {
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Supply the header",
+        "explanation": "EXPORTING supplies the order header, status and pricing data. A function exit extends the processing logic without adding a screen or menu item.",
+        "questions": [
+          "ENH-04"
+        ]
+      },
+      {
+        "lines": [
+          6,
+          7
+        ],
+        "label": "Read the reply",
+        "explanation": "The caller receives the application result in result_code. This field is separate from the ABAP system field sy-subrc."
+      },
+      {
+        "lines": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "label": "Pass the item tables",
+        "explanation": "The classic TABLES parameters carry the document flow, items and their statuses. Check the exit documentation before changing any rows."
+      }
+    ],
+    "outcome": "If the exit is inactive, ABAP skips the call. A breakpoint inside the function module stays silent and sy-subrc retains its previous value.",
+    "caveat": "Implement the designated customer include in the CMOD project. Leave the delivered call site unchanged.",
+    "references": [
+      {
+        "title": "SAP customer exits and CMOD projects",
+        "url": "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353525722.html"
+      },
+      {
+        "title": "ABAP keyword documentation for CALL CUSTOMER-FUNCTION",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-customer-function"
+      }
+    ]
+  },
+  {
+    "id": "enhancement-badi-dispatch",
+    "title": "Distinguish BAdI selection from the method call",
+    "questions": [
+      "ENH-06",
+      "ENH-05",
+      "ENH-07",
+      "ENH-08",
+      "ENH-09"
+    ],
+    "intro": "A single-use BAdI must resolve to one implementation before the amount can be checked.",
+    "language": "ABAP",
+    "context": "The host method uses a fictional single-use BAdI Z_AMOUNT_CHECK with a COUNTRY filter. Its VALIDATE method imports AMOUNT. The caller has compatible country_code and net_amount values and declares ZCX_CHECK_CONFIG, a custom exception whose constructor accepts PREVIOUS.",
+    "code": "DATA lo_check TYPE REF TO z_amount_check.\n\nTRY.\n    GET BADI lo_check\n      FILTERS country = country_code.\n  CATCH cx_badi_not_implemented\n        cx_badi_multiply_implemented\n        INTO DATA(lx_selection).\n    RAISE EXCEPTION TYPE zcx_check_config\n      EXPORTING previous = lx_selection.\nENDTRY.\n\nCALL BADI lo_check->validate\n  EXPORTING amount = net_amount.",
+    "highlights": [
+      {
+        "lines": [
+          1
+        ],
+        "label": "Type the reference",
+        "explanation": "The reference is typed with the BAdI definition. The caller has no dependency on a particular implementation class.",
+        "questions": [
+          "ENH-05"
+        ]
+      },
+      {
+        "lines": [
+          4,
+          5
+        ],
+        "label": "Select by country",
+        "explanation": "GET BADI evaluates the COUNTRY filter. When debugging, compare country_code with the conditions on active implementations.",
+        "questions": [
+          "ENH-06",
+          "ENH-08"
+        ]
+      },
+      {
+        "lines": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "label": "Handle selection errors",
+        "explanation": "If selection yields no implementation or more than one, the wrapper preserves the original exception in PREVIOUS. The caller can distinguish both causes.",
+        "questions": [
+          "ENH-07",
+          "ENH-09"
+        ]
+      },
+      {
+        "lines": [
+          13,
+          14
+        ],
+        "label": "Run the check",
+        "explanation": "CALL BADI invokes VALIDATE on the selected implementation. The amount is method input, while the country was a selection criterion."
+      }
+    ],
+    "outcome": "With one match, VALIDATE receives the amount. With no match and no applicable default or fallback, the caller receives ZCX_CHECK_CONFIG before VALIDATE can run.",
+    "caveat": "The catch block covers selection only. Handle business errors from VALIDATE according to its interface. A multiple-use BAdI has different selection rules.",
+    "references": [
+      {
+        "title": "ABAP kernel selection with GET BADI",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi"
+      },
+      {
+        "title": "Single and multiple use of a BAdI",
+        "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/e45c3642eca5033be10000000a1550b0.html"
+      },
+      {
+        "title": "ABAP keyword documentation for CALL BADI",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi"
+      }
+    ]
+  },
+  {
+    "id": "enhancement-point-section",
+    "title": "Insert a step or replace the freight calculation",
+    "questions": [
+      "ENH-10",
+      "RICEFW-04",
+      "ENH-13"
+    ],
+    "intro": "The section contains the calculation and its limit check. The point follows both steps.",
+    "language": "ABAP",
+    "context": "This is the provider’s source in a custom classic ABAP program. Z_SHIPPING is an illustrative simple enhancement spot for source code. The amount fields are declared in one currency and freight is writable.",
+    "code": "ENHANCEMENT-SECTION calculate_freight SPOTS z_shipping.\n  freight = base_fee + surcharge.\n  IF freight > fee_limit.\n    freight = fee_limit.\n  ENDIF.\nEND-ENHANCEMENT-SECTION.\n\nENHANCEMENT-POINT after_freight SPOTS z_shipping.",
+    "highlights": [
+      {
+        "lines": [
+          1,
+          6
+        ],
+        "label": "Locate the section",
+        "explanation": "The provider gives the section a name and associates it with Z_SHIPPING. An active replacement takes over every statement between the two markers.",
+        "questions": [
+          "ENH-10"
+        ]
+      },
+      {
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Check the limit",
+        "explanation": "A replacement needs to preserve the limit if the business rule still applies. Compare this block again after an upgrade.",
+        "questions": [
+          "ENH-13"
+        ]
+      },
+      {
+        "lines": [
+          8
+        ],
+        "label": "Find the insertion point",
+        "explanation": "The provider explicitly marks a position for extra code, such as a trace of the final amount. Without an implementation the point adds no behavior.",
+        "questions": [
+          "RICEFW-04"
+        ]
+      }
+    ],
+    "outcome": "With a base fee of 90, a surcharge of 25 and a limit of 100, the original section produces 100. A replacement that only adds the two amounts produces 115.",
+    "caveat": "In a delivered SAP program, use the options already provided. Adding these declarations directly to SAP source would be a modification.",
+    "references": [
+      {
+        "title": "ABAP keyword documentation for ENHANCEMENT-POINT",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-point"
+      },
+      {
+        "title": "ABAP keyword documentation for ENHANCEMENT-SECTION",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-section"
+      }
+    ]
+  },
+  {
+    "id": "enhancement-implicit-return",
+    "title": "Trace an early return before an implicit enhancement",
+    "questions": [
+      "ENH-11",
+      "RICEFW-04"
+    ],
+    "intro": "Would a log entry inserted just before ENDMETHOD record every call?",
+    "language": "ABAP",
+    "context": "This classic ABAP method has an implicit enhancement option immediately before ENDMETHOD. The method imports completed of type abap_bool and the three amounts saved_fee, base_fee and surcharge. It returns fee in the same currency.",
+    "code": "METHOD recalculate_fee.\n  fee = saved_fee.\n  IF completed = abap_true.\n    RETURN.\n  ENDIF.\n\n  fee = base_fee + surcharge.\nENDMETHOD.",
+    "highlights": [
+      {
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Follow the completed order",
+        "explanation": "For a completed order the method returns the saved fee. RETURN leaves the method immediately.",
+        "questions": [
+          "ENH-11"
+        ]
+      },
+      {
+        "lines": [
+          7
+        ],
+        "label": "Follow the open order",
+        "explanation": "For an open order the recalculation replaces the saved value with the base fee plus the surcharge."
+      },
+      {
+        "lines": [
+          8
+        ],
+        "label": "Locate the implicit option",
+        "explanation": "The option is just before this line. Display implicit enhancement options in the ABAP Editor to see the position. It has no ENHANCEMENT-POINT declaration.",
+        "questions": [
+          "RICEFW-04"
+        ]
+      }
+    ],
+    "outcome": "With saved_fee = 80, base_fee = 90 and surcharge = 5, a completed order returns 80 and skips the proposed log entry. An open order reaches that position with 95.",
+    "caveat": "The excerpt shows the original method. No logging code has been added. An end-of-method source enhancement only runs on paths that reach its position.",
+    "references": [
+      {
+        "title": "Implicit enhancement options in ABAP source code",
+        "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html"
+      },
+      {
+        "title": "ABAP keyword documentation for RETURN",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return"
+      }
+    ]
+  }
+]

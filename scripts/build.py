@@ -35,11 +35,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 # Keep PDF timestamps and document IDs stable when rebuilding the same edition.
 os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(REVIEWED.timestamp())))
-INK = colors.HexColor('#122b3e')
-MUTED = colors.HexColor('#536b7c')
-TEAL = colors.HexColor('#126554')
-ORANGE = colors.HexColor('#bf531f')
-LINE = colors.HexColor('#d9e0df')
+INK = colors.HexColor('#142d44')
+MUTED = colors.HexColor('#455e77')
+ACCENT = colors.HexColor('#0755b5')
+ORANGE = colors.HexColor('#924008')
+LINE = colors.HexColor('#dce4ec')
 for folder in ['topics','pdf','flashcards','visuals','review','study']:
     (PUBLIC/folder).mkdir(exist_ok=True)
 modules = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'content/en/questions').glob('*.json'))]
@@ -120,8 +120,8 @@ styles.add(ParagraphStyle(name='SectionTitle',fontName='Helvetica-Bold',fontSize
 styles.add(ParagraphStyle(name='Question',fontName='Helvetica-Bold',fontSize=12,leading=16,textColor=INK,spaceBefore=15,spaceAfter=7,keepWithNext=True))
 styles.add(ParagraphStyle(name='BodyStudy',fontName='Helvetica',fontSize=10,leading=14.5,textColor=INK,spaceAfter=8))
 styles.add(ParagraphStyle(name='SmallStudy',fontName='Helvetica',fontSize=8.5,leading=12,textColor=MUTED,spaceAfter=7))
-styles.add(ParagraphStyle(name='Trap',fontName='Helvetica',fontSize=9,leading=13,textColor=INK,backColor=colors.HexColor('#fff4e9'),borderPadding=8,spaceBefore=4,spaceAfter=12))
-styles.add(ParagraphStyle(name='LabelStudy',fontName='Helvetica-Bold',fontSize=9,leading=12,textColor=ORANGE,spaceBefore=12,spaceAfter=6,keepWithNext=True))
+styles.add(ParagraphStyle(name='Trap',fontName='Helvetica',fontSize=9,leading=13,textColor=INK,backColor=colors.HexColor('#ecf4ff'),borderPadding=8,spaceBefore=4,spaceAfter=12))
+styles.add(ParagraphStyle(name='LabelStudy',fontName='Helvetica-Bold',fontSize=9,leading=12,textColor=ACCENT,spaceBefore=12,spaceAfter=6,keepWithNext=True))
 styles.add(ParagraphStyle(name='TableCellStudy',fontName='Helvetica',fontSize=8.4,leading=11.8,textColor=INK))
 
 def clean(s):
@@ -166,16 +166,16 @@ def arrow(d,x1,y1,x2,y2):
 def diagrams():
     output={}
     d=Drawing(880,460)
-    box(d,0,0,880,460,colors.HexColor('#f4f7f5'))
+    box(d,0,0,880,460,colors.HexColor('#f4f6fa'))
     text(d,30,421,'Clean Core levels',26,bold=True)
     text(d,30,395,'Classify actual SAP dependencies and extension technologies',12,MUTED)
-    data=[('A','Released SAP APIs and extension points','No corresponding finding','#123349'),('B','SAP-designated classic APIs and options','Priority 3 / information','#196479'),('C','Internal SAP objects with upgrade risk','Priority 2 / warning','#a76719'),('D','Non-recommended objects or techniques','Priority 1 / error','#a63f32')]
+    data=[('A','Released SAP APIs and extension points','No corresponding finding','#18395c'),('B','SAP-designated classic APIs and options','Priority 3 / information','#086391'),('C','Internal SAP objects with upgrade risk','Priority 2 / warning','#914800'),('D','Non-recommended objects or techniques','Priority 1 / error','#a02e37')]
     for i,(level,desc,atc,color) in enumerate(data):
         y=305-i*69;box(d,30,y,820,58,colors.white);box(d,30,y,58,58,colors.HexColor(color));text(d,47,y+17,level,27,colors.white,True);text(d,108,y+31,desc,13,INK,True);text(d,108,y+11,atc,11,MUTED)
     text(d,30,51,'A-D describes Clean Core usage checks, not every ATC finding.',11,INK,True)
     text(d,30,30,'Verify the target edition, release, classification data and configured checks.',11,MUTED)
     output['clean-core-levels']=d
-    d=Drawing(880,550);box(d,0,0,880,550,colors.HexColor('#f4f7f5'))
+    d=Drawing(880,550);box(d,0,0,880,550,colors.HexColor('#f4f6fa'))
     text(d,30,509,'RAP transaction and approval flow',25,bold=True)
     text(d,30,482,'Transaction completion belongs to the framework or the external EML consumer',12,MUTED)
     steps=[(30,365,'1  Consumer request',['Action or EML modification','Check the public contract']),(320,365,'2  Interaction',['Read and change the buffer','Derive data and reject failures']),(610,365,'3  Save sequence',['Finalize and validate','Number and persist as configured'])]
@@ -183,7 +183,7 @@ def diagrams():
         box(d,x,y,240,91,colors.white);text(d,x+15,y+63,title,15,INK,True)
         for j,s in enumerate(lines):text(d,x+15,y+39-j*18,s,10.5,MUTED)
     arrow(d,275,410,314,410);arrow(d,565,410,604,410)
-    box(d,30,298,820,44,colors.HexColor('#fff1e3'));text(d,48,315,'No COMMIT WORK or COMMIT ENTITIES inside behavior handlers or savers.',13,ORANGE,True)
+    box(d,30,298,820,44,colors.HexColor('#fff3e7'));text(d,48,315,'No COMMIT WORK or COMMIT ENTITIES inside behavior handlers or savers.',13,ORANGE,True)
     arrow(d,730,362,730,266)
     box(d,610,172,240,89,colors.white);text(d,625,235,'4  Commit and publish',15,INK,True);text(d,625,212,'Use supported transactional',11,MUTED);text(d,625,194,'event delivery mechanisms',11,MUTED)
     box(d,320,172,240,89,colors.white);text(d,335,235,'5  Workflow consumer',15,INK,True);text(d,335,212,'Correlate and deduplicate',11,MUTED);text(d,335,194,'Monitor retries and failures',11,MUTED)
@@ -194,11 +194,11 @@ def diagrams():
     text(d,30,91,'Draft persistence spans requests; the in-memory transactional buffer does not.',11,MUTED)
     text(d,30,63,'Conceptual flow: exact RAP save methods and event infrastructure depend on the scenario and release.',10,MUTED)
     output['rap-transaction']=d
-    d=Drawing(880,470);box(d,0,0,880,470,colors.HexColor('#f4f7f5'))
+    d=Drawing(880,470);box(d,0,0,880,470,colors.HexColor('#f4f6fa'))
     text(d,30,430,'Choose an extension approach',25,bold=True);text(d,30,403,'Start with the business requirement, supported contracts and transaction boundary',12,MUTED)
     rows=[('First','Can standard functionality or configuration meet the need?','Use the standard capability and avoid unnecessary custom code.'),('Key user','Does a delivered business context cover the adaptation?','Use supported custom fields, logic or UI adaptation tools.'),('On-stack','Does the logic need local transactional consistency?','Use released local contracts and suitable ABAP Cloud extensibility.'),('Side-by-side','Does the process need an independent or cross-system app?','Use supported remote APIs and events; design retries and consistency.')]
     for i,(label,question,answer) in enumerate(rows):
-        y=304-i*77;box(d,30,y,820,66,colors.white);text(d,46,y+41,label,13,TEAL,True);text(d,170,y+41,question,12,INK,True);text(d,170,y+18,answer,10.5,MUTED)
+        y=304-i*77;box(d,30,y,820,66,colors.white);text(d,46,y+41,label,13,ACCENT,True);text(d,170,y+41,question,12,INK,True);text(d,170,y+18,answer,10.5,MUTED)
     text(d,30,37,'Placement does not determine the Clean Core level. Check dependencies separately.',12,INK,True)
     output['extensibility-decision']=d
     for name,d in output.items():
@@ -240,7 +240,7 @@ for v in visual_items:
     for source in refs:
         href = escape(source['url'], {'"': '&quot;'})
         label = escape(source['title'])
-        atlas.append(rich(f'<link href="{href}" color="#12618a">{label}</link>', 'SmallStudy'))
+        atlas.append(rich(f'<link href="{href}" color="#0755b5">{label}</link>', 'SmallStudy'))
     atlas.append(PageBreak())
     gallery+=f"## {v['title']}\n\n![{v['title']}]({v['id']+'.png'})\n\n{v['caption']}\n\n**Explain it:** {v['recall']}\n\n**Limit:** {v['limit']}\n\n**Questions:** "+', '.join(v['questions'])+'\n\n'
     gallery += '**Read more:** ' + ' · '.join(link(ref['title'], ref['url']) for ref in refs) + '\n\n'
@@ -263,7 +263,7 @@ with (PUBLIC/'flashcards'/'ABAP_Interview_Illustrated_Anki.tsv').open('w',encodi
 
 story=cover('ABAP interview handbook','Senior ABAP Cloud, RAP and Clean Core first; supporting ABAP and integration knowledge')
 story.append(heading('Study segments','contents'))
-for m in modules:story.append(rich(f'<link href="#{m["id"]}" color="#12618a">{escape(m["title"])}</link> <font color="#536b7c">/ {len(m["questions"])} questions</font>'))
+for m in modules:story.append(rich(f'<link href="#{m["id"]}" color="#0755b5">{escape(m["title"])}</link> <font color="#455e77">/ {len(m["questions"])} questions</font>'))
 story.extend([Spacer(1,15),p('Answer structure','Question'),p('Start with a definition and one useful example. Add the main trade-off or failure mode. If syntax or support depends on the SAP release, name that dependency and explain how you would verify it.'),p('Use the practice workbook for scenarios and mock interviews. Use the quick revision PDF for the final review. References at the end of each segment link to official primary documentation. They support the concepts; examples and rehearsal advice are original instructional material.','SmallStudy'),PageBreak()])
 for m in modules:
     story.extend([heading(m['title'],m['id']),p(m['intro'])])
@@ -279,10 +279,10 @@ for m in modules:
         if q.get('references'):
             group.append(p('Read and verify this answer','LabelStudy'))
             for ref in q['references']:
-                group.append(rich('<link href="'+escape(ref['url'],{'"':'&quot;'})+'" color="#12618a">'+escape(ref['title'])+'</link>','SmallStudy'))
+                group.append(rich('<link href="'+escape(ref['url'],{'"':'&quot;'})+'" color="#0755b5">'+escape(ref['title'])+'</link>','SmallStudy'))
         if number==len(m['questions'])-1 and m['sources']:
             group.append(p('Official references','Question'))
-            for source in m['sources']:group.append(rich('<link href="'+escape(source['url'],{'"':'&quot;'})+'" color="#12618a">'+escape(source['title'])+'</link>','SmallStudy'))
+            for source in m['sources']:group.append(rich('<link href="'+escape(source['url'],{'"':'&quot;'})+'" color="#0755b5">'+escape(source['title'])+'</link>','SmallStudy'))
         story.append(KeepTogether(group))
     story.append(PageBreak())
 story.pop()
@@ -308,7 +308,7 @@ build_pdf('ABAP_Quick_Revision.pdf',story)
 
 def md_inline(s):
     s=escape(clean(s))
-    s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m: '<link href="'+m.group(2)+'" color="#12618a">'+m.group(1)+'</link>' if m.group(2).startswith('https://') else m.group(1),s)
+    s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m: '<link href="'+m.group(2)+'" color="#0755b5">'+m.group(1)+'</link>' if m.group(2).startswith('https://') else m.group(1),s)
     s=re.sub(r'`([^`]+)`',r'<font name="Courier">\1</font>',s)
     s=re.sub(r'\*\*([^*]+)\*\*',r'<b>\1</b>',s)
     return s
@@ -322,7 +322,7 @@ def markdown_story(content,compact=False):
             while i<len(lines) and not lines[i].strip().startswith('```'):
                 code.append(clean(lines[i]));i+=1
             i+=1
-            flow.append(Preformatted('\n'.join(code),ParagraphStyle(name='CodeStudy',fontName='Courier',fontSize=7.3,leading=10,spaceBefore=8,spaceAfter=12,backColor=colors.HexColor('#edf1f0'),borderPadding=8),maxLineLength=105))
+            flow.append(Preformatted('\n'.join(code),ParagraphStyle(name='CodeStudy',fontName='Courier',fontSize=7.3,leading=10,spaceBefore=8,spaceAfter=12,backColor=colors.HexColor('#f4f6fa'),borderPadding=8),maxLineLength=105))
             continue
         if line.startswith('# '):continue
         if line.startswith('## '):
@@ -350,7 +350,7 @@ def markdown_story(content,compact=False):
             if 'Cumulative' in rows[0]:widths=[333,70,100]
             if count==5 and 'Boundary' in rows[0]:widths=[47,114,114,114,114]
             t=Table(cells,colWidths=widths,repeatRows=1,hAlign='LEFT')
-            t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8efec')),('VALIGN',(0,0),(-1,-1),'TOP'),('BOX',(0,0),(-1,-1),.4,LINE),('INNERGRID',(0,0),(-1,-1),.35,LINE),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),5 if compact else 8),('BOTTOMPADDING',(0,0),(-1,-1),5 if compact else 8)]));flow.extend([t,Spacer(1,12)]);continue
+            t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#ecf4ff')),('VALIGN',(0,0),(-1,-1),'TOP'),('BOX',(0,0),(-1,-1),.4,LINE),('INNERGRID',(0,0),(-1,-1),.35,LINE),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),5 if compact else 8),('BOTTOMPADDING',(0,0),(-1,-1),5 if compact else 8)]));flow.extend([t,Spacer(1,12)]);continue
         paragraph=line
         while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','```')):
             paragraph+=' '+lines[i].strip();i+=1

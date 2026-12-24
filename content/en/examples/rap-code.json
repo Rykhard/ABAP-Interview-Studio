@@ -226,7 +226,7 @@
           9
         ],
         "label": "O1 means this new parent",
-        "explanation": "The child's %cid_ref points to the parent's %cid within this request. O1 is not a database key."
+        "explanation": "The association row’s %cid_ref points to the new order’s %cid. O1 links the operations in this request. Each new item has its own %cid."
       },
       {
         "lines": [
@@ -792,7 +792,7 @@
           5
         ],
         "label": "Check the general activity",
-        "explanation": "ACTVT 02 means Change. BUKRS DUMMY skips the company-code field; it does not test access to every company code."
+        "explanation": "ACTVT 02 means Change. ID 'BUKRS' DUMMY skips the company-code field. It does not test access to every company code."
       },
       {
         "lines": [

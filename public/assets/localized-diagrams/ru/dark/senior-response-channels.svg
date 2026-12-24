@@ -4,55 +4,55 @@
 	</clipPath>
 	<g id="senior-response-channels-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#senior-response-channels-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Как читать ответ RAP на создание записей</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">В запросе CREATE записи C1 и C3 попали в буфер, а C2 отклонена.</text>
-			<rect x="39" y="414" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="49" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="134.42">Входной %cid</text>
-			<rect x="193.4230769230769" y="414" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="203.4230769230769" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="134.42">Сумма</text>
-			<rect x="347.8461538461538" y="414" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="357.8461538461538" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="474.15">Результат до сохранения</text>
-			<rect x="39" y="377" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="49" y="390" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,780) scale(1,-1)" data-label-width="134.42">C1</text>
-			<rect x="193.4230769230769" y="377" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="203.4230769230769" y="390" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,780) scale(1,-1)" data-label-width="134.42">100 EUR</text>
-			<rect x="347.8461538461538" y="377" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="357.8461538461538" y="390" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,780) scale(1,-1)" data-label-width="474.15">Принята с ключом 4711</text>
-			<rect x="39" y="340" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="49" y="353" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,706) scale(1,-1)" data-label-width="134.42">C2</text>
-			<rect x="193.4230769230769" y="340" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="203.4230769230769" y="353" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,706) scale(1,-1)" data-label-width="134.42">-5 EUR</text>
-			<rect x="347.8461538461538" y="340" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="357.8461538461538" y="353" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,706) scale(1,-1)" data-label-width="474.15">Отказ. Сумма должна быть больше 0</text>
-			<rect x="39" y="303" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="49" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="134.42">C3</text>
-			<rect x="193.4230769230769" y="303" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="203.4230769230769" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="134.42">80 EUR</text>
-			<rect x="347.8461538461538" y="303" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="357.8461538461538" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="474.15">Ключ 4712 и информационное сообщение</text>
-			<rect x="38" y="135" width="236" height="145" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="38" y="238" width="236" height="42" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #efb384; fill-rule: evenodd;" />
-			<text x="52" y="252" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,504) scale(1,-1)" data-label-width="214.0">FAILED</text>
-			<rect x="322" y="135" width="236" height="145" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="322" y="238" width="236" height="42" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="336" y="252" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,504) scale(1,-1)" data-label-width="214.0">REPORTED</text>
-			<rect x="606" y="135" width="236" height="145" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<rect x="606" y="238" width="236" height="42" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #9bdac1; fill-rule: evenodd;" />
-			<text x="620" y="252" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,504) scale(1,-1)" data-label-width="214.0">MAPPED</text>
-			<text x="52" y="212" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,424) scale(1,-1)" data-label-width="214.0">C2 не создана</text>
-			<text x="52" y="189" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,378) scale(1,-1)" data-label-width="214.0" />
-			<text x="52" y="166" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,332) scale(1,-1)" data-label-width="214.0">ID и причина отказа</text>
-			<text x="336" y="212" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,424) scale(1,-1)" data-label-width="214.0">C2 · ошибка в сумме</text>
-			<text x="336" y="189" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,378) scale(1,-1)" data-label-width="214.0">C3 · информация</text>
-			<text x="336" y="166" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,332) scale(1,-1)" data-label-width="214.0">Сообщение для записи</text>
-			<text x="620" y="212" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,424) scale(1,-1)" data-label-width="214.0">C1 → 4711</text>
-			<text x="620" y="189" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,378) scale(1,-1)" data-label-width="214.0">C3 → 4712</text>
-			<text x="620" y="166" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,332) scale(1,-1)" data-label-width="214.0">Связь %cid с ключом</text>
-			<text x="40" y="105" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,210) scale(1,-1)" data-label-width="832.0">Запись в буфере ещё не означает, что данные попали в базу. Проверьте результат сохранения.</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #382c23; fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">REPORTED может содержать подсказку. MAPPED связывает идентификаторы при создании.</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Возможность частичного успеха зависит от клиента и границ транзакции.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #121b25; fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Как читать ответ RAP на создание записей</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #c3d6ec; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">В запросе CREATE записи C1 и C3 попали в буфер, а C2 отклонена.</text>
+			<rect x="39" y="414" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="49" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="134.42">Входной %cid</text>
+			<rect x="193.4230769230769" y="414" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="203.4230769230769" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="134.42">Сумма</text>
+			<rect x="347.8461538461538" y="414" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="357.8461538461538" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="474.15">Результат до сохранения</text>
+			<rect x="39" y="377" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="49" y="390" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,780) scale(1,-1)" data-label-width="134.42">C1</text>
+			<rect x="193.4230769230769" y="377" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="203.4230769230769" y="390" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,780) scale(1,-1)" data-label-width="134.42">100 EUR</text>
+			<rect x="347.8461538461538" y="377" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="357.8461538461538" y="390" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,780) scale(1,-1)" data-label-width="474.15">Принята с ключом 4711</text>
+			<rect x="39" y="340" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="49" y="353" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,706) scale(1,-1)" data-label-width="134.42">C2</text>
+			<rect x="193.4230769230769" y="340" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="203.4230769230769" y="353" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,706) scale(1,-1)" data-label-width="134.42">-5 EUR</text>
+			<rect x="347.8461538461538" y="340" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="357.8461538461538" y="353" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,706) scale(1,-1)" data-label-width="474.15">Отказ. Сумма должна быть больше 0</text>
+			<rect x="39" y="303" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="49" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="134.42">C3</text>
+			<rect x="193.4230769230769" y="303" width="152.4230769230769" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="203.4230769230769" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="134.42">80 EUR</text>
+			<rect x="347.8461538461538" y="303" width="492.1538461538462" height="35" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="357.8461538461538" y="316" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,632) scale(1,-1)" data-label-width="474.15">Ключ 4712 и информационное сообщение</text>
+			<rect x="38" y="135" width="236" height="145" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="38" y="238" width="236" height="42" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #ffc585; fill-rule: evenodd;" />
+			<text x="52" y="252" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,504) scale(1,-1)" data-label-width="214.0">FAILED</text>
+			<rect x="322" y="135" width="236" height="145" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="322" y="238" width="236" height="42" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="336" y="252" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,504) scale(1,-1)" data-label-width="214.0">REPORTED</text>
+			<rect x="606" y="135" width="236" height="145" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<rect x="606" y="238" width="236" height="42" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #97caff; fill-rule: evenodd;" />
+			<text x="620" y="252" style="font-family:Arial,Helvetica,sans-serif; font-size: 18px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,504) scale(1,-1)" data-label-width="214.0">MAPPED</text>
+			<text x="52" y="212" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,424) scale(1,-1)" data-label-width="214.0">C2 не создана</text>
+			<text x="52" y="189" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,378) scale(1,-1)" data-label-width="214.0" />
+			<text x="52" y="166" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,332) scale(1,-1)" data-label-width="214.0">ID и причина отказа</text>
+			<text x="336" y="212" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,424) scale(1,-1)" data-label-width="214.0">C2 · ошибка в сумме</text>
+			<text x="336" y="189" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,378) scale(1,-1)" data-label-width="214.0">C3 · информация</text>
+			<text x="336" y="166" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,332) scale(1,-1)" data-label-width="214.0">Сообщение для записи</text>
+			<text x="620" y="212" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,424) scale(1,-1)" data-label-width="214.0">C1 → 4711</text>
+			<text x="620" y="189" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,378) scale(1,-1)" data-label-width="214.0">C3 → 4712</text>
+			<text x="620" y="166" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,332) scale(1,-1)" data-label-width="214.0">Связь %cid с ключом</text>
+			<text x="40" y="105" style="font-family:Arial,Helvetica,sans-serif; font-size: 16px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,210) scale(1,-1)" data-label-width="832.0">Запись в буфере ещё не означает, что данные попали в базу. Проверьте результат сохранения.</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #442d1c; fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">REPORTED может содержать подсказку. MAPPED связывает идентификаторы при создании.</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Возможность частичного успеха зависит от клиента и границ транзакции.</text>
 		</g>
 	</g>
 </svg>

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "fiori-storage-help",
+    "title": "Filter storage locations by plant",
+    "questions": [
+      "FIORI-06"
+    ],
+    "language": "CDS",
+    "intro": "Use the plant already entered on a goods receipt to narrow the storage location list.",
+    "context": "A RAP service exposes this projection and ZI_StorageLocationVH. The root entity ZI_GoodsReceipt has the single key ReceiptID. Both entities expose Plant and StorageLocation.",
+    "code": "define root view entity ZC_GoodsReceipt\n  provider contract transactional_query\n  as projection on ZI_GoodsReceipt\n{\n  key ReceiptID,\n      Plant,\n      @Consumption.valueHelpDefinition: [{\n        entity: {\n          name: 'ZI_StorageLocationVH',\n          element: 'StorageLocation'\n        },\n        additionalBinding: [{\n          localElement: 'Plant',\n          element: 'Plant',\n          usage: #FILTER\n        }]\n      }]\n      StorageLocation\n}",
+    "highlights": [
+      {
+        "lines": [
+          7,
+          8,
+          9,
+          10,
+          18
+        ],
+        "label": "Choose the return field",
+        "explanation": "The annotation on StorageLocation names the value help provider and the field to copy back when the user selects a row."
+      },
+      {
+        "lines": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "label": "Pass the plant as a filter",
+        "explanation": "localElement refers to the receipt. element refers to the provider. With #FILTER, selecting a row leaves the plant unchanged."
+      }
+    ],
+    "outcome": "With Plant set to 1000, the value help lists storage locations for plant 1000.",
+    "caveat": "Check the plant and storage location together on save. A user can change the plant after choosing a storage location.",
+    "references": [
+      {
+        "title": "CDS consumption annotations",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002"
+      },
+      {
+        "title": "Value help in a RAP projection",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/creating-consumption-view-and-business-services"
+      }
+    ]
+  },
+  {
+    "id": "ui5-order-events",
+    "title": "Subscribe once per view",
+    "questions": [
+      "FIORI-17"
+    ],
+    "language": "JavaScript",
+    "intro": "Refresh an order list once per event, even after the table renders again.",
+    "context": "Component.js declares sap/ui/core/EventBus as a dependency. The view contains a read-only table with local ID orders and an absolute OData V4 items binding.",
+    "code": "sap.ui.define([\"sap/ui/core/mvc/Controller\"], function (Controller) {\n  \"use strict\";\n  return Controller.extend(\"demo.controller.Orders\", {\n    onInit() {\n      this._bus = this.getOwnerComponent().getEventBus();\n      this._bus.subscribe(\"Orders\", \"Changed\", this._refresh, this);\n    },\n\n    _refresh() {\n      this.byId(\"orders\").getBinding(\"items\").refresh();\n    },\n\n    onExit() {\n      this._bus.unsubscribe(\"Orders\", \"Changed\", this._refresh, this);\n    }\n  });\n});",
+    "highlights": [
+      {
+        "lines": [
+          4,
+          5,
+          6
+        ],
+        "label": "Register in onInit",
+        "explanation": "The controller subscribes once on the component’s event bus. Rendering the view again adds no listeners."
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "label": "Refresh the binding",
+        "explanation": "The final argument to subscribe sets this inside _refresh to the controller, so byId can find the table."
+      },
+      {
+        "lines": [
+          13,
+          14
+        ],
+        "label": "Remove the same listener",
+        "explanation": "Reuse the channel, event, function and listener instance. Calling bind again here would create a different function."
+      }
+    ],
+    "outcome": "One Changed event on the Orders channel calls _refresh once for this view, even after several renders.",
+    "caveat": "onExit runs when the view is destroyed. Navigating away can leave a cached view subscribed.",
+    "references": [
+      {
+        "title": "SAPUI5 controller lifecycle",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/121b8e6337d147af9819129e428f1f75.html?locale=en-US&state=PRODUCTION&version=202310.000"
+      },
+      {
+        "title": "Component event bus dependencies",
+        "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/28fcd55b04654977b63dacbee0552712.html?version=1.143"
+      }
+    ]
+  },
+  {
+    "id": "ui5-dialog-promise",
+    "title": "Reuse one edit dialog per view",
+    "questions": [
+      "FIORI-18"
+    ],
+    "language": "JavaScript",
+    "intro": "Cache the promise before the first load finishes so a second call can share it.",
+    "context": "In SAPUI5 1.93 or later, demo.view.EditOrder is an XML fragment with one sap.m.Dialog root. The caller awaits getEditDialog(), sets the order context, opens the dialog and handles errors.",
+    "code": "sap.ui.define([\"sap/ui/core/mvc/Controller\"], function (Controller) {\n  \"use strict\";\n  return Controller.extend(\"demo.controller.OrderEditor\", {\n    getEditDialog() {\n      if (!this._pDialog) {\n        this._pDialog = this.loadFragment({\n          name: \"demo.view.EditOrder\"\n        }).catch((error) => {\n          this._pDialog = undefined;\n          throw error;\n        });\n      }\n      return this._pDialog;\n    }\n  });\n});",
+    "highlights": [
+      {
+        "lines": [
+          5,
+          6,
+          7
+        ],
+        "label": "Start one load",
+        "explanation": "The controller holds the pending promise. By default, loadFragment prefixes control IDs with the view ID and adds the dialog to the view’s dependents."
+      },
+      {
+        "lines": [
+          8,
+          9,
+          10
+        ],
+        "label": "Allow a retry",
+        "explanation": "If loading fails, clear the cached promise and pass the error to the caller. A later call can try again."
+      },
+      {
+        "lines": [
+          13
+        ],
+        "label": "Return the same promise",
+        "explanation": "Both the first caller and a second caller get the same dialog instance once loading succeeds."
+      }
+    ],
+    "outcome": "Two calls during one load create a single set of fragment controls in this view.",
+    "caveat": "Use close() for reuse. If you destroy the dialog manually, clear the cached promise as well.",
+    "references": [
+      {
+        "title": "XML fragments and reusable dialogs",
+        "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-instantiating-xml-fragments_bd9dc4a9-7c9f-40dc-967e-ff555716c0f1"
+      }
+    ]
+  },
+  {
+    "id": "ui5-quantity-binding",
+    "title": "Validate quantity before updating the model",
+    "questions": [
+      "FIORI-21",
+      "FIORI-22"
+    ],
+    "language": "XML",
+    "intro": "Compare a fixed label, a changing total and an editable quantity in one XML view.",
+    "context": "The default JSONModel already contains BuildLabel, Total and the number 2 in Quantity. The i18n model supplies the quantity label.",
+    "code": "<mvc:View xmlns:mvc=\"sap.ui.core.mvc\" xmlns=\"sap.m\">\n  <VBox>\n    <Text text=\"{path: '/BuildLabel', mode: 'OneTime'}\" />\n    <Text text=\"{path: '/Total', mode: 'OneWay'}\" />\n    <Label text=\"{i18n>quantity}\" labelFor=\"quantity\" />\n    <Input id=\"quantity\" value=\"{\n      path: '/Quantity',\n      mode: 'TwoWay',\n      type: 'sap.ui.model.type.Integer',\n      constraints: { minimum: 1 }\n    }\" />\n  </VBox>\n</mvc:View>",
+    "highlights": [
+      {
+        "lines": [
+          3,
+          4
+        ],
+        "label": "Read once or follow changes",
+        "explanation": "OneTime keeps the initial build label. OneWay updates the displayed total when the model changes.",
+        "questions": [
+          "FIORI-21"
+        ]
+      },
+      {
+        "lines": [
+          6,
+          7,
+          8
+        ],
+        "label": "Allow edits",
+        "explanation": "TwoWay lets the model update the input and lets a valid edit update /Quantity."
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "label": "Parse and check",
+        "explanation": "The Integer type parses the text and checks the minimum before writing the value. A display formatter alone cannot validate input.",
+        "questions": [
+          "FIORI-22"
+        ]
+      }
+    ],
+    "outcome": "Enter 0 and leave the field. Quantity stays at 2 in the model. Enter 3 and leave the field again. The model now holds 3.",
+    "caveat": "The binding does not calculate Total. Application logic must update that property when the quantity changes.",
+    "references": [
+      {
+        "title": "Models and binding modes in SAPUI5",
+        "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-models_e8a80842-2cb6-48e3-86b3-321d324f8f2f"
+      },
+      {
+        "title": "SAPUI5 binding types and validation",
+        "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/using-data-types_d37f74ff-4075-405e-a0ca-7c05baf8bf7b"
+      }
+    ]
+  },
+  {
+    "id": "ui5-order-preview",
+    "title": "Read the first ten order IDs with OData V4",
+    "questions": [
+      "FIORI-23"
+    ],
+    "language": "JavaScript",
+    "intro": "Request a short preview without attaching a table or keeping a list binding alive.",
+    "context": "The SAPUI5 OData V4 model exposes /Orders with a unique, sortable OrderID. The caller awaits readOrderPreview(model) and handles request failures.",
+    "code": "async function readOrderPreview(model) {\n  const binding = model.bindList(\n    \"/Orders\", undefined, undefined, undefined,\n    { $select: \"OrderID\", $orderby: \"OrderID\" }\n  );\n  try {\n    const contexts = await binding.requestContexts(0, 10);\n    return contexts.map(context => context.getProperty(\"OrderID\"));\n  } finally {\n    binding.destroy();\n  }\n}",
+    "highlights": [
+      {
+        "lines": [
+          2,
+          3,
+          4
+        ],
+        "label": "Create a dedicated binding",
+        "explanation": "The fifth argument sets query options. Request OrderID and sort by that unique field for a predictable first page."
+      },
+      {
+        "lines": [
+          7,
+          8
+        ],
+        "label": "Read a range of contexts",
+        "explanation": "requestContexts takes a start index and a length. Once the contexts arrive, getProperty reads the requested ID from each one."
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "label": "Release the binding",
+        "explanation": "The function returns plain IDs. It can destroy its own temporary binding even if the request fails."
+      }
+    ],
+    "outcome": "The result is an array of up to ten order IDs in ascending order. If there are no orders, the array is empty.",
+    "caveat": "Only destroy a binding you own. Destroying a table’s binding would interrupt its updates.",
+    "references": [
+      {
+        "title": "Reading OData V4 data in a controller",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/17b30ac2d5474078be31e695e97450cc.html"
+      },
+      {
+        "title": "Sorting an OData V4 list",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/d2ce3f51e5e34198b0c1a7f6ddd98def.html"
+      }
+    ]
+  }
+]

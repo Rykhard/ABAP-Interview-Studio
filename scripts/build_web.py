@@ -13,6 +13,7 @@ from guided_lessons import load_lessons, write_lesson_guide
 from job_catalog import write_catalog
 from reading_index import reading_index
 from localization import localized_payloads, read_json, translate_app
+from study_assets import shared_assets
 from study_catalog import ordered_modules, catalog
 from study_topics import topic_catalog
 from theme_visuals import build_dark_visuals
@@ -62,7 +63,7 @@ def library_script(root, translations):
         return (library / name).read_text(encoding='utf-8-sig')
 
     app = source('studio.js')
-    for feature in ('reading', 'search', 'quiz', 'library', 'code', 'motion', 'calm', 'learning'):
+    for feature in ('reading', 'search', 'quiz', 'library', 'code', 'motion', 'calm', 'learning', 'navigation'):
         app = app.replace(f'__{feature.upper()}_APP__', source(f'studio-{feature}.js'))
     lessons = source('studio-lessons.js')
     app = app.replace('__LESSON_APP__', lessons) + '\n' + source('studio-language.js')
@@ -87,6 +88,7 @@ def library_script(root, translations):
         source('studio-scenes.js'),
         source('studio-locale-bootstrap.js'),
         (root / 'src/shared/search-terms.js').read_text(encoding='utf-8'),
+        (root / 'src/shared/technical-text.js').read_text(encoding='utf-8'),
     ))
     ru = complete(translate_app(app, root, translations))
     return bootstrap + "\nif(studioLocale==='ru'){\n" + ru + '\n}else{\n' + complete(app) + '\n}'
@@ -103,7 +105,8 @@ def library_styles(root):
         '__HORIZON_CSS__': '\n'.join((
             (root / 'src/shared/typography.css').read_text(encoding='utf-8'),
             (root / 'src/shared/theme.css').read_text(encoding='utf-8'),
-            sheets('horizon'),
+            (root / 'src/shared/technical-text.css').read_text(encoding='utf-8'),
+            sheets('horizon', 'reading'),
         )),
         '__MOTION_CSS__': sheets('motion'),
         '__CODE_CSS__': sheets('code-examples'),
@@ -131,23 +134,27 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     topics = topic_catalog(modules)
     learning = read_json(root / 'content/curriculum.json')
     russian = localized_payloads(root, modules, topics, examples, lessons, quiz_items, visual_metadata)
+    shared, compact, compact_ru = shared_assets({
+        'study-data': modules, 'code-data': examples, 'lesson-data': lessons,
+    }, russian)
     translations = read_json(root / 'content/ru/ui.json')
     template = (root / 'src/library/template.html').read_text(encoding='utf-8-sig')
     values = {
         **library_styles(root),
         '__APP__': library_script(root, translations),
         '__OPENING_TOPICS__': opening_directory(learning['skills'], topics, russian['topic-data']),
-        '__DATA__': payload(modules),
+        '__SHARED_DATA__': payload(shared),
+        '__DATA__': payload(compact['study-data']),
         '__TOPICS__': payload(topics),
         '__TRACKS__': payload(catalog(modules)),
         '__LEARNING_DATA__': payload(learning),
         '__READING_DATA__': payload(reading_index(root, modules, topics, learning)),
-        '__RU_DATA__': payload(russian),
+        '__RU_DATA__': payload(compact_ru),
         '__UI_RU_DATA__': payload(translations),
         '__VISUALS__': payload(visual_metadata),
         '__DIAGRAM_DATA__': payload(pack_diagrams(diagrams)),
-        '__CODE_DATA__': payload(examples),
-        '__LESSON_DATA__': payload(lessons),
+        '__CODE_DATA__': payload(compact['code-data']),
+        '__LESSON_DATA__': payload(compact['lesson-data']),
         '__QUIZ__': payload(quiz_items),
         '__INTERACTIVE_DATA__': payload({
             'en': read_json(public / 'visuals/interactive-scenes.json'),

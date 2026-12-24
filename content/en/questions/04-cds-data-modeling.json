@@ -163,7 +163,7 @@
       "question": "What is a virtual element and what are its limits?",
       "answer": "A virtual element is a field calculated by ABAP when a supported query runs. The database has no stored value to filter or sort. Check whether the runtime can translate those requests into operations on the source fields.",
       "detail": "A list calculates how many days each invoice is overdue. The calculation exit requests the due date. If the list must show the most overdue invoices first, sorting one page after the calculation gives the wrong order across pages.\n\nWhere supported, translate the sort to the due date before paging. Otherwise consider a database expression that produces the required order. Verify the behavior for the chosen service and release.",
-      "pitfall": "requestAtLeast is a hint for a particular UI. Other consumers may request different fields.",
+      "pitfall": "A sortable virtual element may still be unavailable for filtering. Check the service and release before offering a filter.",
       "references": [
         {
           "title": "SAP RAP: implementing sorting of virtual elements",

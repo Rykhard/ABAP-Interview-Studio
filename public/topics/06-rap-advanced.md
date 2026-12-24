@@ -67,7 +67,7 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 **Reasoning and example:** A user may edit projects in company code 1000 only. Instance authorization allows an edit to a project in 1000. A precheck must also consider a proposed move to 2000 if that move is forbidden.
 
-For authorization master ( global, instance ), get_global_authorizations receives requested_authorizations. get_instance_authorizations also receives keys and returns decisions by %tky. In AUTHORITY-CHECK, BUKRS DUMMY skips that field. Use the actual company code when the check depends on it.
+For authorization master ( global, instance ), get_global_authorizations receives requested_authorizations. get_instance_authorizations also receives keys and returns decisions by %tky. In AUTHORITY-CHECK, ID 'BUKRS' DUMMY skips that field. Use the actual company code when the check depends on it.
 
 Test creation and updates with forbidden values through the service. Separately test an authorized user editing a closed project. Feature control can disable that operation for business reasons.
 
@@ -220,17 +220,17 @@ Locate the input transformation and persistence supplement on the same conceptua
 
 </details>
 
-## ADV-07 What are side effects in a RAP UI?
+## ADV-07 What does a RAP side effect declare, and where do you expose it?
 
 **Level:** Advanced
 
-**Short answer:** Side effects describe what a supported client should refresh or trigger after a field change or an action. They can request fresh values, messages or permissions. The backend still implements the calculation or check.
+**Short answer:** A side effect connects a trigger, such as a changed field, to a target that a supporting client should refresh. Define the dependency in the base behavior and expose it with use side effects in the projection behavior.
 
-**Reasoning and example:** At 15 EUR per item, a quantity change from 2 to 3 should change the draft total from 30 to 45 EUR. A determination calculates 45. A side effect tells the UI to reread the total.
+**Reasoning and example:** In a draft order, changing the item quantity affects the total on the header. The item is the source. The target is the total reached through the association to the header. The backend calculation still needs its own trigger.
 
-Check the response first. If it contains 30, investigate the calculation. If it contains 45 but the UI shows 30, inspect the metadata, follow-up reads and the SAPUI5 binding. Where supported, a side effect can also request a determine action.
+Depending on the release and client, targets can also include messages or permissions. Check the service metadata and the request made after the change.
 
-**Avoid this mistake:** Other API clients may never issue the follow-up reads described in the metadata.
+**Avoid this mistake:** A side effect alone never calculates a total. A client calling the API directly may also omit the follow-up read.
 
 **Read and verify this answer:**
 
@@ -351,21 +351,22 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 </details>
 
-## ADV-11 How do RAP business events differ from ABAP Objects events?
+## ADV-11 When can a RAP business object raise an event, and how does that differ from RAISE EVENT?
 
 **Level:** Advanced
 
-**Short answer:** ABAP Objects events notify registered handlers in the ABAP session. RAP business events describe a business change and follow the RAP transaction lifecycle. Consumers can be local or remote. Remote delivery needs configured infrastructure and a plan for retries.
+**Short answer:** Declare the event in the behavior definition. Raise it with RAISE ENTITY EVENT in the late save phase. A managed BO can use save_modified with additional save. An ABAP Objects event calls registered handlers synchronously in the current session.
 
-**Reasoning and example:** A submitted request should create one approval task. Use transactional event publication so a rollback cannot trigger the task. If delivery repeats, the consumer recognizes the same submission and avoids a second task.
+**Reasoning and example:** An approval request should trigger a task only after a successful submission. Pass the affected key and any declared event parameters from the saver. Do not notify the remote workflow from the action handler while the transaction can still fail.
 
-Choose an identifier that distinguishes a repeated delivery from a genuinely new submission. Verify the guarantees for ordering and delivery on your specific channel.
+For remote consumption, check the event binding and delivery channel. A consumer needs a way to distinguish a repeated delivery from a new submission for the same request.
 
-**Avoid this mistake:** Do not assume every local RAP event runs like a synchronous SET HANDLER callback or that each remote event arrives exactly once.
+**Avoid this mistake:** Reaching the saver does not prove a remote consumer processed the event. Check delivery and business processing separately.
 
 **Read and verify this answer:**
 
 - [SAP: Develop Business Events](https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/e23776500eb8463f957134e682b76fba.html?version=202310.002) - Check how the target release defines, publishes, and consumes RAP events. Verify the messaging infrastructure and its delivery and retry guarantees separately.
+- [SAP ABAP keyword documentation for RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event) - Check the permitted save phase, the instance key and the managed example in save_modified.
 
 <details>
 <summary>Visual: Duplicate events and stale approvals</summary>

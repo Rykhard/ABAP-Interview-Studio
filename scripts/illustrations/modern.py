@@ -3,8 +3,8 @@ import textwrap
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon, Circle
 from reportlab.lib.colors import HexColor, white
 
-INK=HexColor('#122b3e'); MUTED=HexColor('#536b7c'); TEAL=HexColor('#126554')
-AMBER=HexColor('#bf531f'); PALE=HexColor('#e5f0eb'); BG=HexColor('#f4f7f5')
+INK=HexColor('#142d44'); MUTED=HexColor('#455e77'); ACCENT=HexColor('#0755b5')
+AMBER=HexColor('#924008'); PALE=HexColor('#ecf4ff'); BG=HexColor('#f4f6fa')
 def txt(d,x,y,s,size=14,color=INK,bold=False):
     d.add(String(x,y,s,fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,fillColor=color))
 def rect(d,x,y,w,h,fill=white,stroke=None):
@@ -21,12 +21,12 @@ def arrow(d,x1,y1,x2,y2,color=MUTED):
     d.add(Line(x1,y1,x2,y2,strokeColor=color,strokeWidth=2))
     a=math.atan2(y2-y1,x2-x1);c=math.cos(a);s=math.sin(a)
     d.add(Polygon([x2,y2,x2-10*c+5*s,y2-10*s-5*c,x2-10*c-5*s,y2-10*s+5*c],fillColor=color,strokeColor=None))
-def panel(d,x,y,w,h,title,body,color=TEAL):
+def panel(d,x,y,w,h,title,body,color=ACCENT):
     rect(d,x,y,w,h);rect(d,x,y+h-39,w,39,color)
     txt(d,x+14,y+h-26,title,15,white,True)
     lines(d,x+14,y+h-64,body,max(18,int((w-28)/7.4)))
 def note(d,s):
-    rect(d,28,24,824,57,HexColor('#fff0e1'))
+    rect(d,28,24,824,57,HexColor('#fff3e7'))
     lines(d,42,60,s,104,13,INK)
 def table(d,x,y,width,headers,rows,colweights=None,rowh=39):
     weights=colweights or [1]*len(headers);ws=[width*w/sum(weights) for w in weights]
@@ -43,7 +43,7 @@ def build_modern_visuals():
     d=base('A service is a stack of contracts','RAP artifacts: each layer has a different job')
     layers=[('Fiori UI / API client','Consume metadata, data and operations'),('Service binding','Choose protocol and exposure configuration'),('Service definition','Select the entities to expose'),('Projection + projected behavior','Shape the consumer contract'),('Root / child CDS + behavior definition','Model identity, composition and permitted behavior'),('Behavior implementation + persistence','Execute business rules; persist through the selected scenario')]
     for i,(a,b) in enumerate(layers):
-        y=409-i*55;rect(d,42,y,796,47,INK if i%2==0 else TEAL);txt(d,55,y+28,a,14,white,True);txt(d,55,y+9,b,12,white)
+        y=409-i*55;rect(d,42,y,796,47,INK if i%2==0 else ACCENT);txt(d,55,y+28,a,14,white,True);txt(d,55,y+9,b,12,white)
         if i<5:arrow(d,820,y,820,y-8)
     note(d,'A CDS entity alone is not a complete transactional service. A binding is not a behavior implementation.')
     out.append(make('rap-contract-stack','RAP contract stack','RAP-01 RAP-14 ADV-09 CDS-05 CDS-08 ODATA-02','Read from the client down to storage, then explain what each artifact contributes.','Where would you restrict the exposed operation set?','Conceptual layers; the exact artifact set depends on the scenario and release.',d))
@@ -51,7 +51,7 @@ def build_modern_visuals():
     d=base('Association is a link; composition is ownership','An order example separates navigation from the business object boundary')
     panel(d,40,290,235,140,'Order 4711','Root of the business object. Owns its item lifecycle.')
     panel(d,40,115,235,115,'Order items','10: keyboard / 20: mouse')
-    arrow(d,150,288,150,237,TEAL);txt(d,173,255,'composition',13,TEAL,True)
+    arrow(d,150,288,150,237,ACCENT);txt(d,173,255,'composition',13,ACCENT,True)
     panel(d,570,290,270,140,'Business partner 900','An independently managed entity; not owned by this order.')
     arrow(d,284,360,562,360);txt(d,315,376,'association',15,bold=True)
     rect(d,315,125,520,113,PALE);lines(d,335,207,'Declaring a cardinality describes the intended relationship. It does not clean duplicate data or create a database uniqueness constraint.',62)
@@ -70,7 +70,7 @@ def build_modern_visuals():
     d=base('A buffer is a working set, not a second commit owner','The same business object can have different in-memory and saved states')
     table(d,40,381,340,['Saved database','Value'],[['Order 4711','100 EUR'],['Status','Open']], [1.5,1])
     table(d,495,381,340,['Current RAP buffer','Value'],[['Order 4711','120 EUR'],['Status','Open']], [1.7,1])
-    arrow(d,385,362,488,362);txt(d,392,384,'modify',13,TEAL,True)
+    arrow(d,385,362,488,362);txt(d,392,384,'modify',13,ACCENT,True)
     panel(d,43,123,340,112,'Transactional read','Use EML for BO semantics and the current transactional view.')
     panel(d,493,123,340,112,'Completion owner','Framework or external EML consumer requests transaction completion.')
     note(d,'Behavior handlers and savers must not issue COMMIT WORK or COMMIT ENTITIES themselves.')
@@ -106,13 +106,13 @@ def build_modern_visuals():
 
     d=base('Three gates: identity, permission and availability','A disabled button is not a security boundary')
     for x,n,title,body in [(38,'1','Authentication','Who is the caller? Establish a verified identity.'),(323,'2','Authorization','May this caller perform the operation? Check global and instance permissions.'),(608,'3','Feature control','Is the operation currently enabled by the business state?')]:
-        panel(d,x,265,235,170,title,body);d.add(Circle(x+117,221,25,fillColor=TEAL,strokeColor=None));txt(d,x+112,214,n,20,white,True)
+        panel(d,x,265,235,170,title,body);d.add(Circle(x+117,221,25,fillColor=ACCENT,strokeColor=None));txt(d,x+112,214,n,20,white,True)
     table(d,55,150,770,['Order state','Submit feature','Permission'],[['Open','Enabled','Still required'],['Submitted','Disabled','Does not replace authorization']], [1,1,2],32)
     note(d,'CSRF protects against request forgery in the relevant HTTP flow; it does not grant business authorization.')
     out.append(make('security-three-gates','Identity, authorization and feature control','ADV-02 ADV-03 ADV-13 ODATA-09 TEST-06','Treat identity, business permission and contextual availability as separate checks.','If Submit is disabled in Fiori, what happens when someone calls the service directly?','Static operation characteristics differ from dynamic instance/global feature checks.',d))
 
     d=base('One HTTP batch can contain several transaction groups','Think in atomic groups, not in envelopes')
-    rect(d,38,115,804,324,HexColor('#e5ebf1'),INK);txt(d,56,410,'HTTP BATCH ENVELOPE',16,bold=True)
+    rect(d,38,115,804,324,HexColor('#deebf9'),INK);txt(d,56,410,'HTTP BATCH ENVELOPE',16,bold=True)
     panel(d,61,182,235,181,'Atomic group A','Update order + create item. A failure inside this group prevents partial success within the group.')
     panel(d,324,182,235,181,'Atomic group B','A separate group has its own atomicity boundary. Do not assume group A can roll it back.')
     panel(d,587,182,230,181,'Other request','A read or another request may also appear in the envelope, subject to protocol rules.')
@@ -122,8 +122,8 @@ def build_modern_visuals():
     d=base('Count describes the filtered set; a page is a slice','Example: 100 orders, 23 match, the current page contains 5')
     for i in range(100):
         x=42+(i%20)*20;y=428-(i//20)*23
-        d.add(Circle(x,y,6,fillColor=TEAL if i<23 else HexColor('#cdd7da'),strokeColor=None))
-    txt(d,480,410,'100 total orders',19,bold=True);txt(d,480,382,'23 match the filter',19,TEAL,True)
+        d.add(Circle(x,y,6,fillColor=ACCENT if i<23 else HexColor('#c6d5e7'),strokeColor=None))
+    txt(d,480,410,'100 total orders',19,bold=True);txt(d,480,382,'23 match the filter',19,ACCENT,True)
     stages=[('Filter','23 matching records'),('Order','Stable and deterministic'),('Page','Skip 10, take 5'),('Return','5 rows + count 23')]
     for i,(title,body) in enumerate(stages):
         x=34+i*212;panel(d,x,148,192,134,title,body)
@@ -141,8 +141,8 @@ def build_modern_visuals():
     out.append(make('clean-core-wrapper','Clean Core wrapper dependency','CORE-04 CORE-05 CORE-07 CORE-08 CORE-11 CORE-14 CORE-15 OO-10','Trace dependencies across the wrapper instead of classifying the solution from its visible surface alone.','What evidence would let you accept a classic SAP dependency responsibly?','A governance review must consider technology restrictions, classifications and lifecycle risk.',d))
 
     d=base('BTP organization and runtime are different axes','A schematic Cloud Foundry example')
-    rect(d,36,124,807,316,HexColor('#e2eaf0'),INK);txt(d,56,409,'GLOBAL ACCOUNT / commercial scope and entitlements',16,bold=True)
-    rect(d,58,145,764,231,white,TEAL);txt(d,77,349,'SUBACCOUNT / region, services, trust and subscriptions',15,TEAL,True)
+    rect(d,36,124,807,316,HexColor('#deebf9'),INK);txt(d,56,409,'GLOBAL ACCOUNT / commercial scope and entitlements',16,bold=True)
+    rect(d,58,145,764,231,white,ACCENT);txt(d,77,349,'SUBACCOUNT / region, services, trust and subscriptions',15,ACCENT,True)
     rect(d,78,169,369,145,PALE);txt(d,93,286,'Cloud Foundry org / space',14,bold=True)
     rect(d,96,190,145,62,white);txt(d,108,215,'Application',15,bold=True)
     rect(d,265,190,161,62,white);txt(d,276,215,'Service instance',14,bold=True)
@@ -171,15 +171,15 @@ def build_modern_visuals():
     d=base('Different tests produce different evidence','A passing test double does not prove a deployed service works')
     tiers=[(287,365,306,71,'UI / end-to-end','Real consumer and environment'),(197,275,486,71,'Service / integration','Protocol, authorization, persistence'),(108,185,664,71,'BO / contract tests','EML behavior, messages, rollback'),(39,95,802,71,'Focused unit tests','Business rules and useful boundary cases')]
     for i,(x,y,w,h,title,sub) in enumerate(tiers):
-        rect(d,x,y,w,h,INK if i%2==0 else TEAL);txt(d,x+17,y+43,title,17,white,True);txt(d,x+17,y+18,sub,13,white)
+        rect(d,x,y,w,h,INK if i%2==0 else ACCENT);txt(d,x+17,y+43,title,17,white,True);txt(d,x+17,y+18,sub,13,white)
     note(d,'Record prepared / executed / passed / pending explicitly. Add denied-user, concurrent-update and failure-path cases.')
     out.append(make('test-evidence-pyramid','Testing scope and evidence','TEST-01 TEST-02 TEST-03 TEST-04 TEST-05 TEST-07 TEST-08 TEST-09 TEST-10 OO-14','The widening base suggests many focused checks, but there is no mandatory numerical ratio.','Which risk remains after an ABAP Unit test with doubles passes?','Conceptual coverage map, not a count of tests actually run in SAP.',d))
 
     d=base('A strong interview answer has a visible chain of evidence','Build a truthful story that an interviewer can follow')
     blocks=[('Context','What business problem and constraints mattered?'),('Decision','What did you choose, and which alternative did you reject?'),('Mechanism','How did the code or architecture produce the behavior?'),('Evidence','What did you measure or test? State actual results.'),('Limit','What remains uncertain, release-specific or incomplete?')]
     for i,(title,body) in enumerate(blocks):
-        y=376-i*61;d.add(Circle(58,y+24,20,fillColor=TEAL,strokeColor=None));txt(d,53,y+18,str(i+1),17,white,True)
-        rect(d,96,y,742,50);txt(d,111,y+29,title,14,TEAL,True);txt(d,239,y+20,body,13)
+        y=376-i*61;d.add(Circle(58,y+24,20,fillColor=ACCENT,strokeColor=None));txt(d,53,y+18,str(i+1),17,white,True)
+        rect(d,96,y,742,50);txt(d,111,y+29,title,14,ACCENT,True);txt(d,239,y+20,body,13)
     note(d,'Use your own experience. If you only prepared a test or proposed a design, say so explicitly.')
     out.append(make('interview-evidence-story','Explain decisions with evidence','TEST-10','Practice a 60-second version first, then expand the mechanism and evidence when prompted.','Can you name the decision, trade-off and evidence without inventing metrics?','A rehearsal structure, not a scripted personal history or a substitute for technical depth.',d))
     return out

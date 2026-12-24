@@ -14,7 +14,7 @@ def load_examples(root, question_ids):
         seen.add(ident)
         for field in ['title', 'intro', 'context', 'code', 'outcome', 'caveat']:
             assert isinstance(item.get(field), str) and item[field].strip(), ident + ': ' + field
-        assert item['language'] in {'ABAP', 'CDS', 'BDEF', 'HTTP', 'JSON', 'XML', 'SQL'}, ident
+        assert item['language'] in {'ABAP', 'CDS', 'BDEF', 'HTTP', 'JSON', 'XML', 'SQL', 'JavaScript'}, ident
         assert item['questions'] and len(item['questions']) == len(set(item['questions'])), ident
         assert set(item['questions']) <= question_ids, 'Unknown question in ' + ident
         assert set(item.get('startFor', [])) <= set(item['questions']), ident

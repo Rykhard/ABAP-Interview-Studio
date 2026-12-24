@@ -4,52 +4,52 @@
 	</clipPath>
 	<g id="senior-control-presence-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#senior-control-presence-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Пустое поле при обновлении заказа</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">В заказе сохранены Comment = "Urgent" и Amount = 120 EUR</text>
-			<rect x="34" y="414" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="44" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="169.72">Что изменить</text>
-			<rect x="223.71962616822432" y="414" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="233.71962616822432" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="169.72">Поле Comment</text>
-			<rect x="413.43925233644865" y="414" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="423.43925233644865" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="184.9">%control-Comment</text>
-			<rect x="618.3364485981309" y="414" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="628.3364485981309" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="207.66">Итоговый Comment</text>
-			<rect x="34" y="366" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="44" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="169.72">Не менять</text>
-			<rect x="223.71962616822432" y="366" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="233.71962616822432" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="169.72">Пусто</text>
-			<rect x="413.43925233644865" y="366" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="423.43925233644865" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="184.9">off</text>
-			<rect x="618.3364485981309" y="366" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="628.3364485981309" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="207.66">Urgent</text>
-			<rect x="34" y="318" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="44" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="169.72">Явно очистить</text>
-			<rect x="223.71962616822432" y="318" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="233.71962616822432" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="169.72">Пусто</text>
-			<rect x="413.43925233644865" y="318" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="423.43925233644865" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="184.9">on</text>
-			<rect x="618.3364485981309" y="318" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="628.3364485981309" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="207.66">(пусто)</text>
-			<rect x="34" y="270" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="44" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="169.72">Заменить текст</text>
-			<rect x="223.71962616822432" y="270" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="233.71962616822432" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="169.72">Follow up</text>
-			<rect x="413.43925233644865" y="270" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="423.43925233644865" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="184.9">on</text>
-			<rect x="618.3364485981309" y="270" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="628.3364485981309" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="207.66">Follow up</text>
-			<rect x="38" y="139" width="382" height="96" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="55" y="207" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,414) scale(1,-1)" data-label-width="357.0">Одно значение, разные действия</text>
-			<text x="55" y="180" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #e7eff2; stroke:none;" transform="translate(0,360) scale(1,-1)" data-label-width="357.0">Пусто и off — текст остаётся.</text>
-			<text x="55" y="157" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #e7eff2; stroke:none;" transform="translate(0,314) scale(1,-1)" data-label-width="357.0">Пусто и on — запрос на очистку.</text>
-			<rect x="458" y="139" width="383" height="96" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="475" y="207" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #9bdac1; stroke:none;font-weight:700;" transform="translate(0,414) scale(1,-1)" data-label-width="358.0">Сумма остаётся прежней</text>
-			<text x="475" y="180" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,360) scale(1,-1)" data-label-width="358.0">Во всех случаях Amount = 120 EUR.</text>
-			<text x="475" y="157" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #e7eff2; stroke:none;" transform="translate(0,314) scale(1,-1)" data-label-width="358.0">Отмечайте только нужные поля.</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #382c23; fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Отметьте хотя бы одно изменяемое неключевое поле в строке. Иначе пропустите UPDATE.</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">По IS INITIAL нельзя определить, было ли передано поле.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #121b25; fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Пустое поле при обновлении заказа</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #c3d6ec; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">В заказе сохранены Comment = "Urgent" и Amount = 120 EUR</text>
+			<rect x="34" y="414" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="44" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="169.72">Что изменить</text>
+			<rect x="223.71962616822432" y="414" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="233.71962616822432" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="169.72">Поле Comment</text>
+			<rect x="413.43925233644865" y="414" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="423.43925233644865" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="184.9">%control-Comment</text>
+			<rect x="618.3364485981309" y="414" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="628.3364485981309" y="427" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,854) scale(1,-1)" data-label-width="207.66">Итоговый Comment</text>
+			<rect x="34" y="366" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="44" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="169.72">Не менять</text>
+			<rect x="223.71962616822432" y="366" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="233.71962616822432" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="169.72">Пусто</text>
+			<rect x="413.43925233644865" y="366" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="423.43925233644865" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="184.9">off</text>
+			<rect x="618.3364485981309" y="366" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="628.3364485981309" y="379" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,758) scale(1,-1)" data-label-width="207.66">Urgent</text>
+			<rect x="34" y="318" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="44" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="169.72">Явно очистить</text>
+			<rect x="223.71962616822432" y="318" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="233.71962616822432" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="169.72">Пусто</text>
+			<rect x="413.43925233644865" y="318" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="423.43925233644865" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="184.9">on</text>
+			<rect x="618.3364485981309" y="318" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="628.3364485981309" y="331" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,662) scale(1,-1)" data-label-width="207.66">(пусто)</text>
+			<rect x="34" y="270" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="44" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="169.72">Заменить текст</text>
+			<rect x="223.71962616822432" y="270" width="187.71962616822432" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="233.71962616822432" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="169.72">Follow up</text>
+			<rect x="413.43925233644865" y="270" width="202.89719626168227" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="423.43925233644865" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="184.9">on</text>
+			<rect x="618.3364485981309" y="270" width="225.6635514018692" height="46" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="628.3364485981309" y="283" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,566) scale(1,-1)" data-label-width="207.66">Follow up</text>
+			<rect x="38" y="139" width="382" height="96" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="55" y="207" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #97caff; stroke:none;font-weight:700;" transform="translate(0,414) scale(1,-1)" data-label-width="357.0">Одно значение, разные действия</text>
+			<text x="55" y="180" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #edf4fc; stroke:none;" transform="translate(0,360) scale(1,-1)" data-label-width="357.0">Пусто и off — текст остаётся.</text>
+			<text x="55" y="157" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #edf4fc; stroke:none;" transform="translate(0,314) scale(1,-1)" data-label-width="357.0">Пусто и on — запрос на очистку.</text>
+			<rect x="458" y="139" width="383" height="96" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="475" y="207" style="font-family:Arial,Helvetica,sans-serif; font-size: 17px;fill: #97caff; stroke:none;font-weight:700;" transform="translate(0,414) scale(1,-1)" data-label-width="358.0">Сумма остаётся прежней</text>
+			<text x="475" y="180" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,360) scale(1,-1)" data-label-width="358.0">Во всех случаях Amount = 120 EUR.</text>
+			<text x="475" y="157" style="font-family:Arial,Helvetica,sans-serif; font-size: 14px;fill: #edf4fc; stroke:none;" transform="translate(0,314) scale(1,-1)" data-label-width="358.0">Отмечайте только нужные поля.</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #442d1c; fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">Отметьте хотя бы одно изменяемое неключевое поле в строке. Иначе пропустите UPDATE.</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">По IS INITIAL нельзя определить, было ли передано поле.</text>
 		</g>
 	</g>
 </svg>

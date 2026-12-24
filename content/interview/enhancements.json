@@ -1,0 +1,226 @@
+[
+  {
+    "questionId": "ENH-01",
+    "correct": false,
+    "en": {
+      "question": "A BAdI runs after the order is committed. Can it reject that save?",
+      "why": "The order is already committed. A blocking check needs a supported way to reject the order before commit.",
+      "probe": "Which part of the BAdI contract would you check first?"
+    },
+    "ru": {
+      "question": "BAdI вызывается после фиксации заказа. Может ли он отклонить это сохранение?",
+      "why": "Заказ уже зафиксирован. Для блокирующей проверки нужна точка, где ещё можно отклонить заказ до фиксации.",
+      "probe": "Что в описании BAdI вы проверите в первую очередь?"
+    }
+  },
+  {
+    "questionId": "ENH-02",
+    "correct": false,
+    "en": {
+      "question": "An SD user exit runs when an order is created in SAP GUI. Does this confirm the sales order API calls it too?",
+      "why": "The API can take a different path through sales order processing.",
+      "probe": "How would you check the path used by the API?"
+    },
+    "ru": {
+      "question": "При создании заказа в SAP GUI срабатывает user exit в SD. Значит ли это, что его вызывает и API создания заказа?",
+      "why": "При вызове API обработка заказа может идти по другому пути.",
+      "probe": "Как проверить, какой путь использует API?"
+    }
+  },
+  {
+    "questionId": "ENH-03",
+    "correct": true,
+    "en": {
+      "question": "Can SMOD show the components of a customer enhancement before you create a CMOD project?",
+      "why": "SMOD displays the SAP enhancement and its components. CMOD manages the customer project.",
+      "probe": "Which activation step makes the function exit available to the caller?"
+    },
+    "ru": {
+      "question": "Можно ли в SMOD увидеть компоненты расширения SAP до создания проекта CMOD?",
+      "why": "В SMOD можно изучить само расширение и его компоненты. В CMOD ведут проект заказчика.",
+      "probe": "Что нужно активировать, чтобы программа могла вызвать function exit?"
+    }
+  },
+  {
+    "questionId": "ENH-04",
+    "correct": true,
+    "en": {
+      "question": "Can a classic screen exit add a customer subscreen in an area reserved by SAP?",
+      "why": "The screen exit supplies a place for the subscreen. Saving a new field still requires application logic.",
+      "probe": "How would you verify that the application saved a value from the subscreen?"
+    },
+    "ru": {
+      "question": "Можно ли через screen exit встроить подэкран заказчика в отведённую SAP область?",
+      "why": "Screen exit предоставляет место для подэкрана. Чтобы сохранить новое поле, нужна логика приложения.",
+      "probe": "Как убедиться, что приложение сохранило значение с подэкрана?"
+    }
+  },
+  {
+    "questionId": "ENH-05",
+    "correct": false,
+    "en": {
+      "question": "A class implements the BAdI interface. Does that register it with the enhancement framework?",
+      "why": "An active BAdI implementation must link the class to the definition.",
+      "probe": "Where are the allowed filters declared?"
+    },
+    "ru": {
+      "question": "Класс реализует интерфейс BAdI. Достаточно ли этого для регистрации класса в Enhancement Framework?",
+      "why": "Класс нужно связать с определением BAdI через активную реализацию.",
+      "probe": "Где объявляют допустимые фильтры BAdI?"
+    }
+  },
+  {
+    "questionId": "ENH-06",
+    "correct": true,
+    "en": {
+      "question": "For a kernel BAdI, does GET BADI select implementations before CALL BADI invokes the method?",
+      "why": "GET BADI returns a handle for the selection. CALL BADI uses that handle to run the method.",
+      "probe": "Which call would suggest a classic BAdI instead?"
+    },
+    "ru": {
+      "question": "Выбирает ли GET BADI реализации BAdI нового типа до вызова CALL BADI?",
+      "why": "GET BADI возвращает ссылку на объект BAdI с выбранными реализациями. Через эту ссылку CALL BADI вызывает метод.",
+      "probe": "По какому вызову можно узнать классический BAdI?"
+    }
+  },
+  {
+    "questionId": "ENH-07",
+    "correct": true,
+    "en": {
+      "question": "Can a single-use kernel BAdI have separate active implementations for Germany and France?",
+      "why": "With disjoint country filters, each of these calls selects exactly one implementation.",
+      "probe": "What happens if both filters match the same country?"
+    },
+    "ru": {
+      "question": "Могут ли у single-use BAdI ядра ABAP быть две активные реализации для Германии и Франции?",
+      "why": "Фильтры стран не пересекаются. Для каждой из этих стран выбирается одна реализация.",
+      "probe": "Что произойдёт, если оба фильтра подойдут для одной страны?"
+    }
+  },
+  {
+    "questionId": "ENH-08",
+    "correct": false,
+    "en": {
+      "question": "No regular implementation matches a single-use BAdI filter. Must GET BADI raise CX_BADI_NOT_IMPLEMENTED?",
+      "why": "A matching default implementation or a fallback class may still handle the call.",
+      "probe": "Which one takes precedence when both are available?"
+    },
+    "ru": {
+      "question": "Фильтру single-use BAdI не соответствует ни одна обычная реализация. Обязательно ли GET BADI вызовет CX_BADI_NOT_IMPLEMENTED?",
+      "why": "Вызов может обработать реализация по умолчанию или резервный класс.",
+      "probe": "Что имеет приоритет, если доступны оба варианта?"
+    }
+  },
+  {
+    "questionId": "ENH-09",
+    "correct": true,
+    "en": {
+      "question": "A kernel BAdI method never runs. Can a breakpoint at GET BADI help distinguish a skipped call from a filter mismatch?",
+      "why": "First check whether execution reaches GET BADI. If it does, compare the actual filter values with the active implementation’s conditions.",
+      "probe": "Which subsequent statement should invoke the selected method?"
+    },
+    "ru": {
+      "question": "Метод BAdI нового типа не срабатывает. Поможет ли точка останова на GET BADI отличить пропуск вызова от несовпадения фильтра?",
+      "why": "Проверьте, доходит ли выполнение до GET BADI. Если доходит, сравните фактические значения фильтров с условиями активной реализации.",
+      "probe": "Какой оператор затем должен вызвать метод?"
+    }
+  },
+  {
+    "questionId": "ENH-10",
+    "correct": false,
+    "en": {
+      "question": "Does ENHANCEMENT-POINT replace the standard calculation that follows it?",
+      "why": "The point inserts additional code. A section provides a way to replace a delimited block.",
+      "probe": "Which option would you choose to record the result of the standard calculation?"
+    },
+    "ru": {
+      "question": "Заменяет ли ENHANCEMENT-POINT стандартный расчёт, который идёт за этой точкой?",
+      "why": "В точке можно добавить код. Для замены выделенного блока предусмотрена секция.",
+      "probe": "Какое расширение выбрать для записи результата стандартного расчёта в журнал?"
+    }
+  },
+  {
+    "questionId": "ENH-11",
+    "correct": true,
+    "en": {
+      "question": "Can an early RETURN skip an implicit enhancement placed just before ENDMETHOD?",
+      "why": "RETURN leaves the method before execution reaches the enhancement.",
+      "probe": "Which test would expose this skipped path?"
+    },
+    "ru": {
+      "question": "Может ли из-за раннего RETURN не сработать неявное расширение перед ENDMETHOD?",
+      "why": "RETURN завершает метод до того, как выполнение дойдёт до расширения.",
+      "probe": "Какой тест покажет, что код расширения не выполнился?"
+    }
+  },
+  {
+    "questionId": "ENH-12",
+    "correct": true,
+    "en": {
+      "question": "Could COMMIT WORK in a classic user exit trigger updates registered by the calling application?",
+      "why": "The exit shares the application’s SAP LUW. A commit there can trigger pending updates for that transaction.",
+      "probe": "What would a later rollback leave behind?"
+    },
+    "ru": {
+      "question": "Может ли COMMIT WORK в классическом user exit запустить обновления, зарегистрированные вызывающим приложением?",
+      "why": "У приложения и расширения общая SAP LUW. Фиксация в расширении может запустить ожидающие обновления этой транзакции.",
+      "probe": "Что останется в базе после последующего отката?"
+    }
+  },
+  {
+    "questionId": "ENH-13",
+    "correct": false,
+    "en": {
+      "question": "After an upgrade, does an empty SPAU_ENH list confirm that an enhancement still calculates the right result?",
+      "why": "An adjustment list may miss a change in when the standard code calculates a value.",
+      "probe": "What would you compare before and after the upgrade?"
+    },
+    "ru": {
+      "question": "После обновления список SPAU_ENH пуст. Подтверждает ли это правильность расчёта в расширении?",
+      "why": "Стандартная программа могла изменить момент расчёта, даже если в списке нет объектов для корректировки.",
+      "probe": "Что вы сравните до и после обновления?"
+    }
+  },
+  {
+    "questionId": "ENH-14",
+    "correct": false,
+    "en": {
+      "question": "You find a BAdI in an on-premise system. Does that mean a key user can implement it in SAP S/4HANA Cloud Public Edition?",
+      "why": "The BAdI must be released for key user extensibility in the relevant business context.",
+      "probe": "Where would you look for that BAdI in Public Edition?"
+    },
+    "ru": {
+      "question": "В локальной системе нашли BAdI. Значит ли это, что ключевой пользователь может реализовать его в SAP S/4HANA Cloud Public Edition?",
+      "why": "BAdI должен быть разрешён для расширений ключевого пользователя в нужном бизнес-контексте.",
+      "probe": "Где искать такой BAdI в Public Edition?"
+    }
+  },
+  {
+    "questionId": "RICEFW-09",
+    "correct": true,
+    "en": {
+      "question": "Can a business user configure approval conditions in a supported Flexible Workflow scenario?",
+      "why": "The scenario defines the available conditions and approval steps. An authorized user can configure them.",
+      "probe": "What would you check if the required condition is missing?"
+    },
+    "ru": {
+      "question": "Может ли бизнес-пользователь настроить условия согласования в поддерживаемом сценарии Flexible Workflow?",
+      "why": "Сценарий задаёт доступные условия и шаги согласования. Пользователь с нужными правами может их настраивать.",
+      "probe": "Что проверите, если нужного условия нет в списке?"
+    }
+  },
+  {
+    "questionId": "RICEFW-14",
+    "correct": false,
+    "en": {
+      "question": "A work item appeared in the approver’s inbox. Does that complete an end-to-end approval test?",
+      "why": "The test still needs an authorized decision and a check of the saved business state.",
+      "probe": "How would you test delivery of the same decision twice?"
+    },
+    "ru": {
+      "question": "Задание появилось в папке «Входящие» у согласующего. Можно ли завершить сквозной тест согласования?",
+      "why": "Ещё нужно принять решение с нужными полномочиями и проверить сохранённое состояние заявки.",
+      "probe": "Как проверить повторную доставку одного и того же решения?"
+    }
+  }
+]

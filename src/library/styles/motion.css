@@ -1,7 +1,7 @@
 /* Short, local feedback. Reading surfaces never move while being scrolled. */
 :root {
  --motion-fast: 140ms;
- --motion-enter: 180ms;
+ --motion-enter: 145ms;
  --motion-ease: cubic-bezier(.2, 0, .2, 1);
 }
 .brand-home {
@@ -61,7 +61,7 @@ aside nav button:not(.active):hover { background: #203e51; color: var(--surface)
 dialog[open] { animation: dialog-enter var(--motion-enter) var(--motion-ease); }
 dialog[open]::backdrop { animation: backdrop-enter var(--motion-enter) ease-out; }
 @keyframes dialog-enter {
- from { opacity: .4; transform: translateY(6px) scale(.99); }
+ from { opacity: .7; transform: translateY(3px); }
  to { opacity: 1; transform: none; }
 }
 @keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
@@ -84,15 +84,12 @@ dialog[open]::backdrop { animation: backdrop-enter var(--motion-enter) ease-out;
 }
 @media print { .back-to-top { display: none; } }
 
-/* Moving selection markers are decorative; text and focus never move with them. */
+/* Animate the short underline inside the selected view only. */
 #segments{position:relative;isolation:isolate}
-#segments>button{position:relative;z-index:1}
-#segments>.nav-motion-indicator{position:absolute;z-index:0;pointer-events:none;background:var(--soft);border-left:3px solid var(--green);border-radius:7px;transform-origin:top left}
-aside nav button.active.nav-motion-current{background:transparent;border-left-color:transparent}
 .study-view-picker{position:relative;isolation:isolate}
 .study-motion-indicator{position:absolute;bottom:0;height:2px;background:var(--green);pointer-events:none;transform-origin:left center}
 .study-view-picker button[aria-pressed=true].study-motion-current{border-bottom-color:transparent}
-@media(prefers-reduced-motion:reduce){.nav-motion-indicator,.study-motion-indicator{display:none}}
+@media(prefers-reduced-motion:reduce){.study-motion-indicator{display:none}}
 
 /* The save path is navigable text, with decorative motion on the active stage. */
 .has-save-flow .lesson-body{display:block}

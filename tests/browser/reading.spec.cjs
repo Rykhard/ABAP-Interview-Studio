@@ -1,0 +1,184 @@
+const {test, expect} = require('@playwright/test');
+
+const fits = async page => {
+  const size = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(size).toBeLessThanOrEqual(1);
+};
+
+for (const [locale,width] of [['en',1536],['ru',390]]) {
+  test(locale + ' can toggle individual ABAP sections repeatedly at a stable pointer location', async ({page}) => {
+    await page.setViewportSize({width,height:912});
+    await page.goto('/?lang='+locale);
+    if (width<900) await page.locator('#menuToggle').click();
+    const abap=page.locator('[data-expand-topic="abap"]');
+    const toggle=page.locator('[data-expand-topic="extensions"]');
+    await abap.click();
+    await expect(abap).toHaveAttribute('aria-expanded','true');
+    await toggle.evaluate(element=>element.scrollIntoView({block:'center',behavior:'instant'}));
+    await expect(toggle).toBeInViewport();
+    const original=await toggle.elementHandle();
+    const pos=await toggle.boundingBox();
+    for(let i=0;i<4;i++){
+      await page.mouse.click(pos.x+pos.width/2,pos.y+pos.height/2);
+      await expect(toggle).toHaveAttribute('aria-expanded',String(i%2===0));
+    }
+    await expect(abap).toHaveAttribute('aria-expanded','true');
+    expect(await original.evaluate(button=>button.isConnected)).toBe(true);
+    await toggle.focus();
+    await toggle.press('Enter');
+    await expect(toggle).toBeFocused();
+    const sections=page.locator('#subtopics-extensions .nav-section');
+    await expect(sections).toHaveCount(4);
+    await expect(sections.first()).toBeInViewport();
+    await sections.filter({hasText:locale==='ru'?'Явные и неявные':'Explicit & implicit'}).click();
+    await expect(page.locator('.quick-row')).toHaveCount(3);
+    await expect(page.locator('#q-RICEFW-04')).toBeVisible();
+    await expect(page.locator('#q-ENH-11')).toBeVisible();
+    await fits(page);
+  });
+
+  test(locale + ' shows a child of the last topic without scrolling the document', async ({page})=>{
+    await page.setViewportSize({width,height:724});
+    await page.goto('/?lang='+locale);
+    if(width<900)await page.locator('#menuToggle').click();
+    const rail=page.locator('body > aside');
+    const toggle=rail.locator('[data-expand-topic]').last();
+    await rail.evaluate(node=>{node.scrollTop=node.scrollHeight});
+    const child=page.locator('#'+await toggle.getAttribute('aria-controls')+' .nav-section').first();
+    const before=await page.evaluate(()=>window.scrollY);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded','true');
+    await expect(child).toBeInViewport({ratio:.98});
+    await expect(toggle).toBeInViewport({ratio:.98});
+    expect(await page.evaluate(()=>window.scrollY)).toBe(before);
+    await toggle.focus();
+    await toggle.press('Space');
+    await expect(child).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test(locale + ' explains CDS bindings, opens the matching code and restores the same answer', async ({page})=>{
+    await page.setViewportSize({width,height:850});
+    await page.goto('/?lang='+locale+'#q-FIORI-06');
+    const answer=page.locator('.focused-card .answer-summary');
+    const tokens=answer.locator('code.term');
+    const detail=page.locator('.focused-card .answer-details');
+    await detail.locator('summary').click();
+    const original=await answer.elementHandle();
+    await expect(tokens).toHaveText(['@Consumption.valueHelpDefinition','additionalBinding','#FILTER']);
+    await expect(page.locator('.trap')).toBeVisible();
+    await expect(page.locator('.answer-reasoning')).toBeVisible();
+    await fits(page);
+    await page.locator('button[data-study-view="developer"]').click();
+    const code=page.locator('.focused-card .code-window');
+    await expect(code).toContainText('additionalBinding');
+    await expect(code).toContainText('#FILTER');
+    expect((await code.boundingBox()).y).toBeLessThan((await answer.boundingBox()).y);
+    await page.locator('button[data-study-view="calm"]').click();
+    await expect(code).toHaveCount(0);
+    await expect(tokens).toHaveCount(3);
+    expect(await original.evaluate(el=>el.isConnected)).toBe(true);
+    expect(await detail.evaluate(el=>el.open)).toBe(true);
+    const link=page.locator('.focused-card .question-sources > a');
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(24);
+    await fits(page);
+    await page.locator('#openSearch').click();
+    await page.locator('#globalSearchInput').fill('#FILTER');
+    await page.locator('[data-preview=FIORI-06]').click();
+    await expect(page.locator('.preview-answer:visible code.term').first()).toHaveText('@Consumption.valueHelpDefinition');
+  });
+
+  test(locale + ' previous workflow bookmarks preserve the requested section', async ({page})=>{
+    await page.goto('/?lang='+locale+'#topic=extensions&section=extensions-workflow');
+    await expect(page.locator('#topic')).toHaveValue('workflow');
+    await expect(page.locator('#section')).toHaveValue('extensions-workflow');
+    await expect(page.locator('#q-RICEFW-09')).toBeVisible();
+    await expect(page.locator('#q-ENH-01')).toHaveCount(0);
+  });
+}
+
+test('topic content follows the same left gutter as the overview at wide desktop sizes',async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [1280,1536,1920,2560]){
+    await page.setViewportSize({width,height:945});
+    await page.goto('/?lang=en');
+    const left=(await page.locator('.subject-group').first().boundingBox()).x;
+    await page.goto('/?lang=en#topic=sql&section=sql-queries');
+    const x=(await page.locator('#heading').boundingBox()).x;
+    const nav=await page.locator('body > aside').boundingBox();
+    expect(Math.abs(x-left)).toBeLessThanOrEqual(2);
+    expect(x-nav.x-nav.width).toBeGreaterThanOrEqual(20);
+    expect(x-nav.x-nav.width).toBeLessThanOrEqual(60);
+    await expect(page.locator('.question-group > .section-heading:visible')).toHaveCount(0);
+    await expect(page.locator('#q-SQL-05 .row-summary code.term')).toContainText(['NULL','IS NULL']);
+    const menu=page.locator('[data-expand-topic="extensions"]');
+    await menu.click();
+    const active=await page.locator('#segments').evaluate(nav=>nav.getAnimations({subtree:true}).length);
+    expect(active).toBe(0);
+    await fits(page);
+  }
+});
+
+test('code, explanations, steps and diagrams retain their own space after rapid view changes',async ({page})=>{
+  await page.setViewportSize({width:1400,height:850});
+  await page.goto('/?lang=ru#q-RAP-08');
+  const card=page.locator('.focused-card');
+  const summary=card.locator('.answer-summary');
+  const detail=card.locator('.answer-details');
+  await detail.locator('summary').click();
+  const text=await summary.innerText();
+  for(const format of ['developer','calm','developer','calm']){
+    const choice=card.locator('button[data-study-view="'+format+'"]');
+    await choice.click();
+    await expect(choice).toHaveAttribute('aria-pressed','true');
+    expect(await summary.innerText()).toBe(text);
+    expect(await detail.evaluate(el=>el.open)).toBe(true);
+    await expect(card.locator('.visual-panel')).toHaveCount(1);
+  }
+  const svg=card.locator('.selectable-diagram');
+  await expect(svg).toBeVisible();
+  expect((await svg.boundingBox()).width).toBeGreaterThan(620);
+  await expect(card.locator('.study-motion-indicator')).toHaveCount(0);
+  await fits(page);
+});
+
+for (const [locale,action] of [['ru','Enter'],['en','ArrowDown']]) {
+  test(locale + ' keeps the latest query and keyboard action during initial search indexing',async ({page})=>{
+    // Start the first keystroke before the browser offers idle time, on every engine.
+    await page.addInitScript(()=>{window.requestIdleCallback=()=>1;});
+    await page.goto('/?lang='+locale);
+    await page.locator('#openSearch').click();
+    const box=page.locator('#globalSearchInput');
+    const flow=await box.evaluate((input,action)=>{
+      const results=document.querySelector('#globalResults');
+      const type=text=>{
+        input.value=text;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        return results.getAttribute('aria-busy');
+      };
+      const began=type('user exit');
+      type('RAP-05');
+      const exact=results.querySelector('[data-search-result]')?.dataset.searchResult;
+      type('odata rfc');
+      type('');
+      const cleared=results.childElementCount>0&&!results.hasAttribute('aria-busy')&&
+        !results.querySelector('[data-search-result]');
+      const resumed=type('BAdI');
+      type('@Consumption.valueHelpDefinition');
+      if(action==='Enter')input.form.requestSubmit();
+      else input.dispatchEvent(new KeyboardEvent('keydown',{key:action,bubbles:true,cancelable:true}));
+      return {began,exact,cleared,resumed};
+    },action);
+    expect(flow).toEqual({began:'true',exact:'RAP-05',cleared:true,resumed:'true'});
+    if(action==='ArrowDown'){
+      const hit=page.locator('[data-search-result="FIORI-06"]');
+      await expect(hit).toBeFocused();
+      await hit.press('Enter');
+    }
+    await expect(page).toHaveURL(/#q-FIORI-06$/);
+    await expect(page.locator('#globalResults')).not.toHaveAttribute('aria-busy','true');
+    await expect(page.locator('.focused-card .answer-summary')).toContainText('additionalBinding');
+    await page.locator('#backSearch').click();
+    await expect(box).toHaveValue('@Consumption.valueHelpDefinition');
+  });
+}

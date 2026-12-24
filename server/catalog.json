@@ -105,8 +105,8 @@
   },
   {
     "id": "ABAP-14",
-    "title": "How would you investigate an ABAP failure without changing production behavior?",
-    "title_ru": "Как исследовать ошибку ABAP, не нарушая работу действующей системы?",
+    "title": "An ABAP report works in dialog but fails as a background job. Where do you start?",
+    "title_ru": "Отчёт ABAP работает в диалоге, но завершается ошибкой в фоне. С чего начать?",
     "topic": "ABAP, OO & patterns",
     "section": "Language & values",
     "level": "Applied"
@@ -161,8 +161,8 @@
   },
   {
     "id": "ADV-07",
-    "title": "What are side effects in a RAP UI?",
-    "title_ru": "Для чего нужны side effects в приложении RAP?",
+    "title": "What does a RAP side effect declare, and where do you expose it?",
+    "title_ru": "Что описывает side effect в RAP и как передать его клиенту?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"
@@ -193,8 +193,8 @@
   },
   {
     "id": "ADV-11",
-    "title": "How do RAP business events differ from ABAP Objects events?",
-    "title_ru": "Чем бизнес-события RAP отличаются от событий ABAP Objects?",
+    "title": "When can a RAP business object raise an event, and how does that differ from RAISE EVENT?",
+    "title_ru": "Когда в RAP можно вызвать RAISE ENTITY EVENT и чем это отличается от RAISE EVENT?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Advanced"
@@ -1160,11 +1160,123 @@
     "level": "Core"
   },
   {
+    "id": "ENH-01",
+    "title": "How do you choose an ABAP enhancement for a business requirement?",
+    "title_ru": "Как выбрать механизм расширения ABAP под бизнес-требование?",
+    "topic": "ABAP enhancements",
+    "section": "User exits & customer exits",
+    "level": "Core"
+  },
+  {
+    "id": "ENH-02",
+    "title": "What is a classic SD user exit and how do you find one?",
+    "title_ru": "Что такое user exit в классическом SD и как его найти?",
+    "topic": "ABAP enhancements",
+    "section": "User exits & customer exits",
+    "level": "Core"
+  },
+  {
+    "id": "ENH-03",
+    "title": "What do SMOD and CMOD do for a classic customer exit?",
+    "title_ru": "Для чего нужны SMOD и CMOD при работе с customer exit?",
+    "topic": "ABAP enhancements",
+    "section": "User exits & customer exits",
+    "level": "Core"
+  },
+  {
+    "id": "ENH-04",
+    "title": "When do you use a function exit, a screen exit or a menu exit?",
+    "title_ru": "Когда использовать function exit, screen exit или menu exit?",
+    "topic": "ABAP enhancements",
+    "section": "User exits & customer exits",
+    "level": "Applied"
+  },
+  {
+    "id": "ENH-05",
+    "title": "How do an enhancement spot, a BAdI definition and an implementation fit together?",
+    "title_ru": "Как связаны enhancement spot, определение BAdI и его реализация?",
+    "topic": "ABAP enhancements",
+    "section": "BAdIs, filters & implementations",
+    "level": "Core"
+  },
+  {
+    "id": "ENH-06",
+    "title": "How do you recognize a classic BAdI and a new kernel-based BAdI in code?",
+    "title_ru": "Как по коду отличить классический BAdI от нового BAdI ядра ABAP?",
+    "topic": "ABAP enhancements",
+    "section": "BAdIs, filters & implementations",
+    "level": "Applied"
+  },
+  {
+    "id": "ENH-07",
+    "title": "Can a filter-dependent, single-use kernel BAdI have two active implementations?",
+    "title_ru": "Можно ли активировать две реализации single-use BAdI нового типа с фильтром?",
+    "topic": "ABAP enhancements",
+    "section": "BAdIs, filters & implementations",
+    "level": "Applied"
+  },
+  {
+    "id": "ENH-08",
+    "title": "How do filters select a BAdI implementation, and what if none matches?",
+    "title_ru": "Как фильтры BAdI выбирают реализацию и что будет, если ни одна не подходит?",
+    "topic": "ABAP enhancements",
+    "section": "BAdIs, filters & implementations",
+    "level": "Applied"
+  },
+  {
+    "id": "ENH-09",
+    "title": "An active BAdI implementation never runs. How do you find the cause?",
+    "title_ru": "Реализация BAdI активна, но не вызывается. Как найти причину?",
+    "topic": "ABAP enhancements",
+    "section": "BAdIs, filters & implementations",
+    "level": "Advanced"
+  },
+  {
+    "id": "ENH-10",
+    "title": "When would you use ENHANCEMENT-POINT or ENHANCEMENT-SECTION?",
+    "title_ru": "Когда использовать ENHANCEMENT-POINT, а когда ENHANCEMENT-SECTION?",
+    "topic": "ABAP enhancements",
+    "section": "Explicit & implicit enhancements",
+    "level": "Applied"
+  },
+  {
+    "id": "ENH-11",
+    "title": "Where are implicit enhancements available, and why might a method skip one?",
+    "title_ru": "Где доступны неявные расширения и почему код перед ENDMETHOD может не выполниться?",
+    "topic": "ABAP enhancements",
+    "section": "Explicit & implicit enhancements",
+    "level": "Applied"
+  },
+  {
+    "id": "ENH-12",
+    "title": "Can a BAdI or user exit call COMMIT WORK to save its own changes?",
+    "title_ru": "Можно ли вызвать COMMIT WORK внутри BAdI или user exit ради своей записи?",
+    "topic": "ABAP enhancements",
+    "section": "Transactions, upgrades & cloud",
+    "level": "Advanced"
+  },
+  {
+    "id": "ENH-13",
+    "title": "What do you check in SPAU_ENH after an SAP upgrade?",
+    "title_ru": "Что проверять в SPAU_ENH после обновления SAP?",
+    "topic": "ABAP enhancements",
+    "section": "Transactions, upgrades & cloud",
+    "level": "Advanced"
+  },
+  {
+    "id": "ENH-14",
+    "title": "How would you replace a classic user exit in SAP S/4HANA Cloud Public Edition?",
+    "title_ru": "Чем заменить классический user exit в SAP S/4HANA Cloud Public Edition?",
+    "topic": "ABAP enhancements",
+    "section": "Transactions, upgrades & cloud",
+    "level": "Advanced"
+  },
+  {
     "id": "FIORI-01",
     "title": "How do SAP Fiori, SAPUI5 and SAP Fiori elements fit together?",
     "title_ru": "Чем отличаются SAP Fiori, SAPUI5 и SAP Fiori elements?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Page design and annotations",
+    "section": "Fiori elements & UI annotations",
     "level": "Core"
   },
   {
@@ -1172,7 +1284,7 @@
     "title": "When would you choose SAP Fiori elements over freestyle SAPUI5?",
     "title_ru": "Когда выбрать SAP Fiori elements, а когда писать приложение на SAPUI5 вручную?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Page design and annotations",
+    "section": "Fiori elements & UI annotations",
     "level": "Applied"
   },
   {
@@ -1180,7 +1292,7 @@
     "title": "How do a List Report and an Object Page use CDS UI annotations?",
     "title_ru": "Как аннотации CDS управляют списком List Report и страницей Object Page?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Page design and annotations",
+    "section": "Fiori elements & UI annotations",
     "level": "Core"
   },
   {
@@ -1188,7 +1300,7 @@
     "title": "How do catalogs, roles, spaces and pages work in SAP Fiori launchpad?",
     "title_ru": "Как связаны каталоги, роли, пространства и страницы в SAP Fiori launchpad?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Launchpad and navigation",
+    "section": "Launchpad, intents & routing",
     "level": "Core"
   },
   {
@@ -1196,23 +1308,23 @@
     "title": "How does intent-based navigation in SAP Fiori resolve an app?",
     "title_ru": "Как работает навигация по намерению в SAP Fiori?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Launchpad and navigation",
+    "section": "Launchpad, intents & routing",
     "level": "Applied"
   },
   {
     "id": "FIORI-06",
     "title": "How do you filter a value help by another field in SAP Fiori elements?",
-    "title_ru": "Как отфильтровать справку по значениям по другому полю в SAP Fiori elements?",
+    "title_ru": "Как в SAP Fiori elements отфильтровать список значений по другому полю?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Value help and side effects",
+    "section": "Value help, actions & side effects",
     "level": "Applied"
   },
   {
     "id": "FIORI-07",
-    "title": "A total is correct after reopening. Why is it stale in SAP Fiori elements?",
-    "title_ru": "Почему в SAP Fiori elements сумма обновляется только после повторного открытия?",
+    "title": "A calculated field updates only after reopening a Fiori elements page. How do you trace the refresh?",
+    "title_ru": "Почему после правки сумма в SAP Fiori elements обновляется только при повторном открытии страницы?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "Value help and side effects",
+    "section": "Value help, actions & side effects",
     "level": "Applied"
   },
   {
@@ -1220,7 +1332,7 @@
     "title": "How do MVC and manifest.json divide responsibilities in SAPUI5?",
     "title_ru": "За что отвечают модель, представление, контроллер и manifest.json в SAPUI5?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "SAPUI5 models, binding and saving",
+    "section": "SAPUI5 views, models & binding",
     "level": "Core"
   },
   {
@@ -1228,7 +1340,7 @@
     "title": "How do JSONModel, ODataModel and data binding work together in SAPUI5?",
     "title_ru": "Как связаны JSONModel, ODataModel и привязка данных в SAPUI5?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "SAPUI5 models, binding and saving",
+    "section": "SAPUI5 views, models & binding",
     "level": "Applied"
   },
   {
@@ -1236,8 +1348,136 @@
     "title": "Does a resolved submitBatch promise in SAPUI5 OData V4 mean Save succeeded?",
     "title_ru": "Означает ли успешное завершение submitBatch в SAPUI5 OData V4, что данные сохранены?",
     "topic": "SAP Fiori & SAPUI5",
-    "section": "SAPUI5 models, binding and saving",
+    "section": "OData V4, saving & messages",
     "level": "Advanced"
+  },
+  {
+    "id": "FIORI-11",
+    "title": "When should a Fiori elements annotation go in CDS and when in local XML?",
+    "title_ru": "Когда задавать аннотации Fiori elements в CDS, а когда в локальном XML?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Fiori elements & UI annotations",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-12",
+    "title": "Why might a List Report column disappear for just one buyer or only on a phone?",
+    "title_ru": "Почему колонка List Report пропала у одного закупщика или только на телефоне?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Fiori elements & UI annotations",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-13",
+    "title": "How do UI.SelectionVariant and UI.PresentationVariant differ in a List Report?",
+    "title_ru": "Чем отличаются UI.SelectionVariant и UI.PresentationVariant в List Report?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Fiori elements & UI annotations",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-14",
+    "title": "Why is Approve disabled for a selected order in Fiori elements for OData V4?",
+    "title_ru": "Почему кнопка согласования в Fiori elements для OData V4 видна, но недоступна для выбранного заказа?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Value help, actions & side effects",
+    "level": "Advanced"
+  },
+  {
+    "id": "FIORI-15",
+    "title": "How would you add a custom action to a Fiori elements page without relying on generated controls?",
+    "title_ru": "Как добавить своё действие в Fiori elements, не привязываясь к ID сгенерированных кнопок?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Value help, actions & side effects",
+    "level": "Advanced"
+  },
+  {
+    "id": "FIORI-16",
+    "title": "A Fiori table shows 125 without a currency or unit. What should the CDS model provide?",
+    "title_ru": "В таблице Fiori видно число 125 без валюты или единицы измерения. Что проверить в CDS?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Fiori elements & UI annotations",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-17",
+    "title": "Why might a single click send several requests after a view is rendered again in SAPUI5?",
+    "title_ru": "Почему после повторной отрисовки SAPUI5 один клик запускает несколько запросов?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 views, models & binding",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-18",
+    "title": "How do you reuse a dialog fragment in SAPUI5 without duplicate IDs?",
+    "title_ru": "Как повторно открывать диалог из XML-фрагмента SAPUI5 без дублирования ID?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 views, models & binding",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-19",
+    "title": "Why does the detail page in SAPUI5 open from a list but fail on a direct link?",
+    "title_ru": "Почему карточка заказа в SAPUI5 открывается из списка, но не по прямой ссылке?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "Launchpad, intents & routing",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-20",
+    "title": "When do you use element, property and list binding together in SAPUI5?",
+    "title_ru": "Как вместе использовать привязки объекта, свойства и списка в SAPUI5?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 views, models & binding",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-21",
+    "title": "How do OneTime, OneWay and TwoWay binding differ in SAPUI5?",
+    "title_ru": "Чем отличаются режимы привязки OneTime, OneWay и TwoWay в SAPUI5?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 views, models & binding",
+    "level": "Core"
+  },
+  {
+    "id": "FIORI-22",
+    "title": "In SAPUI5, when should you use a formatter and when should you use a binding type?",
+    "title_ru": "Когда в SAPUI5 нужен форматтер, а когда тип привязки?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "SAPUI5 views, models & binding",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-23",
+    "title": "What replaces model.read for a collection when moving from OData V2 to V4 in SAPUI5?",
+    "title_ru": "Чем заменить model.read при переходе с OData V2 на V4 в SAPUI5?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "OData V4, saving & messages",
+    "level": "Advanced"
+  },
+  {
+    "id": "FIORI-24",
+    "title": "SAPUI5 shows an OData V4 error in the message list. Why is the input still unmarked?",
+    "title_ru": "В SAPUI5 с OData V4 ошибка попала в список сообщений. Почему поле не подсвечено?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "OData V4, saving & messages",
+    "level": "Advanced"
+  },
+  {
+    "id": "FIORI-25",
+    "title": "The service responds quickly but sap.m.Table freezes. What do you measure?",
+    "title_ru": "Сервис отвечает быстро, но sap.m.Table зависает. Как найти причину?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "UI performance & tests",
+    "level": "Applied"
+  },
+  {
+    "id": "FIORI-26",
+    "title": "When is a QUnit test enough in SAPUI5 and when would you add OPA5?",
+    "title_ru": "Когда в SAPUI5 достаточно теста на QUnit, а когда нужен OPA5?",
+    "topic": "SAP Fiori & SAPUI5",
+    "section": "UI performance & tests",
+    "level": "Applied"
   },
   {
     "id": "FORM-01",
@@ -1321,7 +1561,7 @@
   },
   {
     "id": "GOV-01",
-    "title": "A project claims Level A because its frontend uses RAP. How would you assess the extension?",
+    "title": "A team claims Level A because its UI consumes a RAP service. How would you assess the extension?",
     "title_ru": "Интерфейс работает через сервис RAP. Достаточно ли этого для уровня A в Clean Core?",
     "topic": "Clean Core & extensibility",
     "section": "Levels & ATC interpretation",
@@ -2369,8 +2609,8 @@
   },
   {
     "id": "OPS-06",
-    "title": "Fiori still displays an old total after a successful action. How do you separate UI refresh from backend correctness?",
-    "title_ru": "После успешного действия Fiori показывает старый итог. Как отличить ошибку обновления экрана от ошибки сервера?",
+    "title": "Reprice succeeds, but Fiori shows the old total. Which responses tell you where the value was lost?",
+    "title_ru": "Действие Reprice прошло успешно, но Fiori показывает старую сумму. Какие ответы сервиса сравнить?",
     "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Applied"
@@ -2859,120 +3099,120 @@
     "id": "RICEFW-01",
     "title": "What does RICEFW mean, and how would you scope a deliverable?",
     "title_ru": "Что означает RICEFW и как оценить объём работ?",
-    "topic": "BAdIs & workflow",
-    "section": "Scoping, interfaces & migration",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Core"
   },
   {
     "id": "RICEFW-02",
     "title": "How do you choose between a standard API, IDoc, migration tooling, and BDC?",
     "title_ru": "Когда выбрать стандартный API, IDoc, инструмент миграции или BDC?",
-    "topic": "BAdIs & workflow",
-    "section": "Scoping, interfaces & migration",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Applied"
   },
   {
     "id": "RICEFW-03",
-    "title": "How do BAdIs, customer exits, and user exits differ?",
-    "title_ru": "Чем отличаются BAdI, customer exit и user exit?",
-    "topic": "BAdIs & workflow",
-    "section": "Enhancements & forms",
+    "title": "How do a user exit, a customer exit and a BAdI differ?",
+    "title_ru": "Чем отличаются user exit, customer exit и BAdI?",
+    "topic": "ABAP enhancements",
+    "section": "User exits & customer exits",
     "level": "Core"
   },
   {
     "id": "RICEFW-04",
-    "title": "What is the difference between implicit and explicit enhancement options?",
-    "title_ru": "Чем неявные точки расширения (implicit enhancement options) отличаются от явных (explicit)?",
-    "topic": "BAdIs & workflow",
-    "section": "Enhancements & forms",
+    "title": "How do explicit and implicit enhancement options differ in ABAP?",
+    "title_ru": "Чем явная точка расширения (explicit) отличается от неявной (implicit) в ABAP?",
+    "topic": "ABAP enhancements",
+    "section": "Explicit & implicit enhancements",
     "level": "Core"
   },
   {
     "id": "RICEFW-05",
     "title": "How would you design a reliable interface?",
     "title_ru": "Как спроектировать надёжный интерфейс интеграции?",
-    "topic": "BAdIs & workflow",
-    "section": "Scoping, interfaces & migration",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Advanced"
   },
   {
     "id": "RICEFW-06",
     "title": "How would you troubleshoot a failed IDoc in a classic system?",
     "title_ru": "Как исследовать ошибочный IDoc в классической системе?",
-    "topic": "BAdIs & workflow",
-    "section": "Scoping, interfaces & migration",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Applied"
   },
   {
     "id": "RICEFW-07",
     "title": "What makes a data conversion safe and supportable?",
     "title_ru": "Что делает перенос данных безопасным и удобным в сопровождении?",
-    "topic": "BAdIs & workflow",
-    "section": "Scoping, interfaces & migration",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Advanced"
   },
   {
     "id": "RICEFW-08",
     "title": "How do you choose between SAPscript, Smart Forms, and Adobe output forms?",
     "title_ru": "Как выбрать SAPscript, Smart Forms или печатные формы Adobe?",
-    "topic": "BAdIs & workflow",
-    "section": "Enhancements & forms",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Applied"
   },
   {
     "id": "RICEFW-09",
     "title": "How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?",
     "title_ru": "Чем отличаются классический SAP Business Workflow, Flexible Workflow и SAP Build Process Automation?",
-    "topic": "BAdIs & workflow",
-    "section": "Workflow & approval lifecycle",
+    "topic": "Workflow & RICEFW",
+    "section": "Workflow & approvals",
     "level": "Core"
   },
   {
     "id": "RICEFW-10",
     "title": "What are a workflow container, task, work item, and agent?",
     "title_ru": "Что такое workflow container, task, work item и agent?",
-    "topic": "BAdIs & workflow",
-    "section": "Workflow & approval lifecycle",
+    "topic": "Workflow & RICEFW",
+    "section": "Workflow & approvals",
     "level": "Core"
   },
   {
     "id": "RICEFW-11",
     "title": "How should a RAP submit action start an approval process reliably?",
     "title_ru": "Как действие RAP Submit должно надёжно запускать процесс согласования?",
-    "topic": "BAdIs & workflow",
-    "section": "Workflow & approval lifecycle",
+    "topic": "Workflow & RICEFW",
+    "section": "Workflow & approvals",
     "level": "Advanced"
   },
   {
     "id": "RICEFW-12",
     "title": "How do you handle duplicate events, stale approvals, and callback retries?",
     "title_ru": "Как обработать дубли событий, устаревшие решения согласования и повторные обратные вызовы?",
-    "topic": "BAdIs & workflow",
-    "section": "Workflow & approval lifecycle",
+    "topic": "Workflow & RICEFW",
+    "section": "Workflow & approvals",
     "level": "Advanced"
   },
   {
     "id": "RICEFW-13",
     "title": "How would you diagnose a workflow that did not start or is stuck?",
     "title_ru": "Как исследовать workflow, который не стартовал или завис?",
-    "topic": "BAdIs & workflow",
-    "section": "Workflow & approval lifecycle",
+    "topic": "Workflow & RICEFW",
+    "section": "Workflow & approvals",
     "level": "Applied"
   },
   {
     "id": "RICEFW-14",
     "title": "How would you test a workflow or enhancement end to end?",
     "title_ru": "Как проверить workflow или расширение целиком?",
-    "topic": "BAdIs & workflow",
-    "section": "Workflow & approval lifecycle",
+    "topic": "Workflow & RICEFW",
+    "section": "Workflow & approvals",
     "level": "Advanced"
   },
   {
     "id": "RICEFW-15",
     "title": "Which S/4HANA changes can affect existing ABAP developments?",
     "title_ru": "Какие изменения в S/4HANA затрагивают существующий код ABAP?",
-    "topic": "BAdIs & workflow",
-    "section": "Scoping, interfaces & migration",
+    "topic": "Workflow & RICEFW",
+    "section": "RICEFW, interfaces & migration",
     "level": "Applied"
   },
   {
@@ -3289,8 +3529,8 @@
   },
   {
     "id": "SRAP-21",
-    "title": "After a quantity change, the backend total is correct but the Fiori page displays the old value. Is this a transaction bug?",
-    "title_ru": "Количество изменили, на сервере итог верный, а в Fiori остался прежним. Это ошибка транзакции?",
+    "title": "Changing an item quantity updates the order total only on draft activation. Where should you look in RAP?",
+    "title_ru": "После изменения количества в позиции сумма заказа обновляется только при активации черновика. Что проверить в RAP?",
     "topic": "RAP business objects",
     "section": "Messages, side effects & events",
     "level": "Applied"
@@ -3385,8 +3625,8 @@
   },
   {
     "id": "TEST-09",
-    "title": "How would you investigate a production defect?",
-    "title_ru": "Как исследовать ошибку в рабочей системе?",
+    "title": "A document was posted twice after a timeout. How do you investigate and test the fix?",
+    "title_ru": "После тайм-аута документ провели дважды. Как найти причину и проверить исправление?",
     "topic": "ABAP Unit & ATC",
     "section": "Diagnosis, performance & recovery",
     "level": "Applied"

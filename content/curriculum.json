@@ -109,7 +109,15 @@
       "level": "Applied",
       "keywords": [
         "отладчик",
-        "debugger"
+        "debugger",
+        "ST22",
+        "SM37",
+        "дамп",
+        "короткий дамп",
+        "short dump",
+        "background job",
+        "фоновое задание",
+        "дебаг"
       ]
     },
     "OO-01": {
@@ -248,11 +256,24 @@
         "SQL trace",
         "SQL трассировка",
         "trace",
-        "трассировка"
+        "трассировка",
+        "бд",
+        "база данных",
+        "database",
+        "трассировка БД"
       ]
     },
     "SQL-11": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "индекс для таблиц",
+        "индекс таблицы",
+        "индексы БД",
+        "вторичный индекс",
+        "database index",
+        "table index",
+        "secondary index"
+      ]
     },
     "SQL-12": {
       "level": "Applied"
@@ -426,7 +447,13 @@
       "level": "Advanced"
     },
     "ADV-07": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "side effects",
+        "use side effects",
+        "side effect",
+        "побочные эффекты"
+      ]
     },
     "ADV-08": {
       "level": "Applied"
@@ -438,7 +465,12 @@
       "level": "Advanced"
     },
     "ADV-11": {
-      "level": "Advanced"
+      "level": "Advanced",
+      "keywords": [
+        "RAISE ENTITY EVENT",
+        "RAP business events",
+        "события RAP"
+      ]
     },
     "ADV-12": {
       "level": "Advanced"
@@ -600,14 +632,32 @@
     "RICEFW-03": {
       "level": "Core",
       "keywords": [
-        "user exit"
+        "user exit vs badi",
+        "customer exit vs badi",
+        "user exit vs customer exit",
+        "user exit customer exit badi",
+        "отличие badi от user exit"
       ]
     },
     "RICEFW-04": {
       "level": "Core",
       "keywords": [
-        "enhancement",
-        "enhancements"
+        "explicit enhancement",
+        "implicit enhancement",
+        "explicit implicit",
+        "implicit explicit",
+        "explicit and implicit enhancements",
+        "implicit and explicit enhancements",
+        "explicit and implicit enhancement points",
+        "implicit and explicit enhancement points",
+        "явные и неявные расширения",
+        "неявные и явные расширения",
+        "неявные расширения",
+        "явные расширения",
+        "явное расширение",
+        "неявное расширение",
+        "implicit",
+        "explicit"
       ]
     },
     "RICEFW-05": {
@@ -626,7 +676,9 @@
       "level": "Core",
       "keywords": [
         "согласование",
-        "workflow"
+        "workflow",
+        "workflow approval",
+        "согласование workflow"
       ]
     },
     "RICEFW-10": {
@@ -654,6 +706,152 @@
     },
     "RICEFW-15": {
       "level": "Applied"
+    },
+    "ENH-01": {
+      "level": "Core",
+      "keywords": [
+        "abap enhancements",
+        "enhancement framework",
+        "расширения abap",
+        "энхансмент",
+        "энхансменты",
+        "расширение abap",
+        "enhancement",
+        "расширения",
+        "implicit explicit enhancements user exits",
+        "enhancement options"
+      ]
+    },
+    "ENH-02": {
+      "level": "Core",
+      "keywords": [
+        "sd user exit",
+        "user exit",
+        "abap user exit",
+        "userexit",
+        "mv45afzz",
+        "userexit_save_document_prepare"
+      ]
+    },
+    "ENH-03": {
+      "level": "Core",
+      "keywords": [
+        "smod",
+        "cmod",
+        "customer exit",
+        "customer exits",
+        "кастомер экзит",
+        "SMOD CMOD",
+        "CMOD SMOD"
+      ]
+    },
+    "ENH-04": {
+      "level": "Applied",
+      "keywords": [
+        "function exit",
+        "screen exit",
+        "menu exit",
+        "call customer-function",
+        "exit_sap",
+        "EXIT_SAPMV45A_003",
+        "меню экзит"
+      ]
+    },
+    "ENH-05": {
+      "level": "Core",
+      "keywords": [
+        "badi",
+        "badis",
+        "бади",
+        "бади определение",
+        "enhancement spot",
+        "se18",
+        "se19",
+        "badi implementation"
+      ]
+    },
+    "ENH-06": {
+      "level": "Applied",
+      "keywords": [
+        "classic badi",
+        "kernel badi",
+        "get badi",
+        "call badi",
+        "cl_exithandler",
+        "new badi",
+        "классический бади",
+        "бади нового типа"
+      ]
+    },
+    "ENH-07": {
+      "level": "Applied",
+      "keywords": [
+        "single use badi",
+        "multiple use badi",
+        "multiple-use badi",
+        "single-use badi"
+      ]
+    },
+    "ENH-08": {
+      "level": "Applied",
+      "keywords": [
+        "badi filters",
+        "fallback class",
+        "фильтры badi",
+        "default implementation",
+        "badi filter",
+        "badi filter value"
+      ]
+    },
+    "ENH-09": {
+      "level": "Advanced",
+      "keywords": [
+        "debug badi",
+        "отладка badi",
+        "badi not called"
+      ]
+    },
+    "ENH-10": {
+      "level": "Applied",
+      "keywords": [
+        "enhancement-point",
+        "enhancement-section",
+        "enhancement point",
+        "enhancement section",
+        "explicit enhancement point",
+        "explicit enhancement section"
+      ]
+    },
+    "ENH-11": {
+      "level": "Applied",
+      "keywords": [
+        "implicit enhancement options",
+        "неявное расширение метода",
+        "implicit enhancement in method"
+      ]
+    },
+    "ENH-12": {
+      "level": "Advanced",
+      "keywords": [
+        "commit work in badi",
+        "commit in user exit"
+      ]
+    },
+    "ENH-13": {
+      "level": "Advanced",
+      "keywords": [
+        "spau_enh",
+        "spau enh",
+        "enhancement adjustment"
+      ]
+    },
+    "ENH-14": {
+      "level": "Advanced",
+      "keywords": [
+        "cloud badi",
+        "custom logic app",
+        "released badi"
+      ]
     },
     "TEST-01": {
       "level": "Core"
@@ -688,7 +886,12 @@
       "level": "Applied"
     },
     "TEST-09": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "дубли документов",
+        "повторная проводка",
+        "duplicate posting"
+      ]
     },
     "TEST-10": {
       "level": "Core"
@@ -948,7 +1151,11 @@
       "level": "Advanced"
     },
     "SRAP-21": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "сумма черновика",
+        "draft total"
+      ]
     },
     "SRAP-22": {
       "level": "Applied"
@@ -1329,10 +1536,22 @@
       "level": "Applied"
     },
     "FIORI-06": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "additionalbinding",
+        "@consumption.valuehelpdefinition",
+        "valuehelpdefinition",
+        "#FILTER",
+        "value help additional binding",
+        "справка по значениям"
+      ]
     },
     "FIORI-07": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "Fiori refresh",
+        "обновление Fiori"
+      ]
     },
     "FIORI-08": {
       "level": "Core"
@@ -1347,6 +1566,154 @@
     },
     "FIORI-10": {
       "level": "Advanced"
+    },
+    "FIORI-11": {
+      "level": "Applied",
+      "keywords": [
+        "local annotations",
+        "аннотации xml",
+        "local xml"
+      ]
+    },
+    "FIORI-12": {
+      "level": "Applied",
+      "keywords": [
+        "ui.hidden",
+        "скрытый столбец",
+        "hidden column",
+        "missing column"
+      ]
+    },
+    "FIORI-13": {
+      "level": "Core",
+      "keywords": [
+        "ui.selectionvariant",
+        "ui.presentationvariant",
+        "selectionvariant",
+        "presentationvariant",
+        "sortorder"
+      ]
+    },
+    "FIORI-14": {
+      "level": "Advanced",
+      "keywords": [
+        "operationavailable",
+        "core.operationavailable",
+        "disabled action",
+        "datafieldforaction"
+      ]
+    },
+    "FIORI-15": {
+      "level": "Advanced",
+      "keywords": [
+        "extensionapi",
+        "custom action",
+        "controller extension"
+      ]
+    },
+    "FIORI-16": {
+      "level": "Applied",
+      "keywords": [
+        "currencycode",
+        "unitofmeasure",
+        "валюта и единица измерения"
+      ]
+    },
+    "FIORI-17": {
+      "level": "Core",
+      "keywords": [
+        "oninit",
+        "onbeforerendering",
+        "onafterrendering",
+        "onexit",
+        "ui5 lifecycle",
+        "жизненный цикл контроллера"
+      ]
+    },
+    "FIORI-18": {
+      "level": "Applied",
+      "keywords": [
+        "loadfragment",
+        "ui5 fragment",
+        "фрагмент sapui5",
+        "duplicate ids",
+        "фрагмент",
+        "xml fragment"
+      ]
+    },
+    "FIORI-19": {
+      "level": "Applied",
+      "keywords": [
+        "navto",
+        "router",
+        "attachpatternmatched",
+        "маршрутизация",
+        "deep link"
+      ]
+    },
+    "FIORI-20": {
+      "level": "Core",
+      "keywords": [
+        "bindelement",
+        "element binding",
+        "list binding",
+        "property binding",
+        "context binding"
+      ]
+    },
+    "FIORI-21": {
+      "level": "Core",
+      "keywords": [
+        "oneway",
+        "twoway",
+        "onetime",
+        "binding mode",
+        "двусторонняя привязка"
+      ]
+    },
+    "FIORI-22": {
+      "level": "Applied",
+      "keywords": [
+        "formatter",
+        "форматтер",
+        "binding type",
+        "parsing validation"
+      ]
+    },
+    "FIORI-23": {
+      "level": "Advanced",
+      "keywords": [
+        "bindlist",
+        "requestcontexts",
+        "bindcontext",
+        "requestobject",
+        "odata v4 model"
+      ]
+    },
+    "FIORI-24": {
+      "level": "Advanced",
+      "keywords": [
+        "messaging",
+        "messagemanager",
+        "messagepopover",
+        "valuestate"
+      ]
+    },
+    "FIORI-25": {
+      "level": "Applied",
+      "keywords": [
+        "sap.m.table",
+        "growingthreshold",
+        "table performance"
+      ]
+    },
+    "FIORI-26": {
+      "level": "Applied",
+      "keywords": [
+        "qunit",
+        "opa5",
+        "ui5 tests"
+      ]
     },
     "ODATA-13": {
       "level": "Core"
@@ -1924,14 +2291,60 @@
     },
     {
       "topic": "extensions",
-      "title": "Enhancement and workflow foundations",
-      "titleRu": "Расширения и согласование заявок",
-      "goal": "Distinguish extension mechanisms and workflow building blocks, then explain a reliable submission and a meaningful end-to-end test.",
-      "goalRu": "Сравните точки расширения и этапы согласования. Продумайте проверку всего процесса с повторной отправкой ответа.",
+      "title": "Choose an ABAP enhancement",
+      "titleRu": "Как выбрать расширение ABAP",
+      "goal": "Trace a sales order check from a classic exit to a BAdI. Decide when a source code enhancement is justified.",
+      "goalRu": "Разберите проверку заказа в классическом exit и в BAdI. Определите, когда оправдано расширение исходного кода.",
+      "questionIds": [
+        "ENH-01",
+        "RICEFW-03",
+        "ENH-03",
+        "ENH-05",
+        "ENH-08",
+        "RICEFW-04",
+        "ENH-10",
+        "ENH-14"
+      ],
+      "prerequisites": {
+        "RICEFW-03": [
+          "ENH-01"
+        ],
+        "ENH-03": [
+          "RICEFW-03"
+        ],
+        "ENH-05": [
+          "RICEFW-03"
+        ],
+        "ENH-08": [
+          "ENH-05"
+        ],
+        "RICEFW-04": [
+          "ENH-01"
+        ],
+        "ENH-10": [
+          "RICEFW-04"
+        ],
+        "ENH-14": [
+          "ENH-05",
+          "ENH-10"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "ENH-14",
+        "prompt": "A classic user exit blocks a sales order before save. What do you check before moving the rule to SAP S/4HANA Cloud Public Edition?",
+        "promptRu": "Классический user exit блокирует сохранение заказа. Что проверить перед переносом правила в SAP S/4HANA Cloud Public Edition?",
+        "answer": "Find a released extension for this business context. Check when it runs, which data it sees and whether its contract lets you reject the save. If none fits, revisit the process with the business owner.",
+        "answerRu": "Найдите разрешённое расширение для этого процесса. Проверьте момент вызова, доступные данные и возможность отклонить сохранение. Если подходящей точки нет, пересмотрите процесс с его владельцем."
+      }
+    },
+    {
+      "topic": "workflow",
+      "title": "Workflow from request to approval",
+      "titleRu": "Workflow от заявки до согласования",
+      "goal": "Choose a workflow, trace a submitted request and test delayed or repeated decisions.",
+      "goalRu": "Выберите механизм согласования, проследите путь заявки и проверьте запоздалый или повторный ответ.",
       "questionIds": [
         "RICEFW-01",
-        "RICEFW-03",
-        "RICEFW-04",
         "RICEFW-09",
         "RICEFW-10",
         "RICEFW-13",
@@ -1939,12 +2352,6 @@
         "RICEFW-14"
       ],
       "prerequisites": {
-        "RICEFW-03": [
-          "RICEFW-01"
-        ],
-        "RICEFW-04": [
-          "RICEFW-03"
-        ],
         "RICEFW-09": [
           "RICEFW-01"
         ],
@@ -1979,10 +2386,10 @@
       "questionIds": [
         "FIORI-01",
         "FIORI-03",
-        "FIORI-04",
         "FIORI-05",
         "FIORI-08",
         "FIORI-09",
+        "FIORI-20",
         "FIORI-07",
         "FIORI-10"
       ],
@@ -1991,7 +2398,7 @@
           "FIORI-01"
         ],
         "FIORI-05": [
-          "FIORI-04"
+          "FIORI-01"
         ],
         "FIORI-08": [
           "FIORI-01"
@@ -1999,9 +2406,12 @@
         "FIORI-09": [
           "FIORI-08"
         ],
+        "FIORI-20": [
+          "FIORI-09"
+        ],
         "FIORI-07": [
           "FIORI-03",
-          "FIORI-09"
+          "FIORI-20"
         ],
         "FIORI-10": [
           "FIORI-09"
@@ -2398,33 +2808,34 @@
         "extensions",
         "quality"
       ],
-      "summary": "Tables, classes, BAdIs and tests",
-      "summaryRu": "Таблицы, классы, BAdI и тесты"
+      "summary": "Tables, objects, exits, BAdIs and tests",
+      "summaryRu": "Таблицы, объекты, exit, BAdI и тесты"
     },
     {
       "id": "data",
-      "title": "CDS, SQL & HANA",
-      "titleRu": "CDS, SQL и HANA",
+      "title": "CDS, SQL & APIs",
+      "titleRu": "CDS, SQL и API",
       "icon": "performance",
       "topics": [
         "cds",
-        "sql"
+        "sql",
+        "odata"
       ],
-      "summary": "Data models, queries and tuning",
-      "summaryRu": "Модели данных, запросы и оптимизация"
+      "summary": "Data models, HANA tuning and OData",
+      "summaryRu": "Модели данных, HANA и OData"
     },
     {
       "id": "applications",
-      "title": "RAP & Fiori",
-      "titleRu": "RAP и Fiori",
+      "title": "RAP, Fiori & workflow",
+      "titleRu": "RAP, Fiori и Workflow",
       "icon": "rap",
       "topics": [
         "rap",
-        "odata",
-        "fiori"
+        "fiori",
+        "workflow"
       ],
-      "summary": "From the business object to the UI",
-      "summaryRu": "От бизнес-объекта до интерфейса"
+      "summary": "Business objects, UI and approvals",
+      "summaryRu": "Бизнес-объекты, UI и согласования"
     },
     {
       "id": "platform",

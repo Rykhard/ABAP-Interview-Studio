@@ -346,7 +346,7 @@
         {
           "title": "SAP ABAP COMMIT WORK and open cursors",
           "url": "https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000",
-          "note": "COMMIT WORK closes database cursors; a later fetch from that cursor can fail."
+          "note": "COMMIT WORK closes database cursors. A later fetch from that cursor can fail."
         }
       ]
     }

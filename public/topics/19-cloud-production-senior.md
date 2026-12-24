@@ -283,15 +283,15 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 
 </details>
 
-## OPS-06 Fiori still displays an old total after a successful action. How do you separate UI refresh from backend correctness?
+## OPS-06 Reprice succeeds, but Fiori shows the old total. Which responses tell you where the value was lost?
 
 **Level:** Senior
 
-**Short answer:** Read the same draft or active instance the UI displays. If the total is wrong on the server, check calculation triggers. If it is correct, compare the action result, deployed side-effect metadata, refresh requests and the client binding.
+**Short answer:** Compare the action result, the next service read and the value bound to the control for the same key and draft state. Find the first place the values diverge. This separates a pricing error from a missing refresh or an incorrect binding.
 
-**Reasoning and example:** The service returns 45 while the page still shows 30. Check the browser network trace. If there is no request for the changed total after the action, fix the refresh target. If a response contains 45, inspect the binding.
+**Reasoning and example:** Reprice changes the total from 80 EUR to 72 EUR. If the action returns only a key, check whether a later read requests the total. If no read follows, inspect the side-effect target in the deployed metadata.
 
-Retest with the deployed metadata. Keep the calculation on the server. Confirm the UI shows the new value while preserving the editing context.
+If a fresh read still shows 80, verify the calculation on the server. If it returns 72, inspect the binding context and model value. Retest without reloading the page so unsaved edits stay in place.
 
 **Avoid this mistake:** Reloading the whole page may hide a missing refresh and lose pending edits.
 

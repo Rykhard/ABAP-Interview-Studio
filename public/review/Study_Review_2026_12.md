@@ -1,31 +1,40 @@
 # Study library review, 24 December 2026
 
-This revision compares the study bank with commit `4d11fe65`. The library is for developers refreshing a topic before a technical conversation. Reading, looking up a specific question and inspecting code are the primary activities.
+The library is for developers refreshing a topic before a technical conversation. Start with a short answer, then choose a worked example, an implementation or the reference material.
 
 ## Published subject catalogue
 
-The [topic map](../study/Topic_Map.md) now groups 425 questions into 17 topics and 67 sections under six subject areas. The English and Russian editions use the same IDs and source URLs. The 346 retained questions from the original edition all have revised short answers. The redesign adds 79 new questions. The seven retired personal interview prompts are absent from the active catalogue.
+The [topic map](../study/Topic_Map.md) groups 455 questions into 18 topics and 72 sections across six subject areas. The English and Russian editions use the same IDs and source URLs. Each question appears once in the topic tree. Every topic offers optional practice and a reading path.
 
 | Current check | English | Russian |
 | --- | ---: | ---: |
-| Questions with short answers, details, pitfalls and references | 425 | 425 |
-| Mean short answer length in words | 36.9 | 31.5 |
+| Questions with short answers, explanations, pitfalls and references | 455 | 455 |
+| Mean short answer length in words | 36.6 | 31.4 |
 | Longest short answer in words | 45 | 41 |
-| Reference notes across 411 question source URLs | 654 | 654 |
-| Multiple-choice scenarios with individual explanations | 148 | 148 |
-| Yes/no prompts with reasoning and follow-ups | 248 | 248 |
-| Prepared comparisons | 12 | 12 |
+| Reference notes across 468 question source URLs | 721 | 721 |
+| Questions with a worked code example | 189 | 189 |
+| Distinct code examples | 120 | 120 |
+| Guided lessons | 28 | 28 |
+| Multiple-choice scenarios with individual explanations | 156 | 156 |
+| Yes/no prompts with reasoning and follow-ups | 280 | 280 |
+| Prepared comparisons | 23 | 23 |
 | Live coding exercises | 119 | 119 |
 
-[The source register](Sources.md) also covers lessons, examples and module reading. Each question appears once in the topic tree. Every topic offers optional practice and a reading path. Checks compare ID coverage, levels, answer keys, paired sources and repeated text. A similar pair of security questions became a protocol comparison and a concrete [Gateway save failure](https://abap-interview-studio.pages.dev/#q-ODATA-09). The [SAP Gateway documentation](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) describes the token exchange.
+## Explanation and enhancement review
 
-The follow-up builds on `751de22`, which retired the stories section and left 369 questions. The six new modules cover IAM, Adobe Forms, Cloud Integration, AI-assisted development, technical leadership and ABAP tooling. OData has its own topic. Search and interviewer tests cover the new vocabulary and existing question IDs.
+Starting from `905469e`, all 425 existing study IDs remain available. Fourteen new questions join two revised explanations in [ABAP enhancements](https://abap-interview-studio.pages.dev/#topic=extensions). The four sections cover classic exits, explicit and implicit enhancement options, BAdIs and upgrade or transaction boundaries. [Workflow and RICEFW](https://abap-interview-studio.pages.dev/#topic=workflow) has a separate route. Existing question links and earlier section bookmarks still work.
 
-## Horizon edition
+[SAP Fiori and SAPUI5](https://abap-interview-studio.pages.dev/#topic=fiori) grew from 10 questions to 26. The additions include annotations, actions, view lifecycle, fragments, binding modes, OData V4 data access, field messages, rendering and tests. The practice bank gained eight multiple-choice scenarios and 32 yes/no prompts. The reading map now has 265 editorial groups and 23 prepared comparisons.
 
-The starting point is `492681b`. All 425 study IDs stay in the catalogue. The new directory puts ABAP SQL and performance next to CDS. Security and IAM are the main entry for access topics. DCL stays alongside CDS, and the RAP material still covers behavior authorization. Adobe Forms sits with integration and output.
+Review covered both languages of all 455 cards, including their short answers, worked explanations, pitfalls, reference notes and any follow-up criteria. Changes target misleading guidance, missing conditions and inconsistent examples. A RAP example distinguishes the transactional buffer from a database read. A BAdI example distinguishes active implementations from matching implementations. An SAPUI5 example shows what the promise from `requestContexts` resolves to. Separate troubleshooting scenarios now cover a failed background job, a duplicate posting after a timeout, a draft total, a Fiori field refresh and the response to a pricing action. The release preserves unaffected wording.
 
-All 425 questions have editorial links to related material. There are 240 groups of two to four questions. Learning prerequisites and close matches from the same section fill the remaining places. The 12 comparison tables use aligned rows in both languages. A custom comparison reads the original answers directly. The new coding paths include five SQL and six EML exercises with 88 synthetic examples. The earlier coding bank remains accessible. The additional 48 rapid prompts cover Core ABAP and RAP equally.
+The reader uses one explanation layout in both languages. Short answers, examples and caveats are visible together. Additional details stay optional. Identifiers remain selectable and searchable. Checks compare the displayed text, URLs, step order and linked questions with the source records and exercise light and dark layouts at phone and desktop widths.
+
+## Earlier releases
+
+The redesign retained 346 questions from `4d11fe65`, revised their short answers and retired seven personal interview prompts. The six new modules covered IAM, Adobe Forms, Cloud Integration, AI-assisted development, technical leadership and ABAP tooling. OData gained a dedicated topic. Two similar security questions became a protocol comparison and a concrete [Gateway save failure](https://abap-interview-studio.pages.dev/#q-ODATA-09). The [SAP Gateway documentation](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) describes the token exchange.
+
+The initial Horizon edition kept all 425 questions from `492681b`. The directory put ABAP SQL and performance next to CDS. Security and IAM became the main entry for access topics. DCL stayed alongside CDS, and the RAP material retained behavior authorization. Adobe Forms joined integration and output. The release added 240 related groups, 12 comparisons, five SQL and six EML exercises with 88 synthetic examples, plus 48 Core ABAP and RAP prompts.
 
 ## Initial review at `e17d89e`
 
@@ -62,7 +71,7 @@ At that initial review, the [optional interview tools](../docs/Interview_Tools.m
 
 ## Verification and limits
 
-The December 24 link review covered 450 distinct HTTPS destinations across questions, examples, lessons and module reading, with fragments grouped by page. Eighteen links to retired SAP Learning pages were updated in both languages and the printable and offline materials. The replacement pages opened with the expected titles. This check covers reachability at review time. It cannot confirm every anchor, release difference or future sign-in requirement.
+On December 24, all 538 HTTPS destinations in the [source register](Sources.md) returned a successful response. The register includes questions, examples, lessons and module reading. Earlier work replaced eighteen retired SAP Learning pages across both languages and the printable and offline materials. This check covers reachability at review time. It cannot confirm every anchor, release difference or future sign-in requirement.
 
 Each of the 70 illustrations has a short reading list drawn from the questions it explains. The gallery and PDF use the same 170 links. For example, the paging diagram covers OData queries, total count and the RAP paging interface.
 

@@ -284,7 +284,7 @@ Follow the same child through an error and correction instead of treating a mess
 
 Use a suitable list query for filtering, ordering and paging. An EML read normally starts from known keys or follows an association. It serves a different purpose from an OData list query with $filter and $orderby.
 
-**Avoid this mistake:** Choose by the state and behavior you need. Measure performance separately.
+**Avoid this mistake:** A SELECT can miss a change still in the RAP transactional buffer. Use READ ENTITIES if the next step depends on that change.
 
 **Read and verify this answer:**
 
@@ -573,7 +573,7 @@ The remote commit belongs to another system, so local failure needs an explicit 
 
 **Reasoning and example:** Approve orders A, B and C together. If B fails, a shared changeset should leave all three unchanged. With separate changesets A and C may succeed. Check the stored values after the request.
 
-In the metadata extension, verify type: #FOR_ACTION and dataAction. In OData metadata, look for UI.InvocationGrouping with UI.OperationGroupingType/ChangeSet. Inspect the changeset boundaries inside $batch in the browser's Network tab.
+In the metadata extension, verify type: #FOR_ACTION and dataAction. In $metadata, find the InvocationGrouping property of UI.DataFieldForAction. Check that it specifies UI.OperationGroupingType/ChangeSet. Inspect the changeset boundaries inside $batch in the browser's Network tab.
 
 Check the client and OData version. A freestyle SAPUI5 app controls request grouping through its OData model. The ABAP handler must support multiple keys regardless of how many times it runs.
 
@@ -694,7 +694,7 @@ Use TYPE TABLE FOR UPDATE for input and TYPE TABLE FOR READ RESULT for read resu
 
 **Reasoning and example:** Edit an order and add an item. Reopen the app and check that both edits survive in the draft while the active order stays unchanged. Test Discard and Activate separately.
 
-Generate draft tables from the actual entity definitions. Check that Prepare returns the expected validation feedback, including state messages read from the draft. Test a concurrent active change after lock expiry and verify draft and active keys in EML.
+Generate draft tables from the actual entity definitions. Check REPORTED from PREPARE for transition messages. To retrieve state messages, read the same draft with READ ENTITIES and inspect REPORTED. Test a concurrent active change after lock expiry and verify draft and active keys in EML.
 
 **Avoid this mistake:** Saving a draft and activating the business object are separate operations.
 

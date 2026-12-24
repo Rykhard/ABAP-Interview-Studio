@@ -38,6 +38,14 @@
     {
       "title": "SAP Application Job templates",
       "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/editing-application-job-templates"
+    },
+    {
+      "title": "ABAP WAIT FOR ASYNCHRONOUS TASKS",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/wait-for-asynchronous-tasks"
+    },
+    {
+      "title": "ABAP CALL FUNCTION STARTING NEW TASK",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-function-starting-new-task"
     }
   ],
   "questions": [
@@ -100,7 +108,7 @@
       "id": "RFC-04",
       "question": "When should BAPI_TRANSACTION_COMMIT or BAPI_TRANSACTION_ROLLBACK be called, and what does WAIT mean?",
       "answer": "The caller owning the BAPI transaction checks business results, then calls BAPI_TRANSACTION_COMMIT on success or BAPI_TRANSACTION_ROLLBACK on failure in the same context. WAIT requests synchronous completion of high-priority updates. Check documented BAPI exceptions.",
-      "detail": "Two compatible BAPIs form one unit of work. Check exceptions and RETURN messages for both before committing. For remote calls, keep the same transaction context until commit or rollback.\n\nWith WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.",
+      "detail": "Two compatible BAPIs form one unit of work. Check exceptions and RETURN messages for both before committing. For remote calls, keep the same transaction context until commit or rollback.\n\nWith WAIT set, the caller waits for V1 updates. Check RETURN from BAPI_TRANSACTION_COMMIT itself for an update failure. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.",
       "pitfall": "A local COMMIT WORK cannot commit an unrelated remote session. In a RAP behavior handler, leave transaction control to RAP.",
       "level": "Advanced",
       "references": [
@@ -169,8 +177,8 @@
     {
       "id": "RFC-08",
       "question": "Why are WAIT and implicit database commits important in parallel processing?",
-      "answer": "In classic ABAP a WAIT that switches work processes can trigger an implicit database commit. Some RFC calls also create database transaction boundaries. Plan those points before writing data or opening a cursor.",
-      "detail": "A coordinator saves rows and then waits for callbacks. If the wait commits those rows, a later rollback cannot undo them. An open database cursor can also become invalid.\n\nGive workers self-contained input. WAIT FOR ASYNCHRONOUS TASKS coordinates replies. COMMIT WORK AND WAIT ends the SAP LUW and waits for high-priority updates. Check which statements the calling framework permits.",
+      "answer": "Outside update processing, starting an aRFC commits the caller’s database transaction. A WAIT that suspends the program also commits it. Finish atomic writes and close cursors before dispatch or waiting.",
+      "detail": "A coordinator inserts rows and calls a function with STARTING NEW TASK. Outside update processing, the rows are already committed when the coordinator reaches WAIT. A later rollback cannot undo the insert.\n\nGive workers self-contained input. WAIT FOR ASYNCHRONOUS TASKS coordinates replies. COMMIT WORK AND WAIT ends the SAP LUW and waits for high-priority updates. Check which statements the calling framework permits.",
       "pitfall": "A database commit is only one boundary. It gives no confirmation that remote processing or later updates finished.",
       "level": "Advanced",
       "references": [
@@ -180,9 +188,14 @@
           "note": "Distinguish implicit database commits from the SAP LUW and RAP transaction rules."
         },
         {
-          "title": "SAP WAIT UNTIL and database commit implications",
-          "url": "https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm",
-          "note": "Check when WAIT switches work processes and ends the current database transaction."
+          "title": "ABAP WAIT FOR ASYNCHRONOUS TASKS",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/wait-for-asynchronous-tasks",
+          "note": "Check when waiting for a callback suspends the program and commits a database transaction."
+        },
+        {
+          "title": "ABAP CALL FUNCTION STARTING NEW TASK",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-function-starting-new-task",
+          "note": "Find the implicit database commit on dispatch and the exception during update processing."
         }
       ]
     },

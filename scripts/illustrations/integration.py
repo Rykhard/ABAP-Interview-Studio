@@ -1,5 +1,5 @@
 """Original HTTP, payload, RFC and operational integration teaching examples."""
-from .modern import base, panel, table, note, make, txt, rect, arrow, lines, INK, TEAL, AMBER, PALE, white
+from .modern import base, panel, table, note, make, txt, rect, arrow, lines, INK, ACCENT, AMBER, PALE, white
 
 def build_integration_visuals():
     out=[]
@@ -10,7 +10,7 @@ def build_integration_visuals():
     res=['HTTP/1.1 200 OK','Content-Type: application/json','ETag: "v7"','','{"id":"4711","status":"Open"}','','ETag is an opaque version validator.']
     for x,data in [(53,req),(469,res)]:
         for i,s in enumerate(data):txt(d,x,375-i*26,s,13)
-    arrow(d,360,120,525,120);txt(d,60,115,'Transport / HTTP',15,TEAL,True);txt(d,544,115,'Representation / JSON',15,TEAL,True)
+    arrow(d,360,120,525,120);txt(d,60,115,'Transport / HTTP',15,ACCENT,True);txt(d,544,115,'Representation / JSON',15,ACCENT,True)
     note(d,'REST is an architectural style; JSON and XML are payload formats. OData adds service conventions on top of HTTP.')
     out.append(make('http-message-anatomy','HTTP request and response anatomy','HTTP-01 HTTP-02 HTTP-05 HTTP-06 HTTP-10 ODATA-02','Read the method, target, status and headers before interpreting the body. The sample domain is deliberately non-production.','Which header describes the returned body, and which requests a response format?','A teaching example, not a runnable endpoint. HTTP/2 and HTTP/3 use different wire framing.',d))
     d=base('Same business values, two representation contracts','Do not confuse an identifier with a number or an absent value with null')
@@ -48,7 +48,7 @@ def build_integration_visuals():
     panel(d,321,282,241,155,'Application processing','Resolve partners and process configuration; map, check and execute business logic.')
     panel(d,600,282,242,155,'Business document','Confirm the actual posting result and preserve correlation to the interface message.')
     arrow(d,291,355,315,355);arrow(d,569,355,594,355)
-    rect(d,35,120,807,124,PALE);txt(d,54,216,'AIF: configured monitoring and error-handling layer',18,TEAL,True)
+    rect(d,35,120,807,124,PALE);txt(d,54,216,'AIF: configured monitoring and error-handling layer',18,ACCENT,True)
     lines(d,54,186,'Show business keys and errors to authorized recipients. Diagnose and correct the cause, then reprocess through the owning mechanism. Prevent a second business effect.',99,14)
     note(d,'OData is a service protocol, IDoc is a message/interface technology, and AIF is a framework. They are not three interchangeable transports.')
     out.append(make('idoc-aif-lifecycle','IDoc processing and AIF operations','INTF-01 INTF-02 INTF-03 INTF-04 INTF-05 INTF-06 INTF-07 INTF-08 INTF-09 INTF-10 INTF-11 INTF-12 RICEFW-06','Follow the message to the business outcome. The AIF band represents supported configured capabilities, not an obligatory stage for every IDoc.','Before restarting an error, how would you check whether a document already exists?','Do not infer end-to-end business success from a transport hand-off status or assume all interfaces use AIF.',d))

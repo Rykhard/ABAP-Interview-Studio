@@ -277,7 +277,7 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 Test missing translations and overlapping validity intervals. If several rows are legitimate, choose a separate aggregation level. Verify both the detailed rows and the total.
 
-**Avoid this mistake:** A false to-one cardinality can mislead the optimizer. It cannot remove duplicates.
+**Avoid this mistake:** A false to-one cardinality can mislead the optimizer. It does not enforce uniqueness.
 
 **Interviewer follow-ups:**
 

@@ -99,8 +99,17 @@ body.reader-open .shell-head h1 { width: 240px }
 #segments .nav-library > .nav-tool:first-of-type { margin-top: 8px }
 #segments .nav-library > .nav-tool { color: var(--muted) }
 #segments .nav-topic .nav-title { font-weight: 450 }
-#segments .nav-topic-row button.active .nav-title { font-weight: 600 }
+#segments .nav-topic-row button.active .nav-title { color: var(--deep) }
 #segments .nav-topic-row .nav-topic { min-height: 40px }
+#segments .nav-disclosure { border-radius: 8px; align-self: center; min-height: 36px }
+#segments .nav-disclosure[aria-expanded=true] { color: var(--action) }
+#segments .nav-disclosure:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px }
+#segments .nav-subtopics { overflow-anchor: none }
+@media (prefers-reduced-motion: no-preference) {
+  #segments .nav-disclosure svg { transition: transform 145ms cubic-bezier(.2,0,.2,1) }
+  #segments .nav-subtopics:not([hidden]) { animation: reveal-subtopics 120ms ease-out }
+  @keyframes reveal-subtopics { from { opacity: .68 } }
+}
 #sequenceNav a, #segments [data-switch-rail], #sequenceNav [data-switch-rail], .rail-heading {
   display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px;
 }
@@ -130,7 +139,7 @@ body.focus-reading #mainContent { margin: 0 auto; max-width: 1320px }
 body.focus-reading #mainContent:not(.is-catalog) { max-width: 960px }
 @media (min-width:901px) {
   #menuToggle { display: none }
-  body:not(.focus-reading) #mainContent { margin: 0 auto 0 max(var(--nav-width), calc((100% - 1550px + var(--nav-width))/2)) }
+  body:not(.focus-reading) #mainContent { margin: 0 auto 0 var(--nav-width) }
   body.reader-open { --page-edge: max(24px,calc((100vw - 1300px)/2)) }
   body.reader-open:not(.focus-reading)>aside {
     top: calc(var(--bar) + 26px); bottom: 24px; left: var(--page-edge);
@@ -186,7 +195,17 @@ body.focus-reading #mainContent:not(.is-catalog) { max-width: 960px }
 /* The reading list has one typographic column. Metadata stays above the text. */
 body.answer-list { background: var(--surface) }
 .answer-list main > :is(header,#learnFilters,#view,#progress,#notice) {
-  max-width: 828px; margin-inline: auto;
+  max-width: 960px; margin-inline: auto;
+}
+@media (min-width: 901px) {
+  /* Keep the same starting edge as the directory. Limit line length on the
+     prose, rather than centering a second canvas inside the desktop shell. */
+  .answer-list:not(.focus-reading) main > :is(header,#learnFilters,#view,#progress,#notice) {
+    margin-inline: 0 auto;
+  }
+}
+.answer-list main:has(#section:enabled option:checked:not([value=""])) .section-heading {
+  display: none;
 }
 .answer-list main .question-group { max-width: none; margin-block: 0 30px }
 .library-page .section-heading { display: flex; gap: 16px; align-items: center; margin: 22px 0 0 }
@@ -195,8 +214,9 @@ body.answer-list { background: var(--surface) }
 .library-page .section-heading p { order: 2; font-size: 12px }
 #view .quick-row { position: relative; display: block; padding-block: 20px 15px; border-bottom: 1px solid var(--line) }
 #view .quick-row:last-child { border-bottom: 0 }
-/* Keep native Find, links and assistive navigation for offscreen answers. */
-@media screen {
+/* Mobile rows have much more variable heights. Render them in full so a
+   touch or keyboard jump never lands on a deferred hit area. */
+@media screen and (min-width: 701px) {
   .answer-list #view.long-list .quick-row { content-visibility: auto; contain-intrinsic-block-size: auto 215px }
   .answer-list #view.long-list .question-row:not(.quick-row) { content-visibility: auto; contain-intrinsic-block-size: auto 64px }
 }
@@ -215,7 +235,6 @@ body.answer-list { background: var(--surface) }
 #view .quick-row .question-toolbar { position: absolute; top: 10px; right: 0 }
 #view .quick-row .brief-content { margin: 10px 0 0; max-width: none }
 .row-summary p, #view .reading-flow p { font-size: var(--reading-size); line-height: 1.67; max-width: 76ch }
-.term { background: var(--soft); color: var(--green); padding: 1px .2em; font-size: .87em; border-radius: 4px; overflow-wrap: anywhere }
 #view .brief-actions { gap: 0 17px; margin-top: 4px }
 #view .brief-actions :is(a,button), .detail-tools .compare-action, #customPair, .quick-preview, [data-preview-open] {
   display: inline-flex; justify-content: flex-start; gap: 6px; align-items: center; background: none;
@@ -235,7 +254,7 @@ body.answer-list { background: var(--surface) }
 .focused-card .meta { display: flex; justify-content: space-between; gap: 5px 12px; align-items: center; flex-wrap: wrap }
 .focused-card .meta > span { flex: 1 1 190px }
 .focused-card > h2 { font-size: clamp(23px,2.1vw,33px); line-height: 1.25; text-wrap: pretty; font-weight: 620; letter-spacing: -.024em }
-.focused-card .meta .learning-badge { background: var(--positive-bg); color: var(--positive); border-radius: 6px; padding: 3px 8px }
+.focused-card .meta .learning-badge { background: var(--soft); color: var(--deep); border-radius: 6px; padding: 3px 8px }
 .detail-tools { display: flex; gap: 16px; align-items: center }
 .detail-tools .question-toolbar { margin: 0 }
 #view .answer-summary { font-weight: 400 }

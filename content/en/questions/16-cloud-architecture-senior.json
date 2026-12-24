@@ -34,6 +34,10 @@
     {
       "title": "SAP ABAP development and multitenancy guidance",
       "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development"
+    },
+    {
+      "title": "SAP ABAP Solution Service parameters",
+      "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/define-your-abap-solution"
     }
   ],
   "questions": [
@@ -243,7 +247,12 @@
         {
           "title": "SAP ABAP development and multitenancy guidance",
           "url": "https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/abap-development",
-          "note": "In Multitenancy, check the prerequisites for tenant_mode = multi. Then test isolation between two consumers."
+          "note": "Check the multitenancy prerequisites for the selected service plan. Test isolation between two consumers."
+        },
+        {
+          "title": "SAP ABAP Solution Service parameters",
+          "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/define-your-abap-solution",
+          "note": "Check for deprecated settings before reusing a configuration from an older project."
         }
       ]
     },
@@ -468,7 +477,7 @@
         {
           "title": "SAP released APIs, contracts, visibility, and states",
           "url": "https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis",
-          "note": "Compare Deprecated and Decommissioned. Which state still permits use while you move to a successor?"
+          "note": "Compare Deprecated with Decommissioned. At object level, SAP currently specifies Decommissioned for remote APIs (C2)."
         }
       ]
     },

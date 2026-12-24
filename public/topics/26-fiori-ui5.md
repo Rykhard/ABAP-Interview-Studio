@@ -41,7 +41,7 @@ In a mixed design I keep standard pages and isolate the custom part. I check the
 
 **Level:** Core
 
-**Short answer:** A List Report helps users find records. @UI.selectionField proposes filters and @UI.lineItem defines table columns. An Object Page shows one record. Its facets organize sections that can reference fields marked with @UI.identification.
+**Short answer:** A List Report helps users find records. @UI.selectionField proposes filters and @UI.lineItem defines table columns. An Object Page shows one record. There, @UI.facet organizes sections that can reference fields marked with @UI.identification.
 
 **Reasoning and example:** The buyer filters orders by supplier, sees the status in the table and opens order 4711. Its General Information section shows the supplier and status together.
 
@@ -104,15 +104,15 @@ I also try typing a location directly and changing the plant after a location wa
 - [CDS consumption annotations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002) - See valueHelpDefinition and its additionalBinding options for the target release.
 - [CDS annotations for metadata-driven UIs](https://help.sap.com/docs/abap-cloud/abap-rap/defining-cds-annotations-for-metadata-driven-uis?version=s4hana_cloud) - Compare the exposed value help and its filter parameters with the service metadata.
 
-## FIORI-07 A total is correct after reopening. Why is it stale in SAP Fiori elements?
+## FIORI-07 A calculated field updates only after reopening a Fiori elements page. How do you trace the refresh?
 
 **Level:** Advanced
 
-**Short answer:** I check whether the backend recalculated the total for the current edit and whether the client requested the new value. A RAP side effect tells a supporting client what to refresh when an input changes.
+**Short answer:** Inspect the requests sent when the edit is accepted. Check that the source property was sent, the server updated the dependent value and the client requested it. In a RAP service, verify the projected side effect in the published metadata.
 
-**Reasoning and example:** A buyer changes the quantity from 2 to 3 at 10 per unit. I check the draft response for 30. If it is correct but the screen still shows 20, I inspect side-effect metadata, the follow-up read and the field binding.
+**Reasoning and example:** A buyer changes a quantity from 2 to 3 at 10 EUR each. In the network trace, find the update and the request for the new total. If they share a $batch, inspect the individual requests and responses inside it.
 
-If the response still says 20, I investigate when the calculation runs and which instance it reads. I also check that the behavior projection exposes the side effects.
+If the service returns 30 EUR but the field still shows 20 EUR, check which property and context the control displays. If the request is missing, verify the side effect identifies the edited field and the right target.
 
 **Avoid this mistake:** A field refresh can only display a value that the service supplies. A calculation that runs solely at save time needs a different design for immediate feedback.
 
@@ -173,6 +173,275 @@ For a draft I also distinguish saving a draft from activating it. If the result 
 - [SAPUI5 OData V4 create and edit flow](https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html) - Check the promise returned by submitBatch and the handling of individual errors.
 - [SAPUI5 OData V4 batch control](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120) - Separate the batch request from updates and retries in the same group.
 
+## FIORI-11 When should a Fiori elements annotation go in CDS and when in local XML?
+
+**Level:** Advanced
+
+**Short answer:** Put shared UI annotations in a CDS metadata extension on the exposed projection. Use local XML for app-specific layouts. A local annotation can override a service annotation with the same target, term and qualifier.
+
+**Reasoning and example:** Two apps use the same Orders service. Purchasing and accounting both need the order number, but only accounting needs a tax column. Keep the shared columns in CDS and define the accounting layout in that app.
+
+Compare $metadata with the local XML loaded by the app. If both define the same UI.LineItem, inspect the effective list of columns after the override.
+
+**Avoid this mistake:** A local UI.LineItem can replace the whole collection. A new column can make older columns disappear if the other entries are omitted.
+
+**Read and verify this answer:**
+
+- [CDS metadata extensions](https://help.sap.com/docs/abap-cloud/abap-data-models/metadata-extensions) - Check which CDS annotations can be defined outside the view and how @Metadata.allowExtensions enables this.
+- [Service Modeler and local annotations](https://help.sap.com/docs/bas/developing-sap-fiori-app-in-sap-business-application-studio/visualizing-annotations-with-service-modeler) - Compare the target, term and qualifier in the local and service annotations.
+
+## FIORI-12 Why might a List Report column disappear for just one buyer or only on a phone?
+
+**Level:** Advanced
+
+**Short answer:** Compare the same record in the standard variant. If only one buyer is affected, check personalization. On a narrow screen, check column importance and row details. If everyone is affected, inspect the active UI.LineItem and UI.Hidden.
+
+**Reasoning and example:** The supplier column appears on a desktop. For the affected buyer, switch to the standard variant and check the table settings without overwriting their saved layout.
+
+Then narrow the same window. In a responsive table, a lower-priority value may appear below the main row or only in the expanded details. Check @UI.lineItem and its importance setting.
+
+**Avoid this mistake:** Changing CDS for all users can disturb a working desktop layout when just one variant hides the column.
+
+**Read and verify this answer:**
+
+- [Table personalization in Fiori elements for OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/3e2b4d212b66481a829ccef1dc0ca16b.html) - Check the OData V4 table settings that let a user choose which columns appear.
+- [Table columns and visibility in Fiori elements](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/c0f6592a592e47f9bb6d09900de47412.html) - Look at column visibility, UI.Hidden and how responsive tables handle lower priorities.
+
+## FIORI-13 How do UI.SelectionVariant and UI.PresentationVariant differ in a List Report?
+
+**Level:** Core
+
+**Short answer:** UI.SelectionVariant supplies filter values. UI.PresentationVariant describes how to present the results, for example their sort order. UI.SelectionPresentationVariant can combine both for one view.
+
+**Reasoning and example:** A worklist should initially show open orders with the earliest delivery first. Set the status condition in SelectOptions and the ascending delivery date in SortOrder. Check which variant the page actually uses.
+
+If the buyer has a personal default variant, compare it with the standard one before changing the annotations.
+
+**Avoid this mistake:** Sorting by status still leaves closed orders in the results. Only a filter excludes them.
+
+**Read and verify this answer:**
+
+- [List Report views and presentation variants](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/37aeed74e17a42caa2cba3123f0c15fc.html) - Follow a List Report example that combines filters and sorting in a selection presentation variant.
+- [Default filter values in Fiori elements](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f27ad7bc1f9c4b0d947b1fb18c37e94c.html) - Check which defaults apply to the standard variant and to a user’s own variant.
+
+## FIORI-14 Why is Approve disabled for a selected order in Fiori elements for OData V4?
+
+**Level:** Advanced
+
+**Short answer:** UI.DataFieldForAction can add a toolbar button. Core.OperationAvailable can control whether the action is enabled for a selected order. If it points to a Boolean property, check whether the service returns true for that order.
+
+**Reasoning and example:** Select one pending order and one approved order in turn. Here Core.OperationAvailable points to CanApprove. A pending order returns true and an approved order returns false. If the flag is missing, inspect the binding path and the fields requested by the table.
+
+Recheck the order’s status and the user’s permission when the backend executes the action.
+
+**Avoid this mistake:** An enabled button cannot guarantee that an approval will succeed. Another user may already have approved the order.
+
+**Read and verify this answer:**
+
+- [Action availability in Fiori elements for OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/cbf16c599f2d4b8796e3702f7d4aae6c.html) - Trace how a bound action uses the selected context and a path in Core.OperationAvailable.
+
+## FIORI-15 How would you add a custom action to a Fiori elements page without relying on generated controls?
+
+**Level:** Advanced
+
+**Short answer:** Check annotations and manifest settings first. For app-specific logic, use a documented extension point, a handler and the public extensionAPI. For behavior after binding, check whether the page supports a controller extension with onAfterBinding.
+
+**Reasoning and example:** A buyer wants a shipping preview for a selected order. Register a custom table action in manifest.json. The handler uses the selected context to open a dialog owned by the extension.
+
+Verify the extension point against the app’s floorplan, OData version and deployed SAPUI5 release. Test empty and changed selections.
+
+**Avoid this mistake:** Looking up a generated toolbar button by its internal ID couples the extension to implementation details that may change on upgrade.
+
+**Read and verify this answer:**
+
+- [Custom actions in Fiori elements](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/7619517a92414e27b71f02094bd08d06.html) - Check how to register a table action and handler for the relevant OData version.
+- [SAPUI5 extension guidelines](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/d9c146a4e0f049108cf8231bfca5585b.html) - Identify the supported boundary between the extension and the generated app.
+- [Fiori elements controller extensions](https://learning.sap.com/courses/developing-an-sap-fiori-elements-app-based-on-a-cap-odata-v4-service/using-controller-extensions_f47e841f-2dd8-4b88-ba5e-39c0eedd983e) - See how an OData V4 controller extension uses getExtensionAPI in onAfterBinding.
+
+## FIORI-16 A Fiori table shows 125 without a currency or unit. What should the CDS model provide?
+
+**Level:** Advanced
+
+**Short answer:** Link an amount to its currency field with @Semantics.amount.currencyCode and a quantity to its unit field with @Semantics.quantity.unitOfMeasure. Expose both the value and its reference field through the service. Check the metadata and the returned row.
+
+**Reasoning and example:** For a sales item, NetAmount refers to CurrencyCode and Quantity refers to SalesUnit. A row can now distinguish 125 EUR from 125 KG.
+
+If a projection renames a reference field, check the reference on the exposed entity. Verify that the request brings back the currency or unit and the UI has room to display it.
+
+**Avoid this mistake:** A fixed EUR suffix mislabels foreign orders. The annotation describes the amount and leaves its value in the original currency.
+
+**Read and verify this answer:**
+
+- [ABAP CDS semantics for amounts and quantities](https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/fbcd3a59a94148f6adad80b9c97304ff.html) - Match each measure to its reference field and check the resulting OData semantics.
+
+## FIORI-17 Why might a single click send several requests after a view is rendered again in SAPUI5?
+
+**Level:** Core
+
+**Short answer:** Check for duplicate event subscriptions. Use onInit for setup once per view instance and onExit to detach external listeners. onBeforeRendering and onAfterRendering can run repeatedly, before and after the view renders.
+
+**Reasoning and example:** A controller subscribes to an event bus in onAfterRendering. Repeated renders can register the handler three times. One click publishes one event, but the handler requests the order three times.
+
+Subscribe in onInit and unsubscribe in onExit with the same handler and listener. Compare the number of handler calls with the actual requests.
+
+**Avoid this mistake:** Leaving a page can keep the view in the router’s cache. Navigation alone does not guarantee that onExit ran.
+
+**Read and verify this answer:**
+
+- [SAPUI5 controller lifecycle](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/121b8e6337d147af9819129e428f1f75.html?locale=en-US&state=PRODUCTION&version=202310.000) - Distinguish the lifetime of a controller from individual rendering cycles.
+
+## FIORI-18 How do you reuse a dialog fragment in SAPUI5 without duplicate IDs?
+
+**Level:** Advanced
+
+**Short answer:** An XML fragment groups controls and has no controller of its own. In a view controller, call loadFragment once, store the returned promise immediately and reuse the dialog. By default, the view ID prefixes the fragment’s control IDs.
+
+**Reasoning and example:** A buyer double-clicks Edit before the first dialog finishes loading. Both calls should await the same promise. After the dialog closes, the next click can reuse it with the newly selected order’s context.
+
+For two simultaneous copies in one view, assign distinct fragment IDs. If loading fails, clear the rejected promise before retrying.
+
+**Avoid this mistake:** Caching only the finished dialog leaves a race while it loads. Two calls can start creating controls with identical IDs.
+
+**Read and verify this answer:**
+
+- [XML fragments and reusable dialogs](https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-instantiating-xml-fragments_bd9dc4a9-7c9f-40dc-967e-ff555716c0f1) - Follow loadFragment from the first click through the saved promise, ID prefix and dialog reuse.
+
+## FIORI-19 Why does the detail page in SAPUI5 open from a list but fail on a direct link?
+
+**Level:** Advanced
+
+**Short answer:** Pass the record key in the route. navTo updates the URL hash, the router matches a pattern and the target displays the page. Bind the detail page from the matched route parameters so it can also open independently.
+
+**Reasoning and example:** Define the orders/{orderId} route in manifest.json. The list passes 4711 to navTo. The detail controller uses attachPatternMatched to read orderId and bind the order. Test the URL in a fresh tab, then follow a link to another order.
+
+A launchpad intent resolves the application. The app’s router takes care of navigation inside it.
+
+**Avoid this mistake:** A selected row kept only in the previous controller disappears on reload. A visible row number can also change after sorting.
+
+**Read and verify this answer:**
+
+- [SAPUI5 routes with mandatory parameters](https://learning.sap.com/courses/developing-uis-with-sapui5-1/navigating-to-routes-with-mandatory-parameters_e6978588-dc8c-4e23-8dfe-34edf19b278a) - Follow the route argument from navTo to the detail controller’s patternMatched event.
+- [Intent-based navigation](https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/bd8ae3d327ab4541bcce8e7353c046fc.html) - Separate launchpad target resolution from navigation within the app.
+
+## FIORI-20 When do you use element, property and list binding together in SAPUI5?
+
+**Level:** Core
+
+**Short answer:** Element binding sets the context for an object. Property binding reads a value from it. List binding supplies contexts for a collection. Bind the parent once and use relative paths for the fields and child list.
+
+**Reasoning and example:** With a JSONModel, call bindElement on the detail page for /Orders/0. Bind the customer text to {CustomerName} and the table’s items aggregation to {Items}. Each item row can display {Product} relative to that item.
+
+When the page switches to /Orders/1, the name and item list follow the new order. Check that the controls use the same model.
+
+**Avoid this mistake:** An absolute path such as /Orders/0/Items keeps showing the first order’s items even when the page displays the second order.
+
+**Read and verify this answer:**
+
+- [Element binding and inherited contexts](https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/91f05e8b6f4d1014b6dd926db0e91070.html) - Check how bindElement changes the context inherited by child controls.
+- [OData bindings and paging in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/reading-data-through-an-odata-model_e7de231b-e1ae-46f9-a298-14da24ef940b) - Trace a relative property binding from its parent list binding.
+
+## FIORI-21 How do OneTime, OneWay and TwoWay binding differ in SAPUI5?
+
+**Level:** Core
+
+**Short answer:** OneTime reads the initial value once. OneWay reflects model changes in the control. TwoWay also writes valid user edits back to the model. Check which modes the model supports and which mode the binding uses.
+
+**Reasoning and example:** In a JSONModel, use OneTime for a fixed build label, OneWay for a calculated total and TwoWay for an editable quantity. Change the quantity, confirm the edit and inspect the model.
+
+Then change the quantity through the model. The input should follow the change. The total needs its own calculation.
+
+**Avoid this mistake:** TwoWay updates the model. Saving a change to the server depends on the model and its submission rules.
+
+**Read and verify this answer:**
+
+- [Models and binding modes in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-models_e8a80842-2cb6-48e3-86b3-321d324f8f2f) - Compare the direction of updates and the defaults of different model types.
+- [OData V4 binding modes](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/e37a0c323db94ea880ea0f5c9140fa08.html) - Check the binding modes supported by the SAPUI5 OData V4 model.
+
+## FIORI-22 In SAPUI5, when should you use a formatter and when should you use a binding type?
+
+**Level:** Advanced
+
+**Short answer:** Use a formatter for one-way display conversion, such as a status code to a label. For editable fields, a binding type can format the value, parse user input and validate constraints before updating the model.
+
+**Reasoning and example:** Use a formatter to map a status code to a localized label. For a quantity in a JSONModel, bind an input through sap.ui.model.type.Integer with a minimum of 1.
+
+Try a valid quantity, letters and zero. The type should accept the number, reject invalid input and leave the last valid model value intact.
+
+**Avoid this mistake:** Attaching a formatter to an editable value makes the binding one-way. A display conversion cannot tell SAPUI5 how to parse the edited text.
+
+**Read and verify this answer:**
+
+- [Formatter functions in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-using-formatter-functions_c7f9608b-de6f-44a4-b022-98cab121a6d2) - Check what adding a formatter does to the direction of a binding.
+- [SAPUI5 binding types and validation](https://learning.sap.com/courses/developing-uis-with-sapui5-1/using-data-types_d37f74ff-4075-405e-a0ca-7c05baf8bf7b) - Follow the formatting, parsing and validation steps when a user edits a field.
+
+## FIORI-23 What replaces model.read for a collection when moving from OData V2 to V4 in SAPUI5?
+
+**Level:** Advanced
+
+**Short answer:** In V2, model.read can fetch a collection. In V4, create a list binding with bindList, then call requestContexts on it. Await the promise to get an array of contexts.
+
+**Reasoning and example:** A controller needs the first ten orders for a preview. Bind /Orders with a stable sort and call requestContexts(0, 10). On each context, use getProperty for an order number already loaded or await requestProperty to fetch it.
+
+If a table already has the required filtered list binding, consider using it instead of creating a second binding and an extra request.
+
+**Avoid this mistake:** V2 code may look for a results array on the response. After await binding.requestContexts(0, 10), iterate over the contexts directly.
+
+**Read and verify this answer:**
+
+- [Manual reads in the SAPUI5 OData V2 model](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/6c47b2b39db9404582994070ec3d57a2.html?version=1.120) - Locate the manual read operation on the V2 model.
+- [Reading OData V4 data in a controller](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/17b30ac2d5474078be31e695e97450cc.html) - Follow bindList, requestContexts and access to a property on an individual context.
+
+## FIORI-24 SAPUI5 shows an OData V4 error in the message list. Why is the input still unmarked?
+
+**Level:** Advanced
+
+**Short answer:** Check the message target. For a field error, the resolved target must match the input’s binding path, including the entity key. A message without a target can appear in the message list without identifying any particular field.
+
+**Reasoning and example:** Order 4711 has an invalid quantity. Inspect the error response, then use getMessageModel from sap/ui/core/Messaging to examine the parsed message. Compare the resolved target with the context and property of the quantity input.
+
+An error for the whole order or for order 4712 cannot identify the quantity field on 4711. Correct the target and repeat the same edit.
+
+**Avoid this mistake:** Hard-coding an error state on every quantity input can mark rows the backend accepted.
+
+**Read and verify this answer:**
+
+- [Server messages and targets in the OData V4 model](https://help.sap.com/docs/abap_platform/468a97775123488ab3345a0c48cadd8f/fbe1cb5613cf4a40a841750bf813238e.html) - Compare bound and unbound messages and how the model resolves a field target.
+- [SAPUI5 message model](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/8956f0a223284d729900ebad4ca88356.html) - Check how to inspect displayed messages with the public Messaging module.
+
+## FIORI-25 The service responds quickly but sap.m.Table freezes. What do you measure?
+
+**Level:** Advanced
+
+**Short answer:** Measure the gap between response completion and a usable table. Profile binding work and rendering. Check how many rows and controls are created. Reduce the initial row count, simplify complex cells and use growing where appropriate.
+
+**Reasoning and example:** A read-only table renders 600 orders with several controls per cell. With the same test data, compare the original page with one that starts at 30 rows. Then simplify the cells and measure again.
+
+Check the requests too. Apply restrictive filters on the server if the app still downloads far more data than users need.
+
+**Avoid this mistake:** Enabling growing on a JSONModel after loading all 600 records can reduce initial rendering work, but those records have already crossed the network.
+
+**Read and verify this answer:**
+
+- [Choosing a table in SAPUI5 for a large result set](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/148892ff9aea4a18b912829791e38f3e.html) - Check the guidance on table choice, cell complexity, filtering and the number of items.
+- [OData bindings and paging in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/reading-data-through-an-odata-model_e7de231b-e1ae-46f9-a298-14da24ef940b) - Look at the initial OData request and the next page when growing is enabled.
+
+## FIORI-26 When is a QUnit test enough in SAPUI5 and when would you add OPA5?
+
+**Level:** Advanced
+
+**Short answer:** Use QUnit to test a small function with controlled inputs. Use OPA5 with QUnit to interact with controls, wait for a UI condition and check a user journey.
+
+**Reasoning and example:** Test a status formatter in QUnit with open, closed and unknown status codes. In OPA5, start the app with known orders, select order 4711 and use waitFor to check that its detail page displays the correct status.
+
+If the formatter test passes but the page is wrong, inspect the route, field binding and test data.
+
+**Avoid this mistake:** A fixed delay makes the test depend on machine speed. A passing journey with a mock service still leaves the real backend integration untested.
+
+**Read and verify this answer:**
+
+- [Unit testing a formatter with QUnit](https://learning.sap.com/courses/advanced-sapui5-development/performing-unit-tests-with-qunit_a0276b9b-1753-423c-b4a6-5e42376d0c8b) - Review a unit test with an isolated formatter and explicit assertions.
+- [Integration testing with OPA5](https://learning.sap.com/courses/advanced-sapui5-development/performing-integration-tests-with-one-page-acceptance-opa5-tests_da92f900-b08f-4ec2-bd3d-5c7184ce6927) - Trace how waitFor locates controls and checks the expected outcome in an integration test.
+
 ## Official references
 
 - [SAP Learning on SAP Fiori development](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6)
@@ -190,3 +459,29 @@ For a draft I also distinguish saving a draft from activating it. If the result 
 - [List binding in SAPUI5](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/91f057786f4d1014b6dd926db0e91070.html)
 - [SAPUI5 OData V4 create and edit flow](https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html)
 - [SAPUI5 OData V4 batch control](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120)
+- [CDS metadata extensions](https://help.sap.com/docs/abap-cloud/abap-data-models/metadata-extensions)
+- [Service Modeler and local annotations](https://help.sap.com/docs/bas/developing-sap-fiori-app-in-sap-business-application-studio/visualizing-annotations-with-service-modeler)
+- [Table personalization in Fiori elements for OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/3e2b4d212b66481a829ccef1dc0ca16b.html)
+- [Table columns and visibility in Fiori elements](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/c0f6592a592e47f9bb6d09900de47412.html)
+- [List Report views and presentation variants](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/37aeed74e17a42caa2cba3123f0c15fc.html)
+- [Default filter values in Fiori elements](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f27ad7bc1f9c4b0d947b1fb18c37e94c.html)
+- [Action availability in Fiori elements for OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/cbf16c599f2d4b8796e3702f7d4aae6c.html)
+- [Custom actions in Fiori elements](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/7619517a92414e27b71f02094bd08d06.html)
+- [Fiori elements controller extensions](https://learning.sap.com/courses/developing-an-sap-fiori-elements-app-based-on-a-cap-odata-v4-service/using-controller-extensions_f47e841f-2dd8-4b88-ba5e-39c0eedd983e)
+- [ABAP CDS semantics for amounts and quantities](https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/fbcd3a59a94148f6adad80b9c97304ff.html)
+- [SAPUI5 controller lifecycle](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/121b8e6337d147af9819129e428f1f75.html?locale=en-US&state=PRODUCTION&version=202310.000)
+- [XML fragments and reusable dialogs](https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-instantiating-xml-fragments_bd9dc4a9-7c9f-40dc-967e-ff555716c0f1)
+- [SAPUI5 routes with mandatory parameters](https://learning.sap.com/courses/developing-uis-with-sapui5-1/navigating-to-routes-with-mandatory-parameters_e6978588-dc8c-4e23-8dfe-34edf19b278a)
+- [Element binding and inherited contexts](https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/91f05e8b6f4d1014b6dd926db0e91070.html)
+- [OData bindings and paging in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/reading-data-through-an-odata-model_e7de231b-e1ae-46f9-a298-14da24ef940b)
+- [Models and binding modes in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-models_e8a80842-2cb6-48e3-86b3-321d324f8f2f)
+- [OData V4 binding modes](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/e37a0c323db94ea880ea0f5c9140fa08.html)
+- [Formatter functions in SAPUI5](https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-using-formatter-functions_c7f9608b-de6f-44a4-b022-98cab121a6d2)
+- [SAPUI5 binding types and validation](https://learning.sap.com/courses/developing-uis-with-sapui5-1/using-data-types_d37f74ff-4075-405e-a0ca-7c05baf8bf7b)
+- [Manual reads in the SAPUI5 OData V2 model](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/6c47b2b39db9404582994070ec3d57a2.html?version=1.120)
+- [Reading OData V4 data in a controller](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/17b30ac2d5474078be31e695e97450cc.html)
+- [Server messages and targets in the OData V4 model](https://help.sap.com/docs/abap_platform/468a97775123488ab3345a0c48cadd8f/fbe1cb5613cf4a40a841750bf813238e.html)
+- [SAPUI5 message model](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/8956f0a223284d729900ebad4ca88356.html)
+- [Choosing a table in SAPUI5 for a large result set](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/148892ff9aea4a18b912829791e38f3e.html)
+- [Unit testing a formatter with QUnit](https://learning.sap.com/courses/advanced-sapui5-development/performing-unit-tests-with-qunit_a0276b9b-1753-423c-b4a6-5e42376d0c8b)
+- [Integration testing with OPA5](https://learning.sap.com/courses/advanced-sapui5-development/performing-integration-tests-with-one-page-acceptance-opa5-tests_da92f900-b08f-4ec2-bd3d-5c7184ce6927)

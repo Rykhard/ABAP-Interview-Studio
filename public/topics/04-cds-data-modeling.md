@@ -207,7 +207,7 @@ Read from the client down to storage, then explain what each artifact contribute
 
 Where supported, translate the sort to the due date before paging. Otherwise consider a database expression that produces the required order. Verify the behavior for the chosen service and release.
 
-**Avoid this mistake:** requestAtLeast is a hint for a particular UI. Other consumers may request different fields.
+**Avoid this mistake:** A sortable virtual element may still be unavailable for filtering. Check the service and release before offering a filter.
 
 **Read and verify this answer:**
 

@@ -34,11 +34,13 @@ def topic_catalog(modules):
             section('cds-security', 'DCL & authorization boundaries', 'CDS-07 MODEL-01 MODEL-02 MODEL-11 MODEL-12 MODEL-13 MODEL-14 MODEL-15 MODEL-16'),
             section('cds-query', 'Custom queries & virtual elements', 'CDS-06 CDS-09 MODEL-03 MODEL-04 MODEL-05 MODEL-09'),
             section('cds-analytics', 'Analytics, amounts & aggregation', 'CDS-10 MODEL-07 MODEL-18')]),
-        topic('fiori', 'SAP Fiori & SAPUI5', 'fiori', 'Fiori elements, launchpad, annotations and data binding', [
-            section('fiori-pages', 'Page design and annotations', 'FIORI-01 FIORI-02 FIORI-03'),
-            section('fiori-launchpad', 'Launchpad and navigation', 'FIORI-04 FIORI-05'),
-            section('fiori-behavior', 'Value help and side effects', 'FIORI-06 FIORI-07'),
-            section('fiori-ui5', 'SAPUI5 models, binding and saving', 'FIORI-08 FIORI-09 FIORI-10')]),
+        topic('fiori', 'SAP Fiori & SAPUI5', 'fiori', 'Fiori elements, annotations, navigation, SAPUI5 and OData models', [
+            section('fiori-pages', 'Fiori elements & UI annotations', 'FIORI-01 FIORI-02 FIORI-03 FIORI-11 FIORI-12 FIORI-13 FIORI-16'),
+            section('fiori-launchpad', 'Launchpad, intents & routing', 'FIORI-04 FIORI-05 FIORI-19'),
+            section('fiori-behavior', 'Value help, actions & side effects', 'FIORI-06 FIORI-07 FIORI-14 FIORI-15'),
+            section('fiori-ui5', 'SAPUI5 views, models & binding', 'FIORI-08 FIORI-09 FIORI-17 FIORI-18 FIORI-20 FIORI-21 FIORI-22'),
+            section('fiori-odata', 'OData V4, saving & messages', 'FIORI-23 FIORI-10 FIORI-24'),
+            section('fiori-testing', 'UI performance & tests', 'FIORI-25 FIORI-26')]),
         topic('abap', 'ABAP, OO & patterns', 'abap', 'DDIC, internal tables, ABAP OO, design patterns and BOPF', [
             section('abap-language', 'Language & values', 'ABAP-04 ABAP-05 ABAP-06 ABAP-07 ABAP-08 ABAP-09 ABAP-10 ABAP-12 ABAP-13 ABAP-14 BASE-01 BASE-02 BASE-04 BASE-05 BASE-06 BASE-07 BASE-12 BASE-13 BASE-14 DEVCORE-02'),
             section('abap-tables', 'Tables & expressions', 'ABAP-01 ABAP-02 ABAP-03 ABAP-11 BASE-03 BASE-08 BASE-09 BASE-10 BASE-11 BASE-15 BASE-16'),
@@ -61,10 +63,14 @@ def topic_catalog(modules):
             section('quality-operations', 'Diagnosis, performance & recovery', 'TEST-09 OPS-06 OPS-07 OPS-08 OPS-11 OPS-12 OPS-13 OPS-17 DEVCORE-05'),
             section('quality-delivery', 'Delivery, compatibility & release evidence', 'TEST-05 TEST-08 OPS-09 OPS-10 OPS-14 OPS-16 DELIV-01'),
             section('quality-atc', 'ATC variants and custom checks', 'ATC-01 ATC-02')]),
-        topic('extensions', 'BAdIs & workflow', 'extension', 'Enhancement points, user exits, workflows and approvals', [
-            section('extensions-scope', 'Scoping, interfaces & migration', 'RICEFW-01 RICEFW-02 RICEFW-05 RICEFW-06 RICEFW-07 RICEFW-15'),
-            section('extensions-hooks', 'Enhancements & forms', 'RICEFW-03 RICEFW-04 RICEFW-08'),
-            section('extensions-workflow', 'Workflow & approval lifecycle', 'RICEFW-09 RICEFW-10 RICEFW-11 RICEFW-12 RICEFW-13 RICEFW-14')]),
+        topic('extensions', 'ABAP enhancements', 'extension', 'User exits, customer exits, BAdIs and source code enhancements', [
+            section('extensions-hooks', 'User exits & customer exits', 'ENH-01 RICEFW-03 ENH-02 ENH-03 ENH-04'),
+            section('extensions-source', 'Explicit & implicit enhancements', 'RICEFW-04 ENH-10 ENH-11'),
+            section('extensions-badi', 'BAdIs, filters & implementations', 'ENH-05 ENH-06 ENH-07 ENH-08 ENH-09'),
+            section('extensions-upgrade', 'Transactions, upgrades & cloud', 'ENH-12 ENH-13 ENH-14')]),
+        topic('workflow', 'Workflow & RICEFW', 'workflow', 'Approvals, workflow diagnostics, interfaces and data conversion', [
+            section('extensions-workflow', 'Workflow & approvals', 'RICEFW-09 RICEFW-10 RICEFW-11 RICEFW-12 RICEFW-13 RICEFW-14'),
+            section('extensions-scope', 'RICEFW, interfaces & migration', 'RICEFW-01 RICEFW-02 RICEFW-05 RICEFW-06 RICEFW-07 RICEFW-08 RICEFW-15')]),
         topic('odata', 'OData & SAP Gateway', 'odata', 'V2 and V4, request options, changesets and service contracts', [
             section('integration-odata', 'V2, V4 and protocol selection', 'ODATA-01 ODATA-13 ODATA-02 ODATA-03 ODATA-04'),
             section('odata-operations', 'Actions, version checks and batches', 'ODATA-05 ODATA-06 ODATA-07 ODATA-09'),

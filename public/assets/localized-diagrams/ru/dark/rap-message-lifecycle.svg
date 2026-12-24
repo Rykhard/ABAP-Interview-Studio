@@ -4,44 +4,44 @@
 	</clipPath>
 	<g id="rap-message-lifecycle-ru-group" transform="scale(1,-1) translate(0,-560)" style="clip-path: url(#rap-message-lifecycle-ru-clip)">
 		<g transform="">
-			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #10191f; fill-rule: evenodd;" />
-			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #e7eff2; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Что происходит с ошибкой после исправления даты</text>
-			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #aabdc6; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Дата позиции в черновике неверна. В следующем запросе пользователь её исправляет.</text>
-			<rect x="34" y="405" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="44" y="418" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,836) scale(1,-1)" data-label-width="193.19">Этап</text>
-			<rect x="247.1904761904762" y="405" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="257.1904761904762" y="418" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,836) scale(1,-1)" data-label-width="251.33">Данные позиции</text>
-			<rect x="518.5238095238095" y="405" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #e7eff2; fill-rule: evenodd;" />
-			<text x="528.5238095238095" y="418" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #192730; stroke:none;font-weight:700;" transform="translate(0,836) scale(1,-1)" data-label-width="309.48">Сообщение</text>
-			<rect x="34" y="358" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="44" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="193.19">Запрос 1</text>
-			<rect x="247.1904761904762" y="358" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="257.1904761904762" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="251.33">Дата позиции неверна</text>
-			<rect x="518.5238095238095" y="358" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="528.5238095238095" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="309.48">Указать ошибку в дате этой позиции</text>
-			<rect x="34" y="311" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="44" y="324" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,648) scale(1,-1)" data-label-width="193.19">Запрос 2</text>
-			<rect x="247.1904761904762" y="311" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="257.1904761904762" y="324" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,648) scale(1,-1)" data-label-width="251.33">Пользователь исправляет дату</text>
-			<rect x="518.5238095238095" y="311" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="528.5238095238095" y="324" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,648) scale(1,-1)" data-label-width="309.48">Сбросить прежнее сообщение о состоянии</text>
-			<rect x="34" y="264" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="44" y="277" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,554) scale(1,-1)" data-label-width="193.19">Повторная проверка</text>
-			<rect x="247.1904761904762" y="264" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="257.1904761904762" y="277" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,554) scale(1,-1)" data-label-width="251.33">Теперь дата верна</text>
-			<rect x="518.5238095238095" y="264" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #192730; fill-rule: evenodd;" />
-			<text x="528.5238095238095" y="277" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,554) scale(1,-1)" data-label-width="309.48">Не повторять старое сообщение</text>
-			<rect x="34" y="217" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="44" y="230" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,460) scale(1,-1)" data-label-width="193.19">Сбой операции</text>
-			<rect x="247.1904761904762" y="217" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="257.1904761904762" y="230" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,460) scale(1,-1)" data-label-width="251.33">Вызов не выполнен</text>
-			<rect x="518.5238095238095" y="217" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203c35; fill-rule: evenodd;" />
-			<text x="528.5238095238095" y="230" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,460) scale(1,-1)" data-label-width="309.48">Сообщить об ошибке этого вызова</text>
-			<text x="45" y="146" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #e7eff2; stroke:none;" transform="translate(0,292) scale(1,-1)" data-label-width="827.0">Сверьте %tky, %state_area, %element и %path. Сообщение должно указывать на поле</text>
-			<text x="45" y="126" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #e7eff2; stroke:none;" transform="translate(0,252) scale(1,-1)" data-label-width="827.0">нужной позиции именно в этом черновике.</text>
-			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #382c23; fill-rule: evenodd;" />
-			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">REPORTED передаёт сообщения. Для отказа используйте FAILED, если он предусмотрен операцией.</text>
-			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #e7eff2; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Одного сообщения с уровнем ошибки недостаточно.</text>
+			<rect x="0" y="0" width="880" height="560" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #121b25; fill-rule: evenodd;" />
+			<text x="28" y="518" style="font-family:Arial,Helvetica,sans-serif; font-size: 25px;fill: #edf4fc; stroke:none;font-weight:700;" transform="translate(0,1036) scale(1,-1)" data-label-width="844.0">Что происходит с ошибкой после исправления даты</text>
+			<text x="28" y="490" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #c3d6ec; stroke:none;" transform="translate(0,980) scale(1,-1)" data-label-width="844.0">Дата позиции в черновике неверна. В следующем запросе пользователь её исправляет.</text>
+			<rect x="34" y="405" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="44" y="418" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,836) scale(1,-1)" data-label-width="193.19">Этап</text>
+			<rect x="247.1904761904762" y="405" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="257.1904761904762" y="418" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,836) scale(1,-1)" data-label-width="251.33">Данные позиции</text>
+			<rect x="518.5238095238095" y="405" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #edf4fc; fill-rule: evenodd;" />
+			<text x="528.5238095238095" y="418" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #1d2b3a; stroke:none;font-weight:700;" transform="translate(0,836) scale(1,-1)" data-label-width="309.48">Сообщение</text>
+			<rect x="34" y="358" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="44" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="193.19">Запрос 1</text>
+			<rect x="247.1904761904762" y="358" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="257.1904761904762" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="251.33">Дата позиции неверна</text>
+			<rect x="518.5238095238095" y="358" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="528.5238095238095" y="371" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,742) scale(1,-1)" data-label-width="309.48">Указать ошибку в дате этой позиции</text>
+			<rect x="34" y="311" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="44" y="324" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,648) scale(1,-1)" data-label-width="193.19">Запрос 2</text>
+			<rect x="247.1904761904762" y="311" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="257.1904761904762" y="324" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,648) scale(1,-1)" data-label-width="251.33">Пользователь исправляет дату</text>
+			<rect x="518.5238095238095" y="311" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="528.5238095238095" y="324" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,648) scale(1,-1)" data-label-width="309.48">Сбросить прежнее сообщение о состоянии</text>
+			<rect x="34" y="264" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="44" y="277" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,554) scale(1,-1)" data-label-width="193.19">Повторная проверка</text>
+			<rect x="247.1904761904762" y="264" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="257.1904761904762" y="277" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,554) scale(1,-1)" data-label-width="251.33">Теперь дата верна</text>
+			<rect x="518.5238095238095" y="264" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #1d2b3a; fill-rule: evenodd;" />
+			<text x="528.5238095238095" y="277" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,554) scale(1,-1)" data-label-width="309.48">Не повторять старое сообщение</text>
+			<rect x="34" y="217" width="211.1904761904762" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="44" y="230" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,460) scale(1,-1)" data-label-width="193.19">Сбой операции</text>
+			<rect x="247.1904761904762" y="217" width="269.3333333333333" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="257.1904761904762" y="230" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,460) scale(1,-1)" data-label-width="251.33">Вызов не выполнен</text>
+			<rect x="518.5238095238095" y="217" width="327.4761904761905" height="45" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #203f63; fill-rule: evenodd;" />
+			<text x="528.5238095238095" y="230" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,460) scale(1,-1)" data-label-width="309.48">Сообщить об ошибке этого вызова</text>
+			<text x="45" y="146" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #edf4fc; stroke:none;" transform="translate(0,292) scale(1,-1)" data-label-width="827.0">Сверьте %tky, %state_area, %element и %path. Сообщение должно указывать на поле</text>
+			<text x="45" y="126" style="font-family:Arial,Helvetica,sans-serif; font-size: 15px;fill: #edf4fc; stroke:none;" transform="translate(0,252) scale(1,-1)" data-label-width="827.0">нужной позиции именно в этом черновике.</text>
+			<rect x="28" y="24" width="824" height="57" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #442d1c; fill-rule: evenodd;" />
+			<text x="42" y="60" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,120) scale(1,-1)" data-label-width="802.0">REPORTED передаёт сообщения. Для отказа используйте FAILED, если он предусмотрен операцией.</text>
+			<text x="42" y="42" style="font-family:Arial,Helvetica,sans-serif; font-size: 13px;fill: #edf4fc; stroke:none;" transform="translate(0,84) scale(1,-1)" data-label-width="802.0">Одного сообщения с уровнем ошибки недостаточно.</text>
 		</g>
 	</g>
 </svg>

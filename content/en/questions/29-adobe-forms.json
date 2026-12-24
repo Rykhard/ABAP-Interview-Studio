@@ -186,8 +186,8 @@
     {
       "id": "FORM-07",
       "question": "In SAP S/4HANA Cloud Public Edition, where do you change a shared logo and where do you add an item column?",
-      "answer": "Change shared branding in the master form if the application template references it. Add the column to the application template and bind it to a field supplied for each item.",
-      "detail": "Two document types can use the same master page while displaying different line items. Test both after a logo change. For a new column, check that the data provider of the affected application supplies the value.",
+      "answer": "Use Manage Logos to update the shared image. The master form controls its placement. Add the column to the application template and bind it to a field supplied for each item.",
+      "detail": "An invoice and an order confirmation share a logo. Before replacing it, check where the image is used and which master templates are assigned. Preview both documents. For an invoice-only column, verify that the invoice data provider supplies the field on every row.",
       "pitfall": "Some legal and special forms have their own master pages. Check whether a template actually references the shared master before changing it.",
       "level": "Advanced",
       "references": [

@@ -1,0 +1,22 @@
+/* Keep inline labels part of the sentence at every zoom level. */
+body code.term {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  font: 500 .9em/1.35 var(--studio-code, monospace);
+  font-variant-ligatures: none;
+  padding: .035em .2em;
+  border-radius: .24em;
+  background: var(--soft);
+  color: var(--deep);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body b.concept { color: inherit; font-weight: 600 }
+body :is(h1,h2,h3,.question-row-link) b.concept { font-weight: inherit }
+body :is(h1,h2,h3,.question-row-link) code.term { font-weight: 600; font-size: .88em }
+@media (forced-colors: active) {
+  body code.term { outline: 1px solid CanvasText }
+}

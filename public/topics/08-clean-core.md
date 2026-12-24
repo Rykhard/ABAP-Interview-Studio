@@ -485,11 +485,14 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 
 Review the architecture as well as the findings. Before the next upgrade, verify whether a supported alternative has appeared and rerun the process tests.
 
+Where available, use ABAP_CLEAN_CORE_READINESS for Clean Core analysis. ABAP_CLOUD_READINESS checks suitability for ABAP Cloud. Confirm the variants in your ATC system.
+
 **Avoid this mistake:** Priority helps sort findings. It cannot tell you the cost of a failed business operation.
 
 **Read and verify this answer:**
 
 - [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) - Compare ABAP_CLOUD_DEVELOPMENT_DEFAULT with ABAP_CLOUD_READINESS. Which checks belong in your regular ATC run?
+- [SAP ATC check variant for Clean Core](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58) - Check which systems the Clean Core variant can analyze and which API checks it includes.
 
 <details>
 <summary>Visual: Clean Core levels A-D</summary>
@@ -568,3 +571,4 @@ Start from the business need and transaction boundary before choosing an extensi
 - [SAP ABAP Cloud FAQ](https://pages.community.sap.com/topics/abap/abap-cloud-faq)
 - [SAP TechEd Clean Core exercise](https://github.com/SAP-samples/teched2025-DT260/blob/main/exercises/ex3/README.md)
 - [SAP API release contracts](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis?locale=en-us)
+- [SAP ATC check variant for Clean Core](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58)

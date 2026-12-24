@@ -333,21 +333,22 @@ These are two explicitly designed representations of the same sample values, not
 
 - [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Compare RTTI and RTTC, then check how CREATE DATA uses a type description with TYPE HANDLE.
 
-## ABAP-14 How would you investigate an ABAP failure without changing production behavior?
+## ABAP-14 An ABAP report works in dialog but fails as a background job. Where do you start?
 
 **Level:** Core
 
-**Short answer:** I start with the operation, time, user and system version. I use logs, the dump and the call stack to locate the failure. Then I reproduce it safely with controlled test data and verify the fix against both the failing and successful cases.
+**Short answer:** Compare the job step with the successful run. Check the execution user, authorizations, variant and input data. In a classic system, read the job log in SM37. If the run produced a short dump, match it by time and user in ST22.
 
-**Reasoning and example:** A job fails although the same action works in a dialog. I compare the execution users, permissions and input data. In a classic system ST22 may show where execution stopped. I limit tracing and debugging to the authorized scope.
+**Reasoning and example:** A report lets the user choose a local file in dialog. The background step has no interactive desktop. Check the failing statement to distinguish a frontend dependency from missing permission to read a server file.
 
-I add a regression test for the cause I can reproduce. I also check that the change preserves authorizations, locks and the transaction boundary. If the cause is still uncertain, I state what evidence would confirm it.
+Reproduce the failure in a test job with the same variant and equivalent permissions. After the fix, verify both dialog and background runs.
 
-**Avoid this mistake:** Suppressing an exception or granting broad authorization may hide the symptom while leaving the defect and data-integrity risk intact.
+**Avoid this mistake:** A canceled job may have no dump. Check the actual message before assuming an authorization problem.
 
 **Read and verify this answer:**
 
 - [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) - Look up the failing statement from the dump. Which input or runtime condition can raise that exception?
+- [SAP ABAP Dump Analysis (ST22)](https://help.sap.com/docs/SAP_NETWEAVER_750/ba879a6e2ea04d9bb94c7ccd7cdac446/b134ab1cd8e44562b0fee9524c638cca.html) - Use the timestamp and execution user to identify the relevant short dump and inspect the failing program.
 
 ## Official references
 

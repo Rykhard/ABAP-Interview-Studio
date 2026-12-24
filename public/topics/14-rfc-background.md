@@ -101,7 +101,7 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 
 **Reasoning and example:** Two compatible BAPIs form one unit of work. Check exceptions and RETURN messages for both before committing. For remote calls, keep the same transaction context until commit or rollback.
 
-With WAIT set, the caller waits for V1 updates. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.
+With WAIT set, the caller waits for V1 updates. Check RETURN from BAPI_TRANSACTION_COMMIT itself for an update failure. Later V2 updates, workflow or downstream processing can still be pending. A BAPI that commits internally requires a different design.
 
 **Avoid this mistake:** A local COMMIT WORK cannot commit an unrelated remote session. In a RAP behavior handler, leave transaction control to RAP.
 
@@ -215,9 +215,9 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Level:** Advanced
 
-**Short answer:** In classic ABAP a WAIT that switches work processes can trigger an implicit database commit. Some RFC calls also create database transaction boundaries. Plan those points before writing data or opening a cursor.
+**Short answer:** Outside update processing, starting an aRFC commits the caller’s database transaction. A WAIT that suspends the program also commits it. Finish atomic writes and close cursors before dispatch or waiting.
 
-**Reasoning and example:** A coordinator saves rows and then waits for callbacks. If the wait commits those rows, a later rollback cannot undo them. An open database cursor can also become invalid.
+**Reasoning and example:** A coordinator inserts rows and calls a function with STARTING NEW TASK. Outside update processing, the rows are already committed when the coordinator reaches WAIT. A later rollback cannot undo the insert.
 
 Give workers self-contained input. WAIT FOR ASYNCHRONOUS TASKS coordinates replies. COMMIT WORK AND WAIT ends the SAP LUW and waits for high-priority updates. Check which statements the calling framework permits.
 
@@ -226,7 +226,8 @@ Give workers self-contained input. WAIT FOR ASYNCHRONOUS TASKS coordinates repli
 **Read and verify this answer:**
 
 - [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) - Distinguish implicit database commits from the SAP LUW and RAP transaction rules.
-- [SAP WAIT UNTIL and database commit implications](https://help.sap.com/saphelp_em900/helpdata/en/48/9b958a1786062de10000000a42189d/content.htm) - Check when WAIT switches work processes and ends the current database transaction.
+- [ABAP WAIT FOR ASYNCHRONOUS TASKS](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/wait-for-asynchronous-tasks) - Check when waiting for a callback suspends the program and commits a database transaction.
+- [ABAP CALL FUNCTION STARTING NEW TASK](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-function-starting-new-task) - Find the implicit database commit on dispatch and the exception during update processing.
 
 <details>
 <summary>Visual: RFC modes and guarantee boundaries</summary>
@@ -398,3 +399,5 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 - [SAP asynchronous RFC callbacks](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPCALL_FUNCTION_STARTING.html)
 - [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap)
 - [SAP Application Job templates](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/editing-application-job-templates)
+- [ABAP WAIT FOR ASYNCHRONOUS TASKS](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/wait-for-asynchronous-tasks)
+- [ABAP CALL FUNCTION STARTING NEW TASK](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-function-starting-new-task)

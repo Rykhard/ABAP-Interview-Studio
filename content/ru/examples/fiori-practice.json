@@ -1,0 +1,251 @@
+[
+  {
+    "id": "fiori-storage-help",
+    "title": "Отфильтровать склады по заводу",
+    "questions": [
+      "FIORI-06"
+    ],
+    "language": "CDS",
+    "intro": "Ограничьте список складов заводом, который уже указан при поступлении товара.",
+    "context": "Сервис RAP публикует эту проекцию и ZI_StorageLocationVH. У корневой сущности ZI_GoodsReceipt один ключ ReceiptID. Обе сущности содержат Plant и StorageLocation.",
+    "code": "define root view entity ZC_GoodsReceipt\n  provider contract transactional_query\n  as projection on ZI_GoodsReceipt\n{\n  key ReceiptID,\n      Plant,\n      @Consumption.valueHelpDefinition: [{\n        entity: {\n          name: 'ZI_StorageLocationVH',\n          element: 'StorageLocation'\n        },\n        additionalBinding: [{\n          localElement: 'Plant',\n          element: 'Plant',\n          usage: #FILTER\n        }]\n      }]\n      StorageLocation\n}",
+    "highlights": [
+      {
+        "lines": [
+          7,
+          8,
+          9,
+          10,
+          18
+        ],
+        "label": "Задать поле результата",
+        "explanation": "Аннотация у StorageLocation задаёт источник справки и поле, из которого система подставит выбранный склад."
+      },
+      {
+        "lines": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "label": "Передать завод в фильтр",
+        "explanation": "localElement указывает на поле документа, а element — на поле справки. При #FILTER выбор строки не меняет завод в документе."
+      }
+    ],
+    "outcome": "Если в Plant указано 1000, справка покажет склады завода 1000.",
+    "caveat": "При сохранении проверьте, что склад относится к заводу. Пользователь может сменить завод уже после выбора склада.",
+    "references": [
+      {
+        "title": "Аннотации потребления CDS",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002"
+      },
+      {
+        "title": "Справка по значениям в проекции RAP",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/creating-consumption-view-and-business-services"
+      }
+    ]
+  },
+  {
+    "id": "ui5-order-events",
+    "title": "Одна подписка на экземпляр представления",
+    "questions": [
+      "FIORI-17"
+    ],
+    "language": "JavaScript",
+    "intro": "Обновляйте список заказов по событию компонента без повторных подписок при перерисовке.",
+    "context": "В Component.js указана зависимость sap/ui/core/EventBus. В представлении есть таблица orders только для чтения. Её агрегация items привязана к абсолютному пути OData V4.",
+    "code": "sap.ui.define([\"sap/ui/core/mvc/Controller\"], function (Controller) {\n  \"use strict\";\n  return Controller.extend(\"demo.controller.Orders\", {\n    onInit() {\n      this._bus = this.getOwnerComponent().getEventBus();\n      this._bus.subscribe(\"Orders\", \"Changed\", this._refresh, this);\n    },\n\n    _refresh() {\n      this.byId(\"orders\").getBinding(\"items\").refresh();\n    },\n\n    onExit() {\n      this._bus.unsubscribe(\"Orders\", \"Changed\", this._refresh, this);\n    }\n  });\n});",
+    "highlights": [
+      {
+        "lines": [
+          4,
+          5,
+          6
+        ],
+        "label": "Подписаться в onInit",
+        "explanation": "Контроллер один раз подписывается на событие через шину компонента. Повторная отрисовка не добавляет обработчиков."
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "label": "Обновить привязку",
+        "explanation": "Последний аргумент subscribe задаёт контроллер как this внутри _refresh. Поэтому byId находит таблицу."
+      },
+      {
+        "lines": [
+          13,
+          14
+        ],
+        "label": "Снять ту же подписку",
+        "explanation": "Передайте тот же канал, событие, функцию и экземпляр контроллера. Повторный вызов bind создал бы другую функцию."
+      }
+    ],
+    "outcome": "Одно событие Changed в канале Orders вызывает _refresh для этого представления один раз даже после нескольких перерисовок.",
+    "caveat": "onExit вызывается при уничтожении представления. Если при переходе на другой экран представление осталось в кеше, подписка тоже сохранится.",
+    "references": [
+      {
+        "title": "Жизненный цикл контроллера SAPUI5",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/121b8e6337d147af9819129e428f1f75.html?locale=en-US&state=PRODUCTION&version=202310.000"
+      },
+      {
+        "title": "Зависимости шины событий компонента",
+        "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/28fcd55b04654977b63dacbee0552712.html?version=1.143"
+      }
+    ]
+  },
+  {
+    "id": "ui5-dialog-promise",
+    "title": "Один диалог редактирования на представление",
+    "questions": [
+      "FIORI-18"
+    ],
+    "language": "JavaScript",
+    "intro": "Сохраните промис сразу, чтобы повторный вызов мог дождаться той же загрузки.",
+    "context": "Для SAPUI5 1.93 и выше. У XML-фрагмента demo.view.EditOrder один корневой элемент sap.m.Dialog. Вызывающий код ждёт результат getEditDialog(), задаёт контекст заказа, открывает диалог и обрабатывает ошибки.",
+    "code": "sap.ui.define([\"sap/ui/core/mvc/Controller\"], function (Controller) {\n  \"use strict\";\n  return Controller.extend(\"demo.controller.OrderEditor\", {\n    getEditDialog() {\n      if (!this._pDialog) {\n        this._pDialog = this.loadFragment({\n          name: \"demo.view.EditOrder\"\n        }).catch((error) => {\n          this._pDialog = undefined;\n          throw error;\n        });\n      }\n      return this._pDialog;\n    }\n  });\n});",
+    "highlights": [
+      {
+        "lines": [
+          5,
+          6,
+          7
+        ],
+        "label": "Загрузить один раз",
+        "explanation": "Контроллер хранит промис уже во время загрузки. По умолчанию loadFragment добавляет к ID элементов префикс представления и включает диалог в его агрегацию dependents."
+      },
+      {
+        "lines": [
+          8,
+          9,
+          10
+        ],
+        "label": "Разрешить повторную попытку",
+        "explanation": "При ошибке загрузки очищаем кеш и передаём ошибку вызывающему коду. Следующий вызов сможет повторить загрузку."
+      },
+      {
+        "lines": [
+          13
+        ],
+        "label": "Вернуть тот же промис",
+        "explanation": "После успешной загрузки оба вызова получат один и тот же экземпляр диалога."
+      }
+    ],
+    "outcome": "Два вызова во время загрузки создают в представлении один набор элементов фрагмента.",
+    "caveat": "Для повторного использования закройте диалог через close(). Если уничтожаете его вручную, очистите и сохранённый промис.",
+    "references": [
+      {
+        "title": "XML-фрагменты и повторное использование диалогов",
+        "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/implementing-and-instantiating-xml-fragments_bd9dc4a9-7c9f-40dc-967e-ff555716c0f1"
+      }
+    ]
+  },
+  {
+    "id": "ui5-quantity-binding",
+    "title": "Проверить количество до записи в модель",
+    "questions": [
+      "FIORI-21",
+      "FIORI-22"
+    ],
+    "language": "XML",
+    "intro": "Сравните постоянную подпись, меняющийся итог и редактируемое количество в одном XML-представлении.",
+    "context": "Модель по умолчанию — JSONModel с полями BuildLabel, Total и Quantity. Начальное количество равно 2. Подпись поля берётся из модели i18n.",
+    "code": "<mvc:View xmlns:mvc=\"sap.ui.core.mvc\" xmlns=\"sap.m\">\n  <VBox>\n    <Text text=\"{path: '/BuildLabel', mode: 'OneTime'}\" />\n    <Text text=\"{path: '/Total', mode: 'OneWay'}\" />\n    <Label text=\"{i18n>quantity}\" labelFor=\"quantity\" />\n    <Input id=\"quantity\" value=\"{\n      path: '/Quantity',\n      mode: 'TwoWay',\n      type: 'sap.ui.model.type.Integer',\n      constraints: { minimum: 1 }\n    }\" />\n  </VBox>\n</mvc:View>",
+    "highlights": [
+      {
+        "lines": [
+          3,
+          4
+        ],
+        "label": "Прочитать один раз или следить за изменениями",
+        "explanation": "OneTime оставляет исходную подпись версии. OneWay обновляет итог на экране при изменении значения в модели.",
+        "questions": [
+          "FIORI-21"
+        ]
+      },
+      {
+        "lines": [
+          6,
+          7,
+          8
+        ],
+        "label": "Разрешить ввод",
+        "explanation": "С TwoWay изменения модели видны в поле, а корректный ввод меняет /Quantity в модели."
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "label": "Разобрать и проверить ввод",
+        "explanation": "Тип Integer преобразует текст в число и проверяет нижнюю границу до записи. Форматтер для вывода такую проверку не выполняет.",
+        "questions": [
+          "FIORI-22"
+        ]
+      }
+    ],
+    "outcome": "Введите 0 и выйдите из поля. В модели останется 2. Затем введите 3 и снова выйдите из поля. Теперь в модели будет 3.",
+    "caveat": "Привязка не пересчитывает Total. При изменении количества новое значение итога должно вычислить и записать приложение.",
+    "references": [
+      {
+        "title": "Модели и режимы привязки в SAPUI5",
+        "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-models_e8a80842-2cb6-48e3-86b3-321d324f8f2f"
+      },
+      {
+        "title": "Типы привязки и проверка данных в SAPUI5",
+        "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/using-data-types_d37f74ff-4075-405e-a0ca-7c05baf8bf7b"
+      }
+    ]
+  },
+  {
+    "id": "ui5-order-preview",
+    "title": "Прочитать первые десять номеров заказов через OData V4",
+    "questions": [
+      "FIORI-23"
+    ],
+    "language": "JavaScript",
+    "intro": "Запросите первые строки списка без таблицы и освободите привязку после чтения.",
+    "context": "Модель OData V4 в SAPUI5 предоставляет доступ к /Orders. Поле OrderID уникально и поддерживает сортировку. Вызывающий код ждёт результат readOrderPreview(model) и обрабатывает ошибки запроса.",
+    "code": "async function readOrderPreview(model) {\n  const binding = model.bindList(\n    \"/Orders\", undefined, undefined, undefined,\n    { $select: \"OrderID\", $orderby: \"OrderID\" }\n  );\n  try {\n    const contexts = await binding.requestContexts(0, 10);\n    return contexts.map(context => context.getProperty(\"OrderID\"));\n  } finally {\n    binding.destroy();\n  }\n}",
+    "highlights": [
+      {
+        "lines": [
+          2,
+          3,
+          4
+        ],
+        "label": "Создать отдельную привязку",
+        "explanation": "Пятый аргумент задаёт параметры запроса. Выберите OrderID и отсортируйте по нему строки, чтобы порядок первой страницы был однозначным."
+      },
+      {
+        "lines": [
+          7,
+          8
+        ],
+        "label": "Прочитать диапазон контекстов",
+        "explanation": "Аргументы requestContexts задают начальный индекс и число строк. После загрузки getProperty читает запрошенный номер заказа из каждого контекста."
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "label": "Освободить привязку",
+        "explanation": "Функция возвращает только номера заказов. Временная привязка освобождается и при успехе, и при ошибке запроса."
+      }
+    ],
+    "outcome": "В массиве будет до десяти номеров заказов по возрастанию. Если заказов нет, массив будет пустым.",
+    "caveat": "Освобождайте только созданную вами привязку. Если уничтожить привязку таблицы, она перестанет получать обновления.",
+    "references": [
+      {
+        "title": "Чтение данных OData V4 в контроллере",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/17b30ac2d5474078be31e695e97450cc.html"
+      },
+      {
+        "title": "Сортировка списка OData V4",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/d2ce3f51e5e34198b0c1a7f6ddd98def.html"
+      }
+    ]
+  }
+]

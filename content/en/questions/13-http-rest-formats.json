@@ -50,6 +50,10 @@
     {
       "title": "W3C SOAP 1.2 messaging framework",
       "url": "https://www.w3.org/TR/soap12-part1/"
+    },
+    {
+      "title": "SAP communication targets",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/communication-target"
     }
   ],
   "questions": [
@@ -297,7 +301,7 @@
       "id": "HTTP-13",
       "question": "How do you send a GET request with released ABAP HTTP APIs?",
       "answer": "Resolve a configured IF_HTTP_DESTINATION. Use CL_WEB_HTTP_CLIENT_MANAGER to create the client, set the path and headers, then execute GET. Check the status and response type before parsing. Close the client on every path.",
-      "detail": "Read order 4711 through a configured outbound service. Create the client with CREATE_BY_HTTP_DESTINATION, set the request path and Accept, and pass IF_WEB_HTTP_CLIENT=>GET to EXECUTE.\n\nIn a communication scenario, the communication arrangement supplies the configured target and authentication. Handle destination and client exceptions separately from HTTP responses such as 404. Preserve the original error if cleanup also fails.",
+      "detail": "Read order 4711 through a configured outbound service. Create the client with CREATE_BY_HTTP_DESTINATION, set the request path and Accept, and pass IF_WEB_HTTP_CLIENT=>GET to EXECUTE.\n\nIn a communication scenario, the communication arrangement supplies the configured target and authentication. Handle destination and client exceptions separately from HTTP responses such as 404. Preserve the original error if cleanup also fails.\n\nFor a new outbound integration, check whether your release supports communication targets and application destinations.",
       "pitfall": "A configured destination can still reach a service that refuses access. Verify the identity used by the remote system.",
       "level": "Advanced",
       "references": [
@@ -310,6 +314,11 @@
           "title": "IETF: HTTP conditional requests and If-Match",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1",
           "note": "Check how a received ETag can become a precondition for a later request."
+        },
+        {
+          "title": "SAP communication targets",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/communication-target",
+          "note": "Check how an application destination connects the target to a communication arrangement."
         }
       ]
     },

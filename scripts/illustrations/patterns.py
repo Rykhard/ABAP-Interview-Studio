@@ -4,11 +4,11 @@ from reportlab.graphics.shapes import Circle, Line, String
 from reportlab.lib.colors import HexColor
 from .modern import (
     base, panel, table, note, make, txt, rect, arrow, lines,
-    INK, TEAL, AMBER, PALE, white,
+    INK, ACCENT, AMBER, PALE, white,
 )
 
 
-WARM = HexColor('#fff0e1')
+WARM = HexColor('#fff3e7')
 
 
 def _rows(d, x, y, values, size=14, color=INK, leading=24):
@@ -26,18 +26,18 @@ def _strategy_template():
              'Worked choice: approval policy varies by country; process ownership must stay stable')
     rect(d, 35, 190, 393, 267, white)
     rect(d, 452, 190, 393, 267, white)
-    txt(d, 52, 429, 'STRATEGY / composition', 18, TEAL, True)
-    txt(d, 470, 429, 'TEMPLATE METHOD / inheritance', 17, TEAL, True)
+    txt(d, 52, 429, 'STRATEGY / composition', 18, ACCENT, True)
+    txt(d, 470, 429, 'TEMPLATE METHOD / inheritance', 17, ACCENT, True)
     rect(d, 55, 354, 349, 45, INK)
     txt(d, 69, 371, 'Approval coordinator -> rule interface', 15, white)
-    arrow(d, 229, 349, 229, 321, TEAL)
+    arrow(d, 229, 349, 229, 321, ACCENT)
     for x, name, limit in [(56, 'Country A rule', 'Limit: 500 EUR'),
                            (238, 'Country B rule', 'Limit: 900 EUR')]:
         rect(d, x, 249, 166, 69, PALE)
-        txt(d, x + 10, 293, name, 14, TEAL, True)
+        txt(d, x + 10, 293, name, 14, ACCENT, True)
         txt(d, x + 10, 269, limit, 13)
     txt(d, 56, 216, '700 EUR: A rejects; B accepts under this fixture.', 12)
-    steps = [('1', 'Read inputs', INK), ('2', 'Calculate policy', TEAL),
+    steps = [('1', 'Read inputs', INK), ('2', 'Calculate policy', ACCENT),
              ('3', 'Return decision', INK)]
     for index, (number, label, color) in enumerate(steps):
         y = 371 - index * 57
@@ -69,9 +69,9 @@ def _factories():
     for x, label, fill in [(36, 'PROVIDER A FAMILY', PALE),
                             (460, 'PROVIDER B FAMILY', white)]:
         rect(d, x, 139, 383, 104, fill)
-        txt(d, x + 15, 218, label, 16, TEAL, True)
+        txt(d, x + 15, 218, label, 16, ACCENT, True)
         txt(d, x + 15, 187, 'Serializer', 15)
-        arrow(d, x + 111, 190, x + 243, 190, TEAL)
+        arrow(d, x + 111, 190, x + 243, 190, ACCENT)
         txt(d, x + 260, 187, 'Sender', 15)
         txt(d, x + 15, 160, 'Validate family; reject unsupported provider.', 12)
     d.add(Line(416, 195, 460, 195, strokeColor=AMBER, strokeWidth=2,
@@ -99,7 +99,7 @@ def _wrappers():
     _rows(d, 611, 391, ['Same service interface:', 'timing around the call',
                         '', 'Preserves:', 'result + failure contract'], 13)
     rect(d, 36, 127, 806, 127, PALE)
-    txt(d, 52, 224, 'Worked ordering: one logical call, two attempts', 17, TEAL, True)
+    txt(d, 52, 224, 'Worked ordering: one logical call, two attempts', 17, ACCENT, True)
     rect(d, 56, 151, 232, 47, white)
     rect(d, 328, 151, 229, 47, white)
     rect(d, 601, 151, 220, 47, white)
@@ -125,7 +125,7 @@ def _routing_command():
              (603, 'Rule 3: fallback', 'Other supported cases', 'Not executed', white)]
     for x, title, rule, outcome, fill in steps:
         rect(d, x, 322, 242, 122, fill)
-        txt(d, x + 13, 414, title, 15, TEAL, True)
+        txt(d, x + 13, 414, title, 15, ACCENT, True)
         txt(d, x + 13, 385, rule, 14)
         txt(d, x + 13, 350, outcome, 14, INK, True)
     arrow(d, 284, 381, 311, 381)
@@ -149,7 +149,7 @@ def _events_lifetime():
     d = base('An event callback is not a durable delivery record',
              'Two notification paths, then a separate lifetime problem hidden in a singleton')
     rect(d, 35, 310, 810, 142, white)
-    txt(d, 51, 422, 'IN-PROCESS OBSERVER', 16, TEAL, True)
+    txt(d, 51, 422, 'IN-PROCESS OBSERVER', 16, ACCENT, True)
     for x, label in [(52, 'Publisher raises event'), (329, 'Registered handler'),
                      (613, 'ALV refresh')]:
         rect(d, x, 348, 216, 43, PALE)
@@ -157,7 +157,7 @@ def _events_lifetime():
     arrow(d, 275, 370, 321, 370)
     arrow(d, 552, 370, 605, 370)
     rect(d, 35, 156, 810, 140, white)
-    txt(d, 51, 267, 'DURABLE BUSINESS INTEGRATION', 16, TEAL, True)
+    txt(d, 51, 267, 'DURABLE BUSINESS INTEGRATION', 16, ACCENT, True)
     for x, label in [(52, 'Committed transition'), (329, 'Publication / delivery'),
                      (613, 'Idempotent consumer')]:
         rect(d, x, 193, 216, 43, PALE)
@@ -182,9 +182,9 @@ def _repository_scope():
           [['Order 4711', '100 EUR']], [1.5, 1], 45)
     table(d, 460, 405, 384, ['Transactional BO read', 'Amount'],
           [['Order 4711', '120 EUR']], [1.7, 1], 45)
-    arrow(d, 429, 381, 452, 381, TEAL)
+    arrow(d, 429, 381, 452, 381, ACCENT)
     rect(d, 37, 215, 806, 114, PALE)
-    txt(d, 53, 299, 'Repository contract: which view does this caller require?', 18, TEAL, True)
+    txt(d, 53, 299, 'Repository contract: which view does this caller require?', 18, ACCENT, True)
     _rows(d, 53, 270, ['Inside a rule after update: the current transactional view may be required.',
                       'Persisted reporting read: a different explicit contract may be appropriate.',
                       'A double returning 120 does not prove the real adapter reads the buffer.'], 14)

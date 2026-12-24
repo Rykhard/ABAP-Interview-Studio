@@ -34,9 +34,8 @@ aside .brand-mark { width: 34px; height: 34px; flex: none; margin: 0; display: b
 #segments .nav-topic-row .nav-topic { font-size: 13px !important; padding-block: 8px; line-height: 1.35 }
 #segments .nav-topic .nav-count, #segments .nav-library .nav-count { font-size: 12px; color: var(--muted) }
 #segments .nav-topic .topic-icon { width: 19px; height: 19px }
-#segments button[data-topic], #segments .nav-saved, #segments .nav-motion-indicator { border-left: none; font-weight: 500 }
+#segments button[data-topic], #segments .nav-saved { border-left: none; font-weight: 500 }
 #segments button.active { background: var(--soft); color: var(--green) }
-#segments button.nav-motion-current { background: transparent }
 #segments .nav-section { margin-left: 18px; font-size: 12px !important }
 #segments .nav-library > button:hover, #segments button[data-topic]:not(.active):hover,
 #segments .nav-disclosure:hover { color: var(--green); background: var(--hover) }
@@ -312,24 +311,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   .question-next-actions .route-controls #nextQuestion { flex: 1; min-width: 120px }
   .question-next-actions > button { text-align: left; padding-left: 0 }
 }
-/* In the single-column code view the selected example should be in sight immediately. */
-@media screen and (max-width: 1179px) {
-  .study-experience[data-study-view="developer"] .reading-flow.has-visual {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-  }
-  .study-experience[data-study-view="developer"] .answer-example { display: contents }
-  .study-experience[data-study-view="developer"] .answer-example > .code-panel {
-    order: -1;
-    align-self: stretch;
-    width: 100%;
-    max-width: 100%;
-  }
-  .study-experience[data-study-view="developer"] .answer-summary { margin: 0 }
-  .study-experience[data-study-view="developer"] .reading-flow p:last-child { margin-bottom: 0 }
-}
 @media (max-width: 370px) {
   :root { --gutter: 12px }
   aside h1 { font-size: 15px; padding-right: 76px }
@@ -529,8 +510,7 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 .row-more .topic-icon { width: 17px; height: 17px }
 .row-more[aria-expanded=true] .topic-icon { transform: rotate(90deg) }
 .row-more:hover { background: transparent; text-decoration: underline; text-underline-offset: .25em }
-.brief-detail { display: grid; grid-template-rows: 1fr }
-.brief-detail[hidden] { display: none; grid-template-rows: 0fr; opacity: 0 }
+.brief-detail[hidden] { display: none }
 .brief-clip { min-height: 0; overflow: hidden }
 .brief-notes { position: relative; margin: 7px 0 14px 5px; padding: 0 0 0 19px }
 .brief-notes::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; border-radius: 4px; background: var(--green); transform-origin: center top }
@@ -540,16 +520,8 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 .brief-pitfall strong { display: block; font-size: .9em; margin-bottom: 2px; color: var(--ink) }
 @media (prefers-reduced-motion:no-preference) {
   .row-more .topic-icon { transition: transform 140ms cubic-bezier(.16,1,.3,1) }
-  /* Clip one explanation. The reader's current question and button stay fixed. */
-  @supports (transition-behavior: allow-discrete) {
-    .brief-detail.reader-toggle {
-      transition: grid-template-rows 180ms cubic-bezier(.2,0,.2,1), opacity 120ms ease-out, display 180ms allow-discrete;
-    }
-    .brief-detail.reader-toggle[hidden] { transition-duration: 125ms, 90ms, 125ms }
-    @starting-style {
-      .brief-detail.reader-toggle:not([hidden]) { grid-template-rows: 0fr; opacity: 0 }
-    }
-  }
+  .brief-detail.reader-toggle:not([hidden]) { animation: explain-open 125ms ease-out }
+  @keyframes explain-open { from { opacity: .72 } }
 }
 @media (max-width: 700px) {
   .row-more { min-height: 44px }
