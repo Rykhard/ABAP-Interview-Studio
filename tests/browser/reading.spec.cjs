@@ -214,3 +214,32 @@ test('a fast search reopen preserves the next query when the queued close event 
   await page.keyboard.press('Escape');
   await expect(page.locator('#openSearch')).toBeFocused();
 });
+
+test('a visible search completes even if timers and idle callbacks are deferred',async ({page})=>{
+  await page.addInitScript(()=>{
+    window.requestIdleCallback=()=>1;
+    const nativeTimer=window.setTimeout.bind(window);
+    window.deferredTurns=0;
+    window.setTimeout=(callback,delay,...args)=>{
+      if(delay===0 && document.querySelector('#globalResults[aria-busy="true"]')){
+        window.deferredTurns++;
+        return nativeTimer(callback,30000,...args);
+      }
+      return nativeTimer(callback,delay,...args);
+    };
+  });
+  await page.goto('/?lang=en');
+  const busy=await page.locator('#openSearch').evaluate(button=>{
+    button.click();
+    const input=document.querySelector('#globalSearchInput');
+    input.value='save sequence';
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    return document.querySelector('#globalResults').getAttribute('aria-busy');
+  });
+  expect(busy).toBe('true');
+  await expect(page.locator('[data-search-result]').first()).toHaveAttribute('data-search-result','RAP-05');
+  await expect(page.locator('#globalResults')).not.toHaveAttribute('aria-busy','true');
+  expect(await page.evaluate(()=>window.deferredTurns)).toBeGreaterThan(1);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#q-RAP-05$/);
+});

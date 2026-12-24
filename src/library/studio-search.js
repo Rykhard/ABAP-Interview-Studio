@@ -211,10 +211,21 @@ function renderGlobalSearch(){
 }
 // A reader can type while the two-language index is still being prepared.
 // Finish the same iterator in small tasks and only display the latest query.
-let searchTimer=0, searchIntent='';
-function cancelPendingSearch(){
+let searchTimer=0, searchFrame=0, searchIntent='';
+function cancelSearchTurn(){
  clearTimeout(searchTimer);
+ cancelAnimationFrame(searchFrame);
  searchTimer=0;
+ searchFrame=0;
+}
+function queueSearchTurn(){
+ // A frame keeps the visible dialog progressing when nested timers are delayed.
+ // The first callback cancels its partner before doing any work.
+ searchTimer=setTimeout(finishPendingSearch,0);
+ searchFrame=requestAnimationFrame(finishPendingSearch);
+}
+function cancelPendingSearch(){
+ cancelSearchTurn();
  searchIntent='';
  $('globalResults').removeAttribute('aria-busy');
 }
@@ -230,10 +241,11 @@ function prepareOpenSearch(){
  if(advanceSearchIndex())clearTimeout(next);
 }
 function finishPendingSearch(){
+ cancelSearchTurn();
  const input=$('globalSearchInput');
  if(!$('searchDialog').open){cancelPendingSearch();return;}
  // Let the browser's minimum timer delay elapse while this slice runs.
- searchTimer=setTimeout(finishPendingSearch,0);
+ queueSearchTurn();
  if(!advanceSearchIndex())return;
  const intent=searchIntent;
  cancelPendingSearch();
@@ -258,7 +270,7 @@ function showLatestSearch(){
  $('globalResults').replaceChildren();
  $('globalResults').setAttribute('aria-busy','true');
  $('globalSearchCount').textContent=studioLocale==='ru'?'Поиск по всем темам…':'Searching all topics…';
- searchTimer=setTimeout(finishPendingSearch,0);
+ queueSearchTurn();
 }
 function updateGlobalSearch(){
  $('searchDialog').scrollTop=0;
