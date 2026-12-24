@@ -221,7 +221,7 @@ function mountStudyAccount() {
     if (event.target.closest('#myLearningNav')) learning();
   });
   AccountPanel.mount(appBar, {
-    byId, learning, save: jobCollections.save,
+    byId, save: jobCollections.save,
     open(id) { learningCollection = null; openQuestion(id); },
     collections: () => jobCollections.open($('jobCollectionsNav'))
   });

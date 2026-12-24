@@ -8,11 +8,15 @@ const AccountPanel = (() => {
   const t = (en, ru) => document.documentElement.lang === 'ru' ? ru : en;
   const language = () => document.documentElement.lang;
   const b = (id, label, style = '') => `<button type="button" class="${style}" id="${id}">${label}</button>`;
-  const row = (id, label, detail = '') => `<button type="button" class="account-row" id="${id}"><span>${label}${detail ? `<small>${detail}</small>` : ''}</span><span aria-hidden="true">›</span></button>`;
+  const icon = path => `<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  const chevron = icon('m9 6 6 6-6 6');
+  const envelope = icon('M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-1 2 9 6 9-6');
+  const eye = icon('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z');
+  const eyeOff = icon('m3 3 18 18M10 5q7-1 12 7l-2 3M6 6Q3 8 2 12q6 10 15 6m-8-8q-1 5 4 5');
+  const row = (id, label, detail = '') => `<button type="button" class="account-row" id="${id}"><span>${label}${detail ? `<small>${detail}</small>` : ''}</span>${chevron}</button>`;
   const person = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a7.5 6 0 0 1 15 0v1"/></svg>';
   const accountName = () => t('Account', 'Аккаунт');
   const privacyName = () => t('Privacy and cookies', 'Данные и cookies');
-  const studyName = () => t('My learning', 'Моя подготовка');
   const closeName = () => t('Close', 'Закрыть');
   const shareName = () => t('Shared links', 'Ссылки на подборки');
   const providerName = key => key === 'firebase' ? t('Email and password','Почта и пароль') :
@@ -69,10 +73,11 @@ const AccountPanel = (() => {
     }
     const current = ++generation;
     dialog.classList.toggle('account-wide', wide);
-    dialog.innerHTML = `<div class="account-heading">${back ? `<button type="button" aria-label="${t('Back','Назад')}" id="accountBack">←</button>` : ''}
+    dialog.innerHTML = `<div class="account-heading">${back ? `<button type="button" aria-label="${t('Back','Назад')}" id="accountBack">${icon('M20 12H4m7-7-7 7 7 7')}</button>` : ''}
       <h2 tabindex="-1" id="accountTitle">${esc(title)}</h2>
-      <button type="button" aria-label="${closeName()}" id="accountClose">×</button></div>
+      <button type="button" aria-label="${closeName()}" id="accountClose">${icon('M6 6l12 12M18 6 6 18')}</button></div>
       <div class="account-body">${html}<p id="accountMessage" role="status"></p></div>`;
+    dialog.classList.toggle('account-entry', !!dialog.querySelector('#loginProviders, #emailForm'));
     $('accountClose').onclick = close;
     if (back) $('accountBack').onclick = back;
     if (!dialog.open) dialog.showModal();
@@ -121,36 +126,34 @@ const AccountPanel = (() => {
     bind('accountReload', async () => { if (await account.flush()) location.reload(); });
   }
 
-  function learning() {
-    if (library) return library.learning();
-    location.assign((account.local ? 'START_HERE.html' : './') + '?lang=' + language() + '#view=learning');
-  }
-  function home() {
+  function home(remember = false) {
     const user = account.user;
     const signIn = !user && account.hosted && !account.locked;
+    if (signIn) {
+      show(t('Sign in', 'Вход'), `<p class="account-intro">${t('Continue studying on any device.', 'Продолжайте подготовку на любом устройстве.')}</p>
+        <div id="loginProviders" aria-live="polite"></div>
+        <div class="account-footer">${b('accountPrivacy', privacyName(), 'account-text')}</div>`, null);
+      bind('accountPrivacy', privacy);
+      loginControls(false, remember === true);
+      return;
+    }
     const cloud = user ? `${row('accountTransfer', t('Import from this browser', 'Перенести из браузера'))}
       ${row('accountShares', shareName())}
       ${row('accountSecurity', t('Sign-in and security', 'Вход и безопасность'))}` : '';
-    const signInInfo = account.locked ?
-      t('Your account could not be loaded. You can read now. Changes on this page are temporary.', 'Не удалось загрузить аккаунт. Можно продолжать чтение. Изменения на этой странице временные.') :
-      t('Study without an account. Sign in to continue on another device.', 'Читайте без регистрации. Войдите, чтобы продолжить на другом устройстве.');
     show(accountName(), `<div class="account-summary"><div class="account-symbol">${person}</div>
       <div><strong>${esc(user?.name || (user ? user.email : t('Guest mode','Гостевой режим')))}</strong>
       ${user?.name ? `<small>${esc(user.email)}</small>` : ''}
       <small id="syncLabel"></small></div></div><div id="syncActions"></div>
-      ${!user && account.hosted ? `<p>${signInInfo}</p>` : ''}
-      ${signIn ? '<div id="loginProviders" aria-live="polite"></div>' : ''}
-      <div class="account-list">${row('accountLearning', studyName())}${cloud}
-      ${row('accountPrivacy', privacyName())}</div>
+      ${account.locked ? `<p>${t('Your account could not be loaded. You can read now. Changes on this page are temporary.',
+        'Не удалось загрузить аккаунт. Можно продолжать чтение. Изменения на этой странице временные.')}</p>` : ''}
+      <div class="account-list">${cloud}${row('accountPrivacy', privacyName())}</div>
       ${user ? b('accountLogout', t('Sign out', 'Выйти')) : ''}`, null);
-    bind('accountLearning', learning);
     bind('accountPrivacy', privacy);
     bind('accountTransfer', transfer);
     bind('accountSecurity', security);
     bind('accountShares', links);
     bind('accountLogout', signOut);
     paint();
-    if (signIn) loginControls(false);
   }
 
   async function signOut() {
@@ -164,16 +167,22 @@ const AccountPanel = (() => {
     bind('staySignedIn', home);
     bind('discardAndLogout', () => account.leave({ discard: true }));
   }
-  async function loginControls(renew) {
+  function providerButton(provider, link = false) {
+    const label = link ? t('Connect ', 'Подключить ') : t('Continue with ', 'Войти через ');
+    const mark = `<span aria-hidden="true" class="provider-mark provider-${provider}"></span>`;
+    return b((link ? 'connect-' : 'login-') + provider, mark + label + providerName(provider), 'account-provider');
+  }
+
+  async function loginControls(renew, remember = false) {
     if (renew) show(t('Verify it’s you', 'Подтвердите вход'), `<p>${t('Sign in again with a connected provider, then repeat this action.', 'Войдите повторно через уже подключённый сервис и повторите действие.')}</p><div id="loginProviders"></div>`);
     const current = generation;
     const target = $('loginProviders');
-    target.textContent = t('Checking sign-in options…', 'Проверяем способы входа…');
+    target.innerHTML = `<div class="account-pending">${t('Checking sign-in options…', 'Проверяем способы входа…')}</div>`;
     let methods;
     try { methods = await account.configured(); }
     catch {
       target.innerHTML = b('checkLogin', t('Retry sign-in options', 'Проверить способы входа ещё раз'));
-      if (current === generation) bind('checkLogin', () => loginControls(renew));
+      if (current === generation) bind('checkLogin', () => loginControls(renew, remember));
       return;
     }
     if (current !== generation || !dialog.open) return;
@@ -182,20 +191,20 @@ const AccountPanel = (() => {
         'Вход на этом сайте пока не включён. Сохранённые материалы останутся на этом устройстве.');
       return;
     }
-    const social = methods.filter(method => method !== 'firebase');
-    target.innerHTML = `<div class="provider-buttons">${social.map(key =>
-      b('login-' + key, t('Continue with ', 'Войти через ') + providerName(key), 'account-primary')).join('')}</div>
-      ${methods.includes('firebase') ? `<div class="provider-buttons email-actions">${b('login-email', t('Email and password','Почта и пароль'))}
-        ${renew ? '' : b('register-email',t('Register','Регистрация'))}</div>` : ''}
-      <label class="account-check"><input id="rememberAccount" type="checkbox">${t('Keep me signed in for 7 days', 'Запомнить вход на 7 дней')}</label>
-      <small>${t('Sign-in uses essential cookies. Your name, verified email and study progress are saved to your account.',
-        'Для входа нужны служебные cookies. В аккаунте хранятся имя, подтверждённая почта и прогресс.')}</small>`;
+    const social = ['google', 'github'].filter(key => methods.includes(key));
+    const email = methods.includes('firebase');
+    target.innerHTML = `${social.length ? `<div class="provider-buttons">${social.map(key => providerButton(key)).join('')}</div>` : ''}
+      ${email && social.length ? `<div class="account-or">${t('or', 'или')}</div>` : ''}
+      ${email ? b('login-email', envelope + t('Continue with email', 'Войти по почте'), 'account-primary') : ''}
+      <label class="account-check"><input id="rememberAccount" type="checkbox" ${remember ? 'checked' : ''}>${t('Keep me signed in for 7 days', 'Запомнить вход на 7 дней')}</label>
+      ${email && !renew ? `<div class="account-signup">${t('New here?', 'Нет аккаунта?')}
+        ${b('register-email', t('Create an account', 'Зарегистрироваться'), 'account-text')}</div>` : ''}`;
     bind('login-email', () => emailForm('sign-in', account.user?.email || '', $('rememberAccount').checked));
-    bind('register-email', () => emailForm('register', '', $('rememberAccount').checked));
+    bind('register-email', () => emailForm('register', '', $('rememberAccount').checked, '', true));
     for (const key of social) bind('login-' + key, () => account.authorize(key, $('rememberAccount').checked));
   }
 
-  function emailForm(mode = 'sign-in', address = '', remember = false, hint = '') {
+  function emailForm(mode = 'sign-in', address = '', remember = false, hint = '', fromChooser = false) {
     const { api, flush } = account;
     const signIn = mode === 'sign-in', register = mode === 'register', reset = mode === 'reset', cancel = mode === 'cancel';
     const title = signIn ? t('Sign in by email','Вход по почте') : register ? t('Create an account','Создать аккаунт') :
@@ -204,20 +213,26 @@ const AccountPanel = (() => {
     const label = signIn ? t('Sign in','Войти') : register ? t('Create account','Зарегистрироваться') :
       reset ? t('Send reset link','Получить ссылку') : cancel ? t('Delete unverified account','Удалить неподтверждённый аккаунт') :
       t('Send verification email','Отправить письмо');
-    const tip = register ? t('Use 15–128 characters. You will need to verify your email before signing in.',
-      'Используйте от 15 до 128 символов. Перед входом нужно подтвердить почту.') :
-      reset ? t('Choose a new password with at least 15 characters on the page linked in the email.',
-        'Перейдите по ссылке из письма и задайте новый пароль длиной не менее 15 символов.') :
+    const tip = register ? t('Use 15–128 characters. Verify your email before signing in.',
+      'От 15 до 128 символов. Для входа подтвердите почту по ссылке из письма на английском.') :
+      reset ? t('Follow the link in your email to set a new password with at least 15 characters.',
+        'В письме на английском откройте ссылку и задайте пароль длиной не менее 15 символов.') :
       cancel ? t('Only a pending registration can be removed here. This cannot be undone.',
         'Здесь можно удалить только неподтверждённую регистрацию. Это действие нельзя отменить.') : '';
-    const back = signIn ? home : () => emailForm('sign-in', address, remember);
+    const back = () => {
+      const keep = $('emailRemember')?.checked ?? remember;
+      if (signIn || fromChooser) return home(keep);
+      emailForm('sign-in', $('accountEmail').value.trim(), keep);
+    };
     const current = show(title, `<form id="emailForm" method="post">
       <label for="accountEmail">${t('Email','Электронная почта')}</label>
       <input id="accountEmail" type="email" inputmode="email" autocomplete="username" maxlength="254"
         autocapitalize="none" spellcheck="false" required value="${esc(address)}">
       ${reset ? '' : `<label for="accountPassword">${t('Password','Пароль')}</label>
-        <input id="accountPassword" type="password" maxlength="256" ${register ? 'minlength="15"' : ''}
-         autocomplete="${register ? 'new-password' : 'current-password'}" required>`}
+        <div class="password-input"><input id="accountPassword" type="password" maxlength="256" ${register ? 'minlength="15"' : ''}
+         autocomplete="${register ? 'new-password' : 'current-password'}" required>
+        <button id="passwordVisibility" type="button" aria-controls="accountPassword${register ? ' repeatPassword' : ''}"
+          aria-label="${t('Show password', 'Показать пароль')}">${eye}</button></div>`}
       ${tip ? `<small>${tip}</small>` : ''}
       ${register ? `<label for="repeatPassword">${t('Confirm password','Повторите пароль')}</label>
         <input id="repeatPassword" type="password" autocomplete="new-password" maxlength="256" required>` : ''}
@@ -225,16 +240,26 @@ const AccountPanel = (() => {
         ${t('Keep me signed in for 7 days', 'Запомнить вход на 7 дней')}</label>` : ''}
       <button id="submitEmail" class="${cancel ? 'account-danger' : 'account-primary'}" type="submit">${label}</button>
       </form>
-      ${signIn ? `<div class="account-actions">${b('goRegister', t('Create an account','Создать аккаунт'))}
-         ${b('goReset', t('Forgot password?','Забыли пароль?'))}</div>` : ''}
-      <small>${t('Firebase Authentication checks the password and sends verification and reset emails. Studio does not store passwords.',
-        'Firebase Authentication проверяет пароль и отправляет письма для подтверждения адреса и сброса пароля. Studio не хранит пароли.')}</small>
+      ${signIn ? `<div class="account-recovery">${b('goReset', t('Forgot password?','Забыли пароль?'), 'account-text')}
+         ${b('goRegister', t('Create an account','Создать аккаунт'), 'account-text')}</div>` : ''}
+      ${reset ? '' : `<small>${t('Firebase checks your password. Studio never stores it.',
+        'Пароль проверяет Firebase. Studio его не хранит.')}</small>`}
       ${signIn ? `<details><summary>${t('Waiting for verification?','Не получили письмо?')}</summary>
         <div class="account-actions">${b('goResend',t('Resend','Отправить повторно'))}
         ${b('goCancel',t('Cancel registration','Отменить регистрацию'))}</div></details>` : ''}`, back);
     const form = $('emailForm');
     // Keep verification instructions and validation errors beside the form on short screens.
     form.before($('accountMessage'));
+    const visibility = $('passwordVisibility');
+    function showPassword(reveal) {
+      if (!visibility) return;
+      for (const input of [$('accountPassword'), $('repeatPassword')]) {
+        if (input) input.type = reveal ? 'text' : 'password';
+      }
+      visibility.innerHTML = reveal ? eyeOff : eye;
+      visibility.setAttribute('aria-label', reveal ? t('Hide password', 'Скрыть пароль') : t('Show password', 'Показать пароль'));
+    }
+    if (visibility) visibility.onclick = () => showPassword($('accountPassword').type === 'password');
     const next = action => () => emailForm(action, $('accountEmail').value, $('emailRemember')?.checked);
     bind('goRegister', next('register'));
     bind('goReset', next('reset'));
@@ -245,6 +270,7 @@ const AccountPanel = (() => {
       event.preventDefault();
       const submit = $('submitEmail');
       if (submit.disabled) return;
+      showPassword(false);
       const email = $('accountEmail').value.trim(), password = $('accountPassword')?.value;
       if (signIn && [...password].length < 15) return message(errorText('password_short'));
       if (register && ([...password].length < 15 || [...password].length > 128)) return message(errorText('password'));
@@ -263,11 +289,11 @@ const AccountPanel = (() => {
           return;
         }
         if (current !== generation || !dialog.open) return;
-        const success = reset ? t('If you use a password for this address, check your email. Choose a new password with at least 15 characters.',
-            'Если вы входите по паролю, проверьте почту. По ссылке из письма задайте пароль длиной не менее 15 символов.') :
+        const success = reset ? t('If you sign in with a password, check your inbox and spam. Use the link to set a password with at least 15 characters.',
+            'Если вы входите по паролю, проверьте почту и «Спам». По ссылке из письма на английском задайте пароль длиной не менее 15 символов.') :
           cancel ? t('Pending registration removed.', 'Регистрация отменена.') :
-          t('Check your inbox and spam folder. For a new account, follow the verification link and then sign in. Existing members can use their original sign-in.',
-            'Проверьте почту и спам. Для нового аккаунта перейдите по ссылке из письма и войдите. Если аккаунт уже есть, войдите привычным способом.');
+          t('Check your inbox and spam for a message from ABAP Interview Studio. Verify your email, then sign in. Already registered? Use your usual sign-in.',
+            'Проверьте почту и «Спам». Для нового аккаунта откройте письмо на английском от ABAP Interview Studio и подтвердите адрес. Уже есть аккаунт? Войдите как обычно.');
         emailForm('sign-in', email, remember, success);
       } catch (error) {
         if (current !== generation || !dialog.open) return;
@@ -344,11 +370,11 @@ const AccountPanel = (() => {
     const current = show(t('Sign-in and security', 'Вход и безопасность'), `<p>${t('Checking sessions…','Проверяем сессии…')}</p>`);
     const [info, providers] = await Promise.all([account.api('security'), account.configured()]);
     if (generation !== current || !dialog.open) return;
-    const available = providers.filter(p => p !== 'firebase' && !info.connected.includes(p));
+    const available = ['google', 'github'].filter(p => providers.includes(p) && !info.connected.includes(p));
     show(t('Sign-in and security', 'Вход и безопасность'), `<h3>${t('Connected','Подключено')}</h3>
       <p>${info.connected.map(providerName).join(' · ')}</p>
       ${available.length ? `<p>${t('Add another way to sign in with the same verified email.', 'Добавьте способ входа с той же подтверждённой почтой.')}</p>
-      ${available.map(key => b('connect-' + key, t('Connect ', 'Подключить ') + providerName(key))).join('')}` : ''}
+      <div class="provider-buttons">${available.map(key => providerButton(key, true)).join('')}</div>` : ''}
       <h3>${t('Active sessions', 'Активные сессии')} · ${info.sessions}</h3>
       ${info.sessions > 1 ? b('closeOthers', t('Sign out on other devices','Выйти на других устройствах')) : ''}
       <h3>${t('Your data', 'Ваши данные')}</h3>

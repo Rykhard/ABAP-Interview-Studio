@@ -5,11 +5,12 @@ import { keys } from './validation.mjs';
 export const emailEnabled = env => typeof env.FIREBASE_WEB_API_KEY === 'string' &&
   env.FIREBASE_WEB_API_KEY.length >= 30 && env.FIREBASE_EMAIL_ENABLED === 'true';
 
-async function firebase(env, action, body, lang = 'en') {
+async function firebase(env, action, body) {
   const root = 'https://identitytoolkit.googleapis.com/v1/accounts:';
   const result = await fetch(root + action + '?key=' + encodeURIComponent(env.FIREBASE_WEB_API_KEY), {
     method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
-    headers: { 'Content-Type': 'application/json', 'X-Firebase-Locale': lang },
+    // Use the same English templates and hosted action pages in both editions.
+    headers: { 'Content-Type': 'application/json', 'X-Firebase-Locale': 'en' },
     body: JSON.stringify(body)
   });
   // workerd does not support redirect: "error" on every compatibility date.
@@ -80,9 +81,9 @@ async function mailBudget(env, mode, ip, email) {
   await limit(env, 'mail-' + name, 'all', reset ? 120 : 850, 86400);
 }
 
-async function sendMail(env, mode, email, password, lang) {
+async function sendMail(env, mode, email, password) {
   if (mode === 'reset') {
-    await firebase(env, 'sendOobCode', { requestType: 'PASSWORD_RESET', email }, lang);
+    await firebase(env, 'sendOobCode', { requestType: 'PASSWORD_RESET', email });
     return;
   }
   if (mode === 'register') {
@@ -96,7 +97,7 @@ async function sendMail(env, mode, email, password, lang) {
   if (!grant) return;
   check(grant.idToken, 503, 'unavailable');
   if (mode === 'resend' && (await lookup(env, grant.idToken, grant)).emailVerified) return;
-  await firebase(env, 'sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: grant.idToken }, lang);
+  await firebase(env, 'sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: grant.idToken });
 }
 
 export async function emailAction(env, input, ip, waitUntil) {
@@ -138,7 +139,7 @@ export async function emailAction(env, input, ip, waitUntil) {
   }
   await mailBudget(env, mode, ip, email);
   // Message delivery is asynchronous. Respond identically for new and existing addresses.
-  const delivery = sendMail(env, mode, email, password, lang);
+  const delivery = sendMail(env, mode, email, password);
   if (waitUntil) {
     waitUntil(delivery.catch(() => { console.warn('Studio email delivery could not complete'); }));
   } else {

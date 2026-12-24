@@ -56,6 +56,76 @@ test('anonymous reading is network-free and history retention is a choice', asyn
   await expect(page.locator('#en h1')).toBeVisible();
 });
 
+test('the sign-in dialog keeps study navigation separate and offers the same providers on each page', async ({page}) => {
+  const requests = [];
+  page.on('request', request => {
+    const target = new URL(request.url());
+    if (target.hostname !== '127.0.0.1' && /^https?:/.test(target.protocol)) requests.push(target.hostname);
+  });
+  await page.route('**/api/account/providers', route => route.fulfill({ json: { providers: ['google','github','firebase'] } }));
+  for (const [path, lang, width] of [['/', 'ru', 320], ['/coding', 'en', 390], ['/interview', 'en', 1366]]) {
+    await page.setViewportSize({ width, height: 658 });
+    await page.goto(path + '?lang=' + lang);
+    await ready(page);
+    if (path === '/') await expect(byId(page,'myLearningNav')).toHaveCount(1);
+    await click(page,'accountMenu');
+    const panel = byId(page,'accountPanel');
+    await expect(byId(page,'accountTitle')).toHaveText(lang === 'ru' ? 'Вход' : 'Sign in');
+    await expect(panel).not.toContainText(/Моя подготовка|My learning|Гостевой режим|Guest mode/);
+    await expect(panel.locator('.provider-mark')).toHaveCount(2);
+    const buttons = panel.locator('#login-google, #login-github, #login-email');
+    await expect(buttons).toHaveCount(3);
+    const boxes = await buttons.evaluateAll(items => items.map(el => {
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    expect(boxes.every(box => box.width === boxes[0].width && box.x === boxes[0].x && box.height >= 44)).toBe(true);
+    expect(boxes[1].y).toBeGreaterThan(boxes[0].y);
+    expect(boxes[2].y).toBeGreaterThan(boxes[1].y);
+    expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await expect(byId(page,'rememberAccount')).not.toBeChecked();
+    await byId(page,'rememberAccount').check();
+    await click(page,'login-email');
+    await expect(byId(page,'emailRemember')).toBeChecked();
+    await click(page,'accountBack');
+    await expect(byId(page,'rememberAccount')).toBeChecked();
+    await click(page,'accountPrivacy');
+    await expect(byId(page,'keepHistory')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(byId(page,'accountMenu')).toBeFocused();
+  }
+  expect(requests).toEqual([]);
+});
+
+test('email-only sign-in has no social separator and password visibility resets when leaving the form', async ({page}) => {
+  await page.route('**/api/account/providers', route => route.fulfill({ json: { providers: ['firebase'] } }));
+  await page.goto('/?lang=en');
+  await click(page,'accountMenu');
+  await expect(byId(page,'register-email')).toBeVisible();
+  await expect(page.locator('.account-or, .provider-buttons')).toHaveCount(0);
+  await click(page,'register-email');
+  await expect(byId(page,'passwordVisibility')).toHaveAccessibleName('Show password');
+  for (const field of ['accountPassword', 'repeatPassword']) await fill(page,field,'private form example');
+  await click(page,'passwordVisibility');
+  await expect(byId(page,'passwordVisibility')).toHaveAccessibleName('Hide password');
+  for (const field of ['accountPassword', 'repeatPassword']) await expect(byId(page,field)).toHaveAttribute('type','text');
+  await click(page,'passwordVisibility');
+  for (const field of ['accountPassword', 'repeatPassword']) await expect(byId(page,field)).toHaveAttribute('type','password');
+  await click(page,'passwordVisibility');
+  await click(page,'accountBack');
+  await expect(byId(page,'register-email')).toBeVisible();
+  await click(page,'login-email');
+  await expect(byId(page,'accountPassword')).toHaveAttribute('type','password');
+  await expect(byId(page,'accountPassword')).toHaveValue('');
+  await expect(byId(page,'repeatPassword')).toHaveCount(0);
+  await click(page,'goReset');
+  await fill(page,'accountEmail','address@example.test');
+  await click(page,'accountBack');
+  await expect(byId(page,'accountEmail')).toHaveValue('address@example.test');
+  expect(await snapshot(page)).not.toContain('private form example');
+});
+
 test('collections can be built from any question and updated without the AI assistant', async ({page}) => {
   await page.goto('/?lang=en#q-ABAP-01');
   await click(page, 'saveToList');
@@ -131,10 +201,13 @@ test.describe('compiled account worker', () => {
     await click(page,'accountMenu');
     await expectSessionAfter(page, 'login-github');
     await expect(byId(page,'accountLogout')).toBeVisible();
+    await expect(byId(page,'accountPanel')).not.toContainText(/My learning|Моя подготовка/);
     await closePanel(page);
     await saved(page);
   }
   test('two devices sync and keep guest data separate through login, import and logout', async ({ page, browser }) => {
+    // Includes two provider round trips and two full browser contexts with a cold local D1 worker.
+    test.slow();
     await page.goto(site.origin + '/?lang=en#q-ABAP-01');
     await page.locator('[data-save-question="ABAP-01"]').click();
     const before = await snapshot(page);
@@ -159,7 +232,14 @@ test.describe('compiled account worker', () => {
       await expect(byId(second,'status-known')).toContainText('1');
       await closePanel(second);
       await second.goto(site.origin + '/#q-ABAP-03');
-      await second.locator('[data-save-question="ABAP-03"]').click();
+      const [write] = await Promise.all([
+        second.waitForResponse(item => item.url() === site.origin + '/api/account/sync' &&
+          item.request().method() === 'POST' &&
+          item.request().postDataJSON().data.bookmarks?.includes('ABAP-03')),
+        second.locator('[data-save-question="ABAP-03"]').click()
+      ]);
+      expect(write.status()).toBe(200);
+      expect(write.headers()['cache-control']).toContain('no-store');
       await saved(second);
       const remove = page.locator('[data-save-question="ABAP-02"]');
       await expect(remove).toHaveAttribute('aria-pressed', 'true');
@@ -197,7 +277,8 @@ test.describe('compiled account worker', () => {
     await expect(byId(page,'accountMessage')).toBeInViewport({ ratio: 1 });
     expect(await page.locator('#accountPanel').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await expect.poll(() => site.firebase.outbox.length).toBe(1);
-    expect(site.firebase.outbox[0].language).toBe('ru');
+    expect(site.firebase.outbox[0].language).toBe('en');
+    await expect(byId(page, 'accountMessage')).toContainText('на английском');
     await fill(page,'accountPassword',password);
     await click(page,'submitEmail');
     await expect(byId(page,'accountMessage')).toContainText('подтвердите почту');
@@ -258,6 +339,7 @@ test.describe('compiled account worker', () => {
       await click(page,'submitEmail');
       await expect(byId(page,'accountMessage')).toContainText(phrase);
       await expect(byId(page,'accountPassword')).toHaveValue('');
+      await expect(byId(page,'accountMessage')).toContainText(lang === 'ru' ? 'на английском' : 'spam');
       await closePanel(page);
     }
     expect(calls).toEqual(['POST', 'POST']);

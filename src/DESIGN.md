@@ -30,6 +30,12 @@ Use the system Segoe family where available. Host the fallback Latin and Cyrilli
 
 In Explanation, put the short answer first, then a worked situation and a pitfall. Longer notes, sources and interview prompts are optional disclosures. In Code, lead with the listing and keep the same answer below it. Preserve open details when changing formats. Use `technical-text.js` for syntax such as annotations, field references and ABAP statements. When there is no code, emphasize at most two key concepts per passage.
 
+## Sign-in and account
+
+Open a single list of sign-in methods on all three pages. Offer registration separately and leave persistence off by default. Keep the study planner in the main navigation. Signed-in readers manage import, shared links, security and privacy in the account dialog. Keep the account dialog out of candidate presentation mode.
+
+The local files in `public/assets/sign-in/` come from the [Google Identity sign-in assets](https://developers.google.com/identity/branding-guidelines) and the [GitHub brand toolkit](https://brand.github.com/foundations/logo). Google uses the Android + Web icon-only square at double resolution. GitHub uses the black and white Invertocat. Load the appropriate assets only when a provider is offered. These marks identify the sign-in providers.
+
 ## Interaction checks
 
 - Keep search reachable from the header or phone bar and through Ctrl/Cmd + K. Restore focus after Escape, including inside the comparison picker.

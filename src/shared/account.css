@@ -30,11 +30,12 @@
   box-sizing: border-box; position: fixed; inset: 0; padding: 0; margin: auto;
   width: min(460px, calc(100vw - 28px)); height: fit-content; max-width: none; max-height: min(86dvh, 850px);
   color: var(--ink); background: var(--surface); font-size: 15px; line-height: 1.5;
-  border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 14px 60px #102f5033;
+  border-radius: var(--corner); border: 0; box-shadow: 0 14px 60px #102f5033;
   overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain; text-align: left;
   scroll-padding: 78px 0 16px;
 }
 #accountPanel::backdrop { background: #0c26495c }
+[data-theme=dark] #accountPanel::backdrop { background: #050e19a8 }
 #accountPanel.account-wide { width: min(640px, calc(100vw - 28px)) }
 #accountPanel[open] { display: block }
 #accountPanel :is(.account-heading,.account-actions,.account-summary,.account-section,.account-row,.account-counts div) {
@@ -72,7 +73,7 @@
   font-weight: 560; line-height: 1.4; color: var(--deep); cursor: pointer; white-space: normal;
 }
 #accountPanel .account-heading button {
-  font-size: 24px; font-weight: 400; flex: none; width: 40px; height: 40px; padding: 0; border: 0;
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; color: var(--ink);
 }
 #accountPanel .account-list { border-block: 1px solid var(--line) }
 #accountPanel button.account-row {
@@ -80,7 +81,7 @@
   color: var(--ink); font-size: 15px; min-height: 48px;
 }
 #accountPanel .account-row + .account-row { border-top: 1px solid var(--line) }
-#accountPanel .account-row > span:last-child { color: var(--action); font-size: 19px }
+#accountPanel .account-row > svg { flex: none; color: var(--muted); width: 17px }
 #accountPanel button:disabled { opacity: .7; cursor: default }
 #accountPanel button.account-danger { color: #aa2631 }
 [data-theme=dark] #accountPanel button.account-danger { color: #ff9a9f }
@@ -102,16 +103,64 @@
 #accountPanel label + :is(input,select) { margin-top: -9px }
 #accountPanel .account-link { padding-block: 9px; border-bottom: 1px solid var(--line) }
 #accountPanel .account-link small { margin-block: 4px 8px }
-#accountPanel :is(.provider-buttons,.account-pair,.study-stats,.topic-choices) {
+#accountPanel :is(.account-pair,.study-stats,.topic-choices) {
   display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px;
 }
-#accountPanel .provider-buttons button:only-child { grid-column: 1/-1 }
+/* The three entry points share one compact layout on the reader and both tools. */
+#accountPanel.account-entry { width: min(420px, calc(100vw - 28px)) }
+#accountPanel.account-entry .account-heading { padding: 14px 14px 10px 24px; border-bottom: 0 }
+#accountPanel.account-entry .account-body { padding: 6px 24px 20px; gap: 14px }
+#accountPanel.account-entry .account-heading:has(#accountBack) { padding-inline-start: 12px; gap: 4px }
+#accountPanel .account-intro { margin-top: -6px }
+#accountPanel .account-pending { min-height: min(266px, 42dvh); padding-block-start: 4px }
+#accountPanel #loginProviders { color: var(--muted); line-height: 1.5; font-size: 14px }
+#accountPanel .provider-buttons { display: grid; gap: 10px }
+#accountPanel .account-provider, #accountPanel #login-email {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; width: 100%;
+}
+#accountPanel .account-provider {
+  background: #fff; border-color: #747775; color: #1f1f1f; font: 500 14px/20px "Google Sans", "Segoe UI", "Golos Text", sans-serif;
+}
+[data-theme=dark] #accountPanel .account-provider { background: #131314; border-color: #8e918f; color: #e3e3e3 }
+#accountPanel button.account-provider:not(:disabled):hover { color: #1f1f1f; border-color: var(--action); background: #f5f7fa }
+[data-theme=dark] #accountPanel button.account-provider:not(:disabled):hover { color: #e3e3e3; background: #232528 }
+#accountPanel .account-provider:not(:disabled):active { box-shadow: inset 0 0 0 1px var(--action) }
+/* Official Android + Web and Invertocat assets. The Google mark occupies the center 20 px of its 40 px canvas. */
+#accountPanel .provider-mark { flex: none; display: block; width: 20px; height: 20px; background: center / contain no-repeat }
+#accountPanel .provider-google { background-image: url("assets/sign-in/google-light.png"); background-size: 40px 40px }
+#accountPanel .provider-github { background-image: url("assets/sign-in/github-light.svg") }
+[data-theme=dark] #accountPanel .provider-google { background-image: url("assets/sign-in/google-dark.png") }
+[data-theme=dark] #accountPanel .provider-github { background-image: url("assets/sign-in/github-dark.svg") }
+#accountPanel .account-or {
+  display: flex; gap: 14px; align-items: center; font-size: 13px; margin-block: 12px;
+}
+#accountPanel .account-or::before, #accountPanel .account-or::after {
+  content: ""; height: 1px; background: var(--line); flex: 1;
+}
+#accountPanel #loginProviders .account-check { margin-block: 8px 0; color: var(--ink); font-weight: 450; padding-block: 11px }
+#accountPanel .account-signup, #accountPanel .account-recovery {
+  display: flex; align-items: center; justify-content: center; gap: 0 5px; flex-wrap: wrap;
+}
+#accountPanel .account-recovery { justify-content: space-between; margin-block: -6px }
+#accountPanel .account-footer { display: flex; justify-content: center; border-top: 1px solid var(--line); padding-top: 8px }
+#accountPanel button.account-text {
+  min-height: 36px; border: 0; background: transparent; padding: 6px 2px; color: var(--deep);
+}
+#accountPanel button.account-text:not(:disabled):hover { background: transparent; text-decoration: underline; text-underline-offset: .2em }
+#accountPanel .account-footer .account-text { font-size: 13px; font-weight: 450; color: var(--muted) }
 #accountPanel #emailForm { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; margin: 0 }
 #accountPanel #emailForm input { min-width: 0 }
-#accountPanel .provider-buttons.email-actions { margin-top: 8px }
+#accountPanel #emailForm :is(input:not([type=checkbox]), #submitEmail) { min-height: 44px }
+#accountPanel #emailForm > label + input { margin-top: -8px }
+#accountPanel #emailForm .account-check { padding: 4px 0; font-weight: 450 }
+#accountPanel .password-input { position: relative; margin-top: -8px }
+#accountPanel #accountPassword { padding-inline-end: 48px; margin-top: 0 }
+#accountPanel #passwordVisibility {
+  position: absolute; right: 2px; top: 2px; display: grid; place-items: center; border: 0; width: 40px; height: 40px;
+  padding: 0; color: var(--muted); background: transparent;
+}
+#accountPanel #passwordVisibility:hover { color: var(--deep); background: var(--soft) }
 #accountPanel details .account-actions { margin-top: 10px }
-#accountPanel #loginProviders { color: var(--muted); line-height: 1.5; font-size: 14px }
-#accountPanel #loginProviders .account-check { margin-block: 6px; color: var(--ink) }
 #accountPanel .study-stats { grid-template-columns: repeat(3,minmax(0,1fr)) }
 #accountPanel .study-stats button { font-size: 14px; padding: 12px 3px }
 #accountPanel .study-stats strong { display: block; font-size: 24px; font-weight: 600 }
@@ -160,7 +209,12 @@
   #accountPanel .topic-choices { grid-template-columns: 1fr }
   #accountPanel .study-stats button { font-size: 12px; overflow-wrap: anywhere }
   #accountPanel .study-stats strong { font-size: 20px }
-  #accountPanel .provider-buttons { grid-template-columns: 1fr }
+  #accountPanel.account-entry .account-heading { padding: 10px 10px 8px 18px }
+  #accountPanel.account-entry .account-heading:has(#accountBack) { padding-inline-start: 6px }
+  #accountPanel.account-entry .account-body { padding: 6px 18px 12px; gap: 12px }
+  #accountPanel .account-intro { font-size: 14px }
+  #accountPanel .account-recovery { gap: 0 8px }
+  #accountPanel .account-recovery button { flex: 1 1 120px }
   .focused-card .self-check { gap: 5px }
   .focused-card .self-check button { font-size: 13px; padding-inline: 7px }
   #saveToList { margin-left: 0 }

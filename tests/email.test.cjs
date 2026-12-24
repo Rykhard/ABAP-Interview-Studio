@@ -27,7 +27,7 @@ test('email can be enabled independently, registration requires confirmation and
   assert.equal((await send({ ...registration, password: 'short' })).body.error, 'password');
   assert.equal((await send({ ...registration, extra: true })).status, 400);
   assert.deepEqual((await send(registration)).body, { accepted: true });
-  assert.deepEqual(mock.outbox, [{ email, requestType: 'VERIFY_EMAIL', language: 'ru' }]);
+  assert.deepEqual(mock.outbox, [{ email, requestType: 'VERIFY_EMAIL', language: 'en' }]);
   assert.equal((await send(login)).body.error, 'unverified');
   assert.equal((await client.api('session')).status, 401);
   assert.equal(env.USER_DB.sqlite.prepare('select count(*) as n from "user"').get().n, 0);
@@ -47,6 +47,22 @@ test('email can be enabled independently, registration requires confirmation and
   assert.ok(!serialized.includes(env.FIREBASE_WEB_API_KEY));
   assert.ok(!serialized.includes('discard-this-value'));
   assert.equal((await client.api('logout')).status, 200);
+});
+
+test('confirmation, resend and password reset use English for either interface language', async t => {
+  const { mock, send } = setup(t);
+  for (const lang of ['ru', 'en']) {
+    const address = lang + '@example.test';
+    for (const mode of ['register', 'resend', 'reset']) {
+      const fields = mode === 'reset' ? reset : registration;
+      assert.deepEqual((await send({ ...fields, email: address, mode, lang })).body, { accepted: true });
+      const requestType = mode === 'reset' ? 'PASSWORD_RESET' : 'VERIFY_EMAIL';
+      assert.deepEqual(mock.outbox.at(-1), { email: address, language: 'en', requestType });
+    }
+  }
+  assert.equal(mock.outbox.length, 6);
+  assert.equal((await send({ ...registration, lang: 'unexpected' })).status, 400);
+  assert.equal(mock.outbox.length, 6);
 });
 
 test('registration and reset have uniform responses, limits and no silent social linking', async t => {
