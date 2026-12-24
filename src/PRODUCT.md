@@ -18,7 +18,7 @@ Interviewers need a reusable, editable shortlist tied to a vacancy and level. Th
 
 ## Operating context
 
-Readers switch between English and Russian, a desktop at work and a phone between meetings. The website and the portable HTML edition share the same study material. Saved questions, preferences and progress belong to the current browser and origin.
+Readers switch between English and Russian, a desktop at work and a phone between meetings. The website and the portable HTML edition share the same study material. Guests keep their material in the current browser. Account holders can continue on another device. Reading must stay available when account services are unavailable.
 
 ## Capabilities and constraints
 
@@ -28,8 +28,8 @@ Readers switch between English and Russian, a desktop at work and a phone betwee
 - Show a concise answer and an example. Keep technical caveats, references, code and guided steps available as needed.
 - Speaking practice and multiple-choice quizzes measure different abilities. Opening a question records a visit.
 - The optional job assistant chooses from existing questions using supplied job text. Study and practice must work offline without it.
-- Keep code drafts, local job keywords and interviewer notes in the current page. Share the question list without answers or private annotations.
-- Start coding with internal tables, ABAP SQL and EML. Keep the full bank searchable. A quick interview round can follow the plan or a named local selection of prompts.
+- Keep code in memory unless a signed-in learner explicitly saves a draft. Keep job keywords, responses and interviewer notes out of synchronized records. Share question IDs without answers or private annotations.
+- Start coding with internal tables, ABAP SQL and EML. Keep the full bank searchable. A quick interview round can follow the plan or a named selection of prompts.
 - Grade coding attempts against examples and explain the limits of local simulation. The quick round is a conversation aid. Its score cannot determine seniority.
 - Publish only reviewed learning material. Credentials and private job text stay out of public artifacts.
 

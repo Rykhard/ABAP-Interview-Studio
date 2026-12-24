@@ -49,7 +49,7 @@ def static_headers(files):
     """Read with universal newlines to match browser HTML parsing on every OS."""
     template = files['_headers'].read_text(encoding='utf-8')
     assets = InlineAssets()
-    for name in ('index.html', '404.html', 'coding.html', 'interview.html'):
+    for name in ('index.html', '404.html', 'coding.html', 'interview.html', 'privacy.html'):
         if name in files:
             assets.feed(files[name].read_text(encoding='utf-8'))
     assets.close()
@@ -70,7 +70,7 @@ def publication_files(root):
     files = {'index.html': public / 'START_HERE.html'}
     for name in ('START_HERE.html', 'README.md', '404.html', '_headers'):
         files[name] = public / name
-    for name in ('coding.html', 'interview.html', '_routes.json'):
+    for name in ('coding.html', 'interview.html', 'privacy.html', '_routes.json'):
         if (public / name).is_file():
             files[name] = public / name
     for directory, extensions in PUBLIC_DIRECTORIES.items():
@@ -115,7 +115,7 @@ def local_target(root, base, target):
 
 
 def validate_links(root, files):
-    for page in ('START_HERE.html', 'coding.html', 'interview.html'):
+    for page in ('START_HERE.html', 'coding.html', 'interview.html', 'privacy.html'):
         if page not in files:
             continue
         html = files[page].read_text(encoding='utf-8')

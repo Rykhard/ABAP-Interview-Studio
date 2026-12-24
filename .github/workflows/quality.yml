@@ -41,5 +41,6 @@ jobs:
       - run: npm test
       - run: npm run eval:job
       - run: npm run check:pages
+      - run: npm run test:accounts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

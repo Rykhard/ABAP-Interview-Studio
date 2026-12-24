@@ -52,8 +52,11 @@ npm run check:syntax
 npm test
 npm run eval:job
 npm run check:pages
+npm run test:accounts
 npm run test:browser
 ```
+
+Build the Pages Functions before running the browser suite. The account tests use a loopback server and a fresh workerd D1 database. Google, GitHub and Firebase responses are synthetic. No external email is sent. The production database and provider credentials are unnecessary. Review [the account service](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/server/accounts/README.md) before changing identity, storage or session policy.
 
 Inspect both languages, narrow screens, keyboard operation, themes and reduced motion. Check the first result for IDs, common terms, near spellings and exact code fragments. Verify that local work still functions without a provider account. Browser tests cannot establish SAP activation, ABAP Unit or runtime behavior.
 

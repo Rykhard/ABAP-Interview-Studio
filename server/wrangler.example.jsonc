@@ -10,6 +10,12 @@
       "database_name": "studio-job-guard",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "server/migrations"
+    },
+    {
+      "binding": "USER_DB",
+      "database_name": "abap-studio-users",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "server/account-migrations"
     }
   ],
   "vars": {

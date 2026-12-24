@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/prepare-job"],
+  "include": ["/api/prepare-job", "/api/account/*", "/api/auth/callback/*"],
   "exclude": []
 }

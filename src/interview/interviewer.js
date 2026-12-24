@@ -1,4 +1,4 @@
-// Only explicitly saved round names and prompt IDs persist. The interview stays in this tab.
+// Only explicitly saved templates and rapid rounds persist. Candidate information stays in this tab.
 (() => {
   const {data,$,esc,t,icon,label,link,header,bindDialog,dialog,confirmAction,level}=Tool;
   const planner=InterviewPlanner;
@@ -137,8 +137,9 @@
       </div>
     </div>`);
     const status=(message,warning=false)=>{
-      $('rapidStatus').textContent=message || t('Only the name and question IDs are saved in this browser.',
-        'В этом браузере сохраняются только название и ID вопросов.');
+      $('rapidStatus').textContent=message || (StudioAccount.user ?
+        t('Only the name and question IDs sync with your account.', 'В аккаунте сохраняются только название и ID вопросов.') :
+        t('Only the name and question IDs are saved in this browser.', 'В этом браузере сохраняются только название и ID вопросов.'));
       $('rapidStatus').classList.toggle('warn',warning);
     };
     function syncSaved(index) {
@@ -176,6 +177,7 @@
       status();
     }
     function store(next) {
+      if (next.length > 50) { status(t('You can save 50 rapid rounds.', 'Можно сохранить 50 блицев.')); return false; }
       if (!Tool.save('rapid-sets',JSON.stringify(next))) {
         status(t('Storage unavailable. You can still start this round.',
           'Хранилище недоступно. Блиц всё равно можно начать.'),true);
@@ -217,7 +219,8 @@
     $('deleteRapid').onclick=()=>{
       const item=saved[Number($('savedRapid').value)];
       confirmAction(t('Delete saved round?','Удалить сохранённый блиц?'),
-        t('This removes the round from this browser.','Блиц будет удалён из этого браузера.'),
+        StudioAccount.user ? t('This removes the round from your account.', 'Блиц будет удалён из аккаунта.') :
+          t('This removes the round from this browser.','Блиц будет удалён из этого браузера.'),
         t('Delete','Удалить'),()=>{
           if (!store(readRounds().filter(row=>row.name!==item.name))) return;
           clear();
@@ -241,7 +244,8 @@
         if (!store(next)) return;
         selectedName=$('rapidName').value=name;
         syncSaved(index<0?next.length-1:index);
-        status(t('Round saved in this browser.','Блиц сохранён в этом браузере.'));
+        status(StudioAccount.user ? t('Round saved.', 'Блиц сохранён.') :
+          t('Round saved in this browser.','Блиц сохранён в этом браузере.'));
       };
       if (index<0) save();
       else confirmAction(t('Replace saved round?','Заменить сохранённый блиц?'),
@@ -292,10 +296,108 @@
       fn(button.getAttribute('data-'+name));
     };
   }
+  function templates() {
+    const { show, close, b, bind, message } = AccountPanel;
+    let items = [];
+    try {
+      const records = JSON.parse(Tool.read('templates','[]'));
+      items = records.filter(record => planner.roundName(record?.name) &&
+        planner.roles.includes(record.role) && Object.hasOwn(planner.profiles, record.profile) &&
+        Array.isArray(record.topics) && record.topics.every(id => topics.has(id)) &&
+        Array.isArray(record.ids) && record.ids.length && record.ids.length <= 20 &&
+        record.ids.every(id => byId.has(id)) && new Set(record.ids).size === record.ids.length &&
+        (!record.exercise || data.exercises.some(row => row.id === record.exercise))).slice(0, 50);
+    } catch { /* Missing templates do not affect the current interview. */ }
+    const write = next => {
+      if (!Tool.save('templates', JSON.stringify(next))) {
+        message(t('Storage unavailable.', 'Хранилище недоступно.'));
+        return false;
+      }
+      items = next;
+      return true;
+    };
+    const unique = (name, except) => {
+      if (!name || items.some(item => item !== except && item.name.toLowerCase() === name.toLowerCase())) {
+        message(t('Use a unique name of 1–60 characters.', 'Укажите уникальное название от 1 до 60 символов.'));
+        return false;
+      }
+      return true;
+    };
+    const heading = t('Interview templates','Шаблоны интервью');
+    const label = t('Template name', 'Название шаблона');
+    function list() {
+      show(heading, `<p>${t('Save the level, profile, topics, exact question order and coding task. Vacancy text, answers, scores and notes stay out of the template. Do not include names of candidates.',
+        'Сохраняются уровень, профиль, темы, порядок вопросов и задача. Вакансия, ответы, оценки и заметки в шаблон не входят. Не указывайте имя кандидата.')}</p>
+        ${dirty || !plan.questions.length ? `<small>${t('Apply your settings before saving a plan.', 'Чтобы сохранить план, примените настройки.')}</small>` :
+          `<label for="templateName">${label}</label><input id="templateName" type="text" maxlength="60" autocomplete="off">
+          ${b('saveTemplate', t('Save current plan','Сохранить текущий план'), 'account-primary')}`}
+        ${items.map((item, index) => `<div class="account-link">
+          <strong>${esc(item.name)}</strong>
+          <small>${roleName(item.role)} · ${profileName(item.profile)} · ${item.ids.length} ${t('questions','вопр.')}</small>
+          <div class="account-actions">${b('use-template-' + index,t('Load','Открыть'))}
+          ${b('rename-template-' + index,t('Rename','Переименовать'))}
+          ${b('delete-template-' + index,t('Delete…','Удалить…'),'account-danger')}</div></div>`).join('')}`, null, true);
+      bind('saveTemplate', () => {
+        if (items.length >= 50) return message(t('You can save 50 templates.', 'Можно сохранить 50 шаблонов.'));
+        const name = planner.roundName($('templateName').value);
+        if (!unique(name)) return;
+        const item = { name, role: applied.role, profile: applied.profile, topics: [...applied.topics],
+          ids: plan.questions.map(question => question.id), exercise: plan.exercise?.id || '' };
+        if (write([item, ...items])) { list(); message(t('Template saved.', 'Шаблон сохранён.')); }
+      });
+      items.forEach((item, index) => {
+        bind('rename-template-' + index, () => {
+          show(t('Rename template', 'Переименовать шаблон'),
+            `<label for="renameTemplate">${label}</label><input type="text" id="renameTemplate" value="${esc(item.name)}" maxlength="60" autocomplete="off">
+            ${b('changeName', t('Save','Сохранить'), 'account-primary')}`, list);
+          bind('changeName', () => {
+            const name = planner.roundName($('renameTemplate').value);
+            if (unique(name, item) && write(items.map(row => row === item ? { ...row, name } : row))) list();
+          });
+        });
+        bind('delete-template-' + index, () => {
+          show(t('Delete template?', 'Удалить шаблон?'), `<p>${esc(item.name)}</p>
+            <div class="account-actions">${b('cancelTemplate', t('Cancel','Отмена'))}
+            ${b('removeTemplate', t('Delete','Удалить'), 'account-danger')}</div>`, list);
+          bind('cancelTemplate', list);
+          bind('removeTemplate', () => { if (write(items.filter(row => row !== item))) list(); });
+        });
+        bind('use-template-' + index, () => {
+          const load = () => {
+            close();
+            input = { role: item.role, profile: item.profile, topics: [...item.topics], vacancy: '',
+              count: [5,8,12].includes(item.ids.length) ? item.ids.length : 8 };
+            apply();
+            plan.questions = item.ids.map(id => byId.get(id));
+            plan.exercise = data.exercises.find(exercise => exercise.id === item.exercise);
+            edited = true;
+            buildView();
+            $('planHeading').focus();
+          };
+          if (!dirty && !edited && !notes.size && !revisit.size && !input.vacancy) return load();
+          show(t('Load template?', 'Открыть шаблон?'), `<p>${t('The current plan, vacancy, marks and notes will be cleared.',
+            'Текущий план, вакансия, отметки и заметки будут очищены.')}</p>
+            <div class="account-actions">${b('cancelTemplate',t('Cancel','Отмена'))}
+            ${b('loadTemplate',t('Load','Открыть'),'account-primary')}</div>`, list);
+          bind('cancelTemplate', list);
+          bind('loadTemplate', load);
+        });
+      });
+    }
+    list();
+  }
+  function setPresentation() {
+    document.body.classList.toggle('questions-only', questionsOnly);
+  }
+
   function buildView() {
+    setPresentation();
     $('workspace').innerHTML=`<div class="page-head flex spread">
       <h1 tabindex="-1" id="heading">${t('Interviewer','Интервьюер')}</h1>
-      <button class="ghost" id="guide">${icon('info')}${t('How it works','Как это работает')}</button>
+      <div class="flex">
+        <button id="openTemplates">${icon('list')}${t('Templates','Шаблоны')}</button>
+        <button class="ghost" id="guide">${icon('info')}${t('How it works','Как это работает')}</button>
+      </div>
     </div>
     <div class="jump-to" role="group" aria-label="${t('Jump to','Перейти')}">
       <button id="jumpPlan">${icon('list')}${t('Plan','План')} · ${plan.questions.length}</button>
@@ -330,6 +432,7 @@
     $('timed').onchange=e=>{ timed=e.target.checked; };
     $('startRapid').onclick=()=>startQuick(false);
     bindDialog($('pickRapid'),rapidPicker);
+    bindDialog($('openTemplates'),templates);
     bindDialog($('guide'),guide);
     function jump(id) {
       $(id).focus({preventScroll:true}); $(id).scrollIntoView({block:'center'});
@@ -536,6 +639,7 @@
   }
   const lines=items=>`<ul>${items.map(item=>`<li>${technicalText(item)}</li>`).join('')}</ul>`;
   function runView() {
+    setPresentation();
     const questions=plan.questions;
     const q=questions[current];
     const v=text(q),last=current===questions.length-1;
@@ -606,6 +710,7 @@
     };
   }
   function summary() {
+    setPresentation();
     mode='summary';
     $('workspace').innerHTML=`<div class="session">
       <section class="panel stage review-list">
@@ -662,6 +767,7 @@
     quickView();focus('sessionTitle');
   }
   function quickView() {
+    setPresentation();
     stopClock();
     const item=round[current], v=text(item);
     const q=byId.get(item.questionId);
@@ -742,6 +848,7 @@
     focus('done');
   }
   function quickResult() {
+    setPresentation();
     mode='result';stopClock();
     const rows=round.map((item,i)=>({item,i,ok:item.correct===answers[i]}));
     const passed=rows.filter(row=>row.ok).length;
@@ -771,7 +878,7 @@
       <p>${t('Choose Questions only to hide notes and answers. The coding task opens separately. These are presentation controls. A browser cannot prevent outside help or AI. Change one condition and ask the candidate to explain the impact.','Включите «Только вопросы», чтобы скрыть заметки и ответы. Задача открывается отдельно. Это настройки показа. Браузер не исключает помощь извне или использование ИИ. Измените одно условие и попросите объяснить последствия.')}</p>
       <h3>${t('Quick round','Блиц')}</h3>
       <p>${t('Choose By plan to use your job requirements and topics. Core ABAP, RAP and the mixed round use their own topics at the selected seniority. The timer never submits an answer.','Вариант «По плану» учитывает требования вакансии и темы. Core ABAP, RAP и смешанный блиц используют свои темы и выбранный уровень. Таймер не отправляет ответ.')}</p>
-      <p>${t('Pick from','Выберите из')} ${data.rapid.length} ${t('prompts. Your selections run in the order you pick them. Save a name and question IDs in this browser to reuse a round. Avoid personal details.','вопросов. Они идут в порядке выбора. Для повторного запуска сохраните название и ID вопросов в этом браузере. Не указывайте личные данные.')}</p>
+      <p>${t('Pick from','Выберите из')} ${data.rapid.length} ${t('prompts. Your selections run in the order you pick them. Save a name and question IDs to reuse a round. Avoid personal details.','вопросов. Они идут в порядке выбора. Для повторного запуска сохраните название и ID вопросов. Не указывайте личные данные.')}</p>
       <p class="muted">${t('Your vacancy, notes and responses are processed in this tab only. Reloading clears them.','Текст вакансии, заметки и ответы обрабатываются в текущей вкладке. При перезагрузке они исчезнут.')}</p>
     </div>`);
   }

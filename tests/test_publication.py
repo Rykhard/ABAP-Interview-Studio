@@ -42,6 +42,12 @@ class PublicationTests(unittest.TestCase):
         private_markers = [
             'ghp_' + 'f' * 36,
             'JOB_RATE_SECRET=' + 'example' * 4,
+            'GOCSPX-' + 'sample' * 5,
+            'BETTER_AUTH_SECRET=' + 'example' * 6,
+            'FIREBASE_WEB_API_KEY=' + 'example' * 6,
+            'GITHUB_CLIENT_SECRET=' + 'example' * 6,
+            'GOOGLE_CLIENT_SECRET=' + 'example' * 6,
+            '"client_secret": "' + 'fake' * 10 + '"',
             '"CLOUDFLARE_API_TOKEN": "' + 'fake' * 10 + '"',
             '-----BEGIN ' + 'PRIVATE KEY-----',
         ]
@@ -62,7 +68,8 @@ class PublicationTests(unittest.TestCase):
     def test_local_configuration_and_progress_cannot_be_published(self):
         names = ('nested/Project.SECRETS.json', 'wrangler.local.jsonc', '.env.local',
                  '.dev.vars.production', '.npmrc', 'id_ed25519', 'default-env.json',
-                 'abap-study-progress.json', 'key.P12')
+                 'abap-study-progress.json', 'key.P12', 'client_secret_1.json',
+                 'nested/studio-account-2026-01-01.json')
         for name in names:
             with self.subTest(name=name):
                 path = self.root / name

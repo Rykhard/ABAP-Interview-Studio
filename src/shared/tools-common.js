@@ -1,4 +1,4 @@
-// Optional tools share only the language, color preference and canonical links with the library.
+// Each tool reads only its own records and shared preferences through the active storage adapter.
 const Tool = (() => {
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -68,6 +68,7 @@ const Tool = (() => {
         <div class="languages" role="group" aria-label="${t('Language','Язык')}">${['en','ru'].map(lang =>
           `<button data-lang="${lang}" aria-pressed="${locale === lang}">${lang.toUpperCase()}</button>`).join('')}</div>
       </div></div>`;
+    AccountPanel.mount(document.querySelector('.top-settings'));
     theme(document.documentElement.dataset.theme || read('theme','system'));
     $('toolTheme').onclick = () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

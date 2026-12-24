@@ -19,7 +19,8 @@ function alternateSearchData(){
  if(studioLocale==='en')return readStudioData('ru-data');
  return Object.fromEntries(['study-data','topic-data'].map(key=>[key,restoreStudyAssets(key,JSON.parse(document.getElementById(key).textContent))]));
 }
-if(studioLocale==='ru'){
+function initializeLocale(){
+ if(studioLocale!=='ru')return;
  selectStudioData(readStudioData('ru-data'));
  const dictionary=readStudioData('ui-ru-data');
  const decoder=document.createElement('textarea');

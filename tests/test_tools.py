@@ -97,9 +97,12 @@ class ToolPublicationTests(unittest.TestCase):
 
     def test_instructions_are_embedded_as_data_even_when_they_contain_markup(self):
         for name in ('tools-template.html', 'tools-common.css', 'tools-common.js', 'search-terms.js', 'typography.css', 'theme.css',
-                     'live-coding.css', 'live-coding.js'):
+                     'sync.js', 'account.js', 'account-panel.js', 'account.css', 'account-data.mjs', 'live-coding.css', 'live-coding.js'):
             folder = 'src/coding' if name.startswith('live-coding') else 'src/shared'
             (self.root / folder / name).write_bytes((ROOT / folder / name).read_bytes())
+        schema_ids = Path('server/accounts/ids.json')
+        (self.root / schema_ids.parent).mkdir(parents=True, exist_ok=True)
+        (self.root / schema_ids).write_bytes((ROOT / schema_ids).read_bytes())
         payload = {'tasks': ['</script><em>sample</em>']}
         build_tools.page(self.root, 'coding', 'Live coding', 'live-coding', payload, ['live-coding.js'])
         page = (self.root / 'public/coding.html').read_text(encoding='utf-8')

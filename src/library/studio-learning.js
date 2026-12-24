@@ -39,7 +39,8 @@ function topicStartingPath(topic){
  </section>`;
 }
 function learningEntry(){
- return `<div class="learning-entry"><button data-learning-entry="basics">${uiLabel('Review ABAP basics')}</button></div>`;
+ return `<div class="learning-entry"><button data-learning-entry="basics">${uiLabel('Review ABAP basics')}</button>
+  <a class="privacy-link" href="privacy.html#${studioLocale}" target="_blank" rel="noopener">${studioLocale==='ru'?'Данные и cookies':'Privacy and cookies'}</a></div>`;
 }
 function catalogLevelStatus(){
  const level=learningLevels.get($('scope').value);

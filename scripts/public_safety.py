@@ -14,7 +14,9 @@ PATTERNS = [
     rb'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
     rb'\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,255}\b',
     rb'\b(?:xox[abprs]-[A-Za-z0-9-]{25,256}|AIza[A-Za-z0-9_-]{35})\b',
-    rb'(?i)\b(?:JOB_RATE_SECRET|CLOUDFLARE_API_(?:TOKEN|KEY)|OPENAI_API_KEY|GITHUB_TOKEN|'
+    rb'\bGOCSPX-[a-zA-Z0-9_-]{20,}\b',
+    rb'(?i)\b(?:BETTER_AUTH_SECRET|GOOGLE_CLIENT_SECRET|GITHUB_CLIENT_SECRET|FIREBASE_WEB_API_KEY|'
+    rb'client_secret|JOB_RATE_SECRET|CLOUDFLARE_API_(?:TOKEN|KEY)|OPENAI_API_KEY|GITHUB_TOKEN|'
     rb'AWS_SECRET_ACCESS_KEY|CF_API_(?:TOKEN|KEY))["\x27]?\s*[:=]\s*["\x27]?[a-zA-Z0-9_+./=-]{16,}',
 ]
 CREDENTIALS = [re.compile(item) for item in PATTERNS]
@@ -26,6 +28,7 @@ def reject_credentials(files):
     for name, path in files.items():
         leaf = path.name.lower()
         if (leaf in PRIVATE_FILENAMES or leaf.endswith('.secrets.json') or
+                (leaf.startswith(('client_secret', 'studio-account-')) and leaf.endswith('.json')) or
                 path.suffix.lower() in PRIVATE_EXTENSIONS or
                 leaf.startswith(('.env.', '.dev.vars.'))):
             raise ValueError(f'Private configuration in public files: {name}')

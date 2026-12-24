@@ -5,21 +5,22 @@ languagePicker.innerHTML='<button type="button" data-language="en" lang="en" tit
 appBar.insertBefore(languagePicker,$('backToTop'));
 languagePicker.querySelectorAll('button').forEach(button=>{
  button.setAttribute('aria-pressed',String(button.dataset.language===studioLocale));
- button.onclick=()=>{
+ button.onclick=async()=>{
   const next=button.dataset.language;if(next===studioLocale)return;
   storeFilters();
-  const snapshot={version:1,path:location.pathname,hash:location.hash,mode,prefs,libraryList,savedOnly,lessonLibrary,practiceKind,activeSession,questionReturn,questionFromSearch,searchQuery,searchLimit,sessionLength:$('sessionLength').value,scrollY:window.scrollY,
+  const snapshot={version:1,owner:StudioAccount.user?.id||'',path:location.pathname,hash:location.hash,mode,prefs,libraryList,savedOnly,lessonLibrary,practiceKind,activeSession,questionReturn,questionFromSearch,searchQuery,searchLimit,sessionLength:$('sessionLength').value,scrollY:window.scrollY,
    state,ratings,quizProgress,bookmarks:[...savedQuestions],answerDefault,expandedBriefs:[...expandedBriefs],answerOverrides:[...answerOverrides],
    lessons:{lessonOrigin,lessonQuery,lessonTopic},
    maps:{interactiveSceneStates:[...interactiveSceneStates],answerWindows:[...answerWindows],lessonPositions:[...lessonPositions],lessonChoices:[...lessonChoices],studyViewChoices:[...studyViewChoices],exampleChoices:[...exampleChoices],codeSteps:[...codeSteps],visualChoices:[...visualChoices]}};
   const url=new URL(location.href);url.searchParams.set('lang',next);
   try{localStorage.setItem('abap-studio-language-v1',next);}catch{/* The explicit URL also retains the chosen language. */}
+  if(!await StudioAccount.flush()){AccountPanel.home();return;}
   try{history.replaceState({...history.state,languageSnapshot:snapshot},'',url);location.reload();}
   catch{$('notice').textContent=uiLabel('Language switching is unavailable in this browser context. Open the hosted app or enable local file navigation.');}
  };
 });
 const languageSnapshot=history.state?.languageSnapshot;
-if(languageSnapshot?.version===1&&languageSnapshot.path===location.pathname&&languageSnapshot.hash===location.hash){
+if(languageSnapshot?.version===1&&(languageSnapshot.owner||'')===(StudioAccount.user?.id||'')&&languageSnapshot.path===location.pathname&&languageSnapshot.hash===location.hash){
  try{
   const s=languageSnapshot;
   if(['learn','train'].includes(s.mode)&&s.prefs?.learn&&s.prefs?.train){

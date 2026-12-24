@@ -1,4 +1,4 @@
-// Code and drafts stay in memory. Persist only compact completion records.
+// Drafts stay in memory unless a signed-in reader explicitly saves one.
 (() => {
   const {data,$,esc,read,save,t,icon,label,link,header,bindDialog,dialog,confirmAction,level} = Tool;
   const {tasks,topics} = data;
@@ -122,6 +122,63 @@
       <ul class="related">${active.related.map(id=>`<li><a href="${link('library','q-'+id)}" target="_blank" rel="noopener">${id} · ${esc(topics[id][Tool.lang])}</a></li>`).join('')}</ul></details>`}
     </article>`;
   }
+  // Saving and restoring a cloud draft are both deliberate, per-exercise actions.
+  async function cloudDraft() {
+    if (presenting || !StudioAccount.user) return;
+    const exercise = active.id, textarea = editor;
+    const { show, close, b, bind, message, errorText } = AccountPanel;
+    const title = t('Account draft', 'Черновик в аккаунте') + ' · ' + exercise;
+    show(title, `<p id="draftPending">${t('Checking for a saved draft…', 'Проверяем, есть ли черновик…')}</p>`, null);
+    const pending = $('draftPending');
+    let copy;
+    try { copy = await StudioAccount.api('draft', { exercise }); }
+    catch (error) {
+      if (pending.isConnected) pending.textContent = errorText(error);
+      return;
+    }
+    if (!pending.isConnected || !$('accountPanel').open || !textarea.isConnected || exercise !== active.id) return;
+    const current = copy.revision > 0;
+    const write = async source => {
+      await StudioAccount.api('save-draft', { exercise, revision: copy.revision, source });
+      close();
+      $('draftStatus').textContent = source === null ? t('Account draft deleted.', 'Черновик из аккаунта удалён.') :
+        t('Saved to your account.', 'Сохранено в аккаунте.');
+      textarea.focus();
+    };
+    const load = () => {
+      close();
+      textarea.value = copy.source;
+      input(); textarea.focus();
+      $('draftStatus').textContent = t('Loaded from your account.', 'Загружено из аккаунта.');
+    };
+    function confirm(title, detail, action, accept, danger = false) {
+      show(title, `<p>${detail}</p><div class="account-actions">${b('cancelDraft', t('Cancel','Отмена'))}
+        ${b('confirmDraft', accept, danger ? 'account-danger' : 'account-primary')}</div>`, null);
+      bind('cancelDraft', close);
+      bind('confirmDraft', action);
+    }
+    show(title, `<p>${t('Only this solution is saved. Avoid private information and company code. There is no automatic upload.',
+      'Сохраняется только это решение. Не указывайте личные данные и код компании. Автоматической загрузки нет.')}</p>
+      ${current ? `<small>${t('Saved', 'Сохранено')} · ${new Date(copy.updated*1000).toLocaleString(Tool.lang)}</small>
+        <pre class="draft-preview"><code>${esc(copy.source)}</code></pre>` : `<p>${t('There is no saved draft yet.', 'Для этой задачи пока нет черновика.')}</p>`}
+      <div class="account-actions">
+        ${b('saveCloudDraft',current ? t('Replace saved draft', 'Обновить черновик') : t('Save to account', 'Сохранить в аккаунт'), 'account-primary')}
+        ${current ? b('loadCloudDraft',t('Load in editor', 'Открыть в редакторе')) +
+          b('deleteCloudDraft',t('Delete…','Удалить…'),'account-danger') : ''}
+      </div>`, null);
+    $('saveCloudDraft').disabled = !textarea.value.trim() || copy.source === textarea.value;
+    bind('saveCloudDraft', () => current ? confirm(t('Replace the saved draft?', 'Заменить черновик?'),
+      t('Your previous account copy will be replaced.', 'Предыдущая копия в аккаунте будет заменена.'),
+      () => write(textarea.value), t('Replace','Заменить')) : write(textarea.value));
+    if (current) {
+      bind('loadCloudDraft', () => textarea.value && textarea.value !== copy.source ?
+        confirm(t('Replace editor contents?', 'Заменить текст редактора?'),
+          t('Your current unsaved edits will be lost.', 'Несохранённые изменения пропадут.'), load, t('Load draft', 'Загрузить')) : load());
+      bind('deleteCloudDraft', () => confirm(t('Delete this draft?', 'Удалить черновик?'),
+        t('The code in your editor stays here.', 'Код в редакторе останется на месте.'),
+        () => write(null), t('Delete draft', 'Удалить черновик'), true));
+    }
+  }
   function viewEditor() {
     return `<section class="panel lab" aria-label="${t('Code editor','Редактор кода')}">
       <div class="lab-header flex spread"><h2>${icon('coding')}ABAP</h2>
@@ -138,6 +195,7 @@
       </div>
       <div class="editor-status"><span>${t('Local simulator','Локальный симулятор')}</span><span id="caret"></span></div>
       <div class="run-bar"><button id="checkCode" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter">${icon('play')}${t('Run checks','Проверить')}<kbd>Ctrl ↵</kbd></button>
+        ${StudioAccount.user && !presenting ? `<button type="button" id="cloudDraft" aria-haspopup="dialog">${t('Account draft','Черновик в аккаунте')}</button>` : ''}
         ${presenting?'':`<button id="showSolution" aria-controls="solution" aria-expanded="false">${t('Show solution','Показать решение')}</button>`}</div>
       <div id="tabHelp" class="sr">${t('Tab leaves the editor. Ctrl or Command and Enter runs all checks.','Tab переводит фокус дальше. Ctrl или Command и Enter запускают проверку.')}</div>
       <div id="runSummary" role="status" aria-live="polite"></div><div id="testReport"></div>
@@ -160,11 +218,14 @@
         ${label('nextTask',t('Next task','Следующая задача'),'right',at===series.length-1?'disabled':'')}</div>`}</div>
       <p class="muted" hidden id="progressNote">${t('Progress lasts for this visit only.','Прогресс сохранится только до закрытия страницы.')}</p>
       <div class="lab-grid">${viewProblem(q)}<div class="lab-column">${viewEditor()}
-        <p class="lab-notice">${t('Your draft stays on this page. The simulator checks a subset of ABAP without connecting to SAP.','Черновик остаётся на этой странице. Симулятор проверяет подмножество ABAP без подключения к SAP.')}</p></div></div>`;
+        <p class="lab-notice"><span id="draftStatus" role="status"></span> ${StudioAccount.user ?
+          t('Changes stay here until you save. The simulator runs locally, without SAP.', 'Изменения остаются на странице до сохранения. Симулятор работает локально, без SAP.') :
+          t('Your draft stays on this page. The simulator checks a subset of ABAP without connecting to SAP.','Черновик остаётся на этой странице. Симулятор проверяет подмножество ABAP без подключения к SAP.')}</p></div></div>`;
     editor = $('source');
     editor.value = state.source;
     editor.placeholder = '" '+t('Set result here','Ответ в result');
     if (!presenting) {
+      if ($('cloudDraft')) bindDialog($('cloudDraft'), cloudDraft);
       bindDialog($('browseTasks'),taskPicker);
       document.querySelectorAll('[data-code-path]').forEach(button=>button.onclick=()=>{
         const key=button.dataset.codePath;
@@ -209,7 +270,7 @@
     active = tasks[byId.get(id) ?? 0];
     expanded = false;
     document.body.classList.remove('wide-editor');
-    for (const el of document.querySelectorAll('dialog[open]')) el.close();
+    if (focus) for (const el of document.querySelectorAll('dialog[open]')) el.close();
     render(focus);
   }
   function setExpanded(value) {
@@ -260,6 +321,7 @@
   }
   function input() {
     if (running) { stopWorker(); showReferenceStatus(); }
+    $('draftStatus').textContent = '';
     state.source = editor.value;
     state.attempt = null;
     highlight(); showReport();

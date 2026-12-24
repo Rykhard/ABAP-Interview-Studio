@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-module.exports = async function serve() {
+async function startFixture(port, handler) {
   const root = path.resolve('dist');
   // Production applies the generated catch-all Pages rule to static files.
   const headers = Object.fromEntries((await fs.readFile(path.join(root, '_headers'), 'utf8'))
@@ -14,7 +14,8 @@ module.exports = async function serve() {
   const server = http.createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-      const resource = ['/coding', '/interview'].includes(pathname) ? pathname + '.html' : pathname;
+      if (handler && pathname.startsWith('/api/')) return await handler(request, response);
+      const resource = ['/coding', '/interview', '/privacy'].includes(pathname) ? pathname + '.html' : pathname;
       const file = path.resolve(root, '.' + (resource === '/' ? '/index.html' : resource));
       if (!file.startsWith(root + path.sep)) {
         response.writeHead(403).end();
@@ -29,13 +30,19 @@ module.exports = async function serve() {
   });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(8794, '127.0.0.1', resolve);
+    server.listen(port, '127.0.0.1', resolve);
   });
-  return async () => {
-    server.closeAllConnections();
-    await new Promise(resolve => server.close(resolve));
+  return {
+    origin: 'http://127.0.0.1:' + server.address().port,
+    async stop() {
+      server.closeAllConnections();
+      await new Promise(resolve => server.close(resolve));
+    }
   };
-};
+}
+
+module.exports = async function serve() { return (await startFixture(8794)).stop; };
+module.exports.startFixture = startFixture;
 
 if (require.main === module) {
   module.exports().then(() => console.log('Studio preview at http://127.0.0.1:8794/'));

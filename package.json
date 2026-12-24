@@ -1,12 +1,13 @@
 {
   "name": "abap-interview-studio",
   "private": true,
-  "description": "Development checks for the dependency-free offline study app",
+  "description": "Offline ABAP study library and optional Cloudflare account service",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "test:browser": "playwright test --config tests/playwright.config.cjs",
+    "test:accounts": "node tests/accounts/worker.cjs",
     "check:syntax": "node tests/check-syntax.cjs",
-    "check:pages": "wrangler pages functions build functions --outdir tmp/pages-function",
+    "check:pages": "wrangler pages functions build functions --compatibility-date 2026-10-01 --outdir tmp/pages-function",
     "eval:job": "node scripts/evaluate-job.mjs"
   },
   "engines": {
@@ -14,6 +15,10 @@
   },
   "devDependencies": {
     "@playwright/test": "1.64.0",
+    "miniflare": "5.20261217.1",
     "wrangler": "4.177.0"
+  },
+  "dependencies": {
+    "better-auth": "1.7.32"
   }
 }

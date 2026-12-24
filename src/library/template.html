@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
 // Use the requested language even before the full library reaches the browser.
-const studioLocale = (() => {
+let studioLocale = (() => {
  const requested = new URLSearchParams(location.search).get('lang');
  if (requested === 'en' || requested === 'ru') return requested;
  try { return localStorage.getItem('abap-studio-language-v1') === 'ru' ? 'ru' : 'en'; }
@@ -101,6 +101,21 @@ __HORIZON_CSS__</style>
 <script id="topic-data" type="application/json">__TOPICS__</script>
 <script id="track-data" type="application/json">__TRACKS__</script>
 <script>
+__APP_HELPERS__
+StudioAccount.start(localStorage => {
+if (StudioAccount.user) {
+ const data = StudioAccount.data;
+ const requestedLanguage = new URLSearchParams(location.search).get('lang');
+ if (['ru', 'en'].includes(requestedLanguage)) studioLocale = requestedLanguage;
+ else if (data.language) studioLocale = data.language;
+ document.documentElement.lang = studioLocale;
+ if (data.theme) {
+  document.documentElement.dataset.themeChoice = data.theme;
+  document.documentElement.dataset.theme = data.theme === 'system' ?
+   (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : data.theme;
+ }
+}
+initializeLocale();
 // Native links can already have changed the hash or received keyboard focus.
 const openingTopic = document.activeElement?.closest('#openingDirectory a')?.hash;
 const topicChosen = openingHome && location.hash.startsWith('#topic=');
@@ -112,6 +127,7 @@ if (openingTopic && !topicChosen) {
  const links = document.querySelectorAll('#view a[data-open]');
  Array.from(links).find(link => link.hash === openingTopic)?.focus({preventScroll:true});
 }
+});
 </script>
 <script id="diagram-data" type="application/json">__DIAGRAM_DATA__</script>
 </body></html>

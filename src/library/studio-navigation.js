@@ -91,6 +91,7 @@ function buildNavigation(scope) {
     <button class="nav-home" data-topic="">${icon('library')}<span>${uiLabel('All topics')}</span></button>
     <button id="savedQuestionsNav" class="nav-saved">${icon('saved')}<span>${uiLabel('Saved questions')}</span><span class="nav-count">${savedQuestions.size}</span></button>
     <button id="guidedLessonsNav" class="nav-saved">${icon('lessons')}<span>${uiLabel('Guided lessons')}</span><span class="nav-count">${lessons.length}</span></button>
+    <button id="myLearningNav" class="nav-saved" aria-haspopup="dialog">${icon('history')}<span>${studioLocale==='ru'?'Моя подготовка':'My learning'}</span></button>
     <button id="jobCollectionsNav" class="nav-saved" aria-haspopup="dialog">${icon('folder')}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
     ${reader.compareButton('',true)}
     <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>

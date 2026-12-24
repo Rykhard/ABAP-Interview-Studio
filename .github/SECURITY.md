@@ -8,16 +8,17 @@ If a credential may have been published, revoke or rotate it at the provider, re
 
 ## Data boundaries
 
-- Reading, search and ordinary practice work locally. Saved lists, preferences and progress belong to the browser. People who share a browser profile may see them. Treat progress exports as private.
+- Reading, search and ordinary practice work locally. Guest data is visible to anyone using that browser profile. Guest reading history on the web requires a deliberate choice. Treat personal exports and private share links as sensitive.
+- The [account service](../server/accounts/README.md) uses Better Auth and a separate D1 database. Google and GitHub provide identity only. Firebase can verify passwords and send transactional emails. Sign-in requires a verified address. Provider tokens and passwords must never be written to D1, log output or browser storage. See the [privacy notice](../public/privacy.html).
 - Live coding uses a bounded parser and interpreter. On the hosted site the browser runs it in a dedicated Web Worker. Portable files use the embedded interpreter. Stay within the published subset and use synthetic examples.
-- The interviewer matches keywords locally. Notes, responses and source drafts live in page memory. A saved quick round retains only its name and ordered prompt IDs in browser storage. Use a neutral name without candidate or employer information. Presentation mode hides guidance for screen sharing. The solution bank remains public.
+- Interview ranking, notes, vacancy text and responses stay in memory. Only named templates and rapid rounds can persist. Use neutral names. Signed-in users can explicitly save an exercise draft. Presentation controls hide guidance during screen sharing. The solution bank remains public.
 - The optional job assistant sends text to a Pages Function and Workers AI after submission. Use anonymous requirements. The [service guide](../public/docs/Job_Preparation.md) describes the request, provider boundary, pseudonymous rate limits, logging and retention.
 
 ## Before publishing
 
-Keep `JOB_RATE_SECRET` in a Pages secret and bind Workers AI on the server. Keep production and preview separate. Never put access keys in HTML, browser JavaScript, example configuration or build logs.
+Store `BETTER_AUTH_SECRET`, provider credentials and the Firebase web API key as encrypted Pages secrets. Keep `JOB_RATE_SECRET` in a different Pages secret and bind Workers AI on the server. Keep production and preview separate. Never put access keys in HTML, browser JavaScript, example configuration or build logs.
 
-Run `python scripts/public_safety.py` after staging changes, then review the diff. This filter checks tracked file names and recognizable credential patterns in text. It cannot recognize every credential or inspect arbitrary binary content. Run `npm audit` for the pinned development toolchain. Follow the [deployment checks](../public/docs/Deployment.md) after publication.
+Run `python scripts/public_safety.py` after staging changes, then review the diff. This filter checks tracked file names and recognizable credential patterns in text. It cannot recognize every credential or inspect arbitrary binary content. Run `npm audit` for the pinned runtime and development dependencies. Follow the [deployment checks](../public/docs/Deployment.md) after publication.
 
 The site build allowlists published assets, hashes inline scripts and style sheets, and limits worker and network origins. Function responses set their own security headers. These controls cover the application code and its deployment artifacts. They cannot establish that an external account or device is uncompromised.
 

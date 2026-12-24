@@ -19,6 +19,8 @@ wrangler.local.jsonc
 *.jks
 .npmrc
 *.secrets.json
+client_secret*.json
+studio-account-*.json
 id_rsa
 id_ed25519
 default-env.json

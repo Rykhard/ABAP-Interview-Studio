@@ -8,7 +8,7 @@ The [study library](../START_HERE.html) remains the home page. The two optional 
 
 - **Hint** suggests an approach. **Show solution** opens a separate example with an explanation. Running or copying the example leaves the draft in place.
 - An independent solution can use a different algorithm. The checker compares results, including table order. It does not award a pass based on a keyword or textual match.
-- Switching tasks or languages in the same page retains drafts in memory. Reloading clears drafts. Study mode stores task IDs and whether a solution was seen or passed in browser storage when available. Interview mode writes no study progress.
+- Switching tasks or languages on the same page retains drafts in memory. Reloading clears unsaved edits. When signed in, choose **Account draft** to save, load or delete a solution for the current exercise. The editor never uploads code automatically. Study progress follows your guest browser or signed-in account. Coding in candidate mode has no account controls or progress sync.
 - Use only invented examples. Never paste credentials, private code or customer data.
 
 The full bank has 119 tasks with 1,063 fixed cases across eight groups. The original six groups cover internal table access and ordering, record updates, text and imports, business rules, grouping and totals, and matching related datasets. Each task has a reference solution, at least five independent inputs, a follow-up question and related study cards. Estimates in minutes are suggestions.
@@ -34,7 +34,7 @@ The browser parses submissions as data. It never evaluates them as JavaScript. T
 [Open the interviewer](../interview.html). Select a vacancy profile and a candidate level. Use a short, anonymous list of requirements to influence ranking, then review the proposed plan. The optional text box uses local keyword matching. It is separate from the library's [job assistant](Job_Preparation.md).
 
 1. Choose 5, 8 or 12 questions. Apply topic limits if the interview is specialized. A narrow filter can yield fewer questions. Review what the keyword matcher recognized. It cannot reliably interpret every requirement, negation or seniority signal in a job description.
-2. Add, replace, reorder or remove questions. The manual picker can use the whole study library. **Copy questions** copies only the ordered question text. Reuse an agreed core set for the same position.
+2. Add, replace, reorder or remove questions. The manual picker can use the whole study library. **Copy questions** copies only the ordered question text. Reuse an agreed core set for the same position. Templates retain a neutral title, role, profile, topic IDs, ordered questions and optional exercise. They exclude the vacancy, marks, notes and responses.
 3. Start the interview. Ask the question first. Reveal follow-ups, the model answer and any available assessment criteria when useful. **Questions only** hides notes and guidance for screen sharing.
 4. Use a live coding task when the role calls for it. The separate interview tab hides hints, answers and study navigation. The site is an open study resource. These display controls cannot enforce exam security, prevent AI use or conceal the publicly available solution bank.
 5. The optional quick round draws 10, 15 or 20 prompts from a bank of 300. The pool includes 52 questions on enhancements, SAP Fiori and SAPUI5. Choose **By plan**, **Core ABAP**, **RAP** or **ABAP + RAP**. The two dedicated pools have 40 prompts each. Each answer has a reason, a follow-up and a link to the source card. The 20-second timer is optional and can be paused. It never submits an answer or changes a score. Ask the candidate to explain why an answer changes under a different condition.
@@ -42,7 +42,7 @@ The browser parses submissions as data. It never evaluates them as JavaScript. T
 
 ### A reusable quick round
 
-Open **Pick & save questions** or **My rounds**. Filter by topic or search for a word or study ID. Check prompts in the order you want to ask them. Start the selection directly, or give it a neutral name and save it. Reopen or delete a named round in the same dialog. The browser stores only that name and ordered prompt IDs for a saved round. Avoid personal or vacancy data in names, especially on a shared device. Responses, candidate notes and the vacancy text stay out of saved rounds.
+Open **Pick & save questions** or **My rounds**. Filter by topic or search for a word or study ID. Check prompts in the order you want to ask them. Start the selection directly, or give it a neutral name and save it. Reopen or delete a named round in the same dialog. A saved round contains its name and ordered prompt IDs. Templates and rounds are local for guests and sync when signed in. Avoid personal or vacancy data in names, especially on a shared device. Responses, candidate notes and the vacancy text stay out of saved rounds.
 
 | Level | Listen for |
 | --- | --- |

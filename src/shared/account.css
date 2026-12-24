@@ -1,0 +1,177 @@
+/* Shared account controls use the same Horizon palette as the reading surface. */
+#accountMenu {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; order: 20;
+  gap: 6px; min-height: 42px; min-width: 42px; padding: 4px 7px; color: var(--deep);
+  font-size: 14px; font-weight: 580; background: transparent; border: 0; border-radius: 12px; box-shadow: none;
+}
+.questions-only #accountMenu { display: none }
+#accountMenu:hover, #accountMenu:focus-visible { background: var(--soft) }
+#accountMenu .account-avatar, #accountPanel .account-symbol {
+  border-radius: 50%; width: 34px; height: 34px; background: var(--soft); color: var(--deep);
+  display: grid; place-items: center; font-size: 13px; font-weight: 650; flex: none;
+}
+#accountMenu:is([data-state="warning"],[data-state="updates"],[data-state="pending"])::after {
+  content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+  right: 3px; bottom: 3px; background: var(--action); box-shadow: 0 0 0 2px var(--surface);
+}
+#accountMenu[data-state="warning"]::after { background: #d65b00 }
+#accountMenu[data-state="pending"]::after { background: var(--muted) }
+.learning-entry .privacy-link {
+  display: inline-flex; align-items: center; margin-inline-start: auto; min-height: 40px;
+  color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: .22em;
+}
+.learning-entry .privacy-link:hover { color: var(--deep) }
+.account-loading {
+  position: fixed; inset: auto auto 15% 50%; transform: translateX(-50%); z-index: 100;
+  margin: 0; width: max-content; max-width: 92vw; font-size: 15px; color: var(--ink);
+  padding: 12px 20px; background: var(--surface); border-radius: 12px; border: 1px solid var(--line);
+}
+#accountPanel {
+  box-sizing: border-box; position: fixed; inset: 0; padding: 0; margin: auto;
+  width: min(460px, calc(100vw - 28px)); height: fit-content; max-width: none; max-height: min(86dvh, 850px);
+  color: var(--ink); background: var(--surface); font-size: 15px; line-height: 1.5;
+  border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 14px 60px #102f5033;
+  overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain; text-align: left;
+  scroll-padding: 78px 0 16px;
+}
+#accountPanel::backdrop { background: #0c26495c }
+#accountPanel.account-wide { width: min(640px, calc(100vw - 28px)) }
+#accountPanel[open] { display: block }
+#accountPanel :is(.account-heading,.account-actions,.account-summary,.account-section,.account-row,.account-counts div) {
+  display: flex; align-items: center; gap: 10px;
+}
+#accountPanel .account-actions { flex-wrap: wrap }
+#accountPanel :is(.account-heading,.account-section,.account-row,.account-counts div) { justify-content: space-between }
+#accountPanel .account-heading {
+  position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 11px 15px 11px 22px;
+}
+#accountPanel .account-heading h2 {
+  flex: 1; margin: 0; padding: 0; color: var(--ink); letter-spacing: -.02em; text-align: left;
+  font-size: 21px; font-weight: 620; line-height: 1.24; outline: none;
+}
+#accountPanel .account-body { padding: 20px 22px 24px; display: grid; grid-template-columns: minmax(0,1fr); gap: 15px }
+#accountPanel :is(p,h3,small,dl,dd) { margin: 0; line-height: 1.52 }
+#accountPanel p { font-size: 15px; color: var(--muted) }
+#accountPanel .account-body h3 { font-size: 17px; color: var(--ink); font-weight: 620; letter-spacing: -.012em }
+#accountPanel small, #accountPanel #syncLabel { display: block; font-size: 13px; font-weight: 420; color: var(--muted) }
+#accountPanel strong { font-weight: 620 }
+#accountPanel .account-summary strong { font-size: 17px }
+#accountPanel .account-symbol { width: 46px; height: 46px }
+#accountPanel .account-body :is(:empty#syncLabel,:empty#syncActions,:empty#accountMessage) { display: none }
+#accountPanel #accountMessage:not(:empty), #accountPanel #syncActions:not(:empty) {
+  padding: 12px; border-radius: 10px; background: var(--soft); color: var(--ink);
+}
+#accountPanel #syncActions p { color: var(--ink); margin-bottom: 8px }
+#accountPanel :is(button,input,select), .self-check button, #newCollection, #cloudDraft {
+  font: inherit; font-size: 14px; letter-spacing: normal; box-sizing: border-box;
+  min-height: 40px; padding: 8px 12px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--control-line); border-radius: 10px; box-shadow: none;
+}
+#accountPanel button, .self-check button, #newCollection, #cloudDraft {
+  font-weight: 560; line-height: 1.4; color: var(--deep); cursor: pointer; white-space: normal;
+}
+#accountPanel .account-heading button {
+  font-size: 24px; font-weight: 400; flex: none; width: 40px; height: 40px; padding: 0; border: 0;
+}
+#accountPanel .account-list { border-block: 1px solid var(--line) }
+#accountPanel button.account-row {
+  border: 0; border-radius: 0; text-align: left; width: 100%; padding: 12px 4px; background: transparent;
+  color: var(--ink); font-size: 15px; min-height: 48px;
+}
+#accountPanel .account-row + .account-row { border-top: 1px solid var(--line) }
+#accountPanel .account-row > span:last-child { color: var(--action); font-size: 19px }
+#accountPanel button:disabled { opacity: .7; cursor: default }
+#accountPanel button.account-danger { color: #aa2631 }
+[data-theme=dark] #accountPanel button.account-danger { color: #ff9a9f }
+#accountPanel :is(button:not(:disabled):hover,button[aria-pressed=true]), .self-check button:hover,
+.self-check button[aria-pressed=true], #newCollection:hover, #cloudDraft:hover {
+  background: var(--soft); border-color: var(--action); color: var(--deep);
+}
+#accountPanel button.account-primary, #accountPanel button.account-primary:hover {
+  color: var(--on-action); background: var(--action); border-color: var(--action);
+}
+#accountPanel button.account-primary:hover { filter: brightness(.92) }
+#accountPanel :is(a,summary) { color: var(--deep); cursor: pointer }
+#accountPanel :is(label,summary) { font-size: 14px; font-weight: 550; line-height: 1.4 }
+#accountPanel .account-check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 8px 0 }
+#accountPanel input[type=checkbox] {
+  flex: none; min-height: 0; width: 18px; height: 18px; padding: 0; margin: 1px 0; accent-color: var(--action);
+}
+#accountPanel :is(input:not([type=checkbox]),select) { width: 100%; height: auto; max-width: 100%; margin-top: 6px; font-size: 16px }
+#accountPanel label + :is(input,select) { margin-top: -9px }
+#accountPanel .account-link { padding-block: 9px; border-bottom: 1px solid var(--line) }
+#accountPanel .account-link small { margin-block: 4px 8px }
+#accountPanel :is(.provider-buttons,.account-pair,.study-stats,.topic-choices) {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px;
+}
+#accountPanel .provider-buttons button:only-child { grid-column: 1/-1 }
+#accountPanel #emailForm { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; margin: 0 }
+#accountPanel #emailForm input { min-width: 0 }
+#accountPanel .provider-buttons.email-actions { margin-top: 8px }
+#accountPanel details .account-actions { margin-top: 10px }
+#accountPanel #loginProviders { color: var(--muted); line-height: 1.5; font-size: 14px }
+#accountPanel #loginProviders .account-check { margin-block: 6px; color: var(--ink) }
+#accountPanel .study-stats { grid-template-columns: repeat(3,minmax(0,1fr)) }
+#accountPanel .study-stats button { font-size: 14px; padding: 12px 3px }
+#accountPanel .study-stats strong { display: block; font-size: 24px; font-weight: 600 }
+#accountPanel .topic-progress summary { padding: 8px 0 }
+#accountPanel .topic-progress button {
+  display: grid; grid-template-columns: minmax(0, 1fr) 24% 58px; width: 100%; gap: 10px;
+  padding-inline: 3px; border: 0; text-align: left; align-items: center;
+}
+#accountPanel progress { width: 100%; height: 8px; accent-color: var(--action) }
+#accountPanel .topic-progress button span:last-child { color: var(--muted); text-align: right }
+#accountPanel .topic-choices { row-gap: 2px }
+#accountPanel .question-choices {
+  max-height: 32dvh; overflow-y: auto; padding: 6px 12px; border-block: 1px solid var(--line);
+}
+#accountPanel .question-choices label { padding-block: 11px }
+#accountPanel .question-choices label + label { border-top: 1px solid var(--line) }
+#accountPanel .question-choices label:has(input:checked) { color: var(--deep) }
+#accountPanel .draft-preview {
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30dvh; overflow: auto; margin: 0;
+  background: var(--control-bg); color: var(--ink); padding: 14px; font-size: 13px; border-radius: 12px;
+}
+#accountPanel .draft-preview code { white-space: inherit; color: inherit; background: transparent }
+#accountPanel code { white-space: normal; overflow-wrap: anywhere }
+#accountPanel :is(button,a,select,input,summary):focus-visible, .self-check button:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+.focused-card .self-check { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin: 22px 0 }
+.focused-card .self-check button { color: var(--muted); font-size: 14px; min-height: 38px; padding: 6px 10px }
+.focused-card .self-check button[aria-pressed=true] { border-color: var(--action); background: var(--soft); color: var(--deep) }
+#saveToList { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; margin-left: auto; color: var(--deep) }
+#saveToList .topic-icon { width: 17px; height: 17px }
+#newCollection { margin: 12px 0 }
+@media (max-width: 1240px) {
+  #accountMenu .account-label { display: none }
+  #accountMenu { width: 42px; padding-inline: 2px }
+}
+@media (max-width: 510px) {
+  .shell-head h1, body.reader-open .shell-head h1 { width: 32px }
+  .shell-head #brandHome span { display: none }
+  #accountPanel .account-body { padding: 16px; gap: 12px }
+  #accountPanel :is(input:not([type=checkbox]),select) { font-size: 17px; min-height: 44px }
+  #accountPanel :is(label,summary) { font-size: 15px }
+  #accountPanel #submitEmail { min-height: 44px; font-size: 15px }
+  #accountPanel .account-heading { padding: 9px 10px 9px 16px }
+  #accountPanel .account-heading h2 { font-size: 19px }
+  #accountPanel .topic-choices { grid-template-columns: 1fr }
+  #accountPanel .study-stats button { font-size: 12px; overflow-wrap: anywhere }
+  #accountPanel .study-stats strong { font-size: 20px }
+  #accountPanel .provider-buttons { grid-template-columns: 1fr }
+  .focused-card .self-check { gap: 5px }
+  .focused-card .self-check button { font-size: 13px; padding-inline: 7px }
+  #saveToList { margin-left: 0 }
+}
+@media (max-width: 370px) {
+  .shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) { min-width: 36px; width: 36px }
+  .shell-head .app-bar { gap: 0 }
+  .shell-head .app-bar .language-picker { margin-inline: 0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #accountPanel[open] { animation: account-open .15s ease-out }
+  @keyframes account-open { from { opacity: 0; transform: translateY(3px) } }
+}
+@media print { #accountMenu, #accountPanel, .self-check { display: none !important } }

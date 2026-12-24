@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy and cookies · ABAP Interview Studio</title>
+  <style>
+    :root { color-scheme: light dark; --paper: #fff; --text: #142d44; --link: #064ea8; --rule: #dce4ec }
+    @media (prefers-color-scheme:dark) { :root { --paper: #121b25; --text: #edf4fc; --link: #9dcaff; --rule: #374b61 } }
+    body { font: 1.05rem/1.65 system-ui, sans-serif; max-width: 46rem; margin: auto; padding: 1.5rem;
+      background: var(--paper); color: var(--text); overflow-wrap: anywhere }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 1rem }
+    nav a:first-child { margin-right: auto; font-weight: 650 }
+    h1 { font-size: 1.9rem; line-height: 1.25; letter-spacing: -.025em }
+    h2 { font-size: 1.18rem; margin-top: 1.8rem; line-height: 1.35 }
+    a { color: var(--link); text-underline-offset: .15em }
+    code { font-size: .94em }
+    #ru:not(:target), main:has(#ru:target) #en { display: none }
+    :target { scroll-margin-top: 6rem }
+  </style>
+</head>
+<body>
+  <nav aria-label="Library and language"><a href="START_HERE.html">ABAP Interview Studio</a><a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a></nav>
+  <main>
+    <article id="en">
+      <h1>Privacy and cookies</h1>
+      <p>You can read the entire library, search and practise without an account. The application uses no advertising or analytics cookies.</p>
+      <h2>Guest data</h2>
+      <p>Bookmarks, preferences, ratings, saved lists and practice results are stored in this browser when you use those features. Guest reading history stays in the current page unless you enable it. The offline edition keeps progress on the device. Use Account → Privacy and cookies to change this choice or clear guest data. Anyone using this browser profile may see local records.</p>
+      <h2>Sign-in and synchronization</h2>
+      <p>When you choose Google or GitHub, you visit that provider to sign in. The account service uses a provider identifier, verified email and display name. It does not collect your provider password or store its access and refresh tokens. Signing in does not import local records. Import only your own data.</p>
+      <p>If you choose email and password, Studio sends those details over HTTPS to Firebase Authentication for password verification and transactional emails. Studio does not store passwords. Verify your email before signing in. You may cancel a pending signup on the sign-in form. Deleting your verified account also deletes its Firebase password identity.</p>
+      <p>Cloudflare hosts the site and processes requests. Cloudflare D1 stores your profile, session records and synced data to provide the account you request. This includes reading history, preferences, ratings, quiz and coding progress, saved collections, plans and rapid rounds. Code is saved only when you explicitly save a draft. Candidate mode has no account controls. Avoid personal or confidential content in draft code and titles.</p>
+      <h2>Cookies and security</h2>
+      <p>Temporary cookies for OAuth state and the device choice last up to 10 minutes. A protected session cookie authenticates requests. The <code>studio_signed</code> flag indicates when to load an account. Normal sign-in uses browser-session cookies. Choosing to stay signed in allows up to seven days between renewals. Browser session restore may retain session cookies. Sign out on shared devices.</p>
+      <p>The sign-in service limits requests using short-lived, pseudonymous counters. Like other web hosts, Cloudflare processes network details, including IP addresses, to deliver and protect the service.</p>
+      <h2>Sharing and optional AI matching</h2>
+      <p>Anyone with a collection link can read and copy a snapshot of the question IDs, without your account, title, ratings or progress. Links expire after seven days. Revoke them under Account → Shared links. Revocation does not erase someone else’s copy.</p>
+      <p>The optional AI assistant sends the text you submit to the Cloudflare matching service. Remove personal and confidential details first. Job descriptions, interviewer notes and candidate evaluations are excluded from account sync.</p>
+      <h2>Your controls</h2>
+      <p>Account → Sign-in and security lets you end other sessions, download your data or delete the account. Synced records stay until you remove them or delete your account. Deletion removes active records and links. Temporary recovery copies may remain for the hosting provider’s backup period. Guest data is separate.</p>
+      <p>Project maintainer and contact — <a href="https://github.com/Rykhard" rel="noreferrer">Rykhard</a>. Use a private channel for personal information. See the privacy notices from <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare</a>, <a href="https://policies.google.com/privacy" rel="noreferrer">Google</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub</a>.</p>
+    </article>
+    <article id="ru" lang="ru">
+      <h1>Данные и cookies</h1>
+      <p>Всю библиотеку, поиск и практику можно использовать без аккаунта. Приложение не устанавливает рекламные и аналитические cookies.</p>
+      <h2>Гостевой режим</h2>
+      <p>Когда вы пользуетесь закладками, настройками, оценками, подборками и практикой, браузер хранит эти данные на устройстве. История чтения гостя по умолчанию остаётся на открытой странице. В автономной версии прогресс хранится на устройстве. В разделе «Аккаунт → Данные и cookies» можно включить сохранение истории и очистить данные гостя. Локальные записи доступны другим пользователям этого профиля браузера.</p>
+      <h2>Вход и синхронизация</h2>
+      <p>При выборе Google или GitHub открывается страница входа соответствующего сервиса. Для аккаунта используются идентификатор пользователя, подтверждённая почта и имя. Приложение не получает ваш пароль и не хранит токены доступа и обновления внешнего сервиса. Вход не переносит гостевые записи автоматически. Переносите только свои данные.</p>
+      <p>Если выбран вход по почте и паролю, Studio передаёт эти данные по HTTPS в Firebase Authentication для проверки пароля и отправки служебных писем. Studio не хранит пароли. Перед входом подтвердите почту. Незавершённую регистрацию можно отменить в форме входа. Удаление подтверждённого аккаунта включает удаление учётной записи с паролем в Firebase.</p>
+      <p>Cloudflare размещает сайт и обрабатывает запросы. Для работы аккаунта в Cloudflare D1 сохраняются профиль, сессии, история чтения, настройки, оценки, результаты квизов и задач, подборки, планы и блицы. Код попадает туда только по кнопке сохранения черновика. В режиме кандидата управление аккаунтом недоступно. Не включайте в названия и черновики персональные и конфиденциальные данные.</p>
+      <h2>Cookies и безопасность</h2>
+      <p>Временные cookies для проверки входа и выбора срока сессии действуют до 10 минут. Защищённая cookie подтверждает сессию. Флаг <code>studio_signed</code> сообщает сайту, когда загружать аккаунт. Обычный вход действует в рамках сессии браузера. По вашему выбору он продлевается на срок до семи дней. Браузер может восстанавливать сессионные cookies. На общем устройстве выходите из аккаунта.</p>
+      <p>Для ограничения частоты запросов используются временные счётчики с псевдонимными идентификаторами. Для доставки страниц и защиты сайта Cloudflare обрабатывает сетевые данные, включая IP-адреса.</p>
+      <h2>Общие ссылки и ИИ-помощник</h2>
+      <p>Любой, у кого есть ссылка на подборку, может прочитать и скопировать выбранные вопросы. Ваши имя, название подборки, оценки и прогресс скрыты. Ссылка действует семь дней. Отозвать её можно в разделе «Аккаунт → Ссылки на подборки». Чужая копия при этом сохранится.</p>
+      <p>При использовании ИИ-помощника отправленный текст передаётся сервису подбора Cloudflare. Удалите из текста персональные и конфиденциальные сведения. Описание вакансии, заметки интервьюера и оценка кандидата не синхронизируются с аккаунтом.</p>
+      <h2>Как управлять данными</h2>
+      <p>В разделе «Аккаунт → Вход и безопасность» можно завершить другие сессии, скачать свои данные и удалить аккаунт. Записи хранятся до удаления вами или удаления аккаунта. При удалении аккаунта действующие записи и ссылки удаляются. Резервные копии могут оставаться в течение срока восстановления у хостинга. Данные гостя хранятся отдельно.</p>
+      <p>Ответственный за проект и контакт для связи — <a href="https://github.com/Rykhard" rel="noreferrer">Rykhard</a>. Не публикуйте личные данные в открытых обсуждениях. Правила обработки данных у поставщиков — <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare</a>, <a href="https://policies.google.com/privacy" rel="noreferrer">Google</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

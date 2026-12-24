@@ -93,19 +93,36 @@ def exercises(root, questions):
     return result
 
 
+def account_script(root):
+    # Defer constructing the catalog sets until a guest explicitly requests a transfer.
+    shared = root / 'src/shared'
+    schema = (shared / 'account-data.mjs').read_text(encoding='utf-8')
+    require(schema.count('export function accountSchema(') == 1, 'account validation contract')
+    ids = json.dumps(read(root / 'server/accounts/ids.json'), separators=(',', ':')).replace('<', '\\u003c')
+    return '\n'.join([
+        schema.replace('export function accountSchema(', 'function accountSchema('),
+        'let deviceSchema;',
+        'const guestSchema = () => deviceSchema ??= accountSchema(' + ids + ');',
+        *((shared / name).read_text(encoding='utf-8') for name in ('sync.js', 'account.js', 'account-panel.js')),
+    ])
+
+
 def page(root, name, title, source_name, data, programs):
     def source(filename):
-        folder = 'shared' if filename.startswith(('tools-', 'technical-text.')) or filename in ('search-terms.js', 'typography.css', 'theme.css') else name
+        folder = 'shared' if filename.startswith(('tools-', 'technical-text.', 'account')) or filename in ('search-terms.js', 'typography.css', 'theme.css') else name
         return (root / 'src' / folder / filename).read_text(encoding='utf-8-sig')
 
     reading = name == 'interview'
     helpers = ['technical-text.js'] if reading else []
     styles = ['technical-text.css'] if reading else []
-    script = '\n'.join(source(file) for file in ('search-terms.js', 'tools-common.js', *helpers, *programs))
-    css = '\n'.join(source(file) for file in ('typography.css', 'theme.css', 'tools-common.css', *styles, source_name + '.css'))
+    account = account_script(root)
+    tool = '\n'.join(source(file) for file in ('search-terms.js', 'tools-common.js', *helpers, *programs))
+    script = account + '\nStudioAccount.start(localStorage => {\n' + tool + '\n});'
+    css = '\n'.join(source(file) for file in ('typography.css', 'theme.css', 'tools-common.css', *styles, source_name + '.css', 'account.css'))
     require('</script' not in script.lower() and '</style' not in css.lower(), name + ' unsafe embed')
     payload = json.dumps({'page': name, **data}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = (source('tools-template.html')
+            .replace('__TOOL_NAME__', name)
             .replace('__PAGE_TITLE__', title)
             .replace('__TOOL_CSS__', css)
             .replace('__PROGRAM__', script)
@@ -160,14 +177,24 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
     return {'topics': titles, 'questions': prompts, 'rapid': rapid, 'exercises': short_tasks}
 
 
-def build_tools(root, modules, russian, topics, learning):
+def build_tools(root, modules, russian, topics, learning, quiz_items):
     en = {q['id']: q for m in modules for q in m['questions']}
     ru = {q['id']: q for m in russian['study-data'] for q in m['questions']}
     tasks = exercises(root, en)
     linked = {qid for task in tasks for qid in task['related']}
     related = {key: {'en': en[key]['question'], 'ru': ru[key]['question']} for key in sorted(linked)}
+    interview = interview_data(root, topics, russian, en, ru, learning, tasks)
+    # The account service accepts only catalog IDs. The server never needs question text.
+    ids = {
+        'questions': sorted(en),
+        'topics': sorted(topic['id'] for topic in topics),
+        'quizzes': sorted(item['id'] for item in quiz_items),
+        'rapid': sorted(item['questionId'] for item in interview['rapid']),
+        'exercises': sorted(task['id'] for task in tasks),
+    }
+    (root / 'server/accounts/ids.json').write_text(
+        json.dumps(ids, indent=2) + '\n', encoding='utf-8', newline='\n')
     page(root, 'coding', 'Live coding', 'live-coding', {'tasks': tasks, 'topics': related},
          ['abap-simulator.js', 'live-coding.js'])
-    page(root, 'interview', 'Interviewer', 'interviewer',
-         interview_data(root, topics, russian, en, ru, learning, tasks),
+    page(root, 'interview', 'Interviewer', 'interviewer', interview,
          ['interview-planner.js', 'interviewer.js'])

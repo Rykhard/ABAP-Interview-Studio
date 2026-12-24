@@ -6,7 +6,7 @@ from pathlib import Path
 
 from build_readme import write_readme
 from build_sources import heading_anchor, question_path, write_sources
-from build_tools import build_tools
+from build_tools import account_script, build_tools
 from code_examples import load_examples, write_example_guide
 from diagram_assets import build_diagram_assets, diagram_theme_css, pack_diagrams
 from guided_lessons import load_lessons, write_lesson_guide
@@ -88,7 +88,9 @@ def library_script(root):
         (root / 'src/shared/search-terms.js').read_text(encoding='utf-8'),
         (root / 'src/shared/technical-text.js').read_text(encoding='utf-8'),
     ))
-    return bootstrap + '\n{\n' + app + '\n}'
+    account = account_script(root)
+    app += '\n' + source('studio-personal.js') + '\nmountStudyAccount();'
+    return bootstrap + '\n' + account, '{\n' + app + '\n}'
 
 
 def library_styles(root):
@@ -104,6 +106,7 @@ def library_styles(root):
             (root / 'src/shared/theme.css').read_text(encoding='utf-8'),
             (root / 'src/shared/technical-text.css').read_text(encoding='utf-8'),
             sheets('horizon', 'reading'),
+            (root / 'src/shared/account.css').read_text(encoding='utf-8'),
         )),
         '__MOTION_CSS__': sheets('motion'),
         '__CODE_CSS__': sheets('code-examples'),
@@ -135,10 +138,13 @@ def write_studio(root, modules, visual_metadata, quiz_items):
         'study-data': modules, 'code-data': examples, 'lesson-data': lessons,
     }, russian)
     translations = read_json(root / 'content/ru/ui.json')
+    build_tools(root, modules, russian, topics, learning, quiz_items)
+    helpers, application = library_script(root)
     template = (root / 'src/library/template.html').read_text(encoding='utf-8-sig')
     values = {
         **library_styles(root),
-        '__APP__': library_script(root),
+        '__APP_HELPERS__': helpers,
+        '__APP__': application,
         '__OPENING_TOPICS__': opening_directory(learning['skills'], topics, russian['topic-data']),
         '__SHARED_DATA__': payload(shared),
         '__DATA__': payload(compact['study-data']),
@@ -163,7 +169,6 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     if re.search(r'__(?!INSTANCE__)[A-Z][A-Z_]+__', template):
         raise ValueError('Unresolved application template token')
     (public / 'START_HERE.html').write_text(template, encoding='utf-8', newline='\n')
-    build_tools(root, modules, russian, topics, learning)
     write_topic_map(public, modules, topics, learning)
     write_readme(root, topics, questions, visual_metadata, quiz_items, lessons, examples)
     return write_sources(public, modules, topics, examples, lessons)

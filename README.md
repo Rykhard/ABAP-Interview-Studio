@@ -10,7 +10,7 @@ An English and Russian study library for SAP developers and technical interviewe
 
 ## Find a question
 
-Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13), [MCP](https://abap-interview-studio.pages.dev/#q-AI-04) or [a CDS annotation](https://abap-interview-studio.pages.dev/#q-FIORI-03). Sort topics by subject, title or question count. Save a shortlist and return to it in the same browser.
+Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13), [MCP](https://abap-interview-studio.pages.dev/#q-AI-04) or [a CDS annotation](https://abap-interview-studio.pages.dev/#q-FIORI-03). Sort topics by subject, title or question count. Save a shortlist, mark what you know and use **My learning** to choose your level, topics and next questions.
 
 - **Quick view** reveals the answer and a pitfall inside search results.
 - **Focus** opens a question with its list alongside it. Use the left and right arrow keys to move through the list. **Zen** hides navigation while you read.
@@ -31,8 +31,16 @@ The [study plan](public/study/Study_Plan.md) helps navigate 75 sections. Explore
 ## Practice and interviews
 
 - **[Live coding](https://abap-interview-studio.pages.dev/coding)** opens with three short paths for internal tables, [SQL joins](https://abap-interview-studio.pages.dev/coding#DBQ-03) and [RAP EML](https://abap-interview-studio.pages.dev/coding#EMLX-01). All 119 exercises and 1,063 test cases remain available. Try a solution and inspect each result. The browser runs a limited ABAP interpreter. Verify production code on the target SAP release.
-- **[Interviewer](https://abap-interview-studio.pages.dev/interview)** builds an editable plan for Junior, Middle, Senior or Architect roles. Add a coding task or a round of 10, 15 or 20 prompts from a bank of 300 yes/no questions. Use Core ABAP, RAP, both or the interview plan. Select and save your own question order locally. Each prompt includes a reason and a follow-up.
+- **[Interviewer](https://abap-interview-studio.pages.dev/interview)** builds an editable plan for Junior, Middle, Senior or Architect roles. Add a coding task or a round of 10, 15 or 20 prompts from a bank of 300 yes/no questions. Use Core ABAP, RAP, both or the interview plan. Save a template or choose your own rapid round. Each prompt includes a reason and a follow-up.
 - The [tool guide](public/docs/Interview_Tools.md) explains what stays in memory and how to share a question without showing the answer. The optional [job assistant](public/docs/Job_Preparation.md) uses a separate hosted service.
+
+## Keep your place
+
+Reading works without registration. Guests keep bookmarks, study settings, collections and results in their browser. Guest reading history is optional. Open **Account → Privacy and cookies** to manage this device.
+
+On the hosted site, **Account** lists the sign-in methods the operator has enabled. A signed-in reader can sync study progress and templates across devices, import guest data by choice and save individual coding drafts. Share a read-only list of questions for seven days or revoke the link sooner. Interview notes, vacancy text and candidate responses stay outside the account.
+
+[Privacy notice](https://abap-interview-studio.pages.dev/privacy) · [Account setup and recovery](server/accounts/README.md)
 
 ## Take it offline
 
@@ -54,7 +62,7 @@ Choose one full Anki edition. For illustrated cards, copy the PNG files from `pu
 | [`src/`](src/) | [Product brief](src/PRODUCT.md), [design notes](src/DESIGN.md), library, coding editor, interviewer and shared search |
 | [`public/`](public/) | Offline entry pages, study guides, print editions, diagrams and [references](public/review/Sources.md) |
 | [`scripts/`](scripts/) | Content builders, illustrations and publication checks |
-| [`functions/`](functions/) and [`server/`](server/) | Optional Pages API, matching logic and D1 schema |
+| [`functions/`](functions/) and [`server/`](server/) | Optional Pages services, Better Auth, catalog validation and D1 migrations |
 | [`tests/`](tests/) | Browser scenarios, unit checks, evaluation fixtures and local preview server |
 | [`.github/`](.github/) | Quality workflow, contribution template and [security policy](.github/SECURITY.md) |
 

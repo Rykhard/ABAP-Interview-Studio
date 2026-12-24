@@ -14,7 +14,9 @@ The [library](../START_HERE.html), [coding workspace](../coding.html) and [inter
 | Live coding | `content/coding/`, `src/coding/` | Exercise data, editor and bounded ABAP interpreter |
 | Interviewer | `content/interview/`, `src/interview/` | Local ranking, editable plans and rapid rounds |
 | Diagrams | `scripts/illustrations/`, `public/visuals/`, `scripts/diagram_assets.py` | Accessible descriptions, SVG validation, shared markup and language variants |
-| Optional service | `functions/api/`, `server/` | Match an anonymous role description to existing question IDs |
+| Optional job assistant | `functions/api/prepare-job.js`, `server/` | Match anonymous requirements to existing question IDs |
+| Optional accounts | `functions/api/account/`, `functions/api/auth/`, `server/accounts/` | Handle identity, study data, optional drafts and shared lists |
+| Storage adapter | `src/shared/account.js`, `src/shared/sync.js` | Separate guest storage from a signed-in workspace and reconcile concurrent changes |
 | Offline edition | `public/` | All portable pages, guides, illustrations, downloads and public documentation |
 | Tests | `tests/` | Browser and unit checks, local preview and synthetic evaluation fixtures |
 
@@ -33,7 +35,13 @@ The main page caches parsed JSON and prepares its bilingual search index during 
 
 The sidebar updates the open sections and selection in place. Explicitly opening another branch leaves the previous one open, so the control stays under the pointer. The library still accepts earlier links to the workflow sections. A topic and its short answers share the same left edge. Zen centers the reader without the sidebar.
 
-Saved questions, private collections, preferences and progress belong to the current browser and origin. The [job assistant](Job_Preparation.md) sends text only on submission. Interview planning and live coding run locally. On the hosted site the browser runs the interpreter in a dedicated Web Worker with a timeout. The offline page runs the same interpreter with operation limits. Drafts and interview notes stay in page memory.
+The static library and its search index load without an account API call for guests. Bookmarks, collections, preferences and progress use browser storage. Hosted guest reading history is opt-in. The portable files keep their own local state.
+
+An authenticated request uses a Better Auth session and the independent `USER_DB` binding. A hint cookie only tells the page to request a session. The service derives the owner from the verified session, checks each request and returns study data without code drafts. Signed-in data lives in page memory. Importing local records requires a separate action. The build shares one catalog-aware validation contract across the browser and the server.
+
+Edits are grouped for a short interval. A conditional SQL write accepts only the version the reader last saw. A stale page loads the newer record, merges independent edits and asks before replacing conflicting changes. The UI shows pending edits, retries, conflicts and remote changes. A saved draft has its own version. A read-only share contains just a snapshot of question IDs and expires after seven days.
+
+The [job assistant](Job_Preparation.md) sends text only on submission. The interviewer ranks questions locally. The hosted coding simulator uses a dedicated Web Worker with a timeout. Portable files run the same interpreter with operation limits. Interview notes and responses stay in memory. A signed-in learner may explicitly save one coding draft at a time. See the [privacy notice](../privacy.html) for storage choices.
 
 ## Maintenance boundaries
 
