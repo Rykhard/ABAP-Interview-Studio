@@ -41,6 +41,24 @@ test('search stays lazy, ranks related answers first and respects acronym bounda
   assert.equal(vm.runInContext("globalMatches('rap05').length", context), 1);
 });
 
+test('direct terms use the same order as full results without starting the bilingual index', () => {
+  const context = searchContext();
+  context.curriculum.questions = {
+    'RAP-05': {keywords: ['save sequence', 'sequence', 'save sequence']},
+    'A-02': {keywords: ['sequence']},
+    'A-04': {keywords: ['#FILTER', 'select']}
+  };
+  const run = script => vm.runInContext(script, context);
+  const hits = ['save sequence', 'sequence', '#FILTER', 'unrelated', '$select'].map(query => {
+    context.input = query;
+    return Array.from(run('directMatches(input)'), row => row.q.id);
+  });
+  assert.equal(run('searchIndex'), undefined);
+  assert.deepEqual(hits, [['RAP-05'], ['A-02','RAP-05'], ['A-04'], [], []]);
+  assert.deepEqual(Array.from(run("globalMatches('sequence')"), row => row.q.id), hits[1]);
+  assert.deepEqual(Array.from(run("globalMatches('#FILTER')"), row => row.q.id), hits[2]);
+});
+
 test('indexing yields, pauses in hidden tabs and reuses work when an early query arrives', () => {
   for (const nativeIdle of [false, true]) {
     const context = searchContext();

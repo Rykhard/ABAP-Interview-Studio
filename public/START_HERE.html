@@ -6803,6 +6803,39 @@ const searchSubjects=new Map(Object.entries({
 }));
 let searchIndex,previousSearch,indexBuilder;
 const searchVocabulary=new Map();
+// A small directory of editor-selected terms is independent of the full text index.
+// A direct label has the highest rank in globalMatches, even when it is an alias.
+const searchLabels=new Map();
+let directDirectory;
+function questionLabels(q){
+ if(!searchLabels.has(q.id)){
+  searchLabels.set(q.id,StudyTerms.concepts(curriculum.questions[q.id]?.keywords));
+ }
+ return searchLabels.get(q.id);
+}
+function searchSymbols(input){
+ return input.toLowerCase().match(/[%$][a-z_]\w*|#(?:filter(?:_and_result)?|result|check|change_set|isolated|for_action|composite)\b/g)||[];
+}
+function directMatches(input){
+ const phrase=input.trim().slice(0,160);
+ if(!phrase)return [];
+ if(!directDirectory){
+  directDirectory=new Map();
+  for(const q of all){
+   for(const label of new Set(questionLabels(q))){
+    if(!label)continue;
+    if(!directDirectory.has(label))directDirectory.set(label,[]);
+    directDirectory.get(label).push(q);
+   }
+  }
+  for(const rows of directDirectory.values())rows.sort((a,b)=>compareStudyIds(a.id,b.id));
+ }
+ const key=searchSymbols(phrase).length?phrase.toLowerCase():StudyTerms.concepts([phrase])[0];
+ const questions=directDirectory.get(key);
+ if(!questions)return [];
+ const terms=StudyTerms.terms(searchTokens(phrase));
+ return questions.slice(0,searchLimit).map(q=>({q,terms,match:{label:uiLabel('Answer'),text:q.answer}}));
+}
 function makeSearchField(label,text,weight,substantive=true,codeExample=''){
  const words=text?searchTokens(text):[],keys=new Set(words);
  for(const key of keys)searchVocabulary.set(key,(searchVocabulary.get(key)||0)+1);
@@ -6836,7 +6869,7 @@ function* indexedQuestions(){
  for(const q of all){
   const alternate=alternateSearchQuestions.get(q.id)||{};
   const subject=q.id.split('-')[0];
-  const labels=StudyTerms.concepts(curriculum.questions[q.id]?.keywords);
+  const labels=questionLabels(q);
   const category={ARCH:'architecture architect',OO:'oop',PAT:'pattern',SQL:'query запрос',TEST:'testing'}[subject]||'';
   const fields=[
    [uiLabel('Question'),q.question,160],[uiLabel('Answer'),q.answer,112],[uiLabel('Example'),q.detail,94],[uiLabel('Common mistake'),q.pitfall,66],
@@ -6893,7 +6926,7 @@ function globalMatches(query){
  const input=String(query).slice(0,160).trim().replace(/^#q-(?=[a-z]+-?\d+$)/i,'');
  const words=searchTokens(input);
  if(!words.length)return [];
- const symbols=input.toLowerCase().match(/[%$][a-z_]\w*|#(?:filter(?:_and_result)?|result|check|change_set|isolated|for_action|composite)\b/g)||[];
+ const symbols=searchSymbols(input);
  const key=words.join(' ')+'|'+symbols.join(' ');
  if(previousSearch?.key===key)return previousSearch.matches;
  const id=StudyTerms.identifier(words.join(' '));
@@ -6986,21 +7019,50 @@ function searchHighlight(text,terms){
  if(!terms.length)return esc(text);
  return text.split(/([\p{L}\p{N}]+)/gu).map((part,i)=>i%2&&searchIncludes(part,terms)?'<mark>'+esc(part)+'</mark>':esc(part)).join('');
 }
-function renderGlobalSearch(){
+function resultItems(items){
+ return items.map(({q,match,terms})=>`<li><button class="search-result" data-search-result="${q.id}"${match.codeExample?` data-search-code="${esc(match.codeExample)}"`:''}><span class="search-result-meta">${q.id} &middot; ${esc(q.topicTitle)} / ${esc(q.sectionTitle)}</span><strong>${searchHighlight(q.question,terms)}</strong><span class="search-snippet"><span class="match-label">${esc(match.label)}</span> ${searchHighlight(searchExcerpt(match.text,terms),terms)}</span></button>${reader.quickButton(q.id)}</li>`).join('');
+}
+function resultGroup(tier,items,early=false){
+ if(!items.length)return '';
+ const heading=['Closest matches','All search words','Broader matches'][tier];
+ return `<section class="search-match-group" data-match-tier="${tier}"${early?' data-early':''}><h3>${uiLabel(heading)}</h3><ol class="search-results">${resultItems(items)}</ol></section>`;
+}
+function renderGlobalSearch(completeEarly=false){
  const matches=globalMatches(searchQuery),strong=matches.filter(item=>item.tier<2),broader=matches.filter(item=>item.tier===2);
  const pool=strong.length&&!searchShowBroader?strong:matches,shown=pool.slice(0,searchLimit);
- const resultList=items=>`<ol class="search-results">${items.map(({q,match,terms})=>`<li><button class="search-result" data-search-result="${q.id}"${match.codeExample?` data-search-code="${esc(match.codeExample)}"`:''}><span class="search-result-meta">${q.id} &middot; ${esc(q.topicTitle)} / ${esc(q.sectionTitle)}</span><strong>${searchHighlight(q.question,terms)}</strong><span class="search-snippet"><span class="match-label">${esc(match.label)}</span> ${searchHighlight(searchExcerpt(match.text,terms),terms)}</span></button>${reader.quickButton(q.id)}</li>`).join('')}</ol>`;
  $('clearGlobalSearch').hidden=!searchQuery;
  $('globalSearchCount').textContent=searchQuery.trim()?(studioLocale==='ru'?`Найдено: ${localeCount(matches.length,'question')}. Поиск по всем темам (${topics.length}).`:`${matches.length} ${matches.length===1?'question':'questions'} found across all ${topics.length} topics`):(studioLocale==='ru'?`Поиск по библиотеке: ${localeCount(all.length,'question')}, ответы, уроки, примеры и источники.`:`Search all ${all.length} questions, answers, guided lessons, examples and references.`);
  if(matches[0]?.corrected?.length)$('globalSearchCount').textContent+=' · '+uiLabel('Spelling suggestion')+' — '+matches[0].corrected.join(', ');
- $('globalResults').innerHTML=!searchQuery.trim()?`<div class="search-empty"><h3>${uiLabel('Find a concept, not just a topic')}</h3><p>${uiLabel('Try a question ID, an acronym or a few words.')}</p><div class="search-examples">${['RAP save','OData vs RFC','Fiori elements','SELECT SINGLE','ARCH-01'].map(term=>`<button data-search-example="${esc(term)}">${esc(term)}</button>`).join('')}</div><p class="small subtle">${uiLabel('Topic, difficulty and practice filters do not limit this search.')}</p></div>`:!matches.length?`<div class="search-empty"><h3>${uiLabel('No matching questions')}</h3><p>${uiLabel('Try fewer words, an acronym such as EML or RFC, or a question ID. You are already searching every topic.')}</p></div>`:`${[0,1,2].map(tier=>{const items=shown.filter(item=>item.tier===tier);return items.length?`<section class="search-match-group" data-match-tier="${tier}"><h3>${[uiLabel('Closest matches'),uiLabel('All search words'),uiLabel('Broader matches')][tier]}</h3>${resultList(items)}</section>`:'';}).join('')}${strong.length&&broader.length&&(searchShowBroader||shown.length>=strong.length)?`<button class="search-broader" data-search-broader aria-expanded="${searchShowBroader}">${searchShowBroader?uiLabel('Hide broader matches'):uiLabel('Show broader matches')} (${broader.length})</button>`:''}`;
+ const empty=!searchQuery.trim()?`<div class="search-empty"><h3>${uiLabel('Find a concept, not just a topic')}</h3><p>${uiLabel('Try a question ID, an acronym or a few words.')}</p><div class="search-examples">${['RAP save','OData vs RFC','Fiori elements','SELECT SINGLE','ARCH-01'].map(term=>`<button data-search-example="${esc(term)}">${esc(term)}</button>`).join('')}</div><p class="small subtle">${uiLabel('Topic, difficulty and practice filters do not limit this search.')}</p></div>`:!matches.length?`<div class="search-empty"><h3>${uiLabel('No matching questions')}</h3><p>${uiLabel('Try fewer words, an acronym such as EML or RFC, or a question ID. You are already searching every topic.')}</p></div>`:'';
+ const results=$('globalResults');
+ const extra=strong.length&&broader.length&&(searchShowBroader||shown.length>=strong.length)?`<button class="search-broader" data-search-broader aria-expanded="${searchShowBroader}">${searchShowBroader?uiLabel('Hide broader matches'):uiLabel('Show broader matches')} (${broader.length})</button>`:'';
+ // Extend the current list in place. A focused result or an open Quick View
+ // must survive the transition from an exact hit to the complete matches.
+ const early=completeEarly?[...results.querySelectorAll('[data-early] [data-search-result]')]:[];
+ const append=early.length && early.every((button,i)=>shown[i]?.tier===0 && shown[i].q.id===button.dataset.searchResult);
+ const groups=[0,1,2].map(tier=>shown.filter(item=>item.tier===tier));
+ if(append){
+  const first=results.querySelector('[data-early]');
+  first.removeAttribute('data-early');
+  first.querySelector('ol').insertAdjacentHTML('beforeend',resultItems(groups[0].slice(early.length)));
+  results.insertAdjacentHTML('beforeend',resultGroup(1,groups[1])+resultGroup(2,groups[2])+extra);
+ }else{
+  results.innerHTML=empty || groups.map((items,tier)=>resultGroup(tier,items)).join('')+extra;
+ }
  $('moreSearchResults').hidden=pool.length<=shown.length;$('moreSearchResults').textContent=`${studioLocale==='ru'?`Ещё результаты (${shown.length} из ${pool.length})`:`Show more results (${shown.length} of ${pool.length})`}`;
  document.querySelector('[data-search-broader]')?.addEventListener('click',()=>{searchShowBroader=!searchShowBroader;searchLimit=searchShowBroader?Math.max(searchLimit,strong.length+20):20;renderGlobalSearch();document.querySelector('[data-search-broader]')?.focus();});
  document.querySelectorAll('[data-search-example]').forEach(b=>b.onclick=()=>{$('globalSearchInput').value=b.dataset.searchExample;updateGlobalSearch();$('globalSearchInput').focus();});
- document.querySelectorAll('[data-search-result]').forEach(b=>b.onclick=()=>{searchDestination=b.dataset.searchResult;
-  if(b.dataset.searchCode){exampleChoices.set(searchDestination,b.dataset.searchCode);studyViewChoices.set(searchDestination,'developer');}
-  $('searchDialog').close();});
 }
+$('globalResults').addEventListener('click',event=>{
+ const button=event.target.closest('[data-search-result]');
+ if(!button)return;
+ searchDestination=button.dataset.searchResult;
+ if(button.dataset.searchCode){
+  exampleChoices.set(searchDestination,button.dataset.searchCode);
+  studyViewChoices.set(searchDestination,'developer');
+ }
+ $('searchDialog').close();
+});
 // A reader can type while the two-language index is still being prepared.
 // Finish the same iterator in small tasks and only display the latest query.
 let searchTimer=0, searchFrame=0, searchIntent='';
@@ -7041,7 +7103,7 @@ function finishPendingSearch(){
  if(!advanceSearchIndex())return;
  const intent=searchIntent;
  cancelPendingSearch();
- renderGlobalSearch();
+ renderGlobalSearch(true);
  if(document.activeElement!==input)return;
  const first=$('globalResults').querySelector('[data-search-result]');
  if(intent==='open')first?.click();
@@ -7056,13 +7118,15 @@ function showLatestSearch(){
   return;
  }
  searchIntent='';
- if(searchTimer)return;
  $('clearGlobalSearch').hidden=false;
  $('moreSearchResults').hidden=true;
- $('globalResults').replaceChildren();
+ const exact=directMatches(term);
  $('globalResults').setAttribute('aria-busy','true');
- $('globalSearchCount').textContent=studioLocale==='ru'?'Поиск по всем темам…':'Searching all topics…';
- queueSearchTurn();
+ $('globalResults').innerHTML=resultGroup(0,exact,true);
+ $('globalSearchCount').textContent=exact.length
+  ? (studioLocale==='ru'?'Ищем другие совпадения…':'Looking for more matches…')
+  : (studioLocale==='ru'?'Поиск по всем темам…':'Searching all topics…');
+ if(!searchTimer)queueSearchTurn();
 }
 function updateGlobalSearch(){
  $('searchDialog').scrollTop=0;
@@ -7102,8 +7166,9 @@ $('searchDialog').addEventListener('close',()=>{
 });
 $('globalSearchForm').onsubmit=e=>{
  e.preventDefault();
- if(searchTimer){searchIntent='open';return;}
- $('globalResults').querySelector('[data-search-result]')?.click();
+ const first=$('globalResults').querySelector('[data-search-result]');
+ if(first)first.click();
+ else if(searchTimer)searchIntent='open';
 };
 $('globalSearchInput').addEventListener('input',updateGlobalSearch);
 $('clearGlobalSearch').onclick=()=>{$('globalSearchInput').value='';updateGlobalSearch();$('globalSearchInput').focus();};
@@ -7116,7 +7181,7 @@ $('searchDialog').addEventListener('keydown',e=>{
   $('searchDialog').close();return;
  }
  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
- if(searchTimer&&e.key==='ArrowDown'&&e.target===$('globalSearchInput')){
+ if(searchTimer&&e.key==='ArrowDown'&&e.target===$('globalSearchInput')&&!$('globalResults').querySelector('[data-search-result]')){
   e.preventDefault();searchIntent='focus';return;
  }
  const buttons=[...document.querySelectorAll('[data-search-result]')];if(!buttons.length)return;

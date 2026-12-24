@@ -191,6 +191,38 @@ for (const [locale,action] of [['ru','Enter'],['en','ArrowDown']]) {
   });
 }
 
+test('a direct term opens immediately and an expanded answer survives the full search',async ({page})=>{
+  await page.addInitScript(()=>{window.requestIdleCallback=()=>1;});
+  await page.setViewportSize({width:390,height:900});
+  await page.goto('/?lang=ru');
+  const firstPaint=await page.locator('#globalSearchInput').evaluate(input=>{
+    document.querySelector('#openSearch').click();
+    const results=document.querySelector('#globalResults');
+    const type=value=>{
+      input.value=value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      return results.querySelector('[data-search-result]')?.dataset.searchResult || '';
+    };
+    const first=type('@Consumption.valueHelpDefinition');
+    const none=type('unknownstudyterm');
+    const latest=type('save sequence');
+    const pending=results.getAttribute('aria-busy');
+    const quick=results.querySelector('[data-preview]');
+    quick?.focus();
+    quick?.click();
+    return {first,none,latest,pending};
+  });
+  expect(firstPaint).toEqual({first:'FIORI-06',none:'',latest:'RAP-05',pending:'true'});
+  await expect(page.locator('#globalResults')).not.toHaveAttribute('aria-busy','true');
+  await expect(page.locator('[data-search-result="RAP-05"]')).toHaveCount(1);
+  await expect(page.locator('#globalResults [data-preview][aria-expanded=true]')).toBeFocused();
+  await expect(page.locator('#globalResults [data-search-result]').nth(1)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#searchDialog')).toBeVisible();
+  await page.locator('[data-search-result="RAP-05"]').click();
+  await expect(page).toHaveURL(/#q-RAP-05$/);
+});
+
 test('a fast search reopen preserves the next query when the queued close event arrives',async ({page})=>{
   await page.addInitScript(()=>{window.requestIdleCallback=()=>1;});
   await page.goto('/?lang=en');
