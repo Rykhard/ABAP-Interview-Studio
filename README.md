@@ -10,11 +10,10 @@ An English and Russian study library for SAP developers and technical interviewe
 
 ## Find a question
 
-Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13), [MCP](https://abap-interview-studio.pages.dev/#q-AI-04) or [a CDS annotation](https://abap-interview-studio.pages.dev/#q-FIORI-03). Sort topics by subject, title or question count. Save a shortlist, mark what you know and use **My learning** to choose your level, topics and next questions.
+Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13), [MCP](https://abap-interview-studio.pages.dev/#q-AI-04) or [a CDS annotation](https://abap-interview-studio.pages.dev/#q-FIORI-03). Sort topics by subject, title or question count. Save a shortlist and set your level and topics in **My learning**. The plan puts unopened questions first.
 
 - **Quick view** reveals the answer and a pitfall inside search results.
 - **Focus** opens a question with its list alongside it. Use the left and right arrow keys to move through the list. **Zen** hides navigation while you read.
-- **Related questions** connect ideas such as [EML](https://abap-interview-studio.pages.dev/#q-RAP-08), the transactional buffer and the save sequence.
 - **Compare** offers 25 prepared comparisons or a side-by-side view of any two questions.
 
 | Subject | Open a topic |

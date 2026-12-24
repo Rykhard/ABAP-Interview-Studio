@@ -30,7 +30,7 @@ async function choose(page,term) {
   await expect(page.locator('#picker')).not.toBeVisible();
 }
 
-test('library navigation, language, contrast and links to related questions', async({page})=>{
+test('library navigation, language, contrast and focused coding tasks', async({page})=>{
   const issues=observe(page);
   await page.goto('/?lang=ru');
   await expect(page.locator('.nav-tool')).toHaveCount(2);
@@ -40,12 +40,12 @@ test('library navigation, language, contrast and links to related questions', as
   await page.locator('#toolTheme').click();
   const scheme=await page.locator('html').getAttribute('data-theme');
   await page.locator('[data-lang=en]').click();
-  await page.locator('.problem details').last().locator('summary').click();
-  const link=page.locator('ul.related a').first();
-  const [detail]=await Promise.all([page.context().waitForEvent('page'),link.click()]);
-  await expect(detail.locator('.focused-card')).toBeVisible();
-  expect(detail.url()).toContain('?lang=en#q-');
-  await detail.close();
+  await expect(page.locator('#taskHint')).toBeVisible();
+  await expect(page.locator('.problem .related')).toHaveCount(0);
+  await expect(page.locator('.problem')).not.toContainText('Related questions');
+  const data = await page.locator('#toolData').evaluate(node => JSON.parse(node.textContent));
+  expect(data.topics).toBeUndefined();
+  expect(data.tasks.some(task => Object.hasOwn(task, 'related'))).toBe(false);
   await page.locator('nav a[href^=interview]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme',scheme);
   await expect(page.locator('#startInterview')).toBeVisible();

@@ -1,39 +1,4 @@
-// Personal reading goals use the same self-ratings as the existing recall view.
-function familiarity(id) {
-  const score = ratings[id];
-  if (Number.isInteger(score)) return score >= 2 ? 'known' : score === 1 ? 'review' : 'learn';
-  return state[id] ? 'known' : '';
-}
-function selfCheck(id) {
-  const ru = studioLocale === 'ru';
-  const choices = [
-    ['known', ru ? 'Знаю' : 'Know it'],
-    ['review', ru ? 'Повторить' : 'Review'],
-    ['learn', ru ? 'Разобраться' : 'Study further']
-  ];
-  return `<div class="self-check" role="group" aria-label="${ru ? 'Моя оценка' : 'My assessment'}">
-    ${choices.map(([value, name]) => `<button type="button" data-familiarity="${value}" aria-pressed="${familiarity(id) === value}">${name}</button>`).join('')}
-    <button id="saveToList" type="button">${icon('folder')}${ru ? 'В подборку' : 'Add to collection'}</button>
-    </div>`;
-}
-function bindSelfCheck(id) {
-  const controls = document.querySelectorAll('[data-familiarity]');
-  for (const button of controls) button.onclick = () => {
-    const value = button.dataset.familiarity;
-    if (familiarity(id) === value) {
-      delete ratings[id];
-      delete state[id];
-    } else {
-      ratings[id] = { known: 3, review: 1, learn: 0 }[value];
-      if (value === 'known') state[id] = true;
-      else delete state[id];
-    }
-    save();
-    for (const item of controls) item.setAttribute('aria-pressed', String(familiarity(id) === item.dataset.familiarity));
-  };
-  if ($('saveToList')) $('saveToList').onclick = () => collectionBuilder([id]);
-}
-
+// Reading plans draw on the reader's chosen topics, bookmarks and opened questions.
 function personalLearning() {
   const { show, close, b, bind, row } = AccountPanel;
   const t = (en, ru) => studioLocale === 'ru' ? ru : en;
@@ -59,17 +24,17 @@ function personalLearning() {
       senior: ['Advanced', 'Applied', 'Core'], architect: ['Advanced', 'Applied', 'Core']
     };
     const priority = q => {
-      if (familiarity(q.id) === 'learn') return 0;
-      if (familiarity(q.id) === 'review') return 1;
-      if (plan.role === 'architect' && q.topic === 'architect') return 2;
-      if (savedQuestions.has(q.id)) return 3;
-      return 4 + byRole[plan.role].indexOf(learningLevel(q));
+      if (plan.role === 'architect' && q.topic === 'architect') return 0;
+      if (savedQuestions.has(q.id)) return 1;
+      return 2 + byRole[plan.role].indexOf(learningLevel(q));
     };
-    const pool = orderedLearningQuestions(all.filter(q => familiarity(q.id) !== 'known' &&
-      (!plan.topics.length || plan.topics.includes(q.topic))));
+    const selection = orderedLearningQuestions(all.filter(q => !plan.topics.length || plan.topics.includes(q.topic)));
+    const fresh = [], opened = [];
+    for (const q of selection) (visitedQuestions.has(q.id) ? opened : fresh).push(q);
     const result = [], used = new Map();
-    while (result.length < plan.count && pool.length) {
-      const weight = q => priority(q) + Math.min(1.5, (used.get(q.topic) || 0) * 0.4);
+    const weight = q => priority(q) + Math.min(1.5, (used.get(q.topic) || 0) * 0.4);
+    while (result.length < plan.count && (fresh.length || opened.length)) {
+      const pool = fresh.length ? fresh : opened;
       const next = pool.reduce((a, q) => weight(a) <= weight(q) ? a : q);
       used.set(next.topic, (used.get(next.topic) || 0) + 1);
       result.push(next);
@@ -96,9 +61,6 @@ function personalLearning() {
     });
   }
 
-  const statuses = [
-    ['known', t('Known','Знаю')], ['review', t('Review','Повторить')], ['learn', t('Study further','Разобраться')]
-  ];
   const entries = questions => `<div class="account-list">${questions.map(q => row('read-' + q.id,
     technicalText(q.question), esc(q.id + ' · ' + q.topicTitle))).join('')}</div>`;
   function bindEntries(questions) {
@@ -109,34 +71,23 @@ function personalLearning() {
       openQuestion(question.id);
     });
   }
-  function review(key, label) {
-    const questions = all.filter(q => familiarity(q.id) === key);
-    show(label + ' · ' + questions.length, entries(questions), overview, true);
-    bindEntries(questions);
-  }
-
   function overview() {
     const next = recommended();
-    const counts = statuses.map(([key]) => all.filter(q => familiarity(q.id) === key).length);
     const description = plan.topics.length ? plan.topics.map(id => topicById.get(id).title).join(' · ') : t('All topics','Все темы');
     const stats = topics.map(topic => {
       const questions = topicQuestions(topic);
-      const known = questions.filter(q => familiarity(q.id) === 'known').length;
+      const opened = questions.filter(q => visitedQuestions.has(q.id)).length;
       return `<button type="button" data-study-topic="${topic.id}"><span>${esc(topic.title)}</span>
-        <progress value="${known}" max="${questions.length}" aria-label="${esc(topic.title)}"></progress>
-        <span>${known} / ${questions.length}</span></button>`;
+        <progress value="${opened}" max="${questions.length}" aria-label="${esc(topic.title)}"></progress>
+        <span>${opened} / ${questions.length}</span></button>`;
     });
-    show(title, `<div class="study-stats">${statuses.map(([key, label], i) =>
-      `<button type="button" id="status-${key}" ${counts[i] ? '' : 'disabled'}><strong>${counts[i]}</strong>${label}</button>`).join('')}</div>
-      <small>${t('Opened','Открыто')} ${visitedQuestions.size} / ${all.length} · ${t('Quiz','Квиз')} ${quizProgress.mastered.length} / ${quizzes.length} · Live coding ${solved}</small>
+    show(title, `<small>${t('Opened','Открыто')} ${visitedQuestions.size} / ${all.length} · ${t('Quiz','Квиз')} ${quizProgress.mastered.length} / ${quizzes.length} · Live coding ${solved}</small>
       <div class="account-section"><h3>${t('Up next','План повторения')}</h3>${b('editTarget', t('Edit plan','Настроить'))}</div>
       <small>${roleName(plan.role)} · ${esc(description)}</small>
-      <p>${t('Start with questions you marked for more study. Mark an answer as known to replace it with a new one.',
-        'В начале — вопросы, которые вы отложили для разбора. Отметьте «Знаю», чтобы перейти к новому материалу.')}</p>
-      ${next.length ? entries(next) : `<p>${t('You know every question in this selection. Try another topic.',
-        'Все вопросы в этом списке отмечены как знакомые. Выберите другую тему.')}</p>`}
-      <details class="topic-progress"><summary>${t('Known by topic','Прогресс по темам')}</summary>${stats.join('')}</details>`, null, true);
-    for (const [key, name] of statuses) bind('status-' + key, () => review(key, name));
+      <p>${t('New questions come first. Once you have opened them all, the plan brings them back for review.',
+        'Сначала идут вопросы, которые вы ещё не открывали. Когда вы просмотрите все, план предложит их для повторения.')}</p>
+      ${entries(next)}
+      <details class="topic-progress"><summary>${t('Opened by topic','Открыто по темам')}</summary>${stats.join('')}</details>`, null, true);
     bind('editTarget', editor);
     bindEntries(next);
     for (const button of document.querySelectorAll('[data-study-topic]')) button.onclick = () => {

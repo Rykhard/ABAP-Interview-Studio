@@ -244,12 +244,12 @@ body.answer-list { background: var(--surface) }
 #view .quick-row .brief-content { margin: 10px 0 0; max-width: none }
 .row-summary p, #view .reading-flow p { font-size: var(--reading-size); line-height: 1.67; max-width: 76ch }
 #view .brief-actions { gap: 0 17px; margin-top: 4px }
-#view .brief-actions :is(a,button), .detail-tools .compare-action, #customPair, .quick-preview, [data-preview-open] {
+#view .brief-actions :is(a,button), .detail-tools > button, #customPair, .quick-preview, [data-preview-open] {
   display: inline-flex; justify-content: flex-start; gap: 6px; align-items: center; background: none;
   padding: 4px 0; font-size: 13px; line-height: 1.4; font-weight: 520; min-height: 40px;
   color: var(--green); border: 0; text-decoration: none; white-space: normal;
 }
-#view .brief-actions :is(a,button):hover, .detail-tools .compare-action:hover, #customPair:hover,
+#view .brief-actions :is(a,button):hover, .detail-tools > button:hover, #customPair:hover,
 .quick-preview:hover, [data-preview-open]:hover { text-decoration: underline; text-underline-offset: .25em }
 :is(.brief-actions,.detail-tools,.quick-preview,#customPair,[data-preview-open]) .topic-icon { width: 17px; height: 17px; color: inherit }
 .brief-actions .row-focus { margin-left: auto }
@@ -399,7 +399,10 @@ body:has(#compareDialog[open]) { overflow: hidden }
   #mainContent.single-question .focused-card { padding: 15px 0; border: 0; box-shadow: none }
   body.reader-open { background: var(--surface) }
   #view .focused-card .meta > span { flex: 1 1 160px; min-width: 0; line-height: 1.65 }
-  #view .focused-card .meta .detail-tools { width: auto; flex: none; gap: 9px }
+  #view .focused-card .meta .detail-tools { flex: none; gap: 2px }
+  .detail-tools > button { justify-content: center; width: 44px; min-height: 44px }
+  .detail-tools > button > span:not(.topic-icon) { display: none }
+  .detail-tools > button:hover { background: var(--soft) }
   .connections a { grid-template-columns: minmax(0,1fr) 15px; gap: 4px; font-size: 14px }
   .connections a > span:first-child { grid-column: 1/-1 }
   #compareDialog { width: 100%; height: auto; max-height: 96dvh; border-radius: 15px }

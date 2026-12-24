@@ -1,7 +1,7 @@
 // Drafts stay in memory unless a signed-in reader explicitly saves one.
 (() => {
-  const {data,$,esc,read,save,t,icon,label,link,header,bindDialog,dialog,confirmAction,level} = Tool;
-  const {tasks,topics} = data;
+  const {data,$,esc,read,save,t,icon,label,header,bindDialog,dialog,confirmAction,level} = Tool;
+  const {tasks} = data;
   // Presentation mode hides study aids. It is not a secure exam environment.
   const presenting = new URLSearchParams(location.search).get('mode') === 'interview';
   const byId = new Map(tasks.map((task,i) => [task.id,i]));
@@ -117,9 +117,7 @@
         <p class="muted">${t('Inputs are local copies. The return value starts empty on each run.','Входные переменные передаются как локальные копии. В начале каждого запуска result имеет начальное значение своего типа.')}</p>
         <pre class="signature" tabindex="0"><code>${esc(declaration())}</code></pre>
       </details>
-      ${presenting ? '' : `<details id="taskHint" ${state.hint ? 'open' : ''}><summary>${t('Hint','Подсказка')}</summary><p>${esc(q.hint)}</p></details>
-      <details><summary>${t('Related questions','Вопросы по теме')}</summary>
-      <ul class="related">${active.related.map(id=>`<li><a href="${link('library','q-'+id)}" target="_blank" rel="noopener">${id} · ${esc(topics[id][Tool.lang])}</a></li>`).join('')}</ul></details>`}
+      ${presenting ? '' : `<details id="taskHint" ${state.hint ? 'open' : ''}><summary>${t('Hint','Подсказка')}</summary><p>${esc(q.hint)}</p></details>`}
     </article>`;
   }
   // Saving and restoring a cloud draft are both deliberate, per-exercise actions.

@@ -181,8 +181,8 @@ def build_tools(root, modules, russian, topics, learning, quiz_items):
     en = {q['id']: q for m in modules for q in m['questions']}
     ru = {q['id']: q for m in russian['study-data'] for q in m['questions']}
     tasks = exercises(root, en)
-    linked = {qid for task in tasks for qid in task['related']}
-    related = {key: {'en': en[key]['question'], 'ru': ru[key]['question']} for key in sorted(linked)}
+    # Skill-to-exercise mapping is only needed by the interview planner.
+    coding_tasks = [{k: v for k, v in task.items() if k != 'related'} for task in tasks]
     interview = interview_data(root, topics, russian, en, ru, learning, tasks)
     # The account service accepts only catalog IDs. The server never needs question text.
     ids = {
@@ -194,7 +194,7 @@ def build_tools(root, modules, russian, topics, learning, quiz_items):
     }
     (root / 'server/accounts/ids.json').write_text(
         json.dumps(ids, indent=2) + '\n', encoding='utf-8', newline='\n')
-    page(root, 'coding', 'Live coding', 'live-coding', {'tasks': tasks, 'topics': related},
+    page(root, 'coding', 'Live coding', 'live-coding', {'tasks': coding_tasks},
          ['abap-simulator.js', 'live-coding.js'])
     page(root, 'interview', 'Interviewer', 'interviewer', interview,
          ['interview-planner.js', 'interviewer.js'])

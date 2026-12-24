@@ -11,7 +11,7 @@ The [study library](../START_HERE.html) remains the home page. The two optional 
 - Switching tasks or languages on the same page retains drafts in memory. Reloading clears unsaved edits. When signed in, choose **Account draft** to save, load or delete a solution for the current exercise. The editor never uploads code automatically. Study progress follows your guest browser or signed-in account. Coding in candidate mode has no account controls or progress sync.
 - Use only invented examples. Never paste credentials, private code or customer data.
 
-The full bank has 119 tasks with 1,063 fixed cases across eight groups. The original six groups cover internal table access and ordering, record updates, text and imports, business rules, grouping and totals, and matching related datasets. Each task has a reference solution, at least five independent inputs, a follow-up question and related study cards. Estimates in minutes are suggestions.
+The full bank has 119 tasks with 1,063 fixed cases across eight groups. The original six groups cover internal table access and ordering, record updates, text and imports, business rules, grouping and totals, and matching related datasets. Each task has a reference solution, at least five independent inputs and a follow-up question. Estimates in minutes are suggestions.
 
 ### SQL and EML exercises
 

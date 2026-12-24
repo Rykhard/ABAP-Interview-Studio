@@ -105,7 +105,7 @@ function renderCatalog(qs){
 const expandedBriefs = new Set();
 
 function inlineDetail(q){
-  return `<div class="brief-clip"><div class="brief-notes"><h3 class="label">${uiLabel('How it works')}</h3>${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>${uiLabel('Keep in mind')}</strong> ${technicalText(q.pitfall)}</p>${questionReferences(q)}${reader.relatedLinks(q)}</div></div>`;
+  return `<div class="brief-clip"><div class="brief-notes"><h3 class="label">${uiLabel('How it works')}</h3>${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>${uiLabel('Keep in mind')}</strong> ${technicalText(q.pitfall)}</p>${questionReferences(q)}</div></div>`;
 }
 
 function questionListRow(q){

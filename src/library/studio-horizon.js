@@ -3,7 +3,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
                         questionSequence, globalMatches, readingParagraphs, applyReading, readingPreference}) {
   const ru = studioLocale === 'ru';
   const t = (en, localized) => ru ? localized : en;
-  const {related, comparisons} = readStudioData('reading-data');
+  const {comparisonPartners, comparisons} = readStudioData('reading-data');
   const byAnchor = new Map(comparisons.map(pair => [pair.ids[0],pair]));
   const bar = document.querySelector('.app-bar');
   const sidebar = document.querySelector('aside');
@@ -195,14 +195,9 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     if (show || previous.id!==question.id || showQuestions) switchRail(true);
   }
 
-  function relatedLinks(q) {
-    return `<section class="connections"><h3>${t('Related questions','Связанные вопросы')}</h3>
-      ${related[q.id].map(id=>`<a href="#q-${id}" data-related="${id}"><span>${id}</span><span>${technicalText(byId.get(id).question)}</span>${icon('arrow')}</a>`).join('')}
-    </section>`;
-  }
   function compareButton(id,always=false) {
     if (!always && !byAnchor.has(id)) return '';
-    return `<button class="compare-action" data-compare="${id}" aria-haspopup="dialog">${icon('compare')}${compareLabel}</button>`;
+    return `<button class="compare-action" data-compare="${id}" aria-haspopup="dialog" aria-label="${compareLabel}" title="${compareLabel}">${icon('compare')}<span>${compareLabel}</span></button>`;
   }
   function quickButton(id) {
     return `<button type="button" class="quick-preview" data-preview="${id}" aria-controls="preview-${id}" aria-expanded="false">
@@ -239,7 +234,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     const id=button.dataset.compare || current?.id;
     const pair=id ? byAnchor.get(id) : comparisons[0];
     const start=id||pair.ids[0];
-    choices=[start,related[start][0]];
+    choices=[start,comparisonPartners[start]];
     selected=pair || null;
     const label=t('Choose a comparison','Выбрать сравнение');
     dialog.innerHTML=`<div class="dialog-heading">
@@ -364,11 +359,11 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
       $('scope').dispatchEvent(new Event('change'));
       document.querySelector(`[data-level-filter="${button.dataset.levelFilter}"]`)?.focus({preventScroll:true});
     }
-    const link=event.target.closest('[data-sequence],[data-related],[data-compared]');
+    const link=event.target.closest('[data-sequence],[data-compared]');
     if(!link||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     closeComparison();
-    openQuestion(link.dataset.sequence||link.dataset.related||link.dataset.compared);
+    openQuestion(link.dataset.sequence||link.dataset.compared);
   });
-  return {sync,relatedLinks,compareButton,quickButton,subjectLevels,closeComparison};
+  return {sync,compareButton,quickButton,subjectLevels,closeComparison};
 }

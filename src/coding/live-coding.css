@@ -24,7 +24,6 @@
 .values.expected dt { color: var(--accent) }
 .problem details { padding-block: 14px }
 .problem summary { padding-block: 3px }
-.problem .related { display: grid; gap: 8px; font-size: .95rem }
 .signature { padding: 14px; color: var(--ink); background: var(--pale); border: 1px solid var(--line); border-radius: 8px; margin-top: 12px }
 .lab-column { min-width: 0 }
 .lab { overflow: clip }

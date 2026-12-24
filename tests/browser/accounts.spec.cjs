@@ -21,19 +21,32 @@ test('anonymous reading is network-free and history retention is a choice', asyn
   });
   await page.goto('/?lang=ru#q-ABAP-01');
   await ready(page);
-  await page.locator('[data-familiarity=review]').click();
+  await expect(page.locator('.focused-card [data-familiarity],.self-check')).toHaveCount(0);
+  await expect(byId(page,'saveToList')).toHaveAccessibleName('В подборку');
+  expect(await page.evaluate(() => localStorage.getItem('abap-study-ratings-v2'))).toBeNull();
   expect(await page.evaluate(key => localStorage.getItem(key), lastKey)).toBeNull();
   await click(page, 'brandHome');
   await expect(page.locator('.learning-entry .privacy-link')).toHaveAttribute('href','privacy.html#ru');
   await click(page, 'myLearningNav');
-  await expect(byId(page, 'status-review')).toContainText('1');
+  await expect(page.locator('#accountPanel .study-stats')).toHaveCount(0);
+  await expect(page.locator('.topic-progress summary')).toHaveText('Открыто по темам');
   await click(page, 'editTarget');
   await byId(page, 'targetRole').selectOption('architect');
   await byId(page, 'targetSize').selectOption('5');
   await page.locator('.topic-choices input[value=rap]').check();
   await click(page, 'saveTarget');
-  await expect(page.locator('#accountPanel [id^="read-"]')).toHaveCount(5);
+  const plan = page.locator('#accountPanel [id^="read-"]');
+  await expect(plan).toHaveCount(5);
+  const picked = await plan.first().getAttribute('id');
+  await plan.first().click();
+  await expect(page.locator('#answer-' + picked.slice(5))).toBeVisible();
+  await click(page, 'brandHome');
+  await click(page, 'myLearningNav');
+  await expect(plan).toHaveCount(5);
+  await expect(byId(page, picked)).toHaveCount(0);
+  await expect(page.locator('[data-study-topic=rap] progress')).toHaveAttribute('value','1');
   await closePanel(page);
+  await click(page, 'brandHome');
   expect(calls).toEqual([]);
   expect(await context.cookies()).toEqual([]);
   await page.route('**/api/account/providers', route => route.fulfill({ json: { providers: [] } }));
@@ -174,6 +187,34 @@ test('private templates preserve ordered question IDs and exclude the vacancy, m
   expect(await snapshot(page)).not.toContain('Developer plan');
 });
 
+for (const [lang, width, label] of [['ru', 320, 'В подборку'], ['en', 1366, 'Add to collection']]) {
+  test(lang + ' reading keeps collection tools together without asking for self-assessment', async ({page}) => {
+    await page.setViewportSize({width, height: 800});
+    await page.goto('/?lang=' + lang + '#q-ABAP-04');
+    const card = page.locator('.focused-card');
+    const tools = card.locator('.detail-tools');
+    await expect(tools.getByRole('button')).toHaveCount(3);
+    await expect(tools.locator('[data-compare]')).toBeVisible();
+    await expect(tools.locator('[data-save-question="ABAP-04"]')).toBeVisible();
+    await expect(tools.locator('#saveToList')).toHaveAccessibleName(label);
+    await expect(card.locator('.self-check,[data-familiarity],.study-stats')).toHaveCount(0);
+    await expect(card).not.toContainText(/Know it|Study further|Моя оценка/);
+    const geometry = await tools.locator('button').evaluateAll(nodes => nodes.map(node => {
+      const box = node.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth && box.width >= 40 && box.height >= 40 &&
+        node.querySelector('svg')?.getBoundingClientRect().width > 0;
+    }));
+    expect(geometry).toEqual([true, true, true]);
+    await click(page,'saveToList');
+    await expect(byId(page,'listCount')).toContainText('1');
+    await closePanel(page);
+    await click(page, 'nextQuestion');
+    await expect(page.locator('#answer-ABAP-04')).toHaveCount(0);
+    await expect(page.locator('.focused-card .detail-tools #saveToList')).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('abap-study-ratings-v2'))).toBeNull();
+  });
+}
+
 test.describe('compiled account worker', () => {
   test.describe.configure({ mode: 'default', timeout: 80000 });
   let site;
@@ -221,7 +262,7 @@ test.describe('compiled account worker', () => {
     await expect(page.locator('#savedQuestionsNav .nav-count')).toHaveText('1');
     await page.goto(site.origin + '/#q-ABAP-02');
     await page.locator('[data-save-question="ABAP-02"]').click();
-    await page.locator('[data-familiarity=known]').click();
+    await expect(page.locator('.focused-card [data-familiarity]')).toHaveCount(0);
     await saved(page);
     expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), bookmarkKey)).toEqual(['ABAP-01']);
     const second = await browser.newPage();
@@ -230,7 +271,8 @@ test.describe('compiled account worker', () => {
       await signIn(second);
       await expect(second.locator('#savedQuestionsNav .nav-count')).toHaveText('2');
       await click(second, 'myLearningNav');
-      await expect(byId(second,'status-known')).toContainText('1');
+      await expect(second.locator('[data-study-topic=abap] progress')).toHaveAttribute('value','1');
+      await expect(second.locator('#accountPanel .study-stats')).toHaveCount(0);
       await closePanel(second);
       await second.goto(site.origin + '/#q-ABAP-03');
       const [write] = await Promise.all([
@@ -382,7 +424,7 @@ test.describe('compiled account worker', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await saved(page);
     await page.route('**/api/account/sync', route => route.abort('failed'));
-    await page.locator('[data-familiarity=known]').click();
+    await page.locator('[data-save-question="ABAP-01"]').click();
     await expect(byId(page, 'accountMenu')).toHaveAttribute('data-state', 'warning');
     expect(await snapshot(page)).not.toContain('ABAP-01');
     await click(page,'accountMenu');
@@ -392,41 +434,47 @@ test.describe('compiled account worker', () => {
     await closePanel(page);
     await page.locator('[data-language=en]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('[data-familiarity=known]')).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('[data-save-question="ABAP-01"]')).toHaveAttribute('aria-pressed','true');
     await page.route('**/api/account/session', route => route.abort('failed'));
     await page.reload();
     await expect(byId(page, 'accountMenu')).toHaveAttribute('data-state', 'warning');
-    await page.locator('[data-familiarity=learn]').click();
+    await page.locator('[data-save-question="ABAP-01"]').click();
     expect(await snapshot(page)).not.toContain('ABAP-01');
     await click(page, 'accountMenu');
     await page.unroute('**/api/account/session');
     await expectSessionAfter(page, 'accountReload');
     await saved(page);
-    await expect(page.locator('[data-familiarity=known]')).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('[data-save-question="ABAP-01"]')).toHaveAttribute('aria-pressed','true');
   });
 
-  test('concurrent ratings require a choice and revoked devices cannot change the active account', async ({page, browser}) => {
+  test('concurrent reading preferences require a choice and revoked devices cannot change the active account', async ({page, browser}) => {
+    async function chooseSize(tab, size) {
+      await click(tab,'readingOptions');
+      await byId(tab,'readingSize').selectOption(size);
+      await click(tab,'closeReading');
+    }
     await signIn(page, '/?lang=en#q-ABAP-02');
     const second = await browser.newPage();
     try {
       await site.attach(second);
       await signIn(second, '/?lang=en#q-ABAP-02');
-      await second.locator('[data-familiarity=learn]').click();
+      await chooseSize(second, '19');
       await saved(second);
-      await page.locator('[data-familiarity=known]').click();
+      await chooseSize(page, '21');
       await expect(byId(page, 'accountMenu')).toHaveAttribute('data-state', 'warning');
       await click(page,'accountMenu');
       await click(page,'syncRemote');
-      await expect(page.locator('[data-familiarity=learn]')).toHaveAttribute('aria-pressed','true');
+      await expect(byId(page,'readingSize')).toHaveValue('19');
       await click(page,'accountMenu');
       await click(page,'accountSecurity');
       await click(page,'closeOthers');
       await expect(byId(page,'closeOthers')).toHaveCount(0);
-      await second.locator('[data-familiarity=known]').click();
+      await chooseSize(second, '21');
       await expect(byId(second,'accountMenu')).toHaveAttribute('data-state', '');
       const data = JSON.parse((await site.db.prepare('select data from workspace').first()).data);
-      expect(data.ratings['ABAP-02']).toBe(0);
-      expect(data.progress['ABAP-02']).toBeUndefined();
+      expect(data.reading.size).toBe('19');
+      expect(data.ratings).toBeUndefined();
+      expect(data.progress).toBeUndefined();
       expect(await snapshot(second)).not.toContain('ABAP-02');
     } finally { await second.close(); }
   });
@@ -480,11 +528,10 @@ test.describe('compiled account worker', () => {
   test('failed sync offers a deliberate sign out without saving, keeping the server and guest copies intact', async ({page}) => {
     await signIn(page, '/?lang=en#q-ABAP-01');
     await page.locator('[data-save-question="ABAP-01"]').click();
-    await page.locator('[data-familiarity=known]').click();
     await expect(byId(page, 'accountMenu')).toHaveAttribute('data-state', 'saved');
     const before = (await site.db.prepare('select data from workspace').first()).data;
     await page.route('**/api/account/sync', route => route.abort('failed'));
-    await page.locator('[data-familiarity=learn]').click();
+    await page.locator('[data-save-question="ABAP-01"]').click();
     await expect(byId(page, 'accountMenu')).toHaveAttribute('data-state','warning');
     await click(page,'accountMenu');
     await click(page,'accountLogout');

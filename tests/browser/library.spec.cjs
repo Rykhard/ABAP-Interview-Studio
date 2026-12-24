@@ -201,11 +201,8 @@ for (const locale of ['en', 'ru']) {
           compare('URL', source.querySelector('a').getAttribute('href'), q.references[i]?.url);
           compare('note', source.querySelector('p').textContent, q.references[i]?.note);
         });
-        const links = [...notes.querySelectorAll('[data-related]')];
-        const targets = new Set(links.map(a => a.dataset.related));
-        if (!links.length || links.length > 3 || targets.size !== links.length || targets.has(id) ||
-            links.some(a => !expected.has(a.dataset.related) || a.hash !== '#q-' + a.dataset.related)) {
-          incorrect.push([id, 'related questions']);
+        if (notes.querySelector('[data-related],.connections,.self-check,[data-familiarity]')) {
+          incorrect.push([id, 'retired reading controls']);
         }
         expand.click();
         compare('collapsed', expand.getAttribute('aria-expanded'), 'false');

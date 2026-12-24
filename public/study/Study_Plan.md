@@ -12,9 +12,9 @@ The library has 475 questions in 18 topics across six subject areas, 32 guided l
 
 - **Quick view** keeps your place in the results. **Compare** opens a prepared comparison or lets you choose any pair. Try the OData and RFC table before reading each full answer.
 
-- Open a question in **Focus**. Use **Zen** to hide navigation or the left and right arrow keys to step through the list. Related questions after each answer connect the subject to its prerequisites and neighboring decisions.
+- Open a question in **Focus**. Use **Zen** to hide navigation or the left and right arrow keys to step through the list. Find the sources at the end of the answer.
 
-- Bookmark difficult questions. Your browser keeps bookmarks and reading preferences locally when storage is available.
+- Use **Save** for a bookmark or **Add to collection** for a named list. Choose a level and topics in **My learning**. Unopened questions come first. Guests can opt into reading history under **Account → Privacy and cookies**.
 
 ## Select a route
 

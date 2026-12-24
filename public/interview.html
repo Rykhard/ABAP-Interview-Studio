@@ -578,12 +578,12 @@ progress::-moz-progress-bar { background: var(--accent) }
   padding: 12px; border-radius: 10px; background: var(--soft); color: var(--ink);
 }
 #accountPanel #syncActions p { color: var(--ink); margin-bottom: 8px }
-#accountPanel :is(button,input,select), .self-check button, #newCollection, #cloudDraft {
+#accountPanel :is(button,input,select), #newCollection, #cloudDraft {
   font: inherit; font-size: 14px; letter-spacing: normal; box-sizing: border-box;
   min-height: 40px; padding: 8px 12px; color: var(--ink); background: var(--surface);
   border: 1px solid var(--control-line); border-radius: 10px; box-shadow: none;
 }
-#accountPanel button, .self-check button, #newCollection, #cloudDraft {
+#accountPanel button, #newCollection, #cloudDraft {
   font-weight: 560; line-height: 1.4; color: var(--deep); cursor: pointer; white-space: normal;
 }
 #accountPanel .account-heading button {
@@ -599,8 +599,7 @@ progress::-moz-progress-bar { background: var(--accent) }
 #accountPanel button:disabled { opacity: .7; cursor: default }
 #accountPanel button.account-danger { color: #aa2631 }
 [data-theme=dark] #accountPanel button.account-danger { color: #ff9a9f }
-#accountPanel :is(button:not(:disabled):hover,button[aria-pressed=true]), .self-check button:hover,
-.self-check button[aria-pressed=true], #newCollection:hover, #cloudDraft:hover {
+#accountPanel :is(button:not(:disabled):hover,button[aria-pressed=true]), #newCollection:hover, #cloudDraft:hover {
   background: var(--soft); border-color: var(--action); color: var(--deep);
 }
 #accountPanel button.account-primary, #accountPanel button.account-primary:hover {
@@ -617,7 +616,7 @@ progress::-moz-progress-bar { background: var(--accent) }
 #accountPanel label + :is(input,select) { margin-top: -9px }
 #accountPanel .account-link { padding-block: 9px; border-bottom: 1px solid var(--line) }
 #accountPanel .account-link small { margin-block: 4px 8px }
-#accountPanel :is(.account-pair,.study-stats,.topic-choices) {
+#accountPanel :is(.account-pair,.topic-choices) {
   display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px;
 }
 /* The three entry points share one compact layout on the reader and both tools. */
@@ -675,9 +674,6 @@ progress::-moz-progress-bar { background: var(--accent) }
 }
 #accountPanel #passwordVisibility:hover { color: var(--deep); background: var(--soft) }
 #accountPanel details .account-actions { margin-top: 10px }
-#accountPanel .study-stats { grid-template-columns: repeat(3,minmax(0,1fr)) }
-#accountPanel .study-stats button { font-size: 14px; padding: 12px 3px }
-#accountPanel .study-stats strong { display: block; font-size: 24px; font-weight: 600 }
 #accountPanel .topic-progress summary { padding: 8px 0 }
 #accountPanel .topic-progress button {
   display: grid; grid-template-columns: minmax(0, 1fr) 24% 58px; width: 100%; gap: 10px;
@@ -698,14 +694,9 @@ progress::-moz-progress-bar { background: var(--accent) }
 }
 #accountPanel .draft-preview code { white-space: inherit; color: inherit; background: transparent }
 #accountPanel code { white-space: normal; overflow-wrap: anywhere }
-#accountPanel :is(button,a,select,input,summary):focus-visible, .self-check button:focus-visible {
+#accountPanel :is(button,a,select,input,summary):focus-visible {
   outline: 2px solid var(--focus); outline-offset: 2px;
 }
-.focused-card .self-check { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin: 22px 0 }
-.focused-card .self-check button { color: var(--muted); font-size: 14px; min-height: 38px; padding: 6px 10px }
-.focused-card .self-check button[aria-pressed=true] { border-color: var(--action); background: var(--soft); color: var(--deep) }
-#saveToList { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; margin-left: auto; color: var(--deep) }
-#saveToList .topic-icon { width: 17px; height: 17px }
 #newCollection { margin: 12px 0 }
 @media (max-width: 510px) {
   .shell-head h1, body.reader-open .shell-head h1 { width: 32px }
@@ -717,17 +708,12 @@ progress::-moz-progress-bar { background: var(--accent) }
   #accountPanel .account-heading { padding: 9px 10px 9px 16px }
   #accountPanel .account-heading h2 { font-size: 19px }
   #accountPanel .topic-choices { grid-template-columns: 1fr }
-  #accountPanel .study-stats button { font-size: 12px; overflow-wrap: anywhere }
-  #accountPanel .study-stats strong { font-size: 20px }
   #accountPanel.account-entry .account-heading { padding: 10px 10px 8px 18px }
   #accountPanel.account-entry .account-heading:has(#accountBack) { padding-inline-start: 6px }
   #accountPanel.account-entry .account-body { padding: 6px 18px 12px; gap: 12px }
   #accountPanel .account-intro { font-size: 14px }
   #accountPanel .account-recovery { gap: 0 8px }
   #accountPanel .account-recovery button { flex: 1 1 120px }
-  .focused-card .self-check { gap: 5px }
-  .focused-card .self-check button { font-size: 13px; padding-inline: 7px }
-  #saveToList { margin-left: 0 }
 }
 @media (max-width: 370px) {
   .shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) { min-width: 36px; width: 36px }
@@ -738,7 +724,7 @@ progress::-moz-progress-bar { background: var(--accent) }
   #accountPanel[open] { animation: account-open .15s ease-out }
   @keyframes account-open { from { opacity: 0; transform: translateY(3px) } }
 }
-@media print { #accountMenu, #accountPanel, .self-check { display: none !important } }
+@media print { #accountMenu, #accountPanel { display: none !important } }
 </style>
 </head>
 <body data-tool="interview">

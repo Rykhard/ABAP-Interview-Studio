@@ -1,4 +1,4 @@
-"""Build a stable, language-independent reading graph from the reviewed library."""
+"""Validate side-by-side comparisons and pick one default partner per question."""
 import json
 import re
 from collections import Counter, defaultdict
@@ -14,7 +14,7 @@ def reading_index(root, modules, topics, learning):
 
     def connect(ids):
         if len(set(ids)) != len(ids) or len(ids) < 2 or not set(ids) <= questions.keys():
-            raise ValueError(f'Invalid related questions {ids}')
+            raise ValueError(f'Invalid comparison group {ids}')
         for key in ids:
             curated[key].extend(other for other in ids if other != key)
 
@@ -50,15 +50,16 @@ def reading_index(root, modules, topics, learning):
         terms[key].update(source['url'] for source in q['references'])
         frequency.update(terms[key])
     weights = {term: log(len(questions) / count) for term, count in frequency.items()}
-    related = {}
+    partners = {}
     for key in questions:
         def score(other):
             return sum(weights[t] for t in sorted(terms[key] & terms[other]))
 
-        local = sorted(sections[key], key=lambda other: (-score(other), other))
-        options = dict.fromkeys(curated[key] + local)
-        options.pop(key, None)
-        if not options:
-            raise ValueError(f'Orphaned question {key}')
-        related[key] = list(options)[:3]
-    return {'related': related, 'comparisons': data['comparisons']}
+        if curated[key]:
+            partners[key] = curated[key][0]
+            continue
+        candidates = [other for other in sections[key] if other != key]
+        if not candidates:
+            raise ValueError(f'Missing comparison partner for {key}')
+        partners[key] = min(candidates, key=lambda other: (-score(other), other))
+    return {'comparisonPartners': partners, 'comparisons': data['comparisons']}

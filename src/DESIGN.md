@@ -8,7 +8,7 @@ The first part of the HTML contains the localized topic directory. The links use
 
 Start with six areas and a single level selection. Show a short description of each area and an accessible count for each topic. Keep level and topic order visible on return. A compact link to the last question is the only personalized content on the home screen.
 
-Use the short-answer list for scanning a topic. Align its heading with the directory and limit reading text to 76ch. Let code and diagrams use the available width. Keep examples, errors, sources and code one action away. Opening a full question retains the order of the previous filter, path or collection. A direct link uses the whole topic, grouped by section. Related links appear after the answer. Preserve modified link clicks and browser navigation.
+Use the short-answer list for scanning a topic. Align its heading with the directory and limit reading text to 76ch. Let code and diagrams use the available width. Keep examples, errors, sources and code one action away. Opening a full question retains the order of the previous filter, path or collection. A direct link uses the whole topic, grouped by section. Finish with sources and the next question. Keep Compare, Add to collection and Save together in the question header. Preserve modified link clicks and browser navigation.
 
 Keep the query when a reader opens Quick view. Give the preview its own action to open the full answer. Compare shows short decision criteria for curated pairs and the original question text, short answer and pitfall for two custom choices. Keep column labels visible while scrolling on a phone.
 

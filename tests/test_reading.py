@@ -1,4 +1,4 @@
-"""Verify the reading graph against original source modules before publishing."""
+"""Verify comparison defaults and bilingual tables before publishing."""
 import json
 import sys
 import tempfile
@@ -20,23 +20,17 @@ class ReadingTests(unittest.TestCase):
         cls.learning = json.loads((ROOT / 'content/curriculum.json').read_text(encoding='utf-8'))
         cls.graph = reading_index(ROOT, cls.modules, cls.topics, cls.learning)
 
-    def test_connections_exist_once_and_use_stable_identifiers(self):
+    def test_each_question_has_one_distinct_default_comparison_partner(self):
         questions = {q['id'] for module in self.modules for q in module['questions']}
-        links = self.graph['related']
-        self.assertEqual(questions, set(links))
-        for key, ids in links.items():
-            with self.subTest(question=key):
-                self.assertIn(len(ids), (1, 2, 3))
-                self.assertEqual(len(ids), len(set(ids)))
-                self.assertTrue(set(ids) <= questions - {key})
-        self.assertEqual(links['RAP-08'][:2], ['RAP-03', 'RAP-05'])
-        self.assertIn('RFC-02', links['ODATA-13'])
-        self.assertIn('ADV-07', links['FIORI-07'])
-        self.assertIn('FIORI-07', links['OPS-06'])
-        self.assertIn('SQL-04', links['SQL-03'])
-        self.assertIn('ARCH-11', links['ARCH-12'])
-        self.assertIn('DEVCORE-03', links['ARCH-05'])
-        self.assertIn('SRAP-08', links['SRAP-01'])
+        partners = self.graph['comparisonPartners']
+        self.assertEqual(set(self.graph), {'comparisonPartners', 'comparisons'})
+        self.assertEqual(questions, set(partners))
+        for question, partner in partners.items():
+            with self.subTest(question=question):
+                self.assertIsInstance(partner, str)
+                self.assertIn(partner, questions)
+                self.assertNotEqual(partner, question)
+        self.assertEqual(partners['RAP-08'], 'RAP-03')
         self.assertEqual(self.graph, reading_index(
             ROOT, self.modules[::-1], self.topics, self.learning))
 
@@ -47,7 +41,7 @@ class ReadingTests(unittest.TestCase):
         self.assertTrue({'ODATA-13', 'RAP-08', 'SQL-04', 'ABAP-01', 'FIORI-02'} <= anchors)
         for pair in comparisons:
             with self.subTest(question=pair['ids'][0]):
-                self.assertTrue(set(pair['ids']) <= self.graph['related'].keys())
+                self.assertTrue(set(pair['ids']) <= self.graph['comparisonPartners'].keys())
                 self.assertGreaterEqual(len(pair['en']), 4)
                 self.assertEqual(len(pair['ru']), len(pair['en']))
                 for en, ru in zip(pair['en'], pair['ru']):

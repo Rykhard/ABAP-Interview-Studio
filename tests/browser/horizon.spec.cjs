@@ -10,7 +10,7 @@ async function fits(page) {
 }
 
 for (const [locale, width] of [['ru', 360], ['en', 1366]]) {
-  test(locale + ' directory, focused reading, related links and Zen', async ({page}) => {
+  test(locale + ' directory, focused reading, uninterrupted answers and Zen', async ({page}) => {
     await page.setViewportSize({width, height: 812});
     await page.goto('/?lang=' + locale);
     const list = page.locator('.subject-group');
@@ -26,7 +26,8 @@ for (const [locale, width] of [['ru', 360], ['en', 1366]]) {
     await page.locator('[data-level-filter="all"]').click();
     await page.locator('[data-open="rap"]').click();
     await page.locator('[data-explain="RAP-08"]').click();
-    await expect(page.locator('#brief-RAP-08 [data-related="RAP-05"]')).toBeVisible();
+    await expect(page.locator('#brief-RAP-08 .question-sources')).toBeVisible();
+    await expect(page.locator('#brief-RAP-08 .connections,#brief-RAP-08 [data-related]')).toHaveCount(0);
     await page.locator('.row-focus[data-open-question="RAP-08"]').click();
     const card = page.locator('.focused-card');
     await expect(card).toHaveId('answer-RAP-08');
@@ -34,15 +35,19 @@ for (const [locale, width] of [['ru', 360], ['en', 1366]]) {
     await expect(page.locator('#zenMode')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('aside')).toBeHidden();
     await expect(page.locator('#mobileNav')).toBeHidden();
-    await card.locator('[data-related="RAP-03"]').click();
-    await expect(card).toHaveId('answer-RAP-03');
+    await expect(card.locator('[data-related],.connections,.self-check')).toHaveCount(0);
+    await expect(card.locator('.question-sources')).toBeVisible();
+    await card.locator('#nextQuestion').click();
+    await expect(card).not.toHaveId('answer-RAP-08');
+    const next = await card.getAttribute('data-answer-id');
+    expect(next).toBeTruthy();
     await page.reload();
     await expect(page.locator('#zenMode')).toHaveAttribute('aria-pressed', 'true');
     await page.locator('#zenMode').click();
     if (width < 700) await page.locator('#menuToggle').click();
     await expect(page.locator('#sequenceNav h2').first()).toBeVisible();
     const current = page.locator('#sequenceNav [aria-current=page]');
-    await expect(current).toHaveAttribute('data-sequence', 'RAP-03');
+    await expect(current).toHaveAttribute('data-sequence', next);
     await page.locator('#sequenceNav [data-switch-rail]').click();
     await expect(page.locator('#segments .nav-home')).toBeVisible();
     await page.locator('#segments [data-switch-rail]').click();
