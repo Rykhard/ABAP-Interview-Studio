@@ -109,8 +109,13 @@ export async function emailAction(env, input, ip, waitUntil) {
   check(keys(input, fields) && typeof input.email === 'string');
   const email = input.email.trim().toLowerCase();
   check(email.length <= 254 && /^[^\s@\p{Cc}]+@[^\s@\p{Cc}]+\.[^\s@\p{Cc}]+$/u.test(email));
-  if (mode !== 'reset') check(typeof password === 'string' && password.length > 0 && password.length <= 256);
-  if (mode === 'register') check([...password].length >= 15 && [...password].length <= 128, 400, 'password');
+  if (mode !== 'reset') {
+    check(typeof password === 'string' && password.length > 0 && password.length <= 256);
+    // Hosted password resets run outside Studio. Enforce the minimum again before any sign-in.
+    const length = [...password].length;
+    if (mode === 'register') check(length >= 15 && length <= 128, 400, 'password');
+    if (mode === 'sign-in') check(length >= 15, 400, 'password_short');
+  }
   if (mode === 'sign-in' || mode === 'cancel') {
     if (mode === 'sign-in') check(typeof input.remember === 'boolean');
     await limit(env, 'email-ip', ip, 20, 300);

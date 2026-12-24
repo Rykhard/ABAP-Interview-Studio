@@ -234,6 +234,36 @@ test.describe('compiled account worker', () => {
     expect((await site.db.prepare('select count(*) as n from "user"').first()).n).toBe(0);
   });
 
+  test('a short password stays local and recovery explains the sign-in minimum in both languages', async ({page}) => {
+    await page.setViewportSize({ width: 320, height: 610 });
+    const calls = [];
+    page.on('request', request => {
+      if (new URL(request.url()).pathname === '/api/account/email') calls.push(request.method());
+    });
+    for (const lang of ['en', 'ru']) {
+      const phrase = lang === 'ru' ? 'не менее 15 символов' : 'at least 15 characters';
+      await page.goto(site.origin + '/?lang=' + lang);
+      await click(page,'accountMenu');
+      await click(page,'login-email');
+      await fill(page,'accountEmail','reader@example.test');
+      await fill(page,'accountPassword','a'.repeat(13) + '🔐');
+      await click(page,'submitEmail');
+      await expect(byId(page,'accountMessage')).toContainText(phrase);
+      await expect(byId(page,'accountMessage')).toBeInViewport();
+      await click(page,'goReset');
+      await expect(byId(page,'accountPassword')).toHaveCount(0);
+      await expect(byId(page,'accountEmail')).toHaveValue('reader@example.test');
+      await expect(byId(page,'emailForm')).toContainText(phrase);
+      expect(await byId(page,'accountPanel').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await click(page,'submitEmail');
+      await expect(byId(page,'accountMessage')).toContainText(phrase);
+      await expect(byId(page,'accountPassword')).toHaveValue('');
+      await closePanel(page);
+    }
+    expect(calls).toEqual(['POST', 'POST']);
+    expect((await site.db.prepare('select count(*) as n from session').first()).n).toBe(0);
+  });
+
   test('drafts require explicit save and restore, and candidate presentation cannot sync', async ({page}) => {
     await signIn(page,'/coding?lang=en#TAB-01');
     const source = 'DATA(hello) = 123.';

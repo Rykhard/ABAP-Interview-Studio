@@ -1223,6 +1223,8 @@ const AccountPanel = (() => {
       case 'unverified': return t('Verify your email before signing in.', 'Перед входом подтвердите почту.');
       case 'verified': return t('Sign in to manage your verified account.', 'Войдите, чтобы управлять подтверждённым аккаунтом.');
       case 'password': return t('Choose a password with 15–128 characters.', 'Придумайте пароль длиной от 15 до 128 символов.');
+      case 'password_short': return t('Enter at least 15 characters. If your password is shorter, reset it.',
+        'Введите не менее 15 символов. Если пароль короче, задайте новый через «Забыли пароль?».');
       case 'changed': return t('Changed on another device. Reload before saving.', 'Данные изменились на другом устройстве. Обновите страницу перед сохранением.');
       case 'slow_down': return t('Too many requests. Try again in a few minutes.', 'Слишком много запросов. Повторите через несколько минут.');
       case 'import_limit': return t('These lists would exceed the account limits. Reduce the number of saved lists and try again.', 'Списки не помещаются в аккаунт. Сократите число подборок или шаблонов и повторите.');
@@ -1396,6 +1398,8 @@ const AccountPanel = (() => {
       t('Send verification email','Отправить письмо');
     const tip = register ? t('Use 15–128 characters. You will need to verify your email before signing in.',
       'Используйте от 15 до 128 символов. Перед входом нужно подтвердить почту.') :
+      reset ? t('Choose a new password with at least 15 characters on the page linked in the email.',
+        'Перейдите по ссылке из письма и задайте новый пароль длиной не менее 15 символов.') :
       cancel ? t('Only a pending registration can be removed here. This cannot be undone.',
         'Здесь можно удалить только неподтверждённую регистрацию. Это действие нельзя отменить.') : '';
     const back = signIn ? home : () => emailForm('sign-in', address, remember);
@@ -1434,7 +1438,8 @@ const AccountPanel = (() => {
       const submit = $('submitEmail');
       if (submit.disabled) return;
       const email = $('accountEmail').value.trim(), password = $('accountPassword')?.value;
-      if (register && [...password].length > 128) return message(errorText('password'));
+      if (signIn && [...password].length < 15) return message(errorText('password_short'));
+      if (register && ([...password].length < 15 || [...password].length > 128)) return message(errorText('password'));
       if (register && password !== $('repeatPassword').value) return message(t('Passwords do not match.', 'Пароли не совпадают.'));
       submit.disabled = true;
       const body = { mode, lang: language(), email };
@@ -1450,8 +1455,8 @@ const AccountPanel = (() => {
           return;
         }
         if (current !== generation || !dialog.open) return;
-        const success = reset ? t('If this address is registered for password login, check your inbox for a reset link.',
-            'Если для этой почты есть вход по паролю, проверьте письмо со ссылкой для восстановления.') :
+        const success = reset ? t('If you use a password for this address, check your email. Choose a new password with at least 15 characters.',
+            'Если вы входите по паролю, проверьте почту. По ссылке из письма задайте пароль длиной не менее 15 символов.') :
           cancel ? t('Pending registration removed.', 'Регистрация отменена.') :
           t('Check your inbox and spam folder. For a new account, follow the verification link and then sign in. Existing members can use their original sign-in.',
             'Проверьте почту и спам. Для нового аккаунта перейдите по ссылке из письма и войдите. Если аккаунт уже есть, войдите привычным способом.');

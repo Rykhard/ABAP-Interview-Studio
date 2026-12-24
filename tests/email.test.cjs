@@ -58,7 +58,7 @@ test('registration and reset have uniform responses, limits and no silent social
   assert.equal(mock.outbox.length, 2);
   assert.equal(mock.outbox[1].requestType, 'PASSWORD_RESET');
   assert.equal((await send({ ...reset, password })).status, 400);
-  assert.equal((await send({ ...login, password: 'incorrect' })).body.error, 'credentials');
+  assert.equal((await send({ ...login, password: 'incorrect test password' })).body.error, 'credentials');
   assert.equal((await send({ ...login, idToken: 'unused' })).status, 400);
   assert.equal((await client.api('login', { provider: 'firebase' })).status, 400);
   await send(reset);
@@ -136,6 +136,34 @@ test('the first verified password sign-in after a reset removes earlier sessions
   assert.equal((await client.api('session')).status, 401);
   assert.equal((await current.api('session')).status, 200);
   assert.equal((await current.api('security')).body.sessions, 1);
+});
+
+test('a short password set on an external reset page cannot grant access, even to a verified reader', async t => {
+  const { mock, client, env, send } = setup(t);
+  await send(registration);
+  const user = mock.identities.get(email);
+  user.emailVerified = true;
+  const calls = [];
+  globalThis.fetch = async (url, opts) => {
+    calls.push(new URL(url).pathname.split(':').pop());
+    return mock.send(url, opts);
+  };
+  // Fourteen code points, but fifteen UTF-16 code units.
+  user.password = 'a'.repeat(13) + '🔐';
+  for (const address of [email, 'unknown@example.test']) {
+    const result = await send({ ...login, password: user.password, email: address });
+    assert.equal(result.status, 400);
+    assert.deepEqual(result.body, { error: 'password_short' });
+  }
+  assert.deepEqual(calls, []);
+  assert.equal((await client.api('session')).status, 401);
+  assert.equal(env.USER_DB.sqlite.prepare('select count(*) as n from session').get().n, 0);
+  assert.deepEqual((await send(reset)).body, { accepted: true });
+  assert.equal(mock.outbox.at(-1).requestType, 'PASSWORD_RESET');
+  user.password += 'z';
+  assert.equal((await send({ ...login, password: user.password })).status, 200);
+  assert.equal((await client.api('session')).status, 200);
+  assert.deepEqual(calls, ['sendOobCode', 'signInWithPassword', 'lookup']);
 });
 
 test('unexpected provider redirects fail closed without forwarding credentials', async t => {
