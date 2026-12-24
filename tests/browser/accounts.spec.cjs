@@ -112,11 +112,24 @@ test.describe('compiled account worker', () => {
     await site.attach(page);
   });
   test.afterEach(async () => { if (site) await site.stop(); site = null; });
+  // A sign-in crosses the mock provider and the callback before loading a new
+  // document. Assert the real session response separately from the rendered UI.
+  async function expectSessionAfter(page, button) {
+    const [response] = await Promise.all([
+      page.waitForResponse(item =>
+        item.url() === site.origin + '/api/account/session' && item.request().method() === 'POST'
+      ),
+      click(page, button)
+    ]);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['cache-control']).toContain('no-store');
+    await expect(byId(page, 'accountMenu')).toBeVisible();
+  }
   async function signIn(page, path = '/') {
     await page.goto(site.origin + path);
     await ready(page);
     await click(page,'accountMenu');
-    await click(page,'login-github');
+    await expectSessionAfter(page, 'login-github');
     await expect(byId(page,'accountLogout')).toBeVisible();
     await closePanel(page);
     await saved(page);
@@ -192,7 +205,7 @@ test.describe('compiled account worker', () => {
     site.firebase.identities.get(email).emailVerified = true;
     await fill(page,'accountPassword',password);
     await byId(page,'emailRemember').check();
-    await click(page,'submitEmail');
+    await expectSessionAfter(page, 'submitEmail');
     await saved(page);
     const cookies = await page.context().cookies();
     const session = cookies.find(cookie => cookie.name.endsWith('studio.session_token'));
@@ -273,7 +286,7 @@ test.describe('compiled account worker', () => {
     expect(await snapshot(page)).not.toContain('ABAP-01');
     await click(page, 'accountMenu');
     await page.unroute('**/api/account/session');
-    await click(page, 'accountReload');
+    await expectSessionAfter(page, 'accountReload');
     await saved(page);
     await expect(page.locator('[data-familiarity=known]')).toHaveAttribute('aria-pressed','true');
   });
