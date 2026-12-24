@@ -198,9 +198,23 @@ for (const locale of ['en','ru']) {
     expect(details.gap).toBeGreaterThanOrEqual(6);
     expect(details.button).toBeGreaterThanOrEqual(44);
     expect(Math.abs(details.inset)).toBeLessThanOrEqual(1);
-    await card.locator('[data-save-question]').click();
+    const bookmark = card.locator('[data-save-question]');
+    const label = locale === 'ru' ? 'Закладка' : 'Bookmark';
+    const name = label + ' ABAP-04';
+    await expect(bookmark).toHaveAccessibleName(name);
+    await expect(bookmark).toHaveText(label);
+    await expect(bookmark).toHaveAttribute('aria-pressed','false');
+    const width = (await bookmark.boundingBox()).width;
+    await bookmark.press('Space');
+    await expect(bookmark).toHaveAccessibleName(name);
+    await expect(bookmark).toHaveText(label);
+    await expect(bookmark).toHaveAttribute('aria-pressed','true');
+    await expect(bookmark).toHaveAttribute('title', locale === 'ru' ? 'Убрать из избранного' : 'Remove from saved questions');
+    await expect(bookmark).toBeFocused();
+    expect((await bookmark.boundingBox()).width).toBeCloseTo(width);
     await page.locator('#savedQuestionsNav').click();
-    await expect(card.locator('[data-save-question]')).toHaveAttribute('aria-pressed','true');
+    await expect(bookmark).toHaveAttribute('aria-pressed','true');
+    await expect(bookmark).toHaveAccessibleName(name);
     await expectBalancedGutters(page,'#q-ABAP-04');
     await expect(page.locator('.answer-toolbar')).toBeVisible();
     await expect(page.locator('#learnFilters')).toBeVisible();
@@ -212,9 +226,39 @@ for (const locale of ['en','ru']) {
     await page.locator('#zenMode').click();
     await expect(page.locator('body > aside')).toBeHidden();
     await expectBalancedGutters(page,'#view');
+    await bookmark.press('Enter');
+    await expect(page.locator('#browseSavedTopics')).toBeFocused();
     await fits(page);
   });
 }
+
+test('removing a saved item keeps the expanded list and keyboard focus on the next question',async ({page})=>{
+  await page.setViewportSize({width:900,height:880});
+  await page.goto('/?lang=en#topic=abap');
+  await page.locator('#collapseAll').click();
+  const ids = await page.locator('#view [data-save-question]').evaluateAll(buttons =>
+    buttons.slice(0,23).map(button => button.dataset.saveQuestion));
+  expect(ids).toHaveLength(23);
+  await page.evaluate(rows => localStorage.setItem('abap-studio-bookmarks-v1',JSON.stringify(rows)),ids);
+  await page.reload();
+  await page.locator('#menuToggle').click();
+  await page.locator('#savedQuestionsNav').click();
+  await page.locator('#expandAll').click();
+  await page.locator('#moreAnswers').click();
+  const saved = page.locator('#view [data-save-question]');
+  await expect(saved).toHaveCount(23);
+  const order = await saved.evaluateAll(buttons => buttons.map(button => button.dataset.saveQuestion));
+  await saved.nth(21).press('Space');
+  await expect(saved).toHaveCount(22);
+  await expect(page.locator('#q-'+order[22]+' > h3')).toBeFocused();
+  await saved.last().press('Enter');
+  await expect(saved).toHaveCount(21);
+  await expect(page.locator('#q-'+order[20]+' > h3')).toBeFocused();
+  await page.locator('#quickReview').click();
+  await saved.first().press('Enter');
+  await expect(page.locator('#q-'+order[1]+' .question-row-link')).toBeFocused();
+  await fits(page);
+});
 
 test('code, explanations, steps and diagrams retain their own space after rapid view changes',async ({page})=>{
   await page.setViewportSize({width:1400,height:850});

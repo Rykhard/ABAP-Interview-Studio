@@ -44,7 +44,40 @@ function applyReading(saveChoice=false){
  if(saveChoice)saveOptional('abap-studio-reading-v1',JSON.stringify(readingPreference));
 }
 function rememberQuestion(id){lastQuestion=id;saveOptional('abap-studio-last-question-v1',id);}
-function questionActions(q){return `<div class="question-toolbar"><button data-save-question="${q.id}" title="${savedQuestions.has(q.id)?uiLabel('Unsave'):uiLabel('Save')}" aria-pressed="${savedQuestions.has(q.id)}" aria-label="${savedQuestions.has(q.id)?uiLabel('Unsave'):uiLabel('Save')} ${studioLocale==='ru'?'вопрос':'question'} ${q.id}">${icon("saved")}<span>${savedQuestions.has(q.id)?uiLabel('Saved'):uiLabel('Save')}</span></button></div>`;}
+function bookmarkHint(saved){
+ return saved ? uiLabel('Remove from saved questions') : uiLabel('Add to saved questions');
+}
+function questionActions(q){
+ const saved=savedQuestions.has(q.id),label=uiLabel('Bookmark');
+ // Keep the spoken name and visible label stable. Pressed state and the hint convey the change.
+ return `<div class="question-toolbar"><button type="button" data-save-question="${q.id}" title="${bookmarkHint(saved)}" aria-pressed="${saved}" aria-label="${label} ${q.id}">${icon('saved')}<span>${label}</span></button></div>`;
+}
+function toggleBookmark(button){
+ const id=button.dataset.saveQuestion;
+ const saved=!savedQuestions.has(id);
+ if(saved)savedQuestions.add(id);
+ else savedQuestions.delete(id);
+ saveBookmarks();
+ if(savedOnly){
+  // Removing a row changes the pagination key. Keep the reader at the same place in long lists.
+  const index=listedQuestionIds.indexOf(id);
+  if(answerDefault==='answers'){
+   const limit=answerWindows.get(listedQuestionIds.join(','));
+   if(limit){
+    const remaining=listedQuestionIds.filter(item=>item!==id).join(',');
+    answerWindows.set(remaining,Math.max(limit,answerWindows.get(remaining)||0));
+   }
+  }
+  render();
+  if($('browseSavedTopics'))$('browseSavedTopics').focus();
+  else focusDestination(listedQuestionIds[index]||listedQuestionIds[index-1]);
+  return;
+ }
+ button.setAttribute('aria-pressed',String(saved));
+ button.title=bookmarkHint(saved);
+ playMotion(button,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);
+ nav();
+}
 let questionReturn=null;
 function captureQuestionReturn(){
  if(restoringRoute||mode!=='learn'||document.querySelector('main.single-question'))return;
@@ -127,7 +160,7 @@ $('view').addEventListener('click',event=>{
   return;
  }
  const saveButton=event.target.closest('[data-save-question]');
- if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?uiLabel('Unsave'):uiLabel('Save'))+(studioLocale==='ru'?' вопрос ':' question ')+id);saveButton.title=savedQuestions.has(id)?uiLabel('Unsave'):uiLabel('Save');saveButton.querySelector('span:last-child').textContent=savedQuestions.has(id)?uiLabel('Saved'):uiLabel('Save');playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
+ if(saveButton){toggleBookmark(saveButton);return;}
  const practiceButton=event.target.closest('[data-practice-question]');
  if(practiceButton){const q=byId.get(practiceButton.dataset.practiceQuestion);storeFilters();prefs.train={search:q.id,topic:q.topic,section:q.section,scope:'all',selection:'all'};mode='train';savedOnly=false;activeSession=null;restoreFilters();beginPractice([q.id],'recall');}
 });
