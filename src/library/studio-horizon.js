@@ -68,7 +68,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
 
   const zen = document.createElement('button');
   zen.id = 'zenMode';
-  zen.innerHTML = icon('zen') + `<span>${t('Zen','Дзен')}</span>`;
+  zen.innerHTML = icon('zen');
   bar.insertBefore(zen,$('readingOptions'));
   zen.onclick = () => {
     // Keep the text being read in view when the column reflows.
@@ -81,12 +81,45 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
   };
   function syncZen() {
-    zen.title = readingPreference.focus ? t('Exit Zen mode','Выйти из режима Дзен') : t('Zen mode','Режим Дзен');
-    zen.setAttribute('aria-label',zen.title);
+    zen.setAttribute('aria-label',readingPreference.focus ? t('Exit Zen mode','Выйти из режима Дзен') : t('Zen mode','Режим Дзен'));
     zen.setAttribute('aria-pressed',String(readingPreference.focus));
   }
   $('focusReading').addEventListener('change',()=>{ closeDrawer(); syncZen(); });
   syncZen();
+
+  // The account and assistant buttons can arrive after this bar is mounted.
+  // Read their current accessible names only when the user asks for a hint.
+  const hint = document.createElement('span');
+  hint.className = 'shell-hint';
+  hint.hidden = true;
+  hint.setAttribute('aria-hidden','true');
+  bar.append(hint);
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  $('openSearch').dataset.hint = t('Search','Поиск') + (mac ? ' · ⌘ K' : ' · Ctrl K');
+  const hideHint = () => { hint.hidden = true; };
+  function showHint(event) {
+    if (event.pointerType === 'touch' || event.target === hint) return;
+    const button = event.target.closest('button');
+    if (!button?.matches('#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
+    if (event.type === 'focusin' && !button.matches(':focus-visible')) return;
+    if (event.type === 'pointerover' && button.contains(event.relatedTarget)) return;
+    hint.textContent = button.dataset.hint || button.getAttribute('aria-label');
+    hint.hidden = false;
+    const box = button.getBoundingClientRect();
+    const width = hint.offsetWidth;
+    const center = box.left + (box.width - width) / 2;
+    hint.style.left = Math.max(8, Math.min(center, document.documentElement.clientWidth - width - 8)) + 'px';
+  }
+  bar.addEventListener('focusin',showHint);
+  bar.addEventListener('pointerover',showHint);
+  bar.addEventListener('pointerout',event => {
+    const button = event.target.closest('button');
+    if (event.relatedTarget !== hint && !button?.contains(event.relatedTarget)) hideHint();
+  });
+  bar.addEventListener('focusout',hideHint);
+  bar.addEventListener('click',hideHint);
+  window.addEventListener('resize',hideHint);
+  document.addEventListener('keydown',event => { if (event.key === 'Escape') hideHint(); });
 
   // Use arrows only in the reading area. Inputs, lesson players, code and
   // assistive navigation keep their own key handling.

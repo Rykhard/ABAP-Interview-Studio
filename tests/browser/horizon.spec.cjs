@@ -242,3 +242,54 @@ test('task search recognizes techniques in both languages and keeps exact task I
   await input.press('Enter');
   await expect(page).toHaveURL(/#EMLX-0[3456]$/);
 });
+
+for (const locale of ['en','ru']) {
+  test(locale + ' header actions use named icons and search keeps mouse and keyboard access', async ({page}) => {
+    await page.setViewportSize({width:1536,height:830});
+    await page.goto('/?lang=' + locale);
+    const trigger = page.locator('#openSearch');
+    const hint = page.locator('.shell-head .shell-hint');
+    const icons = ['openSearch','zenMode','readingOptions','themeSwitch','prepareJob','accountMenu'];
+    for (const name of icons) {
+      const button = page.locator('.shell-head #' + name);
+      await expect(button).toBeVisible();
+      await expect(button).toHaveAccessibleName(/\S/);
+      expect((await button.innerText()).trim()).toBe('');
+      const box = await button.boundingBox();
+      expect(box.width).toBe(42);
+      expect(box.height).toBe(42);
+      await button.hover();
+      await expect(hint).toBeVisible();
+      const tip = await hint.boundingBox();
+      expect(tip.x).toBeGreaterThanOrEqual(0);
+      expect(tip.x + tip.width).toBeLessThanOrEqual(1536);
+      if (name==='openSearch') await expect(hint).toContainText(/Ctrl K|⌘ K/);
+    }
+    await page.keyboard.press('Escape');
+    await expect(hint).toBeHidden();
+    await trigger.click();
+    await expect(page.locator('#globalSearchInput')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#zenMode')).toBeFocused();
+    await expect(hint).toBeVisible();
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('#globalSearchInput')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    if (locale === 'ru') {
+      // The physical K key maps to the letter л in the Russian layout.
+      await trigger.dispatchEvent('keydown',{code:'KeyK',key:'л',ctrlKey:true});
+      await expect(page.locator('#globalSearchInput')).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(trigger).toBeFocused();
+    }
+    await page.setViewportSize({width:360,height:720});
+    await expect(page.locator('#mobileNav #openSearch .search-mobile-label')).toBeVisible();
+    await trigger.click();
+    await expect(page.locator('#searchDialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  });
+}

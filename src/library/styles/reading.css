@@ -67,9 +67,9 @@
   background: var(--soft);
   color: var(--ink);
   padding: 14px 18px;
-  border: 0;
-  border-radius: 0 10px 10px 0;
-  box-shadow: inset 3px 0 var(--action);
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+  box-shadow: none;
   break-inside: avoid;
 }
 #view .brief-notes > .brief-pitfall { margin: 16px 0 }
@@ -132,7 +132,12 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 #view .reading-flow .code-panel { margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
 #view .reading-flow .code-explanation { background: var(--control-bg); border-radius: 10px }
 #view .reading-flow .code-worked .code-outcome p { margin: 4px 0 }
-#view .card:not(.focused-card) .learning-badge { background: var(--soft); color: var(--deep); border-radius: 5px }
+#view .card:not(.focused-card) > .meta { align-items: center; justify-content: flex-start; gap: 6px 10px }
+#view .card:not(.focused-card) > .meta .learning-badge {
+  flex: none; margin: 0; padding: 2px 7px; font-size: 12px; line-height: 1.35;
+  background: var(--soft); color: var(--deep); border-radius: 5px;
+}
+#view .card:not(.focused-card) > .meta .question-toolbar { margin-inline-start: auto }
 #view .card > h3 > a { display: block; text-wrap: pretty; line-height: 1.35 }
 #view .card > h3 > a:hover { color: var(--deep) }
 #view .study-view-picker { border-color: var(--line) }

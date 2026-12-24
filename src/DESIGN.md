@@ -24,7 +24,7 @@ Use the same numbered controls for authored steps and interactive examples. Keep
 
 For portable copies opened directly from disk, use system fonts. The hosted version can request the supplied font subsets from its own origin. Both variants use the same sizes and line spacing.
 
-The shared palette lives in [theme.css](shared/theme.css). Both light and dark themes use one action color and a distinct neutral surface for reading. The starting palette uses white, a #F4F6FA canvas, #142D44 text and #0064D9 for primary actions. A filled button indicates a choice or primary action. An inset line and a pale background mark the active navigation item. Reserve green for positive states. Use a single blue rule and a pale background for an answer caveat. Keep warning colors for actions that require attention.
+The shared palette lives in [theme.css](shared/theme.css). Both light and dark themes use one action color and a distinct neutral surface for reading. The starting palette uses white, a #F4F6FA canvas, #142D44 text and #0064D9 for primary actions. A filled button indicates a choice or primary action. An inset line and a pale background mark the active navigation item. Reserve green for positive states. Use a light outline and a subtle background for an answer caveat. Keep warning colors for actions that require attention.
 
 Use the system Segoe family where available. Host the fallback Latin and Cyrillic text and monospaced fonts with their licenses. Maintain a readable column at each text size. Preserve whitespace and horizontal scrolling inside code. A narrow screen gets a lower navigation bar, full-width lists and an optional drawer. At larger widths a dedicated question list replaces the topic index during focused reading.
 
@@ -35,6 +35,12 @@ In Explanation, put the short answer first, then a worked situation and a pitfal
 Open a single list of sign-in methods on all three pages. Offer registration separately and leave persistence off by default. Keep the study planner in the main navigation. Signed-in readers manage import, shared links, security and privacy in the account dialog. Keep the account dialog out of candidate presentation mode.
 
 The local files in `public/assets/sign-in/` come from the [Google Identity sign-in assets](https://developers.google.com/identity/branding-guidelines) and the [GitHub brand toolkit](https://brand.github.com/foundations/logo). Google uses the Android + Web icon-only square at double resolution. GitHub uses the black and white Invertocat. Load the appropriate assets only when a provider is offered. These marks identify the sign-in providers.
+
+## Reading layout
+
+Give the directory, topic lists and saved questions the same two gutters inside the space beside the navigation. Center the shared frame on wide displays. Keep prose at a readable measure and allow code and diagrams to use the available width. Center the level badge beside the identifier independently of the size of the save button.
+
+Desktop search, Zen, type, theme, assistant and account actions use the same icon slots and localized hints. Keep the two language codes visible. The phone moves search into its labeled bottom bar. The sign-in dialog retains provider names beside the official marks.
 
 ## Interaction checks
 

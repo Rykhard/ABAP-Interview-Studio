@@ -59,12 +59,9 @@ aside .brand-mark { width: 34px; height: 34px; flex: none; margin: 0; display: b
   border-radius: 10px;
   margin-right: auto;
 }
-.app-bar kbd { background: var(--paper) }
-.app-bar kbd[data-shortcut]::before { content: attr(data-shortcut) }
 #readingOptions { display: inline-flex; gap: 6px; justify-content: center; align-items: center; font-size: 13px; padding-inline: 12px }
 .type-icon { flex: none }
 .app-bar :is(.job-entry,.job-session-entry) { min-height: 44px; margin: 0; padding: 7px 12px; border: 0; font-weight: 600 }
-.app-bar :is(.job-entry,.job-session-entry) small { display: none }
 .app-bar .assistant-icon { width: 21px; height: 21px }
 .app-bar #backToTop { position: fixed; inset: auto 22px 20px auto; border-radius: 50%; width: 44px; height: 44px }
 .app-bar #resumePractice { order: 4; flex: none; min-height: 42px }
@@ -220,8 +217,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 @media (min-width: 901px) and (max-width: 1200px) {
   :root { --nav-width: 248px; --gutter: 22px }
   aside .brand-home { font-size: 16px }
-  .app-bar :is(.job-entry,.job-session-entry) > span, .reading-title { display: none }
-  .app-bar .global-search-launcher kbd { display: none }
 }
 @media (max-width: 1200px) {
   .topic-index .topic-card { grid-template-columns: 36px minmax(0,1fr) auto 16px; gap: 3px 14px; padding: 13px 16px }
@@ -240,9 +235,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   #menuToggle { display: inline-flex; gap: 5px; align-items: center; justify-content: center; top: 7px; right: var(--gutter); font-size: 13px; min-height: 44px; padding: 6px 0 6px 8px; background: transparent; color: var(--green); border: none }
   aside.nav-open #segments { margin-top: 10px; max-height: 65dvh; padding: 4px }
   .app-bar { margin: 0 0 18px; padding: 8px 0 }
-  .app-bar .job-entry small, .app-bar .job-session-entry small { display: none }
-  .app-bar .job-entry > span, .app-bar .job-session-entry > span { display: none }
-  .app-bar .global-search-launcher kbd { display: none }
   .app-bar #resumePractice { flex-basis: 100%; text-align: left }
   header { gap: 12px }
   .question-group .focused-card { padding: 16px }
@@ -252,7 +244,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   .app-bar { gap: 6px; flex-wrap: wrap }
   .app-bar .global-search-launcher { flex: 1 1 0; min-width: 44px; gap: 6px; font-size: 13px; padding-inline: 10px }
   .app-bar :is(.job-entry,.job-session-entry), #readingOptions { width: 44px; height: 44px; padding: 0; justify-content: center; background: var(--surface); border: 1px solid var(--line); border-radius: 9px }
-  .app-bar .reading-title { display: none }
   .app-bar .theme-switch { flex: 0 0 44px; width: 44px; padding: 0; justify-content: center; border-radius: 9px }
   .app-bar .theme-switch svg { position: static; transform: none; width: 20px; height: 20px; opacity: 1; color: var(--green) }
   .theme-switch .theme-thumb, .theme-switch[aria-checked=false] .theme-sun, .theme-switch[aria-checked=true] .theme-moon { display: none }

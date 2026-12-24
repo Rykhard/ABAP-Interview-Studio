@@ -102,13 +102,12 @@ const AccountPanel = (() => {
     const warning = ['failed', 'conflict', 'offline'].includes(account.status);
     if (trigger) {
       trigger.setAttribute('aria-label', action);
-      trigger.title = action;
+      if (!trigger.closest('.shell-head')) trigger.title = action;
       trigger.dataset.state = warning ? 'warning' : account.status === 'pending' ? 'pending' :
         account.remoteChanges ? 'updates' : account.status;
       if (!trigger.hasChildNodes()) {
         const initials = name.trim().split(/\s+/).slice(0, 2).map(part => [...part][0]).join('').toUpperCase();
-        trigger.innerHTML = initials ? `<span class="account-avatar">${esc(initials)}</span>` :
-          person + `<span class="account-label">${accountName()}</span>`;
+        trigger.innerHTML = initials ? `<span class="account-avatar">${esc(initials)}</span>` : person;
       }
     }
     if ($('syncLabel')) $('syncLabel').textContent = account.user || warning || account.remoteChanges ? syncText() : '';

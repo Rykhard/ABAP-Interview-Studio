@@ -30,7 +30,7 @@ function applyTheme(choice,saveChoice=false,animate=false){
  const root=document.documentElement;root.dataset.themeChoice=choice;
  root.dataset.theme=choice==='system'?(themeMedia.matches?'dark':'light'):choice;
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--surface').trim();
- const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').title=dark?uiLabel('Switch to light theme'):uiLabel('Switch to dark theme');$('systemTheme').checked=choice==='system';syncDiagramTheme();
+ const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').dataset.hint=dark?uiLabel('Switch to light theme'):uiLabel('Switch to dark theme');$('systemTheme').checked=choice==='system';syncDiagramTheme();
  if(saveChoice)saveOptional('abap-studio-theme-v1',choice);
 }
 themeMedia.addEventListener('change',()=>{if(document.documentElement.dataset.themeChoice==='system')applyTheme('system',false,true);});
@@ -104,7 +104,7 @@ function syncCalmView(){
  reader.sync({question:exact?byId.get(exact.dataset.answerId):null,catalog:main.classList.contains('is-catalog'),saved:savedOnly,reading:mode==='learn'});
 }
 const appBar=document.querySelector('.app-bar');
-const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':uiLabel('Reading preferences'));optionsButton.title=optionsButton.getAttribute('aria-label');optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML=`<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg><span class="reading-title">${uiLabel('Reading')}</span>`;
+const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':uiLabel('Reading preferences'));optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML=`<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg>`;
 appBar.insertBefore(optionsButton,$('backToTop'));
 const themeSwitch=document.createElement('button');themeSwitch.id='themeSwitch';themeSwitch.className='theme-switch';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label',uiLabel('Dark theme'));themeSwitch.setAttribute('aria-checked','false');
 themeSwitch.innerHTML='<span class="theme-thumb" aria-hidden="true"></span><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.7 8.7 0 1 0 20.5 13Z"/></svg>';

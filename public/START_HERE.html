@@ -1173,7 +1173,6 @@ main.in-session header h2 { font-size: 25px; }
 .app-bar { display: flex; gap: 12px; align-items: center; position: sticky; top: 0; z-index: 20; padding: 12px 0; margin: -12px 0 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .global-search-launcher { display: flex; align-items: center; gap: 10px; width: min(100%,520px); min-height: 46px; text-align: left; color: var(--muted); }
 .global-search-launcher svg { width: 20px; height: 20px; flex: none; }
-.global-search-launcher kbd { margin-left: auto; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font: 11px/1.7 inherit; white-space: nowrap; }
 #resumePractice { margin-left: auto; font-size: 13px; white-space: nowrap; }
 .answer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 12px; }
 .answer-toggle { display: inline-flex; padding: 4px; gap: 4px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; }
@@ -1224,7 +1223,6 @@ main.in-session header h2 { font-size: 25px; }
 @media(max-width:650px) {
  .app-bar { flex-wrap: wrap; gap: 7px; margin-top: -10px; margin-bottom: 14px; padding: 9px 0; }
  .global-search-launcher { width: 100%; font-size: 14px; }
- .global-search-launcher kbd { display: none; }
  #resumePractice { padding: 5px 10px; }
  .answer-toggle { width: 100%; }
  .answer-toggle button { flex: 1; padding: 9px 7px; font-size: 13px; }
@@ -1412,7 +1410,7 @@ dialog[open]::backdrop { animation: backdrop-enter var(--motion-enter) ease-out;
  --code-bg:#111e27;--code-text:#e1edf3;--code-bar:#22343f;--code-keyword:#d6b6f5;--code-string:#f0c58e;--code-comment:#a4c7af;
 }
 html{scrollbar-color:var(--line) var(--paper)}
-body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:var(--paper);color:var(--ink);font-family:var(--studio-sans,system-ui)}
 button,input,select,textarea{color:var(--ink);background:var(--surface)}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 a{color:var(--link)}
@@ -1427,7 +1425,7 @@ aside .subtle,aside .small{color:var(--muted)}
 .brand-mark{width:29px;height:29px;margin-bottom:7px;display:block}
 aside a{color:var(--link)}aside nav{margin-top:24px;gap:4px}
 aside nav button{color:var(--muted);padding:10px;border-radius:8px}
-aside nav button.active{background:var(--soft);color:var(--green);border:0;border-left:3px solid var(--green);border-radius:7px;font-weight:650}
+aside nav button.active{background:var(--soft);color:var(--green);border:0;border-radius:7px;font-weight:650}
 aside nav button:not(.active):hover{color:var(--ink);background:var(--paper)}
 .nav-topic{font-size:12px!important;gap:9px}.nav-topic .topic-icon{color:var(--muted);width:20px;height:20px}
 .nav-topic.active .topic-icon,.nav-count{color:var(--green)}
@@ -1437,7 +1435,6 @@ aside nav button:not(.active):hover{color:var(--ink);background:var(--paper)}
 main{margin-left:var(--sidebar-width);max-width:1600px;padding:28px clamp(22px,3.2vw,56px) 60px;min-width:0}
 .app-bar{gap:9px;margin-bottom:25px;padding:12px 0;background:var(--paper)}
 .global-search-launcher{width:min(100%,430px);background:var(--surface);font-size:13px;min-height:42px}
-.global-search-launcher kbd{font-size:10px}
 
 #readingOptions{font-size:12px;white-space:nowrap;min-height:42px}
 .theme-switch{position:relative;display:flex;align-items:center;justify-content:space-between;isolation:isolate;flex:0 0 78px;width:78px;height:44px;padding:0 11px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
@@ -1529,14 +1526,14 @@ main.in-session>header,main.in-session>.modes{display:none}
 body.focus-reading>aside{display:none}body.focus-reading>main{margin:0 auto;max-width:1440px}
 .focus-home{font-size:12px;display:none}body.focus-reading .focus-home{display:block}
 @media(max-width:900px){aside{position:relative;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 22px}aside h1{font-size:20px;margin:0;padding-right:120px}aside h1 br{display:none}.brand-mark{display:none}aside>.eyebrow{display:none}aside .subtle{display:none}#menuToggle{background:var(--paper);color:var(--ink);border-color:var(--line);top:18px;right:18px}main{margin:0;padding:20px}aside nav{margin-top:18px}.app-bar{margin-top:-8px}.card{padding:24px}}
-@media(max-width:700px){.app-bar{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:7px}.app-bar .global-search-launcher{grid-column:1 / -1;grid-row:1;width:100%;min-height:42px}.global-search-launcher kbd{display:block}#readingOptions{grid-row:2;grid-column:1;justify-self:start;padding:8px 10px}.theme-switch{grid-row:2;grid-column:2}.back-to-top{grid-row:2;grid-column:3}#resumePractice{grid-column:1 / -1;grid-row:3;justify-self:end}.focus-home{grid-row:4;grid-column:1 / -1}.app-bar:has(#resumePractice:not([hidden]))~#view .card[id]{scroll-margin-top:200px}.question-group .card[id]{scroll-margin-top:145px}.modes button{padding:9px 15px}.modes .utility{flex-basis:auto;margin-left:auto}.modes .spacer{display:block}.stat strong{font-size:16px}.stat .subtle{font-size:10px}.card>:is(h2,h3){font-size:23px}.question-toolbar{flex-wrap:wrap}.question-sources>a{flex-basis:auto}.question-sources .source-separator{display:none}.question-routebar{gap:8px}.catalog-continue{align-items:start;flex-direction:column}.catalog-continue button{width:100%}.reading-layout p{font-size:var(--reading-size);line-height:1.8}.reading-layout{display:grid}.card,#view .session-card{padding:20px}.guided-steps{padding:14px}.footer{font-size:11px}.question-toolbar button{min-height:40px}#readingDialog{padding:20px}.reading-layout .visual-panel p{font-size:13px}}
-@media(max-width:400px){main{padding:16px 12px}.card,#view .session-card{padding:17px}.card>:is(h2,h3){font-size:21px}.global-search-launcher kbd{display:none}.modes .utility{font-size:10px}.meta{align-items:center}.question-toolbar{gap:4px}.question-toolbar button{padding:5px 7px}.stat{display:none}}
+@media(max-width:700px){.app-bar{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:7px}.app-bar .global-search-launcher{grid-column:1 / -1;grid-row:1;width:100%;min-height:42px}#readingOptions{grid-row:2;grid-column:1;justify-self:start;padding:8px 10px}.theme-switch{grid-row:2;grid-column:2}.back-to-top{grid-row:2;grid-column:3}#resumePractice{grid-column:1 / -1;grid-row:3;justify-self:end}.focus-home{grid-row:4;grid-column:1 / -1}.app-bar:has(#resumePractice:not([hidden]))~#view .card[id]{scroll-margin-top:200px}.question-group .card[id]{scroll-margin-top:145px}.modes button{padding:9px 15px}.modes .utility{flex-basis:auto;margin-left:auto}.modes .spacer{display:block}.stat strong{font-size:16px}.stat .subtle{font-size:10px}.card>:is(h2,h3){font-size:23px}.question-toolbar{flex-wrap:wrap}.question-sources>a{flex-basis:auto}.question-sources .source-separator{display:none}.question-routebar{gap:8px}.catalog-continue{align-items:start;flex-direction:column}.catalog-continue button{width:100%}.reading-layout p{font-size:var(--reading-size);line-height:1.8}.reading-layout{display:grid}.card,#view .session-card{padding:20px}.guided-steps{padding:14px}.footer{font-size:11px}.question-toolbar button{min-height:40px}#readingDialog{padding:20px}.reading-layout .visual-panel p{font-size:13px}}
+@media(max-width:400px){main{padding:16px 12px}.card,#view .session-card{padding:17px}.card>:is(h2,h3){font-size:21px}.modes .utility{font-size:10px}.meta{align-items:center}.question-toolbar{gap:4px}.question-toolbar button{padding:5px 7px}.stat{display:none}}
 
 /* Reading preferences keep the same content with a different emphasis. */
 .reading-layout-choice{margin:0;padding:0;border:0;min-width:0}.reading-layout-choice legend{font-size:14px;margin-bottom:10px}.layout-options{display:flex;gap:8px;margin-bottom:8px}.layout-options button{flex:1;padding:10px;font-size:13px}.layout-options button[aria-pressed=true]{background:var(--soft);color:var(--green);border-color:var(--green)}
 .reasoning-more{margin:0 0 22px}.reasoning-more>summary{font-size:14px;color:var(--link);margin-bottom:16px}.reasoning-more[open]>summary{margin-bottom:18px}
 body.practice-focus>aside{display:none}body.practice-focus>main{margin:0 auto;max-width:1320px}body.practice-focus .focus-home{display:block}
-.quiz-explanation{padding:20px 0 8px;max-width:78ch}.quiz-explanation h3{font-size:17px;margin:0 0 10px}.quiz-explanation p{font-size:16px;line-height:1.8;margin:8px 0 18px}.quiz-correction{border-left:3px solid var(--warm-line);padding:10px 16px;background:var(--warm);border-radius:0 8px 8px 0;margin:18px 0}.quiz-correction strong{font-size:14px}.quiz-correction p{margin:8px 0 0}.other-choices{font-size:14px;margin:18px 0}.other-choices>summary{color:var(--link);padding:6px 0}.other-choices>div{border-top:1px solid var(--line);padding:18px 0 0;margin-top:14px}.other-choices strong{font-weight:600;line-height:1.6}.quiz-option:disabled:not(.correct):not(.incorrect):hover{border-color:var(--line);background:var(--surface)}.quiz-option .choice-status{display:block;font-size:12px;font-weight:650;margin-top:10px;color:var(--ink)}
+.quiz-explanation{padding:20px 0 8px;max-width:78ch}.quiz-explanation h3{font-size:17px;margin:0 0 10px}.quiz-explanation p{font-size:16px;line-height:1.8;margin:8px 0 18px}.quiz-correction{border:1px solid var(--warm-line);padding:10px 16px;background:var(--warm);border-radius:8px;margin:18px 0}.quiz-correction strong{font-size:14px}.quiz-correction p{margin:8px 0 0}.other-choices{font-size:14px;margin:18px 0}.other-choices>summary{color:var(--link);padding:6px 0}.other-choices>div{border-top:1px solid var(--line);padding:18px 0 0;margin-top:14px}.other-choices strong{font-weight:600;line-height:1.6}.quiz-option:disabled:not(.correct):not(.incorrect):hover{border-color:var(--line);background:var(--surface)}.quiz-option .choice-status{display:block;font-size:12px;font-weight:650;margin-top:10px;color:var(--ink)}
 @media(min-width:1180px){body.example-workspace .reading-layout.has-visual{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}body.example-workspace .visual-open img{height:330px}body.example-workspace .code-window{font-size:14px;max-height:600px}body.example-workspace.focus-reading>main{max-width:1600px}}
 
 @media print{html[data-theme]{color-scheme:light;--paper:#fff;--surface:#fff;--ink:#152f3c;--muted:#526673;--line:#d9e3e1;--soft:#eaf3ef;--warm:#fcf1e5;--green:#176857;--link:#176181;--code-bg:#fff;--code-text:#183446;--code-keyword:#643293;--code-string:#854808;--code-comment:#476652}.app-bar,#learnFilters,.question-toolbar,.question-routebar,#readingDialog,.catalog-continue{display:none}main{margin:0!important;padding:0}.card{border:0}.reading-layout{display:block!important}}
@@ -1559,7 +1556,6 @@ body.practice-focus>aside{display:none}body.practice-focus>main{margin:0 auto;ma
 /* A stable assistant entry; motion gives feedback without competing with reading. */
 .app-bar .job-entry,.app-bar .job-session-entry{margin-left:auto;align-items:center;gap:9px;color:var(--green);background:var(--soft);font-size:13px;text-align:left;flex-shrink:0}
 .job-entry{display:inline-flex}
-.job-entry small,.job-session-entry small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:2px}
 .assistant-icon{width:26px;height:26px;flex:none}
 .assistant-spark{transform-origin:22px 7px}
 .job-entry:is(:hover,:focus-visible) .assistant-spark,.job-session-entry:is(:hover,:focus-visible) .assistant-spark{animation:assistant-spark 650ms ease-in-out}
@@ -1601,7 +1597,7 @@ main.in-session .job-session-entry{display:inline-flex;font-size:13px;color:var(
 @media(prefers-reduced-motion:reduce){.job-limit-toggle input:before{transition:none}}
 #jobStatus{line-height:1.6;font-size:14px;margin:20px 0 0}
 #jobStatus:empty{display:none}
-#jobStatus[data-error=true]{border-left:3px solid var(--warm-line);background:var(--warm);padding:12px 16px;border-radius:4px}
+#jobStatus[data-error=true]{border:1px solid var(--warm-line);background:var(--warm);padding:12px 16px;border-radius:8px}
 #jobPreview{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
 #jobPreview h3{margin:0 0 8px}
 #jobMatches{list-style:none;padding:0;margin:18px 0;display:grid;gap:14px}
@@ -1615,8 +1611,8 @@ main.in-session .job-session-entry{display:inline-flex;font-size:13px;color:var(
 .job-match blockquote{margin:0 0 0 30px;border-left:2px solid var(--line);padding:5px 12px;color:var(--muted);font-size:13px;line-height:1.6;white-space:pre-wrap}
 .job-apply{border-top:1px solid var(--line);padding-top:12px}
 #jobSelection{font-weight:650}
-@media(max-width:1100px){.app-bar .job-entry small,.app-bar .job-session-entry small{display:none}.app-bar{flex-wrap:wrap}}
-@media(max-width:700px){.app-bar .job-entry,.app-bar .job-session-entry{grid-column:1 / -1;grid-row:5;justify-self:end;margin-left:0}.app-bar .job-entry small,.app-bar .job-session-entry small{display:block}}
+@media(max-width:1100px){.app-bar{flex-wrap:wrap}}
+@media(max-width:700px){.app-bar .job-entry,.app-bar .job-session-entry{grid-column:1 / -1;grid-row:5;justify-self:end;margin-left:0}}
 @media(max-width:570px){#jobDialog{--job-gap:18px;max-height:92vh;max-height:92dvh}#jobDialog .dialog-heading{padding-block:10px}.job-form-actions{gap:14px}.job-form-actions>button{width:100%}.job-match{padding:12px}.job-match-reason,.job-match blockquote{margin-left:0}}
 @media print{#prepareJob,#prepareJobSession,#jobDialog{display:none!important}}
 #jobProgress{height:5px;border-radius:8px;background:var(--soft);overflow:hidden;margin:16px 0}
@@ -1954,7 +1950,7 @@ main>#progress{display:none}
 @media(max-width:700px){
  .app-bar{display:flex;align-items:center;gap:6px;padding:8px 0;margin-top:0;flex-wrap:wrap}
  .app-bar .global-search-launcher{width:auto;flex:1;min-width:82px;min-height:44px;padding:8px 10px}
- .search-desktop-label,.global-search-launcher kbd{display:none!important}.search-mobile-label{display:inline}
+ .search-mobile-label{display:inline}
  #readingOptions{padding:8px;min-height:44px}.theme-switch{flex:0 0 78px}
  .back-to-top{position:fixed;right:16px;bottom:18px;z-index:15;box-shadow:0 2px 12px #0002}
  #resumePractice{order:5;flex-basis:100%;text-align:right;border:0;background:transparent;padding:4px 0;min-height:30px}
@@ -2121,12 +2117,9 @@ aside .brand-mark { width: 34px; height: 34px; flex: none; margin: 0; display: b
   border-radius: 10px;
   margin-right: auto;
 }
-.app-bar kbd { background: var(--paper) }
-.app-bar kbd[data-shortcut]::before { content: attr(data-shortcut) }
 #readingOptions { display: inline-flex; gap: 6px; justify-content: center; align-items: center; font-size: 13px; padding-inline: 12px }
 .type-icon { flex: none }
 .app-bar :is(.job-entry,.job-session-entry) { min-height: 44px; margin: 0; padding: 7px 12px; border: 0; font-weight: 600 }
-.app-bar :is(.job-entry,.job-session-entry) small { display: none }
 .app-bar .assistant-icon { width: 21px; height: 21px }
 .app-bar #backToTop { position: fixed; inset: auto 22px 20px auto; border-radius: 50%; width: 44px; height: 44px }
 .app-bar #resumePractice { order: 4; flex: none; min-height: 42px }
@@ -2282,8 +2275,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
 @media (min-width: 901px) and (max-width: 1200px) {
   :root { --nav-width: 248px; --gutter: 22px }
   aside .brand-home { font-size: 16px }
-  .app-bar :is(.job-entry,.job-session-entry) > span, .reading-title { display: none }
-  .app-bar .global-search-launcher kbd { display: none }
 }
 @media (max-width: 1200px) {
   .topic-index .topic-card { grid-template-columns: 36px minmax(0,1fr) auto 16px; gap: 3px 14px; padding: 13px 16px }
@@ -2302,9 +2293,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   #menuToggle { display: inline-flex; gap: 5px; align-items: center; justify-content: center; top: 7px; right: var(--gutter); font-size: 13px; min-height: 44px; padding: 6px 0 6px 8px; background: transparent; color: var(--green); border: none }
   aside.nav-open #segments { margin-top: 10px; max-height: 65dvh; padding: 4px }
   .app-bar { margin: 0 0 18px; padding: 8px 0 }
-  .app-bar .job-entry small, .app-bar .job-session-entry small { display: none }
-  .app-bar .job-entry > span, .app-bar .job-session-entry > span { display: none }
-  .app-bar .global-search-launcher kbd { display: none }
   .app-bar #resumePractice { flex-basis: 100%; text-align: left }
   header { gap: 12px }
   .question-group .focused-card { padding: 16px }
@@ -2314,7 +2302,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   .app-bar { gap: 6px; flex-wrap: wrap }
   .app-bar .global-search-launcher { flex: 1 1 0; min-width: 44px; gap: 6px; font-size: 13px; padding-inline: 10px }
   .app-bar :is(.job-entry,.job-session-entry), #readingOptions { width: 44px; height: 44px; padding: 0; justify-content: center; background: var(--surface); border: 1px solid var(--line); border-radius: 9px }
-  .app-bar .reading-title { display: none }
   .app-bar .theme-switch { flex: 0 0 44px; width: 44px; padding: 0; justify-content: center; border-radius: 9px }
   .app-bar .theme-switch svg { position: static; transform: none; width: 20px; height: 20px; opacity: 1; color: var(--green) }
   .theme-switch .theme-thumb, .theme-switch[aria-checked=false] .theme-sun, .theme-switch[aria-checked=true] .theme-moon { display: none }
@@ -2725,7 +2712,7 @@ body :is(h1,h2,h3,.question-row-link) code.term { font-weight: 600; font-size: .
   body code.term { outline: 1px solid CanvasText }
 }
 
-/* Studio Horizon. One compact shell surrounds a directory or a reading column. */
+/* Studio Horizon. The directory and reading lists share the same shell. */
 :root {
   --nav-width: 264px; --sidebar-width: var(--nav-width); --bar: var(--shell-height);
   --gutter: clamp(24px, 3.2vw, 58px);
@@ -2772,14 +2759,14 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
   display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 1; min-width: 0;
   position: static; flex-wrap: nowrap; padding: 0; border: 0; background: none; margin: 0;
 }
-.shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,.job-entry,.job-session-entry,#resumePractice),
+.shell-head .app-bar :is(#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu,#resumePractice),
 .shell-head #menuToggle {
   position: static; flex: none; gap: 7px; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 500; border: 0; color: var(--muted); background: transparent;
   margin: 0; min-height: 42px; height: 42px; min-width: 42px; width: auto; padding: 0 9px; border-radius: 8px;
 }
 .shell-head :is(#readingOptions,#zenMode,#themeSwitch) { display: inline-flex }
-.shell-head #readingOptions .reading-title, .shell-head #themeSwitch .theme-thumb { display: none }
+.shell-head #themeSwitch .theme-thumb { display: none }
 .shell-head #themeSwitch svg { position: static; transform: none; color: inherit; opacity: 1; width: 20px; height: 20px }
 .shell-head #themeSwitch[aria-checked=true] .theme-moon,
 .shell-head #themeSwitch[aria-checked=false] .theme-sun { display: none }
@@ -2787,25 +2774,28 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 .shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible):not(#backToTop),
 .shell-head #menuToggle:is(:hover,:focus-visible) { background: var(--hover); color: var(--action) }
 .shell-head #zenMode[aria-pressed=true] { color: var(--action); background: var(--soft) }
-.shell-head #openSearch {
-  display: flex; flex: 1 1 440px; margin: 0 auto 0 0; padding: 0 14px; min-height: 40px;
-  background: var(--control-bg); color: var(--muted); border: 1px solid var(--control-line); width: auto;
-  max-width: 580px; height: 42px; white-space: nowrap; font-size: 15px; font-weight: 400;
-  box-shadow: none; gap: 10px; overflow: hidden; border-radius: 10px;
+.shell-head .app-bar :is(#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
+  width: 42px; padding: 0; box-shadow: none;
 }
-.shell-head #openSearch:hover { background: var(--surface); border-color: var(--action) }
-.shell-head #openSearch svg { width: 19px; height: 19px; flex: none; color: currentColor }
-.shell-head #openSearch span { overflow: hidden; text-overflow: ellipsis }
-.shell-head #openSearch kbd { background: var(--surface); border-color: var(--line); color: var(--muted); margin-left: auto }
+.shell-head #openSearch { display: inline-flex }
+.shell-head #openSearch svg { width: 21px; height: 21px; flex: none; color: inherit }
+.shell-head #openSearch .search-mobile-label { display: none }
+.shell-head .app-bar .shell-hint {
+  position: fixed; z-index: 1; inset: calc(var(--bar) - 6px) auto auto 0;
+  max-width: min(300px, calc(100vw - 16px)); width: max-content;
+  font-size: 13px; font-weight: 500; line-height: 1.4; padding: 6px 10px;
+  color: var(--surface); background: var(--ink); border-radius: 7px; box-shadow: var(--panel-shadow);
+}
+.shell-head .shell-hint::before { content: ''; position: absolute; inset: -10px 0 100% }
 .shell-head .language-picker { border: 0; background: var(--control-bg); padding: 3px; border-radius: 9px; flex: none }
 .shell-head .language-picker button { color: var(--muted); font-size: 13px; border-radius: 6px; min-width: 36px; min-height: 34px; padding: 4px }
 .shell-head .language-picker button[aria-pressed=true] { background: var(--soft); color: var(--deep); box-shadow: inset 0 0 0 1px var(--control-line) }
-.shell-head .app-bar :is(#prepareJob,#prepareJobSession) { background: var(--soft); color: var(--deep); padding: 0 13px; margin-left: 6px }
+.shell-head .app-bar :is(#prepareJob,#prepareJobSession,#accountMenu) { color: var(--deep) }
 body:has(main.in-session) #prepareJob { display: none }
 body:has(main.in-session) #prepareJobSession { display: inline-flex }
 body:has(main.in-session) #zenMode { display: none }
 .shell-head .app-bar #backToTop { color: var(--on-action); background: var(--action) }
-#mainContent { padding: 30px var(--gutter) 64px; max-width: 1550px }
+#mainContent { --main-limit: 1550px; padding: 30px var(--gutter) 64px; max-width: var(--main-limit) }
 #mainContent > header { margin-top: 0; gap: 14px }
 #mainContent #heading, #openingDirectory h2 { font-size: clamp(26px,2.2vw,34px); font-weight: 620; line-height: 1.22; letter-spacing: -.032em }
 #mainContent #intro { font-size: 15px; max-width: 67ch }
@@ -2866,7 +2856,11 @@ body.focus-reading #mainContent { margin: 0 auto; max-width: 1320px }
 body.focus-reading #mainContent:not(.is-catalog) { max-width: 960px }
 @media (min-width:901px) {
   #menuToggle { display: none }
-  body:not(.focus-reading) #mainContent { margin: 0 auto 0 var(--nav-width) }
+  /* Split unused width around the workspace, excluding the fixed navigation. */
+  body:not(.focus-reading) #mainContent {
+    --outer-gap: max(0px, (100% - var(--nav-width) - var(--main-limit)) / 2);
+    margin: 0 auto 0 calc(var(--nav-width) + var(--outer-gap));
+  }
   body.reader-open { --page-edge: max(24px,calc((100vw - 1300px)/2)) }
   body.reader-open:not(.focus-reading)>aside {
     top: calc(var(--bar) + 26px); bottom: 24px; left: var(--page-edge);
@@ -2919,18 +2913,18 @@ body.focus-reading #mainContent:not(.is-catalog) { max-width: 960px }
   .is-catalog #view > .controls { grid-template-columns: 1fr auto }
   .subject-levels { grid-column: 1/-1 }
 }
-/* The reading list has one typographic column. Metadata stays above the text. */
+/* Align the view, path and header with the directory. Only prose is limited to 76ch. */
 body.answer-list { background: var(--surface) }
 .answer-list main > :is(header,#learnFilters,#view,#progress,#notice) {
-  max-width: 960px; margin-inline: auto;
+  max-width: none; margin-inline: 0;
 }
-@media (min-width: 901px) {
-  /* Keep the same starting edge as the directory. Limit line length on the
-     prose, rather than centering a second canvas inside the desktop shell. */
-  .answer-list:not(.focus-reading) main > :is(header,#learnFilters,#view,#progress,#notice) {
-    margin-inline: 0 auto;
-  }
-}
+/* Filter and practice actions return as soon as the first bookmark exists. */
+#mainContent:has(#view > .saved-empty) :is(#intro,#trainTab,#learnFilters,.answer-toolbar) { display: none }
+#view > .saved-empty { padding-block: clamp(24px, 5vw, 56px) }
+#view > .saved-empty h3 { margin: 0 auto 8px; font-size: 21px }
+#view > .saved-empty p { max-width: 58ch; text-wrap: balance; margin: 0 auto 18px; color: var(--muted) }
+#browseSavedTopics { min-height: 44px; background: var(--action); color: var(--on-action); border-color: transparent }
+#browseSavedTopics:is(:hover,:focus-visible) { background: var(--deep) }
 .answer-list main:has(#section:enabled option:checked:not([value=""])) .section-heading {
   display: none;
 }
@@ -2952,6 +2946,7 @@ body.answer-list { background: var(--surface) }
   gap: 13px; padding: 0; min-height: 0; font-size: clamp(18px,1.55vw,21px); letter-spacing: -.019em;
   font-weight: 590; color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere;
 }
+#view .quick-row .question-row-link > span:nth-child(2) { max-width: 76ch }
 #view .quick-row .question-row-link:hover { color: var(--link); text-decoration: none }
 #view .quick-row .question-row-link .topic-icon { display: none }
 #view .quick-row .question-row-id {
@@ -3031,14 +3026,9 @@ body:has(#compareDialog[open]) { overflow: hidden }
 #customPair { margin-top: 12px }
 @media (max-width: 1200px) {
   .shell-head { gap: 14px; padding-inline: 16px }
-  .shell-head #zenMode span:last-child, .shell-head :is(.job-entry,.job-session-entry)>span { display: none }
-  .shell-head .app-bar :is(#prepareJob,#prepareJobSession) { padding: 0; margin-left: 0 }
 }
 @media (max-width: 1030px) {
   .shell-head .app-bar { gap: 3px }
-  .shell-head #openSearch kbd { display: none }
-  .shell-head #openSearch .search-desktop-label { display: none }
-  .shell-head #openSearch .search-mobile-label { display: block }
 }
 @media (max-width: 900px) {
   :root { --bar: 58px; --gutter: 22px }
@@ -3071,7 +3061,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head #brandHome { gap: 7px }
   .shell-head .brand-mark { width: 29px; height: 29px }
   .shell-head .app-bar { gap: 2px; flex: 1 0 auto; width: auto }
-  .shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession) { min-width: 40px; width: 40px; height: 44px; padding: 0 }
+  .shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) { min-width: 40px; width: 40px; height: 44px; padding: 0 }
   .shell-head .language-picker { gap: 0; margin: 0 3px }
   .shell-head .language-picker button { min-width: 32px; min-height: 34px; padding-inline: 4px }
   .shell-head .app-bar #resumePractice:not([hidden]) {
@@ -3092,7 +3082,6 @@ body:has(#compareDialog[open]) { overflow: hidden }
     width: 100%; gap: 2px; padding: 3px 0; max-width: 100%; min-width: 0; font-size: 11px; font-weight: 500;
     background: transparent; color: var(--muted); line-height: 1.4; border: 0; height: 55px; margin: 0; box-shadow: none;
   }
-  #mobileNav :is(#openSearch .search-desktop-label, kbd) { display: none }
   #mobileNav #openSearch .search-mobile-label { display: block }
   #mobileNav :is(button,#menuToggle,#openSearch) :is(.topic-icon,svg) { color: inherit; width: 22px; height: 22px; margin: 0 }
   #mobileNav :is(button[aria-current],#menuToggle[aria-expanded=true]) { color: var(--green); background: var(--soft); border-radius: 10px }
@@ -3277,9 +3266,9 @@ html[lang="ru"] #openingDirectory [lang="en"] { display: none !important }
   background: var(--soft);
   color: var(--ink);
   padding: 14px 18px;
-  border: 0;
-  border-radius: 0 10px 10px 0;
-  box-shadow: inset 3px 0 var(--action);
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+  box-shadow: none;
   break-inside: avoid;
 }
 #view .brief-notes > .brief-pitfall { margin: 16px 0 }
@@ -3342,7 +3331,12 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 #view .reading-flow .code-panel { margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
 #view .reading-flow .code-explanation { background: var(--control-bg); border-radius: 10px }
 #view .reading-flow .code-worked .code-outcome p { margin: 4px 0 }
-#view .card:not(.focused-card) .learning-badge { background: var(--soft); color: var(--deep); border-radius: 5px }
+#view .card:not(.focused-card) > .meta { align-items: center; justify-content: flex-start; gap: 6px 10px }
+#view .card:not(.focused-card) > .meta .learning-badge {
+  flex: none; margin: 0; padding: 2px 7px; font-size: 12px; line-height: 1.35;
+  background: var(--soft); color: var(--deep); border-radius: 5px;
+}
+#view .card:not(.focused-card) > .meta .question-toolbar { margin-inline-start: auto }
 #view .card > h3 > a { display: block; text-wrap: pretty; line-height: 1.35 }
 #view .card > h3 > a:hover { color: var(--deep) }
 #view .study-view-picker { border-color: var(--line) }
@@ -3377,7 +3371,7 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 /* Shared account controls use the same Horizon palette as the reading surface. */
 #accountMenu {
   display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; order: 20;
-  gap: 6px; min-height: 42px; min-width: 42px; padding: 4px 7px; color: var(--deep);
+  width: 42px; min-height: 42px; min-width: 42px; padding: 2px; color: var(--deep);
   font-size: 14px; font-weight: 580; background: transparent; border: 0; border-radius: 12px; box-shadow: none;
 }
 .questions-only #accountMenu { display: none }
@@ -3569,10 +3563,6 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 #saveToList { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; margin-left: auto; color: var(--deep) }
 #saveToList .topic-icon { width: 17px; height: 17px }
 #newCollection { margin: 12px 0 }
-@media (max-width: 1240px) {
-  #accountMenu .account-label { display: none }
-  #accountMenu { width: 42px; padding-inline: 2px }
-}
 @media (max-width: 510px) {
   .shell-head h1, body.reader-open .shell-head h1 { width: 32px }
   .shell-head #brandHome span { display: none }
@@ -3609,7 +3599,7 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to study content</a>
-<div class="shell-head" role="banner"><h1><a id="brandHome" class="brand-home" href="#view=topics" aria-label="ABAP Interview Studio - All topics"><i class="brand-mark" aria-hidden="true"></i><span>ABAP Interview Studio</span></a></h1><button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="segments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="app-bar"><button id="openSearch" aria-keyshortcuts="Control+k Meta+k" class="global-search-launcher" aria-label="Search all topics and questions" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span class="search-desktop-label">Search all topics and questions</span><span class="search-mobile-label">Search</span><kbd aria-hidden="true" data-shortcut="Ctrl K"></kbd></button><button id="resumePractice" hidden>Resume practice</button><button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-visible="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg><span>Top</span></button></div>
+<div class="shell-head" role="banner"><h1><a id="brandHome" class="brand-home" href="#view=topics" aria-label="ABAP Interview Studio - All topics"><i class="brand-mark" aria-hidden="true"></i><span>ABAP Interview Studio</span></a></h1><button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="segments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="app-bar"><button id="openSearch" aria-keyshortcuts="Control+k Meta+k" class="global-search-launcher" aria-label="Search all topics and questions" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span class="search-mobile-label">Search</span></button><button id="resumePractice" hidden>Resume practice</button><button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-visible="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg><span>Top</span></button></div>
 </div>
 <aside aria-label="Topic navigation">
 <nav id="segments" aria-label="Topic navigation"></nav>
@@ -3754,7 +3744,7 @@ function prepareJobAssistant({$,esc,byId,topics,learningLevelOrder,learningLevel
  };
  const extra=ru?{entry:'ИИ-подбор вопросов',hint:'Вопросы под вашу вакансию',name:'Название подборки',save:'Сохранить подборку',saved:'Сохранено в «Мои подборки».',open:'Мои подборки',local:'Сохраняются только название и выбранные вопросы — в этом браузере.',details:'Расход запроса',unknown:'Провайдер не вернул данные о токенах.',tokens:'Токены: вход / выход / всего',shared:'Общий лимит сайта на сегодня',remaining:'Осталось',reset:'Обновление',quotaNote:'Лимит попыток общий для посетителей. Неудачные вызовы тоже учитываются. Бесплатная квота AI может закончиться раньше: расход зависит от размера запроса и ответа.'}:{entry:'AI question assistant',hint:'Questions matched to your job',name:'Collection name',save:'Save collection',saved:'Saved to My collections.',open:'My collections',local:'Only the title and selected questions are saved, in this browser.',details:'Request usage',unknown:'The provider did not return token usage.',tokens:'Tokens: input / output / total',shared:'Shared site allowance today',remaining:'Remaining',reset:'Resets',quotaNote:'Attempt limit shared by all visitors. Failed calls also count. The free AI quota may run out sooner: usage depends on request and response size.'};
  const entry=document.createElement('button');
- entry.id='prepareJob';entry.type='button';entry.className='job-entry';entry.innerHTML=`<svg class="assistant-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8H4v16h15v-2M8 5h12v15H8zM11 11h6m-6 4h4"/><path class="assistant-spark" d="m22 2 1.3 3.7L27 7l-3.7 1.3L22 12l-1.3-3.7L17 7l3.7-1.3z"/></svg><span>${esc(extra.entry)}<small>${esc(extra.hint)}</small></span>`;entry.setAttribute('aria-haspopup','dialog');entry.setAttribute('aria-label',extra.entry);entry.title=extra.hint;
+ entry.id='prepareJob';entry.type='button';entry.className='job-entry';entry.innerHTML=`<svg class="assistant-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8H4v16h15v-2M8 5h12v15H8zM11 11h6m-6 4h4"/><path class="assistant-spark" d="m22 2 1.3 3.7L27 7l-3.7 1.3L22 12l-1.3-3.7L17 7l3.7-1.3z"/></svg>`;entry.setAttribute('aria-haspopup','dialog');entry.setAttribute('aria-label',extra.entry);entry.setAttribute('aria-description',extra.hint);
  document.querySelector('.app-bar').append(entry);
  const sessionEntry=entry.cloneNode(true);sessionEntry.id='prepareJobSession';sessionEntry.className='job-session-entry';
  document.querySelector('.app-bar').append(sessionEntry);
@@ -3955,7 +3945,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
 
   const zen = document.createElement('button');
   zen.id = 'zenMode';
-  zen.innerHTML = icon('zen') + `<span>${t('Zen','Дзен')}</span>`;
+  zen.innerHTML = icon('zen');
   bar.insertBefore(zen,$('readingOptions'));
   zen.onclick = () => {
     // Keep the text being read in view when the column reflows.
@@ -3968,12 +3958,45 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
     if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
   };
   function syncZen() {
-    zen.title = readingPreference.focus ? t('Exit Zen mode','Выйти из режима Дзен') : t('Zen mode','Режим Дзен');
-    zen.setAttribute('aria-label',zen.title);
+    zen.setAttribute('aria-label',readingPreference.focus ? t('Exit Zen mode','Выйти из режима Дзен') : t('Zen mode','Режим Дзен'));
     zen.setAttribute('aria-pressed',String(readingPreference.focus));
   }
   $('focusReading').addEventListener('change',()=>{ closeDrawer(); syncZen(); });
   syncZen();
+
+  // The account and assistant buttons can arrive after this bar is mounted.
+  // Read their current accessible names only when the user asks for a hint.
+  const hint = document.createElement('span');
+  hint.className = 'shell-hint';
+  hint.hidden = true;
+  hint.setAttribute('aria-hidden','true');
+  bar.append(hint);
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  $('openSearch').dataset.hint = t('Search','Поиск') + (mac ? ' · ⌘ K' : ' · Ctrl K');
+  const hideHint = () => { hint.hidden = true; };
+  function showHint(event) {
+    if (event.pointerType === 'touch' || event.target === hint) return;
+    const button = event.target.closest('button');
+    if (!button?.matches('#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
+    if (event.type === 'focusin' && !button.matches(':focus-visible')) return;
+    if (event.type === 'pointerover' && button.contains(event.relatedTarget)) return;
+    hint.textContent = button.dataset.hint || button.getAttribute('aria-label');
+    hint.hidden = false;
+    const box = button.getBoundingClientRect();
+    const width = hint.offsetWidth;
+    const center = box.left + (box.width - width) / 2;
+    hint.style.left = Math.max(8, Math.min(center, document.documentElement.clientWidth - width - 8)) + 'px';
+  }
+  bar.addEventListener('focusin',showHint);
+  bar.addEventListener('pointerover',showHint);
+  bar.addEventListener('pointerout',event => {
+    const button = event.target.closest('button');
+    if (event.relatedTarget !== hint && !button?.contains(event.relatedTarget)) hideHint();
+  });
+  bar.addEventListener('focusout',hideHint);
+  bar.addEventListener('click',hideHint);
+  window.addEventListener('resize',hideHint);
+  document.addEventListener('keydown',event => { if (event.key === 'Escape') hideHint(); });
 
   // Use arrows only in the reading area. Inputs, lesson players, code and
   // assistive navigation keep their own key handling.
@@ -5402,13 +5425,12 @@ const AccountPanel = (() => {
     const warning = ['failed', 'conflict', 'offline'].includes(account.status);
     if (trigger) {
       trigger.setAttribute('aria-label', action);
-      trigger.title = action;
+      if (!trigger.closest('.shell-head')) trigger.title = action;
       trigger.dataset.state = warning ? 'warning' : account.status === 'pending' ? 'pending' :
         account.remoteChanges ? 'updates' : account.status;
       if (!trigger.hasChildNodes()) {
         const initials = name.trim().split(/\s+/).slice(0, 2).map(part => [...part][0]).join('').toUpperCase();
-        trigger.innerHTML = initials ? `<span class="account-avatar">${esc(initials)}</span>` :
-          person + `<span class="account-label">${accountName()}</span>`;
+        trigger.innerHTML = initials ? `<span class="account-avatar">${esc(initials)}</span>` : person;
       }
     }
     if ($('syncLabel')) $('syncLabel').textContent = account.user || warning || account.remoteChanges ? syncText() : '';
@@ -6861,8 +6883,17 @@ function learn(){
    const empty=$('view').querySelector('.empty');
    empty.querySelector('p').textContent=studioLocale==='ru'?'В этом разделе нет вопросов выбранного уровня.':'There are no questions at this level in this section.';
    empty.insertAdjacentHTML('beforeend',catalogLevelStatus());
-  }else if(savedOnly&&!$('search').value){
-   $('view').querySelector('.empty p').textContent=studioLocale==='ru'?'Нажмите на закладку рядом с вопросом, чтобы вернуться к нему позже.':'Use the bookmark next to any question to find it here later.';
+  }else if(savedOnly&&!savedQuestions.size){
+   const empty=$('view').querySelector('.empty');
+   empty.classList.add('saved-empty');
+   empty.querySelector('h3').textContent=studioLocale==='ru'?'В избранном пока пусто':'No saved questions yet';
+   empty.querySelector('p').textContent=studioLocale==='ru'?'Нажмите на закладку рядом с вопросом, чтобы вернуться к нему позже.':'Select the bookmark beside a question to save it here.';
+   const browse=document.createElement('button');
+   browse.id='browseSavedTopics';
+   browse.type='button';
+   browse.textContent=studioLocale==='ru'?'Перейти к темам':'Browse topics';
+   browse.onclick=()=>openTopic('');
+   empty.append(browse);
   }
   return;
  }
@@ -7275,7 +7306,7 @@ $('searchDialog').addEventListener('keydown',e=>{
  if(e.target===$('globalSearchInput')&&e.key==='ArrowDown'){e.preventDefault();buttons[0].focus();return;}
  const index=buttons.indexOf(e.target);if(index<0)return;e.preventDefault();const next=index+(e.key==='ArrowDown'?1:-1);if(next<0)$('globalSearchInput').focus();else buttons[Math.min(next,buttons.length-1)].focus();
 });
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey){if(document.querySelector('dialog[open]:not(#searchDialog)'))return;e.preventDefault();openGlobalSearch();}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='k'||e.code==='KeyK')&&!e.altKey&&!e.isComposing){if(document.querySelector('dialog[open]:not(#searchDialog)'))return;e.preventDefault();openGlobalSearch($('openSearch'));}});
 $('resumePractice').onclick=()=>setMode('train',true);
 
 window.addEventListener('load',warmSearch,{once:true});
@@ -7512,7 +7543,7 @@ function applyTheme(choice,saveChoice=false,animate=false){
  const root=document.documentElement;root.dataset.themeChoice=choice;
  root.dataset.theme=choice==='system'?(themeMedia.matches?'dark':'light'):choice;
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--surface').trim();
- const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').title=dark?uiLabel('Switch to light theme'):uiLabel('Switch to dark theme');$('systemTheme').checked=choice==='system';syncDiagramTheme();
+ const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').dataset.hint=dark?uiLabel('Switch to light theme'):uiLabel('Switch to dark theme');$('systemTheme').checked=choice==='system';syncDiagramTheme();
  if(saveChoice)saveOptional('abap-studio-theme-v1',choice);
 }
 themeMedia.addEventListener('change',()=>{if(document.documentElement.dataset.themeChoice==='system')applyTheme('system',false,true);});
@@ -7586,7 +7617,7 @@ function syncCalmView(){
  reader.sync({question:exact?byId.get(exact.dataset.answerId):null,catalog:main.classList.contains('is-catalog'),saved:savedOnly,reading:mode==='learn'});
 }
 const appBar=document.querySelector('.app-bar');
-const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':uiLabel('Reading preferences'));optionsButton.title=optionsButton.getAttribute('aria-label');optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML=`<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg><span class="reading-title">${uiLabel('Reading')}</span>`;
+const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':uiLabel('Reading preferences'));optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML=`<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg>`;
 appBar.insertBefore(optionsButton,$('backToTop'));
 const themeSwitch=document.createElement('button');themeSwitch.id='themeSwitch';themeSwitch.className='theme-switch';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label',uiLabel('Dark theme'));themeSwitch.setAttribute('aria-checked','false');
 themeSwitch.innerHTML='<span class="theme-thumb" aria-hidden="true"></span><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.7 8.7 0 1 0 20.5 13Z"/></svg>';

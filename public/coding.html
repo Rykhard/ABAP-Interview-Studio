@@ -491,7 +491,7 @@ input, textarea { caret-color: var(--accent) }
 /* Shared account controls use the same Horizon palette as the reading surface. */
 #accountMenu {
   display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; order: 20;
-  gap: 6px; min-height: 42px; min-width: 42px; padding: 4px 7px; color: var(--deep);
+  width: 42px; min-height: 42px; min-width: 42px; padding: 2px; color: var(--deep);
   font-size: 14px; font-weight: 580; background: transparent; border: 0; border-radius: 12px; box-shadow: none;
 }
 .questions-only #accountMenu { display: none }
@@ -683,10 +683,6 @@ input, textarea { caret-color: var(--accent) }
 #saveToList { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; margin-left: auto; color: var(--deep) }
 #saveToList .topic-icon { width: 17px; height: 17px }
 #newCollection { margin: 12px 0 }
-@media (max-width: 1240px) {
-  #accountMenu .account-label { display: none }
-  #accountMenu { width: 42px; padding-inline: 2px }
-}
 @media (max-width: 510px) {
   .shell-head h1, body.reader-open .shell-head h1 { width: 32px }
   .shell-head #brandHome span { display: none }
@@ -1348,13 +1344,12 @@ const AccountPanel = (() => {
     const warning = ['failed', 'conflict', 'offline'].includes(account.status);
     if (trigger) {
       trigger.setAttribute('aria-label', action);
-      trigger.title = action;
+      if (!trigger.closest('.shell-head')) trigger.title = action;
       trigger.dataset.state = warning ? 'warning' : account.status === 'pending' ? 'pending' :
         account.remoteChanges ? 'updates' : account.status;
       if (!trigger.hasChildNodes()) {
         const initials = name.trim().split(/\s+/).slice(0, 2).map(part => [...part][0]).join('').toUpperCase();
-        trigger.innerHTML = initials ? `<span class="account-avatar">${esc(initials)}</span>` :
-          person + `<span class="account-label">${accountName()}</span>`;
+        trigger.innerHTML = initials ? `<span class="account-avatar">${esc(initials)}</span>` : person;
       }
     }
     if ($('syncLabel')) $('syncLabel').textContent = account.user || warning || account.remoteChanges ? syncText() : '';

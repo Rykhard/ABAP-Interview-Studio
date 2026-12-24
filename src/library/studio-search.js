@@ -396,7 +396,7 @@ $('searchDialog').addEventListener('keydown',e=>{
  if(e.target===$('globalSearchInput')&&e.key==='ArrowDown'){e.preventDefault();buttons[0].focus();return;}
  const index=buttons.indexOf(e.target);if(index<0)return;e.preventDefault();const next=index+(e.key==='ArrowDown'?1:-1);if(next<0)$('globalSearchInput').focus();else buttons[Math.min(next,buttons.length-1)].focus();
 });
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey){if(document.querySelector('dialog[open]:not(#searchDialog)'))return;e.preventDefault();openGlobalSearch();}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='k'||e.code==='KeyK')&&!e.altKey&&!e.isComposing){if(document.querySelector('dialog[open]:not(#searchDialog)'))return;e.preventDefault();openGlobalSearch($('openSearch'));}});
 $('resumePractice').onclick=()=>setMode('train',true);
 
 window.addEventListener('load',warmSearch,{once:true});

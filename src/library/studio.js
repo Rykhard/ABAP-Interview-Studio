@@ -137,8 +137,17 @@ function learn(){
    const empty=$('view').querySelector('.empty');
    empty.querySelector('p').textContent=studioLocale==='ru'?'В этом разделе нет вопросов выбранного уровня.':'There are no questions at this level in this section.';
    empty.insertAdjacentHTML('beforeend',catalogLevelStatus());
-  }else if(savedOnly&&!$('search').value){
-   $('view').querySelector('.empty p').textContent=studioLocale==='ru'?'Нажмите на закладку рядом с вопросом, чтобы вернуться к нему позже.':'Use the bookmark next to any question to find it here later.';
+  }else if(savedOnly&&!savedQuestions.size){
+   const empty=$('view').querySelector('.empty');
+   empty.classList.add('saved-empty');
+   empty.querySelector('h3').textContent=studioLocale==='ru'?'В избранном пока пусто':'No saved questions yet';
+   empty.querySelector('p').textContent=studioLocale==='ru'?'Нажмите на закладку рядом с вопросом, чтобы вернуться к нему позже.':'Select the bookmark beside a question to save it here.';
+   const browse=document.createElement('button');
+   browse.id='browseSavedTopics';
+   browse.type='button';
+   browse.textContent=studioLocale==='ru'?'Перейти к темам':'Browse topics';
+   browse.onclick=()=>openTopic('');
+   empty.append(browse);
   }
   return;
  }

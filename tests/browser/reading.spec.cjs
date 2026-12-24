@@ -127,18 +127,29 @@ for (const [locale,width] of [['en',1536],['ru',390]]) {
   });
 }
 
-test('topic content follows the same left gutter as the overview at wide desktop sizes',async ({page})=>{
+async function expectBalancedGutters(page, selector) {
+  const box = await page.locator(selector).first().evaluate(element => {
+    const nav = document.querySelector('body > aside').getBoundingClientRect();
+    const area = element.getBoundingClientRect();
+    return { left: area.left - nav.right, right: document.documentElement.clientWidth - area.right };
+  });
+  expect(Math.abs(box.left - box.right), selector).toBeLessThanOrEqual(1);
+  expect(box.left, selector).toBeGreaterThanOrEqual(20);
+  return box.left;
+}
+
+test('topic content and overview share balanced gutters beside the navigation',async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   for(const width of [1280,1536,1920,2560]){
     await page.setViewportSize({width,height:945});
     await page.goto('/?lang=en');
-    const left=(await page.locator('.subject-group').first().boundingBox()).x;
+    const left=await expectBalancedGutters(page,'.subject-index');
     await page.goto('/?lang=en#topic=sql&section=sql-queries');
-    const x=(await page.locator('#heading').boundingBox()).x;
-    const nav=await page.locator('body > aside').boundingBox();
-    expect(Math.abs(x-left)).toBeLessThanOrEqual(2);
-    expect(x-nav.x-nav.width).toBeGreaterThanOrEqual(20);
-    expect(x-nav.x-nav.width).toBeLessThanOrEqual(60);
+    for (const selector of ['#mainContent > header', '#view', '.quick-row']) {
+      const current = await expectBalancedGutters(page,selector);
+      expect(Math.abs(left-current)).toBeLessThanOrEqual(1);
+    }
+    if (width <= 1536) expect(left).toBeLessThanOrEqual(60);
     await expect(page.locator('.question-group > .section-heading:visible')).toHaveCount(0);
     await expect(page.locator('#q-SQL-05 .row-summary code.term')).toContainText(['NULL','IS NULL']);
     const menu=page.locator('[data-expand-topic="extensions"]');
@@ -148,6 +159,62 @@ test('topic content follows the same left gutter as the overview at wide desktop
     await fits(page);
   }
 });
+
+for (const locale of ['en','ru']) {
+  test(locale + ' saved questions stay aligned and level badges fit their text', async ({page}) => {
+    await page.setViewportSize({width:1536,height:840});
+    await page.goto('/?lang=' + locale);
+    const start = await expectBalancedGutters(page,'.subject-index');
+    await page.locator('#savedQuestionsNav').click();
+    await expect(page.locator('#view .empty')).toBeVisible();
+    const emptyGutter = await expectBalancedGutters(page,'#view .empty');
+    expect(emptyGutter).toBeCloseTo(start,0);
+    await expect(page.locator('.answer-toolbar')).toBeHidden();
+    await expect(page.locator('#learnFilters')).toBeHidden();
+    await page.locator('#browseSavedTopics').click();
+    await expect(page.locator('.subject-index')).toBeVisible();
+    await page.goto('/?lang=' + locale + '#topic=abap');
+    await page.locator('#expandAll').click();
+    await expectBalancedGutters(page,'.learning-path');
+    const card = page.locator('#q-ABAP-04');
+    await expect(card.locator('.meta')).toBeVisible();
+    await expectBalancedGutters(page,'#q-ABAP-04');
+    const check = () => card.locator('.meta').evaluate(row => {
+      const badge = row.querySelector('.learning-badge');
+      const level = badge.getBoundingClientRect();
+      const id = row.querySelector('.question-id').getBoundingClientRect();
+      const save = row.querySelector('[data-save-question]').getBoundingClientRect();
+      const center = box => box.y + box.height / 2;
+      return {
+        aligned: Math.max(Math.abs(center(level)-center(id)),Math.abs(center(level)-center(save))) <= 1,
+        fits: level.height <= parseFloat(getComputedStyle(badge).lineHeight) + 7,
+        gap: level.x - id.right,
+        button: save.height,
+        inset: row.getBoundingClientRect().right - save.right
+      };
+    });
+    const details = await check();
+    expect(details).toMatchObject({aligned:true,fits:true});
+    expect(details.gap).toBeGreaterThanOrEqual(6);
+    expect(details.button).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(details.inset)).toBeLessThanOrEqual(1);
+    await card.locator('[data-save-question]').click();
+    await page.locator('#savedQuestionsNav').click();
+    await expect(card.locator('[data-save-question]')).toHaveAttribute('aria-pressed','true');
+    await expectBalancedGutters(page,'#q-ABAP-04');
+    await expect(page.locator('.answer-toolbar')).toBeVisible();
+    await expect(page.locator('#learnFilters')).toBeVisible();
+    expect(await check()).toMatchObject({aligned:true,fits:true});
+    await page.locator('#collapseAll').click();
+    await expectBalancedGutters(page,'.question-row');
+    await page.locator('#quickReview').click();
+    await expectBalancedGutters(page,'.quick-row');
+    await page.locator('#zenMode').click();
+    await expect(page.locator('body > aside')).toBeHidden();
+    await expectBalancedGutters(page,'#view');
+    await fits(page);
+  });
+}
 
 test('code, explanations, steps and diagrams retain their own space after rapid view changes',async ({page})=>{
   await page.setViewportSize({width:1400,height:850});

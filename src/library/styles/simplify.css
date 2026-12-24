@@ -81,7 +81,7 @@ main>#progress{display:none}
 @media(max-width:700px){
  .app-bar{display:flex;align-items:center;gap:6px;padding:8px 0;margin-top:0;flex-wrap:wrap}
  .app-bar .global-search-launcher{width:auto;flex:1;min-width:82px;min-height:44px;padding:8px 10px}
- .search-desktop-label,.global-search-launcher kbd{display:none!important}.search-mobile-label{display:inline}
+ .search-mobile-label{display:inline}
  #readingOptions{padding:8px;min-height:44px}.theme-switch{flex:0 0 78px}
  .back-to-top{position:fixed;right:16px;bottom:18px;z-index:15;box-shadow:0 2px 12px #0002}
  #resumePractice{order:5;flex-basis:100%;text-align:right;border:0;background:transparent;padding:4px 0;min-height:30px}
