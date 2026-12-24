@@ -2,7 +2,7 @@
 const languagePicker=document.createElement('div');
 languagePicker.className='language-picker';languagePicker.setAttribute('role','group');languagePicker.setAttribute('aria-label',uiLabel('Language'));
 languagePicker.innerHTML='<button type="button" data-language="en" lang="en" title="English">EN</button><button type="button" data-language="ru" lang="ru" title="Русский">RU</button>';
-appBar.insertBefore(languagePicker,$('backToTop'));
+$('themeSwitch').after(languagePicker);
 languagePicker.querySelectorAll('button').forEach(button=>{
  button.setAttribute('aria-pressed',String(button.dataset.language===studioLocale));
  button.onclick=async()=>{

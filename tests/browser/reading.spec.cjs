@@ -28,6 +28,57 @@ test('topic reordering keeps the sidebar position and Back to top follows the do
   expect(await rail.evaluate(node=>node.scrollTop)).toBe(position);
 });
 
+test('navigation and paused practice leave the answer unobstructed across breakpoints',async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:320,height:760});
+  await page.goto('/?lang=ru#topic=abap');
+  await page.locator('#trainTab').click();
+  await page.locator('#startPractice').click();
+  const session = page.locator('.session-card .meta').first();
+  await expect(session).toBeVisible();
+  const progress = await session.innerText();
+  await page.locator('#brandHome').click();
+  const resume = page.locator('#resumePractice');
+  await expect(resume).toBeVisible();
+  await page.locator('.topic-card[data-open=abap]').click();
+  await page.locator('#quickReview').click();
+  const top = page.locator('#backToTop');
+  for (const width of [320,390,700,701,900,1440,390]) {
+    await page.setViewportSize({width,height:760});
+    const nav = page.locator(width<=700 ? '#mobileNav' : '.shell-head');
+    await expect(nav.locator('#backToTop')).toHaveCount(1);
+    await page.evaluate(()=>window.scrollTo(0,760));
+    await expect(top).toBeEnabled();
+    await expect(top).toHaveAccessibleName('Наверх');
+    await expect(resume).not.toBeInViewport();
+    const bounds = await nav.boundingBox();
+    const icon = await top.boundingBox();
+    expect(icon.y).toBeGreaterThanOrEqual(bounds.y);
+    expect(icon.y + icon.height).toBeLessThanOrEqual(bounds.y + bounds.height + 1);
+    const brand = await page.locator('#brandHome').boundingBox();
+    if (width>700) {
+      expect(icon.x).toBeGreaterThanOrEqual(brand.x + brand.width);
+    } else {
+      const row = await nav.locator('button').evaluateAll(buttons =>
+        buttons.map(button => button.getBoundingClientRect().left));
+      expect(row).toHaveLength(5);
+      expect(row.every((left,index) => index===0 || left>row[index-1])).toBe(true);
+    }
+    await top.click();
+    await expect(top).toBeDisabled();
+    await expect(page.locator('#heading')).toBeFocused();
+    await expect(resume).toBeInViewport();
+    const action = await resume.boundingBox();
+    const title = await page.locator('#heading').boundingBox();
+    expect(action.y + action.height).toBeLessThanOrEqual(title.y);
+    await fits(page);
+  }
+  await resume.click();
+  await expect(session).toBeVisible();
+  expect(await session.innerText()).toBe(progress);
+  await expect(resume).toBeHidden();
+});
+
 for (const [locale,width] of [['en',1536],['ru',390]]) {
   test(locale + ' can toggle individual ABAP sections repeatedly at a stable pointer location', async ({page}) => {
     await page.setViewportSize({width,height:912});
@@ -204,14 +255,16 @@ for (const locale of ['en','ru']) {
     await expect(bookmark).toHaveAccessibleName(name);
     await expect(bookmark).toHaveText(label);
     await expect(bookmark).toHaveAttribute('aria-pressed','false');
-    const width = (await bookmark.boundingBox()).width;
+    // A transform briefly scales the icon button. Its layout must stay constant.
+    const layoutWidth = () => bookmark.evaluate(button => getComputedStyle(button).width);
+    const width = await layoutWidth();
     await bookmark.press('Space');
     await expect(bookmark).toHaveAccessibleName(name);
     await expect(bookmark).toHaveText(label);
     await expect(bookmark).toHaveAttribute('aria-pressed','true');
     await expect(bookmark).toHaveAttribute('title', locale === 'ru' ? 'Убрать из избранного' : 'Remove from saved questions');
     await expect(bookmark).toBeFocused();
-    expect((await bookmark.boundingBox()).width).toBeCloseTo(width);
+    expect(await layoutWidth()).toBe(width);
     await page.locator('#savedQuestionsNav').click();
     await expect(bookmark).toHaveAttribute('aria-pressed','true');
     await expect(bookmark).toHaveAccessibleName(name);

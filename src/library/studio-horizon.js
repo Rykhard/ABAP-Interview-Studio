@@ -35,9 +35,9 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   function placeControls() {
     if (phone.matches) {
       mobile.insertBefore($('openSearch'),$('mobileSaved'));
-      mobile.append(toggle);
+      mobile.append($('backToTop'),toggle);
     } else {
-      bar.prepend($('openSearch'));
+      bar.prepend($('backToTop'),$('openSearch'));
       bar.before(toggle);
     }
     closeDrawer();
@@ -100,7 +100,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   function showHint(event) {
     if (event.pointerType === 'touch' || event.target === hint) return;
     const button = event.target.closest('button');
-    if (!button?.matches('#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
+    if (!button?.matches('#backToTop,#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
     if (event.type === 'focusin' && !button.matches(':focus-visible')) return;
     if (event.type === 'pointerover' && button.contains(event.relatedTarget)) return;
     hint.textContent = button.dataset.hint || button.getAttribute('aria-label');

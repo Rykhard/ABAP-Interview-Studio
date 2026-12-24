@@ -1173,7 +1173,6 @@ main.in-session header h2 { font-size: 25px; }
 .app-bar { display: flex; gap: 12px; align-items: center; position: sticky; top: 0; z-index: 20; padding: 12px 0; margin: -12px 0 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .global-search-launcher { display: flex; align-items: center; gap: 10px; width: min(100%,520px); min-height: 46px; text-align: left; color: var(--muted); }
 .global-search-launcher svg { width: 20px; height: 20px; flex: none; }
-#resumePractice { margin-left: auto; font-size: 13px; white-space: nowrap; }
 .answer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 12px; }
 .answer-toggle { display: inline-flex; padding: 4px; gap: 4px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; }
 .answer-toggle button { min-height: 40px; background: transparent; border-color: transparent; font-size: 14px; }
@@ -1223,7 +1222,6 @@ main.in-session header h2 { font-size: 25px; }
 @media(max-width:650px) {
  .app-bar { flex-wrap: wrap; gap: 7px; margin-top: -10px; margin-bottom: 14px; padding: 9px 0; }
  .global-search-launcher { width: 100%; font-size: 14px; }
- #resumePractice { padding: 5px 10px; }
  .answer-toggle { width: 100%; }
  .answer-toggle button { flex: 1; padding: 9px 7px; font-size: 13px; }
  .answer-toolbar > .primary { width: 100%; }
@@ -1368,11 +1366,8 @@ dialog[open]::backdrop { animation: backdrop-enter var(--motion-enter) ease-out;
 @media (max-width: 650px) {
  .app-bar { display: grid; grid-template-columns: minmax(0, 1fr) 46px; }
  .app-bar .global-search-launcher { flex: 1; width: auto; }
- .global-search-launcher { grid-column: 1; grid-row: 1; }
  .global-search-launcher span { text-wrap: balance; }
- .back-to-top { grid-column: 2; grid-row: 1; padding: 10px; }
  .back-to-top span { display: none; }
- #resumePractice { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) {
  html { scroll-behavior: auto !important; }
@@ -1448,7 +1443,6 @@ html.theme-changing :where(*):not(.theme-switch svg,.theme-thumb){transition:non
 @media(prefers-reduced-motion:reduce){.theme-switch .theme-thumb,.theme-switch svg,html.theme-changing *{transition:none!important}}
 .back-to-top{min-height:42px;min-width:42px;padding:8px;box-shadow:none}
 .back-to-top span{display:none}
-#resumePractice{font-size:12px;white-space:normal;padding:8px}
 header h2{font-size:30px;letter-spacing:-.8px}#intro{max-width:65ch;line-height:1.7;margin-bottom:20px}
 .stat{padding-top:6px}.stat strong{font-size:19px}.stat .subtle{font-size:11px}
 main>#progress{height:3px;margin:0;display:block;border:0;opacity:.8}
@@ -1526,7 +1520,7 @@ main.in-session>header,main.in-session>.modes{display:none}
 body.focus-reading>aside{display:none}body.focus-reading>main{margin:0 auto;max-width:1440px}
 .focus-home{font-size:12px;display:none}body.focus-reading .focus-home{display:block}
 @media(max-width:900px){aside{position:relative;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 22px}aside h1{font-size:20px;margin:0;padding-right:120px}aside h1 br{display:none}.brand-mark{display:none}aside>.eyebrow{display:none}aside .subtle{display:none}#menuToggle{background:var(--paper);color:var(--ink);border-color:var(--line);top:18px;right:18px}main{margin:0;padding:20px}aside nav{margin-top:18px}.app-bar{margin-top:-8px}.card{padding:24px}}
-@media(max-width:700px){.app-bar{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:7px}.app-bar .global-search-launcher{grid-column:1 / -1;grid-row:1;width:100%;min-height:42px}#readingOptions{grid-row:2;grid-column:1;justify-self:start;padding:8px 10px}.theme-switch{grid-row:2;grid-column:2}.back-to-top{grid-row:2;grid-column:3}#resumePractice{grid-column:1 / -1;grid-row:3;justify-self:end}.focus-home{grid-row:4;grid-column:1 / -1}.app-bar:has(#resumePractice:not([hidden]))~#view .card[id]{scroll-margin-top:200px}.question-group .card[id]{scroll-margin-top:145px}.modes button{padding:9px 15px}.modes .utility{flex-basis:auto;margin-left:auto}.modes .spacer{display:block}.stat strong{font-size:16px}.stat .subtle{font-size:10px}.card>:is(h2,h3){font-size:23px}.question-toolbar{flex-wrap:wrap}.question-sources>a{flex-basis:auto}.question-sources .source-separator{display:none}.question-routebar{gap:8px}.catalog-continue{align-items:start;flex-direction:column}.catalog-continue button{width:100%}.reading-layout p{font-size:var(--reading-size);line-height:1.8}.reading-layout{display:grid}.card,#view .session-card{padding:20px}.guided-steps{padding:14px}.footer{font-size:11px}.question-toolbar button{min-height:40px}#readingDialog{padding:20px}.reading-layout .visual-panel p{font-size:13px}}
+@media(max-width:700px){.app-bar{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:7px}.app-bar .global-search-launcher{grid-column:1 / -1;grid-row:1;width:100%;min-height:42px}#readingOptions{grid-row:2;grid-column:1;justify-self:start;padding:8px 10px}.theme-switch{grid-row:2;grid-column:2}.focus-home{grid-row:4;grid-column:1 / -1}.question-group .card[id]{scroll-margin-top:145px}.modes button{padding:9px 15px}.modes .utility{flex-basis:auto;margin-left:auto}.modes .spacer{display:block}.stat strong{font-size:16px}.stat .subtle{font-size:10px}.card>:is(h2,h3){font-size:23px}.question-toolbar{flex-wrap:wrap}.question-sources>a{flex-basis:auto}.question-sources .source-separator{display:none}.question-routebar{gap:8px}.catalog-continue{align-items:start;flex-direction:column}.catalog-continue button{width:100%}.reading-layout p{font-size:var(--reading-size);line-height:1.8}.reading-layout{display:grid}.card,#view .session-card{padding:20px}.guided-steps{padding:14px}.footer{font-size:11px}.question-toolbar button{min-height:40px}#readingDialog{padding:20px}.reading-layout .visual-panel p{font-size:13px}}
 @media(max-width:400px){main{padding:16px 12px}.card,#view .session-card{padding:17px}.card>:is(h2,h3){font-size:21px}.modes .utility{font-size:10px}.meta{align-items:center}.question-toolbar{gap:4px}.question-toolbar button{padding:5px 7px}.stat{display:none}}
 
 /* Reading preferences keep the same content with a different emphasis. */
@@ -1952,8 +1946,6 @@ main>#progress{display:none}
  .app-bar .global-search-launcher{width:auto;flex:1;min-width:82px;min-height:44px;padding:8px 10px}
  .search-mobile-label{display:inline}
  #readingOptions{padding:8px;min-height:44px}.theme-switch{flex:0 0 78px}
- .back-to-top{position:fixed;right:16px;bottom:18px;z-index:15;box-shadow:0 2px 12px #0002}
- #resumePractice{order:5;flex-basis:100%;text-align:right;border:0;background:transparent;padding:4px 0;min-height:30px}
  .focus-home{order:4;font-size:12px;min-height:40px}
  .question-routebar{margin-bottom:8px}.question-group .focused-card{padding:0;border-radius:0;background:transparent}
  .focused-card>h2{font-size:24px;margin:12px 0}.focused-card .meta{min-height:38px}
@@ -2121,8 +2113,6 @@ aside .brand-mark { width: 34px; height: 34px; flex: none; margin: 0; display: b
 .type-icon { flex: none }
 .app-bar :is(.job-entry,.job-session-entry) { min-height: 44px; margin: 0; padding: 7px 12px; border: 0; font-weight: 600 }
 .app-bar .assistant-icon { width: 21px; height: 21px }
-.app-bar #backToTop { position: fixed; inset: auto 22px 20px auto; border-radius: 50%; width: 44px; height: 44px }
-.app-bar #resumePractice { order: 4; flex: none; min-height: 42px }
 header { display: flex; align-items: center; gap: 20px; margin: 0; padding: 0; border: 0 }
 header .page-title { min-width: 0; flex: 1 }
 header h2 { font-size: clamp(26px, 2.4vw, 36px); margin: 0; letter-spacing: -.035em; line-height: 1.19 }
@@ -2293,7 +2283,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   #menuToggle { display: inline-flex; gap: 5px; align-items: center; justify-content: center; top: 7px; right: var(--gutter); font-size: 13px; min-height: 44px; padding: 6px 0 6px 8px; background: transparent; color: var(--green); border: none }
   aside.nav-open #segments { margin-top: 10px; max-height: 65dvh; padding: 4px }
   .app-bar { margin: 0 0 18px; padding: 8px 0 }
-  .app-bar #resumePractice { flex-basis: 100%; text-align: left }
   header { gap: 12px }
   .question-group .focused-card { padding: 16px }
 }
@@ -2305,8 +2294,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   .app-bar .theme-switch { flex: 0 0 44px; width: 44px; padding: 0; justify-content: center; border-radius: 9px }
   .app-bar .theme-switch svg { position: static; transform: none; width: 20px; height: 20px; opacity: 1; color: var(--green) }
   .theme-switch .theme-thumb, .theme-switch[aria-checked=false] .theme-sun, .theme-switch[aria-checked=true] .theme-moon { display: none }
-  .app-bar #backToTop { inset: auto 12px 12px auto }
-  .app-bar #resumePractice { flex: 1 0 100%; padding: 2px 0; min-height: 36px }
   .is-catalog #view > .controls { margin: 4px 0 8px; gap: 6px }
   .is-catalog .controls p, #allQuestions { font-size: 13px }
   header { align-items: flex-start }
@@ -2759,7 +2746,7 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
   display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 1; min-width: 0;
   position: static; flex-wrap: nowrap; padding: 0; border: 0; background: none; margin: 0;
 }
-.shell-head .app-bar :is(#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu,#resumePractice),
+.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu),
 .shell-head #menuToggle {
   position: static; flex: none; gap: 7px; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 500; border: 0; color: var(--muted); background: transparent;
@@ -2771,10 +2758,10 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 .shell-head #themeSwitch[aria-checked=true] .theme-moon,
 .shell-head #themeSwitch[aria-checked=false] .theme-sun { display: none }
 .shell-head #zenMode .topic-icon { width: 19px; height: 19px; color: inherit }
-.shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible):not(#backToTop),
+.shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible),
 .shell-head #menuToggle:is(:hover,:focus-visible) { background: var(--hover); color: var(--action) }
 .shell-head #zenMode[aria-pressed=true] { color: var(--action); background: var(--soft) }
-.shell-head .app-bar :is(#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
+.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
   width: 42px; padding: 0; box-shadow: none;
 }
 .shell-head #openSearch { display: inline-flex }
@@ -2794,7 +2781,16 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 body:has(main.in-session) #prepareJob { display: none }
 body:has(main.in-session) #prepareJobSession { display: inline-flex }
 body:has(main.in-session) #zenMode { display: none }
-.shell-head .app-bar #backToTop { color: var(--on-action); background: var(--action) }
+.shell-head .app-bar #backToTop { color: var(--action) }
+#mainContent > #resumePractice:not([hidden]) {
+  display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; padding: 8px 13px;
+  min-height: 42px; font-size: 14px; font-weight: 500; color: var(--deep);
+  background: var(--soft); border: 1px solid var(--control-line);
+}
+#mainContent > #resumePractice::before {
+  content: ''; border-block: 5px solid transparent; border-inline-start: 8px solid currentColor;
+}
+#mainContent > #resumePractice:hover { background: var(--hover) }
 #mainContent { --main-limit: 1550px; padding: 30px var(--gutter) 64px; max-width: var(--main-limit) }
 #mainContent > header { margin-top: 0; gap: 14px }
 #mainContent #heading, #openingDirectory h2 { font-size: clamp(26px,2.2vw,34px); font-weight: 620; line-height: 1.22; letter-spacing: -.032em }
@@ -3056,7 +3052,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head { padding-inline: 12px; gap: 4px }
   /* A viewport change can reach CSS before the media query listener moves
      these buttons into the phone dock. Keep the header within its new width. */
-  .shell-head #menuToggle, .shell-head #openSearch { display: none }
+  .shell-head #menuToggle, .shell-head #openSearch, .shell-head .app-bar #backToTop { display: none }
   .shell-head h1, body.reader-open .shell-head h1 { flex: 0 1 auto; font-size: 15px; width: auto; min-width: 30px }
   .shell-head #brandHome { gap: 7px }
   .shell-head .brand-mark { width: 29px; height: 29px }
@@ -3064,15 +3060,9 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) { min-width: 40px; width: 40px; height: 44px; padding: 0 }
   .shell-head .language-picker { gap: 0; margin: 0 3px }
   .shell-head .language-picker button { min-width: 32px; min-height: 34px; padding-inline: 4px }
-  .shell-head .app-bar #resumePractice:not([hidden]) {
-    order: 0; font-size: 11px; position: absolute; top: var(--bar); right: 12px; background: var(--soft);
-    color: var(--green); min-height: 30px; height: auto; max-width: 80vw; padding: 6px 10px;
-  }
-  body:has(#resumePractice:not([hidden])) #mainContent { padding-top: 42px }
-  .shell-head .app-bar #backToTop { bottom: calc(var(--dock) + 10px) }
   #mobileNav {
     position: fixed; inset: auto 0 0; z-index: 32; background: var(--surface); display: grid;
-    grid-template-columns: repeat(4,1fr); align-content: start; height: var(--dock);
+    grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr; align-content: start; height: var(--dock);
     padding: 2px 6px env(safe-area-inset-bottom); border-top: 1px solid var(--line);
   }
   body.focus-reading.library-page:not(:has(.is-catalog)):not(.drawer-open) #mobileNav { display: none }
@@ -3082,7 +3072,9 @@ body:has(#compareDialog[open]) { overflow: hidden }
     width: 100%; gap: 2px; padding: 3px 0; max-width: 100%; min-width: 0; font-size: 11px; font-weight: 500;
     background: transparent; color: var(--muted); line-height: 1.4; border: 0; height: 55px; margin: 0; box-shadow: none;
   }
-  #mobileNav #openSearch .search-mobile-label { display: block }
+  #mobileNav #openSearch .search-mobile-label, #mobileNav #backToTop span { display: block }
+  #mobileNav #backToTop { visibility: visible; opacity: 1; color: var(--action) }
+  #mobileNav #backToTop:disabled { opacity: .5; color: var(--muted) }
   #mobileNav :is(button,#menuToggle,#openSearch) :is(.topic-icon,svg) { color: inherit; width: 22px; height: 22px; margin: 0 }
   #mobileNav :is(button[aria-current],#menuToggle[aria-expanded=true]) { color: var(--green); background: var(--soft); border-radius: 10px }
   body>aside.nav-open, body.focus-reading>aside.nav-open { bottom: var(--dock); height: calc(100dvh - var(--bar) - var(--dock)) }
@@ -3151,7 +3143,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   :is(.subject-levels button, #mobileNav button, #sequenceNav a) { transition: background-color 140ms ease-out, color 140ms ease-out }
 }
 @media print {
-  .shell-head, #mobileNav, .subject-levels, #closeNav, .detail-tools, .brief-actions { display: none !important }
+  .shell-head, #mobileNav, #mainContent > #resumePractice:not([hidden]), .subject-levels, #closeNav, .detail-tools, .brief-actions { display: none !important }
   #mainContent { padding: 0 }
   .connections { break-inside: avoid }
 }
@@ -3575,7 +3567,7 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to study content</a>
-<div class="shell-head" role="banner"><h1><a id="brandHome" class="brand-home" href="#view=topics" aria-label="ABAP Interview Studio - All topics"><i class="brand-mark" aria-hidden="true"></i><span>ABAP Interview Studio</span></a></h1><button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="segments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="app-bar"><button id="openSearch" aria-keyshortcuts="Control+k Meta+k" class="global-search-launcher" aria-label="Search all topics and questions" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span class="search-mobile-label">Search</span></button><button id="resumePractice" hidden>Resume practice</button><button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-visible="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg><span>Top</span></button></div>
+<div class="shell-head" role="banner"><h1><a id="brandHome" class="brand-home" href="#view=topics" aria-label="ABAP Interview Studio - All topics"><i class="brand-mark" aria-hidden="true"></i><span>ABAP Interview Studio</span></a></h1><button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="segments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="app-bar"><button id="openSearch" aria-keyshortcuts="Control+k Meta+k" class="global-search-launcher" aria-label="Search all topics and questions" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span class="search-mobile-label">Search</span></button><button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" data-visible="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg><span>Top</span></button></div>
 </div>
 <aside aria-label="Topic navigation">
 <nav id="segments" aria-label="Topic navigation"></nav>
@@ -3597,6 +3589,7 @@ body :is(.brief-pitfall,.trap,.preview-answer) code.term { background: var(--sur
 <section class="subject-group"><h3><span class="topic-icon" aria-hidden="true">05</span><span lang="en">Integration &amp; output</span><span lang="ru">Интеграция и вывод</span></h3><p class="skill-summary"><span lang="en">RFC, IDoc, iFlows and print forms</span><span lang="ru">RFC, IDoc, iFlow и печатные формы</span></p><ul class="topic-index"><li><a class="topic-card" href="#topic=integration"><strong><span lang="en">SAP interfaces &amp; BTP</span><span lang="ru">Интерфейсы SAP и BTP</span></strong><span class="card-count"><span class="sr-only"><span lang="en">Question count</span><span lang="ru">Количество вопросов</span> </span>48</span><span aria-hidden="true">›</span></a></li><li><a class="topic-card" href="#topic=cpi"><strong>SAP Integration Suite</strong><span class="card-count"><span class="sr-only"><span lang="en">Question count</span><span lang="ru">Количество вопросов</span> </span>10</span><span aria-hidden="true">›</span></a></li><li><a class="topic-card" href="#topic=forms"><strong>Adobe Forms</strong><span class="card-count"><span class="sr-only"><span lang="en">Question count</span><span lang="ru">Количество вопросов</span> </span>10</span><span aria-hidden="true">›</span></a></li></ul></section>
 <section class="subject-group"><h3><span class="topic-icon" aria-hidden="true">06</span><span lang="en">Architecture &amp; delivery</span><span lang="ru">Архитектура и проект</span></h3><p class="skill-summary"><span lang="en">Design, teamwork and automation</span><span lang="ru">Решения, работа в команде и ИИ</span></p><ul class="topic-index"><li><a class="topic-card" href="#topic=architect"><strong><span lang="en">SAP solution architecture</span><span lang="ru">Архитектура решений SAP</span></strong><span class="card-count"><span class="sr-only"><span lang="en">Question count</span><span lang="ru">Количество вопросов</span> </span>12</span><span aria-hidden="true">›</span></a></li><li><a class="topic-card" href="#topic=delivery"><strong><span lang="en">Technical leadership &amp; delivery</span><span lang="ru">Техническое руководство проектом</span></strong><span class="card-count"><span class="sr-only"><span lang="en">Question count</span><span lang="ru">Количество вопросов</span> </span>10</span><span aria-hidden="true">›</span></a></li><li><a class="topic-card" href="#topic=ai"><strong><span lang="en">AI tools for ABAP</span><span lang="ru">ИИ для ABAP</span></strong><span class="card-count"><span class="sr-only"><span lang="en">Question count</span><span lang="ru">Количество вопросов</span> </span>10</span><span aria-hidden="true">›</span></a></li></ul></section></div>
 </section>
+<button id="resumePractice" hidden>Resume practice</button>
 <header><div class="page-title"><nav id="breadcrumbs" aria-label="Breadcrumb"></nav><h2 id="heading" tabindex="-1">Topic library</h2><p class="subtle" id="intro"></p></div><div class="stat"><strong id="readyCount">0</strong><span class="subtle">ready to explain</span></div><div class="modes" role="group" aria-label="Workspace mode"><button id="learnTab" class="active" aria-pressed="true">Learn</button><button id="trainTab" aria-pressed="false">Practice</button></div></header>
 <progress id="progress" value="0" max="100" aria-label="Study progress"></progress>
 
@@ -3888,9 +3881,9 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   function placeControls() {
     if (phone.matches) {
       mobile.insertBefore($('openSearch'),$('mobileSaved'));
-      mobile.append(toggle);
+      mobile.append($('backToTop'),toggle);
     } else {
-      bar.prepend($('openSearch'));
+      bar.prepend($('backToTop'),$('openSearch'));
       bar.before(toggle);
     }
     closeDrawer();
@@ -3953,7 +3946,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   function showHint(event) {
     if (event.pointerType === 'touch' || event.target === hint) return;
     const button = event.target.closest('button');
-    if (!button?.matches('#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
+    if (!button?.matches('#backToTop,#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
     if (event.type === 'focusin' && !button.matches(':focus-visible')) return;
     if (event.type === 'pointerover' && button.contains(event.relatedTarget)) return;
     hint.textContent = button.dataset.hint || button.getAttribute('aria-label');
@@ -7753,7 +7746,7 @@ window.addEventListener('hashchange',locationChanged);window.addEventListener('p
 const languagePicker=document.createElement('div');
 languagePicker.className='language-picker';languagePicker.setAttribute('role','group');languagePicker.setAttribute('aria-label',uiLabel('Language'));
 languagePicker.innerHTML='<button type="button" data-language="en" lang="en" title="English">EN</button><button type="button" data-language="ru" lang="ru" title="Русский">RU</button>';
-appBar.insertBefore(languagePicker,$('backToTop'));
+$('themeSwitch').after(languagePicker);
 languagePicker.querySelectorAll('button').forEach(button=>{
  button.setAttribute('aria-pressed',String(button.dataset.language===studioLocale));
  button.onclick=async()=>{

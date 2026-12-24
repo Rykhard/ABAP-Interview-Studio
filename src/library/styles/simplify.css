@@ -83,8 +83,6 @@ main>#progress{display:none}
  .app-bar .global-search-launcher{width:auto;flex:1;min-width:82px;min-height:44px;padding:8px 10px}
  .search-mobile-label{display:inline}
  #readingOptions{padding:8px;min-height:44px}.theme-switch{flex:0 0 78px}
- .back-to-top{position:fixed;right:16px;bottom:18px;z-index:15;box-shadow:0 2px 12px #0002}
- #resumePractice{order:5;flex-basis:100%;text-align:right;border:0;background:transparent;padding:4px 0;min-height:30px}
  .focus-home{order:4;font-size:12px;min-height:40px}
  .question-routebar{margin-bottom:8px}.question-group .focused-card{padding:0;border-radius:0;background:transparent}
  .focused-card>h2{font-size:24px;margin:12px 0}.focused-card .meta{min-height:38px}

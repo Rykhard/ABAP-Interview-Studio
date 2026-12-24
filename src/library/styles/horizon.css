@@ -45,7 +45,7 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
   display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 1; min-width: 0;
   position: static; flex-wrap: nowrap; padding: 0; border: 0; background: none; margin: 0;
 }
-.shell-head .app-bar :is(#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu,#resumePractice),
+.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu),
 .shell-head #menuToggle {
   position: static; flex: none; gap: 7px; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 500; border: 0; color: var(--muted); background: transparent;
@@ -57,10 +57,10 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 .shell-head #themeSwitch[aria-checked=true] .theme-moon,
 .shell-head #themeSwitch[aria-checked=false] .theme-sun { display: none }
 .shell-head #zenMode .topic-icon { width: 19px; height: 19px; color: inherit }
-.shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible):not(#backToTop),
+.shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible),
 .shell-head #menuToggle:is(:hover,:focus-visible) { background: var(--hover); color: var(--action) }
 .shell-head #zenMode[aria-pressed=true] { color: var(--action); background: var(--soft) }
-.shell-head .app-bar :is(#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
+.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
   width: 42px; padding: 0; box-shadow: none;
 }
 .shell-head #openSearch { display: inline-flex }
@@ -80,7 +80,16 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 body:has(main.in-session) #prepareJob { display: none }
 body:has(main.in-session) #prepareJobSession { display: inline-flex }
 body:has(main.in-session) #zenMode { display: none }
-.shell-head .app-bar #backToTop { color: var(--on-action); background: var(--action) }
+.shell-head .app-bar #backToTop { color: var(--action) }
+#mainContent > #resumePractice:not([hidden]) {
+  display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; padding: 8px 13px;
+  min-height: 42px; font-size: 14px; font-weight: 500; color: var(--deep);
+  background: var(--soft); border: 1px solid var(--control-line);
+}
+#mainContent > #resumePractice::before {
+  content: ''; border-block: 5px solid transparent; border-inline-start: 8px solid currentColor;
+}
+#mainContent > #resumePractice:hover { background: var(--hover) }
 #mainContent { --main-limit: 1550px; padding: 30px var(--gutter) 64px; max-width: var(--main-limit) }
 #mainContent > header { margin-top: 0; gap: 14px }
 #mainContent #heading, #openingDirectory h2 { font-size: clamp(26px,2.2vw,34px); font-weight: 620; line-height: 1.22; letter-spacing: -.032em }
@@ -342,7 +351,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head { padding-inline: 12px; gap: 4px }
   /* A viewport change can reach CSS before the media query listener moves
      these buttons into the phone dock. Keep the header within its new width. */
-  .shell-head #menuToggle, .shell-head #openSearch { display: none }
+  .shell-head #menuToggle, .shell-head #openSearch, .shell-head .app-bar #backToTop { display: none }
   .shell-head h1, body.reader-open .shell-head h1 { flex: 0 1 auto; font-size: 15px; width: auto; min-width: 30px }
   .shell-head #brandHome { gap: 7px }
   .shell-head .brand-mark { width: 29px; height: 29px }
@@ -350,15 +359,9 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head .app-bar :is(#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) { min-width: 40px; width: 40px; height: 44px; padding: 0 }
   .shell-head .language-picker { gap: 0; margin: 0 3px }
   .shell-head .language-picker button { min-width: 32px; min-height: 34px; padding-inline: 4px }
-  .shell-head .app-bar #resumePractice:not([hidden]) {
-    order: 0; font-size: 11px; position: absolute; top: var(--bar); right: 12px; background: var(--soft);
-    color: var(--green); min-height: 30px; height: auto; max-width: 80vw; padding: 6px 10px;
-  }
-  body:has(#resumePractice:not([hidden])) #mainContent { padding-top: 42px }
-  .shell-head .app-bar #backToTop { bottom: calc(var(--dock) + 10px) }
   #mobileNav {
     position: fixed; inset: auto 0 0; z-index: 32; background: var(--surface); display: grid;
-    grid-template-columns: repeat(4,1fr); align-content: start; height: var(--dock);
+    grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr; align-content: start; height: var(--dock);
     padding: 2px 6px env(safe-area-inset-bottom); border-top: 1px solid var(--line);
   }
   body.focus-reading.library-page:not(:has(.is-catalog)):not(.drawer-open) #mobileNav { display: none }
@@ -368,7 +371,9 @@ body:has(#compareDialog[open]) { overflow: hidden }
     width: 100%; gap: 2px; padding: 3px 0; max-width: 100%; min-width: 0; font-size: 11px; font-weight: 500;
     background: transparent; color: var(--muted); line-height: 1.4; border: 0; height: 55px; margin: 0; box-shadow: none;
   }
-  #mobileNav #openSearch .search-mobile-label { display: block }
+  #mobileNav #openSearch .search-mobile-label, #mobileNav #backToTop span { display: block }
+  #mobileNav #backToTop { visibility: visible; opacity: 1; color: var(--action) }
+  #mobileNav #backToTop:disabled { opacity: .5; color: var(--muted) }
   #mobileNav :is(button,#menuToggle,#openSearch) :is(.topic-icon,svg) { color: inherit; width: 22px; height: 22px; margin: 0 }
   #mobileNav :is(button[aria-current],#menuToggle[aria-expanded=true]) { color: var(--green); background: var(--soft); border-radius: 10px }
   body>aside.nav-open, body.focus-reading>aside.nav-open { bottom: var(--dock); height: calc(100dvh - var(--bar) - var(--dock)) }
@@ -437,7 +442,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   :is(.subject-levels button, #mobileNav button, #sequenceNav a) { transition: background-color 140ms ease-out, color 140ms ease-out }
 }
 @media print {
-  .shell-head, #mobileNav, .subject-levels, #closeNav, .detail-tools, .brief-actions { display: none !important }
+  .shell-head, #mobileNav, #mainContent > #resumePractice:not([hidden]), .subject-levels, #closeNav, .detail-tools, .brief-actions { display: none !important }
   #mainContent { padding: 0 }
   .connections { break-inside: avoid }
 }
