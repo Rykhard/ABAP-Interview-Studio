@@ -41,10 +41,10 @@ def load_lessons(root, question_ids):
 
 def write_lesson_guide(root, lessons):
     lines = ['# Guided process lessons', '',
-             'In the app, choose Step by step below a supported question. Each step updates the highlighted process stage and the example state. Values illustrate a scenario; this is not a live SAP execution.', '',
-             'Explanation keeps the reading view with a compact diagram preview. Code shows a worked excerpt beside the explanation. Set your default in Reading preferences; Step by step remains a local choice. These views share the same question, sources and saved progress.', '']
+             'Open Guided lessons to search for a title, question ID or topic. Select Step by step on a supported question to follow the same example. Use the numbered buttons to revisit a step. An arrow marks a change from the previous value.', '',
+             'Interactive examples let you change the input and observe a different result. Switch to Worked example to follow the printed sequence below. These examples use local data. They do not execute in SAP.', '']
     for lesson in lessons:
-        lines.extend(['## ' + lesson['title'], '', lesson['scenario'], '', '**Learn:** ' + lesson['goal'], '',
+        lines.extend(['## ' + lesson['title'], '', lesson['scenario'], '', '**Goal** ' + lesson['goal'], '',
                       'Questions: ' + ', '.join(f'[{qid}](https://abap-interview-studio.pages.dev/#q-{qid})' for qid in lesson['questions']), ''])
         for index, step in enumerate(lesson['steps'], 1):
             lines.extend([f"### {index}. {step['title']}", '', step['explanation'], '',

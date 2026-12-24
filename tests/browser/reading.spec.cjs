@@ -28,10 +28,10 @@ for (const [locale,width] of [['en',1536],['ru',390]]) {
     await toggle.press('Enter');
     await expect(toggle).toBeFocused();
     const sections=page.locator('#subtopics-extensions .nav-section');
-    await expect(sections).toHaveCount(4);
+    await expect(sections).toHaveCount(7);
     await expect(sections.first()).toBeInViewport();
     await sections.filter({hasText:locale==='ru'?'Явные и неявные':'Explicit & implicit'}).click();
-    await expect(page.locator('.quick-row')).toHaveCount(3);
+    await expect(page.locator('.quick-row')).toHaveCount(6);
     await expect(page.locator('#q-RICEFW-04')).toBeVisible();
     await expect(page.locator('#q-ENH-11')).toBeVisible();
     await fits(page);
@@ -90,10 +90,17 @@ for (const [locale,width] of [['en',1536],['ru',390]]) {
 
   test(locale + ' previous workflow bookmarks preserve the requested section', async ({page})=>{
     await page.goto('/?lang='+locale+'#topic=extensions&section=extensions-workflow');
-    await expect(page.locator('#topic')).toHaveValue('workflow');
+    await expect(page.locator('#topic')).toHaveValue('extensions');
     await expect(page.locator('#section')).toHaveValue('extensions-workflow');
     await expect(page.locator('#q-RICEFW-09')).toBeVisible();
     await expect(page.locator('#q-ENH-01')).toHaveCount(0);
+    await page.goto('/?lang='+locale+'#topic=workflow');
+    await expect(page.locator('#q-RICEFW-09')).toBeVisible();
+    await expect(page.locator('#section')).toHaveValue('extensions-workflow');
+    await page.goto('/?lang='+locale+'#topic=fiori&section=fiori-ui5');
+    await expect(page.locator('#topic')).toHaveValue('ui5');
+    await expect(page.locator('#q-FIORI-09')).toBeVisible();
+    await expect(page.locator('#q-FIORI-01')).toHaveCount(0);
   });
 }
 
@@ -147,9 +154,10 @@ for (const [locale,action] of [['ru','Enter'],['en','ArrowDown']]) {
     // Start the first keystroke before the browser offers idle time, on every engine.
     await page.addInitScript(()=>{window.requestIdleCallback=()=>1;});
     await page.goto('/?lang='+locale);
-    await page.locator('#openSearch').click();
     const box=page.locator('#globalSearchInput');
     const flow=await box.evaluate((input,action)=>{
+      // Simulate input in the same event loop turn as opening the dialog.
+      document.querySelector('#openSearch').click();
       const results=document.querySelector('#globalResults');
       const type=text=>{
         input.value=text;
@@ -182,3 +190,27 @@ for (const [locale,action] of [['ru','Enter'],['en','ArrowDown']]) {
     await expect(box).toHaveValue('@Consumption.valueHelpDefinition');
   });
 }
+
+test('a fast search reopen preserves the next query when the queued close event arrives',async ({page})=>{
+  await page.addInitScript(()=>{window.requestIdleCallback=()=>1;});
+  await page.goto('/?lang=en');
+  await page.locator('#openSearch').evaluate(button=>{
+    const input=document.querySelector('#globalSearchInput');
+    const type=text=>{
+      input.value=text;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    button.click();
+    type('ABAP');
+    input.form.requestSubmit();
+    document.querySelector('#closeSearch').click();
+    button.click();
+    type('odata rfc');
+  });
+  const result=page.locator('[data-search-result]').first();
+  await expect(result).toHaveAttribute('data-search-result','ODATA-13');
+  await expect(page.locator('#globalSearchInput')).toBeFocused();
+  await expect(page.locator('#globalResults')).not.toHaveAttribute('aria-busy','true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#openSearch')).toBeFocused();
+});

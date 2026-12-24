@@ -21,7 +21,10 @@
           6
         ],
         "label": "Define the lookup",
-        "explanation": "The complete unique key is order_id. The hashed table is designed for this exact-key access."
+        "explanation": "The complete unique key is order_id. The hashed table is designed for this exact-key access.",
+        "questions": [
+          "ABAP-02"
+        ]
       },
       {
         "lines": [
@@ -30,10 +33,7 @@
           9
         ],
         "label": "Read order 9",
-        "explanation": "The result is the row with amount 200. No manual sorting or numeric row position is needed.",
-        "questions": [
-          "ABAP-02"
-        ]
+        "explanation": "The result is the row with amount 200. No manual sorting or numeric row position is needed."
       }
     ],
     "outcome": "Order 9 is found by its identity. A standard table with an empty key would express a different access choice.",
@@ -452,7 +452,7 @@
         "label": "Handle no requested IDs",
         "explanation": "The output is empty and the database statement is skipped when lt_ids is empty.",
         "questions": [
-          "SQL-03"
+          "SQL-02"
         ]
       },
       {
@@ -466,7 +466,7 @@
         "label": "Read the requested orders",
         "explanation": "For a nonempty driver, the query matches order_id against its values.",
         "questions": [
-          "SQL-02"
+          "SQL-03"
         ]
       }
     ],

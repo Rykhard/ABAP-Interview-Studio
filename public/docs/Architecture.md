@@ -21,7 +21,7 @@ The [library](../START_HERE.html), [coding workspace](../coding.html) and [inter
 ## Build sequence
 
 1. `scripts/build.py` loads the English bank, rebuilds illustrations and writes the English study and print exports. It builds the browser pages after rendering diagrams so the localized labels match the current images.
-2. `scripts/build_web.py` loads the curriculum, validates translations, indexes code and lesson associations, and assembles `public/START_HERE.html`. Feature scripts share the library's page scope. The compiler joins them in a defined order and translates reviewed expressions before adding bilingual components. Both language branches receive syntax checks.
+2. `scripts/build_web.py` loads the curriculum, validates translations, indexes code and lesson associations, and assembles `public/START_HERE.html`. The compiler joins feature scripts in a defined order. One controller serves both languages and reads the selected payload. The label dictionary and technical formatter are shared.
 3. `scripts/build_tools.py` assembles `public/coding.html` and `public/interview.html`. The latter gets the current study answers and evaluation criteria by ID. The [tool guide](Interview_Tools.md) describes the two local workflows.
 4. `scripts/build_site.py` rebuilds the web layer with the standard library, then runs `scripts/publication.py`. The packager selects public files, checks local links, scans for recognizable credential patterns, generates the content security policy, and writes the manifest and ZIP. Cloudflare publishes only the generated `dist/` directory and the configured Pages Function.
 
@@ -41,4 +41,4 @@ Generated HTML and exports are tracked so the repository archive works offline. 
 
 The ZIP uses a fixed entry order and timestamps. The PDF builder defaults its metadata to the review date and honors `SOURCE_DATE_EPOCH`. Reproducibility still depends on the rendering toolchain. The [development guide](Development.md) lists the checks.
 
-The original library uses shared state and some translations depend on matching source expressions. Preserve the stale-expression checks in `scripts/localization.py`. Prefer explicit bilingual strings or stable message keys for new interactions.
+The library keeps study position and selected examples across a language switch. Test the reading flow and the optional simulations in both languages. Keep localized content in the paired source files and shared labels in `content/ru/ui.json`.

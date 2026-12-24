@@ -1,1941 +1,2219 @@
 # Guided process lessons
 
-In the app, choose Step by step below a supported question. Each step updates the highlighted process stage and the example state. Values illustrate a scenario; this is not a live SAP execution.
+Open Guided lessons to search for a title, question ID or topic. Select Step by step on a supported question to follow the same example. Use the numbered buttons to revisit a step. An arrow marks a change from the previous value.
 
-Explanation keeps the reading view with a compact diagram preview. Code shows a worked excerpt beside the explanation. Set your default in Reading preferences; Step by step remains a local choice. These views share the same question, sources and saved progress.
+Interactive examples let you change the input and observe a different result. Switch to Worked example to follow the printed sequence below. These examples use local data. They do not execute in SAP.
 
-## Three orders: compare Isolated and ChangeSet
+## Three approvals in one $batch
 
-A and C can be approved. B has an invalid delivery date. Compare two independent runs from the same initial data.
+Orders A and C have valid delivery dates. Order B has a date in the past.
 
-**Learn:** Separate the HTTP batch envelope from the changeset rollback boundary.
+**Goal** Predict which approvals survive a failed action by checking the changesets inside $batch.
 
 Questions: [RAP-16](https://abap-interview-studio.pages.dev/#q-RAP-16)
 
-### 1. Select A, B and C
+### 1. Select all three orders
 
-Select all three and press Approve. No database result exists yet.
+Choose Approve for A, B and C in SAP Fiori elements. Each order needs its own action call.
 
-- **Order A:** Not approved
-- **Order B:** Not approved
-- **Order C:** Not approved
+- **Order A:** Pending
+- **Order B:** Pending
+- **Order C:** Pending
+- **Approved:** 0 of 3
 
-One UI selection does not define one transaction.
+One click can start several calls.
 
-### 2. Run 1: isolated groups
+### 2. Send separate changesets
 
-With #ISOLATED, each order has its own changeset. They can still share one $batch envelope.
+Set invocationGrouping to #ISOLATED. The client sends three changesets inside one $batch request.
 
-- **Order A:** Own changeset
-- **Order B:** Own changeset
-- **Order C:** Own changeset
+- **Order A:** Group 1
+- **Order B:** Group 2
+- **Order C:** Group 3
+- **Approved:** 0 of 3
 
-One HTTP request can carry independent outcomes.
+Each changeset can succeed independently.
 
-### 3. B fails; A and C succeed
+### 3. Read the individual results
 
-B fails the date check. The service processes all three independent changesets in this run. A and C can succeed without being rolled back with B.
+B fails the date check. The service continues with the remaining changeset, so both A and C are approved.
 
 - **Order A:** Approved
-- **Order B:** Rejected
+- **Order B:** Pending
 - **Order C:** Approved
+- **Approved:** 2 of 3
 
-Partial success is possible with independent changesets.
+Only B needs a corrected date.
 
-### 4. Run 2: start again, one group
+### 4. Repeat with one changeset
 
-Reset to the original unsaved data and use #CHANGE_SET. The three actions now belong to one changeset in this supported scenario.
+Start a separate run with the original pending orders. With #CHANGE_SET, all three calls share one changeset.
 
-- **Order A:** Shared changeset
-- **Order B:** Shared changeset
-- **Order C:** Shared changeset
+- **Order A:** Group 1
+- **Order B:** Group 1
+- **Order C:** Group 1
+- **Approved:** 0 of 3
 
-The rollback boundary now includes all three orders.
+One error can now undo all three approvals.
 
-### 5. One rejection stops the group
+### 5. Check what was saved
 
-B fails again. None of the approvals from this shared changeset is committed. Correct B or choose a different intended grouping.
+B fails the same rule. The service rolls back the changeset. Read the orders again to verify their status.
 
-- **Order A:** Not approved
-- **Order B:** Rejected
-- **Order C:** Not approved
+- **Order A:** Pending
+- **Order B:** Pending
+- **Order C:** Pending
+- **Approved:** 0 of 3
 
-Verify persisted data, not just a successful HTTP response for the batch envelope.
+All three orders are still pending.
 
-**Remember:** $batch carries requests together. A changeset defines which local changes must succeed or fail together.
+**Remember:** $batch groups requests for transport. The changeset defines which local changes must succeed together.
 
-**Scope:** Illustrative supported Fiori elements service, not a live SAP execution. Actual request layout depends on the client and service version. Remote commits are outside this rollback boundary.
+**Scope:** This Fiori elements client supports both modes. The isolated run assumes processing continues after an error. A remote commit has its own transaction.
 
 **Sources:**
 
-- [SAP: invocationGrouping](https://help.sap.com/docs/abap-cloud/abap-keyword/ui-lineitem-invocationgrouping?locale=en-US)
+- [SAP Fiori action grouping](https://help.sap.com/docs/abap-cloud/abap-keyword/ui-lineitem-invocationgrouping?locale=en-US)
+- [SAPUI5 actions for multiple selections](https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/cbf16c599f2d4b8796e3702f7d4aae6c.html)
 
-## Save an order and its items together
+## Why a French delivery gets the German rule
 
-A classic order editor must save order 4701 with two items. An email will be handled separately after the save.
+A batch checks deliveries A (DE) and B (FR). Both use the German rule. Each country has its own active BAdI implementation.
 
-**Learn:** Follow the business save from validation to the confirmed update result.
+**Goal** Find the first point where the current destination and the selected rule diverge.
+
+Questions: [ENH-17](https://abap-interview-studio.pages.dev/#q-ENH-17), [ENH-06](https://abap-interview-studio.pages.dev/#q-ENH-06), [ENH-08](https://abap-interview-studio.pages.dev/#q-ENH-08), [ENH-09](https://abap-interview-studio.pages.dev/#q-ENH-09)
+
+### 1. Set the expected result
+
+Check the filter definitions. A delivery to DE must select the German rule, and FR must select the French rule. Break before the first GET BADI.
+
+- **Delivery:** A · DE
+- **GET filter:** None
+- **Rule called:** None
+
+Delivery A needs the DE rule. Neither rule has run yet.
+
+### 2. Trace delivery A
+
+The caller passes DE to GET BADI before the loop. The first CALL BADI reaches the German implementation.
+
+- **Delivery:** A · DE
+- **GET filter:** DE
+- **Rule called:** DE
+
+The rule matches delivery A. Note that selection took place before the loop.
+
+### 3. Stop on delivery B
+
+The destination variable now contains FR. Step to CALL BADI. The caller still holds the reference obtained for DE.
+
+- **Delivery:** B · FR
+- **GET filter:** DE
+- **Rule called:** DE
+
+GET BADI never received FR, so it could not select the French rule.
+
+### 4. Repeat with the current filter
+
+In the caller you own, select by the current delivery country before calling the method. Run the same batch and stop on B again.
+
+- **Delivery:** B · FR
+- **GET filter:** FR
+- **Rule called:** FR
+
+The French rule runs for B without changing either implementation.
+
+### 5. Reverse the order
+
+Process B first and A second. Record both method calls. The original bug would apply the French rule twice.
+
+- **Delivery:** B → A
+- **GET filter:** FR → DE
+- **Rule called:** FR → DE
+
+Each delivery now gets its own country’s rule in either order.
+
+**Remember:** Compare the destination at CALL BADI with the filter used to obtain that reference.
+
+**Scope:** Illustrative trace of a single-use kernel BAdI with one matching implementation per country. The country codes identify rules in this example.
+
+**Sources:**
+
+- [ABAP kernel selection with GET BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi)
+- [ABAP keyword documentation for CALL BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi)
+- [Defining and applying BAdI filters](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f6cd83912541aae10000000a114a6b.html)
+
+## Which enhancement runs after RETURN?
+
+A shipping method calculates a date or returns a cached one. A trace placed just before ENDMETHOD misses some successful calls.
+
+**Goal** Compare an implicit source enhancement and a class post-exit on three paths through the same method.
+
+Questions: [ENH-24](https://abap-interview-studio.pages.dev/#q-ENH-24), [ENH-11](https://abap-interview-studio.pages.dev/#q-ENH-11), [ENH-23](https://abap-interview-studio.pages.dev/#q-ENH-23)
+
+### 1. Set two breakpoints
+
+Use a global example class with both enhancements active. Set breakpoints in the implicit enhancement before ENDMETHOD and in the post-exit of the same method.
+
+- **Method exit:** Ready
+- **End hook:** Set
+- **Post-exit:** Set
+
+You can now distinguish reaching the last source lines from finishing the method normally.
+
+### 2. Calculate a new date
+
+Start with an empty cache and a valid shipping calendar. The method calculates the date, executes its final lines and completes normally.
+
+- **Method exit:** ENDMETHOD
+- **End hook:** Hit
+- **Post-exit:** Hit
+
+Both breakpoints fire. This path alone would hide the missing log entry.
+
+### 3. Request the date again
+
+Use the same inputs. The method finds the date in its cache and executes RETURN before the implicit enhancement.
+
+- **Method exit:** RETURN
+- **End hook:** Skipped
+- **Post-exit:** Hit
+
+The post-exit still runs, so it can record this successful lookup.
+
+### 4. Let an exception escape
+
+Use an uncached request with a missing calendar. The method raises an exception before calculating a date. Catch it in the caller and inspect the trace.
+
+- **Method exit:** Exception
+- **End hook:** Skipped
+- **Post-exit:** Skipped
+
+Neither breakpoint fires. Record this failure where the caller catches the exception.
+
+**Remember:** Use the post-exit to observe normal completions, including early returns. Handle failures where the exception is caught.
+
+**Scope:** Illustrative classic class enhancement on ABAP Platform 2025. Very old NetWeaver releases handle early exits differently. The exception in this example leaves the original method.
+
+**Sources:**
+
+- [Class enhancements and post-method behavior](https://help.sap.com/docs/ABAP_PLATFORM_1909/bd833c8355f34e96a6e83096b38bf192/584fb541d3d52d31e10000000a155106.html)
+- [ABAP keyword documentation for RETURN](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return)
+- [Implicit enhancement options in ABAP source code](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html)
+
+## Filter storage locations by plant in Fiori elements
+
+Plant 1000 has storage locations A001 and B002. Plant 2000 has only C003. A buyer changes the plant after choosing a location.
+
+**Goal** Trace the filter sent to the value help and catch a stale selection on save.
+
+Questions: [FIORI-06](https://abap-interview-studio.pages.dev/#q-FIORI-06)
+
+### 1. Set the plant
+
+Enter 1000 in Plant. On StorageLocation, @Consumption.valueHelpDefinition points to the provider’s StorageLocation field. The provider also exposes Plant.
+
+- **Plant:** 1000
+- **Location:** Empty
+- **Result:** Plant set
+
+The form has a plant value to pass when the buyer opens the help.
+
+### 2. Inspect the value help request
+
+Open the storage location help. In additionalBinding, localElement is Plant on the form and element is Plant in the provider. Look for Plant equal to 1000 in the request filter.
+
+- **Plant:** 1000
+- **Location:** Empty
+- **Result:** A001, B002
+
+The buyer sees two locations. C003 belongs to a different plant and is absent.
+
+### 3. Select A001
+
+The main mapping fills StorageLocation. With usage set to #FILTER, the extra Plant mapping only restricts the choices.
+
+- **Plant:** 1000
+- **Location:** A001
+- **Result:** Selected
+
+StorageLocation changes to A001 and Plant stays at 1000.
+
+### 4. Change the plant and try to save
+
+Switch to 2000. In this example the form keeps A001. The service validates the submitted pair against the allowed locations for plant 2000.
+
+- **Plant:** 2000
+- **Location:** A001
+- **Result:** Rejected
+
+The save fails with a message on StorageLocation. The buyer can correct the order.
+
+### 5. Reopen the help and correct the order
+
+Check the new filter for plant 2000. Select C003 and save again. The same service check now finds a valid pair.
+
+- **Plant:** 2000
+- **Location:** C003
+- **Result:** Saved
+
+The saved order contains plant 2000 and storage location C003.
+
+**Remember:** The filter guides selection. Server validation protects the saved pair even after a later edit or manual entry.
+
+**Scope:** This example assumes an editable field and an explicit save validation. A form can also clear the old location when the plant changes.
+
+**Sources:**
+
+- [CDS consumption annotations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002)
+- [Value help in a RAP projection](https://help.sap.com/docs/abap-cloud/abap-rap/creating-consumption-view-and-business-services)
+
+## Retry a rejected OData V4 create in SAPUI5
+
+A new item has quantity 0. Only the server checks that it must be positive. The list binding uses update group orderEdit with SubmitMode.API.
+
+**Goal** Tell whether the batch arrived, whether the POST succeeded and whether the row exists on the server.
+
+Questions: [FIORI-10](https://abap-interview-studio.pages.dev/#q-FIORI-10), [FIORI-35](https://abap-interview-studio.pages.dev/#q-FIORI-35), [FIORI-36](https://abap-interview-studio.pages.dev/#q-FIORI-36)
+
+### 1. Create one local row
+
+Call binding.create({ Quantity: 0 }) and keep the returned context. Track context.created() separately. Waiting for it before calling submitBatch would block this save.
+
+- **Quantity:** 0
+- **POST:** Queued
+- **created():** Pending
+
+The item appears in the list. context.isTransient() returns true.
+
+### 2. Submit the update group
+
+On Save, call model.submitBatch("orderEdit"). The batch carries the POST for this item. Block further edits until the service responds to this attempt.
+
+- **Quantity:** 0
+- **POST:** Sent
+- **created():** Pending
+
+One POST with quantity 0 is on its way. The row still has no confirmed server record.
+
+### 3. Inspect the failed attempt
+
+The server rejects quantity 0. For this context, createCompleted reports success as false. Show the service error beside Quantity and let the user edit the row again.
+
+- **Quantity:** 0
+- **POST:** Rejected
+- **created():** Pending
+
+The submitBatch promise resolves, but the row remains transient and created() stays pending.
+
+### 4. Correct the existing row
+
+Enter 2 in the same row. Keep its original context. The next submission for orderEdit will retry creation with the corrected quantity.
+
+- **Quantity:** 2
+- **POST:** Queued
+- **created():** Pending
+
+There is still just one new item in the list. No second create call is needed.
+
+### 5. Save and verify the same context
+
+Call model.submitBatch("orderEdit") again. This time createCompleted reports success as true. Once creation finishes, the original created() promise resolves.
+
+- **Quantity:** 2
+- **POST:** Accepted
+- **created():** Fulfilled
+
+context.isTransient() now returns false. The server has one item with quantity 2.
+
+**Remember:** Use createCompleted for each POST attempt and created() for the final outcome of the new context.
+
+**Scope:** This example uses one non-draft item and an explicit validation error. If a network failure leaves the result unknown, check the server state before initiating another create.
+
+**Sources:**
+
+- [Creating an entity with the OData V4 model](https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/c9723f8265f644af91c0ed941e114d46.html)
+- [SAPUI5 OData V4 batch control](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120)
+- [SAPUI5 OData V4 create and edit flow](https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html)
+
+## Save an order and both items
+
+Order 4701 has two items. All three records must be saved together. The confirmation email can wait.
+
+**Goal** Find the point where the caller knows the order was saved.
 
 Questions: [ABAP-07](https://abap-interview-studio.pages.dev/#q-ABAP-07), [ABAP-08](https://abap-interview-studio.pages.dev/#q-ABAP-08)
 
-### 1. Check the whole order
+### 1. Check the complete order
 
-The editor checks the header and both items before saving. Its working copy contains two valid items, while no order has been posted yet.
+Validate the header and both items before registering any update. An invalid item should stop the whole save.
 
-- **Order 4701:** Working copy
-- **Items:** 2 validated
-- **Update request:** Not registered
-- **Email:** Not started
+- **Order 4701:** Checked
+- **Items:** 2 valid
+- **V1 request:** None
+- **Email:** Pending
 
-A valid working copy is not a saved document.
+Validation has passed. The database still holds the old values.
 
-### 2. Register the required changes
+### 2. Register the changes
 
-The save helper registers the header and item changes as high-priority update work for this SAP LUW. It returns control without issuing its own commit.
+Register the header and item updates with CALL FUNCTION … IN UPDATE TASK. Both belong to the same V1 request.
 
-- **Order 4701:** Not yet posted
+- **Order 4701:** Queued
 - **Items:** 2 queued
-- **Update request:** Registered, not executed
-- **Email:** Not started
+- **V1 request:** Registered
+- **Email:** Pending
 
-Registration records work to run when the owner saves.
+Registration queues work. It does not confirm a save.
 
-### 3. Let the owner commit
+### 3. Commit once
 
-The caller responsible for the complete order issues COMMIT WORK AND WAIT. This starts the registered update and waits for the high-priority update result.
+The program that owns the transaction issues COMMIT WORK AND WAIT. The update work process runs the V1 modules in order.
 
-- **Order 4701:** Save in progress
-- **Items:** 2 in update request
-- **Update request:** V1 executing
-- **Email:** Not started
+- **Order 4701:** Saving
+- **Items:** 2 queued
+- **V1 request:** Running
+- **Email:** Pending
 
-The transaction owner chooses the save boundary.
+The caller waits for the high-priority updates to finish.
 
-### 4. Confirm the update result
+### 4. Check the result
 
-In this successful run, the V1 update saves the header and both items in its database transaction. The caller receives sy-subrc 0; a failed synchronous update would require error handling instead of a success message.
+Here sy-subrc is 0. Both V1 modules completed in one database transaction. A result of 4 would indicate an update failure.
 
-- **Order 4701:** Posted
+- **Order 4701:** Saved
 - **Items:** 2 saved
-- **Update request:** V1 complete; sy-subrc 0
-- **Email:** Not started
+- **V1 request:** sy-subrc = 0
+- **Email:** Pending
 
-Confirm the update result before reporting the save as successful.
+The caller can now report that the order was saved.
 
 ### 5. Track the email separately
 
-The application now shows the order as saved and hands the email to its separate delivery process. AND WAIT did not wait for that process or for every background job.
+The application queues a confirmation. If the mail service is unavailable, retry the notification using the saved order number.
 
-- **Order 4701:** Posted
+- **Order 4701:** Saved
 - **Items:** 2 saved
-- **Update request:** V1 complete
-- **Email:** Queued, delivery unconfirmed
+- **V1 request:** sy-subrc = 0
+- **Email:** Queued
 
-Saving the order and delivering the email are separate outcomes.
+A mail issue does not justify posting the order again.
 
-**Remember:** Keep required changes under one save owner and name exactly which result has been confirmed.
+**Remember:** One owner commits the order. The update result and email delivery are separate outcomes.
 
-**Scope:** This is a classic Standard ABAP update-task example, with all required persistence in the V1 request. RAP owns its save sequence; do not insert COMMIT WORK into RAP behavior handlers. Separate direct database writes or remote commits would require a different analysis.
+**Scope:** This example uses classic Standard ABAP with all required writes in one V1 update. In a RAP behavior handler the framework controls the save sequence.
 
 **Sources:**
 
 - [SAP: COMMIT WORK and synchronous update result](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcommit.htm?file=abapcommit.htm%2F1000)
 - [SAP: SAP LUW and update bundling](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md)
 
-## Two users try to edit the same order
+## Two editors, one order
 
-Alice and Ben both need to change order 4701. This classic editor uses a dialog-owned SAP lock and explicitly releases it when editing is canceled.
+Alice changes the quantity on order 4701. Ben opens the same order before Alice decides whether to save.
 
-**Learn:** See how a business lock prevents cooperating editors from overwriting each other.
+**Goal** Follow the lock through a rejected edit, a cancellation and a fresh read.
 
 Questions: [ABAP-09](https://abap-interview-studio.pages.dev/#q-ABAP-09)
 
-### 1. Alice obtains the lock
+### 1. Lock the order
 
-Alice requests the lock for the complete identity of order 4701 before reading data for change. The lock service accepts the request because no conflicting editor owns it.
+Alice requests an exclusive SAP lock for the order key. She starts editing only after the request succeeds.
 
-- **Lock owner:** Alice; dialog scope
-- **Saved quantity:** 10 EA
-- **Alice's edit:** Not loaded
-- **Ben's access:** Not requested
+- **Lock owner:** Alice
+- **Saved quantity:** 10 units
+- **Alice's draft:** Empty
+- **Ben's editor:** Closed
 
-Acquire the agreed lock before preparing a change.
+Other editors using the same lock must wait or handle a conflict.
 
-### 2. Alice changes her working copy
+### 2. Edit a working copy
 
-Alice reads quantity 10 EA and enters 12 EA. Her screen change does not yet change the saved quantity.
+Alice reads the saved quantity and changes it from 10 to 12 in memory.
 
-- **Lock owner:** Alice; dialog scope
-- **Saved quantity:** 10 EA
-- **Alice's edit:** 12 EA, unsaved
-- **Ben's access:** Not requested
+- **Lock owner:** Alice
+- **Saved quantity:** 10 units
+- **Alice's draft:** 12 units
+- **Ben's editor:** Closed
 
-The lock protects an edit that can span user interaction.
+The saved quantity is still 10.
 
-### 3. Ben receives a conflict
+### 3. Handle the conflict
 
-Ben requests the same change lock and receives a conflict. His application does not continue with an unlocked update; it reports that another edit is in progress.
+Ben requests the same exclusive lock. The editor reports that the order is already being edited.
 
-- **Lock owner:** Alice; dialog scope
-- **Saved quantity:** 10 EA
-- **Alice's edit:** 12 EA, unsaved
-- **Ben's access:** Change blocked
+- **Lock owner:** Alice
+- **Saved quantity:** 10 units
+- **Alice's draft:** 12 units
+- **Ben's editor:** Blocked
 
-The second writer must respect the locking agreement.
+Ben cannot overwrite Alice's work through this editor.
 
-### 4. Alice cancels cleanly
+### 4. Cancel the edit
 
-Alice cancels, so the application discards 12 EA and explicitly releases her dialog-owned lock. It does not assume that a rollback alone releases every possible lock scope.
+Alice discards the working copy and releases the dialog-owned lock. No update was registered.
 
 - **Lock owner:** None
-- **Saved quantity:** 10 EA
-- **Alice's edit:** Discarded
-- **Ben's access:** Can retry
+- **Saved quantity:** 10 units
+- **Alice's draft:** Discarded
+- **Ben's editor:** Can retry
 
-Cancellation needs both state cleanup and the correct lock cleanup.
+The saved value survives cancellation.
 
-### 5. Ben retries and reads again
+### 5. Lock and read again
 
-Ben obtains the now-free lock and reads the current quantity of 10 EA. His new working copy starts from saved data, not a value kept from a failed edit attempt.
+Ben acquires the lock and reads the order again. He starts with the latest saved quantity.
 
-- **Lock owner:** Ben; dialog scope
-- **Saved quantity:** 10 EA
-- **Alice's edit:** Discarded
-- **Ben's access:** Editing fresh 10 EA
+- **Lock owner:** Ben
+- **Saved quantity:** 10 units
+- **Alice's draft:** Discarded
+- **Ben's editor:** Editing 10
 
-Retry the protected read as well as the lock request.
+Ben sees 10, never Alice's unsaved 12.
 
-**Remember:** An SAP lock coordinates writers; a complete edit flow also handles conflict, cancel, and fresh reads.
+**Remember:** Acquire the lock, read the current data and release the lock on cancellation.
 
-**Scope:** The example assumes classic dialog ownership equivalent to _SCOPE 1. Update ownership and mixed scopes have different transfer and release behavior. Locks do not physically stop SQL writers that ignore the protocol; cloud applications require supported locking APIs.
+**Scope:** This classic example uses dialog ownership with _SCOPE = 1. Update ownership has different release rules. Direct SQL writers can bypass the application lock.
 
 **Sources:**
 
 - [SAP: Lock ownership and _SCOPE values](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/47/daadf638793c85e10000000a42189c/content.htm)
 - [SAP: SAP lock concept in the SAP LUW](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md#concepts-related-to-the-sap-luw)
 
-## A remote order survives a local failure
+## A remote order exists but the local link is missing
 
-A caller creates an order in a second SAP system under external reference EXT-81. The remote order saves successfully, but the caller then fails to store its local link.
+The caller creates order 90081 in another SAP system. It fails before it can store the local link to EXT-81.
 
-**Learn:** Separate the remote save from local recovery.
+**Goal** Identify the two transaction owners and recover without creating another order.
 
 Questions: [RFC-04](https://abap-interview-studio.pages.dev/#q-RFC-04), [RFC-05](https://abap-interview-studio.pages.dev/#q-RFC-05)
 
 ### 1. Send a stable reference
 
-The caller sends EXT-81 to the documented order API in the remote context. It has no uncommitted local business writes at this point, avoiding an assumption that the RFC preserves a local database transaction.
+Send EXT-81 with the create request. This API supports looking up orders by external reference.
 
 - **Reference:** EXT-81
-- **Remote order:** Not created
-- **Local link:** Absent
-- **Recovery:** Not needed
+- **Remote order:** Requested
+- **Local link:** None
+- **Recovery:** Idle
 
-Record a reference that can later identify the remote result.
+If the outcome becomes uncertain, both systems can identify the same request.
 
-### 2. Check the BAPI result
+### 2. Inspect the BAPI result
 
-The remote BAPI accepts the request and prepares order 90081. The caller checks its documented return messages before asking that same remote transaction context to save.
-
-- **Reference:** EXT-81
-- **Remote order:** 90081 prepared, not confirmed saved
-- **Local link:** Absent
-- **Recovery:** Not needed
-
-An accepted BAPI call is not itself the commit confirmation.
-
-### 3. Commit in the remote context
-
-The caller invokes the documented transaction commit with WAIT in the correct remote context and checks the result. In this run the remote save is confirmed for order 90081.
+The BAPI returns order number 90081. Check its return messages for errors before asking the remote system to commit.
 
 - **Reference:** EXT-81
-- **Remote order:** 90081 committed
-- **Local link:** Absent
-- **Recovery:** Not needed
+- **Remote order:** 90081 pending
+- **Local link:** None
+- **Recovery:** Idle
 
-The remote system now owns a durable business result.
+The assigned number alone does not confirm persistence.
 
-### 4. The local link fails
+### 3. Confirm the remote save
 
-The caller tries to store EXT-81 to 90081 in a new local transaction, but the local write fails. Rolling back that local transaction leaves the remote order in place.
+Call BAPI_TRANSACTION_COMMIT with WAIT in the same remote transaction context. Check the result and verify the saved order.
 
 - **Reference:** EXT-81
-- **Remote order:** 90081 still committed
-- **Local link:** Rolled back; absent
+- **Remote order:** 90081 saved
+- **Local link:** None
+- **Recovery:** Idle
+
+The remote system now owns a committed order.
+
+### 4. Handle the local failure
+
+The local insert fails. The caller rolls back its own pending changes and marks the operation for reconciliation in a separate recovery log.
+
+- **Reference:** EXT-81
+- **Remote order:** 90081 saved
+- **Local link:** Insert failed
 - **Recovery:** Required
 
-Local rollback cannot undo a completed remote commit.
+A local rollback cannot undo the remote commit.
 
-### 5. Repair the missing link
+### 5. Repair the link
 
-Recovery queries the remote result by EXT-81 and confirms that 90081 already exists. It writes the missing local link instead of creating another order; a business cancellation would be a separate operation if required.
+Look up EXT-81 remotely. Verify that a single order matches the expected business data. Save the link to 90081 locally.
 
 - **Reference:** EXT-81
-- **Remote order:** One order: 90081
-- **Local link:** EXT-81 -> 90081 saved
-- **Recovery:** Reconciled
+- **Remote order:** 90081 saved
+- **Local link:** Linked to 90081
+- **Recovery:** Complete
 
-Recover from the observed business state, not by replaying creation blindly.
+Recovery writes the missing link once and leaves the order intact.
 
-**Remember:** Identify each transaction owner and design recovery across the boundary between them.
+**Remember:** A remote save and a local save can fail independently. Decide in advance how to reconcile them.
 
-**Scope:** The chosen BAPI must support the assumed caller-controlled transaction, remote context handling, and reference lookup. Some legacy BAPIs commit internally. WAIT confirms the relevant update work, not every remote follow-up; this is not a RAP handler recipe.
+**Scope:** This BAPI allows caller-controlled commits. Check the API contract, connection context and reference lookup. Some older BAPIs commit internally.
 
 **Sources:**
 
 - [SAP: BAPI transaction model and documented exceptions](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm)
 - [SAP: SAP LUW and implicit database commits](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md#terms)
 
-## Restart only the unfinished worker package
+## Restart a parallel job without duplicate invoices
 
-A nightly job splits six invoices into three independent packages of two. One worker commits its invoices but its completion reply never reaches the coordinator.
+Six invoices are split into three packages. One worker saves its pair, but its reply never arrives.
 
-**Learn:** Recover a partly completed run without posting invoices twice.
+**Goal** Distinguish a missing callback from a failed posting.
 
 Questions: [RFC-06](https://abap-interview-studio.pages.dev/#q-RFC-06), [RFC-09](https://abap-interview-studio.pages.dev/#q-RFC-09), [RFC-10](https://abap-interview-studio.pages.dev/#q-RFC-10)
 
-### 1. Give each package a stable identity
+### 1. Identify each package
 
-The job creates packages P1, P2, and P3 with non-overlapping invoice references. Each worker owns its package transaction, and the coordinator allows only two workers at a time.
+Store a stable package ID and the invoice keys before dispatch. New attempts must be traceable to those keys.
 
-- **P1:** Invoices A/B pending
-- **P2:** Invoices C/D pending
-- **P3:** Invoices E/F pending
+- **Package P1:** A and B
+- **Package P2:** C and D
+- **Package P3:** E and F
 - **Confirmed invoices:** 0 of 6
 
-Stable package and business identities make recovery possible.
+Every invoice belongs to one known package.
 
 ### 2. Start two workers
 
-The coordinator dispatches P1 and P2 with distinct task names. Successful dispatch means the work started; the coordinator still needs each completion reply and business result.
+Two work slots are available. Start P1 and P2 with asynchronous RFC. Record the task assigned to each package.
 
-- **P1:** Running
-- **P2:** Running
-- **P3:** Waiting for a slot
+- **Package P1:** Running
+- **Package P2:** Running
+- **Package P3:** Waiting
 - **Confirmed invoices:** 0 of 6
 
-Started is different from finished and saved.
+P3 is still waiting for a slot.
 
-### 3. Keep an uncertain result uncertain
+### 3. Keep P2 unresolved
 
-P1 reports two committed invoices, while P2's reply is lost after its own commit. The coordinator stops this run before dispatching P3 and records P2 as uncertain, rather than assuming its invoices were rolled back.
+P1 confirms A and B. No callback arrives for P2 before the deadline. The coordinator stops dispatching work in this run.
 
-- **P1:** Complete: A/B saved
-- **P2:** Unknown to coordinator
-- **P3:** Not started
+- **Package P1:** Saved
+- **Package P2:** Unknown
+- **Package P3:** Waiting
 - **Confirmed invoices:** 2 of 6
 
-A missing reply does not prove missing business effects.
+Only two invoices are confirmed. Resending P2 now could duplicate C and D.
 
-### 4. Reconcile before restarting
+### 4. Reconcile by invoice key
 
-Recovery looks up C and D by their stable invoice references and finds both saved. It marks P2 complete and selects only P3 for restart, while preventing an overlapping scheduled run.
+The restart checks the target system for C and D. Both exist with the expected amounts. Mark P2 complete and select only P3.
 
-- **P1:** Complete; skip
-- **P2:** C/D found; skip
-- **P3:** Selected for restart
+- **Package P1:** Saved
+- **Package P2:** Verified
+- **Package P3:** Ready
 - **Confirmed invoices:** 4 of 6
 
-The restart set follows the reconciled business results.
+The lost response hid a successful save.
 
-### 5. Finish the remaining package
+### 5. Run the remaining work
 
-The restarted worker saves E and F and returns a checked result. The coordinator reconciles six unique invoice references with six documents before closing the run.
+A worker posts E and F. Verify the six distinct invoice keys and update the package log.
 
-- **P1:** 2 saved; no replay
-- **P2:** 2 saved; no replay
-- **P3:** 2 saved on restart
-- **Confirmed invoices:** 6 of 6; no duplicates
+- **Package P1:** Saved
+- **Package P2:** Verified
+- **Package P3:** Saved
+- **Confirmed invoices:** 6 of 6
 
-A complete run is established by business reconciliation, not a job status alone.
+Only the two unprocessed invoices were submitted on restart.
 
-**Remember:** Separately committed workers need separate outcomes and a restart rule for uncertain work.
+**Remember:** Unknown means verify first. A retry is safe only when the application can rule out a duplicate.
 
-**Scope:** This is a proposed application recovery design around classic asynchronous RFC, not an automatic RFC guarantee. Verify callback handling, resource limits, locking, and duplicate protection for the real API. Cloud application jobs use their own supported framework and APIs.
+**Scope:** This is application logic for classic asynchronous RFC. The application owns the restart log, duplicate protection and handling of late replies.
 
 **Sources:**
 
 - [SAP: Implementing parallel processing and collecting replies](https://help.sap.com/saphelp_snc700_ehp04/helpdata/en/4d/909309eba36e73e10000000a15822b/content.htm)
 - [SAP: Classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm)
 
-## Repair an inbound IDoc posting failure
+## An IDoc left the sender but no order appeared
 
-An inbound order IDoc carries external reference BUY-208. The sender handed it to its port, but the receiver cannot post because the customer is not extended to the required sales area.
+The sender reports status 03 for BUY-208. The receiving system has no sales order for that reference.
 
-**Learn:** Trace the message to the receiver, fix the cause, and verify one business document.
+**Goal** Trace one message through both systems and repair the original failure.
 
 Questions: [INTF-04](https://abap-interview-studio.pages.dev/#q-INTF-04), [INTF-05](https://abap-interview-studio.pages.dev/#q-INTF-05), [INTF-06](https://abap-interview-studio.pages.dev/#q-INTF-06)
 
-### 1. Follow the sender's reference
+### 1. Follow the reference
 
-The sender reports outbound status 03 for its message. That confirms handoff to the port, so support uses the correlation information to find the receiving IDoc rather than declaring the order posted.
+Status 03 means the sender passed its IDoc to the port. Use the partner, time and external reference to locate the inbound message.
 
-- **Sender status:** 03: passed to port
-- **Receiver status:** Not checked
-- **Customer setup:** Not checked
-- **Order BUY-208:** Not confirmed
+- **Outbound IDoc:** 03
+- **Inbound 800208:** Located
+- **Sales area:** Unchecked
+- **Order BUY-208:** Unconfirmed
 
-A transport milestone is not an application posting result.
+The receiving system assigns its own IDoc number.
 
-### 2. Read the inbound error
+### 2. Read the status record
 
-The receiver has IDoc 800208 in status 51. Its detailed message identifies missing customer sales-area data, so the investigation moves to the application data rather than repeating transport.
+Inbound IDoc 800208 has status 51. Its application message says the customer is missing the required sales area.
 
-- **Sender status:** 03: passed to port
-- **Receiver status:** 800208: 51 posting error
-- **Customer setup:** Sales area missing
-- **Order BUY-208:** Not confirmed
+- **Outbound IDoc:** 03
+- **Inbound 800208:** 51
+- **Sales area:** Missing
+- **Order BUY-208:** Unconfirmed
 
-Read the status detail to find the failing business step.
+The message arrived. Posting stopped on a specific master data check.
 
-### 3. Correct and check existing effects
+### 3. Fix the cause first
 
-The responsible team supplies the required customer data through its approved process. Support checks BUY-208 and confirms that no order already exists, then records the original message identity for recovery.
+Extend the customer to the correct sales area. Search the application for BUY-208 and confirm that no order already exists.
 
-- **Sender status:** 03: passed to port
-- **Receiver status:** 800208: 51 awaiting retry
-- **Customer setup:** Sales area available
-- **Order BUY-208:** Lookup confirms absent
+- **Outbound IDoc:** 03
+- **Inbound 800208:** 51
+- **Sales area:** Available
+- **Order BUY-208:** Absent
 
-Fix the cause and establish the business state before replay.
+The cause is fixed, but the original IDoc still needs processing.
 
-### 4. Reprocess the original message
+### 4. Reprocess the original
 
-An authorized operator uses the supported reprocessing path for IDoc 800208, such as BD87 where appropriate. The operator does not send a new test copy or change the status merely to make it look successful.
+Use the supported restart for this inbound process, for example BD87 where allowed. Select IDoc 800208 once.
 
-- **Sender status:** 03: passed to port
-- **Receiver status:** 800208: retry running
-- **Customer setup:** Sales area available
-- **Order BUY-208:** Creation being checked
+- **Outbound IDoc:** 03
+- **Inbound 800208:** Retrying
+- **Sales area:** Available
+- **Order BUY-208:** Pending
 
-Keep recovery attached to the original history and reference.
+The retry keeps the original message and its history.
 
-### 5. Verify posting and the linked order
+### 5. Verify the result
 
-The receiving IDoc reaches status 53 and its application link points to order 47208. Support confirms that BUY-208 identifies exactly this order and checks any required later process separately.
+Check the new inbound status 53 and the document link. Find exactly one order for BUY-208 and compare its items with the message.
 
-- **Sender status:** 03: passed to port
-- **Receiver status:** 800208: 53 posted
-- **Customer setup:** Sales area available
-- **Order BUY-208:** One order: 47208
+- **Outbound IDoc:** 03
+- **Inbound 800208:** 53
+- **Sales area:** Available
+- **Order BUY-208:** 47208
 
-Close the incident with both message and business evidence.
+Order 47208 is the expected business result.
 
-**Remember:** Diagnose at the receiver and reprocess from known business state, preserving the original audit trail.
+**Remember:** Check transport, inbound processing and the business document separately.
 
-**Scope:** Status meanings here refer to common classic IDoc processing. The supported restart action and duplicate checks depend on message type, process code, application, release, and authorizations. Status 53 does not prove every downstream business step is complete.
+**Scope:** This is a classic inbound order flow. Restart options depend on the process code, authorizations and application. Status 53 alone cannot confirm later delivery or billing.
 
 **Sources:**
 
 - [SAP: Check communication at sender and receiver](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html)
 - [SAP: ALE inbound processing and IDoc status records](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html?locale=en-US)
 
-## Map and validate an invoice before the AIF action
+## A missing code blocks an AIF invoice
 
-A configured AIF inbound interface receives invoice INV-42 for company EXT01. Its mapping has no entry for that company, so its validation blocks the posting action.
+Invoice INV-42 arrives for 120 EUR. The source sends company EXT01, but the posting interface needs SAP company code 1000.
 
-**Learn:** Separate data mapping, validation, posting, and controlled restart.
+**Goal** Locate a mapping failure and check that recovery creates exactly one document.
 
 Questions: [INTF-08](https://abap-interview-studio.pages.dev/#q-INTF-08), [INTF-10](https://abap-interview-studio.pages.dev/#q-INTF-10)
 
-### 1. Identify the input and interface
+### 1. Identify the message
 
-The message contains invoice INV-42, company EXT01, and amount 120 EUR. Support identifies the interface version and confirms that this example uses AIF-controlled mapping, checks, and a posting action.
+Open the failed message in AIF. Check the namespace, interface version and original value for company EXT01.
 
-- **Company mapping:** EXT01 -> not evaluated
-- **Validation:** Not run
-- **Posting action:** Not called
-- **INV-42:** No document confirmed
+- **Company code:** EXT01
+- **Check:** Pending
+- **Posting:** Pending
+- **Document:** None
 
-Establish the processing configuration before interpreting the monitor.
+The original payload is the starting point for the mapping check.
 
-### 2. Map the structure and company code
+### 2. Inspect the mapping
 
-Structure mapping places the invoice fields into the target structure. The value lookup finds no approved translation for EXT01, leaving company code unresolved for the next check.
+The message contains a company identifier. The value mapping has no target entry for EXT01.
 
-- **Company mapping:** EXT01 -> missing mapping
-- **Validation:** Ready to check
-- **Posting action:** Not called
-- **INV-42:** No document confirmed
+- **Company code:** Unresolved
+- **Check:** Pending
+- **Posting:** Pending
+- **Document:** None
 
-Correct field placement does not guarantee a valid business value.
+A populated source field can still produce an empty target field.
 
-### 3. Stop before the action
+### 3. Find the failed check
 
-The configured check rejects an unresolved company code. The monitor identifies the mapping problem, and this processing path does not call the posting action.
+In this interface a validation requires a mapped SAP company code. It rejects the empty value before the posting action is called.
 
-- **Company mapping:** EXT01 -> missing mapping
-- **Validation:** Failed: company unresolved
-- **Posting action:** Blocked by check
-- **INV-42:** No action executed
+- **Company code:** Unresolved
+- **Check:** Failed
+- **Posting:** Blocked
+- **Document:** None
 
-A useful check makes the failure actionable before posting.
+The log confirms that this attempt did not call the action.
 
-### 4. Correct and retry the mapped input
+### 4. Correct and restart
 
-The mapping owner approves EXT01 to 1000, and support confirms no prior target document exists. A controlled retry in the owning engine reruns the required mapping and checks; the posting action then receives company 1000 and amount 120 EUR.
+Maintain the approved mapping from EXT01 to 1000. Check for an existing invoice and restart from a stage that runs the mapping again.
 
-- **Company mapping:** EXT01 -> 1000
-- **Validation:** Passed on retry
-- **Posting action:** Called with corrected data
-- **INV-42:** Result pending
+- **Company code:** 1000
+- **Check:** Passed
+- **Posting:** Running
+- **Document:** Pending
 
-Restart only after knowing what the retry will repeat.
+The check now passes, so the posting action can run.
 
-### 5. Verify the application result
+### 5. Match the document
 
-The action reports a saved document 190042, which support checks against INV-42 and 120 EUR. The monitor retains the earlier error and the later successful processing history.
+Look up INV-42 in the application. Check company code 1000, amount 120 EUR and a single document number.
 
-- **Company mapping:** EXT01 -> 1000
-- **Validation:** Passed on retry
-- **Posting action:** Document confirmed
-- **INV-42:** 190042; 120 EUR; one document
+- **Company code:** 1000
+- **Check:** Passed
+- **Posting:** Complete
+- **Document:** 190042
 
-A successful retry needs an application result and preserved history.
+The application confirms one posting, document 190042.
 
-**Remember:** Use each AIF component for its own job and verify the business effect after recovery.
+**Remember:** Follow the data through mapping, check and action. Verify the effect in the application.
 
-**Scope:** This sequence is the stated interface configuration, not a universal AIF execution order. Checks can occur in several places, and underlying engines may own restart. AIF does not automatically guarantee exactly-once posting or reverse an earlier commit; verify release availability and the action's transaction contract.
+**Scope:** The sequence belongs to this AIF configuration. Other interfaces can check data earlier or delegate restart to another engine. A restart cannot undo an earlier commit.
 
 **Sources:**
 
 - [SAP AIF: Interface creation, mappings, checks, and actions](https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/4db1676c3f114f119b500bd80ccd944d/f0d1b60ff43c45efad71398b1214db04.html)
 - [SAP AIF: Monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html)
 
-## Retry an order request after losing its response
+## The POST timed out. Was the order saved?
 
-An API client sends a POST to create an order. This example API explicitly supports request key REQ-17, binds it to the request payload, and stores the completed result with the business change.
+A client sends a new order. The API accepts a request key and keeps the result for a matching retry.
 
-**Learn:** Distinguish a network timeout from a failed business operation.
+**Goal** Decide whether it is safe to repeat the operation.
 
 Questions: [HTTP-04](https://abap-interview-studio.pages.dev/#q-HTTP-04), [HTTP-10](https://abap-interview-studio.pages.dev/#q-HTTP-10), [HTTP-12](https://abap-interview-studio.pages.dev/#q-HTTP-12)
 
-### 1. Send one identified request
+### 1. Send the order once
 
-The client sends REQ-17 with customer C20 and two items. It retains that key and the same payload for any permitted retry under the API's documented contract.
+Send the order with REQ-17. This service ties the key to the caller and the request body.
 
 - **Request key:** REQ-17
-- **Client outcome:** Waiting
-- **Server orders:** 0
+- **Client sees:** Waiting
+- **Orders:** 0
 - **Stored result:** None
 
-The retry identity belongs to the business request, not each network attempt.
+A matching retry can refer to this request.
 
-### 2. The server commits the order
+### 2. Store one result
 
-The server creates order 6017 and records the completed result for REQ-17. Its implementation protects the same key against concurrent duplicate creation as part of the stated API contract.
-
-- **Request key:** REQ-17
-- **Client outcome:** Waiting
-- **Server orders:** 1: order 6017
-- **Stored result:** REQ-17 -> 6017
-
-The business change can finish before the client knows it.
-
-### 3. The response is lost
-
-The connection fails before the client receives the success response. The client records an unknown outcome; it cannot infer that the server rolled back.
+The service creates order 6017 and records the result for REQ-17 in the same transaction.
 
 - **Request key:** REQ-17
-- **Client outcome:** Timeout; outcome unknown
-- **Server orders:** 1: order 6017
-- **Stored result:** REQ-17 -> 6017
+- **Client sees:** Waiting
+- **Orders:** 1
+- **Stored result:** 6017
 
-A timeout is evidence about communication, not proof of failed posting.
+The save succeeds before the client receives an answer.
 
-### 4. Retry under the explicit contract
+### 3. Lose the response
 
-Within the API's supported retry window, the client resends the same key and unchanged payload. The server finds the completed result and returns order 6017 without creating another order.
+The response never reaches the client. A timeout does not say whether the server processed the request.
 
-- **Request key:** REQ-17 reused
-- **Client outcome:** Retry response received
-- **Server orders:** Still 1: order 6017
-- **Stored result:** Existing result reused
+- **Request key:** REQ-17
+- **Client sees:** Timeout
+- **Orders:** 1
+- **Stored result:** 6017
 
-Safe recovery depends on the API's duplicate-handling contract.
+A second POST with a new key could create another order.
 
-### 5. Confirm one business effect
+### 4. Retry the same request
 
-The client stores order 6017 as the result of its original request. A contract test would also try simultaneous retries and a changed payload with the same key, checking that the documented rejection or reuse rules hold.
+The client retries within the retention period using the same key and payload. The service finds the completed request and returns its result.
 
-- **Request key:** REQ-17 complete
-- **Client outcome:** Order 6017 confirmed
-- **Server orders:** 1 total
-- **Stored result:** Linked to original request
+- **Request key:** REQ-17
+- **Client sees:** 6017 returned
+- **Orders:** 1
+- **Stored result:** 6017
 
-Count business effects, not just successful HTTP responses.
+The service skips order creation on this retry.
 
-**Remember:** Retry a non-idempotent method only when the operation's contract or reliable result lookup makes the retry safe.
+### 5. Confirm the order
 
-**Scope:** REQ-17 and its storage rules are an example API design, not a universal HTTP header or guarantee. POST is not inherently idempotent. Verify key scope, retention, payload matching, concurrent requests, and atomic result storage for the actual service.
+Verify that the returned order matches the original request. Save its number on the client.
+
+- **Request key:** REQ-17
+- **Client sees:** 6017 confirmed
+- **Orders:** 1
+- **Stored result:** 6017
+
+Both attempts refer to the same order.
+
+**Remember:** Check the operation's retry contract before repeating a write after a timeout.
+
+**Scope:** POST has no automatic duplicate protection. This example assumes atomic storage, payload checks and a defined key lifetime. Concurrent attempts must also be coordinated.
 
 **Sources:**
 
 - [IETF RFC 9110: Idempotent methods and automatic retry](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
 
-## Keep missing, null, and zero distinct in a patch
+## Missing, null and zero in a JSON Merge Patch
 
-A customer API uses JSON Merge Patch. Customer 0004711 has phone +48-555-0100, discount 5, and city Warsaw; the request removes the phone, sets discount to zero, and omits city.
+A customer lives in Warsaw, has a phone number and a 5% discount. The client sends {"phone":null,"discount":0}.
 
-**Learn:** Preserve field presence before mapping patch data into ABAP values.
+**Goal** Map the patch to an ABAP change set without losing which fields were present.
 
 Questions: [HTTP-03](https://abap-interview-studio.pages.dev/#q-HTTP-03), [HTTP-07](https://abap-interview-studio.pages.dev/#q-HTTP-07)
 
-### 1. Read the patch contract
+### 1. Read the current record
 
-The request declares application/merge-patch+json and supplies phone as null and discount as 0. City is absent from the request, and the customer identifier remains the string 0004711.
+Before applying the patch, read the fields the client is allowed to change.
 
-- **Phone:** Saved: +48-555-0100
-- **Discount:** Saved: 5
-- **City:** Saved: Warsaw
-- **Change intent:** Not decoded
+- **Phone:** +48 555 0100
+- **Discount:** 5%
+- **City:** Warsaw
+- **Changes:** None
 
-The media type and API contract determine patch meaning.
+These initial values make the effect of each instruction visible.
 
-### 2. Capture presence and value separately
+### 2. Inspect the JSON members
 
-The parser records that phone is present with null, discount is present with numeric zero, and city is not present. It does this before a simple ABAP structure could collapse different inputs into initial values.
+The request contains phone with null and discount with 0. It omits city. Keep these distinctions before converting to ABAP fields.
 
-- **Phone:** Input present; null
-- **Discount:** Input present; 0
-- **City:** Input absent
-- **Change intent:** Three distinct cases
+- **Phone:** null
+- **Discount:** 0
+- **City:** Omitted
+- **Changes:** Decoded
 
-Presence is part of the update data.
+There are three different instructions.
 
-### 3. Build explicit change instructions
+### 3. Set explicit change flags
 
-Under JSON Merge Patch, phone null requests removal of that member and discount 0 requests the value zero. The API's adapter maps phone removal to clearing the optional stored phone, while no instruction changes city.
+For this Merge Patch API, remove phone, write zero to discount and leave city alone. An initial ABAP value cannot encode all three intentions.
 
-- **Phone:** Remove optional phone
+- **Phone:** Remove
 - **Discount:** Set to 0
-- **City:** Leave unchanged
-- **Change intent:** Ready for validation
+- **City:** Keep
+- **Changes:** 2 marked
 
-Do not treat zero as missing or null as an ordinary unchanged value.
+Only the phone and discount fields are marked for change.
 
-### 4. Apply the validated patch
+### 4. Validate and save
 
-The application accepts removal of this optional phone and allows a zero discount. It changes those two fields under its normal save rules and retains the existing city.
+The phone is optional and a zero discount is valid. Apply both changes in one business operation.
 
 - **Phone:** Cleared
-- **Discount:** Saved: 0
-- **City:** Saved: Warsaw
-- **Change intent:** 2 changes applied
+- **Discount:** 0%
+- **City:** Warsaw
+- **Changes:** 2 applied
 
-Only the requested, valid changes reach persistence.
+The request leaves Warsaw untouched.
 
-### 5. Check all three outcomes
+### 5. Read back the response
 
-The readback representation omits phone, shows discount 0, and still shows Warsaw for customer 0004711. These separate assertions would catch a mapper that clears omitted fields or ignores explicit zero.
+Verify that the phone member is absent, discount is present with value 0 and city still equals Warsaw.
 
-- **Phone:** Member absent in readback
-- **Discount:** Readback: 0
-- **City:** Readback: Warsaw
-- **Change intent:** All 3 expectations met
+- **Phone:** Absent
+- **Discount:** 0%
+- **City:** Warsaw
+- **Changes:** Verified
 
-Test changed fields and deliberately unchanged fields.
+A missing discount would fail this check, even though its ABAP value might look like zero.
 
-**Remember:** Decode the patch contract first, then map presence and value into explicit business changes.
+**Remember:** Preserve field presence and null separately from the value when decoding the request.
 
-**Scope:** These null rules are specifically JSON Merge Patch, not every PATCH API or OData service. The optional phone storage and readback behavior are stated choices for this example. Required fields, nullable fields, arrays, and concurrency checks need their own contract tests.
+**Scope:** These rules apply to JSON Merge Patch. The example maps a removed member to an optional business field. Check the actual contract for OData or another PATCH format.
 
 **Sources:**
 
 - [IETF RFC 7396: JSON Merge Patch processing rules](https://www.rfc-editor.org/rfc/rfc7396.html#section-2)
 - [IETF RFC 8259: JSON values, strings, numbers, and null](https://www.rfc-editor.org/rfc/rfc8259.html)
 
-## Change an approval rule without changing the workflow
+## Change the approval rule for one country
 
-An approval service handles an order for 8,000 EUR. In this example, country DE requires a manager above 5,000 EUR, while country FR requires a manager above 10,000 EUR.
+The same 8,000 EUR order needs a manager in one country and can proceed directly in another. The approval service stays the same.
 
-**Learn:** Keep the varying decision inside a supplied Strategy and the process inside the coordinator.
+**Goal** Separate a variable decision from the workflow that acts on it.
 
 Questions: [PAT-01](https://abap-interview-studio.pages.dev/#q-PAT-01), [OO-09](https://abap-interview-studio.pages.dev/#q-OO-09), [OO-07](https://abap-interview-studio.pages.dev/#q-OO-07)
 
-### 1. Supply the country rule
+### 1. Supply the German rule
 
-Application setup selects the DE rule and gives it to the approval service through an interface. The service receives a required collaborator rather than looking up a global factory during every decision.
+Choose the DE implementation of the approval interface. Pass it to the service when the application creates it.
 
-- **Order:** DE; 8,000 EUR
-- **Supplied rule:** DE: manager above 5,000
-- **Decision:** Not evaluated
-- **Workflow:** Not advanced
+- **Amount:** 8,000 EUR
+- **Rule:** DE
+- **Manager needed:** Unknown
+- **Workflow:** Ready
 
-Make the varying dependency visible at construction.
+The caller chooses the strategy once.
 
-### 2. Keep coordination in one place
+### 2. Request a decision
 
-The real approval service checks that the request contains the data required by its contract. It then passes the amount and country context to the supplied rule without letting that rule save or send messages.
+The service validates the amount and calls the rule through the interface. It does not branch on country.
 
-- **Order:** DE; 8,000 EUR; valid
-- **Supplied rule:** DE rule ready
-- **Decision:** Requested
-- **Workflow:** Waiting for decision
+- **Amount:** 8,000 EUR
+- **Rule:** DE
+- **Manager needed:** Pending
+- **Workflow:** Waiting
 
-A replaceable rule should not take over the workflow.
+The same operation works with either implementation.
 
-### 3. Evaluate the selected policy
+### 3. Evaluate the threshold
 
-The DE rule compares 8,000 with its example threshold of 5,000 and returns manager approval required. It makes no database commit and creates no workflow item.
+In this example the DE rule requires approval above 5,000 EUR. It returns a decision without changing the order.
 
-- **Order:** DE; 8,000 EUR
-- **Supplied rule:** 8,000 > 5,000
-- **Decision:** Manager required
-- **Workflow:** Still not advanced
+- **Amount:** 8,000 EUR
+- **Rule:** DE
+- **Manager needed:** Yes
+- **Workflow:** Waiting
 
-The Strategy returns a decision with a narrow contract.
+The amount exceeds the threshold.
 
-### 4. Apply the decision through the coordinator
+### 4. Route the order
 
-The service turns that decision into the next application state: awaiting manager approval. The surrounding application keeps responsibility for its save and any durable workflow handoff.
+The service uses the decision to request a manager's approval. The caller still owns the save.
 
-- **Order:** DE; 8,000 EUR
-- **Supplied rule:** DE rule complete
-- **Decision:** Manager required
-- **Workflow:** Awaiting manager; save owned by caller
+- **Amount:** 8,000 EUR
+- **Rule:** DE
+- **Manager needed:** Yes
+- **Workflow:** With manager
 
-The same coordinator applies decisions from different rules.
+Only the coordinator advances the workflow.
 
-### 5. Try a second country as a separate case
+### 5. Try the French rule
 
-A separate test constructs the same service with the FR rule and an FR order for 8,000 EUR. The result is no manager required because 8,000 is below 10,000; the coordinator still follows the same contract and owns the next step.
+Start a separate run with the FR implementation. Its threshold is 10,000 EUR. The amount is unchanged.
 
-- **Order:** New case: FR; 8,000 EUR
-- **Supplied rule:** FR: manager above 10,000
-- **Decision:** Manager not required
-- **Workflow:** Eligible for next normal step
+- **Amount:** 8,000 EUR
+- **Rule:** FR
+- **Manager needed:** No
+- **Workflow:** Next step
 
-Replace the policy while keeping the coordination contract stable.
+The same service now takes the direct path.
 
-**Remember:** Use Strategy for a rule that varies, and dependency injection to supply that rule explicitly.
+**Remember:** Strategy encapsulates the decision. Dependency injection supplies the chosen implementation.
 
-**Scope:** The country thresholds are invented teaching rules, not legal or SAP standard policies. This is a plain application service; framework-created objects may require a delegated service or supported seam instead of custom constructor parameters. Strategy alone does not make workflow delivery durable.
+**Scope:** The thresholds are fictional. This example uses a service created by the application. For objects created by a framework, use an extension point or a separate service.
 
 **Sources:**
 
 - [SAP: Strategy design pattern examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy)
 - [SAP Clean ABAP: Dependency inversion for test doubles](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#use-dependency-inversion-to-inject-test-doubles)
 
-## Find why a joined sales total doubled
+## A text join doubles a sales total
 
-A sales report should total October items by company and currency. Company 1000 has two EUR items worth 100 and 50, but adding a multilingual product-text join makes the report show 300 EUR.
+An October report for company 1000 should show 150 EUR. After joining product descriptions, it shows 300 EUR.
 
-**Learn:** Check the rows feeding an aggregate before trusting the total.
+**Goal** Find where business items turn into extra rows before SUM runs.
 
 Questions: [SQL-06](https://abap-interview-studio.pages.dev/#q-SQL-06), [SQL-07](https://abap-interview-studio.pages.dev/#q-SQL-07)
 
-### 1. Establish the intended item set
+### 1. Establish the baseline
 
-The October filter selects item A for 100 EUR and item B for 50 EUR, both in company 1000. The expected total from those two business items is 150 EUR.
+Filter the sales items by company, month and currency. Item A is worth 100 EUR and B is worth 50 EUR.
 
-- **Business items:** A: 100; B: 50 EUR
-- **Rows to sum:** 2
-- **Total:** Expected 150 EUR
-- **Text language:** EN requested
+- **Sales items:** 2
+- **Rows for SUM:** 2
+- **Languages:** No texts
+- **Total:** 150 EUR
 
-Use a small, known fixture to define the correct answer.
+The two amounts add up to 150 EUR.
 
-### 2. Expose the extra text matches
+### 2. Join product texts
 
-The first join matches product identity but omits text language. Each item finds an EN text and a DE text, so the result now has four rows even though there are still only two business items.
+Each product has one EN and one DE description. Join on product alone and inspect the result before aggregation.
 
-- **Business items:** Still A and B
-- **Rows to sum:** 4: A/EN, A/DE, B/EN, B/DE
-- **Total:** Input amounts repeated
-- **Text language:** EN and DE matched
+- **Sales items:** 2
+- **Rows for SUM:** 4
+- **Languages:** EN and DE
+- **Total:** Pending
 
-A join can multiply the rows before aggregation.
+Each item now contributes its amount twice.
 
-### 3. Observe the wrong aggregate
+### 3. Inspect the aggregate
 
-GROUP BY company and currency sums 100 plus 100 plus 50 plus 50. A HAVING condition above 200 now keeps this group, even though the true business total should not pass that threshold.
+GROUP BY collects the four joined rows for company 1000 and EUR. SUM adds 100, 100, 50 and 50.
 
-- **Business items:** 2 unique items
-- **Rows to sum:** 4
-- **Total:** Wrong: 300 EUR
-- **Text language:** Missing from join condition
+- **Sales items:** 2
+- **Rows for SUM:** 4
+- **Languages:** EN and DE
+- **Total:** 300 EUR
 
-A valid SQL aggregate can answer the wrong business question.
+The grouping is correct. The join supplied too many rows.
 
-### 4. Correct the relationship
+### 4. Constrain the join
 
-The query now joins by the full product-text identity including requested language EN, using a left join to retain items without text. The fixture and source key confirm at most one EN text per product; the language condition belongs in the join condition so missing text does not remove an item.
+Keep the items with a LEFT OUTER JOIN. Add the requested language to ON and verify that the full text key permits at most one match.
 
-- **Business items:** A and B retained
-- **Rows to sum:** 2
-- **Total:** 100 + 50 EUR
-- **Text language:** EN in join condition
+- **Sales items:** 2
+- **Rows for SUM:** 2
+- **Languages:** EN
+- **Total:** Pending
 
-Repair the match conditions rather than hiding repeated rows with DISTINCT.
+The input is back to one row per item, even if a translation is missing.
 
-### 5. Recheck sum and group filter
+### 5. Test the missing translation
 
-The corrected group totals 150 EUR and is excluded by HAVING above 200. Further fixtures cover a missing EN text and a second currency, with currencies kept in separate groups.
+Remove B's English text and run the report again. Both items still count. Check that the total stays 150 EUR.
 
-- **Business items:** 2 included before grouping
-- **Rows to sum:** 2
-- **Total:** Correct: 150 EUR
-- **Group above 200:** No; excluded
+- **Sales items:** 2
+- **Rows for SUM:** 2
+- **Languages:** EN, one missing
+- **Total:** 150 EUR
 
-Check row counts, amounts, currencies, and the final filter together.
+A language restriction in WHERE would drop the unmatched item in this case.
 
-**Remember:** WHERE selects rows, joins determine their multiplicity, and GROUP BY and HAVING operate on that resulting set.
+**Remember:** Inspect the number of matches per business key before changing the aggregate.
 
-**Scope:** The tables and values are a teaching fixture. Actual keys, client handling, language fallback, currencies, and authorizations must be checked against the real model. This correctness example makes no performance measurement claim.
+**Scope:** This example has one currency and at most one text per product and language. Include all relevant key fields in the real model. Equal amounts can belong to distinct items.
 
 **Sources:**
 
 - [SAP: ABAP SQL joins, aggregate expressions, and grouping](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md)
 
-## Test the retry policy, not its mock
+## Test when a lookup should retry
 
-A service may retry an idempotent remote lookup once after a temporary timeout. A business rejection must be returned immediately; neither test may reach a live server or actually wait.
+A customer lookup may retry once after a timeout. It must return a business rejection immediately, without a second request.
 
-**Learn:** Arrange controlled dependencies, run the real policy, and assert its observable behavior.
+**Goal** Exercise the real decision while keeping network calls and delays under test control.
 
 Questions: [TEST-02](https://abap-interview-studio.pages.dev/#q-TEST-02), [TEST-01](https://abap-interview-studio.pages.dev/#q-TEST-01), [OO-14](https://abap-interview-studio.pages.dev/#q-OO-14)
 
-### 1. Arrange a timeout followed by success
+### 1. Prepare the doubles
 
-The test supplies a client double that returns a temporary timeout on call one and customer C20 on call two. A delay double records waiting requests without sleeping, while the retry policy itself remains real.
+Inject a client that first times out and then returns customer C20. A fake clock records delay requests without sleeping.
 
-- **Client calls:** 0
-- **Client script:** Timeout, then C20
-- **Delay requests:** 0
-- **Policy result:** Not run
+- **Case:** Timeout then OK
+- **Requests:** 0
+- **Delays:** 0
+- **Expected result:** Pending
 
-Replace outside effects while preserving the behavior under test.
+Only the client and the clock are replaced. The retry policy runs as written.
 
-### 2. Act through the public operation
+### 2. Run the lookup
 
-The test calls the real lookup operation once. The policy handles the first timeout, requests its configured delay, and makes its one permitted retry.
+Call the public lookup method once. The first request times out. The policy asks for a delay and makes its one allowed retry.
 
-- **Client calls:** 2
-- **Client script:** Both responses consumed
-- **Delay requests:** 1; no real sleep
-- **Policy result:** Customer C20
+- **Case:** Timeout then OK
+- **Requests:** 2
+- **Delays:** 1
+- **Expected result:** C20
 
-One test invocation exercises the real retry decision.
+The second client response supplies customer C20.
 
-### 3. Assert the successful retry
+### 3. Check the interactions
 
-The test expects customer C20, exactly two client calls, and one delay request. Those assertions would fail if the policy returned an empty customer, never retried, or made an extra call.
+Assert C20, two requests and one delay. Make the client double fail the test if it receives an extra call.
 
-- **Client calls:** Expected 2; observed 2
-- **Client script:** No third call allowed
-- **Delay requests:** Expected 1; observed 1
-- **Policy result:** Expected C20; observed C20
+- **Case:** Timeout then OK
+- **Requests:** 2 checked
+- **Delays:** 1 checked
+- **Expected result:** C20 checked
 
-Assertions should expose a broken rule, not just record that code ran.
+The test detects unnecessary retries even when the final value is correct.
 
-### 4. Arrange a fresh rejection case
+### 4. Test a rejection
 
-A separate test uses fresh objects and a client that returns a business rejection. The real policy must surface that rejection after one call, with no delay and no retry.
+Start a fresh case. Have the client return a business rejection. Check the original error and the absence of a retry.
 
-- **Client calls:** New case: 1
-- **Client script:** Business rejection only
-- **Delay requests:** 0
-- **Policy result:** Rejection preserved
+- **Case:** Rejection
+- **Requests:** 1
+- **Delays:** 0
+- **Expected result:** Original error
 
-A failure that should not retry is part of the contract too.
+An unchanged request cannot fix a business rejection.
 
-### 5. Prove that retrying stops
+### 5. Exhaust the retry
 
-A third, separate test returns a timeout on both permitted calls. Assert exactly two client calls, one delay, and the final timeout returned to the caller. A policy that keeps retrying would fail this case even if the success case passed.
+In a third case both requests time out. Assert that the last error reaches the caller and that no third request occurs.
 
-- **Client calls:** New case: exactly 2; a third call fails the test
-- **Client script:** Timeout, then another timeout
-- **Delay requests:** Exactly 1
-- **Policy result:** Final timeout preserved; no customer returned
+- **Case:** Two timeouts
+- **Requests:** 2
+- **Delays:** 1
+- **Expected result:** Last timeout
 
-Repeated failure is the case that proves the retry limit.
+The retry limit applies even when the second attempt fails.
 
-### 6. Describe exactly what is proved
+### 6. Read the evidence
 
-If implemented and run, these isolated tests can prove the specified policy decisions against doubles. This lesson is a prepared scenario, so the handoff must still request an actual ABAP Unit run and a separate check of production client wiring and remote behavior.
+Compare the three cases. Together they check recovery, rejection and the retry limit. Run them in ABAP Unit to obtain actual test evidence.
 
-- **Client calls:** Checked by proposed assertions
-- **Client script:** Controlled test responses
-- **Delay requests:** No real waiting proposed
-- **Policy result:** Prepared cases; not executed here
+- **Case:** 3 cases
+- **Requests:** 2 / 1 / 2
+- **Delays:** 1 / 0 / 1
+- **Expected result:** Ready to run
 
-Keep prepared tests, actual runs, and integration evidence distinct.
+A test double returning C20 alone would exercise no retry decision.
 
-**Remember:** A useful unit test makes a real decision under controlled conditions and checks the behavior that matters.
+**Remember:** Test the policy through its public behavior. Count calls when the number of attempts is part of the contract.
 
-**Scope:** This example uses an idempotent lookup; do not copy its retry rule to an arbitrary write operation. The displayed observations illustrate the expected successful test trace, not an executed ABAP Unit result. Test-double frameworks and seams depend on the target release.
+**Scope:** These are expected observations for an idempotent lookup. No ABAP Unit run is implied. Writes require a separate duplicate-protection strategy.
 
 **Sources:**
 
 - [SAP Clean ABAP: Testing and dependency isolation](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#testing)
 - [SAP: ABAP Unit](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit)
 
-## Choose an internal table by the operation
+## Which internal table fits the operation?
 
-Three orders arrive as 9/B/90, 3/A/30 and 5/A/50 (ID/customer/amount). Compare STANDARD with EMPTY KEY, SORTED by customer and ID, and HASHED by unique ID. The interactive example also lets you add order 7/A/70.
+Orders arrive with IDs 9, 3 and 5. Customer B owns order 9. Customer A owns 3 and 5. Later, A places order 7.
 
-**Learn:** Match the declared key and table category to the access pattern without inventing performance timings.
+**Goal** Match each operation to an appropriate table category and key.
 
 Questions: [ABAP-01](https://abap-interview-studio.pages.dev/#q-ABAP-01), [ABAP-02](https://abap-interview-studio.pages.dev/#q-ABAP-02)
 
-### 1. Start with the same rows
+### 1. Load three orders
 
-The fixture appends IDs 9, 3 and 5 in that order. A STANDARD table with EMPTY KEY preserves that insertion order here. SORTED keeps the declared customer-plus-ID order. HASHED offers no index-based order contract.
+Keep a standard table for arrival order, a sorted table for customer groups and a hashed table for unique ID lookup.
 
-- **Input IDs:** 9, 3, 5
-- **Customers:** B, A, A
+- **STANDARD:** 9, 3, 5
+- **SORTED:** A/3, A/5, B/9
+- **HASHED:** 3 IDs
 
-These are in-memory example rows, not a database query.
+All three tables contain the same orders.
 
-### 2. Choose the lookup you need
+### 2. Choose the primary keys
 
-For ID 9, HASHED can use its complete unique key. ID alone is not the leading part of this SORTED key. For all customer-A orders, the leading customer part of the sorted key is useful.
+Use EMPTY KEY for the standard table, customer then ID for the sorted table and unique ID for the hashed table.
 
-- **HASHED key:** ID, unique
-- **SORTED key:** Customer, ID; non-unique
-- **STANDARD key:** EMPTY KEY
+- **STANDARD:** EMPTY KEY
+- **SORTED:** Customer, ID
+- **HASHED:** Unique ID
 
-A table category alone does not tell you whether a particular access is optimized.
+Customer is the leading part of the sorted key. The hashed lookup requires the full key.
 
-### 3. Read or insert a row
+### 3. Run a typical operation
 
-ID 9 returns the B order for 90. Customer A returns IDs 3 and 5. Adding ID 7/A/70 appends it in the STANDARD fixture; SORTED places it with customer A. HASHED admits its new unique ID but has no promised display position.
+Read the first standard row by index. Traverse the sorted range for A. Look up ID 9 with the complete hashed key.
 
-- **ID lookup:** 9 / B / 90
-- **Customer-A result:** 3 / A / 30 and 5 / A / 50
-- **New row:** 7 / A / 70
+- **STANDARD:** First ID 9
+- **SORTED:** A/3, A/5
+- **HASHED:** ID 9 found
 
-Changing a scene option starts again from the same three-row fixture.
+Each access uses a different property of its table.
 
-### 4. Explain the trade-off
+### 4. Insert order 7
 
-Use STANDARD for this arrival-order sequence, SORTED for the customer-key group, or HASHED for the exact unique-ID lookup. Scanning customer A in the hashed table does not receive its full-key lookup advantage. Real choices also depend on writes, secondary keys, memory and measured workloads.
+Append to the standard table and use key-based insertion for the other two. The sorted table places A/7 before B/9.
 
-- **STANDARD after append:** 9, 3, 5, 7
-- **SORTED after insert:** A/3, A/5, A/7, B/9
-- **HASHED after insert:** Unique IDs 3, 5, 7, 9; no index order
+- **STANDARD:** 9, 3, 5, 7
+- **SORTED:** A/3, A/5, A/7, B/9
+- **HASHED:** 4 IDs
 
-The animation illustrates the access contract, not SAP kernel internals or a benchmark.
+The hashed table has four unique IDs and no index order.
 
-**Remember:** Choose the operation first, then a table category and key that support it.
+**Remember:** Start with the operation. Check whether it needs a position, a leading key range or a unique full key.
 
-**Scope:** A tiny illustrative fixture with no secondary keys. Sorted-key access depends on the supplied leading key components. HASHED card positions are only a presentation choice. No runtime measurements or actual ABAP execution are shown.
+**Scope:** The example uses primary keys only. A real design may also use secondary keys. The illustration shows behavior without claiming measured response times.
 
 **Sources:**
 
 - [SAP: Internal tables](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md)
 
-## Follow one order through the save sequence
+## How RAP saves an order
 
-Order request P1 contains two items costing 40 EUR and 60 EUR. Its delivery date is valid. Follow this successful save; an invalid date would stop it at the check step.
+A new order has temporary ID P1. Its items cost 40 EUR and 60 EUR. The delivery date is valid.
 
-**Learn:** Place derivation, validation, numbering, persistence and cleanup on the correct side of the save boundary.
+**Goal** Find the last point where RAP can reject an ordinary business error.
 
 Questions: [RAP-05](https://abap-interview-studio.pages.dev/#q-RAP-05), [SRAP-03](https://abap-interview-studio.pages.dev/#q-SRAP-03)
 
-### 1. Finish the calculations
+### 1. Add the item amounts
 
-FINALIZE calculates 100 EUR from the two pending item amounts, 40 EUR and 60 EUR. This is the final phase for ordinary changes to the transactional data.
-
-- **Total:** 100 EUR
-- **Business check:** Not yet complete
-- **Order number:** Preliminary P1
-- **Database:** No new order
-
-Calculate before the final consistency check.
-
-### 2. Check the finished values
-
-CHECK_BEFORE_SAVE validates the delivery date. It is valid in this run. An invalid date would stop the early save before a final document number or database write, returning a message so the user can correct it.
+During FINALIZE the order calculates 40 + 60 = 100 EUR. The items and the total are still in the transaction buffer.
 
 - **Total:** 100 EUR
-- **Business check:** Passed: delivery date valid
-- **Order number:** Preliminary P1
-- **Database:** No new order
+- **Checks:** Pending
+- **Order ID:** P1
+- **Database:** No order
 
-Predictable business errors belong before late save.
+The final check can now use the complete total.
 
-### 3. Cross the shared boundary
+### 2. Check the delivery date
 
-All business objects in this transaction have passed their early checks. The point of no return is reached; ordinary late saving now assumes consistent input.
-
-- **Total:** 100 EUR
-- **Business check:** All participating BOs passed
-- **Order number:** Preliminary P1
-- **Database:** No new order
-
-One object's passing check alone is insufficient.
-
-### 4. Assign the final number
-
-The late-numbered order receives number 4711 in ADJUST_NUMBERS. The mapping connects preliminary identity P1 to 4711; this is numbering, not another opportunity to change the amount.
+CHECK_BEFORE_SAVE accepts the order because the delivery date is in the future. Other objects in the same transaction must also pass.
 
 - **Total:** 100 EUR
-- **Business check:** Passed
-- **Order number:** 4711
-- **Database:** No new order
+- **Checks:** Order passed
+- **Order ID:** P1
+- **Database:** No order
 
-Late numbering follows the point of no return.
+One successful check leaves the transaction open.
 
-### 5. Write and commit the order
+### 3. Reach the point of no return
 
-SAVE writes order 4711 and its items. The runtime or external transaction owner completes the commit; a handler must not issue its own commit.
+Every participating business object has passed its early checks. RAP can enter late save.
 
 - **Total:** 100 EUR
-- **Business check:** Passed
-- **Order number:** 4711
-- **Database:** 4711 committed at 100 EUR
+- **Checks:** All passed
+- **Order ID:** P1
+- **Database:** No order
 
-Persistence and commit remain under transaction control.
+Reject predictable business errors before this point.
 
-### 6. Reset transaction state
+### 4. Assign the final key
 
-CLEANUP resets the transactional buffer for the completed transaction. Early-save failure has a separate CLEANUP_FINALIZE hook to undo relevant early-save work; it is not the success path shown here.
+This order uses late numbering. ADJUST_NUMBERS maps P1 to 4711, keeping the items linked to their order.
 
-- **Total:** Persisted: 100 EUR
-- **Buffer:** Cleared
-- **Order number:** 4711
-- **Database:** 4711 committed at 100 EUR
+- **Total:** 100 EUR
+- **Checks:** All passed
+- **Order ID:** 4711
+- **Database:** No order
 
-Do not carry pending state into the next transaction.
+A final number can exist before a database commit.
 
-**Remember:** FINALIZE -> CHECK_BEFORE_SAVE -> point of no return -> ADJUST_NUMBERS when needed -> SAVE -> CLEANUP.
+### 5. Save the order and its items
 
-**Scope:** Illustrative successful standard save, not a runtime trace. SAP documents special failure-capable saver behavior for certain BAPI integrations; verify the target release and generated contract before applying that exception.
+SAVE writes the order and its items. RAP completes the database commit for the transaction.
+
+- **Total:** 100 EUR
+- **Checks:** All passed
+- **Order ID:** 4711
+- **Database:** Committed
+
+A behavior handler must never issue its own commit.
+
+### 6. Clear the buffer
+
+CLEANUP releases the transaction state. A fresh request for 4711 reads the two saved items and their total.
+
+- **Total:** 100 EUR
+- **Checks:** Complete
+- **Order ID:** 4711
+- **Database:** 100 EUR saved
+
+The next transaction starts with an empty buffer.
+
+**Remember:** Finish calculations and checks across all objects first. Late numbering, persistence and cleanup follow.
+
+**Scope:** This is the standard save sequence with late numbering. Some BAPI integrations support a special saver contract for late failures.
 
 **Sources:**
 
-- [SAP: Save sequence runtime](https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime)
-- [SAP: Cleanup after early-save failure](https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html)
-- [SAP: BAPI numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence)
+- [RAP save sequence](https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime)
+- [Cleanup after an early failure](https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html)
+- [BAPI integration and late numbering](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence)
 
-## Stop an invalid order before it is saved
+## Why an order gets no final number
 
-The same two items cost 40 EUR and 60 EUR, but the requested delivery date is in the past. Follow the rejected save.
+Order P1 still has items worth 40 EUR and 60 EUR. This time its delivery date was yesterday.
 
-**Learn:** See why a failed early check must prevent late numbering and persistence.
+**Goal** Trace an early rejection and decide what to do with the pending order.
 
 Questions: [RAP-05](https://abap-interview-studio.pages.dev/#q-RAP-05), [SRAP-03](https://abap-interview-studio.pages.dev/#q-SRAP-03)
 
 ### 1. Calculate the total
 
-FINALIZE finishes the calculation: 40 + 60 = 100 EUR. The order still has preliminary identity P1; nothing has been saved.
+FINALIZE adds the pending amounts. The order totals 100 EUR and still has its temporary ID P1.
 
-- **Requested total:** 100 EUR
-- **Delivery date:** Not checked
-- **Final number:** Not assigned
-- **Database:** No new order
+- **Total:** 100 EUR
+- **Delivery:** Yesterday
+- **Final number:** None
+- **Database:** No order
 
-A calculated amount does not mean a saved order.
+The date check is still pending.
 
-### 2. Reject the invalid date
+### 2. Reject the date
 
-CHECK_BEFORE_SAVE finds that the delivery date is in the past. The failed instance and its message are returned. The transaction does not cross the point of no return.
+CHECK_BEFORE_SAVE finds the date in the past. The caller receives the failed key in FAILED and the reason in REPORTED.
 
-- **Requested total:** 100 EUR
-- **Delivery date:** Rejected: date in the past
-- **Final number:** Not assigned
-- **Database:** No new order
+- **Total:** 100 EUR
+- **Delivery:** Rejected
+- **Final number:** None
+- **Database:** No order
 
-ADJUST_NUMBERS and SAVE are not executed for this rejected save.
+RAP stops before ADJUST_NUMBERS and SAVE.
 
-### 3. Undo early-save work where needed
+### 3. Undo temporary work
 
-After an early-save failure, CLEANUP_FINALIZE handles the relevant early-save cleanup. For example, a saver can revoke temporary changes made in FINALIZE. This is not the successful CLEANUP path.
+In this example CLEANUP_FINALIZE removes the temporary calculation from FINALIZE. The caller keeps the original items available for correction.
 
-- **Requested total:** 100 EUR
-- **Delivery date:** Still invalid
-- **Final number:** Not assigned
-- **Database:** Unchanged; no 4711
+- **Total:** To recalculate
+- **Delivery:** Rejected
+- **Final number:** None
+- **Database:** No order
 
-Do not show the user a successful save or a final order number.
+An early failure has its own cleanup path.
 
-### 4. Correct the date and try again
+### 4. Correct the order and retry
 
-The user chooses a future delivery date and submits another save request. The corrected request must pass the save sequence again; it cannot jump straight to SAVE. Buffer retention depends on the consumer and transaction handling.
+Choose tomorrow and request another save. RAP must calculate the total and check the corrected date again.
 
-- **Requested total:** 100 EUR
-- **Delivery date:** Corrected; check pending
-- **Final number:** Not assigned
-- **Database:** Still unchanged
+- **Total:** To recalculate
+- **Delivery:** Tomorrow
+- **Final number:** None
+- **Database:** No order
 
-Choose the successful example above to follow the valid request through late numbering and saving.
+The new attempt can reach late numbering only after all checks pass.
 
-**Remember:** Reject, clean up relevant early-save work, correct, retry. A failed check never becomes a successful save.
+**Remember:** After an early failure, fix the rejected input and retry if the transaction is still open. Otherwise start a new request.
 
-**Scope:** Illustrative ordinary early-save rejection, not a live SAP trace. The exact buffer and retry behavior depends on the consumer. Special failure-capable BAPI saver contracts are outside this example.
+**Scope:** Here an external EML caller retains the pending changes. It may also use ROLLBACK ENTITIES to abandon them. Special BAPI saver contracts are outside this case.
 
 **Sources:**
 
-- [SAP: Save sequence runtime](https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime)
-- [SAP: Cleanup after early-save failure](https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html)
-- [SAP: BAPI numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence)
+- [RAP save sequence](https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime)
+- [CLEANUP_FINALIZE after a failed check](https://help.sap.com/docs/abap-cloud/abap-rap/f030096abe1d41f9ac7549f0290b9c09.html)
+- [BAPI integration and late numbering](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence)
 
-## Separate accepted changes from committed changes
+## Which EML updates can be saved?
 
-An external EML consumer updates quantities for orders 101, 102 and 999. Order 999 does not exist, and the agreed batch policy permits eligible orders to continue.
+An external ABAP program updates three orders. Order 999 is missing. The business rule allows partial success.
 
-**Learn:** Read pending values correctly and interpret FAILED, REPORTED and MAPPED without claiming an early commit.
+**Goal** Read the response for each key, then check what the database actually contains.
 
 Questions: [RAP-03](https://abap-interview-studio.pages.dev/#q-RAP-03), [RAP-07](https://abap-interview-studio.pages.dev/#q-RAP-07), [SRAP-05](https://abap-interview-studio.pages.dev/#q-SRAP-05)
 
-### 1. Receive all three inputs
+### 1. Send one bulk update
 
-The caller asks to change 101 from 1 to 2 and 102 from 2 to 3. It also sends an update for missing key 999.
+Use MODIFY ENTITIES to change quantity 1 to 2 on order 101 and 2 to 3 on 102. Request quantity 1 for 999 as well.
 
-- **Inputs:** 101: 2; 102: 3; 999: 1
-- **Pending updates:** 0
-- **FAILED:** Not evaluated
-- **Database:** 101: 1; 102: 2
+- **Order 101:** 1 → 2
+- **Order 102:** 2 → 3
+- **Order 999:** Request 1
+- **Saved quantities:** 1 and 2
 
-Every input needs an accountable outcome.
+Match each result to its order key, even if the response order differs.
 
-### 2. Accept eligible changes into the buffer
+### 2. Read the pending quantities
 
-The behavior accepts the two existing orders and rejects 999. A transactional EML read can see the pending quantities; SQL against persistence still sees 1 and 2.
+The update accepts 101 and 102. READ ENTITIES sees 2 and 3 in this transaction. A SELECT on the table still finds 1 and 2.
 
-- **Inputs:** 3 processed
-- **Pending updates:** 101: 2; 102: 3
-- **FAILED:** 999: missing
-- **Database:** 101: 1; 102: 2
+- **Order 101:** 2 in buffer
+- **Order 102:** 3 in buffer
+- **Order 999:** Missing
+- **Saved quantities:** 1 and 2
 
-The buffer holds the current transaction's working state.
+The missing order has no pending change.
 
-### 3. Interpret the response roles
+### 3. Separate errors from information
 
-FAILED identifies 999. REPORTED contains its error plus an informational message for 101; MAPPED is empty because this update creates no identity mapping.
+FAILED lists order 999 with cause not_found. That cause requires no error message. REPORTED contains an information message for 101. MAPPED is empty because this update creates no keys.
 
-- **FAILED:** 999
-- **REPORTED:** 999 error; 101 information
-- **MAPPED:** Empty
-- **Database:** 101: 1; 102: 2
+- **Order 101:** Info only
+- **Order 102:** Accepted
+- **Order 999:** Failed
+- **Saved quantities:** 1 and 2
 
-A message is not automatically a failure, and MAPPED is not a success list.
+The message for 101 does not cancel its update.
 
-### 4. Apply the caller's commit policy
+### 4. Save the accepted changes
 
-The external consumer chooses to save the two eligible updates and inspects the save response. In this worked example the save checks pass and the commit succeeds.
+The program issues COMMIT ENTITIES and checks the save status, FAILED and REPORTED. Both updates pass. A fresh read confirms the new quantities.
 
-- **FAILED:** Interaction: 999; save: none
-- **Pending updates:** 0 after cleanup
-- **Committed updates:** 101 and 102
-- **Database:** 101: 2; 102: 3
+- **Order 101:** 2 saved
+- **Order 102:** 3 saved
+- **Order 999:** Missing
+- **Saved quantities:** 2 and 3
 
-Only the successful save establishes persistence.
+The save result covers the two accepted updates. Check 999 in the earlier response.
 
-**Remember:** MODIFY acceptance, response interpretation and successful commit are separate checkpoints.
+**Remember:** Use FAILED to find rejected keys, REPORTED to understand messages and MAPPED to link new identities. Check the save separately.
 
-**Scope:** Illustrative non-draft batch with an explicitly chosen partial-processing policy. Actual change-set atomicity, operation contracts and consumer policy can require rollback of the entire business unit.
+**Scope:** This example uses non-draft EML. For an all-or-nothing transaction the caller must abandon the entire change if one required update fails.
 
 **Sources:**
 
-- [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml)
-- [SAP: Commit responses](https://help.sap.com/docs/abap-cloud/abap-keyword/commit-entities-response-of-long-form)
+- [Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml)
+- [Responses to COMMIT ENTITIES](https://help.sap.com/docs/abap-cloud/abap-keyword/commit-entities-response-of-long-form)
 
-## Keep a new parent and child linked before numbering
+## Link an item before the order has a number
 
-One request creates an order and its item before the final order number exists. The BO uses late numbering.
+An EML request creates a new order and item 10. The order uses late numbering.
 
-**Learn:** Distinguish request content IDs, transactional identity and the final business key.
+**Goal** Trace the order from a request ID to its permanent key.
 
 Questions: [RAP-10](https://abap-interview-studio.pages.dev/#q-RAP-10), [RAP-11](https://abap-interview-studio.pages.dev/#q-RAP-11), [SRAP-07](https://abap-interview-studio.pages.dev/#q-SRAP-07)
 
-### 1. Link the create operations
+### 1. Link the two creates
 
-The new order has content ID H1, and its new item has I1. The item uses %cid_ref H1 to identify the parent create in this request.
+Give the order %cid H1 and the item %cid I1. In CREATE BY ASSOCIATION, %cid_ref points to H1 as the source for the new item.
 
-- **Parent content ID:** H1
-- **Child content ID:** I1 -> parent H1
-- **Preliminary identity:** Not assigned yet
-- **Final order:** Unknown
+- **Order:** H1
+- **Item 10:** I1 → H1
+- **Temporary ID:** None
+- **Final key:** Unknown
 
-Content IDs correlate operations within the request.
+RAP can identify the parent before assigning its order number.
 
-### 2. Retain transactional identities
+### 2. Keep the transactional key
 
-The create response associates H1 with preliminary identity P1 in this illustrative BO. Later transactional operations retain the generated %tky components rather than inventing a final order number.
+MAPPED links H1 to the preliminary identifier P1 in %pid. Keep the full %tky for later operations in this transaction.
 
-- **Parent content ID:** H1
-- **Child relation:** Item remains under P1
-- **Preliminary identity:** P1 available
-- **Final order:** Unknown
+- **Order:** H1 → P1
+- **Item 10:** Under P1
+- **Temporary ID:** P1
+- **Final key:** Unknown
 
-A pending instance can be addressed before its final key exists.
+A response can identify the order while its final key is still unknown.
 
-### 3. Map preliminary to final identity
+### 3. Follow late numbering
 
-After successful early-save checks, ADJUST_NUMBERS maps P1 to order 4702. The implementation preserves the parent-child relationship using the actual BDEF-derived mapping contract.
+After the early checks pass, ADJUST_NUMBERS maps P1 to 4702. The mapping keeps item 10 attached to the same parent.
 
-- **Parent content ID:** H1
-- **Child relation:** Item belongs to 4702
-- **Preliminary identity:** P1 -> 4702
-- **Final order:** 4702 assigned
+- **Order:** 4702
+- **Item 10:** 4702 / 10
+- **Temporary ID:** P1 → 4702
+- **Final key:** 4702 assigned
 
-Late numbering needs a complete identity mapping.
+A complete mapping preserves the relationship as keys change.
 
-### 4. Return the saved identity
+### 4. Resolve the final key
 
-The external EML consumer uses CONVERT KEY OF inside COMMIT ENTITIES BEGIN … END. Once the save succeeds, the consumer can use order key 4702. H1 was local to the original request.
+Inside COMMIT ENTITIES BEGIN … END, the external caller uses CONVERT KEY OF to resolve P1. After a successful save it reads order 4702 and item 10.
 
-- **Parent content ID:** H1 was request-local
-- **Child relation:** 4702 / item 10 saved
-- **Preliminary identity:** Resolved
-- **Final order:** 4702 committed
+- **Order:** 4702
+- **Item 10:** 4702 / 10
+- **Temporary ID:** Resolved
+- **Final key:** 4702 saved
 
-Publish the final identity after successful saving.
+The saved order is now addressed by 4702. H1 belonged to the create request.
 
-**Remember:** Use %cid/%cid_ref for create correlation, retain %tky for pending work, and resolve late keys through the supported mapping contract.
+**Remember:** Use %cid and %cid_ref within the create request, %tky for transactional work and the final key after saving.
 
-**Scope:** P1 is a readable placeholder, not a proposed ABAP type or universal %pid value. Generated identity components vary with draft and numbering settings; this lesson does not implement a BAPI adapter.
+**Scope:** P1 is a symbolic %pid. Preliminary keys can also contain temporary field values. Use the generated types for the actual BO.
 
 **Sources:**
 
-- [SAP: ADJUST_NUMBERS](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers)
-- [SAP: EML examples and derived identities](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md)
-- [SAP: COMMIT ENTITIES BEGIN, END](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html)
+- [ADJUST_NUMBERS](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers)
+- [EML examples and transactional keys](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md)
+- [COMMIT ENTITIES BEGIN and END](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html)
 
-## Persist unfinished work without changing the active order
+## An invalid draft can still be saved
 
-Maya edits active order 4703 from 80 EUR to 120 EUR. The business limit is 100 EUR, and she closes and later reopens the application.
+Maya edits order 4703. Its current amount is 80 EUR. The business rule limits active orders to 100 EUR.
 
-**Learn:** Trace draft persistence, failed activation, correction and successful activation.
+**Goal** Track the draft and the active amount across a failed activation and a retry.
 
 Questions: [RAP-12](https://abap-interview-studio.pages.dev/#q-RAP-12), [SRAP-09](https://abap-interview-studio.pages.dev/#q-SRAP-09)
 
-### 1. Create an edit draft
+### 1. Start an edit draft
 
-Editing copies the active state into Maya's draft. The active order remains available at its committed amount.
+Edit copies the active order into Maya’s draft. Both copies start at 80 EUR.
 
-- **Active amount:** 80 EUR
-- **Draft amount:** 80 EUR
-- **Draft owner:** Maya
-- **Activation:** Not requested
+- **Active order:** 80 EUR
+- **Maya’s draft:** 80 EUR
+- **Amount check:** Pending
+- **Activation:** Idle
 
-Draft and active are distinct instances.
+An ordinary read of the active order still returns 80 EUR.
 
 ### 2. Save the unfinished draft
 
-Maya enters 120 EUR and the draft change is persisted. Closing the browser does not turn this draft into active business data.
+Maya enters 120 EUR and waits for the draft update to succeed. She closes the app and returns later.
 
-- **Active amount:** 80 EUR
-- **Draft amount:** 120 EUR persisted
-- **Draft owner:** Maya
-- **Activation:** Not requested
+- **Active order:** 80 EUR
+- **Maya’s draft:** 120 EUR
+- **Amount check:** Pending
+- **Activation:** Idle
 
-A durable draft is still unfinished work.
+The saved draft keeps her edit across requests.
 
-### 3. Reject activation of the invalid draft
+### 3. Try to activate
 
-Maya returns and requests activation; relevant prepare/validation processing detects 120 EUR above the limit. A field-linked state message explains the problem and active data stays at 80 EUR.
+ACTIVATE runs PREPARE. The configured validation rejects 120 EUR. Reading the draft returns a state message on the amount field.
 
-- **Active amount:** 80 EUR
-- **Draft amount:** 120 EUR
-- **State message:** Amount exceeds 100 EUR
-- **Activation:** Rejected
+- **Active order:** 80 EUR
+- **Maya’s draft:** 120 EUR
+- **Amount check:** Over limit
+- **Activation:** Blocked
 
-Validation can protect active data while preserving editable work.
+The draft remains editable and the active amount stays at 80 EUR.
 
 ### 4. Correct the same draft
 
-Maya reduces the amount to 90 EUR and the relevant validation state is refreshed. In this example no active data changed while she was away, so draft concurrency checks also succeed.
+Maya enters 90 EUR. When the rule runs again, it clears the old state message and checks the corrected amount.
 
-- **Active amount:** 80 EUR
-- **Draft amount:** 90 EUR
-- **State message:** Amount error cleared
-- **Activation:** Ready for retry
+- **Active order:** 80 EUR
+- **Maya’s draft:** 90 EUR
+- **Amount check:** Passed
+- **Activation:** Ready
 
-Correction must update both values and validation feedback.
+The limit now passes. The active order has not changed yet.
 
-### 5. Activate and save successfully
+### 5. Activate and save
 
-Activate transfers the validated draft values to the active buffer. In this example the save succeeds. The draft is removed and the active order now holds 90 EUR.
+ACTIVATE transfers the changes to the active buffer. In this run the subsequent save succeeds and RAP removes the draft.
 
-- **Active amount:** 90 EUR committed
-- **Draft amount:** No remaining draft
-- **State message:** None
-- **Activation:** Successful
+- **Active order:** 90 EUR
+- **Maya’s draft:** Removed
+- **Amount check:** Passed
+- **Activation:** Complete
 
-Only successful activation and saving replace active state.
+A fresh read of the active order now returns 90 EUR.
 
-**Remember:** A draft preserves unfinished work. Activate transfers the validated change to the active buffer. A successful save persists it.
+**Remember:** A saved draft preserves edits. Activation moves them to the active buffer. A successful save updates the active record.
 
-**Scope:** Illustrative managed exclusive draft. Exact prepare execution, validation reuse, draft retention and lock timing depend on the release and BO configuration; applications must not directly edit draft tables.
+**Scope:** This managed, exclusive draft has a validation assigned to PREPARE. An explicit PREPARE can return an empty FAILED despite a validation error. Read the draft for state messages.
 
 **Sources:**
 
-- [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)
-- [SAP: Implementing validations](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-validations)
-- [SAP: State messages](https://help.sap.com/docs/abap-cloud/abap-rap/state-messages)
+- [RAP draft lifecycle](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)
+- [Preparing drafts for activation](https://help.sap.com/docs/abap-cloud/abap-rap/preparing-draft-instances-for-activation)
+- [Implementing validations](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-validations)
+- [State messages](https://help.sap.com/docs/abap-cloud/abap-rap/state-messages)
 
-## Reject a stale update from a second browser
+## Two editors and one ETag
 
-Ana and Ben read order 4704 at quantity 2 with the same ETag. Ana saves first; Ben then submits his older view.
+Ana and Ben open order 4704 at quantity 2. Ana wants 3 units. Ben wants 4.
 
-**Learn:** Demonstrate optimistic concurrency with two independently obtained versions.
+**Goal** See why the second request fails and what a safe retry needs.
 
 Questions: [ADV-01](https://abap-interview-studio.pages.dev/#q-ADV-01), [OPS-05](https://abap-interview-studio.pages.dev/#q-OPS-05)
 
-### 1. Give both clients the same starting version
+### 1. Read the order twice
 
-Ana and Ben independently read quantity 2 and ETag V1. V1 is a symbolic version token, not an integer the clients calculate.
+Each browser receives quantity 2 and ETag V1. Each keeps its own copy of the value and version.
 
-- **Server:** Quantity 2 / V1
-- **Ana:** Quantity 2 / V1
-- **Ben:** Quantity 2 / V1
-- **Conflict:** None
+- **Server:** 2 / V1
+- **Ana:** 2 / V1
+- **Ben:** 2 / V1
+- **Result:** Same version
 
-Concurrency starts with the version each client actually read.
+Both clients can propose a change based on V1.
 
-### 2. Accept Ana's current update
+### 2. Save Ana’s change
 
-Ana requests quantity 3 with the current ETag. The server accepts and saves it, producing a new ETag V2.
+Ana sends quantity 3 with V1 in If-Match. The server accepts the update and returns the new ETag V2.
 
-- **Server:** Quantity 3 / V2
-- **Ana:** Quantity 3 / V2
-- **Ben:** Quantity 2 / V1
-- **Conflict:** None
+- **Server:** 3 / V2
+- **Ana:** 3 / V2
+- **Ben:** 2 / V1
+- **Result:** Ana saved
 
-A saved change invalidates older version tokens.
+Ben’s browser still has the old version.
 
-### 3. Reject Ben's stale condition
+### 3. Try Ben’s old version
 
-Ben requests quantity 4 using V1 in the conditional request. The ETag check detects that V1 no longer matches V2 and the server leaves quantity 3 intact.
+Ben sends quantity 4 with V1 in If-Match. The server compares V1 with V2 and rejects his change.
 
-- **Server:** Quantity 3 / V2
-- **Ana:** Quantity 3 / V2
-- **Ben:** Quantity 4 requested with V1
-- **Conflict:** Stale update rejected
+- **Server:** 3 / V2
+- **Ana:** 3 / V2
+- **Ben:** 4 with V1
+- **Result:** Rejected
 
-A stale client must not silently overwrite a newer save.
+A fresh read must still show Ana’s 3 units.
 
-### 4. Refresh before making a new decision
+### 4. Read again and decide
 
-Ben reads quantity 3 and V2, then deliberately chooses quantity 4 using that current version. The successful retry produces V3; it is a new informed change, not blind resubmission.
+Ben reads 3 and V2. He reviews Ana’s change and still wants 4. He sends a new request with V2, which succeeds.
 
-- **Server:** Quantity 4 / V3
-- **Ana:** Still displays quantity 3 / V2
-- **Ben:** Quantity 4 / V3
-- **Conflict:** Resolved by refresh and retry
+- **Server:** 4 / V3
+- **Ana:** 3 / V2
+- **Ben:** 4 / V3
+- **Result:** Ben saved
 
-Locks coordinate current work; ETags detect outdated client state.
+Ben now sees 4 and V3. Ana’s local copy is out of date.
 
-**Remember:** A meaningful stale-update test uses two clients or retained independent versions, then asserts the rejected write changed nothing.
+**Remember:** Keep the ETag returned with each read. On a conflict, review the current data before retrying.
 
-**Scope:** Illustrative conditional OData updates with correctly maintained entity ETags. Exact HTTP responses and lock behavior depend on the service; V1-V3 are display labels, not literal SAP ETag values.
+**Scope:** This OData service checks If-Match and maintains the entity ETag. V1, V2 and V3 stand for opaque server tokens.
 
 **Sources:**
 
-- [SAP: Optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control)
+- [Optimistic concurrency control in RAP](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control)
 
-## Detect a child change before resuming a draft
+## A changed item blocks draft resume
 
-Maya leaves an edit draft of order 4705 open. After its exclusive lock expires, a background process changes an active item.
+Maya edits the header of order 4705. While she is away, a background job updates an active item.
 
-**Learn:** Explain why the whole BO needs a total ETag in addition to an ordinary entity ETag.
+**Goal** Check whether the draft still refers to the current version of the entire order.
 
 Questions: [SRAP-10](https://abap-interview-studio.pages.dev/#q-SRAP-10)
 
-### 1. Record the active version when editing
+### 1. Edit the header
 
-The active order and its edit draft correspond to total ETag T1. Item 10 has quantity 2 and Maya changes a draft comment.
+Item 10 has quantity 2. Maya opens an edit draft and changes a comment. RAP records the active order’s total ETag T1 in the draft.
 
-- **Active item:** 10: quantity 2
-- **Active total ETag:** T1
-- **Draft basis:** T1; comment edited
-- **Lock:** Exclusive
+- **Item 10:** 2 units
+- **Total ETag:** T1
+- **Draft basis:** T1
+- **Edit lock:** Exclusive
 
-The draft remembers the active BO version it was based on.
+The draft is based on the complete order at T1.
 
-### 2. Allow the exclusive lock to expire
+### 2. Let the lock expire
 
-Maya stops editing and the configured lock period passes. Her draft remains, but another authorized process can now change the active BO.
+Maya pauses longer than the configured lock period. Her draft remains available. Another authorized process can now change the active order.
 
-- **Active item:** 10: quantity 2
-- **Active total ETag:** T1
-- **Draft basis:** T1; comment edited
-- **Lock:** Expired
+- **Item 10:** 2 units
+- **Total ETag:** T1
+- **Draft basis:** T1
+- **Edit lock:** Expired
 
-A persistent draft does not imply an indefinite exclusive lock.
+The draft outlives its exclusive lock.
 
-### 3. Change an active child
+### 3. Save an active item change
 
-The background process saves item 10 with quantity 3. Correct total-ETag handling advances the root's whole-BO version to T2 even though Maya edited a header field.
+The job changes item 10 from 2 to 3 units and saves. The root total ETag advances to T2.
 
-- **Active item:** 10: quantity 3
-- **Active total ETag:** T2
-- **Draft basis:** Still T1
-- **Lock:** No Maya exclusive lock
+- **Item 10:** 3 units
+- **Total ETag:** T2
+- **Draft basis:** T1
+- **Edit lock:** Expired
 
-A child change must count as a BO change.
+An item change counts even though Maya edited only the header.
 
-### 4. Refuse a stale resume
+### 4. Resume Maya’s draft
 
-When Maya resumes, the runtime compares the draft's T1 with active T2. The mismatch prevents resuming this stale draft as though nothing changed; the app must guide recovery from current data.
+On Resume, RAP compares the draft’s T1 with active T2. They differ. Maya must review the new order before reapplying her comment.
 
-- **Active item:** 10: quantity 3
-- **Active total ETag:** T2
-- **Draft basis:** T1 conflicts with T2
-- **Resume:** Rejected for stale active state
+- **Item 10:** 3 units
+- **Total ETag:** T2
+- **Draft basis:** T1 ≠ T2
+- **Edit lock:** No new lock
 
-Total ETag closes the gap left by an expired draft lock.
+Resume is blocked. The updated item keeps its 3 units.
 
-**Remember:** Entity ETags protect client updates; a total ETag protects draft transitions against changes anywhere in the BO.
+**Remember:** An entity ETag guards a request. The root total ETag detects changes across the business object when a draft resumes after lock expiry.
 
-**Scope:** Illustrative exclusive edit draft with a child entity. Automatic total-ETag maintenance needs the documented managed prerequisites; unmanaged implementations must fulfill their own maintenance contract.
+**Scope:** The example uses exclusive drafting. Check the managed prerequisites for automatic updates. An unmanaged implementation must maintain the total ETag.
 
 **Sources:**
 
-- [SAP: Total ETag](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html)
-- [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)
+- [Total ETag in RAP](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html)
+- [RAP draft lifecycle](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)
 
-## Refresh a total that the backend already calculated
+## Why does Fiori still show the old total?
 
-A Fiori draft page shows quantity 2, unit price 15 EUR and total 30 EUR. The user changes quantity to 3.
+The order has one item. Two units at 15 EUR cost 30 EUR. The user increases the quantity to 3.
 
-**Learn:** Separate calculation correctness from the consumer's refresh contract.
+**Goal** Find where the total changes and how the page learns the new amount.
 
 Questions: [ADV-07](https://abap-interview-studio.pages.dev/#q-ADV-07), [SRAP-21](https://abap-interview-studio.pages.dev/#q-SRAP-21), [OPS-06](https://abap-interview-studio.pages.dev/#q-OPS-06)
 
-### 1. Change the source field
+### 1. Send the new quantity
 
-The user enters quantity 3 and the page sends the update. Until the response and dependent read complete, the displayed total can still be 30 EUR.
+Fiori elements sends Quantity = 3 for the draft item. The header still shows the previous total while the request runs.
 
-- **UI quantity:** 3
-- **Backend quantity:** Update pending
-- **Backend total:** 30 EUR before update
-- **UI total:** 30 EUR
+- **Quantity in UI:** 3
+- **Draft total:** 30 EUR
+- **Total in UI:** 30 EUR
+- **Follow-up read:** Pending
 
-A changed input does not itself refresh every dependent field.
+The expected total is now 3 × 15 EUR = 45 EUR.
 
-### 2. Verify the backend result
+### 2. Read the same draft
 
-The determination processes quantity 3 and derives 45 EUR in the draft. A backend read confirms 45 EUR, while the page still displays 30 EUR.
+A determination updates the header. A diagnostic read of that draft returns 45 EUR. The page still shows 30 EUR.
 
-- **UI quantity:** 3
-- **Backend quantity:** 3
-- **Backend total:** 45 EUR
-- **UI total:** 30 EUR
+- **Quantity in UI:** 3
+- **Draft total:** 45 EUR
+- **Total in UI:** 30 EUR
+- **Follow-up read:** Pending
 
-This symptom points to refresh behavior after calculation.
+With a correct server value, trace the client’s refresh next.
 
-### 3. Express the dependency to the consumer
+### 3. Check the refresh rule
 
-The service's supported side-effect metadata says Quantity affects Total. In this corrected configuration, the consumer schedules a read of Total after the source change.
+The base behavior links item Quantity to header Total. The projection exposes the rule with use side effects. Check the service metadata and subsequent request.
 
-- **UI quantity:** 3
-- **Backend total:** 45 EUR
-- **Refresh target:** Total requested
-- **UI total:** 30 EUR while read pending
+- **Quantity in UI:** 3
+- **Draft total:** 45 EUR
+- **Total in UI:** 30 EUR
+- **Follow-up read:** Total requested
 
-Side effects describe which dependent values to reload.
+The client requests Total from the draft header.
 
-### 4. Display the returned value
+### 4. Follow the response
 
-The read returns 45 EUR and the page updates Total. The calculation remains backend logic, and the side effect does not imply that the draft has been activated.
+The follow-up read returns 45 EUR. The bound field shows the same amount. If it still shows 30 EUR, inspect the binding path and context.
 
-- **UI quantity:** 3
-- **Backend total:** 45 EUR
-- **UI total:** 45 EUR
-- **Active persistence:** Unchanged by this refresh
+- **Quantity in UI:** 3
+- **Draft total:** 45 EUR
+- **Total in UI:** 45 EUR
+- **Follow-up read:** Complete
 
-A refreshed screen and a committed business change are different outcomes.
+Refreshing the amount leaves the draft unactivated.
 
-**Remember:** First verify the backend value, then trace side-effect metadata, the dependent request and the displayed response.
+**Remember:** A determination calculates the total. The side effect tells a supporting client what to read again.
 
-**Scope:** Illustrative managed draft Fiori flow. Side-effect syntax, projection exposure and consumer support must match the backend, OData and SAPUI5 versions; the states are not a browser recording.
+**Scope:** This example assumes a managed draft and a compatible Fiori elements client. Verify the projection and generated metadata for the deployed service version.
 
 **Sources:**
 
-- [SAP: RAP side effect](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-side-effect)
-- [SAP: Defining an OData service](https://help.sap.com/docs/abap-cloud/abap-rap/defining-odata-service?version=s4hana_cloud)
+- [RAP side effect definition](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-side-effect)
+- [Side effects in a RAP application](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects)
+- [Defining an OData service](https://help.sap.com/docs/abap-cloud/abap-rap/defining-odata-service?version=s4hana_cloud)
 
-## Page and count the same authorized result set
+## Two orders on the page, four in the count
 
-A custom query has 12 orders. User Lea may read organization A; six orders belong to A, and four of those are open: 101, 104, 108 and 110.
+There are 12 orders. Lea can read the six in organization A. Four of those are open.
 
-**Learn:** Apply authorization and filtering before counting and paging, with a predictable order.
+**Goal** Build a custom query that counts only the rows Lea may see and returns a stable page.
 
 Questions: [ADV-10](https://abap-interview-studio.pages.dev/#q-ADV-10), [MODEL-03](https://abap-interview-studio.pages.dev/#q-MODEL-03), [MODEL-05](https://abap-interview-studio.pages.dev/#q-MODEL-05)
 
-### 1. Read the full query request
+### 1. Read the query options
 
-Lea requests open orders sorted by CreatedAt, skipping one and taking two, with a total count. The provider records the data and count requirements separately.
+Lea asks for open orders sorted by CreatedAt. The client sends $skip=1 and $top=2 to skip one row and take two. It also requests the total count.
 
-- **Raw rows:** 12
-- **User scope:** Organization A
-- **Filter:** Status = Open
-- **Page:** Skip 1, take 2
+- **Data set:** 12 orders
+- **Matching IDs:** Unknown
+- **Page:** $skip=1, $top=2
+- **Count response:** Requested
 
-A custom provider owns the requested query behavior.
+The query provider must handle both the rows and the count.
 
-### 2. Form the authorized filtered set
+### 2. Apply access rules and filters
 
-The provider enforces Lea's organization scope and the open-status filter. The resulting set is 101, 104, 108 and 110; unauthorized rows cannot contribute to either data or count.
+Restrict the source to organization A, then select open orders. Four records match. Their order is still unspecified.
 
-- **Raw rows:** 12
-- **Visible matching rows:** 4
+- **Data set:** 6 allowed
+- **Matching IDs:** 110, 108, 101, 104
+- **Page:** Pending
+- **Count response:** 4 matches
+
+Count only these four matches, before applying the page limit.
+
+### 3. Break the tie
+
+Orders 104 and 108 have the same CreatedAt. Sort by CreatedAt and then by the unique OrderID, both ascending.
+
+- **Data set:** 6 allowed
 - **Matching IDs:** 101, 104, 108, 110
-- **Page:** Not sliced yet
+- **Page:** Sorted
+- **Count response:** 4 matches
 
-Use the same restriction for every response component.
+For this data the order is 101, 104, 108, 110.
 
-### 3. Use deterministic ordering
+### 4. Return the page
 
-Orders 104 and 108 have the same CreatedAt value. The effective order includes OrderID as a unique tie-breaker, yielding 101, 104, 108, 110 consistently for this unchanged dataset.
+Skip 101 and take the next two orders. The response includes 104 and 108. Order 110 belongs on a later page.
 
-- **Visible matching rows:** 4
-- **Order:** CreatedAt, then OrderID
-- **Ordered IDs:** 101, 104, 108, 110
-- **Page:** Not sliced yet
+- **Data set:** 6 allowed
+- **Matching IDs:** 101, 104, 108, 110
+- **Page:** 104, 108
+- **Count response:** 4 matches
 
-Equal sort values need a stable tie-breaker.
+The two rows are only part of Lea’s result.
 
-### 4. Return only the requested slice
+### 5. Return the count
 
-Skipping 101 and taking two returns 104 and 108. The provider does not call these two rows the entire matching population.
+Send the count of 4 from the full authorized and filtered set. For a count-only request, skip the page retrieval and keep the same restrictions.
 
-- **Visible matching rows:** 4
-- **Returned IDs:** 104, 108
-- **Returned rows:** 2
-- **Offset:** 1
+- **Data set:** 6 allowed
+- **Matching IDs:** 101, 104, 108, 110
+- **Page:** 104, 108
+- **Count response:** 4 returned
 
-Page length and total count answer different questions.
+Lea gets two rows and a total of four.
 
-### 5. Return the matching count
+**Remember:** Apply the same access rules and filters to rows and counts. Use the full matching set for the count and sort before taking a page.
 
-The count response is 4 under the same authorization and filter. For a count-only request the provider can omit retrieving the page data while retaining those restrictions.
-
-- **Visible matching rows:** 4
-- **Returned IDs:** 104, 108
-- **Returned rows:** 2
-- **Total count:** 4
-
-Neither 12 raw rows nor 2 page rows is the correct count.
-
-**Remember:** Authorize and filter the set, order it deterministically, slice the data and count the unsliced matching set.
-
-**Scope:** Illustrative fixed dataset, not a snapshot guarantee across requests. Concurrent inserts can shift offset pages; verify the source's consistency model, supported filters and paging API on the target release.
+**Scope:** The source stays unchanged in this example. Inserts between requests can move rows across offset pages even with a unique sort key.
 
 **Sources:**
 
-- [SAP: Implementing an unmanaged query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query)
-- [SAP: Data and count requests](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/edb412d5647f457289f745c8be1b660d.html)
-- [SAP: Access control](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept)
+- [Implementing an unmanaged query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-unmanaged-query)
+- [Requesting data and counts](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/edb412d5647f457289f745c8be1b660d.html)
+- [CDS access control](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept)
 
-## Find the extra rows behind a doubled total
+## Why does a 100 EUR order total 200 EUR?
 
-Order 4710 has amount 100 EUR. Its status has an English and a German text, and a report joins both texts using only the status key.
+Order 4710 has one status with English and German descriptions. The report needs the English text.
 
-**Learn:** Repair the relationship's real uniqueness instead of hiding duplicated business rows.
+**Goal** Locate the extra row before changing the sum or the CDS cardinality.
 
 Questions: [CDS-03](https://abap-interview-studio.pages.dev/#q-CDS-03), [MODEL-06](https://abap-interview-studio.pages.dev/#q-MODEL-06), [MODEL-10](https://abap-interview-studio.pages.dev/#q-MODEL-10)
 
-### 1. Establish the business grain
+### 1. Check the amount before the join
 
-The order source contains one row for 4710 and an amount of 100 EUR. The intended report grain is one row per order in the requested language.
+The source contains one row for 4710 worth 100 EUR. The report should show one row per order in the requested language.
 
-- **Order rows:** 1
-- **Texts:** English and German
-- **Report amount:** 100 EUR before join
-- **Expected grain:** One row per order
+- **Order:** 4710
+- **Text match:** No join yet
+- **Report rows:** 1
+- **Sum:** 100 EUR
 
-Decide what one result row represents.
+Use 100 EUR as the expected total for this order.
 
-### 2. Observe the row multiplication
+### 2. Join on status alone
 
-Joining on the status alone matches two texts. The result now contains 4710 twice, once per language; summing its amount yields 200 EUR.
+The status matches two text rows, one for EN and one for DE. Each joined row carries the full order amount.
 
-- **Order rows:** 2 after join
-- **Texts:** English and German matched
-- **Report amount:** 200 EUR
-- **Declared order key:** 4710 repeated
+- **Order:** 4710
+- **Text match:** EN and DE
+- **Report rows:** 2
+- **Sum:** 200 EUR
 
-Joining a to-many target can repeat the source measure.
+SUM adds 100 EUR twice.
 
-### 3. Reject a cosmetic cardinality fix
+### 3. Inspect both rows
 
-Declaring to-one does not repair the two matching texts. A false cardinality can mislead the optimizer, so the returned rows and total are no longer a reliable prediction. DISTINCT also cannot merge rows whose selected language or text differs. Fix the relationship first.
+Compare the text keys. They differ by language. DISTINCT keeps both rows if the language is selected. Declaring a to-one relationship cannot remove the extra match.
 
-- **Order rows:** Not reliable
-- **Cause:** Language omitted from match
-- **Report amount:** Not reliable
-- **Proposed shortcut:** Rejected
+- **Order:** 4710
+- **Text match:** Same status
+- **Report rows:** 2
+- **Sum:** 200 EUR
 
-Cardinality describes the data; it does not enforce uniqueness.
+The join condition is missing a language restriction.
 
-### 4. Make the match fit the grain
+### 4. Include the requested language
 
-The corrected relationship includes the requested English language, and the text key is unique for status plus language. The report returns one order row and its amount returns to 100 EUR.
+Add the English language condition to the join. Verify that status and language identify a single text row in this source.
 
-- **Order rows:** 1
-- **Texts:** English only
-- **Report amount:** 100 EUR
-- **Declared order key:** 4710 unique
+- **Order:** 4710
+- **Text match:** EN only
+- **Report rows:** 1
+- **Sum:** 100 EUR
 
-Fix the join condition and verify the actual target uniqueness.
+Order 4710 contributes its 100 EUR exactly once.
 
-**Remember:** Trace row counts at each relationship before changing aggregation or adding DISTINCT.
+**Remember:** Check how many target rows each source row matches. Declare cardinality only after verifying the full join condition.
 
-**Scope:** Illustrative text table with uniqueness on status and language. Real text models may also require validity, client or other keys; missing-text behavior depends on inner versus outer join semantics.
+**Scope:** Some texts also depend on a validity period or other keys. A false cardinality can mislead the optimizer. Test missing texts with the intended join type.
 
 **Sources:**
 
-- [SAP: CDS cardinality](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENCDS_CARDINALITY_V2.html)
-- [SAP: CDS cardinality and incorrect declarations](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENCDS_CARDINALITY_V2.html)
+- [CDS cardinality and the optimizer](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENCDS_CARDINALITY_V2.html)
+- [Associations and joins in ABAP CDS](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e)
 
-## Protect the entity the user actually reads
+## Why can Lea see another organization’s orders?
 
-The base order view restricts users to their sales organization. A newly exposed consumption view and its customer value help accidentally show organization B to a user authorized only for A.
+Lea may read sales organization A. The order service and its customer value help also return data from B.
 
-**Learn:** Trace each read entry point and preserve authorization across the exposed model.
+**Goal** Find the access rule that applies at each read entry point.
 
 Questions: [CDS-07](https://abap-interview-studio.pages.dev/#q-CDS-07), [MODEL-01](https://abap-interview-studio.pages.dev/#q-MODEL-01), [MODEL-11](https://abap-interview-studio.pages.dev/#q-MODEL-11)
 
-### 1. Check the protected base entity
+### 1. Read the base view
 
-A normal read of the base entity as user Lea returns order A1 only. The source data also contains B1, which Lea is not allowed to see.
+The data contains orders A1 and B1. Reading the base entity as Lea returns only A1 because its DCL restricts the sales organization.
 
-- **Identity:** Lea: organization A
-- **Base result:** A1
-- **Exposed result:** Not tested
-- **Value help:** Not tested
+- **User scope:** A
+- **Base view:** A1
+- **Order service:** Untested
+- **Value help:** Untested
 
-A passing base read proves only that access path.
+The base read passes. Test the service separately.
 
-### 2. Test the new exposed entity
+### 2. Read the exposed entity
 
-Reading the consumption entity returns A1 and B1 in this broken setup. The base DCL is not automatically applied just because another CDS entity selects from the base.
+The service reads a higher CDS view and returns both orders. That view has no effective DCL restriction.
 
-- **Identity:** Lea: organization A
-- **Base result:** A1
-- **Exposed result:** A1 and B1: leak
-- **Value help:** Not tested
+- **User scope:** A
+- **Base view:** A1
+- **Order service:** A1 and B1
+- **Value help:** Untested
 
-A view stack is not an automatic authorization stack.
+Selecting from a protected view does not automatically inherit its access rules.
 
-### 3. Protect the consumption path
+### 3. Apply the rule to the exposed view
 
-The developer adds the applicable access rule, using supported DCL inheritance and field mappings where appropriate. Lea's direct service read now returns only A1.
+Define access control on the exposed entity or explicitly inherit the appropriate conditions and map the fields. Repeat Lea’s request.
 
-- **Identity:** Lea: organization A
-- **Base result:** A1
-- **Exposed result:** A1
-- **Value help:** Not tested
+- **User scope:** A
+- **Base view:** A1
+- **Order service:** A1
+- **Value help:** Untested
 
-The exposed entity needs effective read protection.
+The order service now returns only A1.
 
-### 4. Check the value help independently
+### 4. Check the customer list
 
-The customer value help still reveals customer B-Customer until its own read path is protected. After the correction, Lea sees only the authorized A-Customer choice.
+The value help still offers B-Customer. Protect its own read path, then repeat the search as Lea.
 
-- **Identity:** Lea: organization A
-- **Exposed result:** A1
-- **Value help:** A-Customer only
-- **Second leak:** Closed
+- **User scope:** A
+- **Base view:** A1
+- **Order service:** A1
+- **Value help:** A-Customer
 
-A secured order list does not automatically secure its helpers.
+Lea now sees only A-Customer in the picker.
 
-### 5. Verify with distinct identities
+### 5. Test both users
 
-A separate organization-B test identity sees B1 and B-Customer, while Lea still sees only A data. Tests call the real service and value-help paths without privileged bypass.
+Check direct reads, searches and counts as Lea. Repeat with a B-only account and verify that only data from B appears.
 
-- **Lea order result:** A1
-- **Lea value help:** A-Customer
-- **B-user order result:** B1
-- **B-user value help:** B-Customer
+- **User scope:** B
+- **Base view:** B1
+- **Order service:** B1
+- **Value help:** B-Customer
 
-Check both permitted access and denied cross-organization access.
+Each user sees exactly one order and one customer in their own organization.
 
-**Remember:** Protect every actual read entry point, including the exposed entity and value helps; read protection does not replace RAP write authorization.
+**Remember:** Check each entity consumers actually read. The order list, customer value help and related navigation can have different access rules.
 
-**Scope:** Illustrative ordinary CDS read paths. Supported inheritance syntax varies with entity type and release; analytical, privileged and custom-query paths need their own documented authorization treatment.
+**Scope:** This example covers ordinary CDS reads. DCL inheritance depends on the model and release. Enforce RAP write authorization and validate submitted customer keys separately.
 
 **Sources:**
 
-- [SAP: CDS authorization concept](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept)
-- [SAP: DCL inheritance replacement](https://help.sap.com/docs/abap-cloud/abap-keyword/cds-dcl-define-role-replacing)
-- [SAP: Implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
+- [CDS access control](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept)
+- [Field replacement in inherited DCL conditions](https://help.sap.com/docs/abap-cloud/abap-keyword/cds-dcl-define-role-replacing)
+- [Authorization checks in RAP](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
 
-## Inspect what a released wrapper actually depends on
+## Does a released wrapper qualify for Clean Core Level A?
 
-A private-edition extension calls the team's released posting wrapper. The wrapper still calls an internal SAP function with no evidenced release contract or suitable classification.
+An SAP S/4HANA Cloud Private Edition extension posts a document through a custom API released by its team.
 
-**Learn:** Evaluate the full dependency and intended API use before claiming Clean Core compliance.
+**Goal** Check the underlying SAP call and decide whether the team can support its Level A claim.
 
 Questions: [CORE-08](https://abap-interview-studio.pages.dev/#q-CORE-08), [CORE-13](https://abap-interview-studio.pages.dev/#q-CORE-13), [GOV-03](https://abap-interview-studio.pages.dev/#q-GOV-03)
 
-### 1. Record the current claim
+### 1. Identify the public interface
 
-The team labels the extension Level A because its application calls a released custom wrapper. That label has not yet examined the wrapper's SAP dependency.
+The app calls a custom posting wrapper. The team released that interface for reuse and assumes the extension qualifies for Level A.
 
-- **App dependency:** Custom posting wrapper
-- **Wrapper release:** Team released
-- **SAP dependency:** Not inspected
-- **Assessment:** Level A claimed, unverified
+- **Interface:** Wrapper
+- **SAP call:** Unknown
+- **Review:** Level A claimed
+- **Next step:** Trace calls
 
-A public custom interface is only the start of the review.
+The status of the underlying SAP call is still unknown.
 
-### 2. Follow the call to its SAP dependency
+### 2. Inspect the implementation
 
-The call graph reveals an internal SAP function behind the wrapper. Releasing the wrapper does not grant that function a SAP stability contract or erase its upgrade risk.
+The wrapper calls an internal SAP function. The team finds no release contract for this use on its target system.
 
-- **App dependency:** Custom posting wrapper
-- **Wrapper release:** Unchanged
-- **SAP dependency:** Internal function identified
-- **Assessment:** Level A claim unsupported
+- **Interface:** Wrapper
+- **SAP call:** Internal function
+- **Review:** Unverified
+- **Next step:** Find an API
 
-Encapsulation does not change the underlying dependency's status.
+The custom wrapper leaves the function’s upgrade risk in place.
 
-### 3. Evaluate a real alternative
+### 3. Check an alternative
 
-For this hypothetical target, repository evidence identifies a released local API with C1 and suitable visibility. The team also checks that its posting operation, authorization and transaction behavior meet the requirement.
+In this example ADT shows an API with release contract C1 and suitable visibility. Check posting support, authorization and transaction control.
 
-- **Candidate:** Released local posting API
-- **Contract:** C1: local use
-- **Fit:** Operation and LUW reviewed
-- **Assessment:** Replacement candidate accepted
+- **Interface:** Wrapper
+- **SAP call:** C1 candidate
+- **Review:** Fit confirmed
+- **Next step:** Retest
 
-Release purpose and business suitability are separate checks.
+C1 covers local use. Remote API use has a separate C2 contract.
 
-### 4. Replace the dependency and retest
+### 4. Replace the internal call
 
-The wrapper is adapted to the suitable released API. A successful post, rejected post and rollback scenario are checked against the new dependency before removing the internal call.
+Switch the wrapper to the released API. Assume a valid posting succeeds, an invalid one fails and rollback undoes a pending posting.
 
-- **App dependency:** Same custom interface
-- **SAP dependency:** Released local API
-- **Internal call:** Removed in this scenario
-- **Verification:** Success, rejection, rollback checked
+- **Interface:** Wrapper
+- **SAP call:** Released API
+- **Review:** 3 tests passed
+- **Next step:** Record evidence
 
-A dependency change still needs behavior evidence.
+The replacement preserves the agreed behavior in all three tests.
 
-### 5. Keep the evidence with the decision
+### 5. Record the decision
 
-The record identifies the target release, API release state, contract, visibility, dependency scan and test revision. C1 is a use contract, not Clean Core Level C and not a remote API release.
+Document the target release, visibility, contract, dependency scan and tested revision. Run the relevant ATC checks across the extension.
 
-- **API evidence:** Target-specific record stored
-- **Dependency assessment:** Internal dependency removed
-- **Contract meaning:** C1 local; C2 remote
-- **Remaining review:** Whole extension and delivery checks
+- **Interface:** Wrapper
+- **SAP call:** Released API
+- **Review:** Evidence saved
+- **Next step:** Full assessment
 
-Assess the full solution rather than promoting one wrapper in isolation.
+The internal dependency is gone. The complete extension still needs assessment.
 
-**Remember:** Trace transitive dependencies, verify released use on the target and test the business contract; a wrapper alone cannot upgrade an internal API's status.
+**Remember:** A wrapper can isolate an internal dependency. It cannot grant that dependency an SAP release contract. Check every call in the chain.
 
-**Scope:** Hypothetical API names and successful checks are scenario facts, not evidence for a real system. Where no suitable released API exists, assess edition-specific options and an owned exception; do not assume every classic BAPI is Level B.
+**Scope:** The replacement API and test results are illustrative. If no suitable API exists, review the options for that edition and assign an owner to any exception.
 
 **Sources:**
 
-- [SAP: Clean Core extensibility best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487)
-- [SAP: Released APIs and release contracts](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis)
-- [SAP: Finding released APIs](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/finding-released-apis-and-deprecated-objects)
+- [Clean Core extensibility levels](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487)
+- [Released APIs and contracts](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis)
+- [Finding released APIs in ADT](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/finding-released-apis-and-deprecated-objects)
 
-## Start an external workflow from a committed approval
+## One approval, two notifications, one workflow
 
-Approving order 4720 must start an external workflow. The first approval attempt fails validation; a corrected retry succeeds while event delivery is temporarily delayed.
+Order 4720 must start an external workflow after approval. Its first credit check fails. The later approval faces a delivery delay.
 
-**Learn:** Separate RAP event raising in late save from asynchronous delivery after commit and duplicate-safe consumption.
+**Goal** Decide when to raise the event and how to handle a duplicate.
 
 Questions: [ADV-11](https://abap-interview-studio.pages.dev/#q-ADV-11), [SRAP-18](https://abap-interview-studio.pages.dev/#q-SRAP-18), [SRAP-04](https://abap-interview-studio.pages.dev/#q-SRAP-04)
 
-### 1. Reject the first attempt before external work
+### 1. Reject the first attempt
 
-The first approval fails its credit check. Calling the workflow endpoint from a determination could have started work for an approval that never saved, so this design performs no such call.
+The credit check rejects the approval before late save. A direct workflow call from a determination could already have started work for an unsaved decision.
 
-- **Order:** Pending approval
-- **Save:** Rejected by credit check
-- **Event:** No committed event
-- **Workflow:** Not started
+- **Order:** Pending
+- **Event:** None
+- **Receipts:** 0
+- **Workflows:** 0
 
-Early calculations must not announce a completed business change.
+No approval event is due.
 
-### 2. Retry and raise the event in supported late save
+### 2. Raise the event on retry
 
-After correction, the approval passes its checks. In the supported save implementation, the BO raises Approved with order 4720 and business reference APPROVAL-4720-1.
+After correction the checks pass. In late save, save_modified uses RAISE ENTITY EVENT for Approved with the business reference APPROVAL-4720-1.
 
-- **Order:** Approved in pending save
-- **Save:** Late save running
-- **Event:** Raised through RAP
-- **Workflow:** Not started
+- **Order:** In buffer
+- **Event:** Raised
+- **Receipts:** 0
+- **Workflows:** 0
 
-Raising a RAP business event occurs within the save lifecycle.
+Raising the event is part of the local save. Delivery is still pending.
 
-### 3. Commit the local approval
+### 3. Commit the approval
 
-The local transaction commits successfully. Event infrastructure now has the committed notification for asynchronous delivery; the external workflow has its own transaction and outcome.
+The local transaction succeeds. The configured channel can now deliver the committed notification asynchronously.
 
-- **Order:** Approved and committed
-- **Save:** Successful
-- **Event:** Awaiting delivery
-- **Workflow:** Not started
+- **Order:** Approved
+- **Event:** Queued
+- **Receipts:** 0
+- **Workflows:** 0
 
-A local commit cannot atomically complete a remote workflow.
+The saved approval does not prove that the external workflow has started.
 
-### 4. Recover delayed delivery
+### 4. Recover delivery
 
-The configured event channel is temporarily unavailable, then delivery resumes through its supported retry mechanism. Operations monitor the pending event instead of repeating the approval action.
+The channel becomes available again. Its retry delivers the event with the same business reference. The consumer receives the request.
 
-- **Order:** Approved and committed
-- **Event:** Delivered after retry
-- **Reference:** APPROVAL-4720-1
-- **Workflow:** Request received
+- **Order:** Approved
+- **Event:** Delivered
+- **Receipts:** 1
+- **Workflows:** 0
 
-Delivery recovery should not create another approval.
+Retry delivery without approving order 4720 a second time.
 
-### 5. Make repeated consumption harmless
+### 5. Handle a duplicate
 
-The workflow consumer records APPROVAL-4720-1 together with its workflow result. In this example a repeated notification finds that record and acknowledges it without creating another workflow.
+The consumer starts the workflow and records APPROVAL-4720-1 atomically. A second delivery finds the stored result and acknowledges it.
 
-- **Order:** Approved and committed
-- **Notifications:** 2 received
-- **Reference:** APPROVAL-4720-1 already processed
-- **Workflow:** Exactly 1 created in this example
+- **Order:** Approved
+- **Event:** Duplicate handled
+- **Receipts:** 2
+- **Workflows:** 1
 
-Design and test deduplication; do not assume exactly-once delivery.
+Two deliveries have started exactly one workflow in this example.
 
-**Remember:** Raise the event through supported RAP saving, let committed work be delivered asynchronously, and make the consumer safe to retry.
+**Remember:** Raise the event in late save, tie delivery to a successful commit and reuse a stable business reference on retries.
 
-**Scope:** Illustrative event-enabled design with a configured reliable channel and a consumer that atomically records deduplication with its result. Event bindings, delivery guarantees, retries and monitoring must be verified for the target setup; no remote call was executed.
+**Scope:** This example uses managed additional save, a configured retry channel and atomic deduplication at the consumer. Verify those guarantees for the actual integration.
 
 **Sources:**
 
-- [SAP: RAP business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html)
-- [SAP: Raising and handling business events](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/raising-and-handling-business-events_cf985b96-51d8-4cb5-a89a-c5eb253772b6)
-- [SAP: Expose a RAP business event](https://developers.sap.com/tutorials/abap-environment-expose-rap-business-events)
+- [RAP business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html)
+- [RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event)
+- [Raising and handling events](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/raising-and-handling-business-events_cf985b96-51d8-4cb5-a89a-c5eb253772b6)
+- [Exposing a RAP event](https://developers.sap.com/tutorials/abap-environment-expose-rap-business-events)
 
-## From a suggested discount to a checked action
+## A suggested discount still needs validation
 
-Order 4720 totals 1200 EUR. The UI supports action parameter defaults. This example suggests 10 percent and allows actual discounts from 0 to 20 percent.
+Order 4720 totals 1200 EUR. The app suggests a 10% discount. The business rule allows 0% to 20%.
 
-**Learn:** See when a suggestion is returned, when input is checked and when business data actually changes.
+**Goal** Trace the dialog input, the buffered amount and the saved value separately.
 
 Questions: [ADV-15](https://abap-interview-studio.pages.dev/#q-ADV-15)
 
 ### 1. Open ApplyDiscount
 
-The user opens the action dialog. The supporting UI requests GetDefaultsForApplyDiscount; it has not executed ApplyDiscount.
+The Fiori elements client requests GetDefaultsForApplyDiscount before the user submits the action.
 
-- **Dialog input:** Waiting for defaults
-- **Order in buffer:** 1200 EUR
-- **Saved order:** 1200 EUR
+- **Dialog:** Loading
+- **Current amount:** 1200 EUR
+- **Saved amount:** 1200 EUR
 
-Opening a dialog must not apply the discount.
+The user has only opened a dialog.
 
-### 2. Return the suggested 10 percent
+### 2. Suggest 10%
 
-The default function reads 1200 EUR and returns DiscountPercent 10. Only the dialog receives a value.
+The default values function reads the amount and returns 10 for DiscountPercent. The client fills the dialog field.
 
-- **Dialog input:** 10 percent suggested
-- **Order in buffer:** 1200 EUR
-- **Saved order:** 1200 EUR
+- **Dialog:** 10% suggested
+- **Current amount:** 1200 EUR
+- **Saved amount:** 1200 EUR
 
-The business object remains unchanged.
+A default changes only the proposed input.
 
-### 3. Replace the suggestion with 80
+### 3. Enter 80%
 
-The user enters 80. The earlier suggestion does not prevent different input. A direct API caller could submit the same value without asking for defaults.
+The user replaces the default with 80%. A direct API client could also submit 80 without requesting a default.
 
-- **Dialog input:** 80 percent entered
-- **Order in buffer:** 1200 EUR
-- **Saved order:** 1200 EUR
+- **Dialog:** 80% entered
+- **Current amount:** 1200 EUR
+- **Saved amount:** 1200 EUR
 
-A suggestion is not a validation rule.
+The server must check the actual input.
 
-### 4. Reject the actual action input
+### 4. Reject the submitted value
 
-ApplyDiscount receives 80 and checks the example policy of 0 to 20 percent. It rejects the input with a message and makes no order change.
+ApplyDiscount checks the permitted range. It rejects 80% and returns an error explaining the 20% limit.
 
-- **Dialog input:** 80 rejected; message shown
-- **Order in buffer:** 1200 EUR
-- **Saved order:** 1200 EUR
+- **Dialog:** 80% rejected
+- **Current amount:** 1200 EUR
+- **Saved amount:** 1200 EUR
 
-The action protects its own input, independently of defaulting.
+The invalid request leaves the order unchanged.
 
-### 5. Submit a valid 10 percent
+### 5. Apply the permitted discount
 
-The user enters 10 and executes the action again. After its permission and business checks pass, the action applies the discount in the transactional buffer.
+The user submits 10%. After permission and input checks, the action subtracts 120 EUR in the transactional buffer.
 
-- **Dialog input:** 10 accepted
-- **Order in buffer:** 1080 EUR pending save
-- **Saved order:** 1200 EUR
+- **Dialog:** 10% accepted
+- **Current amount:** 1080 EUR
+- **Saved amount:** 1200 EUR
 
-Successful interaction is not yet a committed result.
+The pending amount is 1080 EUR. Saving is still required.
 
-### 6. Complete the save
+### 6. Check the saved order
 
-The save sequence succeeds and the framework or external transaction owner completes the transaction. The saved amount is now 1080 EUR.
+The save sequence succeeds. Read order 4720 in a new request to verify the discounted amount.
 
-- **Dialog input:** Dialog completed
-- **Order in buffer:** Transaction completed
-- **Saved order:** 1080 EUR
+- **Dialog:** Closed
+- **Current amount:** 1080 EUR
+- **Saved amount:** 1080 EUR
 
-The default function did not save anything; the later action and save did.
+The saved amount now includes the 120 EUR discount.
 
-**Remember:** A default function suggests. The action checks and changes. A successful save makes the change permanent.
+**Remember:** The default function suggests a value. The action validates it and changes the buffer. A successful save persists the amount.
 
-**Scope:** Illustrative supported Fiori elements flow, not a live SAP trace. Real discount policy, currency rounding, authorization, concurrency and client support must be verified. A direct caller can skip defaulting.
+**Scope:** This client supports action parameter defaults. Verify client support, permission checks, rounding and the actual business limits in your service.
 
 **Sources:**
 
-- [SAP: defaulting action input parameters](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations)
+- [Default values for operation parameters](https://help.sap.com/docs/abap-cloud/abap-rap/defaulting-input-parameters-for-operations)
+- [RAP function implementation contract](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/ae03d12ff94a45bca1303f1d1d165cb9.html)
 
-## From accepted create to a saved order
+## From CREATE to a saved order
 
-An external ABAP program creates a non-draft managed Order with Comment = Draft, then changes Comment to Ready. It owns the transaction. Follow one successful save, then compare a rejected save.
+An external ABAP program creates a managed order without draft support. The Comment field starts as Draft and changes to Ready.
 
-**Learn:** Distinguish request acceptance, transactional reads and actual persistence.
+**Goal** Distinguish a generated key, a successful transactional read and a committed record.
 
 Questions: [RAP-18](https://abap-interview-studio.pages.dev/#q-RAP-18)
 
-### 1. Create is accepted
+### 1. Create one order
 
-MODIFY requests one order. Managed numbering gives it UUID U1 and MAPPED correlates that identity with the request %cid. Inspect FAILED and REPORTED.
+The program issues MODIFY ENTITIES with CREATE. FAILED is empty. MAPPED links the request %cid to the generated UUID, shown here as U1.
 
-- **Pending order:** U1 / Draft
-- **Saved order:** None
+- **Order key:** U1
+- **In the buffer:** Draft
+- **In the database:** No order
 
-A generated UUID does not prove that a database row is committed.
+The UUID identifies an order that is still pending.
 
-### 2. Update and read the same buffer
+### 2. Update and read the comment
 
-Update Comment to Ready. An EML read in the same transaction can return Ready before saving. Handle read/update failures rather than assuming all keys succeeded.
+Update Comment to Ready. Use READ ENTITIES for U1 in the same transaction. Check FAILED and REPORTED for each operation.
 
-- **Pending order:** U1 / Ready
-- **Saved order:** None
+- **Order key:** U1
+- **In the buffer:** Ready
+- **In the database:** No order
 
-The transactional result can differ from database state.
+The read returns Ready before any database commit.
 
-### 3. Ask RAP to save
+### 3. Request a save
 
-The external owner calls COMMIT ENTITIES. RAP runs the applicable save checks and persistence processing. Capture the save status and its separate FAILED/REPORTED response.
+The program calls COMMIT ENTITIES. Capture sy-subrc immediately and inspect the save-time FAILED and REPORTED responses.
 
-- **Pending order:** U1 / Ready
-- **Save result:** Not yet established
+- **Order key:** U1
+- **In the buffer:** Ready
+- **In the database:** Awaiting result
 
-Do not announce success before the save result is known.
+An accepted update can still fail an on-save validation.
 
-### 4. Successful save
+### 4. Verify a successful save
 
-In the success path, the database now contains U1 with Ready. A later transaction can read the persisted order.
+The save succeeds. Start a fresh request and read U1 again. The saved comment is Ready.
 
-- **Pending work:** Completed
-- **Saved order:** U1 / Ready
+- **Order key:** U1
+- **In the buffer:** Cleared
+- **In the database:** Ready
 
-This is the point where this example can report that the order was saved.
+This read confirms the value survived the commit.
 
-### 5. Compare: a rejected save
+### 5. Compare an independent failure
 
-Start again with no saved order. Suppose an on-save business validation rejects the new order. Retain the failure messages and roll back the pending transaction. No successful create has been committed.
+Start a separate run with no saved order. An early validation rejects the create. The program records the message and issues ROLLBACK ENTITIES.
 
-- **Alternative run:** Validation rejected
-- **Alternative run: saved order:** None
+- **Order key:** New UUID
+- **In the buffer:** Rolled back
+- **In the database:** No order
 
-Do not confuse rollback with deleting an order that was already committed in the success path.
+No row is created in this run. The successful run is a separate transaction.
 
-**Remember:** Accepted by MODIFY means pending. Saved means the separate save completed successfully.
+**Remember:** Check the result of MODIFY ENTITIES, then the save result. Verify the final value in a fresh request.
 
-**Scope:** A conceptual single-entity example, not an executed SAP transaction. UUID U1 is a readable label. Service consumers let the framework own commit/rollback; behavior handlers must not issue them.
+**Scope:** Draft is just a comment in this example. The external program owns the transaction. For service requests RAP handles commits and rollbacks. Behavior handlers must never issue them.
 
 **Sources:**
 
-- [SAP Learning: EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
+- [EML and transaction control](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
+- [Responses to COMMIT ENTITIES](https://help.sap.com/docs/abap-cloud/abap-keyword/commit-entities-response-of-long-form)

@@ -1,9 +1,18 @@
 // The first script selected studioLocale before the directory became visible.
 const russianPlurals=new Intl.PluralRules('ru');
 function localeCount(count,kind){
- const forms={question:['вопрос','вопроса','вопросов'],topic:['тема','темы','тем'],step:['шаг','шага','шагов'],lesson:['учебный пример','учебных примера','учебных примеров']}[kind];
+ const forms={question:['вопрос','вопроса','вопросов'],topic:['тема','темы','тем'],step:['шаг','шага','шагов'],lesson:['урок','урока','уроков']}[kind];
  const category=russianPlurals.select(count),index=category==='one'?0:category==='few'?1:2;
  return count+' '+forms[index];
+}
+// Labels are reviewed UI text. User input and question text are never translated here.
+function uiLabel(english) {
+ if (studioLocale !== 'ru') return english;
+ const labels = readStudioData('ui-ru-data');
+ return Object.hasOwn(labels,english) ? labels[english] : english;
+}
+function questionCount(n) {
+ return studioLocale === 'ru' ? localeCount(n,'question') : n + (n===1?' question':' questions');
 }
 // The other language is only needed for cross-language search.
 function alternateSearchData(){

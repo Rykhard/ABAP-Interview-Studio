@@ -10,7 +10,7 @@ try{
  const options=JSON.parse(localStorage.getItem('abap-studio-reading-v1')||'{}');
  if(options&&typeof options==='object'){if(['17','19','21'].includes(options.size))readingPreference.size=options.size;readingPreference.focus=options.focus===true;if(options.layout==='workspace')readingPreference.layout='workspace';if(options.format==='developer')readingPreference.format='developer';}
 }catch{/* Use defaults when optional local preferences are unavailable. */}
-function saveOptional(key,value){try{localStorage.setItem(key,value);}catch{$('notice').textContent='This preference is active for this visit. Browser storage is unavailable.';}}
+function saveOptional(key,value){try{localStorage.setItem(key,value);}catch{$('notice').textContent=uiLabel('This preference is active for this visit. Browser storage is unavailable.');}}
 function saveBookmarks(){saveOptional('abap-studio-bookmarks-v1',JSON.stringify([...savedQuestions]));}
 function visualImageSource(visual){return document.documentElement.dataset.theme==='dark'&&visual.darkImage?visual.darkImage:visual.image;}
 function syncDiagramTheme(){
@@ -30,7 +30,7 @@ function applyTheme(choice,saveChoice=false,animate=false){
  const root=document.documentElement;root.dataset.themeChoice=choice;
  root.dataset.theme=choice==='system'?(themeMedia.matches?'dark':'light'):choice;
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--surface').trim();
- const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').title=dark?'Switch to light theme':'Switch to dark theme';$('systemTheme').checked=choice==='system';syncDiagramTheme();
+ const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').title=dark?uiLabel('Switch to light theme'):uiLabel('Switch to dark theme');$('systemTheme').checked=choice==='system';syncDiagramTheme();
  if(saveChoice)saveOptional('abap-studio-theme-v1',choice);
 }
 themeMedia.addEventListener('change',()=>{if(document.documentElement.dataset.themeChoice==='system')applyTheme('system',false,true);});
@@ -44,7 +44,7 @@ function applyReading(saveChoice=false){
  if(saveChoice)saveOptional('abap-studio-reading-v1',JSON.stringify(readingPreference));
 }
 function rememberQuestion(id){lastQuestion=id;saveOptional('abap-studio-last-question-v1',id);}
-function questionActions(q){return `<div class="question-toolbar"><button data-save-question="${q.id}" title="${savedQuestions.has(q.id)?'Unsave':'Save'}" aria-pressed="${savedQuestions.has(q.id)}" aria-label="${savedQuestions.has(q.id)?'Unsave':'Save'} question ${q.id}">${icon("saved")}<span>${savedQuestions.has(q.id)?'Saved':'Save'}</span></button></div>`;}
+function questionActions(q){return `<div class="question-toolbar"><button data-save-question="${q.id}" title="${savedQuestions.has(q.id)?uiLabel('Unsave'):uiLabel('Save')}" aria-pressed="${savedQuestions.has(q.id)}" aria-label="${savedQuestions.has(q.id)?uiLabel('Unsave'):uiLabel('Save')} ${studioLocale==='ru'?'вопрос':'question'} ${q.id}">${icon("saved")}<span>${savedQuestions.has(q.id)?uiLabel('Saved'):uiLabel('Save')}</span></button></div>`;}
 let questionReturn=null;
 function captureQuestionReturn(){
  if(restoringRoute||mode!=='learn'||document.querySelector('main.single-question'))return;
@@ -65,7 +65,8 @@ function returnToQuestions(q){
  const index=origin.ids.indexOf(q.id),windowKey=origin.ids.join(',');
  if(answerDefault==='answers'&&index>=0)answerWindows.set(windowKey,Math.max(answerWindows.get(windowKey)||20,Math.ceil((index+1)/20)*20));
  restoreFilters();render();routeSelection();
- const target=document.querySelector(`#q-${q.id} .question-row-link, #q-${q.id} h3`)||$('heading');target.focus({preventScroll:true});window.scrollTo({top:origin.scrollY,behavior:'instant'});
+ const source=lessonLibrary&&lessonById.has(lessonOrigin)?document.querySelector(`[data-open-lesson="${lessonOrigin}"]`):null;
+ const target=source||document.querySelector(`#q-${q.id} .question-row-link, #q-${q.id} h3`)||$('heading');target.focus({preventScroll:true});window.scrollTo({top:origin.scrollY,behavior:'instant'});
  if(target!==$('heading')){
   const bounds=target.getBoundingClientRect();
   if(bounds.bottom<80||bounds.top>innerHeight-30)target.scrollIntoView({block:'center',behavior:'instant'});
@@ -77,7 +78,7 @@ function openSavedQuestions(){learningCollection=null;activeLearningPath='';less
 // from taking focus or scrolling away from a control at the end of a streamed response.
 function focusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
- return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="answer-${q.id}" data-answer-id="${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span><div class="detail-tools">${reader.compareButton(q.id,true)}${questionActions(q)}</div></div><h2 tabindex="-1">${technicalText(q.question)}</h2>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${reader.relatedLinks(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
+ return `<div class="question-routebar"><button id="questionTopic">&larr; ${questionReturn?.lessonLibrary?uiLabel('Guided lessons'):uiLabel('Back to questions')}</button>${questionFromSearch?`<button id="backSearch">${uiLabel('Search results')}</button>`:''}</div><section class="question-group"><article class="card focused-card" id="answer-${q.id}" data-answer-id="${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span><div class="detail-tools">${reader.compareButton(q.id,true)}${questionActions(q)}</div></div><h2 tabindex="-1">${technicalText(q.question)}</h2>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${reader.relatedLinks(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">${uiLabel('Practice this question')}</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="${uiLabel('Previous question')}">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?`${uiLabel('Next question')}: `+esc(next.question):uiLabel('End of this sequence')} &rarr;</button></div></footer></article></section>`;
 }
 function bindFocusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
@@ -93,18 +94,18 @@ function syncCalmView(){
  main.classList.toggle('is-catalog',mode==='learn'&&!lessonLibrary&&!savedOnly&&!libraryList&&!$('topic').value&&!$('search').value.trim());
  $('learnFilters').hidden=mode!=='learn'||lessonLibrary||!!learningCollection;
  $('filterSummary').textContent=[$('search').value&&!exact?$('search').value:'',$('scope').value!=='all'?learningText(learningLevels.get($('scope').value),'title'):''].filter(Boolean).join(' · ');
- if(lessonLibrary&&mode==='learn'){$('heading').textContent='Guided lessons';$('intro').textContent='Follow a concrete example. See the process stage and data change at each step.';}
+ if(lessonLibrary&&mode==='learn'){$('heading').textContent=uiLabel('Guided lessons');$('intro').textContent=(studioLocale==='ru'?localeCount(lessons.length,'lesson'):lessons.length+' guided lessons')+' · '+questionCount(lessonsByQuestion.size);}
  if(learningCollection&&mode==='learn'){$('heading').textContent=learningCollection.title;$('intro').textContent=studioLocale==='ru'?'Все вопросы подборки по темам. Начните с изучения, затем переходите к практике.':'Your questions grouped by topic. Study first, then practice.';$('breadcrumbs').innerHTML=`<button id=collectionLibraryLink aria-haspopup="dialog">${studioLocale==='ru'?'Мои подборки':'My collections'}</button><span>/</span><span>${esc(learningCollection.title)}</span>`;$('collectionLibraryLink').onclick=event=>jobCollections.open(event.currentTarget);document.querySelector('.stat').hidden=true;}
- if(savedOnly&&mode==='learn'){$('heading').textContent='Saved questions';$('intro').textContent='Your personal collection. Open a question to read, or practice the collection aloud.';}
+ if(savedOnly&&mode==='learn'){$('heading').textContent=uiLabel('Saved questions');$('intro').textContent=uiLabel('Your personal collection. Open a question to read, or practice the collection aloud.');}
  document.querySelectorAll('[data-open-question]').forEach(a=>{if(learningCollection)a.href='#q-'+a.dataset.openQuestion+'&collection='+encodeURIComponent(learningCollection.id);a.onclick=e=>{if(!isPlainLinkClick(e))return;e.preventDefault();activeLearningPath='';openQuestion(a.dataset.openQuestion);};});
  if($('continueReading'))$('continueReading').onclick=()=>openQuestion(lastQuestion);
  bindLearningControls();
  reader.sync({question:exact?byId.get(exact.dataset.answerId):null,catalog:main.classList.contains('is-catalog'),saved:savedOnly,reading:mode==='learn'});
 }
 const appBar=document.querySelector('.app-bar');
-const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':'Reading preferences');optionsButton.title=optionsButton.getAttribute('aria-label');optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML='<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg><span class="reading-title">Reading</span>';
+const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':uiLabel('Reading preferences'));optionsButton.title=optionsButton.getAttribute('aria-label');optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML=`<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg><span class="reading-title">${uiLabel('Reading')}</span>`;
 appBar.insertBefore(optionsButton,$('backToTop'));
-const themeSwitch=document.createElement('button');themeSwitch.id='themeSwitch';themeSwitch.className='theme-switch';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label','Dark theme');themeSwitch.setAttribute('aria-checked','false');
+const themeSwitch=document.createElement('button');themeSwitch.id='themeSwitch';themeSwitch.className='theme-switch';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label',uiLabel('Dark theme'));themeSwitch.setAttribute('aria-checked','false');
 themeSwitch.innerHTML='<span class="theme-thumb" aria-hidden="true"></span><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.7 8.7 0 1 0 20.5 13Z"/></svg>';
 appBar.insertBefore(themeSwitch,$('backToTop'));themeSwitch.onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true,true);
 
@@ -123,7 +124,7 @@ $('view').addEventListener('click',event=>{
   return;
  }
  const saveButton=event.target.closest('[data-save-question]');
- if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?'Unsave':'Save')+' question '+id);saveButton.title=savedQuestions.has(id)?'Unsave':'Save';saveButton.querySelector('span:last-child').textContent=savedQuestions.has(id)?'Saved':'Save';playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
+ if(saveButton){const id=saveButton.dataset.saveQuestion;if(savedQuestions.has(id))savedQuestions.delete(id);else savedQuestions.add(id);saveBookmarks();saveButton.setAttribute('aria-pressed',String(savedQuestions.has(id)));saveButton.setAttribute('aria-label',(savedQuestions.has(id)?uiLabel('Unsave'):uiLabel('Save'))+(studioLocale==='ru'?' вопрос ':' question ')+id);saveButton.title=savedQuestions.has(id)?uiLabel('Unsave'):uiLabel('Save');saveButton.querySelector('span:last-child').textContent=savedQuestions.has(id)?uiLabel('Saved'):uiLabel('Save');playMotion(saveButton,[{transform:'scale(.96)'},{transform:'scale(1)'}],160);nav();if(savedOnly){render();$('savedQuestionsNav').focus();}return;}
  const practiceButton=event.target.closest('[data-practice-question]');
  if(practiceButton){const q=byId.get(practiceButton.dataset.practiceQuestion);storeFilters();prefs.train={search:q.id,topic:q.topic,section:q.section,scope:'all',selection:'all'};mode='train';savedOnly=false;activeSession=null;restoreFilters();beginPractice([q.id],'recall');}
 });

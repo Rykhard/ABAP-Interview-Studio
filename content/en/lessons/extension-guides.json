@@ -1,0 +1,297 @@
+[
+  {
+    "id": "lesson-badi-filter",
+    "questions": [
+      "ENH-17",
+      "ENH-06",
+      "ENH-08",
+      "ENH-09"
+    ],
+    "title": "Why a French delivery gets the German rule",
+    "scenario": "A batch checks deliveries A (DE) and B (FR). Both use the German rule. Each country has its own active BAdI implementation.",
+    "goal": "Find the first point where the current destination and the selected rule diverge.",
+    "nodes": [
+      {
+        "id": "input",
+        "label": "Delivery"
+      },
+      {
+        "id": "select",
+        "label": "GET BADI"
+      },
+      {
+        "id": "call",
+        "label": "CALL BADI"
+      },
+      {
+        "id": "repeat",
+        "label": "Retest"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set the expected result",
+        "explanation": "Check the filter definitions. A delivery to DE must select the German rule, and FR must select the French rule. Break before the first GET BADI.",
+        "active": [
+          "input"
+        ],
+        "states": [
+          {
+            "label": "Delivery",
+            "value": "A · DE"
+          },
+          {
+            "label": "GET filter",
+            "value": "None"
+          },
+          {
+            "label": "Rule called",
+            "value": "None"
+          }
+        ],
+        "outcome": "Delivery A needs the DE rule. Neither rule has run yet."
+      },
+      {
+        "title": "Trace delivery A",
+        "explanation": "The caller passes DE to GET BADI before the loop. The first CALL BADI reaches the German implementation.",
+        "active": [
+          "select",
+          "call"
+        ],
+        "states": [
+          {
+            "label": "Delivery",
+            "value": "A · DE"
+          },
+          {
+            "label": "GET filter",
+            "value": "DE"
+          },
+          {
+            "label": "Rule called",
+            "value": "DE"
+          }
+        ],
+        "outcome": "The rule matches delivery A. Note that selection took place before the loop."
+      },
+      {
+        "title": "Stop on delivery B",
+        "explanation": "The destination variable now contains FR. Step to CALL BADI. The caller still holds the reference obtained for DE.",
+        "active": [
+          "call"
+        ],
+        "states": [
+          {
+            "label": "Delivery",
+            "value": "B · FR"
+          },
+          {
+            "label": "GET filter",
+            "value": "DE"
+          },
+          {
+            "label": "Rule called",
+            "value": "DE"
+          }
+        ],
+        "outcome": "GET BADI never received FR, so it could not select the French rule."
+      },
+      {
+        "title": "Repeat with the current filter",
+        "explanation": "In the caller you own, select by the current delivery country before calling the method. Run the same batch and stop on B again.",
+        "active": [
+          "select",
+          "call"
+        ],
+        "states": [
+          {
+            "label": "Delivery",
+            "value": "B · FR"
+          },
+          {
+            "label": "GET filter",
+            "value": "FR"
+          },
+          {
+            "label": "Rule called",
+            "value": "FR"
+          }
+        ],
+        "outcome": "The French rule runs for B without changing either implementation."
+      },
+      {
+        "title": "Reverse the order",
+        "explanation": "Process B first and A second. Record both method calls. The original bug would apply the French rule twice.",
+        "active": [
+          "repeat"
+        ],
+        "states": [
+          {
+            "label": "Delivery",
+            "value": "B → A"
+          },
+          {
+            "label": "GET filter",
+            "value": "FR → DE"
+          },
+          {
+            "label": "Rule called",
+            "value": "FR → DE"
+          }
+        ],
+        "outcome": "Each delivery now gets its own country’s rule in either order."
+      }
+    ],
+    "takeaway": "Compare the destination at CALL BADI with the filter used to obtain that reference.",
+    "limitation": "Illustrative trace of a single-use kernel BAdI with one matching implementation per country. The country codes identify rules in this example.",
+    "references": [
+      {
+        "title": "ABAP kernel selection with GET BADI",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi"
+      },
+      {
+        "title": "ABAP keyword documentation for CALL BADI",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi"
+      },
+      {
+        "title": "Defining and applying BAdI filters",
+        "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/44f6cd83912541aae10000000a114a6b.html"
+      }
+    ]
+  },
+  {
+    "id": "lesson-enhancement-return",
+    "questions": [
+      "ENH-24",
+      "ENH-11",
+      "ENH-23"
+    ],
+    "title": "Which enhancement runs after RETURN?",
+    "scenario": "A shipping method calculates a date or returns a cached one. A trace placed just before ENDMETHOD misses some successful calls.",
+    "goal": "Compare an implicit source enhancement and a class post-exit on three paths through the same method.",
+    "nodes": [
+      {
+        "id": "setup",
+        "label": "Breakpoints"
+      },
+      {
+        "id": "normal",
+        "label": "Calculated"
+      },
+      {
+        "id": "cached",
+        "label": "Cached"
+      },
+      {
+        "id": "error",
+        "label": "Exception"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set two breakpoints",
+        "explanation": "Use a global example class with both enhancements active. Set breakpoints in the implicit enhancement before ENDMETHOD and in the post-exit of the same method.",
+        "active": [
+          "setup"
+        ],
+        "states": [
+          {
+            "label": "Method exit",
+            "value": "Ready"
+          },
+          {
+            "label": "End hook",
+            "value": "Set"
+          },
+          {
+            "label": "Post-exit",
+            "value": "Set"
+          }
+        ],
+        "outcome": "You can now distinguish reaching the last source lines from finishing the method normally."
+      },
+      {
+        "title": "Calculate a new date",
+        "explanation": "Start with an empty cache and a valid shipping calendar. The method calculates the date, executes its final lines and completes normally.",
+        "active": [
+          "normal"
+        ],
+        "states": [
+          {
+            "label": "Method exit",
+            "value": "ENDMETHOD"
+          },
+          {
+            "label": "End hook",
+            "value": "Hit"
+          },
+          {
+            "label": "Post-exit",
+            "value": "Hit"
+          }
+        ],
+        "outcome": "Both breakpoints fire. This path alone would hide the missing log entry."
+      },
+      {
+        "title": "Request the date again",
+        "explanation": "Use the same inputs. The method finds the date in its cache and executes RETURN before the implicit enhancement.",
+        "active": [
+          "cached"
+        ],
+        "states": [
+          {
+            "label": "Method exit",
+            "value": "RETURN"
+          },
+          {
+            "label": "End hook",
+            "value": "Skipped"
+          },
+          {
+            "label": "Post-exit",
+            "value": "Hit"
+          }
+        ],
+        "outcome": "The post-exit still runs, so it can record this successful lookup."
+      },
+      {
+        "title": "Let an exception escape",
+        "explanation": "Use an uncached request with a missing calendar. The method raises an exception before calculating a date. Catch it in the caller and inspect the trace.",
+        "active": [
+          "error"
+        ],
+        "states": [
+          {
+            "label": "Method exit",
+            "value": "Exception"
+          },
+          {
+            "label": "End hook",
+            "value": "Skipped"
+          },
+          {
+            "label": "Post-exit",
+            "value": "Skipped"
+          }
+        ],
+        "outcome": "Neither breakpoint fires. Record this failure where the caller catches the exception."
+      }
+    ],
+    "takeaway": "Use the post-exit to observe normal completions, including early returns. Handle failures where the exception is caught.",
+    "limitation": "Illustrative classic class enhancement on ABAP Platform 2025. Very old NetWeaver releases handle early exits differently. The exception in this example leaves the original method.",
+    "references": [
+      {
+        "title": "Class enhancements and post-method behavior",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_1909/bd833c8355f34e96a6e83096b38bf192/584fb541d3d52d31e10000000a155106.html"
+      },
+      {
+        "title": "ABAP keyword documentation for RETURN",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return"
+      },
+      {
+        "title": "Implicit enhancement options in ABAP source code",
+        "url": "https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/46a2cfc13d25463b8b9a3d2a3c3ba0d9/29e59441026aae5fe10000000a1550b0.html"
+      }
+    ]
+  }
+]

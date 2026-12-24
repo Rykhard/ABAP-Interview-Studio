@@ -166,6 +166,42 @@
     {
       "title": "Интеграционное тестирование с OPA5",
       "url": "https://learning.sap.com/courses/advanced-sapui5-development/performing-integration-tests-with-one-page-acceptance-opa5-tests_da92f900-b08f-4ec2-bd3d-5c7184ce6927"
+    },
+    {
+      "title": "Гибкая компоновка колонок в Fiori elements",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/e762257125b34513b0859faa1610b09e.html"
+    },
+    {
+      "title": "Компоновка на небольших экранах",
+      "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/3b9f760da5b64adf8db7f95247879086.html"
+    },
+    {
+      "title": "Группы полей и фасеты Object Page",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/7d7a0c467e944ac8bcac751f8ab1e342.html"
+    },
+    {
+      "title": "Порядок вывода текста и управление полями в OData V4",
+      "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f49a0f7eaafe444daf4cd62d48120ad0.html?locale=en-US&state=PRODUCTION&version=1.146"
+    },
+    {
+      "title": "Выделение строк таблицы по уровню критичности",
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/0d501b16e43d45d0a19ae54a3be883d3.html"
+    },
+    {
+      "title": "Модели ресурсов и подстановка значений",
+      "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-a-resource-model_da9e4eef-3a80-4db7-b23f-e318ffd6a5e7"
+    },
+    {
+      "title": "API фильтра SAPUI5",
+      "url": "https://ui5.sap.com/#/api/sap.ui.model.Filter"
+    },
+    {
+      "title": "Стабильные идентификаторы в SAPUI5",
+      "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f51dbb78e7d5448e838cdc04bdf65403.html?locale=en-US&state=PRODUCTION&version=1.154"
+    },
+    {
+      "title": "Создание сущности в модели OData V4",
+      "url": "https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/c9723f8265f644af91c0ed941e114d46.html"
     }
   ],
   "questions": [
@@ -656,6 +692,161 @@
           "title": "Интеграционное тестирование с OPA5",
           "url": "https://learning.sap.com/courses/advanced-sapui5-development/performing-integration-tests-with-one-page-acceptance-opa5-tests_da92f900-b08f-4ec2-bd3d-5c7184ce6927",
           "note": "Проследите, как waitFor находит элементы и помогает проверить результат интеграционного сценария."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-27",
+      "question": "Когда в SAP Fiori elements стоит выбрать Flexible Column Layout?",
+      "answer": "Выбирайте эту компоновку, если пользователь часто переходит от списка к деталям разных записей. На широком экране список и карточка могут стоять рядом. На телефоне следующая страница занимает весь экран.",
+      "detail": "Закупщик сверяет сроки поставки по нескольким заказам. В первой колонке остаётся List Report, во второй открывается Object Page выбранного заказа.\n\nЕсли таблица позиций слишком широкая, карточку можно развернуть на весь экран.",
+      "pitfall": "Проверьте возврат к списку на узком экране. Если для работы нужно одновременно видеть обе страницы, на телефоне возникнет проблема.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Гибкая компоновка колонок в Fiori elements",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/e762257125b34513b0859faa1610b09e.html",
+          "note": "Сравните переходы между списком и карточкой с полноэкранным режимом."
+        },
+        {
+          "title": "Компоновка на небольших экранах",
+          "url": "https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/3b9f760da5b64adf8db7f95247879086.html",
+          "note": "Посмотрите, какая колонка остаётся видимой на узком экране."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-28",
+      "question": "Почему группа полей не появилась на Object Page в Fiori elements?",
+      "answer": "Проверьте связь фасета с группой. В ABAP CDS аннотация @UI.fieldGroup объединяет поля. У фасета @UI.facet типа #FIELDGROUP_REFERENCE значение targetQualifier должно совпадать с qualifier группы.",
+      "detail": "Объедините Street и City с помощью qualifier со значением Delivery. В targetQualifier фасета укажите Delivery. В опубликованных аннотациях проверьте ссылку на @UI.FieldGroup#Delivery у нужной сущности.\n\nЕсли ссылка верна, проверьте, не скрыты ли фасет или его поля.",
+      "pitfall": "Идентификатор фасета относится к самому фасету. Совпадение его ID с именем группы не создаёт ссылку на неё.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Группы полей и фасеты Object Page",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/7d7a0c467e944ac8bcac751f8ab1e342.html",
+          "note": "Проследите связь UI.Facets с конкретной UI.FieldGroup в ABAP CDS и XML."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-29",
+      "question": "Как в Fiori elements показать код и название завода вместе?",
+      "answer": "Common.Text связывает код с описанием. UI.TextArrangement задаёт порядок вывода. В поле OData V4 в режиме просмотра TextLast ставит на первое место код, а TextFirst — название.",
+      "detail": "Для Plant укажите ссылку Common.Text на PlantName. Если код равен 1000, а название — Берлин, при TextLast получится 1000 (Берлин). Если виден только код, проверьте путь к тексту в метаданных и само значение в ответе сервиса.",
+      "pitfall": "У справки по значениям может быть своя сущность с другими аннотациями. Порядок кода и названия в ней может отличаться от карточки.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Порядок вывода текста и управление полями в OData V4",
+          "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f49a0f7eaafe444daf4cd62d48120ad0.html?locale=en-US&state=PRODUCTION&version=1.146",
+          "note": "Сравните вывод текста в режиме просмотра и в диалоге выбора значений."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-30",
+      "question": "В Fiori elements выделен только статус. Как отметить всю строку таблицы?",
+      "answer": "Задайте UI.Criticality для коллекции UI.LineItem и укажите путь к свойству строки. Если задать Criticality у отдельного UI.DataField, выделится только это поле.",
+      "detail": "Добавьте DeliveryCriticality рядом с DeliveryStatus. Для просроченной поставки верните 1, для своевременной — 3. Проверьте, где задана аннотация и какие значения вернул сервис.\n\nТаблица отметит строку, а текст статуса объяснит причину.",
+      "pitfall": "Числовой код бизнес-статуса может означать совсем другое. Сопоставьте его с уровнем критичности и оставьте текст статуса на экране.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Выделение строк таблицы по уровню критичности",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/0d501b16e43d45d0a19ae54a3be883d3.html",
+          "note": "Сравните критичность коллекции и отдельного поля. Проверьте допустимые значения."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-31",
+      "question": "Почему на Object Page поле можно менять, а в таблице оно доступно только для чтения?",
+      "answer": "В Fiori elements для OData V4 проверьте Common.FieldControl у свойства и в местах его использования. Запись UI.LineItem может запрещать ввод в таблице, а поле в UI.FieldGroup на форме останется доступным для изменения.",
+      "detail": "Сервис разрешает менять примечание к заказу. В режиме редактирования проверьте, задан ли ReadOnly у поля в таблице. Сравните с формой. Если Common.FieldControl у свойства ссылается на другое поле, посмотрите его значение для того же заказа.",
+      "pitfall": "Доступное для ввода поле не даёт прав на изменение заказа. Эти права должен проверить сервис.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Порядок вывода текста и управление полями в OData V4",
+          "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f49a0f7eaafe444daf4cd62d48120ad0.html?locale=en-US&state=PRODUCTION&version=1.146",
+          "note": "Сравните настройки свойства и отдельных полей в UI.LineItem и UI.FieldGroup."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-32",
+      "question": "Как в SAPUI5 перевести сообщение с номером заказа?",
+      "answer": "Поместите полную фразу с подстановкой {0} в файл ресурсов i18n. В контроллере передайте в getText ключ и массив с номером заказа. В каждом переводе номер можно поставить на нужное место.",
+      "detail": "Для ключа orderSaved задайте русский текст «Заказ {0} сохранён». Если ResourceModel загружается асинхронно, сначала дождитесь getResourceBundle(). При orderId 4711 вызов bundle.getText(\"orderSaved\", [orderId]) вернёт «Заказ 4711 сохранён».",
+      "pitfall": "Если склеивать переведённые фрагменты с номером в коде, переводчик не сможет изменить порядок слов.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "Модели ресурсов и подстановка значений",
+          "url": "https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-a-resource-model_da9e4eef-3a80-4db7-b23f-e318ffd6a5e7",
+          "note": "Посмотрите, как получить набор ресурсов и передать в getText значения для подстановки."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-33",
+      "question": "Как объединить условия AND и OR в фильтре списка SAPUI5?",
+      "answer": "Вложите объекты sap.ui.model.Filter друг в друга. Для альтернатив в одной группе задайте and: false. Объедините эту группу с обязательным условием через and: true и передайте итоговый фильтр привязке списка.",
+      "detail": "Покажите открытые заказы, если запрос совпал с частью имени клиента или названия города. Объедините два фильтра Contains через OR. Затем через AND добавьте условие Status равно Open.\n\nПроверьте закрытый заказ из подходящего города. Его в списке быть не должно.",
+      "pitfall": "Если связать все три условия через OR, пройдут и закрытые заказы с совпадением, и открытые без него.",
+      "level": "Core",
+      "references": [
+        {
+          "title": "API фильтра SAPUI5",
+          "url": "https://ui5.sap.com/#/api/sap.ui.model.Filter",
+          "note": "Проверьте параметры filters и and в конструкторе Filter."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-34",
+      "question": "Почему после обновления приложения SAPUI5 может пропасть адаптация интерфейса?",
+      "answer": "Проверьте, сохранились ли стабильные ID элементов. По ним SAPUI5 flexibility находит объекты адаптации. Задайте явные идентификаторы представлению и элементам и сохраняйте их между версиями.",
+      "detail": "Ключевой пользователь переместил поле поставщика. Сохраните локальный ID supplier в XML и ID представления. В контроллере используйте this.byId(\"supplier\"). Для элемента, создаваемого из JavaScript, метод createId представления добавит нужный префикс.",
+      "pitfall": "Если порядок создания элементов изменится, автоматически сгенерированный ID тоже может измениться. Тест или поиск по скопированному из DOM значению тогда сломается.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Стабильные идентификаторы в SAPUI5",
+          "url": "https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f51dbb78e7d5448e838cdc04bdf65403.html?locale=en-US&state=PRODUCTION&version=1.154",
+          "note": "Разберите стабильные ID представлений и элементов, их роль в адаптациях и поиск по локальному ID."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-35",
+      "question": "Как в SAPUI5 автоматически читать данные OData V4, а изменения отправлять только при сохранении?",
+      "answer": "Для чтения задайте $$groupId со значением $auto. Для записи через $$updateGroupId укажите группу приложения с режимом SubmitMode.API. При сохранении вызовите submitBatch для этой группы.",
+      "detail": "Укажите orderEdit в $$updateGroupId привязки заказа. Измените примечание и проверьте сетевые запросы. Изменение должно уйти только после model.submitBatch(\"orderEdit\").\n\nЗатем проверьте сообщения сервиса и наличие неотправленных или отклонённых изменений в этой группе.",
+      "pitfall": "Если два редактора используют одну группу, сохранение из одного может отправить изменения из обоих. Для независимого сохранения назначьте разные группы.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Пакетные запросы OData V4 в SAPUI5",
+          "url": "https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120",
+          "note": "Проверьте группы привязки, режимы отправки и область действия submitBatch."
+        }
+      ]
+    },
+    {
+      "id": "FIORI-36",
+      "question": "Почему context.created() в SAPUI5 не завершается после ошибки проверки на сервере OData V4?",
+      "answer": "После ошибки проверки новая строка остаётся локальной. Промис created() ждёт успешного создания. Покажите сообщение сервиса, исправьте ту же строку и при SubmitMode.API повторно отправьте её группу изменений.",
+      "detail": "Сервер отклонил количество 0. Проверьте результат попытки в событии createCompleted и покажите ошибку. В исходном контексте измените количество на 2 и снова вызовите submitBatch. После успешного создания исходный промис created() выполнится.\n\nЕсли удалить временную строку, создание отменится и промис завершится с ошибкой.",
+      "pitfall": "Повторный вызов create добавит ещё одну локальную строку. При следующем сохранении на сервер могут уйти обе.",
+      "level": "Advanced",
+      "references": [
+        {
+          "title": "Создание сущности в модели OData V4",
+          "url": "https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/c9723f8265f644af91c0ed941e114d46.html",
+          "note": "Проследите, что происходит с временным контекстом после неудачного POST, исправления и повторной отправки."
         }
       ]
     }

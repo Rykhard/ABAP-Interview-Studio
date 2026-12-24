@@ -2,11 +2,11 @@
 // Candidate seniority, reading difficulty and the original question rubric are distinct.
 const InterviewPlanner = (() => {
   const profiles = {
-    general: ['abap','sql','rap','cds','integration','quality','clean-core','extensions','fiori','odata'],
+    general: ['abap','sql','rap','cds','integration','quality','clean-core','extensions','fiori','ui5','odata'],
     classic: ['abap','sql','extensions','integration','quality','clean-core','forms','odata'],
     cloud: ['rap','cds','cloud','clean-core','fiori','quality','odata','integration','iam'],
     integration: ['integration','cpi','odata','cloud','extensions','quality','rap','clean-core'],
-    fiori: ['fiori','odata','rap','cds','quality','iam','abap'],
+    fiori: ['fiori','ui5','odata','rap','cds','quality','iam','abap'],
     modernization: ['clean-core','cloud','extensions','cds','integration','abap','quality','odata','delivery']
   };
   const roles = ['junior','middle','senior','architect'];
@@ -24,8 +24,8 @@ const InterviewPlanner = (() => {
     ['BTP', 'btp|бтп|business technology platform', 'integration-btp'],
     ['S/4HANA', 's 4hana|s 4|s4hana|s4|migration|conversion|brownfield|greenfield|миграц*|переход на s*', 'RICEFW-15 ARCH-10'],
     ['Fiori', 'fiori|фиори|фьори', 'fiori'],
-    ['Fiori elements', 'fiori elements|list report|object page|фиори элемент*', 'fiori-pages fiori-behavior fiori-odata'],
-    ['SAPUI5', 'ui5|sapui5|sap ui5|sap ui 5|ui 5|openui5|freestyle|уи5|сапуи5|юай5', 'fiori-ui5 fiori-odata fiori-testing FIORI-01 FIORI-02 FIORI-19'],
+    ['Fiori elements', 'fiori elements|list report|object page|фиори элемент*', 'fiori-pages fiori-layout fiori-behavior'],
+    ['SAPUI5', 'ui5|sapui5|sap ui5|sap ui 5|ui 5|openui5|freestyle|уи5|сапуи5|юай5', 'ui5'],
     ['Launchpad', 'launchpad|flp|лаунчпад', 'fiori-launchpad'],
     ['OData', 'odata|odata4|odatav4|odata2|odatav2|o data|о дата|одата|оdata|gateway|segw', 'odata FIORI-10'],
     ['HTTP', 'http|rest|restful api*|json|xml|csrf', 'integration-http'],
@@ -57,9 +57,9 @@ const InterviewPlanner = (() => {
     ['Authorization', 'security|authori*|oauth*|sso|безопасност*|авторизац*|полномоч*', 'iam cds-security cloud-isolation TEST-06 ARCH-07'],
     ['IAM', 'iam|айам|business role*|бизнес рол*|authorization object*|объект* полномоч*|su53', 'iam'],
     ['App Authorization Variants', 'app authorization variant*|app authorisation variant*', 'IAM-08'],
-    ['BAdI', 'badi*|бади|se18|se19', 'extensions-badi ENH-01 ENH-12 ENH-14 RICEFW-03 CLOUD-14'],
+    ['BAdI', 'badi*|бади|se18|se19', 'extensions-badi extensions-runtime ENH-01 ENH-12 ENH-14 ENH-21 RICEFW-03 CLOUD-14'],
     ['Exits', 'user exit*|userexit*|customer exit*|smod|cmod|юзер экзит*', 'extensions-hooks ENH-12 ENH-14'],
-    ['Enhancement Framework', 'enhancement*|энхансмент*|расширени* abap|spau enh', 'extensions-source extensions-badi extensions-upgrade ENH-01 RICEFW-03'],
+    ['Enhancement Framework', 'enhancement*|энхансмент*|расширени* abap|spau enh', 'extensions-source extensions-badi extensions-runtime extensions-upgrade ENH-01 RICEFW-03'],
     ['Workflow', 'workflow*|воркфлоу|согласован*', 'extensions-workflow'],
     ['RICEFW', 'ricefw|wricef|ricef|smart forms|sapscript', 'extensions-scope RICEFW-08'],
     ['Adobe Forms', 'adobe form*|adobe interactive form*|adobe livecycle|адоб* форм*|pdf form*', 'forms'],
@@ -162,6 +162,7 @@ const InterviewPlanner = (() => {
       if (q.topic==='architect' && profile==='integration' && ['architect-data','architect-reliability'].includes(q.section)) score+=21;
       if (q.topic==='architect' && profile==='modernization' && q.section==='architect-change') score+=35;
       if (profile==='fiori' && q.topic==='odata') score+=33;
+      if (profile==='fiori' && q.topic==='ui5') score+=30;
       if (profile==='cloud' && q.topic==='odata') score+=17;
       if (role==='junior' && (q.level==='advanced' || q.senior)) score-=75;
       if (related.length) {

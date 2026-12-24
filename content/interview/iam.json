@@ -45,12 +45,12 @@
     "questionId": "IAM-04",
     "correct": false,
     "en": {
-      "question": "Can two partial authorizations combine to satisfy a single AUTHORITY-CHECK on both fields?",
+      "question": "The only grants are display for plant A and change for plant B. Can one AUTHORITY-CHECK on activity and plant allow a change in A?",
       "why": "At least one authorization must cover every field value tested together.",
       "probe": "Which positive case would you pair with the denied plant change?"
     },
     "ru": {
-      "question": "Могут ли два полномочия дополнить друг друга по полям в одной активной проверке AUTHORITY-CHECK?",
+      "question": "Разрешены только просмотр на заводе A и изменение на заводе B. Разрешит ли один AUTHORITY-CHECK по операции и заводу изменение на заводе A?",
       "why": "Все проверяемые значения должны одновременно входить хотя бы в одно полномочие по объекту.",
       "probe": "Какой разрешённый случай вы проверите вместе с запретом изменения на заводе A?"
     }

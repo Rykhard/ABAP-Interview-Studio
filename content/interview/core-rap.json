@@ -591,14 +591,14 @@
     "questionId": "ADV-10",
     "correct": false,
     "en": {
-      "question": "A custom RAP query matches 70 authorized rows and returns a page of 10. Should the requested total count be 10?",
-      "why": "The total count covers all authorized rows matching the filter before paging. This request has 70 matches.",
-      "probe": "How would you handle the same request if the client asked only for the count?"
+      "question": "Does GET_PAGE_SIZE return zero when the RAP query requests all rows without a page limit?",
+      "why": "The paging interface returns IF_RAP_QUERY_PAGING=>PAGE_SIZE_UNLIMITED. Check that constant explicitly. A page size of zero requests no rows.",
+      "probe": "How would you handle a request for the total without the data?"
     },
     "ru": {
-      "question": "Фильтру запроса RAP с собственной реализацией соответствуют 70 доступных строк. На странице выдано 10. Нужно ли вернуть 10 в качестве общего количества?",
-      "why": "Общее количество включает все разрешённые строки, прошедшие фильтр до разбивки на страницы. В данном случае их 70.",
-      "probe": "Как вы обработаете тот же запрос, если клиенту нужно только количество?"
+      "question": "Возвращает ли GET_PAGE_SIZE ноль, если запрос RAP запрашивает все строки без ограничения размера страницы?",
+      "why": "Интерфейс возвращает IF_RAP_QUERY_PAGING=>PAGE_SIZE_UNLIMITED. Сравните результат с этой константой. При нулевом размере страницы строки не запрашиваются.",
+      "probe": "Как обработать запрос на подсчёт строк без выдачи самих данных?"
     }
   },
   {

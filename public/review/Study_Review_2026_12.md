@@ -4,31 +4,40 @@ The library is for developers refreshing a topic before a technical conversation
 
 ## Published subject catalogue
 
-The [topic map](../study/Topic_Map.md) groups 455 questions into 18 topics and 72 sections across six subject areas. The English and Russian editions use the same IDs and source URLs. Each question appears once in the topic tree. Every topic offers optional practice and a reading path.
+The [topic map](../study/Topic_Map.md) groups 475 questions into 18 topics and 75 sections across six subject areas. The English and Russian editions share IDs and source URLs. Each question appears once in the topic tree. Every topic offers optional practice and a reading path.
 
 | Current check | English | Russian |
 | --- | ---: | ---: |
-| Questions with short answers, explanations, pitfalls and references | 455 | 455 |
-| Mean short answer length in words | 36.6 | 31.4 |
+| Questions with short answers, explanations, pitfalls and references | 475 | 475 |
+| Mean short answer length in words | 36.4 | 31.2 |
 | Longest short answer in words | 45 | 41 |
-| Reference notes across 468 question source URLs | 721 | 721 |
+| Reference notes across 480 question source URLs | 747 | 747 |
 | Questions with a worked code example | 189 | 189 |
-| Distinct code examples | 120 | 120 |
-| Guided lessons | 28 | 28 |
-| Multiple-choice scenarios with individual explanations | 156 | 156 |
-| Yes/no prompts with reasoning and follow-ups | 280 | 280 |
-| Prepared comparisons | 23 | 23 |
+| Code examples and walkthrough steps | 120 / 284 | 120 / 284 |
+| Guided lessons and steps | 32 / 154 | 32 / 154 |
+| Interactive examples and steps | 6 / 25 | 6 / 25 |
+| Multiple-choice scenarios with individual explanations | 160 | 160 |
+| Yes/no prompts with reasoning and follow-ups | 300 | 300 |
+| Prepared comparisons | 25 | 25 |
 | Live coding exercises | 119 | 119 |
 
 ## Explanation and enhancement review
 
-Starting from `905469e`, all 425 existing study IDs remain available. Fourteen new questions join two revised explanations in [ABAP enhancements](https://abap-interview-studio.pages.dev/#topic=extensions). The four sections cover classic exits, explicit and implicit enhancement options, BAdIs and upgrade or transaction boundaries. [Workflow and RICEFW](https://abap-interview-studio.pages.dev/#topic=workflow) has a separate route. Existing question links and earlier section bookmarks still work.
+The update retains all 425 study IDs from `905469e`. The [Enhancements, BAdIs and workflow](https://abap-interview-studio.pages.dev/#topic=extensions) topic contains 39 questions in seven sections. It includes 24 new questions on classic exits, explicit and implicit enhancement options, BAdI selection, instance lifetimes and transaction boundaries. The [earlier workflow link](https://abap-interview-studio.pages.dev/#topic=workflow) opens the approval section.
 
-[SAP Fiori and SAPUI5](https://abap-interview-studio.pages.dev/#topic=fiori) grew from 10 questions to 26. The additions include annotations, actions, view lifecycle, fragments, binding modes, OData V4 data access, field messages, rendering and tests. The practice bank gained eight multiple-choice scenarios and 32 yes/no prompts. The reading map now has 265 editorial groups and 23 prepared comparisons.
+The other 26 new questions bring the combined Fiori and UI5 bank to 36. [SAP Fiori](https://abap-interview-studio.pages.dev/#topic=fiori) covers floorplans, annotations, navigation and actions. [SAPUI5](https://abap-interview-studio.pages.dev/#topic=ui5) covers bindings, controllers, OData V4, messages, performance and testing. Each topic has 18 questions. The reading map links all 475 questions in 280 editorial groups.
 
-Review covered both languages of all 455 cards, including their short answers, worked explanations, pitfalls, reference notes and any follow-up criteria. Changes target misleading guidance, missing conditions and inconsistent examples. A RAP example distinguishes the transactional buffer from a database read. A BAdI example distinguishes active implementations from matching implementations. An SAPUI5 example shows what the promise from `requestContexts` resolves to. Separate troubleshooting scenarios now cover a failed background job, a duplicate posting after a timeout, a draft total, a Fiori field refresh and the response to a pricing action. The release preserves unaffected wording.
+The review covered both languages of all 475 cards, including their short answers, explanations, pitfalls, reference notes and any follow-up criteria. Of the 425 earlier cards, 30 needed copy or technical corrections and six more needed source changes alone. The 389 remaining cards retain their original wording. Every card uses the same updated reader. The emphasis marks technical names without changing the underlying text. More detail and code remain optional.
 
-The reader uses one explanation layout in both languages. Short answers, examples and caveats are visible together. Additional details stay optional. Identifiers remain selectable and searchable. Checks compare the displayed text, URLs, step order and linked questions with the source records and exercise light and dark layouts at phone and desktop widths.
+For example, the RAP material separates a read of the transactional buffer from a database read. The [BAdI example](https://abap-interview-studio.pages.dev/#q-ENH-17) explains what happens to a handle when a filter value changes. The [SAPUI5 create example](https://abap-interview-studio.pages.dev/#q-FIORI-36) follows an unsuccessful validation through correction and resubmission.
+
+## Guided study and verification
+
+All 28 earlier lessons have revised instructions. Four new lessons cover BAdI filters, class post-exits, dependent value help and a rejected UI5 create request. [Guided lessons](https://abap-interview-studio.pages.dev/#view=lessons) now supports filtering by topic and searching by term or linked question ID. Each step shows the effect on sample data. Six lessons also offer an interactive variation.
+
+The review of 120 paired code examples covered their stated prerequisites, lines, steps and expected outcomes. In particular, the PATCH example preserves a confirmed update even if the body cannot be decoded. The asynchronous RFC example distinguishes a single outstanding task from a coordinator storing several results. The release also adds 12 multiple-choice scenarios and 52 yes/no prompts. The review covered all 640 choices per language and their explanations, plus 300 rapid prompts, answer keys and follow-ups. Similar prompts now test separate decisions, such as selecting a form technology and diagnosing a failed delivery.
+
+The checks compare displayed text, URLs, step order and linked questions with the source records. Automated browser tests exercise light and dark layouts at phone and desktop widths. The lessons and exercises run locally with illustrative data. The review did not include SAP activation, ABAP Unit or ATC in a connected SAP system.
 
 ## Earlier releases
 

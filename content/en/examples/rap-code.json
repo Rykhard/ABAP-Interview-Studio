@@ -81,7 +81,10 @@
           4
         ],
         "label": "Keep the right instance",
-        "explanation": "The incoming transactional key keeps draft identity when present. Local mode is allowed here because the code belongs to this BO's own implementation."
+        "explanation": "The incoming transactional key keeps draft identity when present. Local mode is allowed here because the code belongs to this BO's own implementation.",
+        "questions": [
+          "RAP-09"
+        ]
       },
       {
         "lines": [
@@ -89,10 +92,7 @@
           7
         ],
         "label": "Check failed reads",
-        "explanation": "Not every requested key must produce a result row. Use the failure and message responses when continuing the surrounding handler.",
-        "questions": [
-          "RAP-09"
-        ]
+        "explanation": "Not every requested key must produce a result row. Use the failure and message responses when continuing the surrounding handler."
       }
     ],
     "outcome": "The next business rule uses the newly entered comment instead of an older database value.",
@@ -331,7 +331,10 @@
           4
         ],
         "label": "Clear the previous check result",
-        "explanation": "The empty state-area entry invalidates the old date message for this instance before the rule is evaluated again."
+        "explanation": "The empty state-area entry invalidates the old date message for this instance before the rule is evaluated again.",
+        "questions": [
+          "ADV-08"
+        ]
       },
       {
         "lines": [
@@ -356,7 +359,6 @@
         "label": "Point to the field to fix",
         "explanation": "The reported error is attached to this order and its EndDate field. After correction, the old state message is cleared and no replacement error is added.",
         "questions": [
-          "ADV-08",
           "SRAP-24"
         ]
       }
@@ -596,8 +598,7 @@
         "label": "Check this entity version",
         "explanation": "LocalLastChangedAt supports the consumer's optimistic update check for the entity.",
         "questions": [
-          "ADV-01",
-          "SRAP-09"
+          "ADV-01"
         ]
       },
       {
@@ -620,7 +621,8 @@
         "label": "Separate draft work from active data",
         "explanation": "Edit starts editing. Activate transfers the validated draft into the active buffer. Discard drops the draft and Resume continues editing it. Persistence requires a successful save.",
         "questions": [
-          "RAP-12"
+          "RAP-12",
+          "SRAP-09"
         ]
       }
     ],

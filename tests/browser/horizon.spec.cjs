@@ -1,6 +1,8 @@
 const {test, expect} = require('@playwright/test');
 const reading = require('../../content/reading.json');
-const fioriQuestions = require('../../content/en/questions/26-fiori-ui5.json').questions;
+const topicQuestions = id => require('../../content/ru/topics.json').find(topic=>topic.id===id)
+  .sections.flatMap(section=>section.questionIds);
+const fioriQuestions = topicQuestions('fiori');
 const skills = require('../../content/curriculum.json').skills;
 
 async function fits(page) {

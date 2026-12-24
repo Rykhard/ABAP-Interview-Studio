@@ -619,14 +619,14 @@
     "questionId": "RICEFW-08",
     "correct": false,
     "en": {
-      "question": "A preview renders the invoice PDF correctly. Does that confirm successful delivery to the customer’s mailbox?",
-      "why": "Rendering checks the form and its data. Delivery also depends on the output trigger, recipient and mail processing.",
-      "probe": "If the customer receives two copies, where would you check for repeated output requests?"
+      "question": "Should you choose Adobe Forms for an invoice solely because the customer wants a PDF?",
+      "why": "First check which form technologies the application supports, its output channels and the rendering setup.",
+      "probe": "When would you keep an existing Smart Form?"
     },
     "ru": {
-      "question": "В предпросмотре PDF счёта выглядит верно. Подтверждает ли это доставку письма в почтовый ящик клиента?",
-      "why": "Предпросмотр позволяет проверить форму и данные. Для доставки важны также правило отправки, адрес получателя и обработка почты.",
-      "probe": "Если клиент получил две копии, где проверить повторные запросы на отправку?"
+      "question": "Достаточно ли требования выдавать счёт в PDF, чтобы выбрать Adobe Forms?",
+      "why": "Сначала проверьте, какие технологии форм поддерживает приложение, как отправляется документ и что нужно для его формирования.",
+      "probe": "Когда вы оставите существующую форму Smart Forms?"
     }
   },
   {

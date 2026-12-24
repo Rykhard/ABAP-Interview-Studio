@@ -304,6 +304,151 @@ Run the test again with different source and target currencies.
 - [Cloud BAdIs for key users and developers](https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/16de0a05b7b54d8f9471b8ae85bde29d.html) - Check which tool SAP specifies for each extensibility model.
 - [Custom Logic in SAP S/4HANA Cloud Public Edition](https://help.sap.com/docs/SAP_S4HANA_CLOUD/186460fdc35a4b64a713da9bb00deb1e/3aa57e5b9a9f46218ef8cc38d703c8f4.html) - Check which released extensions are available in the Custom Logic app.
 
+## ENH-15 Why can sy-subrc be 4 after CALL CUSTOMER-FUNCTION even when the exit is inactive?
+
+**Level:** Advanced
+
+**Short answer:** An inactive function exit leaves sy-subrc unchanged. The value 4 can come from an earlier statement. Check the return code immediately before the call and confirm activation in CMOD.
+
+**Reasoning and example:** A READ TABLE misses an item and sets sy-subrc to 4. The next statement calls an inactive exit, so the caller still sees 4. If skipping the exit counts as success, the caller can explicitly set sy-subrc to 0 before the call.
+
+**Avoid this mistake:** A zero return code alone cannot prove that the exit ran. Use a breakpoint in the customer include.
+
+**Read and verify this answer:**
+
+- [ABAP keyword documentation for CALL CUSTOMER-FUNCTION](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-customer-function) - Check how activation affects sy-subrc and how a caller can handle an optional exit.
+
+## ENH-16 A field in a screen exit resets after Enter. What do you trace?
+
+**Level:** Advanced
+
+**Short answer:** Trace the value from the subscreen back to the main program in PAI, then back to the subscreen in PBO. Check the parameters of both function exits.
+
+**Reasoning and example:** Change the delivery zone from A to B. In PAI (Process After Input), confirm that the main program receives B. If the next PBO (Process Before Output) sends A, trace where the program overwrote B between those steps.
+
+**Avoid this mistake:** The main program and the customer subscreen have separate global data. Identical field names do not transfer values.
+
+**Read and verify this answer:**
+
+- [How SAP screen exits exchange data at PBO and PAI](https://help.sap.com/docs/ABAP_PLATFORM_NEW/2b28ffa716c24348903f8ffbfeb81df8/c819763443b111d1896f0000e8322d00.html) - Follow the two SAP function exits that move data into and out of a customer subscreen.
+
+## ENH-17 Why does a kernel BAdI keep applying the first item’s rule after the filter value changes?
+
+**Level:** Advanced
+
+**Short answer:** GET BADI selects implementations for the supplied filters. CALL BADI uses that selection. When the next item needs a different filter, get the corresponding BAdI reference before calling the method.
+
+**Reasoning and example:** A loop processes deliveries to Germany and then France. The caller selected the German rule before the loop. Changing the country variable to FR leaves the same rule selected. Run GET BADI with FR before checking the French delivery.
+
+**Avoid this mistake:** Testing only orders with one destination hides the bug. Reverse the order of the destinations and check both results.
+
+**Read and verify this answer:**
+
+- [ABAP kernel selection with GET BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi) - Locate the point where filter values determine the selected implementations.
+- [ABAP keyword documentation for CALL BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi) - Check which implementations a call through an existing reference reaches.
+
+## ENH-18 Does each GET BADI create a fresh instance of the implementation class?
+
+**Level:** Advanced
+
+**Short answer:** The BAdI definition controls instance creation. It can request a new instance each time, reuse one within the internal session, or reuse one per implementation class and context object.
+
+**Reasoning and example:** An implementation stores a running total for an order. With context-dependent instantiation, pass the same IF_BADI_CONTEXT object to GET BADI for that order’s items. Give the next order its own context so its total starts separately.
+
+**Avoid this mistake:** Two context objects carrying the same order number still have different identities. Creating one per item can split the total.
+
+**Read and verify this answer:**
+
+- [Creation and reuse of BAdI implementation instances](https://help.sap.com/docs/ABAP_PLATFORM_NEW/46a2cfc13d25463b8b9a3d2a3c3ba0d9/b2e736429ed2ac04e10000000a1550b0.html) - Compare all three instantiation modes and the role of object identity.
+- [ABAP kernel selection with GET BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi) - See how GET BADI accepts the context reference.
+
+## ENH-19 How can a multiple-use BAdI collect messages from several checks?
+
+**Level:** Advanced
+
+**Short answer:** Pass a message table as CHANGING and let each implementation append its findings. Multiple-use BAdI methods cannot declare EXPORTING or RETURNING parameters because several implementations can contribute to one call.
+
+**Reasoning and example:** One check reports a missing plant and another reports an invalid date. The caller inspects the combined table after CALL BADI. If both checks fail, both messages should be present regardless of the order of execution.
+
+**Avoid this mistake:** Clearing the table at the start of a check erases messages already collected by another implementation.
+
+**Read and verify this answer:**
+
+- [Single and multiple use of a BAdI](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/46a2cfc13d25463b8b9a3d2a3c3ba0d9/e45c3642eca5033be10000000a1550b0.html) - Check the restrictions on method signatures and how CHANGING values pass between implementations.
+
+## ENH-20 Who controls the call order of multiple-use kernel BAdI implementations?
+
+**Level:** Advanced
+
+**Short answer:** Check whether BADI_SORTER defines an order for this BAdI. Without an explicit ordering rule, design independent implementations. If one calculation needs the result of another, make that sequence explicit in the caller.
+
+**Reasoning and example:** Start with 100. A surcharge adds 10 and a discount removes 10%. Applying the surcharge first gives 99. Applying the discount first gives 100. If the order matters, model separate pricing steps in the application you control.
+
+**Avoid this mistake:** A repeatable sequence in the debugger does not guarantee that the framework will honor your pricing rule.
+
+**Read and verify this answer:**
+
+- [ABAP keyword documentation for CALL BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi) - Read how BADI_SORTER can determine call order for a particular BAdI.
+
+## ENH-21 What happens when CALL BADI reaches a new method missing from an older implementation?
+
+**Level:** Advanced
+
+**Short answer:** By default, the missing kernel BAdI method behaves like an empty method. EXPORTING and RETURNING parameters passed by value are initialized. Other actual parameters stay unchanged. With DEFAULT FAIL, the call raises CX_SY_DYN_CALL_ILLEGAL_METHOD.
+
+**Reasoning and example:** A single-use BAdI gains an approval method without DEFAULT FAIL. An older implementation lacks the method. The caller receives an initial flag, which looks like a rejection. Check the implementing class before investigating the approval rule.
+
+**Avoid this mistake:** A fallback class cannot fill in this missing method. GET BADI already selected the older implementation.
+
+**Read and verify this answer:**
+
+- [ABAP keyword documentation for CALL BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/call-badi) - Check the rule for a method added after the implementation was written.
+- [ABAP kernel selection with GET BADI](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/get-badi) - Check when the selection process considers the fallback class.
+- [ABAP interface methods and DEFAULT](https://help.sap.com/docs/abap-cloud/abap-keywords/methods-default?version=latest) - Compare DEFAULT IGNORE and DEFAULT FAIL for a missing method in a BAdI interface.
+
+## ENH-22 When do you add STATIC to ENHANCEMENT-POINT?
+
+**Level:** Advanced
+
+**Short answer:** Use STATIC for a point intended to extend declarations. Leave it out for executable logic.
+
+**Reasoning and example:** A classic report provides one point for declaring an extra field and another for deriving its value. Add the field at the static point. Calculate its value at the executable point once the input is available.
+
+**Avoid this mistake:** STATIC describes the enhancement option. It does not give a local variable the lifetime of a variable declared with STATICS.
+
+**Read and verify this answer:**
+
+- [ABAP keyword documentation for ENHANCEMENT-POINT](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/enhancement-point) - Compare the purpose of static and executable enhancement points.
+
+## ENH-23 How do pre-exit, post-exit and overwrite-exit enhancements differ for a class method?
+
+**Level:** Core
+
+**Short answer:** A pre-exit runs before the original method body. A post-exit runs after normal completion. An overwrite-exit replaces the original body. Use the smallest change that preserves the required standard behavior.
+
+**Reasoning and example:** A standard method calculates a shipping date and checks the factory calendar. To record the calculated date, use a post-exit if the result is available there. An overwrite would also take responsibility for the calendar check.
+
+**Avoid this mistake:** An overwrite-exit cannot coexist with a pre-exit or post-exit for the same method.
+
+**Read and verify this answer:**
+
+- [Class enhancements and post-method behavior](https://help.sap.com/docs/ABAP_PLATFORM_1909/bd833c8355f34e96a6e83096b38bf192/584fb541d3d52d31e10000000a155106.html) - Compare the three class enhancement methods and the combinations SAP allows.
+
+## ENH-24 Does a class post-exit still run after RETURN or an exception?
+
+**Level:** Advanced
+
+**Short answer:** On ABAP Platform 2025, an early RETURN from the original method still triggers its post-exit. An exception that leaves the method skips the post-exit. An implicit enhancement just before ENDMETHOD misses both paths.
+
+**Reasoning and example:** An availability check returns immediately for a cached result. Its post-exit can record that lookup. If the check instead raises an exception that propagates to the caller, record the failure in the caller’s error handling.
+
+**Avoid this mistake:** A post-exit is an unreliable place for cleanup that must run even when the original method fails.
+
+**Read and verify this answer:**
+
+- [Class enhancements and post-method behavior](https://help.sap.com/docs/ABAP_PLATFORM_1909/bd833c8355f34e96a6e83096b38bf192/584fb541d3d52d31e10000000a155106.html) - Check the release-specific behavior for early exits and propagated exceptions.
+- [ABAP keyword documentation for RETURN](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/return) - Trace where execution resumes after RETURN leaves a method.
+
 ## RICEFW-05 How would you design a reliable interface?
 
 **Level:** Advanced
@@ -641,3 +786,6 @@ I also check Business Partner integration prerequisites and compatibility mechan
 - [Cloud BAdIs for key users and developers](https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/16de0a05b7b54d8f9471b8ae85bde29d.html)
 - [Custom Logic in SAP S/4HANA Cloud Public Edition](https://help.sap.com/docs/SAP_S4HANA_CLOUD/186460fdc35a4b64a713da9bb00deb1e/3aa57e5b9a9f46218ef8cc38d703c8f4.html)
 - [SAP upgrade adjustment sequence](https://help.sap.com/docs/SLTOOLSET/2aca9192b1f0444ba0d3557ff4e16306/46ebfbd34e3c46918ab73cc6919971f2.html)
+- [How SAP screen exits exchange data at PBO and PAI](https://help.sap.com/docs/ABAP_PLATFORM_NEW/2b28ffa716c24348903f8ffbfeb81df8/c819763443b111d1896f0000e8322d00.html)
+- [Creation and reuse of BAdI implementation instances](https://help.sap.com/docs/ABAP_PLATFORM_NEW/46a2cfc13d25463b8b9a3d2a3c3ba0d9/b2e736429ed2ac04e10000000a1550b0.html)
+- [Class enhancements and post-method behavior](https://help.sap.com/docs/ABAP_PLATFORM_1909/bd833c8355f34e96a6e83096b38bf192/584fb541d3d52d31e10000000a155106.html)

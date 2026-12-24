@@ -24,7 +24,7 @@ function searchContext() {
       question('A-02', 'AIF mapping', 'A sequence of checks', 'Save a remote message'),
       question('A-03', 'Wrap a BAPI', 'Legacy call'), question('A-04', 'Choose an API', 'Released interface')],
     topicFamilies: [], curriculum: {questions: {}},
-    studioLocale: 'en', alternateSearchData: () => ({'study-data': []}), compareStudyIds: new Intl.Collator('en',{numeric:true}).compare,
+    studioLocale: 'en', uiLabel: label => label, alternateSearchData: () => ({'study-data': []}), compareStudyIds: new Intl.Collator('en',{numeric:true}).compare,
     lessonsByQuestion: new Map(), visualsByQuestion: new Map(),
   });
   vm.runInContext(fs.readFileSync('src/shared/search-terms.js', 'utf8'), context);

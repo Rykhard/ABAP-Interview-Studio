@@ -1,7 +1,10 @@
 const {test, expect} = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
-const fioriQuestions = require('../../content/en/questions/26-fiori-ui5.json').questions;
+const topicQuestions = id => require('../../content/ru/topics.json').find(topic=>topic.id===id)
+  .sections.flatMap(section=>section.questionIds);
+const fioriQuestions = topicQuestions('fiori');
+const ui5Questions = topicQuestions('ui5');
 const modules = require('../../content/curriculum.json');
 
 const listen = page => {
@@ -25,8 +28,8 @@ for (const [locale, width] of [['ru', 320], ['en', 768], ['ru', 1366]]) {
     await expect(page.locator('.topic-card')).toHaveCount(modules.paths.length);
     await expect(page.locator('.topic-card').first()).toBeInViewport();
     await fits(page);
-    await page.locator('.topic-card[data-open=fiori]').click();
-    await expect(page.locator('.quick-row')).toHaveCount(fioriQuestions.length);
+    await page.locator('.topic-card[data-open=ui5]').click();
+    await expect(page.locator('.quick-row')).toHaveCount(ui5Questions.length);
     await expect(page.locator('#quickReview')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#q-FIORI-09 .row-summary')).toContainText('JSONModel');
     await fits(page);
@@ -40,10 +43,10 @@ for (const [locale, width] of [['ru', 320], ['en', 768], ['ru', 1366]]) {
     await expect(page.locator('.row-summary')).toHaveCount(0);
     await page.locator('#expandAll').click();
     const full = page.locator('.question-group article');
-    await expect(full).toHaveCount(Math.min(20, fioriQuestions.length));
-    for (let count=20; count<fioriQuestions.length; count+=20) {
+    await expect(full).toHaveCount(Math.min(20, ui5Questions.length));
+    for (let count=20; count<ui5Questions.length; count+=20) {
       await page.locator('#moreAnswers').click();
-      await expect(full).toHaveCount(Math.min(count+20, fioriQuestions.length));
+      await expect(full).toHaveCount(Math.min(count+20, ui5Questions.length));
     }
     await expect(page.locator('#moreAnswers')).toHaveCount(0);
     await page.locator('#quickReview').click();
@@ -75,6 +78,10 @@ for (const locale of ['en', 'ru']) {
       'SELECT SINGLE':'SQL-08', 'FAE':'SQL-02', '@UI.lineItem':'FIORI-03', 'submitBatch':'FIORI-10',
       'user exit vs BAdI':'RICEFW-03', 'отличие юзер экзитов от бади':'RICEFW-03',
       'явные и неявные расширения':'RICEFW-04', 'имплисит эксплисит':'RICEFW-04',
+      'sy-subrc':'BASE-05', 'screen exit':'ENH-04', 'screen exit field resets':'ENH-16',
+      'BAdI filter':'ENH-08', 'BAdI filter changes':'ENH-17', 'post method return':'ENH-24',
+      'Flexible Column Layout':'FIORI-27', 'UI.FieldGroup':'FIORI-28', 'i18n':'FIORI-32',
+      '$$updateGroupId':'FIORI-35', 'createCompleted':'FIORI-36',
       'customer exit':'ENH-03', 'бади':'ENH-05', 'SMOD CMOD':'ENH-03', 'EXIT_SAPMV45A_003':'ENH-04',
       'ENHANCEMENT-SECTION':'ENH-10', 'энхансменты':'ENH-01', 'SPAU_ENH':'ENH-13',
       'справка по значениям':'FIORI-06', 'список значений':'FIORI-06',
@@ -308,7 +315,7 @@ for (const locale of ['en','ru']) {
     const visible=await cards.evaluateAll(nodes=>nodes.map(node=>[node.dataset.open,parseInt(node.querySelector('.card-count').textContent,10)]));
     const menu=await page.locator('.nav-topic').evaluateAll(nodes=>nodes.map(node=>[node.dataset.topic,Number(node.querySelector('.nav-count').textContent)]));
     expect(menu.filter(([,n])=>n>0)).toEqual(visible);
-    const coreCount=fioriQuestions.filter(q=>modules.questions[q.id].level==='Core').length;
+    const coreCount=fioriQuestions.filter(id=>modules.questions[id].level==='Core').length;
     expect(menu).toContainEqual(['fiori',coreCount]);
     expect(menu).toContainEqual(['architect',0]);
     await page.locator('.nav-topic[data-topic=fiori]').click();

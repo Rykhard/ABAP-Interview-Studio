@@ -8,21 +8,6 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def translate_ui(source, translations):
-    # Phrases are authored presentation fragments. Word boundaries protect
-    # identifiers, selectors, file names and technical enum values.
-    pattern = re.compile(r'(?<![\w.\-/])(?:' + '|'.join(re.escape(key) for key in sorted(translations, key=len, reverse=True)) + r')(?![\w.\-/])')
-    return pattern.sub(lambda match: translations[match.group()], source)
-
-
-def translate_app(source, root, translations):
-    for item in read_json(root/'content/ru/source.json'):
-        if item['from'] not in source:
-            raise ValueError('Stale localized UI expression: ' + item['from'])
-        source=source.replace(item['from'], item['to'])
-    return translate_ui(source, translations)
-
-
 def localized_payloads(root, modules, topics, examples, lessons, quizzes, visuals):
     locale = root / 'content/ru'
     def collection(directory):

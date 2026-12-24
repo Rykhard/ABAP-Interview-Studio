@@ -442,6 +442,159 @@ If the formatter test passes but the page is wrong, inspect the route, field bin
 - [Unit testing a formatter with QUnit](https://learning.sap.com/courses/advanced-sapui5-development/performing-unit-tests-with-qunit_a0276b9b-1753-423c-b4a6-5e42376d0c8b) - Review a unit test with an isolated formatter and explicit assertions.
 - [Integration testing with OPA5](https://learning.sap.com/courses/advanced-sapui5-development/performing-integration-tests-with-one-page-acceptance-opa5-tests_da92f900-b08f-4ec2-bd3d-5c7184ce6927) - Trace how waitFor locates controls and checks the expected outcome in an integration test.
 
+## FIORI-27 When would you use Flexible Column Layout in SAP Fiori elements?
+
+**Level:** Core
+
+**Short answer:** Use it when people switch between a list and the details of several records. A wide screen can show both pages side by side. On a phone, the next page takes over the available space.
+
+**Reasoning and example:** A buyer checks delivery dates on several orders. Keep the List Report open in the first column and show the selected order’s Object Page in the second.
+
+For a wide item table, let the buyer expand the detail page to full screen.
+
+**Avoid this mistake:** Test the Back action on a narrow screen. A workflow that requires both pages to be visible at once breaks there.
+
+**Read and verify this answer:**
+
+- [Flexible Column Layout in Fiori elements](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/e762257125b34513b0859faa1610b09e.html) - Compare list and detail navigation with full-screen behavior.
+- [Layout behavior on small screens](https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/3b9f760da5b64adf8db7f95247879086.html) - Check how the active column changes on a small screen.
+
+## FIORI-28 Why is a field group missing from a Fiori elements Object Page?
+
+**Level:** Advanced
+
+**Short answer:** Check the link between the facet and the group. In ABAP CDS, @UI.fieldGroup collects the fields. Set @UI.facet to type #FIELDGROUP_REFERENCE and match its targetQualifier to the group’s qualifier.
+
+**Reasoning and example:** Group Street and City under the qualifier Delivery. Set the facet’s targetQualifier to Delivery. In the exposed annotations, look for a reference to @UI.FieldGroup#Delivery on the correct entity.
+
+If the reference is present, check whether the facet or its fields are hidden.
+
+**Avoid this mistake:** A facet ID identifies the facet itself. Giving it the same ID as the group does not set the target.
+
+**Read and verify this answer:**
+
+- [Field groups and object page facets](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/7d7a0c467e944ac8bcac751f8ab1e342.html) - Follow the reference from UI.Facets to a qualified UI.FieldGroup in ABAP CDS and XML.
+
+## FIORI-29 How do you show a plant code and its name together in Fiori elements?
+
+**Level:** Core
+
+**Short answer:** Common.Text links the code to its description. UI.TextArrangement sets the display order. In a read-only OData V4 field, use TextLast for the code first or TextFirst for the name first.
+
+**Reasoning and example:** For Plant 1000, let Common.Text point to PlantName. With PlantName set to Berlin, TextLast shows 1000 (Berlin). If only 1000 appears, check the text path in the metadata and the value returned for that row.
+
+**Avoid this mistake:** The value help dialog can use annotations from a different entity. Its display can differ from the field on the page.
+
+**Read and verify this answer:**
+
+- [Text arrangement and field control in OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f49a0f7eaafe444daf4cd62d48120ad0.html?locale=en-US&state=PRODUCTION&version=1.146) - Compare text arrangements for display fields and the value help dialog.
+
+## FIORI-30 Fiori elements highlights the status field. How do you flag the whole table row?
+
+**Level:** Advanced
+
+**Short answer:** Set UI.Criticality on the UI.LineItem collection and point it to a property on each row. Criticality on a single UI.DataField affects just that field.
+
+**Reasoning and example:** Expose DeliveryCriticality alongside DeliveryStatus. Return 1 for an overdue delivery and 3 for an on-time delivery. Check the annotation target and both values in the response.
+
+The table can now mark each row while the status text explains why.
+
+**Avoid this mistake:** A business status code can have a different meaning from the criticality value. Map it explicitly and keep the status text visible.
+
+**Read and verify this answer:**
+
+- [Highlighting table rows by criticality](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/0d501b16e43d45d0a19ae54a3be883d3.html) - Compare criticality on the collection and on a single field. Check the supported values.
+
+## FIORI-31 Why can a user edit a field on the Object Page but only read it in the table?
+
+**Level:** Advanced
+
+**Short answer:** In Fiori elements for OData V4, check Common.FieldControl on the property and where the field is used. A UI.LineItem entry can restrict editing in the table while a UI.FieldGroup on the form allows it.
+
+**Reasoning and example:** The order note is editable in the service. In edit mode, check whether the table’s data field has ReadOnly. Compare it with the form. If the property uses a dynamic field control path, inspect the control value for the same order.
+
+**Avoid this mistake:** An editable control cannot grant update permission. The service must still check whether the user may change the order.
+
+**Read and verify this answer:**
+
+- [Text arrangement and field control in OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f49a0f7eaafe444daf4cd62d48120ad0.html?locale=en-US&state=PRODUCTION&version=1.146) - Check field control on the property and on individual uses in UI.LineItem and UI.FieldGroup.
+
+## FIORI-32 How do you translate a message that includes an order number in SAPUI5?
+
+**Level:** Core
+
+**Short answer:** Store the complete sentence in an i18n resource bundle with a {0} placeholder. In the controller, call getText with the key and an array containing the order number. Each translation can position the number naturally.
+
+**Reasoning and example:** Give orderSaved the English text “Order {0} saved”. For an asynchronous ResourceModel, await getResourceBundle() first. Calling bundle.getText("orderSaved", [orderId]) with orderId 4711 returns “Order 4711 saved”.
+
+**Avoid this mistake:** Concatenating translated fragments around the number fixes the word order and can produce an awkward translation.
+
+**Read and verify this answer:**
+
+- [Resource models and text placeholders](https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-a-resource-model_da9e4eef-3a80-4db7-b23f-e318ffd6a5e7) - Check how getText replaces indexed placeholders and how to obtain the resource bundle.
+
+## FIORI-33 How do you combine AND and OR in a list filter in SAPUI5?
+
+**Level:** Core
+
+**Short answer:** Nest sap.ui.model.Filter objects. Use and: false for alternatives inside one group, then and: true to combine that group with a required condition. Apply the outer filter to the list binding.
+
+**Reasoning and example:** Show open orders where the search term matches either the customer name or the city. Combine the two Contains filters with OR. Then combine that result with Status equal to Open using AND.
+
+Test a closed order in a matching city. It must stay out of the list.
+
+**Avoid this mistake:** A single OR across all three conditions also admits closed orders and open orders that miss the search term.
+
+**Read and verify this answer:**
+
+- [SAPUI5 Filter API](https://ui5.sap.com/#/api/sap.ui.model.Filter) - See the Filter constructor options for nested filters and the and flag.
+
+## FIORI-34 Why can a saved UI adaptation break after an app update in SAPUI5?
+
+**Level:** Advanced
+
+**Short answer:** Check whether the affected controls still have the same stable IDs. SAPUI5 flexibility uses IDs to find adaptation targets. Give the view and its controls explicit IDs and keep them stable across releases.
+
+**Reasoning and example:** A key user moved the supplier field. Keep its local XML ID supplier and its view ID unchanged. In the controller, use this.byId("supplier"). For a control created in JavaScript, the view’s createId adds its prefix.
+
+**Avoid this mistake:** A generated runtime ID can change when a different control is created first. Copying that ID from the DOM makes tests and lookups fragile.
+
+**Read and verify this answer:**
+
+- [Stable IDs in SAPUI5](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f51dbb78e7d5448e838cdc04bdf65403.html?locale=en-US&state=PRODUCTION&version=1.154) - Review stable IDs for views, controls, flexibility changes and local lookup.
+
+## FIORI-35 How do you load OData V4 data automatically but send edits only on Save in SAPUI5?
+
+**Level:** Advanced
+
+**Short answer:** Use $$groupId for reads and $$updateGroupId for writes. Keep reads in $auto. Assign edits to an application group with SubmitMode.API and call submitBatch for that group on Save.
+
+**Reasoning and example:** Set $$updateGroupId to orderEdit on the binding that owns the order changes. Edit the note and inspect the network traffic. The update should wait until the app calls model.submitBatch("orderEdit").
+
+Then check for service errors and any changes still pending in that group.
+
+**Avoid this mistake:** Two editors sharing the same update group can submit each other’s pending changes. Give independent Save actions separate groups.
+
+**Read and verify this answer:**
+
+- [SAPUI5 OData V4 batch control](https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120) - Check binding group IDs, submission modes and the scope of submitBatch.
+
+## FIORI-36 SAPUI5 received an OData V4 validation error. Why is context.created() still pending?
+
+**Level:** Advanced
+
+**Short answer:** A validation error leaves the new row transient. The created() promise stays pending so the user can correct it. Show the service message and, for SubmitMode.API, submit the same update group again.
+
+**Reasoning and example:** The server rejects a quantity of 0. Check the createCompleted event for this attempt and show the error. Change the quantity to 2 on the original context and call submitBatch again. When creation succeeds, the original created() promise resolves.
+
+Deleting the transient row instead cancels creation and rejects the promise.
+
+**Avoid this mistake:** Calling create again adds a second transient row. Both rows could be submitted on the next save.
+
+**Read and verify this answer:**
+
+- [Creating an entity with the OData V4 model](https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/c9723f8265f644af91c0ed941e114d46.html) - Follow a transient context through a failed POST, correction and retry.
+
 ## Official references
 
 - [SAP Learning on SAP Fiori development](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-sap-fiori-development_e7330fcf-e183-495b-8485-1b53b23595d6)
@@ -485,3 +638,12 @@ If the formatter test passes but the page is wrong, inspect the route, field bin
 - [Choosing a table in SAPUI5 for a large result set](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/148892ff9aea4a18b912829791e38f3e.html)
 - [Unit testing a formatter with QUnit](https://learning.sap.com/courses/advanced-sapui5-development/performing-unit-tests-with-qunit_a0276b9b-1753-423c-b4a6-5e42376d0c8b)
 - [Integration testing with OPA5](https://learning.sap.com/courses/advanced-sapui5-development/performing-integration-tests-with-one-page-acceptance-opa5-tests_da92f900-b08f-4ec2-bd3d-5c7184ce6927)
+- [Flexible Column Layout in Fiori elements](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/e762257125b34513b0859faa1610b09e.html)
+- [Layout behavior on small screens](https://help.sap.com/docs/SAPUI5/7d0efeaa9ccd4731afb386284cfdc3a9/3b9f760da5b64adf8db7f95247879086.html)
+- [Field groups and object page facets](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/7d7a0c467e944ac8bcac751f8ab1e342.html)
+- [Text arrangement and field control in OData V4](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f49a0f7eaafe444daf4cd62d48120ad0.html?locale=en-US&state=PRODUCTION&version=1.146)
+- [Highlighting table rows by criticality](https://help.sap.com/docs/ABAP_PLATFORM_NEW/468a97775123488ab3345a0c48cadd8f/0d501b16e43d45d0a19ae54a3be883d3.html)
+- [Resource models and text placeholders](https://learning.sap.com/courses/developing-uis-with-sapui5-1/working-with-a-resource-model_da9e4eef-3a80-4db7-b23f-e318ffd6a5e7)
+- [SAPUI5 Filter API](https://ui5.sap.com/#/api/sap.ui.model.Filter)
+- [Stable IDs in SAPUI5](https://help.sap.com/docs/SAPUI5/b2f662dd9d7a4ec680056733050b4d34/f51dbb78e7d5448e838cdc04bdf65403.html?locale=en-US&state=PRODUCTION&version=1.154)
+- [Creating an entity with the OData V4 model](https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/c9723f8265f644af91c0ed941e114d46.html)

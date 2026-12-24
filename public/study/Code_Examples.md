@@ -408,7 +408,7 @@ ENDLOOP.
 
 ## Fresh input for each calculator test
 
-Both test orders must give the same results.
+Run the tests in either order. The expected totals stay 100 and 0.
 
 Questions: [DEVCORE-04](https://abap-interview-studio.pages.dev/#q-DEVCORE-04)
 
@@ -541,7 +541,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], function (Controller) {
 **Read it step by step:**
 
 1. **Register in onInit** (lines 4, 5, 6): The controller subscribes once on the component’s event bus. Rendering the view again adds no listeners.
-2. **Refresh the binding** (lines 9, 10): The final argument to subscribe sets this inside _refresh to the controller, so byId can find the table.
+2. **Refresh the binding** (lines 6, 9, 10): The final argument to subscribe sets this inside _refresh to the controller, so byId can find the table.
 3. **Remove the same listener** (lines 13, 14): Reuse the channel, event, function and listener instance. Calling bind again here would create a different function.
 
 **What happens:** One Changed event on the Orders channel calls _refresh once for this view, even after several renders.
@@ -1998,6 +1998,7 @@ DATA failure TYPE REF TO cx_root.
 DATA cleanup_failure TYPE REF TO cx_root.
 DATA status_code TYPE i.
 DATA response_text TYPE string.
+DATA body_warning TYPE REF TO cx_web_message_error.
 
 TRY.
     client = cl_web_http_client_manager=>create_by_http_destination(
@@ -2014,7 +2015,12 @@ TRY.
       i_method = if_web_http_client=>patch i_timeout = co_timeout ).
     DATA(ls_status) = response->get_status( ).
     status_code = ls_status-code.
-    response_text = response->get_text( ).
+    IF status_code <> 204.
+      TRY.
+          response_text = response->get_text( ).
+        CATCH cx_web_message_error INTO body_warning.
+      ENDTRY.
+    ENDIF.
   CATCH cx_web_http_client_error cx_web_message_error INTO failure.
 ENDTRY.
 
@@ -2024,18 +2030,17 @@ IF client IS BOUND.
     CATCH cx_web_http_client_error INTO cleanup_failure.
   ENDTRY.
 ENDIF.
-DATA(change_confirmed) = xsdbool(
-  failure IS NOT BOUND AND ( status_code = 200 OR status_code = 204 ) ).
+DATA(change_confirmed) = xsdbool( status_code = 200 OR status_code = 204 ).
 ```
 
 **Read it step by step:**
 
-1. **Prepare the CSRF session** (lines 16, 17, 18, 19): Keep cookies on the same client. SET_CSRF_TOKEN sends HEAD and stores the token; this endpoint must support that handshake. Set the modifying body afterward.
-2. **Protect the version and describe the change** (lines 20, 21, 22, 23): Forward the actual ETag in If-Match. This API changes only note; its JSON Merge Patch media type explicitly defines that meaning.
-3. **Inspect the server outcome** (lines 24, 25, 26, 27, 28, 29): 200/204 confirm this API operation. 412 means the version is stale; read again and resolve the conflict. A timeout leaves the business result uncertain.
-4. **Close without hiding the first error** (lines 32, 33, 34, 35, 36, 37, 38, 39): Both normal and exceptional paths close the client. Return status/body, the primary failure and any cleanup failure to the surrounding adapter.
+1. **Prepare the CSRF session** (lines 17, 18, 19, 20): Keep cookies on the same client. SET_CSRF_TOKEN sends HEAD and stores the token; this endpoint must support that handshake. Set the modifying body afterward.
+2. **Protect the version and describe the change** (lines 21, 22, 23, 24): Forward the actual ETag in If-Match. This API changes only note; its JSON Merge Patch media type explicitly defines that meaning.
+3. **Inspect the server outcome** (lines 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35): Save the status before reading the body. Skip the body for 204. If decoding fails after a 200, keep body_warning separate from the confirmed change.
+4. **Close without hiding the first error** (lines 38, 39, 40, 41, 42, 43, 44): Close the client. Pass the status, body, primary failure, body warning and cleanup failure to the caller separately.
 
-**What happens:** change_confirmed is true only for the API's documented completed-change statuses. Do not parse an empty 204 response as JSON.
+**What happens:** This API confirms a change with 200 or 204. A 412 calls for a fresh read and conflict resolution. After a timeout, check the remote state before retrying.
 
 **Scope:** This is not a universal OData payload: use the real service media type and field names. An OData ETag can be weak under OData concurrency rules; preserve its exact value. Do not use If-Match * to hide conflicts. If HEAD/token handling differs, follow that service's supported flow. SET_CSRF_TOKEN performs another request; configure its applicable connection limits separately. A failed close or local ROLLBACK cannot undo a remote change. No automatic PATCH replay.
 
@@ -2538,7 +2543,7 @@ Starting the task and receiving its result happen at different times.
 
 Questions: [RFC-06](https://abap-interview-studio.pages.dev/#q-RFC-06), [RFC-07](https://abap-interview-studio.pages.dev/#q-RFC-07)
 
-**Where this belongs:** Classic ABAP class excerpts. Custom remote FM Z_CALCULATE_PACKAGE exports EV_TOTAL. on_end has one importing character-like task_name parameter; task_id, callback_done, result_code and total are class attributes. The caller permits only a bounded number of active tasks.
+**Where this belongs:** These two classic ABAP excerpts assume one outstanding task. Z_CALCULATE_PACKAGE exports EV_TOTAL. The public callback on_end has one required parameter, IMPORTING task_name TYPE clike. The class holds task_id, callback_done, result_code and total.
 
 ```abap
 CALL FUNCTION 'Z_CALCULATE_PACKAGE'
@@ -2567,7 +2572,7 @@ ENDMETHOD.
 1. **Dispatch without assuming success** (lines 2, 3, 4, 6, 9): A resource failure means the worker did not start. Use bounded retry/backoff rather than flooding the group with more tasks.
 2. **Collect the completed task** (lines 12, 17, 18): RECEIVE obtains the result or failure. Mark the callback received even on error, then use result_code to decide whether the work succeeded.
 
-**What happens:** The coordinator tracks start_result separately from result_code and matches each callback task_name to its package.
+**What happens:** start_result describes dispatch. After the callback, result_code describes the calculation. For concurrent tasks, store each result under its task_name.
 
 **Scope:** Two excerpts, not a complete class. Production code needs per-task storage, start-error handling, timeout and safe retries. Callback completion is not proof of a committed business result. Classic ABAP; not assumed Cloud-released. Not SAP-executed.
 
@@ -2832,40 +2837,35 @@ CALL BADI order_check->check
 - [SAP: Object plug-ins and BAdIs](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_FOR_SOH_740/7bfe8cdcfbb040dcb6702dada8c3e2f0/a085408fd34b496798872ae307c0adb2.html)
 - [SAP: Single-use and multiple-use BAdIs](https://help.sap.com/saphelp_autoid2007/helpdata/en/e4/5c3642eca5033be10000000a1550b0/content.htm)
 
-## Read an HTTP response and close on every path
+## Find the phase where an HTTP call failed
 
-A returned response still needs its HTTP status checked. A connection exception is a different outcome.
+Identify the last phase reached and check whether an HTTP status arrived.
 
 Questions: [HTTP-10](https://abap-interview-studio.pages.dev/#q-HTTP-10), [BTP-06](https://abap-interview-studio.pages.dev/#q-BTP-06)
 
-**Where this belongs:** Method-body excerpt with destination already resolved as an IF_HTTP_DESTINATION reference. The fictional API returns order 4711 as JSON with HTTP 200; /api/orders/4711 is an example path, not an SAP standard endpoint. The enclosing adapter returns the captured outcomes to its caller.
+**Where this belongs:** The adapter has already resolved destination as an IF_HTTP_DESTINATION. The path is fictional. This diagnostic excerpt stops at the response status.
 
 ```abap
 CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.
-CONSTANTS co_accept TYPE string VALUE 'Accept'.
-CONSTANTS co_json TYPE string VALUE 'application/json'.
 CONSTANTS co_timeout TYPE i VALUE 30.
-CONSTANTS co_etag TYPE string VALUE 'ETag'.
-CONSTANTS co_content_type TYPE string VALUE 'Content-Type'.
 DATA client TYPE REF TO if_web_http_client.
 DATA failure TYPE REF TO cx_root.
 DATA cleanup_failure TYPE REF TO cx_root.
+DATA phase TYPE string.
 DATA status_code TYPE i.
-DATA response_text TYPE string.
 
 TRY.
+    phase = 'client'.
     client = cl_web_http_client_manager=>create_by_http_destination(
       i_destination = destination ).
     DATA(request) = client->get_http_request( ).
     request->set_uri_path( co_path ).
-    request->set_header_field( i_name = co_accept i_value = co_json ).
+    phase = 'execute'.
     DATA(response) = client->execute(
       i_method = if_web_http_client=>get i_timeout = co_timeout ).
     DATA(ls_status) = response->get_status( ).
     status_code = ls_status-code.
-    DATA(content_type) = response->get_header_field( co_content_type ).
-    response_text = response->get_text( ).
-    DATA(etag) = response->get_header_field( co_etag ).
+    phase = 'response'.
   CATCH cx_web_http_client_error cx_web_message_error INTO failure.
 ENDTRY.
 
@@ -2875,19 +2875,17 @@ IF client IS BOUND.
     CATCH cx_web_http_client_error INTO cleanup_failure.
   ENDTRY.
 ENDIF.
-DATA(read_succeeded) = xsdbool(
-  failure IS NOT BOUND AND status_code = 200 ).
 ```
 
 **Read it step by step:**
 
-1. **Prepare one read** (lines 14, 15, 16, 17, 18): Create the released client, select the resource path and request JSON.
-2. **Keep response and failure separate** (lines 19, 20, 21, 22, 23, 24, 25, 26): Keep the status, Content-Type, response body and original ETag. HTTP 404 and 500 are responses. Store client or message exceptions separately in failure.
-3. **Close on both paths** (lines 29, 30, 31, 32, 33, 34, 35, 36): Close after success or failure. Preserve a separate cleanup error; it must not erase the primary error or change a known server result.
+1. **Check the destination** (lines 10, 11, 12, 13, 14): A failure in the client phase points to client or request setup. Check the destination, the path and the configured credentials.
+2. **Separate exceptions from HTTP errors** (lines 15, 16, 17, 18, 19, 20, 21): If execute fails without a status, inspect the exception and the network route. HTTP 401 points to authentication. For 403, check what the server refused and why.
+3. **Keep the original outcome** (lines 24, 25, 26, 27, 28, 29): Close the client if it exists. Keep cleanup_failure separate so it cannot hide the original exception or an HTTP status.
 
-**What happens:** read_succeeded indicates HTTP 200 without a client or message exception. Pass content_type and response_text to the caller for media type and payload validation.
+**What happens:** Return phase, failure, status_code and cleanup_failure to the caller. An initial status_code means the adapter recorded no HTTP status.
 
-**Scope:** These local outcome variables are a teaching adapter boundary, not a silent error policy: return or map them into your application result and log redacted diagnostics. A cleanup failure is reported separately. The timeout controls this execute call, not every proxy or backend time limit. No automatic retry or SAP execution is shown.
+**Scope:** A timeout does not say whether the server processed the request. Log only redacted diagnostics. Check the response body separately before using business data.
 
 **Primary references:**
 

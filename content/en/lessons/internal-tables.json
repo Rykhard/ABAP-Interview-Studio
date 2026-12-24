@@ -5,9 +5,9 @@
       "ABAP-01",
       "ABAP-02"
     ],
-    "title": "Choose an internal table by the operation",
-    "scenario": "Three orders arrive as 9/B/90, 3/A/30 and 5/A/50 (ID/customer/amount). Compare STANDARD with EMPTY KEY, SORTED by customer and ID, and HASHED by unique ID. The interactive example also lets you add order 7/A/70.",
-    "goal": "Match the declared key and table category to the access pattern without inventing performance timings.",
+    "title": "Which internal table fits the operation?",
+    "scenario": "Orders arrive with IDs 9, 3 and 5. Customer B owns order 9. Customer A owns 3 and 5. Later, A places order 7.",
+    "goal": "Match each operation to an appropriate table category and key.",
     "nodes": [
       {
         "id": "input",
@@ -28,92 +28,96 @@
     ],
     "steps": [
       {
-        "title": "Start with the same rows",
-        "explanation": "The fixture appends IDs 9, 3 and 5 in that order. A STANDARD table with EMPTY KEY preserves that insertion order here. SORTED keeps the declared customer-plus-ID order. HASHED offers no index-based order contract.",
+        "title": "Load three orders",
+        "explanation": "Keep a standard table for arrival order, a sorted table for customer groups and a hashed table for unique ID lookup.",
         "active": [
           "input"
         ],
         "states": [
           {
-            "label": "Input IDs",
+            "label": "STANDARD",
             "value": "9, 3, 5"
           },
           {
-            "label": "Customers",
-            "value": "B, A, A"
+            "label": "SORTED",
+            "value": "A/3, A/5, B/9"
+          },
+          {
+            "label": "HASHED",
+            "value": "3 IDs"
           }
         ],
-        "outcome": "These are in-memory example rows, not a database query."
+        "outcome": "All three tables contain the same orders."
       },
       {
-        "title": "Choose the lookup you need",
-        "explanation": "For ID 9, HASHED can use its complete unique key. ID alone is not the leading part of this SORTED key. For all customer-A orders, the leading customer part of the sorted key is useful.",
+        "title": "Choose the primary keys",
+        "explanation": "Use EMPTY KEY for the standard table, customer then ID for the sorted table and unique ID for the hashed table.",
         "active": [
           "key"
         ],
         "states": [
           {
-            "label": "HASHED key",
-            "value": "ID, unique"
-          },
-          {
-            "label": "SORTED key",
-            "value": "Customer, ID; non-unique"
-          },
-          {
-            "label": "STANDARD key",
+            "label": "STANDARD",
             "value": "EMPTY KEY"
+          },
+          {
+            "label": "SORTED",
+            "value": "Customer, ID"
+          },
+          {
+            "label": "HASHED",
+            "value": "Unique ID"
           }
         ],
-        "outcome": "A table category alone does not tell you whether a particular access is optimized."
+        "outcome": "Customer is the leading part of the sorted key. The hashed lookup requires the full key."
       },
       {
-        "title": "Read or insert a row",
-        "explanation": "ID 9 returns the B order for 90. Customer A returns IDs 3 and 5. Adding ID 7/A/70 appends it in the STANDARD fixture; SORTED places it with customer A. HASHED admits its new unique ID but has no promised display position.",
+        "title": "Run a typical operation",
+        "explanation": "Read the first standard row by index. Traverse the sorted range for A. Look up ID 9 with the complete hashed key.",
         "active": [
           "access"
         ],
         "states": [
           {
-            "label": "ID lookup",
-            "value": "9 / B / 90"
+            "label": "STANDARD",
+            "value": "First ID 9"
           },
           {
-            "label": "Customer-A result",
-            "value": "3 / A / 30 and 5 / A / 50"
+            "label": "SORTED",
+            "value": "A/3, A/5"
           },
           {
-            "label": "New row",
-            "value": "7 / A / 70"
+            "label": "HASHED",
+            "value": "ID 9 found"
           }
         ],
-        "outcome": "Changing a scene option starts again from the same three-row fixture."
+        "outcome": "Each access uses a different property of its table."
       },
       {
-        "title": "Explain the trade-off",
-        "explanation": "Use STANDARD for this arrival-order sequence, SORTED for the customer-key group, or HASHED for the exact unique-ID lookup. Scanning customer A in the hashed table does not receive its full-key lookup advantage. Real choices also depend on writes, secondary keys, memory and measured workloads.",
+        "title": "Insert order 7",
+        "explanation": "Append to the standard table and use key-based insertion for the other two. The sorted table places A/7 before B/9.",
         "active": [
           "result"
         ],
         "states": [
           {
-            "label": "STANDARD after append",
+            "label": "STANDARD",
             "value": "9, 3, 5, 7"
           },
           {
-            "label": "SORTED after insert",
+            "label": "SORTED",
             "value": "A/3, A/5, A/7, B/9"
           },
           {
-            "label": "HASHED after insert",
-            "value": "Unique IDs 3, 5, 7, 9; no index order"
+            "label": "HASHED",
+            "value": "4 IDs"
           }
         ],
-        "outcome": "The animation illustrates the access contract, not SAP kernel internals or a benchmark."
+        "outcome": "The hashed table has four unique IDs and no index order."
       }
     ],
-    "takeaway": "Choose the operation first, then a table category and key that support it.",
-    "limitation": "A tiny illustrative fixture with no secondary keys. Sorted-key access depends on the supplied leading key components. HASHED card positions are only a presentation choice. No runtime measurements or actual ABAP execution are shown.",
+    "takeaway": "Start with the operation. Check whether it needs a position, a leading key range or a unique full key.",
+    "limitation": "The example uses primary keys only. A real design may also use secondary keys. The illustration shows behavior without claiming measured response times.",
     "references": [
       {
         "title": "SAP: Internal tables",

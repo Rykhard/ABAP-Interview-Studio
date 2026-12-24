@@ -1,21 +1,21 @@
 [
   {
     "id": "lesson-luw-commit",
-    "title": "Save an order and its items together",
+    "title": "Save an order and both items",
     "questions": [
       "ABAP-07",
       "ABAP-08"
     ],
-    "scenario": "A classic order editor must save order 4701 with two items. An email will be handled separately after the save.",
-    "goal": "Follow the business save from validation to the confirmed update result.",
+    "scenario": "Order 4701 has two items. All three records must be saved together. The confirmation email can wait.",
+    "goal": "Find the point where the caller knows the order was saved.",
     "nodes": [
       {
         "id": "validate",
-        "label": "Validate"
+        "label": "Validation"
       },
       {
         "id": "register",
-        "label": "Register updates"
+        "label": "Registration"
       },
       {
         "id": "owner",
@@ -27,143 +27,143 @@
       },
       {
         "id": "followup",
-        "label": "Follow-up"
+        "label": "Notification"
       }
     ],
     "steps": [
       {
-        "title": "Check the whole order",
-        "explanation": "The editor checks the header and both items before saving. Its working copy contains two valid items, while no order has been posted yet.",
+        "title": "Check the complete order",
+        "explanation": "Validate the header and both items before registering any update. An invalid item should stop the whole save.",
         "active": [
           "validate"
         ],
         "states": [
           {
             "label": "Order 4701",
-            "value": "Working copy"
+            "value": "Checked"
           },
           {
             "label": "Items",
-            "value": "2 validated"
+            "value": "2 valid"
           },
           {
-            "label": "Update request",
-            "value": "Not registered"
+            "label": "V1 request",
+            "value": "None"
           },
           {
             "label": "Email",
-            "value": "Not started"
+            "value": "Pending"
           }
         ],
-        "outcome": "A valid working copy is not a saved document."
+        "outcome": "Validation has passed. The database still holds the old values."
       },
       {
-        "title": "Register the required changes",
-        "explanation": "The save helper registers the header and item changes as high-priority update work for this SAP LUW. It returns control without issuing its own commit.",
+        "title": "Register the changes",
+        "explanation": "Register the header and item updates with CALL FUNCTION … IN UPDATE TASK. Both belong to the same V1 request.",
         "active": [
           "register"
         ],
         "states": [
           {
             "label": "Order 4701",
-            "value": "Not yet posted"
+            "value": "Queued"
           },
           {
             "label": "Items",
             "value": "2 queued"
           },
           {
-            "label": "Update request",
-            "value": "Registered, not executed"
+            "label": "V1 request",
+            "value": "Registered"
           },
           {
             "label": "Email",
-            "value": "Not started"
+            "value": "Pending"
           }
         ],
-        "outcome": "Registration records work to run when the owner saves."
+        "outcome": "Registration queues work. It does not confirm a save."
       },
       {
-        "title": "Let the owner commit",
-        "explanation": "The caller responsible for the complete order issues COMMIT WORK AND WAIT. This starts the registered update and waits for the high-priority update result.",
+        "title": "Commit once",
+        "explanation": "The program that owns the transaction issues COMMIT WORK AND WAIT. The update work process runs the V1 modules in order.",
         "active": [
           "owner"
         ],
         "states": [
           {
             "label": "Order 4701",
-            "value": "Save in progress"
+            "value": "Saving"
           },
           {
             "label": "Items",
-            "value": "2 in update request"
+            "value": "2 queued"
           },
           {
-            "label": "Update request",
-            "value": "V1 executing"
+            "label": "V1 request",
+            "value": "Running"
           },
           {
             "label": "Email",
-            "value": "Not started"
+            "value": "Pending"
           }
         ],
-        "outcome": "The transaction owner chooses the save boundary."
+        "outcome": "The caller waits for the high-priority updates to finish."
       },
       {
-        "title": "Confirm the update result",
-        "explanation": "In this successful run, the V1 update saves the header and both items in its database transaction. The caller receives sy-subrc 0; a failed synchronous update would require error handling instead of a success message.",
+        "title": "Check the result",
+        "explanation": "Here sy-subrc is 0. Both V1 modules completed in one database transaction. A result of 4 would indicate an update failure.",
         "active": [
           "update"
         ],
         "states": [
           {
             "label": "Order 4701",
-            "value": "Posted"
+            "value": "Saved"
           },
           {
             "label": "Items",
             "value": "2 saved"
           },
           {
-            "label": "Update request",
-            "value": "V1 complete; sy-subrc 0"
+            "label": "V1 request",
+            "value": "sy-subrc = 0"
           },
           {
             "label": "Email",
-            "value": "Not started"
+            "value": "Pending"
           }
         ],
-        "outcome": "Confirm the update result before reporting the save as successful."
+        "outcome": "The caller can now report that the order was saved."
       },
       {
         "title": "Track the email separately",
-        "explanation": "The application now shows the order as saved and hands the email to its separate delivery process. AND WAIT did not wait for that process or for every background job.",
+        "explanation": "The application queues a confirmation. If the mail service is unavailable, retry the notification using the saved order number.",
         "active": [
           "followup"
         ],
         "states": [
           {
             "label": "Order 4701",
-            "value": "Posted"
+            "value": "Saved"
           },
           {
             "label": "Items",
             "value": "2 saved"
           },
           {
-            "label": "Update request",
-            "value": "V1 complete"
+            "label": "V1 request",
+            "value": "sy-subrc = 0"
           },
           {
             "label": "Email",
-            "value": "Queued, delivery unconfirmed"
+            "value": "Queued"
           }
         ],
-        "outcome": "Saving the order and delivering the email are separate outcomes."
+        "outcome": "A mail issue does not justify posting the order again."
       }
     ],
-    "takeaway": "Keep required changes under one save owner and name exactly which result has been confirmed.",
-    "limitation": "This is a classic Standard ABAP update-task example, with all required persistence in the V1 request. RAP owns its save sequence; do not insert COMMIT WORK into RAP behavior handlers. Separate direct database writes or remote commits would require a different analysis.",
+    "takeaway": "One owner commits the order. The update result and email delivery are separate outcomes.",
+    "limitation": "This example uses classic Standard ABAP with all required writes in one V1 update. In a RAP behavior handler the framework controls the save sequence.",
     "references": [
       {
         "title": "SAP: COMMIT WORK and synchronous update result",
@@ -177,16 +177,16 @@
   },
   {
     "id": "lesson-lock-edit-cancel",
-    "title": "Two users try to edit the same order",
+    "title": "Two editors, one order",
     "questions": [
       "ABAP-09"
     ],
-    "scenario": "Alice and Ben both need to change order 4701. This classic editor uses a dialog-owned SAP lock and explicitly releases it when editing is canceled.",
-    "goal": "See how a business lock prevents cooperating editors from overwriting each other.",
+    "scenario": "Alice changes the quantity on order 4701. Ben opens the same order before Alice decides whether to save.",
+    "goal": "Follow the lock through a rejected edit, a cancellation and a fresh read.",
     "nodes": [
       {
         "id": "acquire",
-        "label": "Acquire lock"
+        "label": "Lock"
       },
       {
         "id": "edit",
@@ -194,99 +194,99 @@
       },
       {
         "id": "conflict",
-        "label": "Second editor"
+        "label": "Conflict"
       },
       {
         "id": "cancel",
-        "label": "Cancel and release"
+        "label": "Cancel"
       },
       {
         "id": "retry",
-        "label": "Retry edit"
+        "label": "Retry"
       }
     ],
     "steps": [
       {
-        "title": "Alice obtains the lock",
-        "explanation": "Alice requests the lock for the complete identity of order 4701 before reading data for change. The lock service accepts the request because no conflicting editor owns it.",
+        "title": "Lock the order",
+        "explanation": "Alice requests an exclusive SAP lock for the order key. She starts editing only after the request succeeds.",
         "active": [
           "acquire"
         ],
         "states": [
           {
             "label": "Lock owner",
-            "value": "Alice; dialog scope"
+            "value": "Alice"
           },
           {
             "label": "Saved quantity",
-            "value": "10 EA"
+            "value": "10 units"
           },
           {
-            "label": "Alice's edit",
-            "value": "Not loaded"
+            "label": "Alice's draft",
+            "value": "Empty"
           },
           {
-            "label": "Ben's access",
-            "value": "Not requested"
+            "label": "Ben's editor",
+            "value": "Closed"
           }
         ],
-        "outcome": "Acquire the agreed lock before preparing a change."
+        "outcome": "Other editors using the same lock must wait or handle a conflict."
       },
       {
-        "title": "Alice changes her working copy",
-        "explanation": "Alice reads quantity 10 EA and enters 12 EA. Her screen change does not yet change the saved quantity.",
+        "title": "Edit a working copy",
+        "explanation": "Alice reads the saved quantity and changes it from 10 to 12 in memory.",
         "active": [
           "edit"
         ],
         "states": [
           {
             "label": "Lock owner",
-            "value": "Alice; dialog scope"
+            "value": "Alice"
           },
           {
             "label": "Saved quantity",
-            "value": "10 EA"
+            "value": "10 units"
           },
           {
-            "label": "Alice's edit",
-            "value": "12 EA, unsaved"
+            "label": "Alice's draft",
+            "value": "12 units"
           },
           {
-            "label": "Ben's access",
-            "value": "Not requested"
+            "label": "Ben's editor",
+            "value": "Closed"
           }
         ],
-        "outcome": "The lock protects an edit that can span user interaction."
+        "outcome": "The saved quantity is still 10."
       },
       {
-        "title": "Ben receives a conflict",
-        "explanation": "Ben requests the same change lock and receives a conflict. His application does not continue with an unlocked update; it reports that another edit is in progress.",
+        "title": "Handle the conflict",
+        "explanation": "Ben requests the same exclusive lock. The editor reports that the order is already being edited.",
         "active": [
           "conflict"
         ],
         "states": [
           {
             "label": "Lock owner",
-            "value": "Alice; dialog scope"
+            "value": "Alice"
           },
           {
             "label": "Saved quantity",
-            "value": "10 EA"
+            "value": "10 units"
           },
           {
-            "label": "Alice's edit",
-            "value": "12 EA, unsaved"
+            "label": "Alice's draft",
+            "value": "12 units"
           },
           {
-            "label": "Ben's access",
-            "value": "Change blocked"
+            "label": "Ben's editor",
+            "value": "Blocked"
           }
         ],
-        "outcome": "The second writer must respect the locking agreement."
+        "outcome": "Ben cannot overwrite Alice's work through this editor."
       },
       {
-        "title": "Alice cancels cleanly",
-        "explanation": "Alice cancels, so the application discards 12 EA and explicitly releases her dialog-owned lock. It does not assume that a rollback alone releases every possible lock scope.",
+        "title": "Cancel the edit",
+        "explanation": "Alice discards the working copy and releases the dialog-owned lock. No update was registered.",
         "active": [
           "cancel"
         ],
@@ -297,48 +297,48 @@
           },
           {
             "label": "Saved quantity",
-            "value": "10 EA"
+            "value": "10 units"
           },
           {
-            "label": "Alice's edit",
+            "label": "Alice's draft",
             "value": "Discarded"
           },
           {
-            "label": "Ben's access",
+            "label": "Ben's editor",
             "value": "Can retry"
           }
         ],
-        "outcome": "Cancellation needs both state cleanup and the correct lock cleanup."
+        "outcome": "The saved value survives cancellation."
       },
       {
-        "title": "Ben retries and reads again",
-        "explanation": "Ben obtains the now-free lock and reads the current quantity of 10 EA. His new working copy starts from saved data, not a value kept from a failed edit attempt.",
+        "title": "Lock and read again",
+        "explanation": "Ben acquires the lock and reads the order again. He starts with the latest saved quantity.",
         "active": [
           "retry"
         ],
         "states": [
           {
             "label": "Lock owner",
-            "value": "Ben; dialog scope"
+            "value": "Ben"
           },
           {
             "label": "Saved quantity",
-            "value": "10 EA"
+            "value": "10 units"
           },
           {
-            "label": "Alice's edit",
+            "label": "Alice's draft",
             "value": "Discarded"
           },
           {
-            "label": "Ben's access",
-            "value": "Editing fresh 10 EA"
+            "label": "Ben's editor",
+            "value": "Editing 10"
           }
         ],
-        "outcome": "Retry the protected read as well as the lock request."
+        "outcome": "Ben sees 10, never Alice's unsaved 12."
       }
     ],
-    "takeaway": "An SAP lock coordinates writers; a complete edit flow also handles conflict, cancel, and fresh reads.",
-    "limitation": "The example assumes classic dialog ownership equivalent to _SCOPE 1. Update ownership and mixed scopes have different transfer and release behavior. Locks do not physically stop SQL writers that ignore the protocol; cloud applications require supported locking APIs.",
+    "takeaway": "Acquire the lock, read the current data and release the lock on cancellation.",
+    "limitation": "This classic example uses dialog ownership with _SCOPE = 1. Update ownership has different release rules. Direct SQL writers can bypass the application lock.",
     "references": [
       {
         "title": "SAP: Lock ownership and _SCOPE values",
@@ -352,13 +352,13 @@
   },
   {
     "id": "lesson-rfc-remote-boundary",
-    "title": "A remote order survives a local failure",
+    "title": "A remote order exists but the local link is missing",
     "questions": [
       "RFC-04",
       "RFC-05"
     ],
-    "scenario": "A caller creates an order in a second SAP system under external reference EXT-81. The remote order saves successfully, but the caller then fails to store its local link.",
-    "goal": "Separate the remote save from local recovery.",
+    "scenario": "The caller creates order 90081 in another SAP system. It fails before it can store the local link to EXT-81.",
+    "goal": "Identify the two transaction owners and recover without creating another order.",
     "nodes": [
       {
         "id": "caller",
@@ -370,21 +370,21 @@
       },
       {
         "id": "commit",
-        "label": "Remote commit"
+        "label": "Remote save"
       },
       {
         "id": "local",
-        "label": "Local link"
+        "label": "Local save"
       },
       {
         "id": "recover",
-        "label": "Reconcile"
+        "label": "Reconciliation"
       }
     ],
     "steps": [
       {
         "title": "Send a stable reference",
-        "explanation": "The caller sends EXT-81 to the documented order API in the remote context. It has no uncommitted local business writes at this point, avoiding an assumption that the RFC preserves a local database transaction.",
+        "explanation": "Send EXT-81 with the create request. This API supports looking up orders by external reference.",
         "active": [
           "caller"
         ],
@@ -395,22 +395,22 @@
           },
           {
             "label": "Remote order",
-            "value": "Not created"
+            "value": "Requested"
           },
           {
             "label": "Local link",
-            "value": "Absent"
+            "value": "None"
           },
           {
             "label": "Recovery",
-            "value": "Not needed"
+            "value": "Idle"
           }
         ],
-        "outcome": "Record a reference that can later identify the remote result."
+        "outcome": "If the outcome becomes uncertain, both systems can identify the same request."
       },
       {
-        "title": "Check the BAPI result",
-        "explanation": "The remote BAPI accepts the request and prepares order 90081. The caller checks its documented return messages before asking that same remote transaction context to save.",
+        "title": "Inspect the BAPI result",
+        "explanation": "The BAPI returns order number 90081. Check its return messages for errors before asking the remote system to commit.",
         "active": [
           "remote"
         ],
@@ -421,22 +421,22 @@
           },
           {
             "label": "Remote order",
-            "value": "90081 prepared, not confirmed saved"
+            "value": "90081 pending"
           },
           {
             "label": "Local link",
-            "value": "Absent"
+            "value": "None"
           },
           {
             "label": "Recovery",
-            "value": "Not needed"
+            "value": "Idle"
           }
         ],
-        "outcome": "An accepted BAPI call is not itself the commit confirmation."
+        "outcome": "The assigned number alone does not confirm persistence."
       },
       {
-        "title": "Commit in the remote context",
-        "explanation": "The caller invokes the documented transaction commit with WAIT in the correct remote context and checks the result. In this run the remote save is confirmed for order 90081.",
+        "title": "Confirm the remote save",
+        "explanation": "Call BAPI_TRANSACTION_COMMIT with WAIT in the same remote transaction context. Check the result and verify the saved order.",
         "active": [
           "commit"
         ],
@@ -447,22 +447,22 @@
           },
           {
             "label": "Remote order",
-            "value": "90081 committed"
+            "value": "90081 saved"
           },
           {
             "label": "Local link",
-            "value": "Absent"
+            "value": "None"
           },
           {
             "label": "Recovery",
-            "value": "Not needed"
+            "value": "Idle"
           }
         ],
-        "outcome": "The remote system now owns a durable business result."
+        "outcome": "The remote system now owns a committed order."
       },
       {
-        "title": "The local link fails",
-        "explanation": "The caller tries to store EXT-81 to 90081 in a new local transaction, but the local write fails. Rolling back that local transaction leaves the remote order in place.",
+        "title": "Handle the local failure",
+        "explanation": "The local insert fails. The caller rolls back its own pending changes and marks the operation for reconciliation in a separate recovery log.",
         "active": [
           "local"
         ],
@@ -473,22 +473,22 @@
           },
           {
             "label": "Remote order",
-            "value": "90081 still committed"
+            "value": "90081 saved"
           },
           {
             "label": "Local link",
-            "value": "Rolled back; absent"
+            "value": "Insert failed"
           },
           {
             "label": "Recovery",
             "value": "Required"
           }
         ],
-        "outcome": "Local rollback cannot undo a completed remote commit."
+        "outcome": "A local rollback cannot undo the remote commit."
       },
       {
-        "title": "Repair the missing link",
-        "explanation": "Recovery queries the remote result by EXT-81 and confirms that 90081 already exists. It writes the missing local link instead of creating another order; a business cancellation would be a separate operation if required.",
+        "title": "Repair the link",
+        "explanation": "Look up EXT-81 remotely. Verify that a single order matches the expected business data. Save the link to 90081 locally.",
         "active": [
           "recover"
         ],
@@ -499,22 +499,22 @@
           },
           {
             "label": "Remote order",
-            "value": "One order: 90081"
+            "value": "90081 saved"
           },
           {
             "label": "Local link",
-            "value": "EXT-81 -> 90081 saved"
+            "value": "Linked to 90081"
           },
           {
             "label": "Recovery",
-            "value": "Reconciled"
+            "value": "Complete"
           }
         ],
-        "outcome": "Recover from the observed business state, not by replaying creation blindly."
+        "outcome": "Recovery writes the missing link once and leaves the order intact."
       }
     ],
-    "takeaway": "Identify each transaction owner and design recovery across the boundary between them.",
-    "limitation": "The chosen BAPI must support the assumed caller-controlled transaction, remote context handling, and reference lookup. Some legacy BAPIs commit internally. WAIT confirms the relevant update work, not every remote follow-up; this is not a RAP handler recipe.",
+    "takeaway": "A remote save and a local save can fail independently. Decide in advance how to reconcile them.",
+    "limitation": "This BAPI allows caller-controlled commits. Check the API contract, connection context and reference lookup. Some older BAPIs commit internally.",
     "references": [
       {
         "title": "SAP: BAPI transaction model and documented exceptions",
@@ -528,18 +528,18 @@
   },
   {
     "id": "lesson-worker-restart",
-    "title": "Restart only the unfinished worker package",
+    "title": "Restart a parallel job without duplicate invoices",
     "questions": [
       "RFC-06",
       "RFC-09",
       "RFC-10"
     ],
-    "scenario": "A nightly job splits six invoices into three independent packages of two. One worker commits its invoices but its completion reply never reaches the coordinator.",
-    "goal": "Recover a partly completed run without posting invoices twice.",
+    "scenario": "Six invoices are split into three packages. One worker saves its pair, but its reply never arrives.",
+    "goal": "Distinguish a missing callback from a failed posting.",
     "nodes": [
       {
         "id": "plan",
-        "label": "Plan packages"
+        "label": "Package plan"
       },
       {
         "id": "workers",
@@ -547,148 +547,148 @@
       },
       {
         "id": "results",
-        "label": "Collect replies"
+        "label": "Replies"
       },
       {
         "id": "recover",
-        "label": "Reconcile and restart"
+        "label": "Reconciliation"
       }
     ],
     "steps": [
       {
-        "title": "Give each package a stable identity",
-        "explanation": "The job creates packages P1, P2, and P3 with non-overlapping invoice references. Each worker owns its package transaction, and the coordinator allows only two workers at a time.",
+        "title": "Identify each package",
+        "explanation": "Store a stable package ID and the invoice keys before dispatch. New attempts must be traceable to those keys.",
         "active": [
           "plan"
         ],
         "states": [
           {
-            "label": "P1",
-            "value": "Invoices A/B pending"
+            "label": "Package P1",
+            "value": "A and B"
           },
           {
-            "label": "P2",
-            "value": "Invoices C/D pending"
+            "label": "Package P2",
+            "value": "C and D"
           },
           {
-            "label": "P3",
-            "value": "Invoices E/F pending"
+            "label": "Package P3",
+            "value": "E and F"
           },
           {
             "label": "Confirmed invoices",
             "value": "0 of 6"
           }
         ],
-        "outcome": "Stable package and business identities make recovery possible."
+        "outcome": "Every invoice belongs to one known package."
       },
       {
         "title": "Start two workers",
-        "explanation": "The coordinator dispatches P1 and P2 with distinct task names. Successful dispatch means the work started; the coordinator still needs each completion reply and business result.",
+        "explanation": "Two work slots are available. Start P1 and P2 with asynchronous RFC. Record the task assigned to each package.",
         "active": [
           "workers"
         ],
         "states": [
           {
-            "label": "P1",
+            "label": "Package P1",
             "value": "Running"
           },
           {
-            "label": "P2",
+            "label": "Package P2",
             "value": "Running"
           },
           {
-            "label": "P3",
-            "value": "Waiting for a slot"
+            "label": "Package P3",
+            "value": "Waiting"
           },
           {
             "label": "Confirmed invoices",
             "value": "0 of 6"
           }
         ],
-        "outcome": "Started is different from finished and saved."
+        "outcome": "P3 is still waiting for a slot."
       },
       {
-        "title": "Keep an uncertain result uncertain",
-        "explanation": "P1 reports two committed invoices, while P2's reply is lost after its own commit. The coordinator stops this run before dispatching P3 and records P2 as uncertain, rather than assuming its invoices were rolled back.",
+        "title": "Keep P2 unresolved",
+        "explanation": "P1 confirms A and B. No callback arrives for P2 before the deadline. The coordinator stops dispatching work in this run.",
         "active": [
           "results"
         ],
         "states": [
           {
-            "label": "P1",
-            "value": "Complete: A/B saved"
+            "label": "Package P1",
+            "value": "Saved"
           },
           {
-            "label": "P2",
-            "value": "Unknown to coordinator"
+            "label": "Package P2",
+            "value": "Unknown"
           },
           {
-            "label": "P3",
-            "value": "Not started"
+            "label": "Package P3",
+            "value": "Waiting"
           },
           {
             "label": "Confirmed invoices",
             "value": "2 of 6"
           }
         ],
-        "outcome": "A missing reply does not prove missing business effects."
+        "outcome": "Only two invoices are confirmed. Resending P2 now could duplicate C and D."
       },
       {
-        "title": "Reconcile before restarting",
-        "explanation": "Recovery looks up C and D by their stable invoice references and finds both saved. It marks P2 complete and selects only P3 for restart, while preventing an overlapping scheduled run.",
+        "title": "Reconcile by invoice key",
+        "explanation": "The restart checks the target system for C and D. Both exist with the expected amounts. Mark P2 complete and select only P3.",
         "active": [
           "recover"
         ],
         "states": [
           {
-            "label": "P1",
-            "value": "Complete; skip"
+            "label": "Package P1",
+            "value": "Saved"
           },
           {
-            "label": "P2",
-            "value": "C/D found; skip"
+            "label": "Package P2",
+            "value": "Verified"
           },
           {
-            "label": "P3",
-            "value": "Selected for restart"
+            "label": "Package P3",
+            "value": "Ready"
           },
           {
             "label": "Confirmed invoices",
             "value": "4 of 6"
           }
         ],
-        "outcome": "The restart set follows the reconciled business results."
+        "outcome": "The lost response hid a successful save."
       },
       {
-        "title": "Finish the remaining package",
-        "explanation": "The restarted worker saves E and F and returns a checked result. The coordinator reconciles six unique invoice references with six documents before closing the run.",
+        "title": "Run the remaining work",
+        "explanation": "A worker posts E and F. Verify the six distinct invoice keys and update the package log.",
         "active": [
           "workers",
           "results"
         ],
         "states": [
           {
-            "label": "P1",
-            "value": "2 saved; no replay"
+            "label": "Package P1",
+            "value": "Saved"
           },
           {
-            "label": "P2",
-            "value": "2 saved; no replay"
+            "label": "Package P2",
+            "value": "Verified"
           },
           {
-            "label": "P3",
-            "value": "2 saved on restart"
+            "label": "Package P3",
+            "value": "Saved"
           },
           {
             "label": "Confirmed invoices",
-            "value": "6 of 6; no duplicates"
+            "value": "6 of 6"
           }
         ],
-        "outcome": "A complete run is established by business reconciliation, not a job status alone."
+        "outcome": "Only the two unprocessed invoices were submitted on restart."
       }
     ],
-    "takeaway": "Separately committed workers need separate outcomes and a restart rule for uncertain work.",
-    "limitation": "This is a proposed application recovery design around classic asynchronous RFC, not an automatic RFC guarantee. Verify callback handling, resource limits, locking, and duplicate protection for the real API. Cloud application jobs use their own supported framework and APIs.",
+    "takeaway": "Unknown means verify first. A retry is safe only when the application can rule out a duplicate.",
+    "limitation": "This is application logic for classic asynchronous RFC. The application owns the restart log, duplicate protection and handling of late replies.",
     "references": [
       {
         "title": "SAP: Implementing parallel processing and collecting replies",
@@ -702,14 +702,14 @@
   },
   {
     "id": "lesson-idoc-reprocess",
-    "title": "Repair an inbound IDoc posting failure",
+    "title": "An IDoc left the sender but no order appeared",
     "questions": [
       "INTF-04",
       "INTF-05",
       "INTF-06"
     ],
-    "scenario": "An inbound order IDoc carries external reference BUY-208. The sender handed it to its port, but the receiver cannot post because the customer is not extended to the required sales area.",
-    "goal": "Trace the message to the receiver, fix the cause, and verify one business document.",
+    "scenario": "The sender reports status 03 for BUY-208. The receiving system has no sales order for that reference.",
+    "goal": "Trace one message through both systems and repair the original failure.",
     "nodes": [
       {
         "id": "send",
@@ -717,155 +717,155 @@
       },
       {
         "id": "receive",
-        "label": "Inbound IDoc"
+        "label": "Receiver"
       },
       {
         "id": "diagnose",
-        "label": "Find cause"
+        "label": "Master data"
       },
       {
         "id": "restart",
-        "label": "Controlled retry"
+        "label": "Reprocessing"
       },
       {
         "id": "verify",
-        "label": "Business result"
+        "label": "Document check"
       }
     ],
     "steps": [
       {
-        "title": "Follow the sender's reference",
-        "explanation": "The sender reports outbound status 03 for its message. That confirms handoff to the port, so support uses the correlation information to find the receiving IDoc rather than declaring the order posted.",
+        "title": "Follow the reference",
+        "explanation": "Status 03 means the sender passed its IDoc to the port. Use the partner, time and external reference to locate the inbound message.",
         "active": [
           "send"
         ],
         "states": [
           {
-            "label": "Sender status",
-            "value": "03: passed to port"
+            "label": "Outbound IDoc",
+            "value": "03"
           },
           {
-            "label": "Receiver status",
-            "value": "Not checked"
+            "label": "Inbound 800208",
+            "value": "Located"
           },
           {
-            "label": "Customer setup",
-            "value": "Not checked"
+            "label": "Sales area",
+            "value": "Unchecked"
           },
           {
             "label": "Order BUY-208",
-            "value": "Not confirmed"
+            "value": "Unconfirmed"
           }
         ],
-        "outcome": "A transport milestone is not an application posting result."
+        "outcome": "The receiving system assigns its own IDoc number."
       },
       {
-        "title": "Read the inbound error",
-        "explanation": "The receiver has IDoc 800208 in status 51. Its detailed message identifies missing customer sales-area data, so the investigation moves to the application data rather than repeating transport.",
+        "title": "Read the status record",
+        "explanation": "Inbound IDoc 800208 has status 51. Its application message says the customer is missing the required sales area.",
         "active": [
           "receive"
         ],
         "states": [
           {
-            "label": "Sender status",
-            "value": "03: passed to port"
+            "label": "Outbound IDoc",
+            "value": "03"
           },
           {
-            "label": "Receiver status",
-            "value": "800208: 51 posting error"
+            "label": "Inbound 800208",
+            "value": "51"
           },
           {
-            "label": "Customer setup",
-            "value": "Sales area missing"
+            "label": "Sales area",
+            "value": "Missing"
           },
           {
             "label": "Order BUY-208",
-            "value": "Not confirmed"
+            "value": "Unconfirmed"
           }
         ],
-        "outcome": "Read the status detail to find the failing business step."
+        "outcome": "The message arrived. Posting stopped on a specific master data check."
       },
       {
-        "title": "Correct and check existing effects",
-        "explanation": "The responsible team supplies the required customer data through its approved process. Support checks BUY-208 and confirms that no order already exists, then records the original message identity for recovery.",
+        "title": "Fix the cause first",
+        "explanation": "Extend the customer to the correct sales area. Search the application for BUY-208 and confirm that no order already exists.",
         "active": [
           "diagnose"
         ],
         "states": [
           {
-            "label": "Sender status",
-            "value": "03: passed to port"
+            "label": "Outbound IDoc",
+            "value": "03"
           },
           {
-            "label": "Receiver status",
-            "value": "800208: 51 awaiting retry"
+            "label": "Inbound 800208",
+            "value": "51"
           },
           {
-            "label": "Customer setup",
-            "value": "Sales area available"
+            "label": "Sales area",
+            "value": "Available"
           },
           {
             "label": "Order BUY-208",
-            "value": "Lookup confirms absent"
+            "value": "Absent"
           }
         ],
-        "outcome": "Fix the cause and establish the business state before replay."
+        "outcome": "The cause is fixed, but the original IDoc still needs processing."
       },
       {
-        "title": "Reprocess the original message",
-        "explanation": "An authorized operator uses the supported reprocessing path for IDoc 800208, such as BD87 where appropriate. The operator does not send a new test copy or change the status merely to make it look successful.",
+        "title": "Reprocess the original",
+        "explanation": "Use the supported restart for this inbound process, for example BD87 where allowed. Select IDoc 800208 once.",
         "active": [
           "restart"
         ],
         "states": [
           {
-            "label": "Sender status",
-            "value": "03: passed to port"
+            "label": "Outbound IDoc",
+            "value": "03"
           },
           {
-            "label": "Receiver status",
-            "value": "800208: retry running"
+            "label": "Inbound 800208",
+            "value": "Retrying"
           },
           {
-            "label": "Customer setup",
-            "value": "Sales area available"
+            "label": "Sales area",
+            "value": "Available"
           },
           {
             "label": "Order BUY-208",
-            "value": "Creation being checked"
+            "value": "Pending"
           }
         ],
-        "outcome": "Keep recovery attached to the original history and reference."
+        "outcome": "The retry keeps the original message and its history."
       },
       {
-        "title": "Verify posting and the linked order",
-        "explanation": "The receiving IDoc reaches status 53 and its application link points to order 47208. Support confirms that BUY-208 identifies exactly this order and checks any required later process separately.",
+        "title": "Verify the result",
+        "explanation": "Check the new inbound status 53 and the document link. Find exactly one order for BUY-208 and compare its items with the message.",
         "active": [
           "verify"
         ],
         "states": [
           {
-            "label": "Sender status",
-            "value": "03: passed to port"
+            "label": "Outbound IDoc",
+            "value": "03"
           },
           {
-            "label": "Receiver status",
-            "value": "800208: 53 posted"
+            "label": "Inbound 800208",
+            "value": "53"
           },
           {
-            "label": "Customer setup",
-            "value": "Sales area available"
+            "label": "Sales area",
+            "value": "Available"
           },
           {
             "label": "Order BUY-208",
-            "value": "One order: 47208"
+            "value": "47208"
           }
         ],
-        "outcome": "Close the incident with both message and business evidence."
+        "outcome": "Order 47208 is the expected business result."
       }
     ],
-    "takeaway": "Diagnose at the receiver and reprocess from known business state, preserving the original audit trail.",
-    "limitation": "Status meanings here refer to common classic IDoc processing. The supported restart action and duplicate checks depend on message type, process code, application, release, and authorizations. Status 53 does not prove every downstream business step is complete.",
+    "takeaway": "Check transport, inbound processing and the business document separately.",
+    "limitation": "This is a classic inbound order flow. Restart options depend on the process code, authorizations and application. Status 53 alone cannot confirm later delivery or billing.",
     "references": [
       {
         "title": "SAP: Check communication at sender and receiver",
@@ -879,170 +879,170 @@
   },
   {
     "id": "lesson-aif-map-check-act",
-    "title": "Map and validate an invoice before the AIF action",
+    "title": "A missing code blocks an AIF invoice",
     "questions": [
       "INTF-08",
       "INTF-10"
     ],
-    "scenario": "A configured AIF inbound interface receives invoice INV-42 for company EXT01. Its mapping has no entry for that company, so its validation blocks the posting action.",
-    "goal": "Separate data mapping, validation, posting, and controlled restart.",
+    "scenario": "Invoice INV-42 arrives for 120 EUR. The source sends company EXT01, but the posting interface needs SAP company code 1000.",
+    "goal": "Locate a mapping failure and check that recovery creates exactly one document.",
     "nodes": [
       {
         "id": "source",
-        "label": "Source message"
+        "label": "Input"
       },
       {
         "id": "map",
-        "label": "Map fields and codes"
+        "label": "Mapping"
       },
       {
         "id": "check",
-        "label": "Check data"
+        "label": "Validation"
       },
       {
         "id": "action",
-        "label": "Posting action"
+        "label": "Posting"
       },
       {
         "id": "monitor",
-        "label": "Verify result"
+        "label": "Result"
       }
     ],
     "steps": [
       {
-        "title": "Identify the input and interface",
-        "explanation": "The message contains invoice INV-42, company EXT01, and amount 120 EUR. Support identifies the interface version and confirms that this example uses AIF-controlled mapping, checks, and a posting action.",
+        "title": "Identify the message",
+        "explanation": "Open the failed message in AIF. Check the namespace, interface version and original value for company EXT01.",
         "active": [
           "source"
         ],
         "states": [
           {
-            "label": "Company mapping",
-            "value": "EXT01 -> not evaluated"
+            "label": "Company code",
+            "value": "EXT01"
           },
           {
-            "label": "Validation",
-            "value": "Not run"
+            "label": "Check",
+            "value": "Pending"
           },
           {
-            "label": "Posting action",
-            "value": "Not called"
+            "label": "Posting",
+            "value": "Pending"
           },
           {
-            "label": "INV-42",
-            "value": "No document confirmed"
+            "label": "Document",
+            "value": "None"
           }
         ],
-        "outcome": "Establish the processing configuration before interpreting the monitor."
+        "outcome": "The original payload is the starting point for the mapping check."
       },
       {
-        "title": "Map the structure and company code",
-        "explanation": "Structure mapping places the invoice fields into the target structure. The value lookup finds no approved translation for EXT01, leaving company code unresolved for the next check.",
+        "title": "Inspect the mapping",
+        "explanation": "The message contains a company identifier. The value mapping has no target entry for EXT01.",
         "active": [
           "map"
         ],
         "states": [
           {
-            "label": "Company mapping",
-            "value": "EXT01 -> missing mapping"
+            "label": "Company code",
+            "value": "Unresolved"
           },
           {
-            "label": "Validation",
-            "value": "Ready to check"
+            "label": "Check",
+            "value": "Pending"
           },
           {
-            "label": "Posting action",
-            "value": "Not called"
+            "label": "Posting",
+            "value": "Pending"
           },
           {
-            "label": "INV-42",
-            "value": "No document confirmed"
+            "label": "Document",
+            "value": "None"
           }
         ],
-        "outcome": "Correct field placement does not guarantee a valid business value."
+        "outcome": "A populated source field can still produce an empty target field."
       },
       {
-        "title": "Stop before the action",
-        "explanation": "The configured check rejects an unresolved company code. The monitor identifies the mapping problem, and this processing path does not call the posting action.",
+        "title": "Find the failed check",
+        "explanation": "In this interface a validation requires a mapped SAP company code. It rejects the empty value before the posting action is called.",
         "active": [
           "check"
         ],
         "states": [
           {
-            "label": "Company mapping",
-            "value": "EXT01 -> missing mapping"
+            "label": "Company code",
+            "value": "Unresolved"
           },
           {
-            "label": "Validation",
-            "value": "Failed: company unresolved"
+            "label": "Check",
+            "value": "Failed"
           },
           {
-            "label": "Posting action",
-            "value": "Blocked by check"
+            "label": "Posting",
+            "value": "Blocked"
           },
           {
-            "label": "INV-42",
-            "value": "No action executed"
+            "label": "Document",
+            "value": "None"
           }
         ],
-        "outcome": "A useful check makes the failure actionable before posting."
+        "outcome": "The log confirms that this attempt did not call the action."
       },
       {
-        "title": "Correct and retry the mapped input",
-        "explanation": "The mapping owner approves EXT01 to 1000, and support confirms no prior target document exists. A controlled retry in the owning engine reruns the required mapping and checks; the posting action then receives company 1000 and amount 120 EUR.",
+        "title": "Correct and restart",
+        "explanation": "Maintain the approved mapping from EXT01 to 1000. Check for an existing invoice and restart from a stage that runs the mapping again.",
         "active": [
           "map",
           "action"
         ],
         "states": [
           {
-            "label": "Company mapping",
-            "value": "EXT01 -> 1000"
+            "label": "Company code",
+            "value": "1000"
           },
           {
-            "label": "Validation",
-            "value": "Passed on retry"
+            "label": "Check",
+            "value": "Passed"
           },
           {
-            "label": "Posting action",
-            "value": "Called with corrected data"
+            "label": "Posting",
+            "value": "Running"
           },
           {
-            "label": "INV-42",
-            "value": "Result pending"
+            "label": "Document",
+            "value": "Pending"
           }
         ],
-        "outcome": "Restart only after knowing what the retry will repeat."
+        "outcome": "The check now passes, so the posting action can run."
       },
       {
-        "title": "Verify the application result",
-        "explanation": "The action reports a saved document 190042, which support checks against INV-42 and 120 EUR. The monitor retains the earlier error and the later successful processing history.",
+        "title": "Match the document",
+        "explanation": "Look up INV-42 in the application. Check company code 1000, amount 120 EUR and a single document number.",
         "active": [
           "monitor"
         ],
         "states": [
           {
-            "label": "Company mapping",
-            "value": "EXT01 -> 1000"
+            "label": "Company code",
+            "value": "1000"
           },
           {
-            "label": "Validation",
-            "value": "Passed on retry"
+            "label": "Check",
+            "value": "Passed"
           },
           {
-            "label": "Posting action",
-            "value": "Document confirmed"
+            "label": "Posting",
+            "value": "Complete"
           },
           {
-            "label": "INV-42",
-            "value": "190042; 120 EUR; one document"
+            "label": "Document",
+            "value": "190042"
           }
         ],
-        "outcome": "A successful retry needs an application result and preserved history."
+        "outcome": "The application confirms one posting, document 190042."
       }
     ],
-    "takeaway": "Use each AIF component for its own job and verify the business effect after recovery.",
-    "limitation": "This sequence is the stated interface configuration, not a universal AIF execution order. Checks can occur in several places, and underlying engines may own restart. AIF does not automatically guarantee exactly-once posting or reverse an earlier commit; verify release availability and the action's transaction contract.",
+    "takeaway": "Follow the data through mapping, check and action. Verify the effect in the application.",
+    "limitation": "The sequence belongs to this AIF configuration. Other interfaces can check data earlier or delegate restart to another engine. A restart cannot undo an earlier commit.",
     "references": [
       {
         "title": "SAP AIF: Interface creation, mappings, checks, and actions",
@@ -1056,40 +1056,40 @@
   },
   {
     "id": "lesson-http-timeout-retry",
-    "title": "Retry an order request after losing its response",
+    "title": "The POST timed out. Was the order saved?",
     "questions": [
       "HTTP-04",
       "HTTP-10",
       "HTTP-12"
     ],
-    "scenario": "An API client sends a POST to create an order. This example API explicitly supports request key REQ-17, binds it to the request payload, and stores the completed result with the business change.",
-    "goal": "Distinguish a network timeout from a failed business operation.",
+    "scenario": "A client sends a new order. The API accepts a request key and keeps the result for a matching retry.",
+    "goal": "Decide whether it is safe to repeat the operation.",
     "nodes": [
       {
         "id": "client",
-        "label": "Client request"
+        "label": "Request"
       },
       {
         "id": "server",
-        "label": "Server save"
+        "label": "Commit"
       },
       {
         "id": "network",
-        "label": "Lost response"
+        "label": "Network"
       },
       {
         "id": "retry",
-        "label": "Same-key retry"
+        "label": "Retry"
       },
       {
         "id": "result",
-        "label": "Confirmed result"
+        "label": "Result"
       }
     ],
     "steps": [
       {
-        "title": "Send one identified request",
-        "explanation": "The client sends REQ-17 with customer C20 and two items. It retains that key and the same payload for any permitted retry under the API's documented contract.",
+        "title": "Send the order once",
+        "explanation": "Send the order with REQ-17. This service ties the key to the caller and the request body.",
         "active": [
           "client"
         ],
@@ -1099,11 +1099,11 @@
             "value": "REQ-17"
           },
           {
-            "label": "Client outcome",
+            "label": "Client sees",
             "value": "Waiting"
           },
           {
-            "label": "Server orders",
+            "label": "Orders",
             "value": "0"
           },
           {
@@ -1111,11 +1111,11 @@
             "value": "None"
           }
         ],
-        "outcome": "The retry identity belongs to the business request, not each network attempt."
+        "outcome": "A matching retry can refer to this request."
       },
       {
-        "title": "The server commits the order",
-        "explanation": "The server creates order 6017 and records the completed result for REQ-17. Its implementation protects the same key against concurrent duplicate creation as part of the stated API contract.",
+        "title": "Store one result",
+        "explanation": "The service creates order 6017 and records the result for REQ-17 in the same transaction.",
         "active": [
           "server"
         ],
@@ -1125,23 +1125,23 @@
             "value": "REQ-17"
           },
           {
-            "label": "Client outcome",
+            "label": "Client sees",
             "value": "Waiting"
           },
           {
-            "label": "Server orders",
-            "value": "1: order 6017"
+            "label": "Orders",
+            "value": "1"
           },
           {
             "label": "Stored result",
-            "value": "REQ-17 -> 6017"
+            "value": "6017"
           }
         ],
-        "outcome": "The business change can finish before the client knows it."
+        "outcome": "The save succeeds before the client receives an answer."
       },
       {
-        "title": "The response is lost",
-        "explanation": "The connection fails before the client receives the success response. The client records an unknown outcome; it cannot infer that the server rolled back.",
+        "title": "Lose the response",
+        "explanation": "The response never reaches the client. A timeout does not say whether the server processed the request.",
         "active": [
           "network"
         ],
@@ -1151,75 +1151,75 @@
             "value": "REQ-17"
           },
           {
-            "label": "Client outcome",
-            "value": "Timeout; outcome unknown"
+            "label": "Client sees",
+            "value": "Timeout"
           },
           {
-            "label": "Server orders",
-            "value": "1: order 6017"
+            "label": "Orders",
+            "value": "1"
           },
           {
             "label": "Stored result",
-            "value": "REQ-17 -> 6017"
+            "value": "6017"
           }
         ],
-        "outcome": "A timeout is evidence about communication, not proof of failed posting."
+        "outcome": "A second POST with a new key could create another order."
       },
       {
-        "title": "Retry under the explicit contract",
-        "explanation": "Within the API's supported retry window, the client resends the same key and unchanged payload. The server finds the completed result and returns order 6017 without creating another order.",
+        "title": "Retry the same request",
+        "explanation": "The client retries within the retention period using the same key and payload. The service finds the completed request and returns its result.",
         "active": [
           "retry"
         ],
         "states": [
           {
             "label": "Request key",
-            "value": "REQ-17 reused"
+            "value": "REQ-17"
           },
           {
-            "label": "Client outcome",
-            "value": "Retry response received"
+            "label": "Client sees",
+            "value": "6017 returned"
           },
           {
-            "label": "Server orders",
-            "value": "Still 1: order 6017"
+            "label": "Orders",
+            "value": "1"
           },
           {
             "label": "Stored result",
-            "value": "Existing result reused"
+            "value": "6017"
           }
         ],
-        "outcome": "Safe recovery depends on the API's duplicate-handling contract."
+        "outcome": "The service skips order creation on this retry."
       },
       {
-        "title": "Confirm one business effect",
-        "explanation": "The client stores order 6017 as the result of its original request. A contract test would also try simultaneous retries and a changed payload with the same key, checking that the documented rejection or reuse rules hold.",
+        "title": "Confirm the order",
+        "explanation": "Verify that the returned order matches the original request. Save its number on the client.",
         "active": [
           "result"
         ],
         "states": [
           {
             "label": "Request key",
-            "value": "REQ-17 complete"
+            "value": "REQ-17"
           },
           {
-            "label": "Client outcome",
-            "value": "Order 6017 confirmed"
+            "label": "Client sees",
+            "value": "6017 confirmed"
           },
           {
-            "label": "Server orders",
-            "value": "1 total"
+            "label": "Orders",
+            "value": "1"
           },
           {
             "label": "Stored result",
-            "value": "Linked to original request"
+            "value": "6017"
           }
         ],
-        "outcome": "Count business effects, not just successful HTTP responses."
+        "outcome": "Both attempts refer to the same order."
       }
     ],
-    "takeaway": "Retry a non-idempotent method only when the operation's contract or reliable result lookup makes the retry safe.",
-    "limitation": "REQ-17 and its storage rules are an example API design, not a universal HTTP header or guarantee. POST is not inherently idempotent. Verify key scope, retention, payload matching, concurrent requests, and atomic result storage for the actual service.",
+    "takeaway": "Check the operation's retry contract before repeating a write after a timeout.",
+    "limitation": "POST has no automatic duplicate protection. This example assumes atomic storage, payload checks and a defined key lifetime. Concurrent attempts must also be coordinated.",
     "references": [
       {
         "title": "IETF RFC 9110: Idempotent methods and automatic retry",
@@ -1229,98 +1229,98 @@
   },
   {
     "id": "lesson-json-patch-presence",
-    "title": "Keep missing, null, and zero distinct in a patch",
+    "title": "Missing, null and zero in a JSON Merge Patch",
     "questions": [
       "HTTP-03",
       "HTTP-07"
     ],
-    "scenario": "A customer API uses JSON Merge Patch. Customer 0004711 has phone +48-555-0100, discount 5, and city Warsaw; the request removes the phone, sets discount to zero, and omits city.",
-    "goal": "Preserve field presence before mapping patch data into ABAP values.",
+    "scenario": "A customer lives in Warsaw, has a phone number and a 5% discount. The client sends {\"phone\":null,\"discount\":0}.",
+    "goal": "Map the patch to an ABAP change set without losing which fields were present.",
     "nodes": [
       {
         "id": "input",
-        "label": "Patch input"
+        "label": "Input"
       },
       {
         "id": "presence",
-        "label": "Read presence"
+        "label": "Presence"
       },
       {
         "id": "map",
-        "label": "Map changes"
+        "label": "Change flags"
       },
       {
         "id": "apply",
-        "label": "Apply patch"
+        "label": "Save"
       },
       {
         "id": "verify",
-        "label": "Verify fields"
+        "label": "Read back"
       }
     ],
     "steps": [
       {
-        "title": "Read the patch contract",
-        "explanation": "The request declares application/merge-patch+json and supplies phone as null and discount as 0. City is absent from the request, and the customer identifier remains the string 0004711.",
+        "title": "Read the current record",
+        "explanation": "Before applying the patch, read the fields the client is allowed to change.",
         "active": [
           "input"
         ],
         "states": [
           {
             "label": "Phone",
-            "value": "Saved: +48-555-0100"
+            "value": "+48 555 0100"
           },
           {
             "label": "Discount",
-            "value": "Saved: 5"
+            "value": "5%"
           },
           {
             "label": "City",
-            "value": "Saved: Warsaw"
+            "value": "Warsaw"
           },
           {
-            "label": "Change intent",
-            "value": "Not decoded"
+            "label": "Changes",
+            "value": "None"
           }
         ],
-        "outcome": "The media type and API contract determine patch meaning."
+        "outcome": "These initial values make the effect of each instruction visible."
       },
       {
-        "title": "Capture presence and value separately",
-        "explanation": "The parser records that phone is present with null, discount is present with numeric zero, and city is not present. It does this before a simple ABAP structure could collapse different inputs into initial values.",
+        "title": "Inspect the JSON members",
+        "explanation": "The request contains phone with null and discount with 0. It omits city. Keep these distinctions before converting to ABAP fields.",
         "active": [
           "presence"
         ],
         "states": [
           {
             "label": "Phone",
-            "value": "Input present; null"
+            "value": "null"
           },
           {
             "label": "Discount",
-            "value": "Input present; 0"
+            "value": "0"
           },
           {
             "label": "City",
-            "value": "Input absent"
+            "value": "Omitted"
           },
           {
-            "label": "Change intent",
-            "value": "Three distinct cases"
+            "label": "Changes",
+            "value": "Decoded"
           }
         ],
-        "outcome": "Presence is part of the update data."
+        "outcome": "There are three different instructions."
       },
       {
-        "title": "Build explicit change instructions",
-        "explanation": "Under JSON Merge Patch, phone null requests removal of that member and discount 0 requests the value zero. The API's adapter maps phone removal to clearing the optional stored phone, while no instruction changes city.",
+        "title": "Set explicit change flags",
+        "explanation": "For this Merge Patch API, remove phone, write zero to discount and leave city alone. An initial ABAP value cannot encode all three intentions.",
         "active": [
           "map"
         ],
         "states": [
           {
             "label": "Phone",
-            "value": "Remove optional phone"
+            "value": "Remove"
           },
           {
             "label": "Discount",
@@ -1328,18 +1328,18 @@
           },
           {
             "label": "City",
-            "value": "Leave unchanged"
+            "value": "Keep"
           },
           {
-            "label": "Change intent",
-            "value": "Ready for validation"
+            "label": "Changes",
+            "value": "2 marked"
           }
         ],
-        "outcome": "Do not treat zero as missing or null as an ordinary unchanged value."
+        "outcome": "Only the phone and discount fields are marked for change."
       },
       {
-        "title": "Apply the validated patch",
-        "explanation": "The application accepts removal of this optional phone and allows a zero discount. It changes those two fields under its normal save rules and retains the existing city.",
+        "title": "Validate and save",
+        "explanation": "The phone is optional and a zero discount is valid. Apply both changes in one business operation.",
         "active": [
           "apply"
         ],
@@ -1350,48 +1350,48 @@
           },
           {
             "label": "Discount",
-            "value": "Saved: 0"
+            "value": "0%"
           },
           {
             "label": "City",
-            "value": "Saved: Warsaw"
+            "value": "Warsaw"
           },
           {
-            "label": "Change intent",
-            "value": "2 changes applied"
+            "label": "Changes",
+            "value": "2 applied"
           }
         ],
-        "outcome": "Only the requested, valid changes reach persistence."
+        "outcome": "The request leaves Warsaw untouched."
       },
       {
-        "title": "Check all three outcomes",
-        "explanation": "The readback representation omits phone, shows discount 0, and still shows Warsaw for customer 0004711. These separate assertions would catch a mapper that clears omitted fields or ignores explicit zero.",
+        "title": "Read back the response",
+        "explanation": "Verify that the phone member is absent, discount is present with value 0 and city still equals Warsaw.",
         "active": [
           "verify"
         ],
         "states": [
           {
             "label": "Phone",
-            "value": "Member absent in readback"
+            "value": "Absent"
           },
           {
             "label": "Discount",
-            "value": "Readback: 0"
+            "value": "0%"
           },
           {
             "label": "City",
-            "value": "Readback: Warsaw"
+            "value": "Warsaw"
           },
           {
-            "label": "Change intent",
-            "value": "All 3 expectations met"
+            "label": "Changes",
+            "value": "Verified"
           }
         ],
-        "outcome": "Test changed fields and deliberately unchanged fields."
+        "outcome": "A missing discount would fail this check, even though its ABAP value might look like zero."
       }
     ],
-    "takeaway": "Decode the patch contract first, then map presence and value into explicit business changes.",
-    "limitation": "These null rules are specifically JSON Merge Patch, not every PATCH API or OData service. The optional phone storage and readback behavior are stated choices for this example. Required fields, nullable fields, arrays, and concurrency checks need their own contract tests.",
+    "takeaway": "Preserve field presence and null separately from the value when decoding the request.",
+    "limitation": "These rules apply to JSON Merge Patch. The example maps a removed member to an optional business field. Check the actual contract for OData or another PATCH format.",
     "references": [
       {
         "title": "IETF RFC 7396: JSON Merge Patch processing rules",
@@ -1405,26 +1405,26 @@
   },
   {
     "id": "lesson-strategy-approval",
-    "title": "Change an approval rule without changing the workflow",
+    "title": "Change the approval rule for one country",
     "questions": [
       "PAT-01",
       "OO-09",
       "OO-07"
     ],
-    "scenario": "An approval service handles an order for 8,000 EUR. In this example, country DE requires a manager above 5,000 EUR, while country FR requires a manager above 10,000 EUR.",
-    "goal": "Keep the varying decision inside a supplied Strategy and the process inside the coordinator.",
+    "scenario": "The same 8,000 EUR order needs a manager in one country and can proceed directly in another. The approval service stays the same.",
+    "goal": "Separate a variable decision from the workflow that acts on it.",
     "nodes": [
       {
         "id": "setup",
-        "label": "Application setup"
+        "label": "Setup"
       },
       {
         "id": "service",
-        "label": "Approval service"
+        "label": "Service"
       },
       {
         "id": "rule",
-        "label": "Country rule"
+        "label": "Rule"
       },
       {
         "id": "decision",
@@ -1432,145 +1432,145 @@
       },
       {
         "id": "continue",
-        "label": "Continue process"
+        "label": "Workflow"
       }
     ],
     "steps": [
       {
-        "title": "Supply the country rule",
-        "explanation": "Application setup selects the DE rule and gives it to the approval service through an interface. The service receives a required collaborator rather than looking up a global factory during every decision.",
+        "title": "Supply the German rule",
+        "explanation": "Choose the DE implementation of the approval interface. Pass it to the service when the application creates it.",
         "active": [
           "setup"
         ],
         "states": [
           {
-            "label": "Order",
-            "value": "DE; 8,000 EUR"
+            "label": "Amount",
+            "value": "8,000 EUR"
           },
           {
-            "label": "Supplied rule",
-            "value": "DE: manager above 5,000"
+            "label": "Rule",
+            "value": "DE"
           },
           {
-            "label": "Decision",
-            "value": "Not evaluated"
+            "label": "Manager needed",
+            "value": "Unknown"
           },
           {
             "label": "Workflow",
-            "value": "Not advanced"
+            "value": "Ready"
           }
         ],
-        "outcome": "Make the varying dependency visible at construction."
+        "outcome": "The caller chooses the strategy once."
       },
       {
-        "title": "Keep coordination in one place",
-        "explanation": "The real approval service checks that the request contains the data required by its contract. It then passes the amount and country context to the supplied rule without letting that rule save or send messages.",
+        "title": "Request a decision",
+        "explanation": "The service validates the amount and calls the rule through the interface. It does not branch on country.",
         "active": [
           "service"
         ],
         "states": [
           {
-            "label": "Order",
-            "value": "DE; 8,000 EUR; valid"
+            "label": "Amount",
+            "value": "8,000 EUR"
           },
           {
-            "label": "Supplied rule",
-            "value": "DE rule ready"
+            "label": "Rule",
+            "value": "DE"
           },
           {
-            "label": "Decision",
-            "value": "Requested"
+            "label": "Manager needed",
+            "value": "Pending"
           },
           {
             "label": "Workflow",
-            "value": "Waiting for decision"
+            "value": "Waiting"
           }
         ],
-        "outcome": "A replaceable rule should not take over the workflow."
+        "outcome": "The same operation works with either implementation."
       },
       {
-        "title": "Evaluate the selected policy",
-        "explanation": "The DE rule compares 8,000 with its example threshold of 5,000 and returns manager approval required. It makes no database commit and creates no workflow item.",
+        "title": "Evaluate the threshold",
+        "explanation": "In this example the DE rule requires approval above 5,000 EUR. It returns a decision without changing the order.",
         "active": [
           "rule"
         ],
         "states": [
           {
-            "label": "Order",
-            "value": "DE; 8,000 EUR"
+            "label": "Amount",
+            "value": "8,000 EUR"
           },
           {
-            "label": "Supplied rule",
-            "value": "8,000 > 5,000"
+            "label": "Rule",
+            "value": "DE"
           },
           {
-            "label": "Decision",
-            "value": "Manager required"
+            "label": "Manager needed",
+            "value": "Yes"
           },
           {
             "label": "Workflow",
-            "value": "Still not advanced"
+            "value": "Waiting"
           }
         ],
-        "outcome": "The Strategy returns a decision with a narrow contract."
+        "outcome": "The amount exceeds the threshold."
       },
       {
-        "title": "Apply the decision through the coordinator",
-        "explanation": "The service turns that decision into the next application state: awaiting manager approval. The surrounding application keeps responsibility for its save and any durable workflow handoff.",
+        "title": "Route the order",
+        "explanation": "The service uses the decision to request a manager's approval. The caller still owns the save.",
         "active": [
           "decision",
           "continue"
         ],
         "states": [
           {
-            "label": "Order",
-            "value": "DE; 8,000 EUR"
+            "label": "Amount",
+            "value": "8,000 EUR"
           },
           {
-            "label": "Supplied rule",
-            "value": "DE rule complete"
+            "label": "Rule",
+            "value": "DE"
           },
           {
-            "label": "Decision",
-            "value": "Manager required"
+            "label": "Manager needed",
+            "value": "Yes"
           },
           {
             "label": "Workflow",
-            "value": "Awaiting manager; save owned by caller"
+            "value": "With manager"
           }
         ],
-        "outcome": "The same coordinator applies decisions from different rules."
+        "outcome": "Only the coordinator advances the workflow."
       },
       {
-        "title": "Try a second country as a separate case",
-        "explanation": "A separate test constructs the same service with the FR rule and an FR order for 8,000 EUR. The result is no manager required because 8,000 is below 10,000; the coordinator still follows the same contract and owns the next step.",
+        "title": "Try the French rule",
+        "explanation": "Start a separate run with the FR implementation. Its threshold is 10,000 EUR. The amount is unchanged.",
         "active": [
           "setup",
           "rule"
         ],
         "states": [
           {
-            "label": "Order",
-            "value": "New case: FR; 8,000 EUR"
+            "label": "Amount",
+            "value": "8,000 EUR"
           },
           {
-            "label": "Supplied rule",
-            "value": "FR: manager above 10,000"
+            "label": "Rule",
+            "value": "FR"
           },
           {
-            "label": "Decision",
-            "value": "Manager not required"
+            "label": "Manager needed",
+            "value": "No"
           },
           {
             "label": "Workflow",
-            "value": "Eligible for next normal step"
+            "value": "Next step"
           }
         ],
-        "outcome": "Replace the policy while keeping the coordination contract stable."
+        "outcome": "The same service now takes the direct path."
       }
     ],
-    "takeaway": "Use Strategy for a rule that varies, and dependency injection to supply that rule explicitly.",
-    "limitation": "The country thresholds are invented teaching rules, not legal or SAP standard policies. This is a plain application service; framework-created objects may require a delegated service or supported seam instead of custom constructor parameters. Strategy alone does not make workflow delivery durable.",
+    "takeaway": "Strategy encapsulates the decision. Dependency injection supplies the chosen implementation.",
+    "limitation": "The thresholds are fictional. This example uses a service created by the application. For objects created by a framework, use an extension point or a separate service.",
     "references": [
       {
         "title": "SAP: Strategy design pattern examples",
@@ -1584,169 +1584,169 @@
   },
   {
     "id": "lesson-sql-join-total",
-    "title": "Find why a joined sales total doubled",
+    "title": "A text join doubles a sales total",
     "questions": [
       "SQL-06",
       "SQL-07"
     ],
-    "scenario": "A sales report should total October items by company and currency. Company 1000 has two EUR items worth 100 and 50, but adding a multilingual product-text join makes the report show 300 EUR.",
-    "goal": "Check the rows feeding an aggregate before trusting the total.",
+    "scenario": "An October report for company 1000 should show 150 EUR. After joining product descriptions, it shows 300 EUR.",
+    "goal": "Find where business items turn into extra rows before SUM runs.",
     "nodes": [
       {
         "id": "filter",
-        "label": "Filter items"
+        "label": "Filter"
       },
       {
         "id": "join",
-        "label": "Join texts"
+        "label": "Join"
       },
       {
         "id": "aggregate",
-        "label": "Group and sum"
+        "label": "Aggregation"
       },
       {
         "id": "repair",
-        "label": "Repair join"
+        "label": "Correction"
       },
       {
         "id": "verify",
-        "label": "Check result"
+        "label": "Verification"
       }
     ],
     "steps": [
       {
-        "title": "Establish the intended item set",
-        "explanation": "The October filter selects item A for 100 EUR and item B for 50 EUR, both in company 1000. The expected total from those two business items is 150 EUR.",
+        "title": "Establish the baseline",
+        "explanation": "Filter the sales items by company, month and currency. Item A is worth 100 EUR and B is worth 50 EUR.",
         "active": [
           "filter"
         ],
         "states": [
           {
-            "label": "Business items",
-            "value": "A: 100; B: 50 EUR"
-          },
-          {
-            "label": "Rows to sum",
+            "label": "Sales items",
             "value": "2"
           },
           {
-            "label": "Total",
-            "value": "Expected 150 EUR"
+            "label": "Rows for SUM",
+            "value": "2"
           },
           {
-            "label": "Text language",
-            "value": "EN requested"
+            "label": "Languages",
+            "value": "No texts"
+          },
+          {
+            "label": "Total",
+            "value": "150 EUR"
           }
         ],
-        "outcome": "Use a small, known fixture to define the correct answer."
+        "outcome": "The two amounts add up to 150 EUR."
       },
       {
-        "title": "Expose the extra text matches",
-        "explanation": "The first join matches product identity but omits text language. Each item finds an EN text and a DE text, so the result now has four rows even though there are still only two business items.",
+        "title": "Join product texts",
+        "explanation": "Each product has one EN and one DE description. Join on product alone and inspect the result before aggregation.",
         "active": [
           "join"
         ],
         "states": [
           {
-            "label": "Business items",
-            "value": "Still A and B"
+            "label": "Sales items",
+            "value": "2"
           },
           {
-            "label": "Rows to sum",
-            "value": "4: A/EN, A/DE, B/EN, B/DE"
+            "label": "Rows for SUM",
+            "value": "4"
+          },
+          {
+            "label": "Languages",
+            "value": "EN and DE"
           },
           {
             "label": "Total",
-            "value": "Input amounts repeated"
-          },
-          {
-            "label": "Text language",
-            "value": "EN and DE matched"
+            "value": "Pending"
           }
         ],
-        "outcome": "A join can multiply the rows before aggregation."
+        "outcome": "Each item now contributes its amount twice."
       },
       {
-        "title": "Observe the wrong aggregate",
-        "explanation": "GROUP BY company and currency sums 100 plus 100 plus 50 plus 50. A HAVING condition above 200 now keeps this group, even though the true business total should not pass that threshold.",
+        "title": "Inspect the aggregate",
+        "explanation": "GROUP BY collects the four joined rows for company 1000 and EUR. SUM adds 100, 100, 50 and 50.",
         "active": [
           "aggregate"
         ],
         "states": [
           {
-            "label": "Business items",
-            "value": "2 unique items"
+            "label": "Sales items",
+            "value": "2"
           },
           {
-            "label": "Rows to sum",
+            "label": "Rows for SUM",
             "value": "4"
           },
           {
-            "label": "Total",
-            "value": "Wrong: 300 EUR"
+            "label": "Languages",
+            "value": "EN and DE"
           },
           {
-            "label": "Text language",
-            "value": "Missing from join condition"
+            "label": "Total",
+            "value": "300 EUR"
           }
         ],
-        "outcome": "A valid SQL aggregate can answer the wrong business question."
+        "outcome": "The grouping is correct. The join supplied too many rows."
       },
       {
-        "title": "Correct the relationship",
-        "explanation": "The query now joins by the full product-text identity including requested language EN, using a left join to retain items without text. The fixture and source key confirm at most one EN text per product; the language condition belongs in the join condition so missing text does not remove an item.",
+        "title": "Constrain the join",
+        "explanation": "Keep the items with a LEFT OUTER JOIN. Add the requested language to ON and verify that the full text key permits at most one match.",
         "active": [
           "repair"
         ],
         "states": [
           {
-            "label": "Business items",
-            "value": "A and B retained"
-          },
-          {
-            "label": "Rows to sum",
+            "label": "Sales items",
             "value": "2"
           },
           {
-            "label": "Total",
-            "value": "100 + 50 EUR"
+            "label": "Rows for SUM",
+            "value": "2"
           },
           {
-            "label": "Text language",
-            "value": "EN in join condition"
+            "label": "Languages",
+            "value": "EN"
+          },
+          {
+            "label": "Total",
+            "value": "Pending"
           }
         ],
-        "outcome": "Repair the match conditions rather than hiding repeated rows with DISTINCT."
+        "outcome": "The input is back to one row per item, even if a translation is missing."
       },
       {
-        "title": "Recheck sum and group filter",
-        "explanation": "The corrected group totals 150 EUR and is excluded by HAVING above 200. Further fixtures cover a missing EN text and a second currency, with currencies kept in separate groups.",
+        "title": "Test the missing translation",
+        "explanation": "Remove B's English text and run the report again. Both items still count. Check that the total stays 150 EUR.",
         "active": [
           "verify"
         ],
         "states": [
           {
-            "label": "Business items",
-            "value": "2 included before grouping"
-          },
-          {
-            "label": "Rows to sum",
+            "label": "Sales items",
             "value": "2"
           },
           {
-            "label": "Total",
-            "value": "Correct: 150 EUR"
+            "label": "Rows for SUM",
+            "value": "2"
           },
           {
-            "label": "Group above 200",
-            "value": "No; excluded"
+            "label": "Languages",
+            "value": "EN, one missing"
+          },
+          {
+            "label": "Total",
+            "value": "150 EUR"
           }
         ],
-        "outcome": "Check row counts, amounts, currencies, and the final filter together."
+        "outcome": "A language restriction in WHERE would drop the unmatched item in this case."
       }
     ],
-    "takeaway": "WHERE selects rows, joins determine their multiplicity, and GROUP BY and HAVING operate on that resulting set.",
-    "limitation": "The tables and values are a teaching fixture. Actual keys, client handling, language fallback, currencies, and authorizations must be checked against the real model. This correctness example makes no performance measurement claim.",
+    "takeaway": "Inspect the number of matches per business key before changing the aggregate.",
+    "limitation": "This example has one currency and at most one text per product and language. Include all relevant key fields in the real model. Equal amounts can belong to distinct items.",
     "references": [
       {
         "title": "SAP: ABAP SQL joins, aggregate expressions, and grouping",
@@ -1756,200 +1756,200 @@
   },
   {
     "id": "lesson-test-real-retry-policy",
-    "title": "Test the retry policy, not its mock",
+    "title": "Test when a lookup should retry",
     "questions": [
       "TEST-02",
       "TEST-01",
       "OO-14"
     ],
-    "scenario": "A service may retry an idempotent remote lookup once after a temporary timeout. A business rejection must be returned immediately; neither test may reach a live server or actually wait.",
-    "goal": "Arrange controlled dependencies, run the real policy, and assert its observable behavior.",
+    "scenario": "A customer lookup may retry once after a timeout. It must return a business rejection immediately, without a second request.",
+    "goal": "Exercise the real decision while keeping network calls and delays under test control.",
     "nodes": [
       {
         "id": "arrange",
-        "label": "Arrange doubles"
+        "label": "Setup"
       },
       {
         "id": "act",
-        "label": "Run real policy"
+        "label": "Lookup"
       },
       {
         "id": "assert",
-        "label": "Assert result"
+        "label": "Assertions"
       },
       {
         "id": "negative",
-        "label": "Test rejection"
+        "label": "Rejection"
       },
       {
         "id": "exhaust",
-        "label": "Test retry limit"
+        "label": "Retry limit"
       },
       {
         "id": "handoff",
-        "label": "State evidence"
+        "label": "Coverage"
       }
     ],
     "steps": [
       {
-        "title": "Arrange a timeout followed by success",
-        "explanation": "The test supplies a client double that returns a temporary timeout on call one and customer C20 on call two. A delay double records waiting requests without sleeping, while the retry policy itself remains real.",
+        "title": "Prepare the doubles",
+        "explanation": "Inject a client that first times out and then returns customer C20. A fake clock records delay requests without sleeping.",
         "active": [
           "arrange"
         ],
         "states": [
           {
-            "label": "Client calls",
+            "label": "Case",
+            "value": "Timeout then OK"
+          },
+          {
+            "label": "Requests",
             "value": "0"
           },
           {
-            "label": "Client script",
-            "value": "Timeout, then C20"
-          },
-          {
-            "label": "Delay requests",
+            "label": "Delays",
             "value": "0"
           },
           {
-            "label": "Policy result",
-            "value": "Not run"
+            "label": "Expected result",
+            "value": "Pending"
           }
         ],
-        "outcome": "Replace outside effects while preserving the behavior under test."
+        "outcome": "Only the client and the clock are replaced. The retry policy runs as written."
       },
       {
-        "title": "Act through the public operation",
-        "explanation": "The test calls the real lookup operation once. The policy handles the first timeout, requests its configured delay, and makes its one permitted retry.",
+        "title": "Run the lookup",
+        "explanation": "Call the public lookup method once. The first request times out. The policy asks for a delay and makes its one allowed retry.",
         "active": [
           "act"
         ],
         "states": [
           {
-            "label": "Client calls",
+            "label": "Case",
+            "value": "Timeout then OK"
+          },
+          {
+            "label": "Requests",
             "value": "2"
           },
           {
-            "label": "Client script",
-            "value": "Both responses consumed"
+            "label": "Delays",
+            "value": "1"
           },
           {
-            "label": "Delay requests",
-            "value": "1; no real sleep"
-          },
-          {
-            "label": "Policy result",
-            "value": "Customer C20"
+            "label": "Expected result",
+            "value": "C20"
           }
         ],
-        "outcome": "One test invocation exercises the real retry decision."
+        "outcome": "The second client response supplies customer C20."
       },
       {
-        "title": "Assert the successful retry",
-        "explanation": "The test expects customer C20, exactly two client calls, and one delay request. Those assertions would fail if the policy returned an empty customer, never retried, or made an extra call.",
+        "title": "Check the interactions",
+        "explanation": "Assert C20, two requests and one delay. Make the client double fail the test if it receives an extra call.",
         "active": [
           "assert"
         ],
         "states": [
           {
-            "label": "Client calls",
-            "value": "Expected 2; observed 2"
+            "label": "Case",
+            "value": "Timeout then OK"
           },
           {
-            "label": "Client script",
-            "value": "No third call allowed"
+            "label": "Requests",
+            "value": "2 checked"
           },
           {
-            "label": "Delay requests",
-            "value": "Expected 1; observed 1"
+            "label": "Delays",
+            "value": "1 checked"
           },
           {
-            "label": "Policy result",
-            "value": "Expected C20; observed C20"
+            "label": "Expected result",
+            "value": "C20 checked"
           }
         ],
-        "outcome": "Assertions should expose a broken rule, not just record that code ran."
+        "outcome": "The test detects unnecessary retries even when the final value is correct."
       },
       {
-        "title": "Arrange a fresh rejection case",
-        "explanation": "A separate test uses fresh objects and a client that returns a business rejection. The real policy must surface that rejection after one call, with no delay and no retry.",
+        "title": "Test a rejection",
+        "explanation": "Start a fresh case. Have the client return a business rejection. Check the original error and the absence of a retry.",
         "active": [
           "negative"
         ],
         "states": [
           {
-            "label": "Client calls",
-            "value": "New case: 1"
+            "label": "Case",
+            "value": "Rejection"
           },
           {
-            "label": "Client script",
-            "value": "Business rejection only"
+            "label": "Requests",
+            "value": "1"
           },
           {
-            "label": "Delay requests",
+            "label": "Delays",
             "value": "0"
           },
           {
-            "label": "Policy result",
-            "value": "Rejection preserved"
+            "label": "Expected result",
+            "value": "Original error"
           }
         ],
-        "outcome": "A failure that should not retry is part of the contract too."
+        "outcome": "An unchanged request cannot fix a business rejection."
       },
       {
-        "title": "Prove that retrying stops",
-        "explanation": "A third, separate test returns a timeout on both permitted calls. Assert exactly two client calls, one delay, and the final timeout returned to the caller. A policy that keeps retrying would fail this case even if the success case passed.",
+        "title": "Exhaust the retry",
+        "explanation": "In a third case both requests time out. Assert that the last error reaches the caller and that no third request occurs.",
         "active": [
           "exhaust"
         ],
         "states": [
           {
-            "label": "Client calls",
-            "value": "New case: exactly 2; a third call fails the test"
+            "label": "Case",
+            "value": "Two timeouts"
           },
           {
-            "label": "Client script",
-            "value": "Timeout, then another timeout"
+            "label": "Requests",
+            "value": "2"
           },
           {
-            "label": "Delay requests",
-            "value": "Exactly 1"
+            "label": "Delays",
+            "value": "1"
           },
           {
-            "label": "Policy result",
-            "value": "Final timeout preserved; no customer returned"
+            "label": "Expected result",
+            "value": "Last timeout"
           }
         ],
-        "outcome": "Repeated failure is the case that proves the retry limit."
+        "outcome": "The retry limit applies even when the second attempt fails."
       },
       {
-        "title": "Describe exactly what is proved",
-        "explanation": "If implemented and run, these isolated tests can prove the specified policy decisions against doubles. This lesson is a prepared scenario, so the handoff must still request an actual ABAP Unit run and a separate check of production client wiring and remote behavior.",
+        "title": "Read the evidence",
+        "explanation": "Compare the three cases. Together they check recovery, rejection and the retry limit. Run them in ABAP Unit to obtain actual test evidence.",
         "active": [
           "handoff"
         ],
         "states": [
           {
-            "label": "Client calls",
-            "value": "Checked by proposed assertions"
+            "label": "Case",
+            "value": "3 cases"
           },
           {
-            "label": "Client script",
-            "value": "Controlled test responses"
+            "label": "Requests",
+            "value": "2 / 1 / 2"
           },
           {
-            "label": "Delay requests",
-            "value": "No real waiting proposed"
+            "label": "Delays",
+            "value": "1 / 0 / 1"
           },
           {
-            "label": "Policy result",
-            "value": "Prepared cases; not executed here"
+            "label": "Expected result",
+            "value": "Ready to run"
           }
         ],
-        "outcome": "Keep prepared tests, actual runs, and integration evidence distinct."
+        "outcome": "A test double returning C20 alone would exercise no retry decision."
       }
     ],
-    "takeaway": "A useful unit test makes a real decision under controlled conditions and checks the behavior that matters.",
-    "limitation": "This example uses an idempotent lookup; do not copy its retry rule to an arbitrary write operation. The displayed observations illustrate the expected successful test trace, not an executed ABAP Unit result. Test-double frameworks and seams depend on the target release.",
+    "takeaway": "Test the policy through its public behavior. Count calls when the number of attempts is part of the contract.",
+    "limitation": "These are expected observations for an idempotent lookup. No ABAP Unit run is implied. Writes require a separate duplicate-protection strategy.",
     "references": [
       {
         "title": "SAP Clean ABAP: Testing and dependency isolation",

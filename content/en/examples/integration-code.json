@@ -21,7 +21,10 @@
           7
         ],
         "label": "Send the order",
-        "explanation": "POST asks the server to create an order. Content-Type describes our JSON body; Accept asks for a JSON reply."
+        "explanation": "POST asks the server to create an order. Content-Type describes our JSON body; Accept asks for a JSON reply.",
+        "questions": [
+          "HTTP-06"
+        ]
       },
       {
         "lines": [
@@ -32,8 +35,7 @@
         "label": "Read the result",
         "explanation": "201 says a resource was created. Location points to it, and the response body gives its ID.",
         "questions": [
-          "HTTP-05",
-          "HTTP-06"
+          "HTTP-05"
         ]
       }
     ],
@@ -579,7 +581,7 @@
     ],
     "intro": "Starting the task and receiving its result happen at different times.",
     "language": "ABAP",
-    "context": "Classic ABAP class excerpts. Custom remote FM Z_CALCULATE_PACKAGE exports EV_TOTAL. on_end has one importing character-like task_name parameter; task_id, callback_done, result_code and total are class attributes. The caller permits only a bounded number of active tasks.",
+    "context": "These two classic ABAP excerpts assume one outstanding task. Z_CALCULATE_PACKAGE exports EV_TOTAL. The public callback on_end has one required parameter, IMPORTING task_name TYPE clike. The class holds task_id, callback_done, result_code and total.",
     "code": "CALL FUNCTION 'Z_CALCULATE_PACKAGE'\n  STARTING NEW TASK task_id\n  DESTINATION IN GROUP DEFAULT\n  CALLING on_end ON END OF TASK\n  EXCEPTIONS\n    resource_failure = 1\n    communication_failure = 2\n    system_failure = 3.\nDATA(start_result) = sy-subrc.\n\nMETHOD on_end.\n  RECEIVE RESULTS FROM FUNCTION 'Z_CALCULATE_PACKAGE'\n    IMPORTING ev_total = total\n    EXCEPTIONS\n      communication_failure = 1\n      system_failure = 2.\n  result_code = sy-subrc.\n  callback_done = abap_true.\nENDMETHOD.",
     "highlights": [
       {
@@ -591,7 +593,10 @@
           9
         ],
         "label": "Dispatch without assuming success",
-        "explanation": "A resource failure means the worker did not start. Use bounded retry/backoff rather than flooding the group with more tasks."
+        "explanation": "A resource failure means the worker did not start. Use bounded retry/backoff rather than flooding the group with more tasks.",
+        "questions": [
+          "RFC-07"
+        ]
       },
       {
         "lines": [
@@ -602,11 +607,11 @@
         "label": "Collect the completed task",
         "explanation": "RECEIVE obtains the result or failure. Mark the callback received even on error, then use result_code to decide whether the work succeeded.",
         "questions": [
-          "RFC-07"
+          "RFC-06"
         ]
       }
     ],
-    "outcome": "The coordinator tracks start_result separately from result_code and matches each callback task_name to its package.",
+    "outcome": "start_result describes dispatch. After the callback, result_code describes the calculation. For concurrent tasks, store each result under its task_name.",
     "caveat": "Two excerpts, not a complete class. Production code needs per-task storage, start-error handling, timeout and safe retries. Callback completion is not proof of a committed business result. Classic ABAP; not assumed Cloud-released. Not SAP-executed.",
     "references": [
       {
@@ -925,58 +930,61 @@
   },
   {
     "id": "abap-http-client-status",
-    "title": "Read an HTTP response and close on every path",
+    "title": "Find the phase where an HTTP call failed",
     "questions": [
       "HTTP-10",
       "BTP-06"
     ],
-    "intro": "A returned response still needs its HTTP status checked. A connection exception is a different outcome.",
-    "context": "Method-body excerpt with destination already resolved as an IF_HTTP_DESTINATION reference. The fictional API returns order 4711 as JSON with HTTP 200; /api/orders/4711 is an example path, not an SAP standard endpoint. The enclosing adapter returns the captured outcomes to its caller.",
+    "intro": "Identify the last phase reached and check whether an HTTP status arrived.",
+    "context": "The adapter has already resolved destination as an IF_HTTP_DESTINATION. The path is fictional. This diagnostic excerpt stops at the response status.",
     "language": "ABAP",
-    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nCONSTANTS co_content_type TYPE string VALUE 'Content-Type'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    DATA(content_type) = response->get_header_field( co_content_type ).\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
+    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA phase TYPE string.\nDATA status_code TYPE i.\n\nTRY.\n    phase = 'client'.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    phase = 'execute'.\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    phase = 'response'.\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.",
     "highlights": [
       {
         "lines": [
-          14,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "questions": [
+          "BTP-06"
+        ],
+        "label": "Check the destination",
+        "explanation": "A failure in the client phase points to client or request setup. Check the destination, the path and the configured credentials."
+      },
+      {
+        "lines": [
           15,
           16,
           17,
-          18
-        ],
-        "label": "Prepare one read",
-        "explanation": "Create the released client, select the resource path and request JSON."
-      },
-      {
-        "lines": [
+          18,
           19,
           20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26
+          21
         ],
-        "label": "Keep response and failure separate",
-        "explanation": "Keep the status, Content-Type, response body and original ETag. HTTP 404 and 500 are responses. Store client or message exceptions separately in failure."
+        "questions": [
+          "HTTP-10"
+        ],
+        "label": "Separate exceptions from HTTP errors",
+        "explanation": "If execute fails without a status, inspect the exception and the network route. HTTP 401 points to authentication. For 403, check what the server refused and why."
       },
       {
         "lines": [
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
         ],
-        "label": "Close on both paths",
-        "explanation": "Close after success or failure. Preserve a separate cleanup error; it must not erase the primary error or change a known server result."
+        "label": "Keep the original outcome",
+        "explanation": "Close the client if it exists. Keep cleanup_failure separate so it cannot hide the original exception or an HTTP status."
       }
     ],
-    "outcome": "read_succeeded indicates HTTP 200 without a client or message exception. Pass content_type and response_text to the caller for media type and payload validation.",
-    "caveat": "These local outcome variables are a teaching adapter boundary, not a silent error policy: return or map them into your application result and log redacted diagnostics. A cleanup failure is reported separately. The timeout controls this execute call, not every proxy or backend time limit. No automatic retry or SAP execution is shown.",
+    "outcome": "Return phase, failure, status_code and cleanup_failure to the caller. An initial status_code means the adapter recorded no HTTP status.",
+    "caveat": "A timeout does not say whether the server processed the request. Log only redacted diagnostics. Check the response body separately before using business data.",
     "references": [
       {
         "title": "SAP: Outbound HTTP, destinations and client methods",

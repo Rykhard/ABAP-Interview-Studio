@@ -264,7 +264,22 @@
     "ARCH-10 ARCH-11 RICEFW-07",
     "ARCH-12 ARCH-11 OPS-13",
     "SQL-13 SQL-07 CDS-03",
-    "FIORI-06 CDS-08 MODEL-11"
+    "FIORI-06 CDS-08 MODEL-11",
+    "ENH-15 ENH-03 RICEFW-03",
+    "ENH-16 ENH-04 ENH-15",
+    "ENH-17 ENH-18 ENH-08",
+    "ENH-19 ENH-20 ENH-07",
+    "ENH-21 ENH-13 ENH-05",
+    "ENH-22 ENH-10 RICEFW-04",
+    "ENH-23 ENH-24 ENH-11",
+    "FIORI-27 FIORI-03 FIORI-19",
+    "FIORI-28 FIORI-03 FIORI-11",
+    "FIORI-29 FIORI-30 FIORI-16",
+    "FIORI-31 FIORI-14 FIORI-12",
+    "FIORI-32 FIORI-22 FIORI-08",
+    "FIORI-33 FIORI-20 FIORI-06",
+    "FIORI-34 FIORI-18 FIORI-26",
+    "FIORI-35 FIORI-36 FIORI-10"
   ],
   "comparisons": [
     {
@@ -274,18 +289,58 @@
         "ODATA-02"
       ],
       "en": [
-        ["Option", "OData", "RFC"],
-        ["Contract", "An HTTP service exposes an entity model and operations via $metadata.", "A remote-enabled function module defines parameters and exceptions."],
-        ["Typical call", "Read a set of orders with $filter and $select, or invoke an action.", "Call a function through an RFC destination or a compatible connector."],
-        ["When to choose", "A web or Fiori client needs a supported service API.", "A connected system already has a supported RFC contract for the task."],
-        ["Check first", "Service version, permissions, pagination and write preconditions.", "Destination, authorizations, transaction boundaries and retry semantics."]
+        [
+          "Option",
+          "OData",
+          "RFC"
+        ],
+        [
+          "Contract",
+          "An HTTP service exposes an entity model and operations via $metadata.",
+          "A remote-enabled function module defines parameters and exceptions."
+        ],
+        [
+          "Typical call",
+          "Read a set of orders with $filter and $select, or invoke an action.",
+          "Call a function through an RFC destination or a compatible connector."
+        ],
+        [
+          "When to choose",
+          "A web or Fiori client needs a supported service API.",
+          "A connected system already has a supported RFC contract for the task."
+        ],
+        [
+          "Check first",
+          "Service version, permissions, pagination and write preconditions.",
+          "Destination, authorizations, transaction boundaries and retry semantics."
+        ]
       ],
       "ru": [
-        ["Вариант", "OData", "RFC"],
-        ["Контракт", "HTTP-сервис публикует модель сущностей и операции в $metadata.", "У удалённого функционального модуля есть параметры и исключения."],
-        ["Вызов", "Прочитать заказы с $filter и $select или вызвать действие.", "Вызвать функцию через RFC-соединение или совместимый коннектор."],
-        ["Когда выбирать", "Клиенту Fiori или веб-приложению нужен поддерживаемый сервисный API.", "Для задачи уже есть поддерживаемый RFC-интерфейс и подключение к нему."],
-        ["Что проверить", "Версию сервиса, права, постраничное чтение и условия изменения.", "Соединение, полномочия, границы транзакции и повторы."]
+        [
+          "Вариант",
+          "OData",
+          "RFC"
+        ],
+        [
+          "Контракт",
+          "HTTP-сервис публикует модель сущностей и операции в $metadata.",
+          "У удалённого функционального модуля есть параметры и исключения."
+        ],
+        [
+          "Вызов",
+          "Прочитать заказы с $filter и $select или вызвать действие.",
+          "Вызвать функцию через RFC-соединение или совместимый коннектор."
+        ],
+        [
+          "Когда выбирать",
+          "Клиенту Fiori или веб-приложению нужен поддерживаемый сервисный API.",
+          "Для задачи уже есть поддерживаемый RFC-интерфейс и подключение к нему."
+        ],
+        [
+          "Что проверить",
+          "Версию сервиса, права, постраничное чтение и условия изменения.",
+          "Соединение, полномочия, границы транзакции и повторы."
+        ]
       ]
     },
     {
@@ -295,16 +350,48 @@
         "RAP-05"
       ],
       "en": [
-        ["Implementation", "Managed RAP", "Unmanaged RAP"],
-        ["Interaction", "The framework supplies standard transactional behavior for declared operations.", "Your behavior implementation handles the supported operations and buffer."],
-        ["Save", "Default persistence is provided. Managed interaction can also use unmanaged save.", "The application implements persistence within the RAP save sequence."],
-        ["When to choose", "A new business object uses standard lifecycle and persistence patterns.", "Existing business logic must own interaction and buffering."]
+        [
+          "Implementation",
+          "Managed RAP",
+          "Unmanaged RAP"
+        ],
+        [
+          "Interaction",
+          "The framework supplies standard transactional behavior for declared operations.",
+          "Your behavior implementation handles the supported operations and buffer."
+        ],
+        [
+          "Save",
+          "Default persistence is provided. Managed interaction can also use unmanaged save.",
+          "The application implements persistence within the RAP save sequence."
+        ],
+        [
+          "When to choose",
+          "A new business object uses standard lifecycle and persistence patterns.",
+          "Existing business logic must own interaction and buffering."
+        ]
       ],
       "ru": [
-        ["Реализация", "Managed RAP", "Unmanaged RAP"],
-        ["Изменения", "Фреймворк реализует стандартное поведение для объявленных операций.", "Вы реализуете операции и ведёте транзакционный буфер."],
-        ["Сохранение", "По умолчанию сохраняет фреймворк. Можно заменить только сохранение через unmanaged save.", "Приложение само записывает данные в рамках последовательности сохранения RAP."],
-        ["Когда выбирать", "Для нового объекта подходит стандартный жизненный цикл.", "Существующая бизнес-логика должна управлять операциями и буфером."]
+        [
+          "Реализация",
+          "Managed RAP",
+          "Unmanaged RAP"
+        ],
+        [
+          "Изменения",
+          "Фреймворк реализует стандартное поведение для объявленных операций.",
+          "Вы реализуете операции и ведёте транзакционный буфер."
+        ],
+        [
+          "Сохранение",
+          "По умолчанию сохраняет фреймворк. Можно заменить только сохранение через unmanaged save.",
+          "Приложение само записывает данные в рамках последовательности сохранения RAP."
+        ],
+        [
+          "Когда выбирать",
+          "Для нового объекта подходит стандартный жизненный цикл.",
+          "Существующая бизнес-логика должна управлять операциями и буфером."
+        ]
       ]
     },
     {
@@ -314,16 +401,48 @@
         "ABAP-03"
       ],
       "en": [
-        ["Primary key", "SORTED TABLE", "HASHED TABLE"],
-        ["Lookup", "Binary search by the full key or its left-aligned prefix.", "Hash lookup requires the complete key."],
-        ["Duplicates", "The primary key may be unique or non-unique.", "The primary key is always unique."],
-        ["Use case", "Read all items of an order by the first key component.", "Retrieve one material by its complete identifier."]
+        [
+          "Primary key",
+          "SORTED TABLE",
+          "HASHED TABLE"
+        ],
+        [
+          "Lookup",
+          "Binary search by the full key or its left-aligned prefix.",
+          "Hash lookup requires the complete key."
+        ],
+        [
+          "Duplicates",
+          "The primary key may be unique or non-unique.",
+          "The primary key is always unique."
+        ],
+        [
+          "Use case",
+          "Read all items of an order by the first key component.",
+          "Retrieve one material by its complete identifier."
+        ]
       ],
       "ru": [
-        ["Первичный ключ", "SORTED TABLE", "HASHED TABLE"],
-        ["Поиск", "Двоичный поиск по полному ключу или его начальным компонентам.", "Для поиска по хешу нужен полный ключ."],
-        ["Дубликаты", "Первичный ключ может быть уникальным или неуникальным.", "Первичный ключ всегда уникальный."],
-        ["Пример", "Выбрать все позиции заказа по первому полю ключа.", "Найти материал по полному идентификатору."]
+        [
+          "Первичный ключ",
+          "SORTED TABLE",
+          "HASHED TABLE"
+        ],
+        [
+          "Поиск",
+          "Двоичный поиск по полному ключу или его начальным компонентам.",
+          "Для поиска по хешу нужен полный ключ."
+        ],
+        [
+          "Дубликаты",
+          "Первичный ключ может быть уникальным или неуникальным.",
+          "Первичный ключ всегда уникальный."
+        ],
+        [
+          "Пример",
+          "Выбрать все позиции заказа по первому полю ключа.",
+          "Найти материал по полному идентификатору."
+        ]
       ]
     },
     {
@@ -333,16 +452,48 @@
         "SQL-04"
       ],
       "en": [
-        ["Approach", "JOIN", "FOR ALL ENTRIES"],
-        ["Input", "Combine matching rows in a single relational expression.", "Use rows of an ABAP internal table as selection criteria."],
-        ["Duplicates", "A one-to-many match can repeat the left row.", "Identical projected rows are removed from the result."],
-        ["Check first", "Verify cardinality and placement of filters on an outer join.", "Guard against an empty driver table. Otherwise the entire WHERE condition is ignored."]
+        [
+          "Approach",
+          "JOIN",
+          "FOR ALL ENTRIES"
+        ],
+        [
+          "Input",
+          "Combine matching rows in a single relational expression.",
+          "Use rows of an ABAP internal table as selection criteria."
+        ],
+        [
+          "Duplicates",
+          "A one-to-many match can repeat the left row.",
+          "Identical projected rows are removed from the result."
+        ],
+        [
+          "Check first",
+          "Verify cardinality and placement of filters on an outer join.",
+          "Guard against an empty driver table. Otherwise the entire WHERE condition is ignored."
+        ]
       ],
       "ru": [
-        ["Способ", "JOIN", "FOR ALL ENTRIES"],
-        ["Вход", "Объединить подходящие строки в одном SQL-выражении.", "Использовать строки внутренней таблицы ABAP как условия отбора."],
-        ["Дубликаты", "При связи один ко многим левая строка может повториться.", "Одинаковые строки результата объединяются."],
-        ["Что проверить", "Проверить кратность связей и место фильтра во внешнем соединении.", "Проверить, что таблица отбора заполнена. При пустой таблице игнорируется весь WHERE."]
+        [
+          "Способ",
+          "JOIN",
+          "FOR ALL ENTRIES"
+        ],
+        [
+          "Вход",
+          "Объединить подходящие строки в одном SQL-выражении.",
+          "Использовать строки внутренней таблицы ABAP как условия отбора."
+        ],
+        [
+          "Дубликаты",
+          "При связи один ко многим левая строка может повториться.",
+          "Одинаковые строки результата объединяются."
+        ],
+        [
+          "Что проверить",
+          "Проверить кратность связей и место фильтра во внешнем соединении.",
+          "Проверить, что таблица отбора заполнена. При пустой таблице игнорируется весь WHERE."
+        ]
       ]
     },
     {
@@ -352,16 +503,48 @@
         "RAP-22"
       ],
       "en": [
-        ["Access", "EML", "ABAP SQL"],
-        ["Target", "A RAP business object and its behavior contract.", "Database tables and views, including CDS entities."],
-        ["Read", "A transactional read can see unsaved changes in the RAP buffer.", "A database query does not read the RAP interaction buffer."],
-        ["Changes", "Use MODIFY ENTITIES to invoke supported business operations.", "Direct writes bypass BO behavior. Do not update RAP persistence this way."]
+        [
+          "Access",
+          "EML",
+          "ABAP SQL"
+        ],
+        [
+          "Target",
+          "A RAP business object and its behavior contract.",
+          "Database tables and views, including CDS entities."
+        ],
+        [
+          "Read",
+          "A transactional read can see unsaved changes in the RAP buffer.",
+          "A database query does not read the RAP interaction buffer."
+        ],
+        [
+          "Changes",
+          "Use MODIFY ENTITIES to invoke supported business operations.",
+          "Direct writes bypass BO behavior. Do not update RAP persistence this way."
+        ]
       ],
       "ru": [
-        ["Доступ", "EML", "ABAP SQL"],
-        ["Объект", "Бизнес-объект RAP и его поведение.", "Таблицы и представления базы данных, включая сущности CDS."],
-        ["Чтение", "Транзакционное чтение видит несохранённые изменения в буфере RAP.", "Запрос к базе не читает транзакционный буфер RAP."],
-        ["Изменения", "MODIFY ENTITIES вызывает поддерживаемые операции объекта.", "Прямая запись обходит поведение объекта. Так нельзя менять данные под управлением RAP."]
+        [
+          "Доступ",
+          "EML",
+          "ABAP SQL"
+        ],
+        [
+          "Объект",
+          "Бизнес-объект RAP и его поведение.",
+          "Таблицы и представления базы данных, включая сущности CDS."
+        ],
+        [
+          "Чтение",
+          "Транзакционное чтение видит несохранённые изменения в буфере RAP.",
+          "Запрос к базе не читает транзакционный буфер RAP."
+        ],
+        [
+          "Изменения",
+          "MODIFY ENTITIES вызывает поддерживаемые операции объекта.",
+          "Прямая запись обходит поведение объекта. Так нельзя менять данные под управлением RAP."
+        ]
       ]
     },
     {
@@ -371,16 +554,48 @@
         "RAP-24"
       ],
       "en": [
-        ["Rule", "Determination", "Validation"],
-        ["Purpose", "Derive or adjust data when a trigger fires.", "Check whether the current data satisfies a rule."],
-        ["Effect", "Can modify the transactional state within the applicable phase.", "Report failed instances and messages without changing the state."],
-        ["Example", "Recalculate a line amount after a quantity change.", "Reject a negative quantity on save."]
+        [
+          "Rule",
+          "Determination",
+          "Validation"
+        ],
+        [
+          "Purpose",
+          "Derive or adjust data when a trigger fires.",
+          "Check whether the current data satisfies a rule."
+        ],
+        [
+          "Effect",
+          "Can modify the transactional state within the applicable phase.",
+          "Report failed instances and messages without changing the state."
+        ],
+        [
+          "Example",
+          "Recalculate a line amount after a quantity change.",
+          "Reject a negative quantity on save."
+        ]
       ],
       "ru": [
-        ["Правило", "Determination", "Validation"],
-        ["Задача", "Рассчитать или изменить данные при срабатывании условия.", "Проверить текущие данные на соответствие правилу."],
-        ["Результат", "Может менять данные в буфере, если фаза это допускает.", "Возвращает ошибки по экземплярам и сообщения, не изменяя данные."],
-        ["Пример", "Пересчитать сумму позиции после изменения количества.", "Отклонить отрицательное количество при сохранении."]
+        [
+          "Правило",
+          "Determination",
+          "Validation"
+        ],
+        [
+          "Задача",
+          "Рассчитать или изменить данные при срабатывании условия.",
+          "Проверить текущие данные на соответствие правилу."
+        ],
+        [
+          "Результат",
+          "Может менять данные в буфере, если фаза это допускает.",
+          "Возвращает ошибки по экземплярам и сообщения, не изменяя данные."
+        ],
+        [
+          "Пример",
+          "Пересчитать сумму позиции после изменения количества.",
+          "Отклонить отрицательное количество при сохранении."
+        ]
       ]
     },
     {
@@ -390,16 +605,48 @@
         "SQL-07"
       ],
       "en": [
-        ["Join", "INNER JOIN", "LEFT OUTER JOIN"],
-        ["Unmatched left row", "Absent from the result.", "Kept, with SQL NULL in the right-hand columns."],
-        ["Filter", "For a simple inner join, the same right-side predicate in ON or WHERE gives the same rows.", "Place the right-side match condition in ON if left rows must survive a missing match."],
-        ["Example", "Orders with an existing delivery.", "All orders, including those without a delivery."]
+        [
+          "Join",
+          "INNER JOIN",
+          "LEFT OUTER JOIN"
+        ],
+        [
+          "Unmatched left row",
+          "Absent from the result.",
+          "Kept, with SQL NULL in the right-hand columns."
+        ],
+        [
+          "Filter",
+          "For a simple inner join, the same right-side predicate in ON or WHERE gives the same rows.",
+          "Place the right-side match condition in ON if left rows must survive a missing match."
+        ],
+        [
+          "Example",
+          "Orders with an existing delivery.",
+          "All orders, including those without a delivery."
+        ]
       ],
       "ru": [
-        ["Соединение", "INNER JOIN", "LEFT OUTER JOIN"],
-        ["Строка без пары", "В результат не попадает.", "Остаётся в результате. В полях справа будет SQL NULL."],
-        ["Фильтр", "В простом внутреннем соединении одинаковое условие на правую таблицу в ON и WHERE даёт те же строки.", "Перенесите условие подбора правой строки в ON, если нужно сохранить левые строки без пары."],
-        ["Пример", "Заказы, у которых есть поставка.", "Все заказы, включая заказы без поставки."]
+        [
+          "Соединение",
+          "INNER JOIN",
+          "LEFT OUTER JOIN"
+        ],
+        [
+          "Строка без пары",
+          "В результат не попадает.",
+          "Остаётся в результате. В полях справа будет SQL NULL."
+        ],
+        [
+          "Фильтр",
+          "В простом внутреннем соединении одинаковое условие на правую таблицу в ON и WHERE даёт те же строки.",
+          "Перенесите условие подбора правой строки в ON, если нужно сохранить левые строки без пары."
+        ],
+        [
+          "Пример",
+          "Заказы, у которых есть поставка.",
+          "Все заказы, включая заказы без поставки."
+        ]
       ]
     },
     {
@@ -409,16 +656,48 @@
         "RAP-12"
       ],
       "en": [
-        ["Concurrency", "Lock", "ETag"],
-        ["Strategy", "Reserve access to avoid concurrent changes during the lock lifetime.", "Detect that the resource changed after it was read."],
-        ["Conflict", "Another writer cannot obtain the conflicting lock.", "A stale If-Match precondition typically fails with HTTP 412."],
-        ["Response", "Try again when the lock is released.", "Reload, reconcile the changes and submit with the new version."]
+        [
+          "Concurrency",
+          "Lock",
+          "ETag"
+        ],
+        [
+          "Strategy",
+          "Reserve access to avoid concurrent changes during the lock lifetime.",
+          "Detect that the resource changed after it was read."
+        ],
+        [
+          "Conflict",
+          "Another writer cannot obtain the conflicting lock.",
+          "A stale If-Match precondition typically fails with HTTP 412."
+        ],
+        [
+          "Response",
+          "Try again when the lock is released.",
+          "Reload, reconcile the changes and submit with the new version."
+        ]
       ],
       "ru": [
-        ["Конкурентность", "Блокировка", "ETag"],
-        ["Подход", "На время блокировки защитить объект от конкурирующих изменений.", "Обнаружить, что с момента чтения версия ресурса изменилась."],
-        ["Конфликт", "Другой пользователь не может получить несовместимую блокировку.", "При устаревшем If-Match клиент обычно получает HTTP 412."],
-        ["Действие", "Повторить попытку после освобождения объекта.", "Загрузить свежую версию, согласовать изменения и отправить их снова."]
+        [
+          "Конкурентность",
+          "Блокировка",
+          "ETag"
+        ],
+        [
+          "Подход",
+          "На время блокировки защитить объект от конкурирующих изменений.",
+          "Обнаружить, что с момента чтения версия ресурса изменилась."
+        ],
+        [
+          "Конфликт",
+          "Другой пользователь не может получить несовместимую блокировку.",
+          "При устаревшем If-Match клиент обычно получает HTTP 412."
+        ],
+        [
+          "Действие",
+          "Повторить попытку после освобождения объекта.",
+          "Загрузить свежую версию, согласовать изменения и отправить их снова."
+        ]
       ]
     },
     {
@@ -428,16 +707,48 @@
         "FIORI-03"
       ],
       "en": [
-        ["UI approach", "Fiori elements", "Freestyle SAPUI5"],
-        ["Structure", "Templates interpret service metadata and annotations.", "The team assembles views, controls, navigation and handlers."],
-        ["Best fit", "A standard list, object page or analytical scenario.", "A specialized interaction outside the available floorplans."],
-        ["Trade-off", "Verify supported extensions and OData version before customizing.", "More control also means more UI behavior to implement and test."]
+        [
+          "UI approach",
+          "Fiori elements",
+          "Freestyle SAPUI5"
+        ],
+        [
+          "Structure",
+          "Templates interpret service metadata and annotations.",
+          "The team assembles views, controls, navigation and handlers."
+        ],
+        [
+          "Best fit",
+          "A standard list, object page or analytical scenario.",
+          "A specialized interaction outside the available floorplans."
+        ],
+        [
+          "Trade-off",
+          "Verify supported extensions and OData version before customizing.",
+          "More control also means more UI behavior to implement and test."
+        ]
       ],
       "ru": [
-        ["Подход", "Fiori elements", "Freestyle SAPUI5"],
-        ["Структура", "Шаблоны строят страницы по метаданным и аннотациям сервиса.", "Команда сама собирает представления, контролы, навигацию и обработчики."],
-        ["Когда подходит", "Типовой список, страница объекта или аналитический сценарий.", "Специфический сценарий, который не укладывается в готовые шаблоны."],
-        ["Ограничение", "До доработки проверьте доступные расширения и версию OData.", "Больше свободы, но больше поведения интерфейса нужно реализовать и протестировать."]
+        [
+          "Подход",
+          "Fiori elements",
+          "Freestyle SAPUI5"
+        ],
+        [
+          "Структура",
+          "Шаблоны строят страницы по метаданным и аннотациям сервиса.",
+          "Команда сама собирает представления, контролы, навигацию и обработчики."
+        ],
+        [
+          "Когда подходит",
+          "Типовой список, страница объекта или аналитический сценарий.",
+          "Специфический сценарий, который не укладывается в готовые шаблоны."
+        ],
+        [
+          "Ограничение",
+          "До доработки проверьте доступные расширения и версию OData.",
+          "Больше свободы, но больше поведения интерфейса нужно реализовать и протестировать."
+        ]
       ]
     },
     {
@@ -447,16 +758,48 @@
         "IAM-04"
       ],
       "en": [
-        ["Protection", "CDS DCL", "RAP authorization"],
-        ["Scope", "Restrict rows read through a protected CDS entity.", "Decide whether an operation such as update or an action is allowed."],
-        ["Example", "A user can read documents of an assigned plant.", "A user may approve only open documents within their area."],
-        ["Check first", "Verify access control on the entity actually consumed.", "Check the operation, instance state and any required checks of incoming values."]
+        [
+          "Protection",
+          "CDS DCL",
+          "RAP authorization"
+        ],
+        [
+          "Scope",
+          "Restrict rows read through a protected CDS entity.",
+          "Decide whether an operation such as update or an action is allowed."
+        ],
+        [
+          "Example",
+          "A user can read documents of an assigned plant.",
+          "A user may approve only open documents within their area."
+        ],
+        [
+          "Check first",
+          "Verify access control on the entity actually consumed.",
+          "Check the operation, instance state and any required checks of incoming values."
+        ]
       ],
       "ru": [
-        ["Защита", "CDS DCL", "Полномочия RAP"],
-        ["Область", "Ограничить строки, доступные при чтении защищённой сущности CDS.", "Проверить, разрешено ли изменение или действие над объектом."],
-        ["Пример", "Пользователь видит документы своего завода.", "Пользователь может утверждать только открытые документы своей области."],
-        ["Что проверить", "Действует ли DCL на той сущности, которую читает потребитель.", "Какую операцию вызывают, каково текущее состояние и как проверяются новые значения."]
+        [
+          "Защита",
+          "CDS DCL",
+          "Полномочия RAP"
+        ],
+        [
+          "Область",
+          "Ограничить строки, доступные при чтении защищённой сущности CDS.",
+          "Проверить, разрешено ли изменение или действие над объектом."
+        ],
+        [
+          "Пример",
+          "Пользователь видит документы своего завода.",
+          "Пользователь может утверждать только открытые документы своей области."
+        ],
+        [
+          "Что проверить",
+          "Действует ли DCL на той сущности, которую читает потребитель.",
+          "Какую операцию вызывают, каково текущее состояние и как проверяются новые значения."
+        ]
       ]
     },
     {
@@ -466,16 +809,48 @@
         "SQL-07"
       ],
       "en": [
-        ["Relationship", "Association", "JOIN"],
-        ["Definition", "Name a reusable relationship to a target entity.", "Combine rows directly in the current query."],
-        ["Execution", "Using target fields through a path typically instantiates a join.", "The join and its ON condition are explicit in the query."],
-        ["Check first", "Declare cardinality matching the actual relationship.", "Check row counts when either side can match multiple records."]
+        [
+          "Relationship",
+          "Association",
+          "JOIN"
+        ],
+        [
+          "Definition",
+          "Name a reusable relationship to a target entity.",
+          "Combine rows directly in the current query."
+        ],
+        [
+          "Execution",
+          "Using target fields through a path typically instantiates a join.",
+          "The join and its ON condition are explicit in the query."
+        ],
+        [
+          "Check first",
+          "Declare cardinality matching the actual relationship.",
+          "Check row counts when either side can match multiple records."
+        ]
       ],
       "ru": [
-        ["Связь", "Ассоциация", "JOIN"],
-        ["Определение", "Описать именованную связь с целевой сущностью для повторного использования.", "Объединить строки непосредственно в текущем запросе."],
-        ["Выполнение", "При обращении к полям цели через путь обычно формируется соединение.", "Соединение и условие ON указаны прямо в запросе."],
-        ["Что проверить", "Кардинальность должна соответствовать реальной связи.", "Проверить количество строк, если с каждой стороны возможны несколько совпадений."]
+        [
+          "Связь",
+          "Ассоциация",
+          "JOIN"
+        ],
+        [
+          "Определение",
+          "Описать именованную связь с целевой сущностью для повторного использования.",
+          "Объединить строки непосредственно в текущем запросе."
+        ],
+        [
+          "Выполнение",
+          "При обращении к полям цели через путь обычно формируется соединение.",
+          "Соединение и условие ON указаны прямо в запросе."
+        ],
+        [
+          "Что проверить",
+          "Кардинальность должна соответствовать реальной связи.",
+          "Проверить количество строк, если с каждой стороны возможны несколько совпадений."
+        ]
       ]
     },
     {
@@ -485,16 +860,48 @@
         "ARCH-03"
       ],
       "en": [
-        ["Extension", "On-stack", "Side-by-side"],
-        ["Location", "Runs in the same system as the business object.", "Runs in a separate application, for example on SAP BTP."],
-        ["Good fit", "Validation through a supported extension point in the original transaction.", "A portal with its own data, lifecycle and scaling needs."],
-        ["Check first", "Availability and release status of the local extension point.", "Remote contracts, identity propagation, retries and consistency across systems."]
+        [
+          "Extension",
+          "On-stack",
+          "Side-by-side"
+        ],
+        [
+          "Location",
+          "Runs in the same system as the business object.",
+          "Runs in a separate application, for example on SAP BTP."
+        ],
+        [
+          "Good fit",
+          "Validation through a supported extension point in the original transaction.",
+          "A portal with its own data, lifecycle and scaling needs."
+        ],
+        [
+          "Check first",
+          "Availability and release status of the local extension point.",
+          "Remote contracts, identity propagation, retries and consistency across systems."
+        ]
       ],
       "ru": [
-        ["Расширение", "On-stack", "Side-by-side"],
-        ["Размещение", "В той же системе, что и бизнес-объект.", "В отдельном приложении, например на SAP BTP."],
-        ["Пример", "Проверка через поддерживаемую точку расширения внутри исходной транзакции.", "Портал со своими данными, циклом выпуска и требованиями к масштабированию."],
-        ["Что проверить", "Есть ли локальная точка расширения и разрешено ли её использовать.", "Контракты API, передачу идентичности, повторы и согласованность данных между системами."]
+        [
+          "Расширение",
+          "On-stack",
+          "Side-by-side"
+        ],
+        [
+          "Размещение",
+          "В той же системе, что и бизнес-объект.",
+          "В отдельном приложении, например на SAP BTP."
+        ],
+        [
+          "Пример",
+          "Проверка через поддерживаемую точку расширения внутри исходной транзакции.",
+          "Портал со своими данными, циклом выпуска и требованиями к масштабированию."
+        ],
+        [
+          "Что проверить",
+          "Есть ли локальная точка расширения и разрешено ли её использовать.",
+          "Контракты API, передачу идентичности, повторы и согласованность данных между системами."
+        ]
       ]
     },
     {
@@ -504,16 +911,48 @@
         "RICEFW-03"
       ],
       "en": [
-        ["Classic extension", "SD user exit", "Customer exit"],
-        ["Entry point", "A delivered FORM such as USEREXIT_SAVE_DOCUMENT_PREPARE.", "A predefined function, menu or screen exit in an SAP enhancement."],
-        ["Implementation", "Add logic in the designated routine of a customer include when supported.", "Identify the enhancement in SMOD and implement its components in a CMOD project."],
-        ["Check", "Trace the specific transaction and the data available at the call.", "Check project activation and whether the transaction reaches the exit."]
+        [
+          "Classic extension",
+          "SD user exit",
+          "Customer exit"
+        ],
+        [
+          "Entry point",
+          "A delivered FORM such as USEREXIT_SAVE_DOCUMENT_PREPARE.",
+          "A predefined function, menu or screen exit in an SAP enhancement."
+        ],
+        [
+          "Implementation",
+          "Add logic in the designated routine of a customer include when supported.",
+          "Identify the enhancement in SMOD and implement its components in a CMOD project."
+        ],
+        [
+          "Check",
+          "Trace the specific transaction and the data available at the call.",
+          "Check project activation and whether the transaction reaches the exit."
+        ]
       ],
       "ru": [
-        ["Классическое расширение", "User exit в SD", "Customer exit"],
-        ["Где искать", "В поставляемой подпрограмме FORM, например USEREXIT_SAVE_DOCUMENT_PREPARE.", "В расширении SAP с function exit, screen exit или menu exit."],
-        ["Реализация", "Если система это допускает, добавьте код в предусмотренную подпрограмму include.", "Найдите расширение в SMOD и реализуйте его компоненты в проекте CMOD."],
-        ["Проверка", "Проследите вызов в нужной транзакции и проверьте доступные данные.", "Проверьте активацию проекта и выполнение вызова в транзакции."]
+        [
+          "Классическое расширение",
+          "User exit в SD",
+          "Customer exit"
+        ],
+        [
+          "Где искать",
+          "В поставляемой подпрограмме FORM, например USEREXIT_SAVE_DOCUMENT_PREPARE.",
+          "В расширении SAP с function exit, screen exit или menu exit."
+        ],
+        [
+          "Реализация",
+          "Если система это допускает, добавьте код в предусмотренную подпрограмму include.",
+          "Найдите расширение в SMOD и реализуйте его компоненты в проекте CMOD."
+        ],
+        [
+          "Проверка",
+          "Проследите вызов в нужной транзакции и проверьте доступные данные.",
+          "Проверьте активацию проекта и выполнение вызова в транзакции."
+        ]
       ]
     },
     {
@@ -523,16 +962,48 @@
         "ENH-05"
       ],
       "en": [
-        ["Extension", "Customer exit", "BAdI"],
-        ["Contract", "SAP defines the exit component and, for a function exit, the function module interface.", "The BAdI definition specifies the interface, usage and any filters."],
-        ["Implementation", "For a function exit, add code in the customer include of the exit function module.", "Implement the interface methods in a class and activate the implementation."],
-        ["Selection", "For a classic function exit, check the CMOD project and the call site.", "Check the call site, activation and the filter values for the request."]
+        [
+          "Extension",
+          "Customer exit",
+          "BAdI"
+        ],
+        [
+          "Contract",
+          "SAP defines the exit component and, for a function exit, the function module interface.",
+          "The BAdI definition specifies the interface, usage and any filters."
+        ],
+        [
+          "Implementation",
+          "For a function exit, add code in the customer include of the exit function module.",
+          "Implement the interface methods in a class and activate the implementation."
+        ],
+        [
+          "Selection",
+          "For a classic function exit, check the CMOD project and the call site.",
+          "Check the call site, activation and the filter values for the request."
+        ]
       ],
       "ru": [
-        ["Расширение", "Customer exit", "BAdI"],
-        ["Контракт", "SAP задаёт компонент расширения, а для function exit ещё и интерфейс функционального модуля.", "Определение BAdI задаёт интерфейс, режим использования и фильтры."],
-        ["Реализация", "Для function exit добавьте код в пользовательский include функционального модуля.", "Реализуйте методы интерфейса в классе и активируйте реализацию."],
-        ["Выбор", "Для классического function exit проверьте проект CMOD и место вызова.", "Проверьте место вызова, активацию и значения фильтров для запроса."]
+        [
+          "Расширение",
+          "Customer exit",
+          "BAdI"
+        ],
+        [
+          "Контракт",
+          "SAP задаёт компонент расширения, а для function exit ещё и интерфейс функционального модуля.",
+          "Определение BAdI задаёт интерфейс, режим использования и фильтры."
+        ],
+        [
+          "Реализация",
+          "Для function exit добавьте код в пользовательский include функционального модуля.",
+          "Реализуйте методы интерфейса в классе и активируйте реализацию."
+        ],
+        [
+          "Выбор",
+          "Для классического function exit проверьте проект CMOD и место вызова.",
+          "Проверьте место вызова, активацию и значения фильтров для запроса."
+        ]
       ]
     },
     {
@@ -542,16 +1013,48 @@
         "ENH-11"
       ],
       "en": [
-        ["Source enhancement", "Explicit", "Implicit"],
-        ["Location", "The provider marks a place with ENHANCEMENT-POINT or ENHANCEMENT-SECTION.", "The framework offers positions at defined boundaries, for example before ENDMETHOD."],
-        ["Effect", "Insert logic at a point or replace the marked section.", "Insert logic at the available position."],
-        ["Risk", "A replacement can lose standard checks or a later SAP fix.", "An early RETURN can skip an enhancement at the end of a method."]
+        [
+          "Source enhancement",
+          "Explicit",
+          "Implicit"
+        ],
+        [
+          "Location",
+          "The provider marks a place with ENHANCEMENT-POINT or ENHANCEMENT-SECTION.",
+          "The framework offers positions at defined boundaries, for example before ENDMETHOD."
+        ],
+        [
+          "Effect",
+          "Insert logic at a point or replace the marked section.",
+          "Insert logic at the available position."
+        ],
+        [
+          "Risk",
+          "A replacement can lose standard checks or a later SAP fix.",
+          "An early RETURN can skip an enhancement at the end of a method."
+        ]
       ],
       "ru": [
-        ["Расширение кода", "Явное", "Неявное"],
-        ["Расположение", "Автор программы ставит ENHANCEMENT-POINT или ENHANCEMENT-SECTION.", "Платформа предлагает позиции на границах блоков, например перед ENDMETHOD."],
-        ["Эффект", "Вставить код в точке либо заменить выделенную секцию.", "Вставить код в доступной позиции."],
-        ["Риск", "При замене можно потерять стандартную проверку или более позднее исправление SAP.", "Из-за раннего RETURN расширение в конце метода может не выполниться."]
+        [
+          "Расширение кода",
+          "Явное",
+          "Неявное"
+        ],
+        [
+          "Расположение",
+          "Автор программы ставит ENHANCEMENT-POINT или ENHANCEMENT-SECTION.",
+          "Платформа предлагает позиции на границах блоков, например перед ENDMETHOD."
+        ],
+        [
+          "Эффект",
+          "Вставить код в точке либо заменить выделенную секцию.",
+          "Вставить код в доступной позиции."
+        ],
+        [
+          "Риск",
+          "При замене можно потерять стандартную проверку или более позднее исправление SAP.",
+          "Из-за раннего RETURN расширение в конце метода может не выполниться."
+        ]
       ]
     },
     {
@@ -561,16 +1064,48 @@
         "ENH-13"
       ],
       "en": [
-        ["Explicit option", "ENHANCEMENT-POINT", "ENHANCEMENT-SECTION"],
-        ["Effect", "Inserts an additional block in the original sequence.", "An effective replacement runs instead of the entire marked block."],
-        ["Example", "Add a check after a shipping cost calculation.", "Replace the shipping cost calculation and retain any required limits."],
-        ["After an upgrade", "Verify that the inputs are ready when the point runs.", "Compare the new original section with the replacement, including error paths."]
+        [
+          "Explicit option",
+          "ENHANCEMENT-POINT",
+          "ENHANCEMENT-SECTION"
+        ],
+        [
+          "Effect",
+          "Inserts an additional block in the original sequence.",
+          "An effective replacement runs instead of the entire marked block."
+        ],
+        [
+          "Example",
+          "Add a check after a shipping cost calculation.",
+          "Replace the shipping cost calculation and retain any required limits."
+        ],
+        [
+          "After an upgrade",
+          "Verify that the inputs are ready when the point runs.",
+          "Compare the new original section with the replacement, including error paths."
+        ]
       ],
       "ru": [
-        ["Явный вариант", "ENHANCEMENT-POINT", "ENHANCEMENT-SECTION"],
-        ["Эффект", "Вставляет дополнительный блок в исходную последовательность.", "Вместо всего отмеченного блока выполняется его замена."],
-        ["Пример", "Добавить проверку после расчёта стоимости доставки.", "Заменить расчёт стоимости доставки и сохранить необходимые ограничения."],
-        ["После обновления", "Проверьте, что к моменту вызова уже доступны нужные данные.", "Сравните обновлённую секцию с заменой, включая обработку ошибок."]
+        [
+          "Явный вариант",
+          "ENHANCEMENT-POINT",
+          "ENHANCEMENT-SECTION"
+        ],
+        [
+          "Эффект",
+          "Вставляет дополнительный блок в исходную последовательность.",
+          "Вместо всего отмеченного блока выполняется его замена."
+        ],
+        [
+          "Пример",
+          "Добавить проверку после расчёта стоимости доставки.",
+          "Заменить расчёт стоимости доставки и сохранить необходимые ограничения."
+        ],
+        [
+          "После обновления",
+          "Проверьте, что к моменту вызова уже доступны нужные данные.",
+          "Сравните обновлённую секцию с заменой, включая обработку ошибок."
+        ]
       ]
     },
     {
@@ -580,16 +1115,48 @@
         "ENH-09"
       ],
       "en": [
-        ["BAdI type", "Classic BAdI", "Kernel BAdI"],
-        ["Identification", "Look for CL_EXITHANDLER=>GET_INSTANCE and an interface method call.", "GET BADI selects implementations and CALL BADI invokes the method."],
-        ["Definition", "A separate classic BAdI definition describes the interface.", "The BAdI definition belongs to an enhancement spot."],
-        ["Diagnosis", "Check how the caller obtains the instance and the filter passed to the method, if any.", "Check the filters at GET BADI and the actual method at CALL BADI."]
+        [
+          "BAdI type",
+          "Classic BAdI",
+          "Kernel BAdI"
+        ],
+        [
+          "Identification",
+          "Look for CL_EXITHANDLER=>GET_INSTANCE and an interface method call.",
+          "GET BADI selects implementations and CALL BADI invokes the method."
+        ],
+        [
+          "Definition",
+          "A separate classic BAdI definition describes the interface.",
+          "The BAdI definition belongs to an enhancement spot."
+        ],
+        [
+          "Diagnosis",
+          "Check how the caller obtains the instance and the filter passed to the method, if any.",
+          "Check the filters at GET BADI and the actual method at CALL BADI."
+        ]
       ],
       "ru": [
-        ["Тип BAdI", "Классический BAdI", "BAdI нового типа"],
-        ["Как узнать", "Найдите CL_EXITHANDLER=>GET_INSTANCE и вызов метода интерфейса.", "GET BADI выбирает реализации, CALL BADI вызывает метод."],
-        ["Определение", "Интерфейс описан в отдельном определении классического BAdI.", "Определение BAdI входит в enhancement spot."],
-        ["Диагностика", "Проверьте получение экземпляра и значение фильтра при вызове метода, если он предусмотрен.", "Проверьте фильтры в GET BADI и вызов нужного метода через CALL BADI."]
+        [
+          "Тип BAdI",
+          "Классический BAdI",
+          "BAdI нового типа"
+        ],
+        [
+          "Как узнать",
+          "Найдите CL_EXITHANDLER=>GET_INSTANCE и вызов метода интерфейса.",
+          "GET BADI выбирает реализации, CALL BADI вызывает метод."
+        ],
+        [
+          "Определение",
+          "Интерфейс описан в отдельном определении классического BAdI.",
+          "Определение BAdI входит в enhancement spot."
+        ],
+        [
+          "Диагностика",
+          "Проверьте получение экземпляра и значение фильтра при вызове метода, если он предусмотрен.",
+          "Проверьте фильтры в GET BADI и вызов нужного метода через CALL BADI."
+        ]
       ]
     },
     {
@@ -599,16 +1166,48 @@
         "ENH-09"
       ],
       "en": [
-        ["Kernel BAdI", "Single use", "Multiple use"],
-        ["Matches", "Exactly one implementation must be selected.", "Zero, one or several implementations can be selected."],
-        ["Example", "Select one tax rule using a country filter.", "Run several independent checks for one document."],
-        ["Failure mode", "Overlapping filters can raise CX_BADI_MULTIPLY_IMPLEMENTED.", "A check that silently depends on another implementation running first is fragile."]
+        [
+          "Kernel BAdI",
+          "Single use",
+          "Multiple use"
+        ],
+        [
+          "Matches",
+          "Exactly one implementation must be selected.",
+          "Zero, one or several implementations can be selected."
+        ],
+        [
+          "Example",
+          "Select one tax rule using a country filter.",
+          "Run several independent checks for one document."
+        ],
+        [
+          "Failure mode",
+          "Overlapping filters can raise CX_BADI_MULTIPLY_IMPLEMENTED.",
+          "A check that silently depends on another implementation running first is fragile."
+        ]
       ],
       "ru": [
-        ["Режим BAdI", "Single-use", "Multiple-use"],
-        ["Совпадения", "Должна быть выбрана ровно одна реализация.", "Допускается любое число реализаций, включая ноль."],
-        ["Пример", "Выбрать одно правило расчёта налога по стране.", "Выполнить несколько независимых проверок документа."],
-        ["Типичная ошибка", "При пересечении фильтров возможно исключение CX_BADI_MULTIPLY_IMPLEMENTED.", "Проверка может дать неверный результат, если рассчитывает, что другой обработчик отработает раньше."]
+        [
+          "Режим BAdI",
+          "Single-use",
+          "Multiple-use"
+        ],
+        [
+          "Совпадения",
+          "Должна быть выбрана ровно одна реализация.",
+          "Допускается любое число реализаций, включая ноль."
+        ],
+        [
+          "Пример",
+          "Выбрать одно правило расчёта налога по стране.",
+          "Выполнить несколько независимых проверок документа."
+        ],
+        [
+          "Типичная ошибка",
+          "При пересечении фильтров возможно исключение CX_BADI_MULTIPLY_IMPLEMENTED.",
+          "Проверка может дать неверный результат, если рассчитывает, что другой обработчик отработает раньше."
+        ]
       ]
     },
     {
@@ -618,16 +1217,48 @@
         "FIORI-12"
       ],
       "en": [
-        ["List Report", "UI.SelectionVariant", "UI.PresentationVariant"],
-        ["Purpose", "Defines filter conditions or parameters.", "Defines how to present the selected data."],
-        ["Example", "Select only open orders.", "Show the most recent orders first using SortOrder."],
-        ["Check", "Inspect the active variant and the filters sent with the request.", "Check the selected visualization, sort settings and user personalization."]
+        [
+          "List Report",
+          "UI.SelectionVariant",
+          "UI.PresentationVariant"
+        ],
+        [
+          "Purpose",
+          "Defines filter conditions or parameters.",
+          "Defines how to present the selected data."
+        ],
+        [
+          "Example",
+          "Select only open orders.",
+          "Show the most recent orders first using SortOrder."
+        ],
+        [
+          "Check",
+          "Inspect the active variant and the filters sent with the request.",
+          "Check the selected visualization, sort settings and user personalization."
+        ]
       ],
       "ru": [
-        ["Настройка списка", "UI.SelectionVariant", "UI.PresentationVariant"],
-        ["Назначение", "Задаёт условия отбора или параметры.", "Описывает, как показать выбранные записи."],
-        ["Пример", "Отобрать только открытые заказы.", "Вывести новые заказы первыми с помощью SortOrder."],
-        ["Проверка", "Сверьте активный вариант и фильтры, отправленные в запросе.", "Проверьте вид отображения, сортировку и персональные настройки."]
+        [
+          "Настройка списка",
+          "UI.SelectionVariant",
+          "UI.PresentationVariant"
+        ],
+        [
+          "Назначение",
+          "Задаёт условия отбора или параметры.",
+          "Описывает, как показать выбранные записи."
+        ],
+        [
+          "Пример",
+          "Отобрать только открытые заказы.",
+          "Вывести новые заказы первыми с помощью SortOrder."
+        ],
+        [
+          "Проверка",
+          "Сверьте активный вариант и фильтры, отправленные в запросе.",
+          "Проверьте вид отображения, сортировку и персональные настройки."
+        ]
       ]
     },
     {
@@ -637,16 +1268,48 @@
         "FIORI-22"
       ],
       "en": [
-        ["Binding mode", "OneWay", "TwoWay"],
-        ["Direction", "Model changes can update the control.", "Edits can also flow back to the model."],
-        ["Example", "Display an order total calculated by the service.", "Bind an editable quantity to a writable property in a supporting model."],
-        ["Check", "Use OneTime instead if a single initial value is sufficient.", "Verify validation and server-side persistence separately."]
+        [
+          "Binding mode",
+          "OneWay",
+          "TwoWay"
+        ],
+        [
+          "Direction",
+          "Model changes can update the control.",
+          "Edits can also flow back to the model."
+        ],
+        [
+          "Example",
+          "Display an order total calculated by the service.",
+          "Bind an editable quantity to a writable property in a supporting model."
+        ],
+        [
+          "Check",
+          "Use OneTime instead if a single initial value is sufficient.",
+          "Verify validation and server-side persistence separately."
+        ]
       ],
       "ru": [
-        ["Привязка", "OneWay", "TwoWay"],
-        ["Направление", "Изменения модели попадают в элемент управления.", "Правки пользователя также могут попасть обратно в модель."],
-        ["Пример", "Показать рассчитанную сервисом сумму заказа.", "Связать редактируемое количество с доступным для записи свойством модели."],
-        ["Что проверить", "Если достаточно начального значения, рассмотрите OneTime.", "Отдельно проверьте валидацию и сохранение на сервере."]
+        [
+          "Привязка",
+          "OneWay",
+          "TwoWay"
+        ],
+        [
+          "Направление",
+          "Изменения модели попадают в элемент управления.",
+          "Правки пользователя также могут попасть обратно в модель."
+        ],
+        [
+          "Пример",
+          "Показать рассчитанную сервисом сумму заказа.",
+          "Связать редактируемое количество с доступным для записи свойством модели."
+        ],
+        [
+          "Что проверить",
+          "Если достаточно начального значения, рассмотрите OneTime.",
+          "Отдельно проверьте валидацию и сохранение на сервере."
+        ]
       ]
     },
     {
@@ -656,16 +1319,48 @@
         "FIORI-24"
       ],
       "en": [
-        ["SAPUI5", "Formatter", "Binding type"],
-        ["Direction", "Converts model values into a value for display.", "Can format output, parse user input and validate it."],
-        ["Example", "Combine an order ID and a customer name in one label.", "Use sap.ui.model.type.Integer to parse an editable quantity."],
-        ["Editing", "A formatter provides no reverse conversion for edits.", "Use a writable binding and handle parse or validation errors."]
+        [
+          "SAPUI5",
+          "Formatter",
+          "Binding type"
+        ],
+        [
+          "Direction",
+          "Converts model values into a value for display.",
+          "Can format output, parse user input and validate it."
+        ],
+        [
+          "Example",
+          "Combine an order ID and a customer name in one label.",
+          "Use sap.ui.model.type.Integer to parse an editable quantity."
+        ],
+        [
+          "Editing",
+          "A formatter provides no reverse conversion for edits.",
+          "Use a writable binding and handle parse or validation errors."
+        ]
       ],
       "ru": [
-        ["Обработка значений", "Форматтер", "Тип привязки"],
-        ["Направление", "Из значений модели получает значение для отображения.", "Может форматировать вывод, разбирать и проверять ввод."],
-        ["Пример", "Собрать номер заказа и имя клиента в одну подпись.", "Применить sap.ui.model.type.Integer для разбора введённого количества."],
-        ["Редактирование", "Форматтер не выполняет обратное преобразование введённого значения.", "Нужна привязка с возможностью записи и обработка ошибок разбора или проверки."]
+        [
+          "Обработка значений",
+          "Форматтер",
+          "Тип привязки"
+        ],
+        [
+          "Направление",
+          "Из значений модели получает значение для отображения.",
+          "Может форматировать вывод, разбирать и проверять ввод."
+        ],
+        [
+          "Пример",
+          "Собрать номер заказа и имя клиента в одну подпись.",
+          "Применить sap.ui.model.type.Integer для разбора введённого количества."
+        ],
+        [
+          "Редактирование",
+          "Форматтер не выполняет обратное преобразование введённого значения.",
+          "Нужна привязка с возможностью записи и обработка ошибок разбора или проверки."
+        ]
       ]
     },
     {
@@ -675,16 +1370,48 @@
         "FIORI-10"
       ],
       "en": [
-        ["SAPUI5 controller", "OData V2 model", "OData V4 model"],
-        ["First page", "A common explicit read uses model.read with URL parameters and callbacks.", "Create or reuse a list binding. Await requestContexts(0, 10) for ten rows."],
-        ["Result", "A collection response typically contains a results array.", "The promise resolves to an array of binding contexts."],
-        ["Check", "Handle the error callback and check the response shape.", "Handle rejection and request any properties missing from the context."]
+        [
+          "SAPUI5 controller",
+          "OData V2 model",
+          "OData V4 model"
+        ],
+        [
+          "First page",
+          "A common explicit read uses model.read with URL parameters and callbacks.",
+          "Create or reuse a list binding. Await requestContexts(0, 10) for ten rows."
+        ],
+        [
+          "Result",
+          "A collection response typically contains a results array.",
+          "The promise resolves to an array of binding contexts."
+        ],
+        [
+          "Check",
+          "Handle the error callback and check the response shape.",
+          "Handle rejection and request any properties missing from the context."
+        ]
       ],
       "ru": [
-        ["Чтение из контроллера", "Модель OData V2", "Модель OData V4"],
-        ["Первая страница", "Для явного чтения часто используют model.read с параметрами URL и функциями обратного вызова.", "Создайте или используйте привязку списка. Для десяти строк дождитесь requestContexts(0, 10)."],
-        ["Результат", "Ответ для коллекции обычно содержит массив results.", "После выполнения промиса доступен массив контекстов привязки."],
-        ["Что проверить", "Обработайте ошибку и проверьте структуру ответа.", "Обработайте отклонение промиса и запросите недостающие свойства контекста."]
+        [
+          "Чтение из контроллера",
+          "Модель OData V2",
+          "Модель OData V4"
+        ],
+        [
+          "Первая страница",
+          "Для явного чтения часто используют model.read с параметрами URL и функциями обратного вызова.",
+          "Создайте или используйте привязку списка. Для десяти строк дождитесь requestContexts(0, 10)."
+        ],
+        [
+          "Результат",
+          "Ответ для коллекции обычно содержит массив results.",
+          "После выполнения промиса доступен массив контекстов привязки."
+        ],
+        [
+          "Что проверить",
+          "Обработайте ошибку и проверьте структуру ответа.",
+          "Обработайте отклонение промиса и запросите недостающие свойства контекста."
+        ]
       ]
     },
     {
@@ -694,16 +1421,150 @@
         "FIORI-25"
       ],
       "en": [
-        ["Test scope", "QUnit", "OPA5 with QUnit"],
-        ["Focus", "A function or unit with controlled inputs and dependencies.", "A flow through real UI5 controls in the app."],
-        ["Example", "Pass a missing currency to a formatter and check the text.", "Select an order and wait for its details before checking the total."],
-        ["Boundary", "A passing unit test cannot confirm that the view uses the function.", "With a mock service, the test cannot confirm backend authorization or persistence."]
+        [
+          "Test scope",
+          "QUnit",
+          "OPA5 with QUnit"
+        ],
+        [
+          "Focus",
+          "A function or unit with controlled inputs and dependencies.",
+          "A flow through real UI5 controls in the app."
+        ],
+        [
+          "Example",
+          "Pass a missing currency to a formatter and check the text.",
+          "Select an order and wait for its details before checking the total."
+        ],
+        [
+          "Boundary",
+          "A passing unit test cannot confirm that the view uses the function.",
+          "With a mock service, the test cannot confirm backend authorization or persistence."
+        ]
       ],
       "ru": [
-        ["Вид проверки", "QUnit", "OPA5 с QUnit"],
-        ["Что проверяем", "Функцию или отдельный компонент с заданными входными данными и зависимостями.", "Сценарий с элементами управления UI5 в приложении."],
-        ["Пример", "Передать в форматтер пустую валюту и проверить текст.", "Выбрать заказ, дождаться открытия карточки и проверить сумму."],
-        ["Ограничение", "Успех теста функции ещё не говорит, что представление её использует.", "С имитацией сервиса нельзя подтвердить проверку полномочий и запись данных на сервере."]
+        [
+          "Вид проверки",
+          "QUnit",
+          "OPA5 с QUnit"
+        ],
+        [
+          "Что проверяем",
+          "Функцию или отдельный компонент с заданными входными данными и зависимостями.",
+          "Сценарий с элементами управления UI5 в приложении."
+        ],
+        [
+          "Пример",
+          "Передать в форматтер пустую валюту и проверить текст.",
+          "Выбрать заказ, дождаться открытия карточки и проверить сумму."
+        ],
+        [
+          "Ограничение",
+          "Успех теста функции ещё не говорит, что представление её использует.",
+          "С имитацией сервиса нельзя подтвердить проверку полномочий и запись данных на сервере."
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ENH-24",
+        "ENH-11",
+        "ENH-23"
+      ],
+      "en": [
+        [
+          "Class enhancement",
+          "Post-exit",
+          "Implicit option before ENDMETHOD"
+        ],
+        [
+          "Position",
+          "Runs after normal completion of the original method.",
+          "Adds code at the end of the original method body."
+        ],
+        [
+          "Early RETURN",
+          "The post-exit still runs on ABAP Platform 2025.",
+          "Control leaves the method before the added code."
+        ],
+        [
+          "Exception leaves the method",
+          "The post-exit is skipped.",
+          "The final lines are skipped."
+        ]
+      ],
+      "ru": [
+        [
+          "Расширение класса",
+          "Post-exit",
+          "Неявное расширение перед ENDMETHOD"
+        ],
+        [
+          "Место вызова",
+          "После нормального завершения исходного метода.",
+          "В конце тела исходного метода."
+        ],
+        [
+          "Досрочный RETURN",
+          "В ABAP Platform 2025 post-exit всё равно выполняется.",
+          "Метод завершится до вызова расширения."
+        ],
+        [
+          "Исключение вышло из метода",
+          "Post-exit не вызывается.",
+          "Последние строки метода пропускаются."
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-35",
+        "FIORI-10",
+        "FIORI-36"
+      ],
+      "en": [
+        [
+          "SAPUI5 OData V4",
+          "$$groupId",
+          "$$updateGroupId"
+        ],
+        [
+          "What it groups",
+          "Read requests for a binding.",
+          "Changes made through the binding."
+        ],
+        [
+          "Example",
+          "Use $auto to load rows automatically.",
+          "Assign the application group orderEdits with SubmitMode.API."
+        ],
+        [
+          "When saving",
+          "Reading fresh data alone cannot confirm a write.",
+          "Call submitBatch(\"orderEdits\") and check individual outcomes and messages."
+        ]
+      ],
+      "ru": [
+        [
+          "Группы SAPUI5 OData V4",
+          "$$groupId",
+          "$$updateGroupId"
+        ],
+        [
+          "Что объединяет",
+          "Запросы на чтение для привязки.",
+          "Изменения через эту привязку."
+        ],
+        [
+          "Пример",
+          "Укажите $auto для автоматической загрузки строк.",
+          "Задайте группу orderEdits с режимом SubmitMode.API."
+        ],
+        [
+          "При сохранении",
+          "Повторное чтение само по себе не подтверждает запись.",
+          "Вызовите submitBatch(\"orderEdits\") и проверьте результат каждой операции и сообщения."
+        ]
       ]
     }
   ]

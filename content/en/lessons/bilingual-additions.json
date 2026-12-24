@@ -4,9 +4,9 @@
     "questions": [
       "RAP-16"
     ],
-    "title": "Three orders: compare Isolated and ChangeSet",
-    "scenario": "A and C can be approved. B has an invalid delivery date. Compare two independent runs from the same initial data.",
-    "goal": "Separate the HTTP batch envelope from the changeset rollback boundary.",
+    "title": "Three approvals in one $batch",
+    "scenario": "Orders A and C have valid delivery dates. Order B has a date in the past.",
+    "goal": "Predict which approvals survive a failed action by checking the changesets inside $batch.",
     "nodes": [
       {
         "id": "select",
@@ -18,61 +18,69 @@
       },
       {
         "id": "check",
-        "label": "Check"
+        "label": "Validate"
       },
       {
         "id": "result",
-        "label": "Persist"
+        "label": "Result"
       }
     ],
     "steps": [
       {
-        "title": "Select A, B and C",
-        "explanation": "Select all three and press Approve. No database result exists yet.",
+        "title": "Select all three orders",
+        "explanation": "Choose Approve for A, B and C in SAP Fiori elements. Each order needs its own action call.",
         "active": [
           "select"
         ],
         "states": [
           {
             "label": "Order A",
-            "value": "Not approved"
+            "value": "Pending"
           },
           {
             "label": "Order B",
-            "value": "Not approved"
+            "value": "Pending"
           },
           {
             "label": "Order C",
-            "value": "Not approved"
+            "value": "Pending"
+          },
+          {
+            "label": "Approved",
+            "value": "0 of 3"
           }
         ],
-        "outcome": "One UI selection does not define one transaction."
+        "outcome": "One click can start several calls."
       },
       {
-        "title": "Run 1: isolated groups",
-        "explanation": "With #ISOLATED, each order has its own changeset. They can still share one $batch envelope.",
+        "title": "Send separate changesets",
+        "explanation": "Set invocationGrouping to #ISOLATED. The client sends three changesets inside one $batch request.",
         "active": [
           "group"
         ],
         "states": [
           {
             "label": "Order A",
-            "value": "Own changeset"
+            "value": "Group 1"
           },
           {
             "label": "Order B",
-            "value": "Own changeset"
+            "value": "Group 2"
           },
           {
             "label": "Order C",
-            "value": "Own changeset"
+            "value": "Group 3"
+          },
+          {
+            "label": "Approved",
+            "value": "0 of 3"
           }
         ],
-        "outcome": "One HTTP request can carry independent outcomes."
+        "outcome": "Each changeset can succeed independently."
       },
       {
-        "title": "B fails; A and C succeed",
-        "explanation": "B fails the date check. The service processes all three independent changesets in this run. A and C can succeed without being rolled back with B.",
+        "title": "Read the individual results",
+        "explanation": "B fails the date check. The service continues with the remaining changeset, so both A and C are approved.",
         "active": [
           "check",
           "result"
@@ -84,40 +92,48 @@
           },
           {
             "label": "Order B",
-            "value": "Rejected"
+            "value": "Pending"
           },
           {
             "label": "Order C",
             "value": "Approved"
+          },
+          {
+            "label": "Approved",
+            "value": "2 of 3"
           }
         ],
-        "outcome": "Partial success is possible with independent changesets."
+        "outcome": "Only B needs a corrected date."
       },
       {
-        "title": "Run 2: start again, one group",
-        "explanation": "Reset to the original unsaved data and use #CHANGE_SET. The three actions now belong to one changeset in this supported scenario.",
+        "title": "Repeat with one changeset",
+        "explanation": "Start a separate run with the original pending orders. With #CHANGE_SET, all three calls share one changeset.",
         "active": [
           "group"
         ],
         "states": [
           {
             "label": "Order A",
-            "value": "Shared changeset"
+            "value": "Group 1"
           },
           {
             "label": "Order B",
-            "value": "Shared changeset"
+            "value": "Group 1"
           },
           {
             "label": "Order C",
-            "value": "Shared changeset"
+            "value": "Group 1"
+          },
+          {
+            "label": "Approved",
+            "value": "0 of 3"
           }
         ],
-        "outcome": "The rollback boundary now includes all three orders."
+        "outcome": "One error can now undo all three approvals."
       },
       {
-        "title": "One rejection stops the group",
-        "explanation": "B fails again. None of the approvals from this shared changeset is committed. Correct B or choose a different intended grouping.",
+        "title": "Check what was saved",
+        "explanation": "B fails the same rule. The service rolls back the changeset. Read the orders again to verify their status.",
         "active": [
           "check",
           "result"
@@ -125,26 +141,34 @@
         "states": [
           {
             "label": "Order A",
-            "value": "Not approved"
+            "value": "Pending"
           },
           {
             "label": "Order B",
-            "value": "Rejected"
+            "value": "Pending"
           },
           {
             "label": "Order C",
-            "value": "Not approved"
+            "value": "Pending"
+          },
+          {
+            "label": "Approved",
+            "value": "0 of 3"
           }
         ],
-        "outcome": "Verify persisted data, not just a successful HTTP response for the batch envelope."
+        "outcome": "All three orders are still pending."
       }
     ],
-    "takeaway": "$batch carries requests together. A changeset defines which local changes must succeed or fail together.",
-    "limitation": "Illustrative supported Fiori elements service, not a live SAP execution. Actual request layout depends on the client and service version. Remote commits are outside this rollback boundary.",
+    "takeaway": "$batch groups requests for transport. The changeset defines which local changes must succeed together.",
+    "limitation": "This Fiori elements client supports both modes. The isolated run assumes processing continues after an error. A remote commit has its own transaction.",
     "references": [
       {
-        "title": "SAP: invocationGrouping",
+        "title": "SAP Fiori action grouping",
         "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ui-lineitem-invocationgrouping?locale=en-US"
+      },
+      {
+        "title": "SAPUI5 actions for multiple selections",
+        "url": "https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/cbf16c599f2d4b8796e3702f7d4aae6c.html"
       }
     ]
   }

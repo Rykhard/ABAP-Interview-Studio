@@ -1,0 +1,318 @@
+[
+  {
+    "id": "lesson-fiori-dependent-help",
+    "questions": [
+      "FIORI-06"
+    ],
+    "title": "Filter storage locations by plant in Fiori elements",
+    "scenario": "Plant 1000 has storage locations A001 and B002. Plant 2000 has only C003. A buyer changes the plant after choosing a location.",
+    "goal": "Trace the filter sent to the value help and catch a stale selection on save.",
+    "nodes": [
+      {
+        "id": "form",
+        "label": "Form"
+      },
+      {
+        "id": "filter",
+        "label": "Filter"
+      },
+      {
+        "id": "help",
+        "label": "Value help"
+      },
+      {
+        "id": "save",
+        "label": "Save"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set the plant",
+        "explanation": "Enter 1000 in Plant. On StorageLocation, @Consumption.valueHelpDefinition points to the provider’s StorageLocation field. The provider also exposes Plant.",
+        "active": [
+          "form"
+        ],
+        "states": [
+          {
+            "label": "Plant",
+            "value": "1000"
+          },
+          {
+            "label": "Location",
+            "value": "Empty"
+          },
+          {
+            "label": "Result",
+            "value": "Plant set"
+          }
+        ],
+        "outcome": "The form has a plant value to pass when the buyer opens the help."
+      },
+      {
+        "title": "Inspect the value help request",
+        "explanation": "Open the storage location help. In additionalBinding, localElement is Plant on the form and element is Plant in the provider. Look for Plant equal to 1000 in the request filter.",
+        "active": [
+          "filter",
+          "help"
+        ],
+        "states": [
+          {
+            "label": "Plant",
+            "value": "1000"
+          },
+          {
+            "label": "Location",
+            "value": "Empty"
+          },
+          {
+            "label": "Result",
+            "value": "A001, B002"
+          }
+        ],
+        "outcome": "The buyer sees two locations. C003 belongs to a different plant and is absent."
+      },
+      {
+        "title": "Select A001",
+        "explanation": "The main mapping fills StorageLocation. With usage set to #FILTER, the extra Plant mapping only restricts the choices.",
+        "active": [
+          "help",
+          "form"
+        ],
+        "states": [
+          {
+            "label": "Plant",
+            "value": "1000"
+          },
+          {
+            "label": "Location",
+            "value": "A001"
+          },
+          {
+            "label": "Result",
+            "value": "Selected"
+          }
+        ],
+        "outcome": "StorageLocation changes to A001 and Plant stays at 1000."
+      },
+      {
+        "title": "Change the plant and try to save",
+        "explanation": "Switch to 2000. In this example the form keeps A001. The service validates the submitted pair against the allowed locations for plant 2000.",
+        "active": [
+          "form",
+          "save"
+        ],
+        "states": [
+          {
+            "label": "Plant",
+            "value": "2000"
+          },
+          {
+            "label": "Location",
+            "value": "A001"
+          },
+          {
+            "label": "Result",
+            "value": "Rejected"
+          }
+        ],
+        "outcome": "The save fails with a message on StorageLocation. The buyer can correct the order."
+      },
+      {
+        "title": "Reopen the help and correct the order",
+        "explanation": "Check the new filter for plant 2000. Select C003 and save again. The same service check now finds a valid pair.",
+        "active": [
+          "help",
+          "save"
+        ],
+        "states": [
+          {
+            "label": "Plant",
+            "value": "2000"
+          },
+          {
+            "label": "Location",
+            "value": "C003"
+          },
+          {
+            "label": "Result",
+            "value": "Saved"
+          }
+        ],
+        "outcome": "The saved order contains plant 2000 and storage location C003."
+      }
+    ],
+    "takeaway": "The filter guides selection. Server validation protects the saved pair even after a later edit or manual entry.",
+    "limitation": "This example assumes an editable field and an explicit save validation. A form can also clear the old location when the plant changes.",
+    "references": [
+      {
+        "title": "CDS consumption annotations",
+        "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d60c0bf6798a481fb7412bc89934cb8a.html?locale=en-US&state=PRODUCTION&version=202510.002"
+      },
+      {
+        "title": "Value help in a RAP projection",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-rap/creating-consumption-view-and-business-services"
+      }
+    ]
+  },
+  {
+    "id": "lesson-ui5-create-retry",
+    "questions": [
+      "FIORI-10",
+      "FIORI-35",
+      "FIORI-36"
+    ],
+    "title": "Retry a rejected OData V4 create in SAPUI5",
+    "scenario": "A new item has quantity 0. Only the server checks that it must be positive. The list binding uses update group orderEdit with SubmitMode.API.",
+    "goal": "Tell whether the batch arrived, whether the POST succeeded and whether the row exists on the server.",
+    "nodes": [
+      {
+        "id": "row",
+        "label": "Row"
+      },
+      {
+        "id": "batch",
+        "label": "Batch"
+      },
+      {
+        "id": "post",
+        "label": "POST"
+      },
+      {
+        "id": "result",
+        "label": "Result"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Create one local row",
+        "explanation": "Call binding.create({ Quantity: 0 }) and keep the returned context. Track context.created() separately. Waiting for it before calling submitBatch would block this save.",
+        "active": [
+          "row"
+        ],
+        "states": [
+          {
+            "label": "Quantity",
+            "value": "0"
+          },
+          {
+            "label": "POST",
+            "value": "Queued"
+          },
+          {
+            "label": "created()",
+            "value": "Pending"
+          }
+        ],
+        "outcome": "The item appears in the list. context.isTransient() returns true."
+      },
+      {
+        "title": "Submit the update group",
+        "explanation": "On Save, call model.submitBatch(\"orderEdit\"). The batch carries the POST for this item. Block further edits until the service responds to this attempt.",
+        "active": [
+          "batch",
+          "post"
+        ],
+        "states": [
+          {
+            "label": "Quantity",
+            "value": "0"
+          },
+          {
+            "label": "POST",
+            "value": "Sent"
+          },
+          {
+            "label": "created()",
+            "value": "Pending"
+          }
+        ],
+        "outcome": "One POST with quantity 0 is on its way. The row still has no confirmed server record."
+      },
+      {
+        "title": "Inspect the failed attempt",
+        "explanation": "The server rejects quantity 0. For this context, createCompleted reports success as false. Show the service error beside Quantity and let the user edit the row again.",
+        "active": [
+          "post",
+          "result"
+        ],
+        "states": [
+          {
+            "label": "Quantity",
+            "value": "0"
+          },
+          {
+            "label": "POST",
+            "value": "Rejected"
+          },
+          {
+            "label": "created()",
+            "value": "Pending"
+          }
+        ],
+        "outcome": "The submitBatch promise resolves, but the row remains transient and created() stays pending."
+      },
+      {
+        "title": "Correct the existing row",
+        "explanation": "Enter 2 in the same row. Keep its original context. The next submission for orderEdit will retry creation with the corrected quantity.",
+        "active": [
+          "row",
+          "batch"
+        ],
+        "states": [
+          {
+            "label": "Quantity",
+            "value": "2"
+          },
+          {
+            "label": "POST",
+            "value": "Queued"
+          },
+          {
+            "label": "created()",
+            "value": "Pending"
+          }
+        ],
+        "outcome": "There is still just one new item in the list. No second create call is needed."
+      },
+      {
+        "title": "Save and verify the same context",
+        "explanation": "Call model.submitBatch(\"orderEdit\") again. This time createCompleted reports success as true. Once creation finishes, the original created() promise resolves.",
+        "active": [
+          "post",
+          "result"
+        ],
+        "states": [
+          {
+            "label": "Quantity",
+            "value": "2"
+          },
+          {
+            "label": "POST",
+            "value": "Accepted"
+          },
+          {
+            "label": "created()",
+            "value": "Fulfilled"
+          }
+        ],
+        "outcome": "context.isTransient() now returns false. The server has one item with quantity 2."
+      }
+    ],
+    "takeaway": "Use createCompleted for each POST attempt and created() for the final outcome of the new context.",
+    "limitation": "This example uses one non-draft item and an explicit validation error. If a network failure leaves the result unknown, check the server state before initiating another create.",
+    "references": [
+      {
+        "title": "Creating an entity with the OData V4 model",
+        "url": "https://help.sap.com/docs/SAPUI5/fbdf2b2c05364a829185721c6ce5daa0/c9723f8265f644af91c0ed941e114d46.html"
+      },
+      {
+        "title": "SAPUI5 OData V4 batch control",
+        "url": "https://help.sap.com/docs/SAPUI5/3f47ec0c79a547aeaa23090b74c9520c/74142a38e3d4467c8d6a70b28764048f.html?locale=en-US&state=PRODUCTION&version=1.120"
+      },
+      {
+        "title": "SAPUI5 OData V4 create and edit flow",
+        "url": "https://help.sap.com/docs/SAPUI5/538009aec85e4e99b31f4d2de2443abe/b4f12660538147f8839b05cb03f1d478.html"
+      }
+    ]
+  }
+]

@@ -222,5 +222,145 @@
       "why": "В waitFor задайте условие, которое проверяет страницу и номер ожидаемого заказа.",
       "probe": "Что останется непроверенным, если тест использует имитацию сервиса?"
     }
+  },
+  {
+    "questionId": "FIORI-27",
+    "correct": true,
+    "en": {
+      "question": "Can Fiori elements Flexible Column Layout show a List Report beside an Object Page on a wide screen?",
+      "why": "The first column can keep the list visible while the next one shows the selected record.",
+      "probe": "What should you test on a phone when the detail page opens?"
+    },
+    "ru": {
+      "question": "Может ли Flexible Column Layout в Fiori elements показать List Report и Object Page рядом на широком экране?",
+      "why": "В первой колонке можно оставить список, а во второй открыть выбранную запись.",
+      "probe": "Что проверите на телефоне при переходе к деталям?"
+    }
+  },
+  {
+    "questionId": "FIORI-28",
+    "correct": false,
+    "en": {
+      "question": "Does setting the CDS facet ID to Delivery link it to an @UI.fieldGroup with qualifier Delivery?",
+      "why": "A facet ID identifies the facet. A #FIELDGROUP_REFERENCE needs a matching targetQualifier to address that group.",
+      "probe": "Where would you check the reference exposed by the service?"
+    },
+    "ru": {
+      "question": "В CDS у фасета задан ID Delivery. Свяжет ли это его с группой @UI.fieldGroup, у которой qualifier равен Delivery?",
+      "why": "ID определяет сам фасет. Для связи типа #FIELDGROUP_REFERENCE задайте targetQualifier со значением Delivery.",
+      "probe": "Где посмотреть ссылку на группу, которую публикует сервис?"
+    }
+  },
+  {
+    "questionId": "FIORI-29",
+    "correct": true,
+    "en": {
+      "question": "Can TextLast display plant 1000 as 1000 (Berlin) in a read-only Fiori elements OData V4 field?",
+      "why": "Common.Text supplies the description. With TextLast, the plant code comes first.",
+      "probe": "What would you check if only the plant code appeared?"
+    },
+    "ru": {
+      "question": "В Fiori elements для OData V4 поле открыто для чтения. Может ли TextLast показать завод в виде 1000 (Berlin)?",
+      "why": "Common.Text указывает на описание. При TextLast первым идёт код завода.",
+      "probe": "Что проверить, если виден только код завода?"
+    }
+  },
+  {
+    "questionId": "FIORI-30",
+    "correct": false,
+    "en": {
+      "question": "Does Criticality on the status UI.DataField highlight the entire table row in Fiori elements?",
+      "why": "It affects the status field. For a row highlight, set UI.Criticality on the UI.LineItem collection.",
+      "probe": "How would you map an overdue delivery to a criticality value?"
+    },
+    "ru": {
+      "question": "Выделит ли Criticality у UI.DataField со статусом всю строку таблицы Fiori elements?",
+      "why": "Выделится только статус. Для всей строки задайте UI.Criticality у коллекции UI.LineItem.",
+      "probe": "Как сопоставить просроченную поставку со значением критичности?"
+    }
+  },
+  {
+    "questionId": "FIORI-31",
+    "correct": true,
+    "en": {
+      "question": "In Fiori elements for OData V4, can an order note be read-only in a table and editable on a form?",
+      "why": "Common.FieldControl can restrict editing in a UI.LineItem entry while the form still allows it.",
+      "probe": "Where must permission to change the note be enforced?"
+    },
+    "ru": {
+      "question": "Может ли примечание в Fiori elements для OData V4 быть доступным для правки на форме и только для чтения в таблице?",
+      "why": "Common.FieldControl может запретить редактирование в UI.LineItem и оставить поле доступным для правки на форме.",
+      "probe": "Где нужно проверять полномочия на изменение примечания?"
+    }
+  },
+  {
+    "questionId": "FIORI-32",
+    "correct": true,
+    "en": {
+      "question": "Can two SAPUI5 translations place the same order number at different points in a sentence?",
+      "why": "Each resource bundle can position {0} where it fits. Pass the order number to getText in an array.",
+      "probe": "What should you await when using an asynchronous ResourceModel?"
+    },
+    "ru": {
+      "question": "Можно ли в двух переводах SAPUI5 поместить номер заказа в разные части фразы?",
+      "why": "В каждом переводе можно поставить {0} в нужное место. Передайте номер заказа в getText в составе массива.",
+      "probe": "Завершения какого вызова нужно дождаться при работе с асинхронной ResourceModel?"
+    }
+  },
+  {
+    "questionId": "FIORI-33",
+    "correct": false,
+    "en": {
+      "question": "A filter in SAPUI5 combines Open status, customer and city with OR. Will it exclude closed orders in a matching city?",
+      "why": "A matching city alone satisfies the OR. Combine the two search fields with OR and require Open with AND.",
+      "probe": "How would you nest the sap.ui.model.Filter objects?"
+    },
+    "ru": {
+      "question": "Фильтр SAPUI5 объединяет статус Open, клиента и город через OR. Исключит ли он закрытые заказы из искомого города?",
+      "why": "При OR достаточно совпадения города. Объедините поля поиска через OR, а обязательный статус Open добавьте через AND.",
+      "probe": "Как вложить друг в друга объекты sap.ui.model.Filter?"
+    }
+  },
+  {
+    "questionId": "FIORI-34",
+    "correct": false,
+    "en": {
+      "question": "A SAPUI5 field keeps its label but gets a new ID. Can a saved UI adaptation rely on that label to find it?",
+      "why": "SAPUI5 flexibility uses stable IDs to identify the controls targeted by an adaptation.",
+      "probe": "Which IDs should stay stable when you refactor the view?"
+    },
+    "ru": {
+      "question": "Поле SAPUI5 сохранило подпись, но получило новый ID. Найдёт ли его сохранённая адаптация по подписи?",
+      "why": "Механизм SAPUI5 flexibility находит элементы управления по стабильным идентификаторам.",
+      "probe": "Какие ID важно сохранить при рефакторинге представления?"
+    }
+  },
+  {
+    "questionId": "FIORI-35",
+    "correct": true,
+    "en": {
+      "question": "In SAPUI5 OData V4, can reads run automatically while edits wait for Save?",
+      "why": "Keep reads in $auto. Set $$updateGroupId to an application group with SubmitMode.API and call submitBatch on Save.",
+      "probe": "What risk arises if two independent editors share that update group?"
+    },
+    "ru": {
+      "question": "Можно ли в SAPUI5 OData V4 читать данные автоматически, а изменения отправлять по кнопке «Сохранить»?",
+      "why": "Оставьте чтение в $auto. Для $$updateGroupId укажите группу с SubmitMode.API и при сохранении вызовите submitBatch.",
+      "probe": "Что может пойти не так, если два независимых редактора используют одну группу изменений?"
+    }
+  },
+  {
+    "questionId": "FIORI-36",
+    "correct": false,
+    "en": {
+      "question": "In SAPUI5 OData V4, does a server validation error reject context.created() for a new row?",
+      "why": "The row stays transient and the promise remains pending. The user can correct that row and retry.",
+      "probe": "Which event reports the outcome of that particular creation attempt?"
+    },
+    "ru": {
+      "question": "Отклоняет ли SAPUI5 OData V4 промис context.created(), если новая строка не прошла проверку на сервере?",
+      "why": "Строка остаётся локальной, а промис ждёт создания записи. Пользователь может исправить эту строку и повторить отправку.",
+      "probe": "Какое событие сообщает результат конкретной попытки создания?"
+    }
   }
 ]

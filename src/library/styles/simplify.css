@@ -63,19 +63,6 @@ main>#progress{display:none}
 .default-format p{font-size:12px;line-height:1.6;color:var(--muted)}
 .study-experience[data-study-view=developer] .code-panel{border:0;padding:0;background:transparent}
 .study-experience[data-study-view=developer] .code-window{max-height:600px;font-size:14px}
-.lesson-intro h3{font-size:20px;margin:0 0 8px}.lesson-intro p{font-size:15px;line-height:1.7;max-width:85ch}
-.lesson-body{display:block}.lesson-step-list{display:flex;gap:0;margin:20px 0 24px;overflow:visible;border-bottom:1px solid var(--line)}
-.lesson-step-list button{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 8px;font-size:11px;border-radius:0;border-bottom:2px solid transparent}
-.lesson-step-list button[aria-current=step]{border-bottom-color:var(--green);background:transparent}
-.lesson-step-number{flex:none;width:28px;height:28px}.lesson-step-heading>.lesson-kicker{display:none}
-.lesson-step-heading h4{font-size:22px;margin:0 0 12px}.lesson-explanation{margin-bottom:20px}
-.lesson-state-board{border:0;padding:18px;background:var(--paper)}.lesson-state-heading{margin-bottom:12px}
-.lesson-state-values>div{border:0;border-radius:0;border-top:1px solid var(--line);padding:12px 4px;background:transparent}
-.lesson-state-values>div.state-changed{border-top-color:var(--green)}
-.lesson-state-values dd{display:grid;gap:4px;font-size:15px}.state-before{font-size:12px;color:var(--muted)}
-.state-before>span{margin-left:5px;color:var(--green)}
-.lesson-navigation{margin:12px 0;padding-top:12px}.lesson-navigation button{min-height:44px}
-.lesson-outcome{margin-bottom:14px}.lesson-sources{margin:18px 0 0}
 #practiceSetup{border:0;padding:0;background:transparent;max-width:950px;margin:20px 0}
 .practice-intro{display:none}.format-picker{margin-top:0}.format-card{padding:18px!important}
 #practiceSetup .practice-coverage{background:transparent;padding:0;margin:10px 0;font-size:12px;color:var(--muted)}
@@ -107,19 +94,13 @@ main>#progress{display:none}
  .answer-toolbar{flex-wrap:wrap;gap:8px}.answer-toolbar>button{margin-left:0;min-height:44px}.list-count{margin-left:auto}
  .question-row{gap:4px;align-items:flex-start}.question-row-link{grid-template-columns:minmax(0,1fr) 16px;gap:5px;font-size:16px;padding:16px 0}
  .question-row-id{grid-column:1 / -1}.question-row .question-toolbar{padding-top:12px}.question-row .question-toolbar button{font-size:11px;min-height:44px;padding:5px}
- .lesson-step-list{margin:14px 0 18px;gap:4px}.lesson-step-list button{align-items:center;flex:1;padding:6px 0;min-height:44px}
- .lesson-step-name{display:none}.lesson-step-heading>.lesson-kicker{display:block;font-size:11px}.lesson-step-heading h4{font-size:21px}
- .lesson-intro h3{font-size:18px}.lesson-intro p{font-size:14px;line-height:1.65}
- .lesson-state-board{padding:12px}.lesson-state-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lesson-state-values dd{font-size:13px;line-height:1.6}
- .lesson-navigation{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:10px 0;border-top:1px solid var(--line)}
- .lesson-navigation>span{display:block;font-size:11px}.lesson-navigation button{font-size:12px;padding:8px}
- .lesson-stage{scroll-margin-top:85px}.question-row,.question-group .card[id]{scroll-margin-top:90px}
+ .question-row,.question-group .card[id]{scroll-margin-top:90px}
  .format-picker{gap:8px}.format-card{padding:14px!important}.format-card strong{font-size:15px}.format-card small{font-size:12px}
  #practiceSetup{margin-top:14px}#practiceSetup .practice-fields{gap:10px}
  .stat{display:none}.section-heading h3{font-size:17px}
 }
-@media(max-width:350px){.study-view-picker{gap:13px}.study-view-picker button{font-size:12px}.lesson-navigation>span{display:none}.lesson-state-values{grid-template-columns:1fr}}
-@media print{.question-next-actions,.question-row .question-toolbar{display:none}.question-row{break-inside:avoid}.lesson-navigation{display:none}}
+@media(max-width:350px){.study-view-picker{gap:13px}.study-view-picker button{font-size:12px}}
+@media print{.question-next-actions,.question-row .question-toolbar{display:none}.question-row{break-inside:avoid}}
 
 /* A stable reading column makes changing the example feel like changing a lens. */
 .study-view-picker button:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}

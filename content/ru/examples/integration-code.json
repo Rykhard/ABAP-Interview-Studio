@@ -21,7 +21,10 @@
           7
         ],
         "label": "Отправка заказа",
-        "explanation": "POST передаёт заказ. Content-Type указывает формат тела, а Accept сообщает, что клиент ожидает ответ в JSON."
+        "explanation": "POST передаёт заказ. Content-Type указывает формат тела, а Accept сообщает, что клиент ожидает ответ в JSON.",
+        "questions": [
+          "HTTP-06"
+        ]
       },
       {
         "lines": [
@@ -32,8 +35,7 @@
         "label": "Результат создания",
         "explanation": "Код 201 подтверждает создание. В Location указан адрес ресурса, а в теле ответа — его номер.",
         "questions": [
-          "HTTP-05",
-          "HTTP-06"
+          "HTTP-05"
         ]
       }
     ],
@@ -579,7 +581,7 @@
     ],
     "intro": "Успешный запуск и успешное выполнение задачи проверяются отдельно.",
     "language": "ABAP",
-    "context": "Фрагменты классического класса ABAP. У модуля Z_CALCULATE_PACKAGE есть выход EV_TOTAL, у метода on_end — входной символьный параметр task_name. Остальные переменные объявлены как атрибуты класса.",
+    "context": "В примере на классическом ABAP одновременно выполняется одна задача. Модуль Z_CALCULATE_PACKAGE возвращает EV_TOTAL. У открытого метода on_end один обязательный параметр IMPORTING task_name TYPE clike. Переменные task_id, callback_done, result_code и total — атрибуты класса.",
     "code": "CALL FUNCTION 'Z_CALCULATE_PACKAGE'\n  STARTING NEW TASK task_id\n  DESTINATION IN GROUP DEFAULT\n  CALLING on_end ON END OF TASK\n  EXCEPTIONS\n    resource_failure = 1\n    communication_failure = 2\n    system_failure = 3.\nDATA(start_result) = sy-subrc.\n\nMETHOD on_end.\n  RECEIVE RESULTS FROM FUNCTION 'Z_CALCULATE_PACKAGE'\n    IMPORTING ev_total = total\n    EXCEPTIONS\n      communication_failure = 1\n      system_failure = 2.\n  result_code = sy-subrc.\n  callback_done = abap_true.\nENDMETHOD.",
     "highlights": [
       {
@@ -591,7 +593,10 @@
           9
         ],
         "label": "Запуск задачи",
-        "explanation": "STARTING NEW TASK запускает расчёт. Проверьте start_result, включая отказ из-за нехватки ресурсов."
+        "explanation": "STARTING NEW TASK запускает расчёт. Проверьте start_result, включая отказ из-за нехватки ресурсов.",
+        "questions": [
+          "RFC-07"
+        ]
       },
       {
         "lines": [
@@ -602,11 +607,11 @@
         "label": "Получение ответа",
         "explanation": "Когда сработает on_end, оператор RECEIVE RESULTS FROM FUNCTION прочитает итог или сообщит об ошибке. Сохраните result_code.",
         "questions": [
-          "RFC-07"
+          "RFC-06"
         ]
       }
     ],
-    "outcome": "По task_name сопоставьте ответ с пакетом. Храните код запуска и результат выполнения отдельно.",
+    "outcome": "start_result показывает, удалось ли запустить задачу. После вызова on_end проверьте result_code. Для нескольких задач храните каждый результат по его task_name.",
     "caveat": "Для параллельных задач нужны отдельные состояния, лимит числа запусков и обработка тайм-аута. Полученный ответ сам по себе не подтверждает сохранение. Уточните поддержку в целевой системе. Пример не запускался в SAP.",
     "references": [
       {
@@ -925,58 +930,61 @@
   },
   {
     "id": "abap-http-client-status",
-    "title": "Проверка HTTP-ответа и закрытие клиента",
+    "title": "Определить, на каком этапе прервался HTTP-вызов",
     "questions": [
       "HTTP-10",
       "BTP-06"
     ],
-    "intro": "Различайте исключение при вызове, код ответа сервера и ошибку закрытия.",
-    "context": "Метод уже получил destination типа IF_HTTP_DESTINATION. Учебный API по адресу /api/orders/4711 возвращает заказ в JSON с кодом 200. Результат передаётся вызывающему коду.",
+    "intro": "Посмотрите, до какого этапа дошёл вызов и получен ли HTTP-статус.",
+    "context": "Адаптер уже получил destination типа IF_HTTP_DESTINATION. Путь учебный. В этом примере разбор заканчивается получением статуса.",
     "language": "ABAP",
-    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_accept TYPE string VALUE 'Accept'.\nCONSTANTS co_json TYPE string VALUE 'application/json'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nCONSTANTS co_etag TYPE string VALUE 'ETag'.\nCONSTANTS co_content_type TYPE string VALUE 'Content-Type'.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA status_code TYPE i.\nDATA response_text TYPE string.\n\nTRY.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    request->set_header_field( i_name = co_accept i_value = co_json ).\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    DATA(content_type) = response->get_header_field( co_content_type ).\n    response_text = response->get_text( ).\n    DATA(etag) = response->get_header_field( co_etag ).\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.\nDATA(read_succeeded) = xsdbool(\n  failure IS NOT BOUND AND status_code = 200 ).",
+    "code": "CONSTANTS co_path TYPE string VALUE '/api/orders/4711'.\nCONSTANTS co_timeout TYPE i VALUE 30.\nDATA client TYPE REF TO if_web_http_client.\nDATA failure TYPE REF TO cx_root.\nDATA cleanup_failure TYPE REF TO cx_root.\nDATA phase TYPE string.\nDATA status_code TYPE i.\n\nTRY.\n    phase = 'client'.\n    client = cl_web_http_client_manager=>create_by_http_destination(\n      i_destination = destination ).\n    DATA(request) = client->get_http_request( ).\n    request->set_uri_path( co_path ).\n    phase = 'execute'.\n    DATA(response) = client->execute(\n      i_method = if_web_http_client=>get i_timeout = co_timeout ).\n    DATA(ls_status) = response->get_status( ).\n    status_code = ls_status-code.\n    phase = 'response'.\n  CATCH cx_web_http_client_error cx_web_message_error INTO failure.\nENDTRY.\n\nIF client IS BOUND.\n  TRY.\n      client->close( ).\n    CATCH cx_web_http_client_error INTO cleanup_failure.\n  ENDTRY.\nENDIF.",
     "highlights": [
       {
         "lines": [
-          14,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "questions": [
+          "BTP-06"
+        ],
+        "label": "Проверить подключение",
+        "explanation": "При сбое на этапе client проверьте параметры destination, путь, способ аутентификации и создание запроса."
+      },
+      {
+        "lines": [
           15,
           16,
           17,
-          18
-        ],
-        "label": "Подготовка запроса",
-        "explanation": "Создайте клиент для указанного подключения. Задайте путь, формат ожидаемого ответа и тайм-аут вызова."
-      },
-      {
-        "lines": [
+          18,
           19,
           20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26
+          21
         ],
-        "label": "Чтение ответа",
-        "explanation": "Сохраните статус, Content-Type, тело и исходный ETag. Ответы 404 и 500 отличаются от исключений клиента или сообщения. Исключения сохраняйте отдельно в failure."
+        "questions": [
+          "HTTP-10"
+        ],
+        "label": "Отделить исключение от ответа сервера",
+        "explanation": "Если execute завершился без статуса, проверьте исключение и сетевой маршрут. При 401 проверьте аутентификацию. При 403 выясните, что именно запретил сервер."
       },
       {
         "lines": [
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
         ],
-        "label": "Освобождение клиента",
-        "explanation": "Если клиент успел создаться, закройте его и при успехе, и при ошибке. Исключение при закрытии сохраните в cleanup_failure."
+        "label": "Сохранить исходный результат",
+        "explanation": "Закройте созданный клиент. Сохраните cleanup_failure отдельно, чтобы не потерять исходное исключение или HTTP-статус."
       }
     ],
-    "outcome": "read_succeeded означает статус 200 без исключения основного вызова. Передайте content_type и response_text вызывающему коду для проверки формата и содержимого.",
-    "caveat": "Передайте ошибки вызывающему коду. Сообщите о сбое закрытия отдельно, не записывайте секреты в журнал. У прокси и сервера могут быть свои тайм-ауты. Пример не запускался в SAP.",
+    "outcome": "Передайте вызывающему коду phase, failure, status_code и cleanup_failure. Ноль в status_code означает, что адаптер не зафиксировал HTTP-статус.",
+    "caveat": "Тайм-аут не говорит, успел ли сервер обработать запрос. Не пишите в журнал секреты и персональные данные. Перед использованием данных отдельно проверьте тело ответа.",
     "references": [
       {
         "title": "SAP: outbound HTTP, destinations и методы клиента",

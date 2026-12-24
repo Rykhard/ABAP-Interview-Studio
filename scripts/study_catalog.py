@@ -5,7 +5,7 @@ REVIEWED = datetime(2026, 12, 24, tzinfo=timezone.utc)
 REVIEW_DATE = REVIEWED.strftime('%d %B %Y').lstrip('0')
 
 CLOUD_PREFIXES = ('16', '05', '17', '04', '18', '06', '19', '08', '20', '28')
-FOUNDATION_PREFIXES = ('01', '21', '02', '22', '23', '03', '33', '31', '32')
+FOUNDATION_PREFIXES = ('01', '21', '02', '22', '23', '25', '03', '10', '11', '33', '31', '32')
 
 def is_cloud(module):
     return module['id'][:2] in CLOUD_PREFIXES

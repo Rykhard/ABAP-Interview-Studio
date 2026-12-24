@@ -16,11 +16,12 @@ const technicalText = (() => {
     LEFT OUTER JOIN|LEFT JOIN|RIGHT OUTER JOIN|INNER JOIN|CROSS JOIN|IS NOT NULL|IS NULL|NOT EXISTS
     SELECT|DISTINCT|INTO TABLE|INTO CORRESPONDING FIELDS OF TABLE|INTO|FIELDS|WHERE|HAVING|JOIN|GROUPING|EXISTS|COALESCE|NULL|SUM|AVG|MIN|MAX|COUNT|RANK|OVER
     TYPE REF TO|MOVE-CORRESPONDING|CORRESPONDING|CLASS-DATA|CLASS-METHODS|READ-ONLY|DEFINITION DEFERRED
-    FILTER|REDUCE|BASE|COND|SWITCH|EXACT|FINAL|CONV|VALUE|NEW|REF|CLEAR|FREE|OPTIONAL|DEFAULT|PREVIOUS
+    FILTER|REDUCE|BASE|COND|SWITCH|EXACT|FINAL|CONV|VALUE|NEW|REF|CLEAR|FREE|OPTIONAL|DEFAULT IGNORE|DEFAULT FAIL|DEFAULT|PREVIOUS
     TRY|CATCH|CLEANUP|RAISING|REDEFINITION|ABSTRACT|CONSTRUCTOR|CHANGING|RETURNING|IMPORTING|EXPORTING
     use side effects|on modify|on save|ADJUST_NUMBERS|FINALIZE|SAVE|PREPARE|AUGMENTING|ACTIVATE|DISCARD|MAPPED|REPORTED|FAILED|RESULT|LINK|DUMMY
     STARTING NEW TASK|IN UPDATE TASK|IN BACKGROUND TASK|SET UPDATE TASK LOCAL|CALL FUNCTION|WAIT
     END-ENHANCEMENT-SECTION|FILTERS|SPOTS|CALL CUSTOMER-FUNCTION|ENHANCEMENT-POINT|ENHANCEMENT-SECTION|GET BADI|CALL BADI|RETURN|PERFORM|USEREXIT
+    PBO|PAI|STATICS|STATIC|ENDMETHOD|PRE-EXIT|POST-EXIT|OVERWRITE-EXIT|IF_BADI_CONTEXT|BADI_SORTER|GET_PAGE_SIZE|PAGE_SIZE_UNLIMITED|not_found
     SPDD|SPAU|SMOD|CMOD|STAD|SAT|SQLM|SWLT|SEGW|SUIM|PFCG|STAUTHTRACE|WE02|WE05|WE19|BD87|SFP
     BUKRS|WERKS|ACTVT|MATDOC|ACDOCA|TADIR|MARA|VBAK|MV45AFZZ|MGA00001|ETag|ETags|If-Match|If-None-Match
     GET|POST|PUT|PATCH|DELETE|UPDATE|INSERT|ENQUEUE|DEQUEUE|OPTIONS|HEAD|Content-Type|X-CSRF-Token|Retry-After|Location header
@@ -29,7 +30,8 @@ const technicalText = (() => {
     extensionAPI|onInit|onExit|onBeforeRendering|onAfterRendering|onAfterBinding|loadFragment|navTo
     attachPatternMatched|bindElement|bindList|bindContext|requestContexts|requestObject|getProperty
     getEventBus|binding.requestContexts|getOwnerComponent|subscribe|unsubscribe|localElement|model.read|dataAction|#FILTER|Manage Logos
-    requestProperty|getMessageModel|waitFor|growingThreshold|parseValue|validateValue|formatValue
+    getResourceBundle|getText|createId|SubmitMode.API|createCompleted|isTransient|context.created|targetQualifier
+    TextLast|TextFirst|TextOnly|TextSeparate|i18n|requestProperty|getMessageModel|waitFor|growingThreshold|parseValue|validateValue|formatValue
   `);
   const domain = phrases(`
     BDEF|VDM|ALV|ADS|ABAP Cloud|ABAP SQL|ABAP Unit|ABAP OO|ABAP Dictionary|ABAP Shared Objects|ABAP Test Cockpit
@@ -76,7 +78,7 @@ const technicalText = (() => {
     внедрение зависимостей|инверсия зависимостей|дружба классов|суперкласс|ссылка на объект|модульный тест
     навык агента|ревью|рефакторинг|критерии приёмки|метрики|трассировки|ИИ|форма Adobe|форме Adobe
   `);
-  const identifiers = String.raw`(?:[@$%#][A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|(?:UI|Common|Core|Capabilities|sap|Edm)(?:\.[A-Za-z_]\w*)+(?:\/\w+)?|(?:sy|SY)-[A-Za-z]+|(?:SE|SM|ST|SU|SW|SLG|VA)\d{1,3}[A-Z]?|(?:[A-Z][A-Z0-9]*_)+[A-Z0-9_]+(?:=>[A-Z0-9_]+)?|[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?:=>[a-z][a-z0-9_]*)?|<(?:ls_|lt_)?[a-z][a-z0-9_]*>|\/(?:IWFND|IWBEP)\/[A-Z0-9_]+)`;
+  const identifiers = String.raw`(?:\$\$[A-Za-z_]\w*|[@$%#][A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|(?:UI|Common|Core|Capabilities|sap|Edm)(?:\.[A-Za-z_]\w*)+(?:\/\w+)?|(?:sy|SY)-[A-Za-z]+|(?:SE|SM|ST|SU|SW|SLG|VA)\d{1,3}[A-Z]?|(?:[A-Z][A-Z0-9]*_)+[A-Z0-9_]+(?:=>[A-Z0-9_]+)?|[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?:=>[a-z][a-z0-9_]*)?|<(?:ls_|lt_)?[a-z][a-z0-9_]*>|\/(?:IWFND|IWBEP)\/[A-Z0-9_]+)`;
   const edge = String.raw`[\p{L}\p{N}_]`;
   const terms = new RegExp(String.raw`(?<!${edge})(?:(${identifiers}|${syntax})|(${domain}))(?!${edge})`, 'gu');
   const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'};

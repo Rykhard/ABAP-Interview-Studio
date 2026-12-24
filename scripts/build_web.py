@@ -12,7 +12,7 @@ from diagram_assets import build_diagram_assets, diagram_theme_css, pack_diagram
 from guided_lessons import load_lessons, write_lesson_guide
 from job_catalog import write_catalog
 from reading_index import reading_index
-from localization import localized_payloads, read_json, translate_app
+from localization import localized_payloads, read_json
 from study_assets import shared_assets
 from study_catalog import ordered_modules, catalog
 from study_topics import topic_catalog
@@ -56,7 +56,7 @@ def opening_directory(skills, topics, russian):
     return '\n'.join(groups)
 
 
-def library_script(root, translations):
+def library_script(root):
     library = root / 'src/library'
 
     def source(name):
@@ -68,8 +68,7 @@ def library_script(root, translations):
     lessons = source('studio-lessons.js')
     app = app.replace('__LESSON_APP__', lessons) + '\n' + source('studio-language.js')
 
-    # These components already select text at runtime. Add them after compiling
-    # the reviewed Russian replacements to keep their identifiers unchanged.
+    # Share a single application across locales. Only presentation strings vary.
     collections = source('studio-collections.js')
     job = """prepareJobAssistant({$,esc,byId,topics,learningLevelOrder,learningLevel,learningLevels,
         learningText,jobCollections,hasSession:()=>!!activeSession,
@@ -78,8 +77,7 @@ def library_script(root, translations):
           beginPractice(selected,'recall',title,'job');
         }});"""
 
-    def complete(branch):
-        return branch.replace('__COLLECTION_APP__', collections) + '\n' + job
+    app = app.replace('__COLLECTION_APP__', collections) + '\n' + job
 
     bootstrap = '\n'.join((
         source('studio-data.js'),
@@ -90,8 +88,7 @@ def library_script(root, translations):
         (root / 'src/shared/search-terms.js').read_text(encoding='utf-8'),
         (root / 'src/shared/technical-text.js').read_text(encoding='utf-8'),
     ))
-    ru = complete(translate_app(app, root, translations))
-    return bootstrap + "\nif(studioLocale==='ru'){\n" + ru + '\n}else{\n' + complete(app) + '\n}'
+    return bootstrap + '\n{\n' + app + '\n}'
 
 
 def library_styles(root):
@@ -141,7 +138,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     template = (root / 'src/library/template.html').read_text(encoding='utf-8-sig')
     values = {
         **library_styles(root),
-        '__APP__': library_script(root, translations),
+        '__APP__': library_script(root),
         '__OPENING_TOPICS__': opening_directory(learning['skills'], topics, russian['topic-data']),
         '__SHARED_DATA__': payload(shared),
         '__DATA__': payload(compact['study-data']),

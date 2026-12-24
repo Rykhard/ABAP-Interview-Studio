@@ -58,7 +58,7 @@
   {
     "id": "QUIZ-ENH-10",
     "questionId": "ENH-10",
-    "prompt": "An application offers a point after freight calculation and a section around the calculation. You only need to log the final charge. Which change preserves the standard calculation and its checks?",
+    "prompt": "An application offers a point after freight calculation and a section around the calculation. Which change logs the final charge without copying or replacing the standard calculation?",
     "options": [
       {
         "id": "a",
@@ -222,5 +222,117 @@
       }
     ],
     "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-ENH-16",
+    "questionId": "ENH-16",
+    "prompt": "In a classic screen exit, PAI passes the new zone B to the main program. The next PBO sends the old zone A back to the subscreen. Where should you look first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trace the zone in the main program between PAI and PBO.",
+        "explanation": "The input reached the main program. Find where it replaced B or selected A for output."
+      },
+      {
+        "id": "b",
+        "text": "Rename the subscreen field to match the main program’s field.",
+        "explanation": "Matching names do not synchronize the data of the two programs."
+      },
+      {
+        "id": "c",
+        "text": "Change the input conversion on the subscreen.",
+        "explanation": "The main program already received the correct input B."
+      },
+      {
+        "id": "d",
+        "text": "Change the output format on the subscreen.",
+        "explanation": "The main program is already sending A before the subscreen displays it."
+      }
+    ],
+    "correctOption": "a"
+  },
+  {
+    "id": "QUIZ-ENH-19",
+    "questionId": "ENH-19",
+    "prompt": "Two checks in a multiple-use BAdI find errors. The caller needs both messages after one CALL BADI, regardless of execution order. Which design works?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give the method an EXPORTING table for its findings.",
+        "explanation": "A multiple-use BAdI method cannot declare EXPORTING parameters."
+      },
+      {
+        "id": "b",
+        "text": "Return a message from each implementation via RETURNING.",
+        "explanation": "A multiple-use BAdI does not allow a RETURNING parameter in the method signature."
+      },
+      {
+        "id": "c",
+        "text": "Clear a CHANGING table at the start of each check, then append the new message.",
+        "explanation": "The second check would erase the first check’s message."
+      },
+      {
+        "id": "d",
+        "text": "Pass a CHANGING table and let each check append its message.",
+        "explanation": "Each implementation receives the accumulated rows. Both messages reach the caller in either order."
+      }
+    ],
+    "correctOption": "d"
+  },
+  {
+    "id": "QUIZ-FIORI-28",
+    "questionId": "FIORI-28",
+    "prompt": "An Object Page needs a delivery address section. Its @UI.fieldGroup uses the qualifier Delivery. The facet has type #FIELDGROUP_REFERENCE but no targetQualifier. What connects the two?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give the facet the ID Delivery.",
+        "explanation": "The ID identifies the facet itself. It does not identify the group it references."
+      },
+      {
+        "id": "b",
+        "text": "Set the facet label to Delivery.",
+        "explanation": "A label changes the visible heading. The reference still lacks a qualifier."
+      },
+      {
+        "id": "c",
+        "text": "Set the facet’s targetQualifier to Delivery.",
+        "explanation": "The reference now addresses UI.FieldGroup#Delivery on the target entity."
+      },
+      {
+        "id": "d",
+        "text": "Move the address fields to @UI.lineItem.",
+        "explanation": "This defines table columns. The Object Page facet still needs a link to the field group."
+      }
+    ],
+    "correctOption": "c"
+  },
+  {
+    "id": "QUIZ-FIORI-36",
+    "questionId": "FIORI-36",
+    "prompt": "A SAPUI5 OData V4 create request in a SubmitMode.API group fails validation. The user corrects the quantity on the transient row. How should Save retry without adding a duplicate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call create again with the corrected quantity, then submit the group.",
+        "explanation": "A second create adds another transient row. The next submission could send both."
+      },
+      {
+        "id": "b",
+        "text": "Call submitBatch again for the same update group.",
+        "explanation": "The binding retries creation of the corrected row. Its original created() promise resolves on success."
+      },
+      {
+        "id": "c",
+        "text": "Wait for context.created() to reject before resubmitting.",
+        "explanation": "A validation error leaves this promise pending. Waiting for rejection blocks the retry."
+      },
+      {
+        "id": "d",
+        "text": "Refresh the list binding to read the corrected row from the service.",
+        "explanation": "The service rejected the creation. Reading the list cannot persist the local correction."
+      }
+    ],
+    "correctOption": "b"
   }
 ]

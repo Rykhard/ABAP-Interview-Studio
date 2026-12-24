@@ -14,6 +14,12 @@ Keep the query when a reader opens Quick view. Give the preview its own action t
 
 Zen hides navigation and keeps its exit in the header. Interview planning, rapid rounds and coding remain separate destinations. Start with a short series of relevant exercises and keep the full library one click away.
 
+## Guided lessons
+
+Keep the lesson title and its scenario together. Use a single searchable directory grouped by topic. The reader can open a lesson from any linked question. Returning to the directory restores the filter, scroll position and keyboard focus.
+
+Use the same numbered controls for authored steps and interactive examples. Keep back, next and restart in stable positions. Show the previous and current values side by side only when they differ. Animate the selected number and changed values briefly. Respect reduced motion and leave the full result readable without animation.
+
 ## Visual system
 
 For portable copies opened directly from disk, use system fonts. The hosted version can request the supplied font subsets from its own origin. Both variants use the same sizes and line spacing.

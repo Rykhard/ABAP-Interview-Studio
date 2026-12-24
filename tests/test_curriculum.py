@@ -40,10 +40,15 @@ class CurriculumTests(unittest.TestCase):
         self.assertEqual(len(skills), 6)
         catalog = {s['id']: s['topics'] for s in skills}
         self.assertEqual(catalog['data'], ['cds', 'sql', 'odata'])
-        self.assertEqual(catalog['applications'], ['rap', 'fiori', 'workflow'])
+        self.assertEqual(catalog['development'], ['abap', 'extensions', 'quality'])
+        self.assertEqual(catalog['applications'], ['rap', 'fiori', 'ui5'])
+        self.assertEqual(len(self.topics['extensions']['sections']), 7)
+        self.assertIn('extensions-workflow', {s['id'] for s in self.topics['extensions']['sections']})
+        for key in ('fiori', 'ui5'):
+            self.assertEqual(sum(len(s['questionIds']) for s in self.topics[key]['sections']), 18)
         self.assertIn('forms', catalog['interfaces'])
         self.assertIn('iam', catalog['platform'])
-        self.assertTrue(all(2 <= len(s['topics']) <= 3 for s in skills))
+        self.assertTrue(all(len(s['topics']) == 3 for s in skills))
         for key in ('id', 'title', 'titleRu'):
             self.assertEqual(len({s[key] for s in skills}), len(skills), key)
         topics = [topic for skill in skills for topic in skill['topics']]

@@ -3,14 +3,14 @@
     "questionId": "ENH-01",
     "correct": false,
     "en": {
-      "question": "A BAdI runs after the order is committed. Can it reject that save?",
-      "why": "The order is already committed. A blocking check needs a supported way to reject the order before commit.",
-      "probe": "Which part of the BAdI contract would you check first?"
+      "question": "Should you implement a BAdI before checking whether standard configuration covers the requirement?",
+      "why": "Check configuration first. If it falls short, verify the timing of the enhancement, the available data and the permitted changes.",
+      "probe": "When would an available BAdI still be unsuitable?"
     },
     "ru": {
-      "question": "BAdI вызывается после фиксации заказа. Может ли он отклонить это сохранение?",
-      "why": "Заказ уже зафиксирован. Для блокирующей проверки нужна точка, где ещё можно отклонить заказ до фиксации.",
-      "probe": "Что в описании BAdI вы проверите в первую очередь?"
+      "question": "Стоит ли реализовать BAdI, не проверив, можно ли решить задачу стандартной настройкой?",
+      "why": "Сначала проверьте настройки. Если их недостаточно, уточните момент вызова расширения, доступные данные и допустимые изменения.",
+      "probe": "Когда доступный BAdI всё равно не подойдёт?"
     }
   },
   {
@@ -221,6 +221,146 @@
       "question": "Задание появилось в папке «Входящие» у согласующего. Можно ли завершить сквозной тест согласования?",
       "why": "Ещё нужно принять решение с нужными полномочиями и проверить сохранённое состояние заявки.",
       "probe": "Как проверить повторную доставку одного и того же решения?"
+    }
+  },
+  {
+    "questionId": "ENH-15",
+    "correct": true,
+    "en": {
+      "question": "READ TABLE sets sy-subrc to 4. Can it stay at 4 when CALL CUSTOMER-FUNCTION skips an inactive exit?",
+      "why": "An inactive exit leaves sy-subrc unchanged. The value can still describe the table lookup.",
+      "probe": "How would you confirm that the exit actually ran?"
+    },
+    "ru": {
+      "question": "После READ TABLE значение sy-subrc равно 4. Может ли оно сохраниться, если CALL CUSTOMER-FUNCTION пропустит неактивный выход?",
+      "why": "Неактивный выход не меняет sy-subrc. Код 4 может остаться от поиска в таблице.",
+      "probe": "Как убедиться, что код выхода действительно выполнился?"
+    }
+  },
+  {
+    "questionId": "ENH-16",
+    "correct": false,
+    "en": {
+      "question": "A screen exit and the main program both have a field named Zone. Do they share its value automatically?",
+      "why": "The subscreen and main program have separate data. Check the values passed in PAI and PBO.",
+      "probe": "Where would you first look for an edit made on the subscreen?"
+    },
+    "ru": {
+      "question": "В screen exit и основной программе есть поле Zone. Передаётся ли значение автоматически благодаря одинаковому имени?",
+      "why": "У подэкрана и основной программы разные данные. Проверьте передачу значения в PAI и PBO.",
+      "probe": "Где сначала проверить значение, введённое на подэкране?"
+    }
+  },
+  {
+    "questionId": "ENH-17",
+    "correct": false,
+    "en": {
+      "question": "After GET BADI selects a German rule, will changing the country variable to FR make CALL BADI select the French rule?",
+      "why": "CALL BADI uses the existing reference. Select the French rule with GET BADI using the new filter value.",
+      "probe": "How would you test that a change of country also changes the rule?"
+    },
+    "ru": {
+      "question": "GET BADI выбрал правило для Германии. Если поменять страну на FR, выберет ли CALL BADI французское правило?",
+      "why": "CALL BADI использует уже полученную ссылку. Для Франции выполните GET BADI с новым значением фильтра.",
+      "probe": "Как проверить, что при смене страны правило тоже меняется?"
+    }
+  },
+  {
+    "questionId": "ENH-18",
+    "correct": false,
+    "en": {
+      "question": "Two different BAdI context objects contain the same order number. Do they share a context-dependent implementation instance?",
+      "why": "Reuse depends on the context object’s identity. Equal order numbers can belong to distinct objects.",
+      "probe": "How would you keep a running total for all items of one order?"
+    },
+    "ru": {
+      "question": "Два объекта контекста содержат номер одного заказа. Будет ли у них общий экземпляр контекстно-зависимого BAdI?",
+      "why": "Для повторного использования нужен один и тот же объект контекста. Совпадения номеров заказа недостаточно.",
+      "probe": "Как накопить итог по всем позициям одного заказа?"
+    }
+  },
+  {
+    "questionId": "ENH-19",
+    "correct": true,
+    "en": {
+      "question": "Can several implementations of a multiple-use BAdI append messages to the same CHANGING table?",
+      "why": "Each implementation can add rows to the same table and preserve earlier findings.",
+      "probe": "What happens if the second check clears the table first?"
+    },
+    "ru": {
+      "question": "Могут ли несколько реализаций multiple-use BAdI добавлять сообщения в одну таблицу, переданную через CHANGING?",
+      "why": "Каждая реализация может добавить строки в полученную таблицу и сохранить замечания предыдущих проверок.",
+      "probe": "Что произойдёт, если вторая проверка сначала очистит таблицу?"
+    }
+  },
+  {
+    "questionId": "ENH-20",
+    "correct": true,
+    "en": {
+      "question": "Can BADI_SORTER influence the call order of multiple-use kernel BAdI implementations?",
+      "why": "A sorting rule can specify the sequence. Repeated debugger observations alone give no ordering guarantee.",
+      "probe": "How would you handle a discount that must follow a surcharge?"
+    },
+    "ru": {
+      "question": "Может ли BADI_SORTER влиять на порядок вызова реализаций multiple-use BAdI ядра ABAP?",
+      "why": "Порядок можно задать правилом сортировки. Одинаковый порядок в нескольких запусках отладчика ещё ничего не гарантирует.",
+      "probe": "Как обеспечить расчёт скидки после начисления надбавки?"
+    }
+  },
+  {
+    "questionId": "ENH-21",
+    "correct": false,
+    "en": {
+      "question": "A selected kernel BAdI implementation lacks a newly added method. Does CALL BADI delegate it to the fallback class?",
+      "why": "GET BADI already selected the implementation. A missing method normally behaves like an empty method. DEFAULT FAIL raises an exception.",
+      "probe": "What value does a RETURNING flag get by default?"
+    },
+    "ru": {
+      "question": "В выбранной реализации BAdI ядра ABAP нет нового метода. Передаст ли CALL BADI вызов резервному классу?",
+      "why": "GET BADI уже выбрал реализацию. Обычно вызов проходит как у пустого метода. При DEFAULT FAIL возникает исключение.",
+      "probe": "Какое значение по умолчанию получит флаг RETURNING?"
+    }
+  },
+  {
+    "questionId": "ENH-22",
+    "correct": true,
+    "en": {
+      "question": "Can a classic ABAP report use ENHANCEMENT-POINT with STATIC to allow extra declarations?",
+      "why": "STATIC marks a place for declarations. Executable logic belongs at a separate point without STATIC.",
+      "probe": "How does STATIC here differ from the STATICS statement?"
+    },
+    "ru": {
+      "question": "Можно ли в классическом отчёте ABAP задать ENHANCEMENT-POINT со STATIC для дополнительных объявлений?",
+      "why": "STATIC отмечает место для объявлений. Для исполняемого кода нужна отдельная точка без STATIC.",
+      "probe": "Чем STATIC в этом случае отличается от оператора STATICS?"
+    }
+  },
+  {
+    "questionId": "ENH-23",
+    "correct": false,
+    "en": {
+      "question": "Can a class method have both an overwrite-exit and a post-exit?",
+      "why": "An overwrite-exit replaces the method body and excludes pre-exits and post-exits for that method.",
+      "probe": "Which exit would you use to inspect the result after normal completion?"
+    },
+    "ru": {
+      "question": "Можно ли задать для одного метода класса одновременно overwrite-exit и post-exit?",
+      "why": "Overwrite-exit заменяет тело метода и исключает для него pre-exit и post-exit.",
+      "probe": "Какой вариант выбрать, чтобы проверить результат после штатного завершения метода?"
+    }
+  },
+  {
+    "questionId": "ENH-24",
+    "correct": true,
+    "en": {
+      "question": "On ABAP Platform 2025, does a class post-exit run when the original method leaves via RETURN?",
+      "why": "An early RETURN still triggers the post-exit. An exception that leaves the method skips it.",
+      "probe": "Would an implicit enhancement just before ENDMETHOD also run after RETURN?"
+    },
+    "ru": {
+      "question": "Если метод на ABAP Platform 2025 завершается через RETURN, выполнится ли post-exit?",
+      "why": "При раннем RETURN post-exit вызывается. Если из метода выходит исключение, post-exit пропускается.",
+      "probe": "Выполнится ли после RETURN неявное расширение перед ENDMETHOD?"
     }
   }
 ]

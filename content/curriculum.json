@@ -1341,7 +1341,11 @@
       "level": "Applied"
     },
     "BASE-05": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "sy-subrc",
+        "sy subrc read table"
+      ]
     },
     "BASE-06": {
       "level": "Applied"
@@ -2009,6 +2013,171 @@
     },
     "CPI-10": {
       "level": "Advanced"
+    },
+    "ENH-15": {
+      "level": "Applied",
+      "keywords": [
+        "call customer function",
+        "inactive exit",
+        "sy-subrc exit",
+        "неактивный exit"
+      ]
+    },
+    "ENH-16": {
+      "level": "Applied",
+      "keywords": [
+        "screen exit field resets",
+        "subscreen",
+        "pbo",
+        "pai",
+        "экранное расширение"
+      ]
+    },
+    "ENH-17": {
+      "level": "Applied",
+      "keywords": [
+        "badi filter changes",
+        "badi handle",
+        "фильтр бади"
+      ]
+    },
+    "ENH-18": {
+      "level": "Advanced",
+      "keywords": [
+        "if_badi_context",
+        "instance reuse",
+        "контекст бади"
+      ]
+    },
+    "ENH-19": {
+      "level": "Applied",
+      "keywords": [
+        "multiple use badi messages",
+        "changing badi",
+        "параметры badi"
+      ]
+    },
+    "ENH-20": {
+      "level": "Advanced",
+      "keywords": [
+        "badi_sorter",
+        "порядок вызова badi"
+      ]
+    },
+    "ENH-21": {
+      "level": "Advanced",
+      "keywords": [
+        "missing badi method",
+        "badi method",
+        "метод badi"
+      ]
+    },
+    "ENH-22": {
+      "level": "Applied",
+      "keywords": [
+        "enhancement point static",
+        "статическое расширение"
+      ]
+    },
+    "ENH-23": {
+      "level": "Core",
+      "keywords": [
+        "pre method",
+        "post method",
+        "overwrite method",
+        "расширение класса"
+      ]
+    },
+    "ENH-24": {
+      "level": "Advanced",
+      "keywords": [
+        "post exit",
+        "post method return",
+        "return post exit",
+        "ранний выход"
+      ]
+    },
+    "FIORI-27": {
+      "level": "Core",
+      "keywords": [
+        "flexible column layout",
+        "fcl",
+        "колонки fiori"
+      ]
+    },
+    "FIORI-28": {
+      "level": "Applied",
+      "keywords": [
+        "ui.fieldgroup",
+        "facet",
+        "targetqualifier",
+        "группа полей"
+      ]
+    },
+    "FIORI-29": {
+      "level": "Core",
+      "keywords": [
+        "common.text",
+        "textarrangement",
+        "текст и ключ"
+      ]
+    },
+    "FIORI-30": {
+      "level": "Applied",
+      "keywords": [
+        "ui.criticality",
+        "criticality",
+        "цвет статуса"
+      ]
+    },
+    "FIORI-31": {
+      "level": "Advanced",
+      "keywords": [
+        "common.fieldcontrol",
+        "read only field control",
+        "доступность поля"
+      ]
+    },
+    "FIORI-32": {
+      "level": "Core",
+      "keywords": [
+        "i18n",
+        "resource bundle",
+        "локализация ui5"
+      ]
+    },
+    "FIORI-33": {
+      "level": "Core",
+      "keywords": [
+        "sap.ui.model.filter",
+        "фильтры ui5"
+      ]
+    },
+    "FIORI-34": {
+      "level": "Applied",
+      "keywords": [
+        "stable ids",
+        "createid",
+        "стабильный id"
+      ]
+    },
+    "FIORI-35": {
+      "level": "Advanced",
+      "keywords": [
+        "$$groupid",
+        "$$updategroupid",
+        "submitmode.api",
+        "группа обновлений"
+      ]
+    },
+    "FIORI-36": {
+      "level": "Advanced",
+      "keywords": [
+        "createcompleted",
+        "istransient",
+        "context.created",
+        "повторное создание"
+      ]
     }
   },
   "paths": [
@@ -2291,26 +2460,26 @@
     },
     {
       "topic": "extensions",
-      "title": "Choose an ABAP enhancement",
-      "titleRu": "Как выбрать расширение ABAP",
-      "goal": "Trace a sales order check from a classic exit to a BAdI. Decide when a source code enhancement is justified.",
-      "goalRu": "Разберите проверку заказа в классическом exit и в BAdI. Определите, когда оправдано расширение исходного кода.",
+      "title": "Extend an order and route it for approval",
+      "titleRu": "Расширение заказа и согласование",
+      "goal": "Choose where to check an order, trace a BAdI call and verify that an approval applies to the correct version.",
+      "goalRu": "Выберите место проверки заказа, проследите вызов BAdI и проверьте, какую версию заказа согласовали.",
       "questionIds": [
         "ENH-01",
         "RICEFW-03",
-        "ENH-03",
+        "RICEFW-04",
         "ENH-05",
         "ENH-08",
-        "RICEFW-04",
-        "ENH-10",
-        "ENH-14"
+        "ENH-17",
+        "RICEFW-09",
+        "RICEFW-14"
       ],
       "prerequisites": {
         "RICEFW-03": [
           "ENH-01"
         ],
-        "ENH-03": [
-          "RICEFW-03"
+        "RICEFW-04": [
+          "ENH-01"
         ],
         "ENH-05": [
           "RICEFW-03"
@@ -2318,55 +2487,14 @@
         "ENH-08": [
           "ENH-05"
         ],
-        "RICEFW-04": [
+        "ENH-17": [
+          "ENH-08"
+        ],
+        "RICEFW-09": [
           "ENH-01"
         ],
-        "ENH-10": [
-          "RICEFW-04"
-        ],
-        "ENH-14": [
-          "ENH-05",
-          "ENH-10"
-        ]
-      },
-      "checkpoint": {
-        "questionId": "ENH-14",
-        "prompt": "A classic user exit blocks a sales order before save. What do you check before moving the rule to SAP S/4HANA Cloud Public Edition?",
-        "promptRu": "Классический user exit блокирует сохранение заказа. Что проверить перед переносом правила в SAP S/4HANA Cloud Public Edition?",
-        "answer": "Find a released extension for this business context. Check when it runs, which data it sees and whether its contract lets you reject the save. If none fits, revisit the process with the business owner.",
-        "answerRu": "Найдите разрешённое расширение для этого процесса. Проверьте момент вызова, доступные данные и возможность отклонить сохранение. Если подходящей точки нет, пересмотрите процесс с его владельцем."
-      }
-    },
-    {
-      "topic": "workflow",
-      "title": "Workflow from request to approval",
-      "titleRu": "Workflow от заявки до согласования",
-      "goal": "Choose a workflow, trace a submitted request and test delayed or repeated decisions.",
-      "goalRu": "Выберите механизм согласования, проследите путь заявки и проверьте запоздалый или повторный ответ.",
-      "questionIds": [
-        "RICEFW-01",
-        "RICEFW-09",
-        "RICEFW-10",
-        "RICEFW-13",
-        "RICEFW-11",
-        "RICEFW-14"
-      ],
-      "prerequisites": {
-        "RICEFW-09": [
-          "RICEFW-01"
-        ],
-        "RICEFW-10": [
-          "RICEFW-09"
-        ],
-        "RICEFW-13": [
-          "RICEFW-10"
-        ],
-        "RICEFW-11": [
-          "RICEFW-10"
-        ],
         "RICEFW-14": [
-          "RICEFW-11",
-          "RICEFW-13"
+          "RICEFW-09"
         ]
       },
       "checkpoint": {
@@ -2379,42 +2507,88 @@
     },
     {
       "topic": "fiori",
-      "title": "Follow an order through SAP Fiori",
-      "titleRu": "Как заказ проходит через SAP Fiori",
-      "goal": "Explain how the launchpad opens an order, how the page reads it and how to verify an edit.",
-      "goalRu": "Разберите переход из панели запуска к заказу, отображение полей и проверку сохранения.",
+      "title": "Build an order page with SAP Fiori elements",
+      "titleRu": "Страница заказа в SAP Fiori elements",
+      "goal": "Follow navigation into an order, place fields on the page and trace a dependent value help.",
+      "goalRu": "Откройте заказ через Launchpad, разместите поля на странице и настройте зависимый список значений.",
       "questionIds": [
         "FIORI-01",
-        "FIORI-03",
+        "FIORI-02",
         "FIORI-05",
-        "FIORI-08",
-        "FIORI-09",
-        "FIORI-20",
-        "FIORI-07",
-        "FIORI-10"
+        "FIORI-03",
+        "FIORI-28",
+        "FIORI-29",
+        "FIORI-06",
+        "FIORI-07"
       ],
       "prerequisites": {
-        "FIORI-03": [
+        "FIORI-02": [
           "FIORI-01"
         ],
         "FIORI-05": [
           "FIORI-01"
         ],
-        "FIORI-08": [
-          "FIORI-01"
+        "FIORI-03": [
+          "FIORI-02"
         ],
+        "FIORI-28": [
+          "FIORI-03"
+        ],
+        "FIORI-29": [
+          "FIORI-03"
+        ],
+        "FIORI-06": [
+          "FIORI-03"
+        ],
+        "FIORI-07": [
+          "FIORI-06"
+        ]
+      },
+      "checkpoint": {
+        "questionId": "FIORI-06",
+        "prompt": "An order is assigned to plant 1000, but its storage location list contains every plant. Which checks isolate the missing filter?",
+        "promptRu": "В заказе выбран завод 1000, но в списке видны склады всех заводов. Как выяснить, почему не сработал фильтр?",
+        "answer": "Check additionalBinding on the value help and the current Plant value. Inspect the request for a filter on the provider field. Then verify that a direct request cannot save an invalid combination.",
+        "answerRu": "Проверьте additionalBinding и значение Plant в заказе. Посмотрите, пришёл ли фильтр на поле источника. Убедитесь, что при прямом вызове сервиса нельзя сохранить неверную пару завода и склада."
+      }
+    },
+    {
+      "topic": "ui5",
+      "title": "Trace a SAPUI5 edit through OData V4",
+      "titleRu": "Изменение данных в SAPUI5 через OData V4",
+      "goal": "Follow an order from its view binding to a submitted update. Identify the failed operation or a missing refresh.",
+      "goalRu": "Проследите путь заказа от привязки представления до отправки изменений. Отличите отказ сервиса от пропущенного обновления экрана.",
+      "questionIds": [
+        "FIORI-08",
+        "FIORI-09",
+        "FIORI-20",
+        "FIORI-21",
+        "FIORI-23",
+        "FIORI-35",
+        "FIORI-10",
+        "FIORI-24"
+      ],
+      "prerequisites": {
         "FIORI-09": [
           "FIORI-08"
         ],
         "FIORI-20": [
           "FIORI-09"
         ],
-        "FIORI-07": [
-          "FIORI-03",
+        "FIORI-21": [
           "FIORI-20"
         ],
-        "FIORI-10": [
+        "FIORI-23": [
           "FIORI-09"
+        ],
+        "FIORI-35": [
+          "FIORI-21"
+        ],
+        "FIORI-10": [
+          "FIORI-35"
+        ],
+        "FIORI-24": [
+          "FIORI-10"
         ]
       },
       "checkpoint": {
@@ -2808,8 +2982,8 @@
         "extensions",
         "quality"
       ],
-      "summary": "Tables, objects, exits, BAdIs and tests",
-      "summaryRu": "Таблицы, объекты, exit, BAdI и тесты"
+      "summary": "Tables, classes, extensions and tests",
+      "summaryRu": "Таблицы, классы, расширения и тесты"
     },
     {
       "id": "data",
@@ -2826,16 +3000,16 @@
     },
     {
       "id": "applications",
-      "title": "RAP, Fiori & workflow",
-      "titleRu": "RAP, Fiori и Workflow",
+      "title": "RAP, Fiori & SAPUI5",
+      "titleRu": "RAP, Fiori и SAPUI5",
       "icon": "rap",
       "topics": [
         "rap",
         "fiori",
-        "workflow"
+        "ui5"
       ],
-      "summary": "Business objects, UI and approvals",
-      "summaryRu": "Бизнес-объекты, UI и согласования"
+      "summary": "Business objects, annotations and UI",
+      "summaryRu": "Бизнес-объекты, аннотации и интерфейс"
     },
     {
       "id": "platform",

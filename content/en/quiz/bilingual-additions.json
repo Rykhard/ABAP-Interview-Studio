@@ -8,7 +8,7 @@
       {
         "id": "a",
         "text": "Make each service a Singleton.",
-        "explanation": "A shared instance still leaves every screen coordinating the calls."
+        "explanation": "Each service gets its own single instance. Every screen still has to coordinate the calls."
       },
       {
         "id": "b",

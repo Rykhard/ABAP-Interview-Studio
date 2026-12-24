@@ -88,9 +88,9 @@ function buildNavigation(scope) {
   const scroll = sidebar.scrollTop;
   const level = learningLevels.get(scope);
   const links = `<div class="nav-library">
-    <button class="nav-home" data-topic="">${icon('library')}<span>All topics</span></button>
-    <button id="savedQuestionsNav" class="nav-saved">${icon('saved')}<span>Saved questions</span><span class="nav-count">${savedQuestions.size}</span></button>
-    <button id="guidedLessonsNav" class="nav-saved">${icon('lessons')}<span>Guided lessons</span><span class="nav-count">${lessons.length}</span></button>
+    <button class="nav-home" data-topic="">${icon('library')}<span>${uiLabel('All topics')}</span></button>
+    <button id="savedQuestionsNav" class="nav-saved">${icon('saved')}<span>${uiLabel('Saved questions')}</span><span class="nav-count">${savedQuestions.size}</span></button>
+    <button id="guidedLessonsNav" class="nav-saved">${icon('lessons')}<span>${uiLabel('Guided lessons')}</span><span class="nav-count">${lessons.length}</span></button>
     <button id="jobCollectionsNav" class="nav-saved" aria-haspopup="dialog">${icon('folder')}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
     ${reader.compareButton('',true)}
     <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>
@@ -105,7 +105,7 @@ function buildNavigation(scope) {
     return `<div class="nav-topic-row">
       <button data-topic="${topic.id}" class="nav-topic">${icon(topic.icon)}
         <span class="nav-title">${esc(topic.title)}</span><span class="nav-count">${topicCounts.get(topic.id)}</span></button>
-      <button class="nav-disclosure" data-expand-topic="${topic.id}" aria-expanded="${expanded}" aria-controls="subtopics-${topic.id}" aria-label="Subtopics: ${esc(topic.title)}">
+      <button class="nav-disclosure" data-expand-topic="${topic.id}" aria-expanded="${expanded}" aria-controls="subtopics-${topic.id}" aria-label="${uiLabel('Subtopics:')} ${esc(topic.title)}">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button>
     </div><div class="nav-subtopics" id="subtopics-${topic.id}" ${expanded?'':'hidden'}>${children}</div>`;
   });

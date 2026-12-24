@@ -28,22 +28,22 @@ function pathQuestionLink(id,path){return `<a href="#q-${id}&path=${path.topic}"
 function topicStartingPath(topic){
  const path=learningPaths.get(topic.id),seen=path.questionIds.filter(id=>visitedQuestions.has(id)).length;
  const next=path.questionIds.find(id=>!visitedQuestions.has(id))||path.questionIds[0];
- return `<section class="topic-start learning-path" aria-label="Suggested learning path">
+ return `<section class="topic-start learning-path" aria-label="${uiLabel('Suggested learning path')}">
   <details>
-   <summary>Reading path <span>${seen} / ${path.questionIds.length} opened</span></summary>
+   <summary>${uiLabel('Reading path')} <span>${seen} / ${path.questionIds.length} ${uiLabel('opened')}</span></summary>
    <div class="topic-start-heading"><h3>${esc(learningText(path,'title'))}</h3><p>${esc(learningText(path,'goal'))}</p></div>
    <ol>${path.questionIds.map((id,index)=>`<li><span class="topic-start-number">${index+1}</span><div>${pathQuestionLink(id,path)}${learningBadge(byId.get(id))}</div></li>`).join('')}</ol>
-   <p class="small subtle">This path includes several levels. Filters apply to the question library below.</p>
+   <p class="small subtle">${uiLabel('This path includes several levels. Filters apply to the question library below.')}</p>
   </details>
-  <button data-start-path="${path.topic}" data-path-question="${next}">${seen&&seen<path.questionIds.length?'Continue path':'Start path'}${icon('arrow')}</button>
+  <button data-start-path="${path.topic}" data-path-question="${next}">${seen&&seen<path.questionIds.length?uiLabel('Continue path'):uiLabel('Start path')}${icon('arrow')}</button>
  </section>`;
 }
 function learningEntry(){
- return '<div class="learning-entry"><button data-learning-entry="basics">Review ABAP basics</button></div>';
+ return `<div class="learning-entry"><button data-learning-entry="basics">${uiLabel('Review ABAP basics')}</button></div>`;
 }
 function catalogLevelStatus(){
  const level=learningLevels.get($('scope').value);
- return level?`<div class="catalog-level-state"><span>Learning level: <strong>${esc(learningText(level,'title'))}</strong></span><button data-clear-catalog-level>Show all levels</button></div>`:'';
+ return level?`<div class="catalog-level-state"><span>${uiLabel('Learning level')}: <strong>${esc(learningText(level,'title'))}</strong></span><button data-clear-catalog-level>${uiLabel('Show all levels')}</button></div>`:'';
 }
 function activePathFor(q){const path=learningPaths.get(activeLearningPath);return path?.questionIds.includes(q.id)?path:null;}
 // Direct links use the same section order as the full topic. A saved list,
@@ -62,12 +62,12 @@ function questionSequence(q){
 function learningContext(q){
  const path=activePathFor(q),home=learningPaths.get(q.topic);
  const prerequisiteIds=(home.prerequisites?.[q.id]||[]);
- return `${path?`<p class="learning-context">${esc(learningText(path,'title'))} &middot; ${path.questionIds.indexOf(q.id)+1} / ${path.questionIds.length} <button data-exit-path>Leave path</button></p>`:''}${prerequisiteIds.length?`<details class="learning-prerequisites"><summary>Helpful first</summary><ul>${prerequisiteIds.map(id=>`<li><a href="#q-${id}" data-open-question="${id}" data-prerequisite>${esc(byId.get(id).question)}</a></li>`).join('')}</ul>${path?'<p class="small subtle">Use browser Back to return to this path.</p>':''}</details>`:''}`;
+ return `${path?`<p class="learning-context">${esc(learningText(path,'title'))} &middot; ${path.questionIds.indexOf(q.id)+1} / ${path.questionIds.length} <button data-exit-path>${uiLabel('Leave path')}</button></p>`:''}${prerequisiteIds.length?`<details class="learning-prerequisites"><summary>${uiLabel('Helpful first')}</summary><ul>${prerequisiteIds.map(id=>`<li><a href="#q-${id}" data-open-question="${id}" data-prerequisite>${esc(byId.get(id).question)}</a></li>`).join('')}</ul>${path?`<p class="small subtle">${uiLabel('Use browser Back to return to this path.')}</p>`:''}</details>`:''}`;
 }
 function learningCheckpoint(q){
  const path=activePathFor(q);if(!path||path.questionIds.at(-1)!==q.id)return '';
  const check=path.checkpoint;
- return `<section class="learning-checkpoint"><h3>Check your understanding</h3><p>${esc(learningText(check,'prompt'))}</p><details><summary>Compare your explanation</summary><p>${esc(learningText(check,'answer'))}</p></details><p class="small subtle">Explain your reasoning before revealing the answer. Opening a question does not mean you have mastered it.</p><button data-practice-path="${path.topic}">Practice this path</button></section>`;
+ return `<section class="learning-checkpoint"><h3>${uiLabel('Check your understanding')}</h3><p>${esc(learningText(check,'prompt'))}</p><details><summary>${uiLabel('Compare your explanation')}</summary><p>${esc(learningText(check,'answer'))}</p></details><p class="small subtle">${uiLabel('Explain your reasoning before revealing the answer. Opening a question does not mean you have mastered it.')}</p><button data-practice-path="${path.topic}">${uiLabel('Practice this path')}</button></section>`;
 }
 function bindLearningControls(){
  document.querySelector('[data-clear-catalog-level]')?.addEventListener('click',()=>{

@@ -51,13 +51,13 @@ function topicSorter(){
     : ['By subject','Alphabetical','Most questions'];
   return `<label class="catalog-sort">
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8M3 10h6M3 15h4M15 4v12m-3-3 3 3 3-3"/></svg>
-    <select id="topicOrder" aria-label="${studioLocale==='ru'?'Порядок тем':'Topic order'}">${['subject','title','count'].map((value,index)=>
+    <select id="topicOrder" aria-label="${studioLocale==='ru'?'Порядок тем':`${uiLabel('Topic')} order`}">${['subject','title','count'].map((value,index)=>
       `<option value="${value}" ${catalogOrder===value?'selected':''}>${options[index]}</option>`).join('')}</select>
   </label>`;
 }
 
 function topicIndex(visible,counts){
-  const size = t=>`${counts.get(t.id)} ${counts.get(t.id)===1?'question':'questions'}`;
+  const size = t=>`${questionCount(counts.get(t.id))}`;
   const row = t=>`<li><a href="#topic=${t.id}" class="topic-card" data-open="${t.id}">
     ${catalogOrder==='subject'?'':icon(t.icon)}<strong>${esc(t.title)}</strong>
     ${catalogOrder==='subject'?'':`<span class="topic-scope">${esc(t.description)}</span>`}
@@ -84,8 +84,8 @@ function renderCatalog(qs){
   const visibleTopics = libraryTopics.filter(t=>counts.has(t.id));
   if (catalogOrder==='count') visibleTopics.sort((a,b)=>counts.get(b.id)-counts.get(a.id));
   const recent = byId.get(lastQuestion);
-  const resume = recent?`<button class="catalog-continue" id="continueReading">${icon('history')}<span><span class="continue-label">Continue reading &middot; ${recent.id}</span><strong>${technicalText(recent.question)}</strong></span>${icon('arrow')}</button>`:'';
-  $('view').innerHTML=`<div class="controls"><p class="subtle">${qs.length} questions &middot; ${visibleTopics.length} topics</p>${reader.subjectLevels()}${topicSorter()}<button id="allQuestions">Browse all questions${icon('arrow')}</button></div>
+  const resume = recent?`<button class="catalog-continue" id="continueReading">${icon('history')}<span><span class="continue-label">${uiLabel('Continue reading')} &middot; ${recent.id}</span><strong>${technicalText(recent.question)}</strong></span>${icon('arrow')}</button>`:'';
+  $('view').innerHTML=`<div class="controls"><p class="subtle">${questionCount(qs.length)} &middot; ${studioLocale==='ru'?localeCount(visibleTopics.length,'topic'):visibleTopics.length+' topics'}</p>${reader.subjectLevels()}${topicSorter()}<button id="allQuestions">${uiLabel('Browse all questions')}${icon('arrow')}</button></div>
     ${catalogLevelStatus()}${resume}${topicIndex(visibleTopics,counts)}${learningEntry()}`;
   $('topicOrder').onchange = event=>{
     catalogOrder = event.target.value;
@@ -105,7 +105,7 @@ function renderCatalog(qs){
 const expandedBriefs = new Set();
 
 function inlineDetail(q){
-  return `<div class="brief-clip"><div class="brief-notes"><h3 class="label">How it works</h3>${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>Keep in mind</strong> ${technicalText(q.pitfall)}</p>${questionReferences(q)}${reader.relatedLinks(q)}</div></div>`;
+  return `<div class="brief-clip"><div class="brief-notes"><h3 class="label">${uiLabel('How it works')}</h3>${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>${uiLabel('Keep in mind')}</strong> ${technicalText(q.pitfall)}</p>${questionReferences(q)}${reader.relatedLinks(q)}</div></div>`;
 }
 
 function questionListRow(q){
@@ -113,7 +113,7 @@ function questionListRow(q){
   const open = expandedBriefs.has(q.id);
   const label = studioLocale==='ru'?'Пояснение':'Explain';
   const code = brief && examplesByQuestion.has(q.id)
-    ? `<button class="row-code" data-review-code="${q.id}" aria-label="${studioLocale==='ru'?'Открыть код':'Open code'} ${q.id}">${icon('code')}Code</button>` : '';
+    ? `<button class="row-code" data-review-code="${q.id}" aria-label="${studioLocale==='ru'?'Открыть код':'Open code'} ${q.id}">${icon('code')}${uiLabel('Code')}</button>` : '';
   return `<article class="question-row${brief?' quick-row':''}" id="q-${q.id}">
     <a class="question-row-link" href="#q-${q.id}" data-open-question="${q.id}"><span class="question-row-id">${q.id}${learningBadge(q)}</span><span>${technicalText(q.question)}</span>${icon('arrow')}</a>
     ${questionActions(q)}
@@ -121,7 +121,7 @@ function questionListRow(q){
       <div class="row-summary">${readingParagraphs(q.answer)}</div>
       <div class="brief-actions">
         <button class="row-more" data-explain="${q.id}" aria-expanded="${open}" aria-controls="brief-${q.id}" aria-label="${label} ${q.id}">${icon('arrow')}${label}</button>${code}${reader.compareButton(q.id)}
-        <a class="row-focus" href="#q-${q.id}" data-open-question="${q.id}">${icon('focus')}${studioLocale==='ru'?'Открыть отдельно':'Focus'}</a>
+        <a class="row-focus" href="#q-${q.id}" data-open-question="${q.id}">${icon('focus')}${studioLocale==='ru'?'Открыть отдельно':uiLabel('Focus')}</a>
       </div>
       <div class="brief-detail" id="brief-${q.id}" ${open?'':'hidden'}>${open?inlineDetail(q):''}</div>
     </div>`:''}

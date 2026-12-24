@@ -15,10 +15,10 @@ let answerDefault='summary';const answerOverrides=new Map();
 try{const saved=localStorage.getItem('abap-studio-answer-view-v2');if(Object.hasOwn(answerViews,saved))answerDefault=saved;}catch{/* View selection also works without storage. */}
 __LEARNING_APP__
 const prefs={learn:{search:'',topic:'',section:'',scope:learningSettings.level,selection:'all'},train:{search:'',topic:'',section:'',scope:'all',selection:'all'}};
-try{state=JSON.parse(localStorage.getItem('abap-study-progress-v1')||'{}');ratings=JSON.parse(localStorage.getItem('abap-study-ratings-v2')||'{}');if(!state||typeof state!=='object'||Array.isArray(state))state={};if(!ratings||typeof ratings!=='object'||Array.isArray(ratings))ratings={};}catch{state={};ratings={};$('notice').textContent='Browser storage is unavailable. Changes last only until you close this page.';}
-function save(){try{localStorage.setItem('abap-study-progress-v1',JSON.stringify(state));localStorage.setItem('abap-study-ratings-v2',JSON.stringify(ratings));}catch{$('notice').textContent='Progress is in memory only and will be lost when this page closes.';}}
+try{state=JSON.parse(localStorage.getItem('abap-study-progress-v1')||'{}');ratings=JSON.parse(localStorage.getItem('abap-study-ratings-v2')||'{}');if(!state||typeof state!=='object'||Array.isArray(state))state={};if(!ratings||typeof ratings!=='object'||Array.isArray(ratings))ratings={};}catch{state={};ratings={};$('notice').textContent=uiLabel('Browser storage is unavailable. Changes last only until you close this page.');}
+function save(){try{localStorage.setItem('abap-study-progress-v1',JSON.stringify(state));localStorage.setItem('abap-study-ratings-v2',JSON.stringify(ratings));}catch{$('notice').textContent=uiLabel('Progress is in memory only and will be lost when this page closes.');}}
 function storeFilters(){if(prefs[mode])for(const key of ['search','topic','section','scope','selection'])prefs[mode][key]=$(key).value;}
-function sectionOptions(selected=''){const topic=topicById.get($('topic').value);$('section').innerHTML='<option value="">All subtopics</option>'+(topic?topic.sections.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join(''):'');$('section').disabled=!topic;$('section').value=selected;}
+function sectionOptions(selected=''){const topic=topicById.get($('topic').value);$('section').innerHTML=`<option value="">${uiLabel('All subtopics')}</option>`+(topic?topic.sections.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join(''):'');$('section').disabled=!topic;$('section').value=selected;}
 function restoreFilters(){for(const key of ['search','topic','scope','selection'])$(key).value=prefs[mode][key];sectionOptions(prefs[mode].section);}
 function questionStatus(q,kind=practiceKind){
  if(kind==='quiz'){const item=quizByQuestion.get(q.id),attempt=item&&quizProgress.attempts[item.id];if(attempt?.tries>0)return attempt.lastCorrect?'complete':'retry';return item&&quizProgress.mastered.includes(item.id)?'complete':'new';}
@@ -78,7 +78,7 @@ const iconPaths={
  performance:'M21 5.5c0 1.7-4 3-9 3s-9-1.3-9-3 4-3 9-3 9 1.3 9 3Z M3 5.5v12c0 1.7 4 3 9 3s9-1.3 9-3v-12 M13.5 10.5l-4 4h5l-4 4',
  integration:'M2.5 6h5v12h-5Z M16.5 6h5v12h-5Z M8 9h8 M13.5 6.5 16 9l-2.5 2.5 M16 15H8 M10.5 12.5 8 15l2.5 2.5',
  quality:'M8 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3 M8 2h8v4H8Z M8 13l3 3 6-7',
- workflow:'M3 3h7v6H3Z M14 15h7v6h-7Z M6.5 9v7a2 2 0 0 0 2 2H14 M10 6h6a2 2 0 0 1 2 2v3 M15 8l3 3 3-3',
+ ui5:'M3 4h18v13H3Z M3 8h18 M9 21h6 M12 17v4 M7 11h4v3H7Z M14 11h3 M14 14h3',
  extension:'M9 7H3v14h18v-2h-2a3 3 0 0 1 0-6h2V7h-6 M9 7V5a3 3 0 0 1 6 0v2',
  interview:'M4 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8l-5 4V4a1 1 0 0 1 1-1Z M8 17h8l5 4V9 M7 7h6 M7 10h3'
 };
@@ -93,9 +93,9 @@ function icon(key){
 __CODE_APP__
 __LESSON_APP__
 __READING_APP__
-function references(m){return `<details class="references"><summary>Official references for this topic</summary><ul class="small">${m.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')||'<li>Rehearsal prompts: use your own truthful experience.</li>'}</ul></details>`;}
+function references(m){return `<details class="references"><summary>${uiLabel('Official references for this topic')}</summary><ul class="small">${m.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')||`<li>${uiLabel('Rehearsal prompts: use your own truthful experience.')}</li>`}</ul></details>`;}
 __NAVIGATION_APP__
-function breadcrumbs(){const topic=topicById.get($('topic').value),section=topic?.sections.find(x=>x.id===$('section').value);$('breadcrumbs').innerHTML='<button id="homeCrumb">Topics</button>'+(topic?`<span>/</span><button id="topicCrumb">${esc(topic.title)}</button>`:'')+(section?`<span>/</span><span>${esc(section.title)}</span>`:'');$('homeCrumb').onclick=()=>openTopic('');if(topic)$('topicCrumb').onclick=()=>openTopic(topic.id);}
+function breadcrumbs(){const topic=topicById.get($('topic').value),section=topic?.sections.find(x=>x.id===$('section').value);$('breadcrumbs').innerHTML=`<button id="homeCrumb">${uiLabel('Topics')}</button>`+(topic?`<span>/</span><button id="topicCrumb">${esc(topic.title)}</button>`:'')+(section?`<span>/</span><span>${esc(section.title)}</span>`:'');$('homeCrumb').onclick=()=>openTopic('');if(topic)$('topicCrumb').onclick=()=>openTopic(topic.id);}
 function answerIsOpen(id){return answerOverrides.has(id)?answerOverrides.get(id):answerDefault==='answers';}
 function syncAnswerDisplay(){
  for(const [view,id] of Object.entries(answerViews)){
@@ -126,9 +126,9 @@ function learn(){
  const visibleGroups=groups.map(group=>{const questions=group.questions.slice(0,remaining);remaining=Math.max(0,remaining-questions.length);return {...group,totalQuestions:group.questions.length,questions};}).filter(group=>group.questions.length);
  const moreAnswers=answerDefault==='answers'&&qs.length>limit;
 
- $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${technicalText(q.question)}</a></h3>${answer(q)}${reader.relatedLinks(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
+ $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="${uiLabel('Question display')}"><button id="collapseAll" aria-pressed="false">${uiLabel('Questions only')}</button><button id="quickReview" aria-pressed="false">${uiLabel('Short answers')}</button><button id="expandAll" aria-pressed="false">${uiLabel('Full answers')}</button></div><span class="list-count">${questionCount(qs.length)}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${questionCount(g.totalQuestions)}</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${technicalText(q.question)}</a></h3>${answer(q)}${reader.relatedLinks(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):`<div class="card empty"><h3>${uiLabel('No questions in this view')}</h3><p>${uiLabel('Clear the text filter, choose another topic, or use the global search above to search every topic.')}</p></div>`);
  if(moreAnswers){
-  $('view').insertAdjacentHTML('beforeend',`<div class="answer-pagination controls"><span><span>Answers shown</span> ${limit} / ${qs.length}</span><button id="moreAnswers">Load more answers</button></div>`);
+  $('view').insertAdjacentHTML('beforeend',`<div class="answer-pagination controls"><span><span>${uiLabel('Answers shown')}</span> ${limit} / ${qs.length}</span><button id="moreAnswers">${uiLabel('Load more answers')}</button></div>`);
   $('moreAnswers').onclick=()=>{const nextId=listedQuestionIds[limit];answerWindows.set(windowKey,limit+20);render();const next=document.querySelector(`#q-${nextId} [data-open-question]`);next?.focus({preventScroll:true});next?.scrollIntoView({block:'start'});};
  }
  syncAnswerDisplay();
@@ -142,11 +142,11 @@ function learn(){
   }
   return;
  }
- $('view').insertAdjacentHTML('beforeend','<button id="practiceSelection">Practice this selection</button>');
+ $('view').insertAdjacentHTML('beforeend',`<button id="practiceSelection">${uiLabel('Practice this selection')}</button>`);
  $('practiceSelection').onclick=()=>{if(learningCollection){setMode('train');return;}storeFilters();const ids=filtered().map(q=>q.id);prefs.train={...prefs.learn};activeSession=null;practiceKind='recall';if(savedOnly){savedOnly=false;mode='train';restoreFilters();beginPractice(ids,'recall');}else setMode('train');};
 }
 function shuffled(items){const result=[...items];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
-function render(){document.querySelector('main').classList.toggle('in-session',mode==='train'&&!!activeSession);const topic=topicById.get($('topic').value),section=topic?.sections.find(x=>x.id===$('section').value),progressQuestions=topic?topicQuestions(topic):all,ready=progressQuestions.filter(q=>state[q.id]).length;$('readyCount').textContent=ready+' / '+progressQuestions.length;$('progress').value=ready/progressQuestions.length*100;document.querySelector('.stat').hidden=mode!=='learn'||!topic||!ready;$('heading').textContent=mode==='learn'?(section?section.title:topic?topic.title:libraryList?'Question library':'Interview topics'):'Practice';$('intro').textContent=mode==='learn'?(topic&&!section?topic.description:''):'Choose a format, practice a short session, then review what needs another attempt.';practiceSetup();for(const x of ['learn','train']){$(x+'Tab').classList.toggle('active',x===mode);$(x+'Tab').setAttribute('aria-pressed',String(x===mode));}$('resumePractice').hidden=mode!=='learn'||!activeSession||activeSession.done;nav();breadcrumbs();if(mode==='learn')learn();else practice();syncCalmView();}
+function render(){document.querySelector('main').classList.toggle('in-session',mode==='train'&&!!activeSession);const topic=topicById.get($('topic').value),section=topic?.sections.find(x=>x.id===$('section').value),progressQuestions=topic?topicQuestions(topic):all,ready=progressQuestions.filter(q=>state[q.id]).length;$('readyCount').textContent=ready+' / '+progressQuestions.length;$('progress').value=ready/progressQuestions.length*100;document.querySelector('.stat').hidden=mode!=='learn'||!topic||!ready;$('heading').textContent=mode==='learn'?(section?section.title:topic?topic.title:libraryList?uiLabel('Question library'):uiLabel('Interview topics')):uiLabel('Practice');$('intro').textContent=mode==='learn'?(topic&&!section?topic.description:''):uiLabel('Choose a format, practice a short session, then review what needs another attempt.');practiceSetup();for(const x of ['learn','train']){$(x+'Tab').classList.toggle('active',x===mode);$(x+'Tab').setAttribute('aria-pressed',String(x===mode));}$('resumePractice').hidden=mode!=='learn'||!activeSession||activeSession.done;nav();breadcrumbs();if(mode==='learn')learn();else practice();syncCalmView();}
 for(const key of ['search','topic','section','scope','selection'])$(key).addEventListener(key==='search'?'input':'change',()=>{if(key==='topic'){sectionOptions();libraryList=!!$('topic').value;}if(mode==='train')activeSession=null;questionFromSearch=false;if(key==='scope'){learningSettings.level=$('scope').value;saveLearningSettings();}storeFilters();render();routeSelection(key==='search');});for(const x of ['learn','train'])$(x+'Tab').onclick=()=>setMode(x);
 $('learningSort').value=learningSettings.sort;$('learningSort').onchange=()=>{learningSettings.sort=$('learningSort').value;saveLearningSettings();render();};
 $('clearFilters').onclick=()=>{learningCollection=null;learningSettings.level='all';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();prefs[mode]={search:'',topic:'',section:'',scope:'all',selection:'all'};restoreFilters();if(mode==='train')activeSession=null;questionFromSearch=false;libraryList=false;savedOnly=false;lessonLibrary=false;$('advancedSettings').open=false;render();routeSelection();};
@@ -156,8 +156,9 @@ document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'
 __SEARCH_APP__
 __QUIZ_APP__
 __MOTION_APP__
-const {resetInteractiveScene, interactiveLesson, interactiveLessonOverview} = createInteractiveScenes({
- $, esc, byId, lessonById, lessonsByQuestion, reducedMotion, playMotion
+const {interactiveSceneStates, interactiveLesson, interactiveLessonOverview} = createInteractiveScenes({
+ $, esc, byId, lessonById, reducedMotion, playMotion, animateLessonStep,
+ guideHeader, guideNavigation, guideHeading, guideResult, guideSources
 });
 __CALM_APP__
 __COLLECTION_APP__
@@ -171,11 +172,20 @@ function loadRoute(focus=false){
   reader.closeComparison();
   const hash=location.hash;const collectionParams=new URLSearchParams(hash.startsWith('#q-')?hash.slice(3).split('&').slice(1).join('&'):hash.slice(1));if(learningCollection||collectionParams.has('collection'))questionReturn=null;learningCollection=jobCollections.find(collectionParams.get('collection'));if(hash.startsWith('#q-')){try{const [ident,...options]=hash.slice(3).split('&');activeLearningPath=new URLSearchParams(options.join('&')).get('path')||'';const id=decodeURIComponent(ident);if(byId.has(id)){openQuestion(id);return;}}catch{/* Fall back to a usable view for malformed external fragments. */}}
   const params=new URLSearchParams(hash.slice(1));if(!hash||['topic','mode','search','scope','view','collection'].some(key=>params.has(key))){
-   // Older bookmarks grouped all OData questions under Integration.
-   if(params.get('topic')==='extensions'&&['extensions-scope','extensions-workflow'].includes(params.get('section'))){
-   params.set('topic','workflow');
-  }
-  if(params.get('topic')==='integration'){
+   // Resolve bookmarked sections after topics move. Question IDs are stable.
+   if(params.get('topic')==='workflow'){
+    params.set('topic','extensions');
+    if(!params.has('section'))params.set('section','extensions-workflow');
+   }
+   if(params.get('topic')==='fiori'){
+    const section=params.get('section');
+    const exact=byId.get((params.get('search')||'').trim().toUpperCase());
+    if(topicById.get('ui5')?.sections.some(s=>s.id===section)||exact?.topic==='ui5'){
+     params.set('topic','ui5');
+     if(exact?.topic==='ui5')params.set('section',exact.section);
+    }
+   }
+   if(params.get('topic')==='integration'){
     const section=params.get('section'),search=params.get('search')||'';
     if(section==='integration-odata'||(!section&&searchTokens(search).some(word=>/^odata[0-9]*$/.test(word)))){
      params.set('topic','odata');params.delete('section');

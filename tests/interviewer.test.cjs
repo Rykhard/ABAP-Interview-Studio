@@ -8,7 +8,7 @@ const bank=JSON.parse(html.match(/<script id="toolData" type="application\/json"
 const byId=new Map(bank.questions.map(q=>[q.id,q]));
 
 test('interview prompts use canonical IDs, reasons, probes and bilingual answer keys',()=>{
-  assert.equal(bank.rapid.length,280);
+  assert.equal(bank.rapid.length,300);
   assert.equal(new Set(bank.rapid.map(item=>item.questionId)).size,bank.rapid.length);
   assert.equal(bank.rapid.filter(item=>item.correct).length,bank.rapid.length/2);
   for (const item of bank.rapid) {
@@ -88,7 +88,7 @@ test('job vocabulary in both languages promotes precise skills and recognizes ex
     const rows=plan.questions;
     assert.ok(rows.some(q=>q.section==='rap-eml'),seed);
     assert.ok(rows.some(q=>q.topic==='cds'),seed);
-    assert.ok(rows.some(q=>q.topic==='fiori'),seed);
+    assert.ok(rows.some(q=>q.topic==='ui5'),seed);
     assert.ok(rows.some(q=>q.topic==='odata'),seed);
     assert.ok(rows.some(q=>q.topic==='quality'),seed);
     assert.ok(!rows.some(q=>q.section==='integration-rfc' || q.id==='ODATA-13'));
@@ -145,7 +145,7 @@ test('manual replacement search matches compact IDs, multilingual words and topi
     assert.ok(planner.search(bank.questions,query,'odata').some(q=>q.id==='ODATA-13'),query);
   }
   assert.ok(planner.search(bank.questions,'RTO RPO','architect').some(q=>q.id==='ARCH-12'));
-  assert.ok(planner.search(bank.questions,'submitBatch','fiori').some(q=>q.id==='FIORI-10'));
+  assert.ok(planner.search(bank.questions,'submitBatch','ui5').some(q=>q.id==='FIORI-10'));
   assert.equal(planner.search(bank.questions,'missing_term_12345').length,0);
   assert.equal(planner.search(bank.questions,'').length,bank.questions.length);
 });

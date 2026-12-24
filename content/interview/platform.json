@@ -675,14 +675,14 @@
     "questionId": "MODEL-03",
     "correct": false,
     "en": {
-      "question": "Five orders match a user’s permissions and filters. Should a two-row page report two as the total count?",
-      "why": "The total is five. A custom provider counts permitted matches after filtering and before pagination, even when the response contains fewer rows.",
-      "probe": "How would you handle a count-only request from someone with no visible orders?"
+      "question": "Is it safe for a custom query to return authorized rows but an unrestricted total?",
+      "why": "The total can reveal hidden records. Apply the same permissions and filters to rows and counts.",
+      "probe": "A user has access to the service but no matching rows. What should a count-only request return?"
     },
     "ru": {
-      "question": "Пользователю доступны пять заказов с учётом фильтров. Должен ли общий счётчик показывать 2, если на странице две строки?",
-      "why": "Общее количество равно пяти. Собственный провайдер считает доступные записи после фильтрации и до разбиения на страницы, даже если в ответе меньше строк.",
-      "probe": "Что вернуть на запрос количества, если пользователю не виден ни один заказ?"
+      "question": "Безопасно ли вернуть только доступные пользователю строки, но указать общее число записей без проверки прав?",
+      "why": "По общему числу можно узнать о скрытых записях. Для строк и подсчёта применяйте одинаковые права и фильтры.",
+      "probe": "У пользователя есть доступ к сервису, но нет доступных строк. Что должен вернуть запрос только на подсчёт?"
     }
   },
   {
@@ -703,13 +703,13 @@
     "questionId": "MODEL-07",
     "correct": false,
     "en": {
-      "question": "Does linking a CDS amount to its currency convert mixed-currency totals to euros?",
-      "why": "The annotation identifies the currency. Report separate totals or explicitly convert amounts using an agreed rate date and rounding rule.",
+      "question": "Can you report 100 EUR plus 100 USD as 200 EUR without converting the amounts?",
+      "why": "Report separate totals or explicitly convert amounts using an agreed rate date and rounding rule.",
       "probe": "How would you report an amount when the required exchange rate is missing?"
     },
     "ru": {
-      "question": "Пересчитает ли CDS суммы в разных валютах в евро, если связать поле суммы с полем валюты?",
-      "why": "Аннотация указывает валюту. Покажите суммы по валютам отдельно или выполните пересчёт с согласованной датой курса и правилом округления.",
+      "question": "Можно ли без пересчёта валют представить сумму 100 EUR и 100 USD как 200 EUR?",
+      "why": "Покажите суммы по валютам отдельно или выполните пересчёт с согласованной датой курса и правилом округления.",
       "probe": "Как показать сумму, если необходимый курс валюты отсутствует?"
     }
   },

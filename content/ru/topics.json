@@ -300,53 +300,81 @@
   },
   {
     "id": "fiori",
-    "title": "SAP Fiori и SAPUI5",
+    "title": "SAP Fiori и Fiori elements",
     "icon": "fiori",
-    "description": "Fiori elements, аннотации, навигация, SAPUI5 и модели OData",
+    "description": "Launchpad, Fiori elements, аннотации и поведение приложения",
     "sections": [
       {
         "id": "fiori-pages",
-        "title": "Fiori elements и UI-аннотации",
+        "title": "Fiori elements и аннотации CDS",
         "questionIds": [
           "FIORI-01",
           "FIORI-03",
           "FIORI-13",
           "FIORI-02",
           "FIORI-11",
-          "FIORI-12",
           "FIORI-16"
         ]
       },
       {
         "id": "fiori-launchpad",
-        "title": "Launchpad, интенты и маршруты",
+        "title": "Launchpad, навигация и персонализация",
         "questionIds": [
           "FIORI-04",
           "FIORI-05",
-          "FIORI-19"
+          "FIORI-12"
+        ]
+      },
+      {
+        "id": "fiori-layout",
+        "title": "Макет страницы, тексты и статусы",
+        "questionIds": [
+          "FIORI-27",
+          "FIORI-29",
+          "FIORI-28",
+          "FIORI-30"
         ]
       },
       {
         "id": "fiori-behavior",
-        "title": "Справка по значениям, действия и side effects",
+        "title": "Списки выбора, действия и свойства полей",
         "questionIds": [
           "FIORI-06",
           "FIORI-07",
           "FIORI-14",
-          "FIORI-15"
+          "FIORI-15",
+          "FIORI-31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ui5",
+    "title": "SAPUI5",
+    "icon": "ui5",
+    "description": "Представления, контроллеры, привязки данных, OData V4 и тесты",
+    "sections": [
+      {
+        "id": "fiori-ui5",
+        "title": "Модели, привязки и фильтры",
+        "questionIds": [
+          "FIORI-08",
+          "FIORI-20",
+          "FIORI-21",
+          "FIORI-33",
+          "FIORI-09",
+          "FIORI-22"
         ]
       },
       {
-        "id": "fiori-ui5",
-        "title": "SAPUI5, модели и привязка данных",
+        "id": "fiori-lifecycle",
+        "title": "Контроллеры, маршруты и фрагменты",
         "questionIds": [
-          "FIORI-08",
           "FIORI-17",
-          "FIORI-20",
-          "FIORI-21",
-          "FIORI-09",
+          "FIORI-32",
           "FIORI-18",
-          "FIORI-22"
+          "FIORI-19",
+          "FIORI-34"
         ]
       },
       {
@@ -355,7 +383,9 @@
         "questionIds": [
           "FIORI-23",
           "FIORI-10",
-          "FIORI-24"
+          "FIORI-24",
+          "FIORI-35",
+          "FIORI-36"
         ]
       },
       {
@@ -688,9 +718,9 @@
   },
   {
     "id": "extensions",
-    "title": "Расширения ABAP",
+    "title": "Расширения, BAdI и Workflow",
     "icon": "extension",
-    "description": "User exit, customer exit, BAdI и расширения исходного кода",
+    "description": "User exit, расширения кода, BAdI, согласования и RICEFW",
     "sections": [
       {
         "id": "extensions-hooks",
@@ -700,7 +730,9 @@
           "RICEFW-03",
           "ENH-02",
           "ENH-03",
-          "ENH-04"
+          "ENH-04",
+          "ENH-15",
+          "ENH-16"
         ]
       },
       {
@@ -708,8 +740,11 @@
         "title": "Явные и неявные расширения",
         "questionIds": [
           "RICEFW-04",
+          "ENH-23",
           "ENH-10",
-          "ENH-11"
+          "ENH-11",
+          "ENH-22",
+          "ENH-24"
         ]
       },
       {
@@ -724,22 +759,25 @@
         ]
       },
       {
+        "id": "extensions-runtime",
+        "title": "Экземпляры BAdI и порядок вызова",
+        "questionIds": [
+          "ENH-17",
+          "ENH-18",
+          "ENH-19",
+          "ENH-20"
+        ]
+      },
+      {
         "id": "extensions-upgrade",
         "title": "Транзакции, обновления и облако",
         "questionIds": [
           "ENH-12",
           "ENH-13",
-          "ENH-14"
+          "ENH-14",
+          "ENH-21"
         ]
-      }
-    ]
-  },
-  {
-    "id": "workflow",
-    "title": "Workflow и RICEFW",
-    "icon": "workflow",
-    "description": "Согласования, диагностика Workflow, интерфейсы и конвертация данных",
-    "sections": [
+      },
       {
         "id": "extensions-workflow",
         "title": "Workflow и согласования",

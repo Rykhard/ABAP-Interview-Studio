@@ -1,6 +1,6 @@
 // A language change keeps the same stable content IDs and ongoing session.
 const languagePicker=document.createElement('div');
-languagePicker.className='language-picker';languagePicker.setAttribute('role','group');languagePicker.setAttribute('aria-label','Language');
+languagePicker.className='language-picker';languagePicker.setAttribute('role','group');languagePicker.setAttribute('aria-label',uiLabel('Language'));
 languagePicker.innerHTML='<button type="button" data-language="en" lang="en" title="English">EN</button><button type="button" data-language="ru" lang="ru" title="Русский">RU</button>';
 appBar.insertBefore(languagePicker,$('backToTop'));
 languagePicker.querySelectorAll('button').forEach(button=>{
@@ -10,11 +10,12 @@ languagePicker.querySelectorAll('button').forEach(button=>{
   storeFilters();
   const snapshot={version:1,path:location.pathname,hash:location.hash,mode,prefs,libraryList,savedOnly,lessonLibrary,practiceKind,activeSession,questionReturn,questionFromSearch,searchQuery,searchLimit,sessionLength:$('sessionLength').value,scrollY:window.scrollY,
    state,ratings,quizProgress,bookmarks:[...savedQuestions],answerDefault,expandedBriefs:[...expandedBriefs],answerOverrides:[...answerOverrides],
-   maps:{answerWindows:[...answerWindows],lessonPositions:[...lessonPositions],lessonChoices:[...lessonChoices],studyViewChoices:[...studyViewChoices],exampleChoices:[...exampleChoices],codeSteps:[...codeSteps],guidedPositions:[...guidedPositions],visualChoices:[...visualChoices]}};
+   lessons:{lessonOrigin,lessonQuery,lessonTopic},
+   maps:{interactiveSceneStates:[...interactiveSceneStates],answerWindows:[...answerWindows],lessonPositions:[...lessonPositions],lessonChoices:[...lessonChoices],studyViewChoices:[...studyViewChoices],exampleChoices:[...exampleChoices],codeSteps:[...codeSteps],visualChoices:[...visualChoices]}};
   const url=new URL(location.href);url.searchParams.set('lang',next);
   try{localStorage.setItem('abap-studio-language-v1',next);}catch{/* The explicit URL also retains the chosen language. */}
   try{history.replaceState({...history.state,languageSnapshot:snapshot},'',url);location.reload();}
-  catch{$('notice').textContent='Language switching is unavailable in this browser context. Open the hosted app or enable local file navigation.';}
+  catch{$('notice').textContent=uiLabel('Language switching is unavailable in this browser context. Open the hosted app or enable local file navigation.');}
  };
 });
 const languageSnapshot=history.state?.languageSnapshot;
@@ -31,7 +32,12 @@ if(languageSnapshot?.version===1&&languageSnapshot.path===location.pathname&&lan
    expandedBriefs.clear();
    if(Array.isArray(s.expandedBriefs))for(const id of s.expandedBriefs)if(byId.has(id))expandedBriefs.add(id);
    answerDefault=Object.hasOwn(answerViews,s.answerDefault)?s.answerDefault:'summary';answerOverrides.clear();s.answerOverrides.forEach(([key,value])=>answerOverrides.set(key,value));
-   for(const [name,map] of Object.entries({answerWindows,lessonPositions,lessonChoices,studyViewChoices,exampleChoices,codeSteps,guidedPositions,visualChoices})){map.clear();(s.maps[name]||[]).forEach(([key,value])=>map.set(key,value));}
+   for(const [name,map] of Object.entries({interactiveSceneStates,answerWindows,lessonPositions,lessonChoices,studyViewChoices,exampleChoices,codeSteps,visualChoices})){map.clear();(s.maps[name]||[]).forEach(([key,value])=>map.set(key,value));}
+   if(s.lessons){
+    lessonOrigin=lessonById.has(s.lessons.lessonOrigin)?s.lessons.lessonOrigin:'';
+    lessonQuery=typeof s.lessons.lessonQuery==='string'?s.lessons.lessonQuery:'';
+    lessonTopic=topicById.has(s.lessons.lessonTopic)?s.lessons.lessonTopic:'';
+   }
    restoreFilters();$('sessionLength').value=s.sessionLength;
    if(activeSession&&activeSession.source!=='collection')activeSession.title=activeSession.source==='job'?(studioLocale==='ru'?'Подготовка к вакансии':'Job preparation'):practiceContext();render();
    requestAnimationFrame(()=>window.scrollTo({top:s.scrollY||0,behavior:'instant'}));

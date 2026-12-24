@@ -4,13 +4,13 @@
     "questions": [
       "RAP-18"
     ],
-    "title": "From accepted create to a saved order",
-    "scenario": "An external ABAP program creates a non-draft managed Order with Comment = Draft, then changes Comment to Ready. It owns the transaction. Follow one successful save, then compare a rejected save.",
-    "goal": "Distinguish request acceptance, transactional reads and actual persistence.",
+    "title": "From CREATE to a saved order",
+    "scenario": "An external ABAP program creates a managed order without draft support. The Comment field starts as Draft and changes to Ready.",
+    "goal": "Distinguish a generated key, a successful transactional read and a committed record.",
     "nodes": [
       {
         "id": "request",
-        "label": "Request"
+        "label": "Create"
       },
       {
         "id": "buffer",
@@ -27,102 +27,126 @@
     ],
     "steps": [
       {
-        "title": "Create is accepted",
-        "explanation": "MODIFY requests one order. Managed numbering gives it UUID U1 and MAPPED correlates that identity with the request %cid. Inspect FAILED and REPORTED.",
+        "title": "Create one order",
+        "explanation": "The program issues MODIFY ENTITIES with CREATE. FAILED is empty. MAPPED links the request %cid to the generated UUID, shown here as U1.",
         "active": [
           "request"
         ],
         "states": [
           {
-            "label": "Pending order",
-            "value": "U1 / Draft"
+            "label": "Order key",
+            "value": "U1"
           },
           {
-            "label": "Saved order",
-            "value": "None"
+            "label": "In the buffer",
+            "value": "Draft"
+          },
+          {
+            "label": "In the database",
+            "value": "No order"
           }
         ],
-        "outcome": "A generated UUID does not prove that a database row is committed."
+        "outcome": "The UUID identifies an order that is still pending."
       },
       {
-        "title": "Update and read the same buffer",
-        "explanation": "Update Comment to Ready. An EML read in the same transaction can return Ready before saving. Handle read/update failures rather than assuming all keys succeeded.",
+        "title": "Update and read the comment",
+        "explanation": "Update Comment to Ready. Use READ ENTITIES for U1 in the same transaction. Check FAILED and REPORTED for each operation.",
         "active": [
           "buffer"
         ],
         "states": [
           {
-            "label": "Pending order",
-            "value": "U1 / Ready"
+            "label": "Order key",
+            "value": "U1"
           },
           {
-            "label": "Saved order",
-            "value": "None"
+            "label": "In the buffer",
+            "value": "Ready"
+          },
+          {
+            "label": "In the database",
+            "value": "No order"
           }
         ],
-        "outcome": "The transactional result can differ from database state."
+        "outcome": "The read returns Ready before any database commit."
       },
       {
-        "title": "Ask RAP to save",
-        "explanation": "The external owner calls COMMIT ENTITIES. RAP runs the applicable save checks and persistence processing. Capture the save status and its separate FAILED/REPORTED response.",
+        "title": "Request a save",
+        "explanation": "The program calls COMMIT ENTITIES. Capture sy-subrc immediately and inspect the save-time FAILED and REPORTED responses.",
         "active": [
           "save"
         ],
         "states": [
           {
-            "label": "Pending order",
-            "value": "U1 / Ready"
+            "label": "Order key",
+            "value": "U1"
           },
           {
-            "label": "Save result",
-            "value": "Not yet established"
+            "label": "In the buffer",
+            "value": "Ready"
+          },
+          {
+            "label": "In the database",
+            "value": "Awaiting result"
           }
         ],
-        "outcome": "Do not announce success before the save result is known."
+        "outcome": "An accepted update can still fail an on-save validation."
       },
       {
-        "title": "Successful save",
-        "explanation": "In the success path, the database now contains U1 with Ready. A later transaction can read the persisted order.",
+        "title": "Verify a successful save",
+        "explanation": "The save succeeds. Start a fresh request and read U1 again. The saved comment is Ready.",
         "active": [
           "database"
         ],
         "states": [
           {
-            "label": "Pending work",
-            "value": "Completed"
+            "label": "Order key",
+            "value": "U1"
           },
           {
-            "label": "Saved order",
-            "value": "U1 / Ready"
+            "label": "In the buffer",
+            "value": "Cleared"
+          },
+          {
+            "label": "In the database",
+            "value": "Ready"
           }
         ],
-        "outcome": "This is the point where this example can report that the order was saved."
+        "outcome": "This read confirms the value survived the commit."
       },
       {
-        "title": "Compare: a rejected save",
-        "explanation": "Start again with no saved order. Suppose an on-save business validation rejects the new order. Retain the failure messages and roll back the pending transaction. No successful create has been committed.",
+        "title": "Compare an independent failure",
+        "explanation": "Start a separate run with no saved order. An early validation rejects the create. The program records the message and issues ROLLBACK ENTITIES.",
         "active": [
           "save"
         ],
         "states": [
           {
-            "label": "Alternative run",
-            "value": "Validation rejected"
+            "label": "Order key",
+            "value": "New UUID"
           },
           {
-            "label": "Alternative run: saved order",
-            "value": "None"
+            "label": "In the buffer",
+            "value": "Rolled back"
+          },
+          {
+            "label": "In the database",
+            "value": "No order"
           }
         ],
-        "outcome": "Do not confuse rollback with deleting an order that was already committed in the success path."
+        "outcome": "No row is created in this run. The successful run is a separate transaction."
       }
     ],
-    "takeaway": "Accepted by MODIFY means pending. Saved means the separate save completed successfully.",
-    "limitation": "A conceptual single-entity example, not an executed SAP transaction. UUID U1 is a readable label. Service consumers let the framework own commit/rollback; behavior handlers must not issue them.",
+    "takeaway": "Check the result of MODIFY ENTITIES, then the save result. Verify the final value in a fresh request.",
+    "limitation": "Draft is just a comment in this example. The external program owns the transaction. For service requests RAP handles commits and rollbacks. Behavior handlers must never issue them.",
     "references": [
       {
-        "title": "SAP Learning: EML and transaction ownership",
+        "title": "EML and transaction control",
         "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5"
+      },
+      {
+        "title": "Responses to COMMIT ENTITIES",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/commit-entities-response-of-long-form"
       }
     ]
   }
