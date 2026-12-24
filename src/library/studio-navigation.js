@@ -85,7 +85,9 @@ function toggleSubtopics(id, keyboard) {
 function buildNavigation(scope) {
   const container = $('segments');
   const sidebar = container.closest('aside');
-  const scroll = sidebar.scrollTop;
+  // The empty sidebar has no position to preserve. A scrollTop read here
+  // would force layout between removal of the opening links and the first view.
+  const scroll = container.firstElementChild ? sidebar.scrollTop : 0;
   const level = learningLevels.get(scope);
   const links = `<div class="nav-library">
     <button class="nav-home" data-topic="">${icon('library')}<span>${uiLabel('All topics')}</span></button>
@@ -118,7 +120,7 @@ function buildNavigation(scope) {
     const sections = new Map([...panel.children].map(element => [element.dataset.section, element]));
     navRows.set(id, {topic:disclosure.previousElementSibling, disclosure, panel, sections});
   }
-  sidebar.scrollTop = scroll;
+  if (scroll) sidebar.scrollTop = scroll;
 }
 
 function nav() {

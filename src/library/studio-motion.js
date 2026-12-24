@@ -64,11 +64,14 @@ function updateTopButton(){
  $('backToTop').dataset.visible=String(visible);
  $('backToTop').disabled=!visible;
 }
-window.addEventListener('scroll',()=>{
+// The initial markup already hides the control. Wait for a real scroll or
+// a restored page before measuring, after the directory has finished rendering.
+function scheduleTopButton(){
  if(!topButtonFrame)topButtonFrame=requestAnimationFrame(updateTopButton);
-},{passive:true});
-window.addEventListener('resize',updateTopButton);
-updateTopButton();
+}
+window.addEventListener('scroll',scheduleTopButton,{passive:true});
+window.addEventListener('resize',scheduleTopButton);
+window.addEventListener('pageshow',scheduleTopButton);
 $('backToTop').onclick=()=>{
  const heading=document.querySelector('main.single-question .focused-card>h2')||$('sessionQuestion')||$('heading');
  heading.focus({preventScroll:true});

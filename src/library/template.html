@@ -115,12 +115,12 @@ if (StudioAccount.user) {
    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : data.theme;
  }
 }
-initializeLocale();
 // Native links can already have changed the hash or received keyboard focus.
 const openingTopic = document.activeElement?.closest('#openingDirectory a')?.hash;
 const topicChosen = openingHome && location.hash.startsWith('#topic=');
 window.removeEventListener('hashchange', markOpeningTopic);
 document.getElementById('openingDirectory').remove();
+initializeLocale();
 delete document.documentElement.dataset.opening;
 __APP__
 if (openingTopic && !topicChosen) {

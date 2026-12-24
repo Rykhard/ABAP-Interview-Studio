@@ -5,6 +5,29 @@ const fits = async page => {
   expect(size).toBeLessThanOrEqual(1);
 };
 
+test('topic reordering keeps the sidebar position and Back to top follows the document', async ({page})=>{
+  await page.setViewportSize({width:1280,height:630});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/?lang=ru');
+  const top=page.locator('#backToTop');
+  const rail=page.locator('body > aside');
+  await expect(top).toBeDisabled();
+  await rail.evaluate(node=>{node.scrollTop=100;});
+  const position=await rail.evaluate(node=>node.scrollTop);
+  expect(position).toBeGreaterThan(0);
+  await page.locator('#topicOrder').selectOption('count');
+  await expect(page.locator('#topicOrder')).toHaveValue('count');
+  expect(await rail.evaluate(node=>node.scrollTop)).toBe(position);
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await expect(top).toBeEnabled();
+  await expect(top).toHaveAttribute('data-visible','true');
+  await top.click();
+  await expect(top).toBeDisabled();
+  await expect(page.locator('#heading')).toBeFocused();
+  expect(await page.evaluate(()=>window.scrollY)).toBe(0);
+  expect(await rail.evaluate(node=>node.scrollTop)).toBe(position);
+});
+
 for (const [locale,width] of [['en',1536],['ru',390]]) {
   test(locale + ' can toggle individual ABAP sections repeatedly at a stable pointer location', async ({page}) => {
     await page.setViewportSize({width,height:912});
