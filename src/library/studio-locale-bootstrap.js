@@ -1,9 +1,4 @@
-// Offline locale selection. Content and interface translations are authored resources.
-let studioLocale='en';
-const requestedLocale=new URLSearchParams(location.search).get('lang');
-try{studioLocale=localStorage.getItem('abap-studio-language-v1')==='ru'?'ru':'en';}catch{/* English is the default when preference storage is unavailable. */}
-if(['en','ru'].includes(requestedLocale))studioLocale=requestedLocale;
-document.documentElement.lang=studioLocale;
+// The first script selected studioLocale before the directory became visible.
 const russianPlurals=new Intl.PluralRules('ru');
 function localeCount(count,kind){
  const forms={question:['вопрос','вопроса','вопросов'],topic:['тема','темы','тем'],step:['шаг','шага','шагов'],lesson:['учебный пример','учебных примера','учебных примеров']}[kind];

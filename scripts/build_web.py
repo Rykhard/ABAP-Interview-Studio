@@ -1,6 +1,7 @@
 """Assemble the portable pages without rebuilding the printable study material."""
 import json
 import re
+from html import escape
 from pathlib import Path
 
 from build_readme import write_readme
@@ -20,6 +21,38 @@ from theme_visuals import build_dark_visuals
 def payload(data):
     """Keep authored text inside its inert HTML data block."""
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+def opening_directory(skills, topics, russian):
+    """Offer real topic links while the browser is still receiving the question bank."""
+    by_id = {topic['id']: topic for topic in topics}
+    titles_ru = {topic['id']: topic['title'] for topic in russian}
+
+    def label(en, ru):
+        if en == ru:
+            return escape(en)
+        return f'<span lang="en">{escape(en)}</span><span lang="ru">{escape(ru)}</span>'
+
+    count_label = label('Question count', 'Количество вопросов')
+    groups = []
+    for number, skill in enumerate(skills, start=1):
+        rows = []
+        for key in skill['topics']:
+            topic = by_id[key]
+            count = sum(len(section['questionIds']) for section in topic['sections'])
+            title = label(topic['title'], titles_ru[key])
+            rows.append(
+                f'<li><a class="topic-card" href="#topic={escape(key)}"><strong>{title}</strong>'
+                f'<span class="card-count"><span class="sr-only">{count_label} </span>{count}</span>'
+                '<span aria-hidden="true">›</span></a></li>'
+            )
+        groups.append(
+            f'<section class="subject-group"><h3><span class="topic-icon" aria-hidden="true">{number:02}</span>'
+            f'{label(skill["title"], skill["titleRu"])}</h3>'
+            f'<p class="skill-summary">{label(skill["summary"], skill["summaryRu"])}</p>'
+            f'<ul class="topic-index">{"".join(rows)}</ul></section>'
+        )
+    return '\n'.join(groups)
 
 
 def library_script(root, translations):
@@ -103,6 +136,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     values = {
         **library_styles(root),
         '__APP__': library_script(root, translations),
+        '__OPENING_TOPICS__': opening_directory(learning['skills'], topics, russian['topic-data']),
         '__DATA__': payload(modules),
         '__TOPICS__': payload(topics),
         '__TRACKS__': payload(catalog(modules)),

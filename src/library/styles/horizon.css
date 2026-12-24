@@ -80,7 +80,7 @@ body:has(main.in-session) #zenMode { display: none }
 .shell-head .app-bar #backToTop { color: var(--on-action); background: var(--action) }
 #mainContent { padding: 30px var(--gutter) 64px; max-width: 1550px }
 #mainContent > header { margin-top: 0; gap: 14px }
-#mainContent #heading { font-size: clamp(26px,2.2vw,34px); font-weight: 620; line-height: 1.22; letter-spacing: -.032em }
+#mainContent #heading, #openingDirectory h2 { font-size: clamp(26px,2.2vw,34px); font-weight: 620; line-height: 1.22; letter-spacing: -.032em }
 #mainContent #intro { font-size: 15px; max-width: 67ch }
 #mainContent #breadcrumbs { font-size: 13px }
 #mainContent #trainTab { font-size: 13px }
@@ -353,7 +353,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   body>aside.nav-open, body.focus-reading>aside.nav-open { bottom: var(--dock); height: calc(100dvh - var(--bar) - var(--dock)) }
   #mainContent { padding: 20px var(--gutter) calc(var(--dock) + 25px) }
   #mainContent:not(.single-question) header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
-  #mainContent #heading { font-size: 24px }
+  #mainContent #heading, #openingDirectory h2 { font-size: 24px }
   #mainContent .page-title { min-width: 0 }
   #mainContent #trainTab { font-size: 12px; min-height: 40px; padding-inline: 9px }
   #mainContent #intro { font-size: 14px }
@@ -404,7 +404,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
 @media (max-width: 359px) {
   :root { --gutter: 12px }
   .subject-levels button, #view .answer-toggle button { font-size: 11px }
-  #mainContent #heading { font-size: 22px }
+  #mainContent #heading, #openingDirectory h2 { font-size: 22px }
   .shell-head { padding-inline: 8px }
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -427,4 +427,37 @@ body:has(#compareDialog[open]) { overflow: hidden }
   color: var(--muted);
   background: var(--control-bg);
   font-size: 14px;
+}
+
+/* Reserve the same space as the heading and filter rows in the interactive directory. */
+html[data-opening] :is(.skip-link, .shell-head > :not(h1), #mobileNav, #mainContent > :not(#openingDirectory)),
+html[data-opening="route"] #openingDirectory :is(h2, .opening-hint, .subject-index),
+html[data-opening="static"] #openingDirectory > :is(.opening-header, .subject-index),
+html[lang="en"] #openingDirectory [lang="ru"],
+html[lang="ru"] #openingDirectory [lang="en"] { display: none !important }
+#openingDirectory .opening-header { min-height: 148px }
+#openingDirectory h2 { display: flex; align-items: center; min-height: 42px; margin: 0 }
+#openingDirectory .opening-hint { margin: 4px 0 0; color: var(--muted); font-size: 15px }
+#openingDirectory [role="status"] {
+  display: flex; align-items: center; gap: 10px; min-height: 42px; margin: 16px 0 0;
+  color: var(--muted); font-size: 14px;
+}
+#openingDirectory [role="status"]::before {
+  content: ""; width: 14px; height: 14px; border: 2px solid var(--line);
+  border-top-color: var(--action); border-right-color: var(--action); border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #openingDirectory [role="status"]::before { animation: opening-spin 950ms linear infinite }
+  @keyframes opening-spin { to { transform: rotate(360deg) } }
+}
+#openingDirectory h3 .topic-icon { display: grid; place-items: center; font-size: 14px }
+#openingDirectory .card-count, #openingDirectory a > span:last-child { color: var(--muted); line-height: 1 }
+#openingDirectory a[aria-current] { background: var(--soft); color: var(--action) }
+@media (min-width: 701px) and (max-width: 1040px) {
+  #openingDirectory .opening-header { min-height: 200px }
+}
+@media (max-width: 700px) {
+  #openingDirectory .opening-header { min-height: 177px }
+  #openingDirectory h2 { min-height: 40px }
+  #openingDirectory .opening-hint { font-size: 14px }
 }

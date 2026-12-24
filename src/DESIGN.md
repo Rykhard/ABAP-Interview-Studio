@@ -4,6 +4,8 @@ The interface follows the Horizon concept for the shell and colors. The study fl
 
 ## Reading flow
 
+The first part of the HTML contains the localized topic directory. The links use the same URL fragments as the full catalogue. Accept a topic selection while the questions are still arriving. Preserve keyboard focus when the full controls take over and skip the directory for direct question links. Keep the printed handbook reachable without JavaScript.
+
 Start with six areas and a single level selection. Show a short description of each area and an accessible count for each topic. Keep level and topic order visible on return. A compact link to the last question is the only personalized content on the home screen.
 
 Use the short-answer list for scanning a topic. Keep examples, errors, sources and code one action away. Opening a full question retains the order of the previous filter, path or collection. A direct link uses the whole topic, grouped by section. Related links appear after the answer. Preserve modified link clicks and browser navigation.

@@ -224,5 +224,5 @@ function loadRoute(focus=false){
   }else{render();if(focus)focusDestination();}
  }finally{restoringRoute=false;}
 }
-loadRoute();let routeFrame=0;function locationChanged(){cancelAnimationFrame(routeFrame);routeFrame=requestAnimationFrame(()=>loadRoute(true));}
+loadRoute(topicChosen);let routeFrame=0;function locationChanged(){cancelAnimationFrame(routeFrame);routeFrame=requestAnimationFrame(()=>loadRoute(true));}
 window.addEventListener('hashchange',locationChanged);window.addEventListener('popstate',locationChanged);

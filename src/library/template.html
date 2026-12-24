@@ -1,11 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-opening="static">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ABAP Interview Studio</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <script>
+// Use the requested language even before the full library reaches the browser.
+const studioLocale = (() => {
+ const requested = new URLSearchParams(location.search).get('lang');
+ if (requested === 'en' || requested === 'ru') return requested;
+ try { return localStorage.getItem('abap-studio-language-v1') === 'ru' ? 'ru' : 'en'; }
+ catch { return 'en'; }
+})();
+document.documentElement.lang = studioLocale;
+const openingHome = !location.hash || location.hash === '#view=topics';
+document.documentElement.dataset.opening = openingHome ? 'topics' : 'route';
+function markOpeningTopic() {
+ for (const link of document.querySelectorAll('#openingDirectory .topic-card')) {
+  if (link.hash === location.hash) link.setAttribute('aria-current', 'page');
+  else link.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange', markOpeningTopic);
 // Set appearance before first paint. Unavailable storage must never block reading.
 if (location.protocol === 'https:' || location.protocol === 'http:') document.documentElement.dataset.webFonts = '';
 (()=>{let theme='system';try{const saved=localStorage.getItem('abap-studio-theme-v1');if(['light','dark','system'].includes(saved))theme=saved;}catch{}document.documentElement.dataset.themeChoice=theme;document.documentElement.dataset.theme=theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;})();
@@ -37,6 +54,15 @@ __HORIZON_CSS__</style>
 </aside>
 <button id="closeNav" tabindex="-1" hidden></button>
 <main id="mainContent" tabindex="-1">
+<section id="openingDirectory">
+ <noscript><p>Enable JavaScript for the interactive library or <a href="pdf/ABAP_Interview_Handbook.pdf">open the interview handbook (PDF)</a>.</p></noscript>
+ <div class="opening-header">
+  <h2><span lang="en">Interview topics</span><span lang="ru">Темы собеседования</span></h2>
+  <p class="opening-hint"><span lang="en">Choose a topic to start reading.</span><span lang="ru">Выберите тему для повторения.</span></p>
+  <p role="status"><span lang="en">Loading questions…</span><span lang="ru">Загружаем вопросы…</span></p>
+ </div>
+ <div class="subject-index">__OPENING_TOPICS__</div>
+</section>
 <header><div class="page-title"><nav id="breadcrumbs" aria-label="Breadcrumb"></nav><h2 id="heading" tabindex="-1">Topic library</h2><p class="subtle" id="intro"></p></div><div class="stat"><strong id="readyCount">0</strong><span class="subtle">ready to explain</span></div><div class="modes" role="group" aria-label="Workspace mode"><button id="learnTab" class="active" aria-pressed="true">Learn</button><button id="trainTab" aria-pressed="false">Practice</button></div></header>
 <progress id="progress" value="0" max="100" aria-label="Study progress"></progress>
 
@@ -74,7 +100,17 @@ __HORIZON_CSS__</style>
 <script id="topic-data" type="application/json">__TOPICS__</script>
 <script id="track-data" type="application/json">__TRACKS__</script>
 <script>
+// Native links can already have changed the hash or received keyboard focus.
+const openingTopic = document.activeElement?.closest('#openingDirectory a')?.hash;
+const topicChosen = openingHome && location.hash.startsWith('#topic=');
+window.removeEventListener('hashchange', markOpeningTopic);
+document.getElementById('openingDirectory').remove();
+delete document.documentElement.dataset.opening;
 __APP__
+if (openingTopic && !topicChosen) {
+ const links = document.querySelectorAll('#view a[data-open]');
+ Array.from(links).find(link => link.hash === openingTopic)?.focus({preventScroll:true});
+}
 </script>
 <script id="diagram-data" type="application/json">__DIAGRAM_DATA__</script>
 </body></html>
