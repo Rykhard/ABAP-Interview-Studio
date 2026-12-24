@@ -3,8 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found - ABAP Interview Studio</title>
-  <style>body{font:17px/1.6 system-ui,sans-serif;background:#f4f5ef;color:#122b3e;margin:0;padding:10vh 24px}main{max-width:600px;margin:auto}a{color:#12618a}h1{line-height:1.2}</style>
+  <meta name="robots" content="noindex">
+  <title>Page not found · ABAP Interview Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=horizon-1">
+  <style>
+    :root { --canvas: #f4f6fa; --ink: #142d44; --muted: #49617a; --action: #0064d9; --button: #fff }
+    :root[data-theme=dark] { --canvas: #121b25; --ink: #edf4fc; --muted: #b8cbe1; --action: #8ec5ff; --button: #092746 }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, sans-serif }
+    main { max-width: 32rem; margin: 16vh auto 0; padding: 0 24px 40px }
+    header { display: flex; gap: 10px; align-items: center; font-weight: 600 }
+    h1 { margin: 40px 0 0; font-size: clamp(26px, 5vw, 36px); letter-spacing: -.025em; line-height: 1.2 }
+    p { margin: 12px 0 28px; color: var(--muted) }
+    a { display: inline-block; padding: 10px 20px; border-radius: 9px; color: var(--button); background: var(--action); text-decoration: none; font-weight: 600 }
+    a:hover { text-decoration: underline }
+    a:focus-visible { outline: 3px solid var(--action); outline-offset: 4px }
+  </style>
 </head>
-<body><main><h1>This page could not be found</h1><p>Return to the studio and use the global search to find a question, concept or ID.</p><p><a href="/">Open ABAP Interview Studio</a></p></main></body>
+<body>
+  <main>
+    <header><img src="/assets/favicon.svg?v=horizon-1" height="35" width="35" alt="">ABAP Interview Studio</header>
+    <h1>404 · Page not found</h1>
+    <p>Open the topic directory and search for a question by name or ID.</p>
+    <a href="/">Browse all topics</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    let lang = params.get('lang');
+    let theme;
+    try {
+      lang ||= localStorage.getItem('abap-studio-language-v1');
+      theme = localStorage.getItem('abap-studio-theme-v1');
+    } catch { /* The directory link works without browser storage. */ }
+    if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+    if (lang === 'ru') {
+      document.documentElement.lang = 'ru';
+      document.title = 'Страница не найдена · ABAP Interview Studio';
+      document.querySelector('h1').textContent = '404 · Страница не найдена';
+      document.querySelector('p').textContent = 'В каталоге тем можно найти вопрос по названию или идентификатору.';
+      document.querySelector('a').textContent = 'Все темы';
+    }
+    if (lang === 'ru' || lang === 'en') document.querySelector('a').href = '/?lang=' + lang;
+  </script>
+</body>
 </html>

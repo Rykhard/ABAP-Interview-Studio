@@ -47,8 +47,8 @@ orderTopics(learningSettings.level);
 
 function topicSorter(){
   const options = studioLocale==='ru'
-    ? ['По навыкам','По алфавиту','По числу вопросов']
-    : ['By skill','Alphabetical','Most questions'];
+    ? ['По разделам','По алфавиту','По числу вопросов']
+    : ['By subject','Alphabetical','Most questions'];
   return `<label class="catalog-sort">
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8M3 10h6M3 15h4M15 4v12m-3-3 3 3 3-3"/></svg>
     <select id="topicOrder" aria-label="${studioLocale==='ru'?'Порядок тем':'Topic order'}">${['subject','title','count'].map((value,index)=>
@@ -57,10 +57,11 @@ function topicSorter(){
 }
 
 function topicIndex(visible,counts){
+  const size = t=>`${counts.get(t.id)} ${counts.get(t.id)===1?'question':'questions'}`;
   const row = t=>`<li><a href="#topic=${t.id}" class="topic-card" data-open="${t.id}">
     ${catalogOrder==='subject'?'':icon(t.icon)}<strong>${esc(t.title)}</strong>
     ${catalogOrder==='subject'?'':`<span class="topic-scope">${esc(t.description)}</span>`}
-    <span class="card-count">${counts.get(t.id)} ${counts.get(t.id)===1?'question':'questions'}</span>${icon('arrow')}
+    <span class="card-count">${counts.get(t.id)}<span class="sr-only">${size(t).slice(String(counts.get(t.id)).length)}</span></span>${icon('arrow')}
   </a></li>`;
   const list = entries=>`<ul class="topic-index">${entries.map(row).join('')}</ul>`;
   if (catalogOrder!=='subject') return list(visible);
@@ -84,7 +85,7 @@ function renderCatalog(qs){
   if (catalogOrder==='count') visibleTopics.sort((a,b)=>counts.get(b.id)-counts.get(a.id));
   const recent = byId.get(lastQuestion);
   const resume = recent?`<button class="catalog-continue" id="continueReading">${icon('history')}<span><span class="continue-label">Continue reading &middot; ${recent.id}</span><strong>${esc(recent.question)}</strong></span>${icon('arrow')}</button>`:'';
-  $('view').innerHTML=`<div class="controls"><p class="subtle">${qs.length} questions &middot; ${visibleTopics.length} topics</p>${topicSorter()}<button id="allQuestions">Browse all questions${icon('arrow')}</button></div>
+  $('view').innerHTML=`<div class="controls"><p class="subtle">${qs.length} questions &middot; ${visibleTopics.length} topics</p>${reader.subjectLevels()}${topicSorter()}<button id="allQuestions">Browse all questions${icon('arrow')}</button></div>
     ${catalogLevelStatus()}${resume}${topicIndex(visibleTopics,counts)}${learningEntry()}`;
   $('topicOrder').onchange = event=>{
     catalogOrder = event.target.value;
@@ -104,7 +105,7 @@ function renderCatalog(qs){
 const expandedBriefs = new Set();
 
 function inlineDetail(q){
-  return `<div class="brief-clip"><div class="brief-notes">${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>Keep in mind</strong> ${esc(q.pitfall)}</p></div></div>`;
+  return `<div class="brief-clip"><div class="brief-notes">${readingParagraphs(q.detail)}<p class="brief-pitfall"><strong>Keep in mind</strong> ${esc(q.pitfall)}</p>${questionReferences(q)}${reader.relatedLinks(q)}</div></div>`;
 }
 
 function questionListRow(q){
@@ -119,7 +120,8 @@ function questionListRow(q){
     ${brief?`<div class="brief-content">
       <div class="row-summary">${readingParagraphs(q.answer)}</div>
       <div class="brief-actions">
-        <button class="row-more" data-explain="${q.id}" aria-expanded="${open}" aria-controls="brief-${q.id}" aria-label="${label} ${q.id}">${icon('arrow')}${label}</button>${code}
+        <button class="row-more" data-explain="${q.id}" aria-expanded="${open}" aria-controls="brief-${q.id}" aria-label="${label} ${q.id}">${icon('arrow')}${label}</button>${code}${reader.compareButton(q.id)}
+        <a class="row-focus" href="#q-${q.id}" data-open-question="${q.id}">${icon('focus')}${studioLocale==='ru'?'Открыть отдельно':'Focus'}</a>
       </div>
       <div class="brief-detail" id="brief-${q.id}" ${open?'':'hidden'}>${open?inlineDetail(q):''}</div>
     </div>`:''}

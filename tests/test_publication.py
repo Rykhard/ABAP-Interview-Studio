@@ -119,7 +119,8 @@ class PublicationTests(unittest.TestCase):
         self.assertCountEqual(rules['style-src'], [digest(b'h1{color:navy}'), digest(b'p{margin:0}')])
         for rule in ('default-src', 'object-src', 'base-uri', 'frame-ancestors', 'script-src-attr', 'form-action'):
             self.assertEqual(rules[rule], ["'none'"])
-        self.assertEqual(rules['connect-src'], ["'self'"])
+        for rule in ('connect-src', 'font-src', 'worker-src'):
+            self.assertEqual(rules[rule], ["'self'"])
         self.assertNotIn('__', policy)
         self.assertNotIn('unsafe-eval', policy)
 

@@ -36,7 +36,12 @@ class CurriculumTests(unittest.TestCase):
 
     def test_skills_have_unique_localized_titles_and_group_each_topic_once(self):
         skills = self.curriculum['skills']
-        self.assertEqual(len(skills), 9)
+        self.assertEqual(len(skills), 6)
+        catalog = {s['id']: s['topics'] for s in skills}
+        self.assertEqual(catalog['data'], ['cds', 'sql'])
+        self.assertIn('forms', catalog['interfaces'])
+        self.assertIn('iam', catalog['platform'])
+        self.assertTrue(all(2 <= len(s['topics']) <= 3 for s in skills))
         for key in ('id', 'title', 'titleRu'):
             self.assertEqual(len({s[key] for s in skills}), len(skills), key)
         topics = [topic for skill in skills for topic in skill['topics']]

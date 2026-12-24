@@ -651,7 +651,7 @@
     "id": "CDS-01",
     "title": "What does ABAP CDS add to a SQL query?",
     "title_ru": "Что ABAP CDS добавляет к SQL-запросу?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Core"
   },
@@ -659,7 +659,7 @@
     "id": "CDS-02",
     "title": "What is the difference between a classic CDS view and a CDS view entity?",
     "title_ru": "Чем классическое CDS-представление отличается от CDS view entity?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Core"
   },
@@ -667,7 +667,7 @@
     "id": "CDS-03",
     "title": "When would you use an association or a join, and how do you choose cardinality?",
     "title_ru": "Чем ассоциация отличается от JOIN и как выбрать кардинальность?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Applied"
   },
@@ -675,7 +675,7 @@
     "id": "CDS-04",
     "title": "How does a composition differ from an association in RAP?",
     "title_ru": "Чем ассоциация отличается от композиции в RAP?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Core"
   },
@@ -683,7 +683,7 @@
     "id": "CDS-05",
     "title": "What do interface, composite, consumption and projection mean in CDS?",
     "title_ru": "Что означают interface, composite, consumption и projection в CDS?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Core"
   },
@@ -691,7 +691,7 @@
     "id": "CDS-06",
     "title": "What are CDS abstract and custom entities?",
     "title_ru": "Для чего нужны abstract entity и custom entity в CDS?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Custom queries & virtual elements",
     "level": "Core"
   },
@@ -699,7 +699,7 @@
     "id": "CDS-07",
     "title": "Does DCL on a base view automatically protect every higher view?",
     "title_ru": "Защищает ли DCL базового представления все построенные на нём представления?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
   },
@@ -707,7 +707,7 @@
     "id": "CDS-08",
     "title": "Where do UI annotations and value helps belong?",
     "title_ru": "Где размещать аннотации интерфейса и списков выбора (value help)?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Projections, annotations & evolution",
     "level": "Applied"
   },
@@ -715,7 +715,7 @@
     "id": "CDS-09",
     "title": "What is a virtual element and what are its limits?",
     "title_ru": "Что такое виртуальный элемент CDS и какие у него ограничения?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Custom queries & virtual elements",
     "level": "Applied"
   },
@@ -723,7 +723,7 @@
     "id": "CDS-10",
     "title": "How do analytical CDS models differ from transactional models?",
     "title_ru": "Чем аналитические CDS-модели отличаются от транзакционных?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Analytics, amounts & aggregation",
     "level": "Core"
   },
@@ -731,7 +731,7 @@
     "id": "CDS-11",
     "title": "How do CDS keys and database keys relate?",
     "title_ru": "Чем ключ CDS отличается от первичного ключа таблицы?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Applied"
   },
@@ -739,7 +739,7 @@
     "id": "CDS-12",
     "title": "Is a maintenance view a RAP view? How are default values supplied?",
     "title_ru": "Чем классическое представление ведения данных отличается от RAP и как задать значения по умолчанию?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Projections, annotations & evolution",
     "level": "Applied"
   },
@@ -747,7 +747,7 @@
     "id": "CLOUD-01",
     "title": "A new approval extension needs immediate document validation and an external supplier portal. Would you put everything on-stack or on BTP?",
     "title_ru": "Документ нужно проверить до сохранения, а поставщику нужен внешний портал. Что оставить в ERP и что вынести на BTP?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Placement & business boundaries",
     "level": "Advanced"
   },
@@ -755,7 +755,7 @@
     "id": "CLOUD-02",
     "title": "A stakeholder says ABAP Cloud means moving the existing application to SAP BTP ABAP environment. How would you correct the proposal?",
     "title_ru": "Заказчик считает переход на ABAP Cloud обязательным переносом приложения в SAP BTP ABAP environment. Как объяснить разницу?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Placement & business boundaries",
     "level": "Core"
   },
@@ -763,7 +763,7 @@
     "id": "CLOUD-03",
     "title": "A developer proposes dynamic calls to an unreleased SAP class because static ABAP Cloud checks reject it. What do you do?",
     "title_ru": "ABAP Cloud запрещает вызов класса SAP без нужного контракта. Коллега предлагает динамический вызов. Как поступите?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "API selection & contracts",
     "level": "Applied"
   },
@@ -771,7 +771,7 @@
     "id": "CLOUD-04",
     "title": "Two teams want independent releases but share pricing helpers and persistence types. How would you structure packages and software components?",
     "title_ru": "Две команды хотят независимые выпуски, но используют общие расчёты цен и типы таблиц. Как разделить пакеты и программные компоненты?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Components & lifecycle",
     "level": "Advanced"
   },
@@ -779,7 +779,7 @@
     "id": "CLOUD-05",
     "title": "The same business capability is exposed through a local released API and a remote service. Which should an on-stack application consume?",
     "title_ru": "Одна операция доступна через локальный API и удалённый сервис. Что выбрать приложению внутри S/4HANA?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "API selection & contracts",
     "level": "Applied"
   },
@@ -787,7 +787,7 @@
     "id": "CLOUD-06",
     "title": "A CDS object compiles in the development system but fails after delivery to an older supported release. How would you prevent recurrence?",
     "title_ru": "CDS активируется в системе разработки, но не работает после поставки на более старую поддерживаемую версию. Как избежать повторения?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Components & lifecycle",
     "level": "Applied"
   },
@@ -795,7 +795,7 @@
     "id": "CLOUD-07",
     "title": "Should a request, its approval history, and an external purchase order be one RAP business object?",
     "title_ru": "Должны ли заявка, история согласований и внешний заказ на закупку входить в один бизнес-объект RAP?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Placement & business boundaries",
     "level": "Advanced"
   },
@@ -803,7 +803,7 @@
     "id": "CLOUD-08",
     "title": "A partner wants one ABAP solution to serve several customers. What isolation questions must be answered before calling it multitenant?",
     "title_ru": "Партнёр хочет обслуживать несколько клиентов одним решением ABAP. Как проверить их изоляцию (multitenancy)?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Isolation & identity",
     "level": "Advanced"
   },
@@ -811,7 +811,7 @@
     "id": "CLOUD-09",
     "title": "A business team requests a new field, a rule, and a custom app. How do you decide between configuration, key-user, and developer extensibility?",
     "title_ru": "Нужны новое поле, правило и приложение. Когда хватит настроек и инструментов key-user, а когда нужен разработчик?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Placement & business boundaries",
     "level": "Applied"
   },
@@ -819,7 +819,7 @@
     "id": "CLOUD-10",
     "title": "Can you expose the same RAP projection to a Fiori UI and long-lived external consumers?",
     "title_ru": "Можно ли использовать общую проекцию RAP для приложения Fiori и долгосрочного внешнего API?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "API selection & contracts",
     "level": "Advanced"
   },
@@ -827,7 +827,7 @@
     "id": "CLOUD-11",
     "title": "A released CDS view contains all required fields. Why might it still be unsuitable for implementing a business command?",
     "title_ru": "Выпущенное представление CDS содержит все поля. Почему его может не хватить для изменения документа?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "API selection & contracts",
     "level": "Core"
   },
@@ -835,7 +835,7 @@
     "id": "CLOUD-12",
     "title": "A large classic application cannot be replaced in one release. How would you introduce ABAP Cloud without creating two inconsistent applications?",
     "title_ru": "Большое классическое приложение нельзя заменить за один выпуск. Как внедрять ABAP Cloud без двух несогласованных приложений?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Placement & business boundaries",
     "level": "Advanced"
   },
@@ -843,7 +843,7 @@
     "id": "CLOUD-13",
     "title": "A shared custom API is widely used but has no named owner. What would you change before accepting another dependency on it?",
     "title_ru": "У общего API много потребителей, но нет ответственного. Что изменить до подключения ещё одного приложения?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "API selection & contracts",
     "level": "Applied"
   },
@@ -851,7 +851,7 @@
     "id": "CLOUD-14",
     "title": "A released BAdI exists, but it runs after the point where the requirement must reject a transaction. Is it still the right extension?",
     "title_ru": "Для проверки найден выпущенный BAdI, но он вызывается слишком поздно, чтобы запретить сохранение. Подходит ли он?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Placement & business boundaries",
     "level": "Applied"
   },
@@ -859,7 +859,7 @@
     "id": "CLOUD-15",
     "title": "Your domain classes depend on Gateway messages, SQL row types, and HTTP clients. How would you improve the architecture without a wholesale rewrite?",
     "title_ru": "Классы бизнес-логики зависят от сообщений Gateway, типов строк SQL и HTTP-клиентов. Как улучшить архитектуру без полного переписывания?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Components & lifecycle",
     "level": "Advanced"
   },
@@ -867,7 +867,7 @@
     "id": "CLOUD-16",
     "title": "A side-by-side service needs to act for users and also run scheduled reconciliation. Would you use one technical identity for both?",
     "title_ru": "Сервис side-by-side выполняет пользовательские операции и плановую сверку. Стоит ли использовать одну техническую учётную запись?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Isolation & identity",
     "level": "Advanced"
   },
@@ -875,7 +875,7 @@
     "id": "CLOUD-17",
     "title": "A released dependency is deprecated but still works. How do you decide when and how to replace it?",
     "title_ru": "Выпущенный API помечен как deprecated, но работает. Когда и как его заменить?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "API selection & contracts",
     "level": "Applied"
   },
@@ -883,7 +883,7 @@
     "id": "CLOUD-18",
     "title": "What would you require before approving a senior team's ABAP Cloud architecture for production?",
     "title_ru": "Что проверить перед запуском решения ABAP Cloud в рабочей системе?",
-    "topic": "ABAP Cloud architecture",
+    "topic": "ABAP Cloud",
     "section": "Components & lifecycle",
     "level": "Advanced"
   },
@@ -1124,7 +1124,7 @@
     "title": "How do roles, authorization objects and AUTHORITY-CHECK work together?",
     "title_ru": "Как связаны роли, объекты полномочий и AUTHORITY-CHECK?",
     "topic": "ABAP Unit & ATC",
-    "section": "Security & concurrency tests",
+    "section": "Access and concurrency tests",
     "level": "Core"
   },
   {
@@ -1139,7 +1139,7 @@
     "id": "DEVCORE-03",
     "title": "How do you page through changed records without skipping equal timestamps?",
     "title_ru": "Как читать изменения постранично и не пропускать записи с одинаковым временем изменения?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
   },
@@ -1467,7 +1467,7 @@
     "id": "HANA-01",
     "title": "How does a prepared SAP HANA plan differ from an executed plan in PlanViz?",
     "title_ru": "Чем в PlanViz отличается подготовленный план SAP HANA от выполненного?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "PlanViz and SQL Analyzer",
     "level": "Core"
   },
@@ -1475,7 +1475,7 @@
     "id": "HANA-02",
     "title": "How do you use SQL Analyzer after an ABAP trace finds an expensive statement?",
     "title_ru": "Как использовать SQL Analyzer, если трассировка ABAP уже выявила дорогой запрос?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "PlanViz and SQL Analyzer",
     "level": "Applied"
   },
@@ -1595,7 +1595,7 @@
     "id": "IAM-01",
     "title": "How do you turn an SAP business role template into a production role in SAP S/4HANA Cloud Public Edition?",
     "title_ru": "Как по шаблону SAP подготовить бизнес-роль для продуктивной системы SAP S/4HANA Cloud Public Edition?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "Business roles and application access",
     "level": "Core"
   },
@@ -1603,7 +1603,7 @@
     "id": "IAM-02",
     "title": "Two users share a launchpad space and page in SAP S/4HANA Cloud Public Edition. Why does only one see the approval tile?",
     "title_ru": "Почему на одной странице в SAP S/4HANA Cloud Public Edition плитку согласования видит только один из двух сотрудников?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "Business roles and application access",
     "level": "Core"
   },
@@ -1611,7 +1611,7 @@
     "id": "IAM-03",
     "title": "In SAP S/4HANA Cloud Public Edition, why can a user select a business partner in value help but fail to open the record?",
     "title_ru": "Почему в SAP S/4HANA Cloud Public Edition можно выбрать делового партнёра в справке, но нельзя открыть его карточку?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "Business roles and application access",
     "level": "Core"
   },
@@ -1619,7 +1619,7 @@
     "id": "IAM-04",
     "title": "A user may display data for plant A and change data for plant B. Will AUTHORITY-CHECK allow changes in A?",
     "title_ru": "Пользователь может смотреть данные завода A и менять данные завода B. Разрешит ли AUTHORITY-CHECK изменение на заводе A?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "Objects, fields and tracing",
     "level": "Applied"
   },
@@ -1627,7 +1627,7 @@
     "id": "IAM-05",
     "title": "What does DUMMY mean for a field in AUTHORITY-CHECK?",
     "title_ru": "Что означает DUMMY для поля в AUTHORITY-CHECK?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "Objects, fields and tracing",
     "level": "Applied"
   },
@@ -1635,7 +1635,7 @@
     "id": "IAM-06",
     "title": "In classic ABAP, when would you use STAUTHTRACE after SU53?",
     "title_ru": "Когда в классической системе ABAP после SU53 стоит использовать STAUTHTRACE?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "Objects, fields and tracing",
     "level": "Applied"
   },
@@ -1643,7 +1643,7 @@
     "id": "IAM-07",
     "title": "What does an IAM app add to a custom business service in SAP BTP ABAP environment?",
     "title_ru": "Зачем бизнес-сервису собственной разработки в SAP BTP ABAP environment нужно IAM-приложение?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "IAM apps and effective permissions",
     "level": "Applied"
   },
@@ -1651,7 +1651,7 @@
     "id": "IAM-08",
     "title": "How do App Authorization Variants give two roles different rights to one app in SAP S/4HANA Cloud Public Edition?",
     "title_ru": "Как через App Authorization Variants дать двум ролям разные права на одно приложение в SAP S/4HANA Cloud Public Edition?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "IAM apps and effective permissions",
     "level": "Applied"
   },
@@ -1659,7 +1659,7 @@
     "id": "IAM-09",
     "title": "In SAP S/4HANA Cloud Public Edition, a user still sees sales organization B after a role was restricted to A. Why?",
     "title_ru": "В SAP S/4HANA Cloud Public Edition роль ограничили сбытовой организацией A. Почему пользователь по-прежнему видит заказы организации B?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "IAM apps and effective permissions",
     "level": "Advanced"
   },
@@ -1667,7 +1667,7 @@
     "id": "IAM-10",
     "title": "An upgrade adds a successor IAM app to a catalog in SAP BTP ABAP environment. How do you decide when to enable it?",
     "title_ru": "После обновления SAP BTP ABAP environment в каталоге появилась замена IAM-приложению. Когда её активировать?",
-    "topic": "Roles & authorizations",
+    "topic": "Security & IAM",
     "section": "IAM apps and effective permissions",
     "level": "Advanced"
   },
@@ -1771,7 +1771,7 @@
     "id": "LEAD-01",
     "title": "What belongs in a solution design document (SDD) for an ABAP extension?",
     "title_ru": "Что включить в описание решения (SDD) для расширения ABAP?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "SDD, acceptance and estimates",
     "level": "Core"
   },
@@ -1779,7 +1779,7 @@
     "id": "LEAD-02",
     "title": "How do you turn “support mass approval” into acceptance criteria?",
     "title_ru": "Как превратить требование «поддержать массовое согласование» в критерии приёмки?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "SDD, acceptance and estimates",
     "level": "Core"
   },
@@ -1787,7 +1787,7 @@
     "id": "LEAD-03",
     "title": "What would you include in an estimate for a new SAP interface?",
     "title_ru": "Что включить в оценку работ по новому интерфейсу SAP?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "SDD, acceptance and estimates",
     "level": "Core"
   },
@@ -1795,7 +1795,7 @@
     "id": "LEAD-04",
     "title": "How do you split an ABAP refactoring so a reviewer can verify each step?",
     "title_ru": "Как разделить рефакторинг ABAP, чтобы ревьюер мог проверить каждый шаг?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Code review and mentoring",
     "level": "Applied"
   },
@@ -1803,7 +1803,7 @@
     "id": "LEAD-05",
     "title": "During code review, what would make you block a bulk order update?",
     "title_ru": "Из-за чего на ревью стоит остановить массовое изменение заказов?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Code review and mentoring",
     "level": "Applied"
   },
@@ -1811,7 +1811,7 @@
     "id": "LEAD-06",
     "title": "How can a review comment teach a developer to fix a performance issue?",
     "title_ru": "Как через замечание на ревью научить разработчика находить причину замедления?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Code review and mentoring",
     "level": "Applied"
   },
@@ -1819,7 +1819,7 @@
     "id": "LEAD-07",
     "title": "When would you write an architecture decision record (ADR) alongside the SDD?",
     "title_ru": "Когда к описанию решения стоит добавить запись об архитектурном решении (ADR)?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Decisions, dependencies and handover",
     "level": "Applied"
   },
@@ -1827,7 +1827,7 @@
     "id": "LEAD-08",
     "title": "A new mandatory validation appears mid-sprint. How do you handle the scope change?",
     "title_ru": "В середине спринта появилась обязательная проверка. Как изменить план?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Decisions, dependencies and handover",
     "level": "Applied"
   },
@@ -1835,7 +1835,7 @@
     "id": "LEAD-09",
     "title": "How would you coordinate a contract change across ABAP, UI and integration teams?",
     "title_ru": "Как согласовать изменение контракта между командами ABAP, интерфейса и интеграции?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Decisions, dependencies and handover",
     "level": "Advanced"
   },
@@ -1843,7 +1843,7 @@
     "id": "LEAD-10",
     "title": "The release test is green, but finance reports a tax mismatch. Who decides whether to proceed?",
     "title_ru": "Тест выпуска прошёл, но бухгалтерия нашла расхождение в сумме налога. Кто решает, можно ли выпускать изменение?",
-    "topic": "Technical leadership",
+    "topic": "Technical leadership & delivery",
     "section": "Decisions, dependencies and handover",
     "level": "Advanced"
   },
@@ -1851,7 +1851,7 @@
     "id": "MODEL-01",
     "title": "A new consumption entity exposes orders outside the user's sales organization. The base CDS has DCL. What do you investigate?",
     "title_ru": "Сервис показывает заказы чужой сбытовой организации, хотя на базовом представлении есть DCL. Что проверить?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
   },
@@ -1859,7 +1859,7 @@
     "id": "MODEL-02",
     "title": "An approver may update orders in organization A. Is checking the current instance sufficient to authorize a move to B?",
     "title_ru": "Пользователь может менять заказы организации A. Достаточно ли проверки прав на текущий экземпляр для переноса заказа из A в B?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
   },
@@ -1867,7 +1867,7 @@
     "id": "MODEL-03",
     "title": "A custom query returns only authorized rows but an unrestricted total count. Is it secure?",
     "title_ru": "Собственный запрос возвращает разрешённые строки, но считает все записи. Безопасно ли это?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Custom queries & virtual elements",
     "level": "Applied"
   },
@@ -1875,7 +1875,7 @@
     "id": "MODEL-04",
     "title": "A query-provider filter cannot be converted to simple ranges. A developer catches the exception and returns everything. What is the correction?",
     "title_ru": "Фильтр не преобразуется в простые диапазоны. Обработчик подавил исключение и вернул все строки. Как исправить?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Custom queries & virtual elements",
     "level": "Advanced"
   },
@@ -1883,7 +1883,7 @@
     "id": "MODEL-05",
     "title": "A paged custom entity repeats some rows after an insertion. How would you make the contract predictable?",
     "title_ru": "После вставки в списке custom entity повторяются строки на соседних страницах. Что изменить?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Custom queries & virtual elements",
     "level": "Advanced"
   },
@@ -1891,7 +1891,7 @@
     "id": "MODEL-06",
     "title": "Adding a language-dependent text association doubles order totals. Would DISTINCT be a good fix?",
     "title_ru": "После добавления текстов на разных языках суммы удвоились. Поможет ли DISTINCT?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Applied"
   },
@@ -1899,7 +1899,7 @@
     "id": "MODEL-07",
     "title": "A CDS report sums 100 EUR and 100 USD into 200. What should the model and service do?",
     "title_ru": "Отчёт CDS сложил 100 EUR и 100 USD и показал 200. Как исправить расчёт?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Analytics, amounts & aggregation",
     "level": "Applied"
   },
@@ -1907,7 +1907,7 @@
     "id": "MODEL-08",
     "title": "A transactional projection needs a calculated field that its provider contract does not permit. How do you redesign it?",
     "title_ru": "Контракт транзакционной проекции запрещает нужное вычисляемое поле. Куда перенести расчёт?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Projections, annotations & evolution",
     "level": "Advanced"
   },
@@ -1915,7 +1915,7 @@
     "id": "MODEL-09",
     "title": "The business wants to sort a million-row list by a virtual element computed through a remote call. What would you propose?",
     "title_ru": "Миллион строк нужно сортировать по виртуальному полю из внешнего сервиса. Что предложить?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Custom queries & virtual elements",
     "level": "Advanced"
   },
@@ -1923,7 +1923,7 @@
     "id": "MODEL-10",
     "title": "Two rows in a service share the declared CDS key after a join. Why is this more than a display issue?",
     "title_ru": "После JOIN две строки сервиса получили одинаковый ключ CDS. Чем это опасно?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Entities, keys & relationships",
     "level": "Applied"
   },
@@ -1931,7 +1931,7 @@
     "id": "MODEL-11",
     "title": "A value help reveals customer names that the order list hides. Where should the fix live?",
     "title_ru": "Список выбора (value help) показывает имена клиентов, которых нельзя видеть в заказах. Где исправить доступ?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
   },
@@ -1939,7 +1939,7 @@
     "id": "MODEL-12",
     "title": "A batch job asks to use privileged EML because normal authorization rejects it. How do you evaluate the request?",
     "title_ru": "Фоновому заданию не хватает прав. Как оценить предложение использовать PRIVILEGED в EML?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
   },
@@ -1947,7 +1947,7 @@
     "id": "MODEL-13",
     "title": "A developer uses IN LOCAL MODE in a helper to avoid feature checks. What makes the helper safe or unsafe?",
     "title_ru": "Метод использует IN LOCAL MODE и пропускает проверки доступности. Как оценить безопасность такого вызова?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
   },
@@ -1955,7 +1955,7 @@
     "id": "MODEL-14",
     "title": "A CDS unit test passes, but the same entity leaks data for a restricted user. What may the test be missing?",
     "title_ru": "Модульный тест CDS проходит, но пользователь видит лишние данные. Чего могло не хватить в тесте?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
   },
@@ -1963,7 +1963,7 @@
     "id": "MODEL-15",
     "title": "An integration user can access all tenants or clients through a custom read provider. What boundaries must be reviewed?",
     "title_ru": "Через собственный обработчик запросов учётная запись интеграции видит данные всех клиентов. Какие границы доступа проверить?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Advanced"
   },
@@ -1971,7 +1971,7 @@
     "id": "MODEL-16",
     "title": "A projection hides an operation, but another consumer can still call the base BO. Is hiding sufficient?",
     "title_ru": "Проекция не открывает операцию, но другой клиент может вызвать базовый объект. Достаточно ли этого ограничения?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "DCL & authorization boundaries",
     "level": "Applied"
   },
@@ -1979,7 +1979,7 @@
     "id": "MODEL-17",
     "title": "A released entity gains a new field that is expensive and sensitive. Is an additive change automatically safe?",
     "title_ru": "В выпущенную сущность добавляют конфиденциальное поле с дорогим расчётом. Безопасно ли такое изменение?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Projections, annotations & evolution",
     "level": "Advanced"
   },
@@ -1987,7 +1987,7 @@
     "id": "MODEL-18",
     "title": "An analytical requirement is added to a transactional BO. Would you put every aggregate into its projection?",
     "title_ru": "Нужна аналитика по транзакционному объекту. Стоит ли переносить все итоги в его проекцию?",
-    "topic": "CDS modeling & security",
+    "topic": "CDS data models",
     "section": "Analytics, amounts & aggregation",
     "level": "Advanced"
   },
@@ -2364,7 +2364,7 @@
     "title": "How do you prove optimistic concurrency rather than merely calling the same update twice?",
     "title_ru": "Как проверить оптимистическую блокировку при одновременном редактировании?",
     "topic": "ABAP Unit & ATC",
-    "section": "Security & concurrency tests",
+    "section": "Access and concurrency tests",
     "level": "Advanced"
   },
   {
@@ -2859,7 +2859,7 @@
     "id": "RICEFW-01",
     "title": "What does RICEFW mean, and how would you scope a deliverable?",
     "title_ru": "Что означает RICEFW и как оценить объём работ?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Core"
   },
@@ -2867,7 +2867,7 @@
     "id": "RICEFW-02",
     "title": "How do you choose between a standard API, IDoc, migration tooling, and BDC?",
     "title_ru": "Когда выбрать стандартный API, IDoc, инструмент миграции или BDC?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Applied"
   },
@@ -2875,7 +2875,7 @@
     "id": "RICEFW-03",
     "title": "How do BAdIs, customer exits, and user exits differ?",
     "title_ru": "Чем отличаются BAdI, customer exit и user exit?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Enhancements & forms",
     "level": "Core"
   },
@@ -2883,7 +2883,7 @@
     "id": "RICEFW-04",
     "title": "What is the difference between implicit and explicit enhancement options?",
     "title_ru": "Чем неявные точки расширения (implicit enhancement options) отличаются от явных (explicit)?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Enhancements & forms",
     "level": "Core"
   },
@@ -2891,7 +2891,7 @@
     "id": "RICEFW-05",
     "title": "How would you design a reliable interface?",
     "title_ru": "Как спроектировать надёжный интерфейс интеграции?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Advanced"
   },
@@ -2899,7 +2899,7 @@
     "id": "RICEFW-06",
     "title": "How would you troubleshoot a failed IDoc in a classic system?",
     "title_ru": "Как исследовать ошибочный IDoc в классической системе?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Applied"
   },
@@ -2907,7 +2907,7 @@
     "id": "RICEFW-07",
     "title": "What makes a data conversion safe and supportable?",
     "title_ru": "Что делает перенос данных безопасным и удобным в сопровождении?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Advanced"
   },
@@ -2915,7 +2915,7 @@
     "id": "RICEFW-08",
     "title": "How do you choose between SAPscript, Smart Forms, and Adobe output forms?",
     "title_ru": "Как выбрать SAPscript, Smart Forms или печатные формы Adobe?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Enhancements & forms",
     "level": "Applied"
   },
@@ -2923,7 +2923,7 @@
     "id": "RICEFW-09",
     "title": "How do classic Workflow, Flexible Workflow, and SAP Build Process Automation differ?",
     "title_ru": "Чем отличаются классический SAP Business Workflow, Flexible Workflow и SAP Build Process Automation?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Core"
   },
@@ -2931,7 +2931,7 @@
     "id": "RICEFW-10",
     "title": "What are a workflow container, task, work item, and agent?",
     "title_ru": "Что такое workflow container, task, work item и agent?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Core"
   },
@@ -2939,7 +2939,7 @@
     "id": "RICEFW-11",
     "title": "How should a RAP submit action start an approval process reliably?",
     "title_ru": "Как действие RAP Submit должно надёжно запускать процесс согласования?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Advanced"
   },
@@ -2947,7 +2947,7 @@
     "id": "RICEFW-12",
     "title": "How do you handle duplicate events, stale approvals, and callback retries?",
     "title_ru": "Как обработать дубли событий, устаревшие решения согласования и повторные обратные вызовы?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Advanced"
   },
@@ -2955,7 +2955,7 @@
     "id": "RICEFW-13",
     "title": "How would you diagnose a workflow that did not start or is stuck?",
     "title_ru": "Как исследовать workflow, который не стартовал или завис?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Applied"
   },
@@ -2963,7 +2963,7 @@
     "id": "RICEFW-14",
     "title": "How would you test a workflow or enhancement end to end?",
     "title_ru": "Как проверить workflow или расширение целиком?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Workflow & approval lifecycle",
     "level": "Advanced"
   },
@@ -2971,7 +2971,7 @@
     "id": "RICEFW-15",
     "title": "Which S/4HANA changes can affect existing ABAP developments?",
     "title_ru": "Какие изменения в S/4HANA затрагивают существующий код ABAP?",
-    "topic": "Enhancements & workflow",
+    "topic": "BAdIs & workflow",
     "section": "Scoping, interfaces & migration",
     "level": "Applied"
   },
@@ -2979,7 +2979,7 @@
     "id": "SQL-01",
     "title": "How do ABAP SQL, Native SQL, CDS, and AMDP differ?",
     "title_ru": "Чем отличаются ABAP SQL, Native SQL, CDS и AMDP?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Core"
   },
@@ -2987,7 +2987,7 @@
     "id": "SQL-02",
     "title": "What is the empty-table trap in FOR ALL ENTRIES?",
     "title_ru": "В чём опасность пустой таблицы в FOR ALL ENTRIES?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
   },
@@ -2995,7 +2995,7 @@
     "id": "SQL-03",
     "title": "When would you use a join instead of FOR ALL ENTRIES?",
     "title_ru": "Когда выбрать JOIN вместо FOR ALL ENTRIES?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
   },
@@ -3003,7 +3003,7 @@
     "id": "SQL-04",
     "title": "How can a LEFT OUTER JOIN accidentally behave like an inner join?",
     "title_ru": "Почему LEFT OUTER JOIN иногда возвращает тот же результат, что и INNER JOIN?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
   },
@@ -3011,7 +3011,7 @@
     "id": "SQL-05",
     "title": "What is the difference between SQL NULL and an ABAP initial value?",
     "title_ru": "Чем SQL NULL отличается от начального значения поля в ABAP?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Core"
   },
@@ -3019,7 +3019,7 @@
     "id": "SQL-06",
     "title": "How do GROUP BY, WHERE, and HAVING work together?",
     "title_ru": "Как вместе работают GROUP BY, WHERE и HAVING?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Core"
   },
@@ -3027,7 +3027,7 @@
     "id": "SQL-07",
     "title": "What do cardinality and uniqueness mean for join correctness?",
     "title_ru": "Как кардинальность и уникальность влияют на результат JOIN?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Applied"
   },
@@ -3035,7 +3035,7 @@
     "id": "SQL-08",
     "title": "Does SELECT SINGLE return a predictable first row?",
     "title_ru": "Возвращает ли SELECT SINGLE предсказуемую первую строку?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Core"
   },
@@ -3043,7 +3043,7 @@
     "id": "SQL-09",
     "title": "What do you optimize first in a slow data selection?",
     "title_ru": "С чего начать оптимизацию медленной выборки?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Measurement, buffering & data design",
     "level": "Applied"
   },
@@ -3051,7 +3051,7 @@
     "id": "SQL-10",
     "title": "Which tools help locate ABAP, database, and memory performance problems?",
     "title_ru": "Какие инструменты помогают найти проблемы производительности ABAP, базы и памяти?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Measurement, buffering & data design",
     "level": "Applied"
   },
@@ -3059,7 +3059,7 @@
     "id": "SQL-11",
     "title": "Does SAP HANA remove the need for indexes and performance tuning?",
     "title_ru": "Устраняет ли SAP HANA необходимость в индексах и оптимизации?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Measurement, buffering & data design",
     "level": "Applied"
   },
@@ -3067,7 +3067,7 @@
     "id": "SQL-12",
     "title": "When is table buffering appropriate?",
     "title_ru": "Когда стоит использовать буферизацию таблиц в ABAP?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Measurement, buffering & data design",
     "level": "Applied"
   },
@@ -3075,7 +3075,7 @@
     "id": "SQL-13",
     "title": "What are normalization and denormalization, and how do they affect ABAP design?",
     "title_ru": "Как нормализация и денормализация влияют на модель данных в ABAP?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Measurement, buffering & data design",
     "level": "Core"
   },
@@ -3083,7 +3083,7 @@
     "id": "SQL-14",
     "title": "When is AMDP justified, and what risks must you address?",
     "title_ru": "Когда AMDP оправдан и какие риски нужно учесть?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Advanced"
   },
@@ -3091,7 +3091,7 @@
     "id": "SQL-15",
     "title": "AMDP procedure or CDS table function: what is the difference, and when would you use each?",
     "title_ru": "Когда выбрать процедуру AMDP, а когда табличную функцию CDS?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Applied"
   },
@@ -3099,7 +3099,7 @@
     "id": "SQL-16",
     "title": "What do window functions do in ABAP SQL, and when are they useful?",
     "title_ru": "Что делают оконные функции в ABAP SQL и когда они полезны?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Selection, joins & result semantics",
     "level": "Core"
   },
@@ -3107,7 +3107,7 @@
     "id": "SQL-17",
     "title": "A large report still runs out of memory with PACKAGE SIZE. What do you check?",
     "title_ru": "Большой отчёт исчерпывает память даже с PACKAGE SIZE. Что проверить?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "Measurement, buffering & data design",
     "level": "Applied"
   },
@@ -3115,7 +3115,7 @@
     "id": "SQLX-01",
     "title": "A CDS table function joins client-dependent purchasing data in SQLScript, writes a helper table, and assumes the outer CDS DCL protects every internal read. Would you approve it?",
     "title_ru": "Табличная функция CDS соединяет в SQLScript данные закупок из зависимых от манданта таблиц, пишет во вспомогательную таблицу и полагается на внешний DCL. Одобрите такой код?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Advanced"
   },
@@ -3123,7 +3123,7 @@
     "id": "SQLX-02",
     "title": "A report transfers one million item rows to ABAP to calculate totals. A rewrite uses AMDP but doubles amounts after a text join. Which implementation would you recommend?",
     "title_ru": "Отчёт передаёт в ABAP миллион позиций для расчёта итогов. Вариант на AMDP удваивает суммы после соединения с текстами. Что выбрать?",
-    "topic": "SQL & HANA performance",
+    "topic": "ABAP SQL & performance",
     "section": "CDS, AMDP & pushdown",
     "level": "Advanced"
   },
@@ -3364,7 +3364,7 @@
     "title": "What security tests would you include?",
     "title_ru": "Какие проверки безопасности нужно включить?",
     "topic": "ABAP Unit & ATC",
-    "section": "Security & concurrency tests",
+    "section": "Access and concurrency tests",
     "level": "Applied"
   },
   {
@@ -3372,7 +3372,7 @@
     "title": "How do you test concurrency and rollback?",
     "title_ru": "Как тестировать конкурентные изменения и ROLLBACK?",
     "topic": "ABAP Unit & ATC",
-    "section": "Security & concurrency tests",
+    "section": "Access and concurrency tests",
     "level": "Advanced"
   },
   {

@@ -22,6 +22,7 @@ function applyTheme(choice,saveChoice=false,animate=false){
  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('theme-changing');clearTimeout(themeTransitionTimer);themeTransitionTimer=setTimeout(()=>document.documentElement.classList.remove('theme-changing'),240);}
  const root=document.documentElement;root.dataset.themeChoice=choice;
  root.dataset.theme=choice==='system'?(themeMedia.matches?'dark':'light'):choice;
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--surface').trim();
  const dark=root.dataset.theme==='dark';$('themeSwitch').setAttribute('aria-checked',String(dark));$('themeSwitch').title=dark?'Switch to light theme':'Switch to dark theme';$('systemTheme').checked=choice==='system';syncDiagramTheme();
  if(saveChoice)saveOptional('abap-studio-theme-v1',choice);
 }
@@ -46,7 +47,13 @@ function captureQuestionReturn(){
 function returnToQuestions(q){
  if(learningCollection){jobCollections.study(learningCollection.id,false);focusDestination(q.id);return;}
  activeLearningPath='';
- if(!questionReturn){openTopic(q.topic,q.section);focusDestination(q.id);return;}
+ if(!questionReturn){
+  const ids=topicSequence(q.topic),key=ids.join(',');
+  if(answerDefault==='answers')answerWindows.set(key,Math.max(answerWindows.get(key)||20,Math.ceil((ids.indexOf(q.id)+1)/20)*20));
+  openTopic(q.topic,'','all');
+  focusDestination(q.id);
+  return;
+ }
  const origin=questionReturn;mode='learn';prefs.learn={...origin.prefs};libraryList=origin.libraryList;savedOnly=origin.savedOnly;lessonLibrary=origin.lessonLibrary;questionFromSearch=false;
  const index=origin.ids.indexOf(q.id),windowKey=origin.ids.join(',');
  if(answerDefault==='answers'&&index>=0)answerWindows.set(windowKey,Math.max(answerWindows.get(windowKey)||20,Math.ceil((index+1)/20)*20));
@@ -59,9 +66,11 @@ function returnToQuestions(q){
  }
 }
 function openSavedQuestions(){learningCollection=null;activeLearningPath='';lessonLibrary=false;storeFilters();mode='learn';savedOnly=true;libraryList=true;questionFromSearch=false;prefs.learn={search:'',topic:'',section:'',scope:'all',selection:'all'};document.querySelector('aside').classList.remove('nav-open');$('menuToggle').setAttribute('aria-expanded','false');restoreFilters();render();routeSelection();focusDestination();}
+// The router owns #q-ID. A different element ID prevents native fragment navigation
+// from taking focus or scrolling away from a control at the end of a streamed response.
 function focusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
- return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="q-${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span>${questionActions(q)}</div><h2 tabindex="-1">${esc(q.question)}</h2>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
+ return `<div class="question-routebar"><button id="questionTopic">&larr; Back to questions</button>${questionFromSearch?'<button id="backSearch">Search results</button>':''}</div><section class="question-group"><article class="card focused-card" id="answer-${q.id}" data-answer-id="${q.id}"><div class="meta"><span>${q.id} &middot; ${esc(q.topicTitle)} ${learningBadge(q)}</span><div class="detail-tools">${reader.compareButton(q.id,true)}${questionActions(q)}</div></div><h2 tabindex="-1">${esc(q.question)}</h2>${activePathFor(q)?learningContext(q):''}${answer(q)}${activePathFor(q)?'':learningContext(q)}${learningCheckpoint(q)}${reader.relatedLinks(q)}${questionReferences(q)}<footer class="question-next-actions"><button data-practice-question="${q.id}">Practice this question</button><div class="route-controls"><button id="previousQuestion" ${position===0?'disabled':''} aria-label="Previous question">&larr;</button><span class="route-position">${position+1} / ${sequence.length}</span><button id="nextQuestion" class="primary" ${position===sequence.length-1?'disabled':''}>${next?'Next question: '+esc(next.question):'End of this sequence'} &rarr;</button></div></footer></article></section>`;
 }
 function bindFocusedQuestion(q){
  const sequence=questionSequence(q),position=sequence.indexOf(q.id),next=byId.get(sequence[position+1]);
@@ -71,7 +80,7 @@ function bindFocusedQuestion(q){
  if($('backSearch'))$('backSearch').onclick=()=>openGlobalSearch($('backSearch'));
 }
 function syncCalmView(){
- const main=$('mainContent'),qs=mode==='learn'?filtered():[],exact=mode==='learn'&&qs.length===1&&byId.has($('search').value.trim().toUpperCase());
+ const main=$('mainContent'),exact=mode==='learn'&&$('view').querySelector('.focused-card');
  main.classList.toggle('single-question',!!exact);
  document.body.classList.toggle('practice-focus',mode==='train'&&!!activeSession&&!activeSession.done);
  main.classList.toggle('is-catalog',mode==='learn'&&!lessonLibrary&&!savedOnly&&!libraryList&&!$('topic').value&&!$('search').value.trim());
@@ -83,14 +92,15 @@ function syncCalmView(){
  document.querySelectorAll('[data-open-question]').forEach(a=>{if(learningCollection)a.href='#q-'+a.dataset.openQuestion+'&collection='+encodeURIComponent(learningCollection.id);a.onclick=e=>{if(!isPlainLinkClick(e))return;e.preventDefault();activeLearningPath='';openQuestion(a.dataset.openQuestion);};});
  if($('continueReading'))$('continueReading').onclick=()=>openQuestion(lastQuestion);
  bindLearningControls();
+ reader.sync({question:exact?byId.get(exact.dataset.answerId):null,catalog:main.classList.contains('is-catalog'),saved:savedOnly,reading:mode==='learn'});
 }
 const appBar=document.querySelector('.app-bar');
-const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':'Reading preferences');optionsButton.title='Reading preferences';optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML='<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg><span class="reading-title">Reading</span> <span id="focusIndicator">· Focus</span>';
+const optionsButton=document.createElement('button');optionsButton.id='readingOptions';optionsButton.setAttribute('aria-label',studioLocale==='ru'?'Чтение и размер текста':'Reading preferences');optionsButton.title=optionsButton.getAttribute('aria-label');optionsButton.setAttribute('aria-haspopup','dialog');optionsButton.innerHTML='<svg class="type-icon" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 15 6 3l5 12M3 11h6m4.5-3.5Q19 5 19 10v5m0-4c-9-1-6.5 7.5 0 2.5"/></svg><span class="reading-title">Reading</span>';
 appBar.insertBefore(optionsButton,$('backToTop'));
 const themeSwitch=document.createElement('button');themeSwitch.id='themeSwitch';themeSwitch.className='theme-switch';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label','Dark theme');themeSwitch.setAttribute('aria-checked','false');
 themeSwitch.innerHTML='<span class="theme-thumb" aria-hidden="true"></span><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.7 8.7 0 1 0 20.5 13Z"/></svg>';
 appBar.insertBefore(themeSwitch,$('backToTop'));themeSwitch.onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true,true);
-const home=document.createElement('button');home.className='focus-home';home.textContent='← Topics';home.onclick=()=>openTopic('');appBar.append(home);
+
 $('readingOptions').onclick=()=>$('readingDialog').showModal();$('closeReading').onclick=()=>$('readingDialog').close();
 $('readingDialog').addEventListener('close',()=>$('readingOptions').focus({preventScroll:true}));
 $('readingSize').onchange=()=>{readingPreference.size=$('readingSize').value;applyReading(true);};

@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "EMLX-01",
+    "group": "eml",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "RAP-08",
+      "RAP-07"
+    ],
+    "en": {
+      "title": "Look up the ticket owner",
+      "task": "Use READ ENTITIES on zi_ticket, alias Ticket, with TicketId = ticket_no. Capture FAILED and REPORTED. Return TicketId and Agent in result, or an empty table if the ticket is missing.",
+      "hint": "Use FIELDS ( TicketId Agent ) WITH VALUE #( ( ... ) ). Copy namesake fields from the RESULT table with CORRESPONDING.",
+      "why": "READ returns a table even for a single key. A missing key appears in FAILED. A ticket with an empty Agent still has a result row.",
+      "probe": "Why could a SELECT on the persistence table disagree with this read?"
+    },
+    "ru": {
+      "title": "Кто отвечает за заявку",
+      "task": "Через READ ENTITIES прочитайте из zi_ticket, псевдоним Ticket, заявку с TicketId = ticket_no. Получите FAILED и REPORTED. Верните в result поля TicketId и Agent. Если заявки нет, верните пустую таблицу.",
+      "hint": "Используйте FIELDS ( TicketId Agent ) WITH VALUE #( ( ... ) ). Перенесите одноимённые поля из таблицы RESULT через CORRESPONDING.",
+      "why": "Даже для одного ключа READ возвращает таблицу. Отсутствующий ключ попадает в FAILED. Заявка с пустым полем Agent даёт строку результата.",
+      "probe": "Почему SELECT из таблицы хранения может дать другой результат?"
+    },
+    "types": {
+      "ty_ticket": {
+        "ticketid": "i",
+        "agent": "string",
+        "priority": "i"
+      },
+      "ty_owner": {
+        "ticketid": "i",
+        "agent": "string"
+      }
+    },
+    "inputs": {
+      "zi_ticket": "ty_ticket[]",
+      "ticket_no": "i"
+    },
+    "output": "ty_owner[]",
+    "solution": "READ ENTITIES OF zi_ticket\n  ENTITY Ticket\n    FIELDS ( TicketId Agent )\n    WITH VALUE #( ( TicketId = ticket_no ) )\n    RESULT DATA(lt_tickets)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nresult = CORRESPONDING #( lt_tickets ).",
+    "cases": [
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 42,
+              "agent": "Rao",
+              "priority": 2
+            },
+            {
+              "ticketid": 7,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 18,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 7
+        },
+        "out": [
+          {
+            "ticketid": 7,
+            "agent": "Kim"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [],
+          "ticket_no": 11
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 5,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 1
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 1,
+              "agent": "Patel",
+              "priority": 3
+            },
+            {
+              "ticketid": 2,
+              "agent": "Li",
+              "priority": 0
+            }
+          ],
+          "ticket_no": 2
+        },
+        "out": [
+          {
+            "ticketid": 2,
+            "agent": "Li"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 8,
+              "agent": "",
+              "priority": 0
+            },
+            {
+              "ticketid": 120,
+              "agent": "Ahn",
+              "priority": 2
+            }
+          ],
+          "ticket_no": 8
+        },
+        "out": [
+          {
+            "ticketid": 8,
+            "agent": ""
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 9,
+              "agent": "Wong",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 9
+        },
+        "out": [
+          {
+            "ticketid": 9,
+            "agent": "Wong"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 13,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 12,
+              "agent": "Fern",
+              "priority": 1
+            },
+            {
+              "ticketid": 3,
+              "agent": "Kim",
+              "priority": 2
+            }
+          ],
+          "ticket_no": 13
+        },
+        "out": [
+          {
+            "ticketid": 13,
+            "agent": "Kim"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 6,
+              "agent": "Berg",
+              "priority": 3
+            },
+            {
+              "ticketid": 19,
+              "agent": "",
+              "priority": 1
+            },
+            {
+              "ticketid": 35,
+              "agent": "Ray",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 35
+        },
+        "out": [
+          {
+            "ticketid": 35,
+            "agent": "Ray"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EMLX-02",
+    "group": "eml",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "RAP-07",
+      "RAP-22",
+      "SRAP-05"
+    ],
+    "en": {
+      "title": "Check a queue of ticket numbers",
+      "task": "The keys in lt_keys are already unique. Read them in one READ ENTITIES request to zi_ticket, alias Ticket. Capture FAILED and REPORTED. Set result-found to the number of returned tickets and result-missing to the number of failed keys.",
+      "hint": "Use WITH CORRESPONDING #( lt_keys ) to build the request. The Ticket component of FAILED is a table.",
+      "why": "Found and missing keys can coexist in one response. Counting RESULT and FAILED separately keeps partial success visible even when no messages are reported.",
+      "probe": "Why might the number of messages differ from the number of failed keys?"
+    },
+    "ru": {
+      "title": "Проверка списка номеров заявок",
+      "task": "Ключи в lt_keys уже уникальны. Прочитайте их одним READ ENTITIES для zi_ticket, псевдоним Ticket. Получите FAILED и REPORTED. В result-found запишите число найденных заявок, в result-missing — число ключей из FAILED.",
+      "hint": "Сформируйте запрос через WITH CORRESPONDING #( lt_keys ). Компонент Ticket в FAILED содержит таблицу.",
+      "why": "В одном ответе могут быть найденные и отсутствующие ключи. Отдельный подсчёт строк RESULT и FAILED показывает частичный успех даже при отсутствии сообщений.",
+      "probe": "Почему число сообщений может отличаться от числа ключей в FAILED?"
+    },
+    "types": {
+      "ty_ticket": {
+        "ticketid": "i",
+        "agent": "string",
+        "priority": "i"
+      },
+      "ty_key": {
+        "ticketid": "i"
+      },
+      "ty_counts": {
+        "found": "i",
+        "missing": "i"
+      }
+    },
+    "inputs": {
+      "zi_ticket": "ty_ticket[]",
+      "lt_keys": "ty_key[]"
+    },
+    "output": "ty_counts",
+    "solution": "READ ENTITIES OF zi_ticket\n  ENTITY Ticket\n    FIELDS ( TicketId )\n    WITH CORRESPONDING #( lt_keys )\n    RESULT DATA(lt_tickets)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nresult = VALUE #( found   = lines( lt_tickets )\n                  missing = lines( ls_failed-ticket ) ).",
+    "cases": [
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 42,
+              "agent": "Rao",
+              "priority": 2
+            },
+            {
+              "ticketid": 7,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 18,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 42
+            },
+            {
+              "ticketid": 99
+            },
+            {
+              "ticketid": 7
+            },
+            {
+              "ticketid": 5
+            }
+          ]
+        },
+        "out": {
+          "found": 2,
+          "missing": 2
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [],
+          "lt_keys": [
+            {
+              "ticketid": 20
+            },
+            {
+              "ticketid": 8
+            }
+          ]
+        },
+        "out": {
+          "found": 0,
+          "missing": 2
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 5,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "lt_keys": []
+        },
+        "out": {
+          "found": 0,
+          "missing": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 1,
+              "agent": "Patel",
+              "priority": 3
+            },
+            {
+              "ticketid": 2,
+              "agent": "Li",
+              "priority": 0
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 2
+            },
+            {
+              "ticketid": 1
+            }
+          ]
+        },
+        "out": {
+          "found": 2,
+          "missing": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 8,
+              "agent": "",
+              "priority": 0
+            },
+            {
+              "ticketid": 120,
+              "agent": "Ahn",
+              "priority": 2
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 120
+            },
+            {
+              "ticketid": 7
+            }
+          ]
+        },
+        "out": {
+          "found": 1,
+          "missing": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 9,
+              "agent": "Wong",
+              "priority": 1
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 3
+            },
+            {
+              "ticketid": 5
+            },
+            {
+              "ticketid": 11
+            }
+          ]
+        },
+        "out": {
+          "found": 0,
+          "missing": 3
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 13,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 12,
+              "agent": "Fern",
+              "priority": 1
+            },
+            {
+              "ticketid": 3,
+              "agent": "Kim",
+              "priority": 2
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 13
+            },
+            {
+              "ticketid": 12
+            },
+            {
+              "ticketid": 3
+            },
+            {
+              "ticketid": 50
+            }
+          ]
+        },
+        "out": {
+          "found": 3,
+          "missing": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 6,
+              "agent": "Berg",
+              "priority": 3
+            },
+            {
+              "ticketid": 19,
+              "agent": "",
+              "priority": 1
+            },
+            {
+              "ticketid": 35,
+              "agent": "Ray",
+              "priority": 1
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 6
+            },
+            {
+              "ticketid": 4
+            },
+            {
+              "ticketid": 3
+            },
+            {
+              "ticketid": 10
+            },
+            {
+              "ticketid": 19
+            }
+          ]
+        },
+        "out": {
+          "found": 2,
+          "missing": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "EMLX-03",
+    "group": "eml",
+    "level": "applied",
+    "minutes": 10,
+    "related": [
+      "RAP-03",
+      "RAP-22",
+      "SRAP-06"
+    ],
+    "en": {
+      "title": "Verify a priority change before save",
+      "task": "Use MODIFY ENTITIES on zi_ticket, alias Ticket, to set only Priority to new_priority for TicketId = ticket_no. Missing tickets and priorities outside 0–4 fail. An unassigned ticket can be updated with a warning. Capture FAILED and REPORTED on each request. On success use READ ENTITIES to return the full buffered ticket in result. On failure return an empty table. Do not commit.",
+      "hint": "Specify Priority in UPDATE FIELDS even for zero. Check FAILED before reading the same key with ALL FIELDS.",
+      "why": "A rejected update leaves the old ticket in the buffer. A warning in REPORTED can accompany a successful update. FAILED tells you whether to read back the new values.",
+      "probe": "What evidence would confirm persistence after a later save?"
+    },
+    "ru": {
+      "title": "Проверка приоритета до сохранения",
+      "task": "Через MODIFY ENTITIES для zi_ticket, псевдоним Ticket, измените только Priority на new_priority у заявки с TicketId = ticket_no. Изменение отклоняется, если заявки нет или приоритет вне диапазона 0–4. Заявка без ответственного обновляется с предупреждением. Получите FAILED и REPORTED для каждого запроса. При успехе прочитайте всю заявку из буфера через READ ENTITIES в result. При ошибке верните пустую таблицу. Не выполняйте фиксацию.",
+      "hint": "Включите Priority в UPDATE FIELDS даже для нуля. Проверьте FAILED, затем прочитайте тот же ключ с ALL FIELDS.",
+      "why": "После отказа в буфере остаются прежние данные заявки. Предупреждение в REPORTED возможно и при успехе. По FAILED можно определить, стоит ли читать новые значения.",
+      "probe": "Как после сохранения убедиться, что изменение записано в базу?"
+    },
+    "types": {
+      "ty_ticket": {
+        "ticketid": "i",
+        "agent": "string",
+        "priority": "i"
+      }
+    },
+    "inputs": {
+      "zi_ticket": "ty_ticket[]",
+      "ticket_no": "i",
+      "new_priority": "i"
+    },
+    "output": "ty_ticket[]",
+    "solution": "MODIFY ENTITIES OF zi_ticket\n  ENTITY Ticket\n    UPDATE FIELDS ( Priority )\n    WITH VALUE #( ( TicketId = ticket_no\n                    Priority = new_priority ) )\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nIF ls_failed-ticket IS NOT INITIAL.\n  RETURN.\nENDIF.\n\nREAD ENTITIES OF zi_ticket\n  ENTITY Ticket\n    ALL FIELDS WITH VALUE #( ( TicketId = ticket_no ) )\n    RESULT DATA(lt_tickets)\n  FAILED DATA(ls_read_failed)\n  REPORTED DATA(ls_read_reported).\n\nresult = CORRESPONDING #( lt_tickets ).",
+    "cases": [
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 42,
+              "agent": "Rao",
+              "priority": 2
+            },
+            {
+              "ticketid": 7,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 18,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 7,
+          "new_priority": 0
+        },
+        "out": [
+          {
+            "ticketid": 7,
+            "agent": "Kim",
+            "priority": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [],
+          "ticket_no": 11,
+          "new_priority": 2
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 5,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 5,
+          "new_priority": 5
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 1,
+              "agent": "Patel",
+              "priority": 3
+            },
+            {
+              "ticketid": 2,
+              "agent": "Li",
+              "priority": 0
+            }
+          ],
+          "ticket_no": 2,
+          "new_priority": 3
+        },
+        "out": [
+          {
+            "ticketid": 2,
+            "agent": "Li",
+            "priority": 3
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 8,
+              "agent": "",
+              "priority": 0
+            },
+            {
+              "ticketid": 120,
+              "agent": "Ahn",
+              "priority": 2
+            }
+          ],
+          "ticket_no": 8,
+          "new_priority": 1
+        },
+        "out": [
+          {
+            "ticketid": 8,
+            "agent": "",
+            "priority": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 9,
+              "agent": "Wong",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 9,
+          "new_priority": 1
+        },
+        "out": [
+          {
+            "ticketid": 9,
+            "agent": "Wong",
+            "priority": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 13,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 12,
+              "agent": "Fern",
+              "priority": 1
+            },
+            {
+              "ticketid": 3,
+              "agent": "Kim",
+              "priority": 2
+            }
+          ],
+          "ticket_no": 13,
+          "new_priority": 2
+        },
+        "out": [
+          {
+            "ticketid": 13,
+            "agent": "Kim",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 6,
+              "agent": "Berg",
+              "priority": 3
+            },
+            {
+              "ticketid": 19,
+              "agent": "",
+              "priority": 1
+            },
+            {
+              "ticketid": 35,
+              "agent": "Ray",
+              "priority": 1
+            }
+          ],
+          "ticket_no": 35,
+          "new_priority": 0
+        },
+        "out": [
+          {
+            "ticketid": 35,
+            "agent": "Ray",
+            "priority": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EMLX-04",
+    "group": "eml",
+    "level": "applied",
+    "minutes": 9,
+    "related": [
+      "SRAP-05",
+      "SRAP-06",
+      "RAP-22"
+    ],
+    "en": {
+      "title": "Reassign a batch of tickets",
+      "task": "Apply lt_changes in one MODIFY ENTITIES request to zi_ticket, alias Ticket. Update only Agent, including empty values. Keys are distinct. Missing tickets fail. Capture FAILED and REPORTED. Return the accepted and rejected request counts in result-updated and result-rejected.",
+      "hint": "Use UPDATE FIELDS ( Agent ) WITH CORRESPONDING #( lt_changes ). Count rejected keys in the Ticket component of FAILED.",
+      "why": "The field list restricts the change to Agent. An empty Agent removes the assignment. Each requested key contributes once to either the accepted or rejected count.",
+      "probe": "How would you distinguish a missing ticket from a denied update in a real response?"
+    },
+    "ru": {
+      "title": "Массовая смена ответственного",
+      "task": "Одним MODIFY ENTITIES для zi_ticket, псевдоним Ticket, примените lt_changes. Обновите только Agent, включая пустые значения. Ключи уникальны. Для отсутствующих заявок операция завершается ошибкой. Получите FAILED и REPORTED. Верните число принятых изменений в result-updated, а отклонённых — в result-rejected.",
+      "hint": "Используйте UPDATE FIELDS ( Agent ) WITH CORRESPONDING #( lt_changes ). Посчитайте строки компонента Ticket в FAILED.",
+      "why": "Список полей ограничивает изменение полем Agent. Пустое значение снимает назначение. Каждый ключ учитывается один раз среди принятых или отклонённых изменений.",
+      "probe": "Как в реальном ответе отличить отсутствие заявки от запрета на изменение?"
+    },
+    "types": {
+      "ty_ticket": {
+        "ticketid": "i",
+        "agent": "string",
+        "priority": "i"
+      },
+      "ty_owner": {
+        "ticketid": "i",
+        "agent": "string"
+      },
+      "ty_counts": {
+        "updated": "i",
+        "rejected": "i"
+      }
+    },
+    "inputs": {
+      "zi_ticket": "ty_ticket[]",
+      "lt_changes": "ty_owner[]"
+    },
+    "output": "ty_counts",
+    "solution": "MODIFY ENTITIES OF zi_ticket\n  ENTITY Ticket\n    UPDATE FIELDS ( Agent )\n    WITH CORRESPONDING #( lt_changes )\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nDATA(rejected) = lines( ls_failed-ticket ).\nresult = VALUE #( updated  = lines( lt_changes ) - rejected\n                  rejected = rejected ).",
+    "cases": [
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 42,
+              "agent": "Rao",
+              "priority": 2
+            },
+            {
+              "ticketid": 7,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 18,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "lt_changes": [
+            {
+              "ticketid": 42,
+              "agent": ""
+            },
+            {
+              "ticketid": 99,
+              "agent": "Iris"
+            },
+            {
+              "ticketid": 7,
+              "agent": "Via"
+            },
+            {
+              "ticketid": 5,
+              "agent": "Kato"
+            }
+          ]
+        },
+        "out": {
+          "updated": 2,
+          "rejected": 2
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [],
+          "lt_changes": [
+            {
+              "ticketid": 20,
+              "agent": ""
+            },
+            {
+              "ticketid": 8,
+              "agent": "Iris"
+            }
+          ]
+        },
+        "out": {
+          "updated": 0,
+          "rejected": 2
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 5,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "lt_changes": []
+        },
+        "out": {
+          "updated": 0,
+          "rejected": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 1,
+              "agent": "Patel",
+              "priority": 3
+            },
+            {
+              "ticketid": 2,
+              "agent": "Li",
+              "priority": 0
+            }
+          ],
+          "lt_changes": [
+            {
+              "ticketid": 2,
+              "agent": ""
+            },
+            {
+              "ticketid": 1,
+              "agent": "Iris"
+            }
+          ]
+        },
+        "out": {
+          "updated": 2,
+          "rejected": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 8,
+              "agent": "",
+              "priority": 0
+            },
+            {
+              "ticketid": 120,
+              "agent": "Ahn",
+              "priority": 2
+            }
+          ],
+          "lt_changes": [
+            {
+              "ticketid": 120,
+              "agent": ""
+            },
+            {
+              "ticketid": 7,
+              "agent": "Iris"
+            }
+          ]
+        },
+        "out": {
+          "updated": 1,
+          "rejected": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 9,
+              "agent": "Wong",
+              "priority": 1
+            }
+          ],
+          "lt_changes": [
+            {
+              "ticketid": 3,
+              "agent": ""
+            },
+            {
+              "ticketid": 5,
+              "agent": "Iris"
+            },
+            {
+              "ticketid": 11,
+              "agent": "Via"
+            }
+          ]
+        },
+        "out": {
+          "updated": 0,
+          "rejected": 3
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 13,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 12,
+              "agent": "Fern",
+              "priority": 1
+            },
+            {
+              "ticketid": 3,
+              "agent": "Kim",
+              "priority": 2
+            }
+          ],
+          "lt_changes": [
+            {
+              "ticketid": 13,
+              "agent": ""
+            },
+            {
+              "ticketid": 12,
+              "agent": "Iris"
+            },
+            {
+              "ticketid": 3,
+              "agent": "Via"
+            },
+            {
+              "ticketid": 50,
+              "agent": "Kato"
+            }
+          ]
+        },
+        "out": {
+          "updated": 3,
+          "rejected": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 6,
+              "agent": "Berg",
+              "priority": 3
+            },
+            {
+              "ticketid": 19,
+              "agent": "",
+              "priority": 1
+            },
+            {
+              "ticketid": 35,
+              "agent": "Ray",
+              "priority": 1
+            }
+          ],
+          "lt_changes": [
+            {
+              "ticketid": 6,
+              "agent": ""
+            },
+            {
+              "ticketid": 4,
+              "agent": "Iris"
+            },
+            {
+              "ticketid": 3,
+              "agent": "Via"
+            },
+            {
+              "ticketid": 10,
+              "agent": "Kato"
+            },
+            {
+              "ticketid": 19,
+              "agent": "Kim"
+            }
+          ]
+        },
+        "out": {
+          "updated": 2,
+          "rejected": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "EMLX-05",
+    "group": "eml",
+    "level": "advanced",
+    "minutes": 10,
+    "related": [
+      "RAP-07",
+      "RAP-10",
+      "RAP-18"
+    ],
+    "en": {
+      "title": "Correlate a new ticket with its response",
+      "task": "Create ls_ticket on zi_ticket, alias Ticket, with MODIFY ENTITIES. Supply all fields, including the TicketId assigned by the caller, and use request_id as %cid. Return the Ticket counts from MAPPED, FAILED and REPORTED as result-created, result-rejected and result-messages. A duplicate key fails with one message. A new ticket with no Agent succeeds with one warning.",
+      "hint": "Put %cid inside the VALUE row. List only business fields in CREATE FIELDS. Capture the three responses separately.",
+      "why": "MAPPED links a successful create to its request ID. REPORTED can contain a warning for a successful request, so count failed keys in FAILED. Saving is a separate step.",
+      "probe": "Why is %cid useful when a request creates several tickets?"
+    },
+    "ru": {
+      "title": "Связь новой заявки с ответом",
+      "task": "Через MODIFY ENTITIES создайте ls_ticket в zi_ticket, псевдоним Ticket. Передайте все поля, включая TicketId, который назначает вызывающая сторона, и задайте %cid из request_id. В result верните число строк Ticket из MAPPED, FAILED и REPORTED в полях created, rejected и messages. Дубликат ключа вызывает отказ и одно сообщение. Новая заявка без Agent создаётся с одним предупреждением.",
+      "hint": "Укажите %cid внутри строки VALUE. В CREATE FIELDS перечислите только бизнес-поля. Получите три ответа отдельно.",
+      "why": "MAPPED связывает созданную заявку с идентификатором запроса. REPORTED может содержать предупреждение и при успехе, поэтому отклонённые ключи считают в FAILED. Сохранение выполняется отдельно.",
+      "probe": "Чем полезен %cid при создании нескольких заявок за один запрос?"
+    },
+    "types": {
+      "ty_ticket": {
+        "ticketid": "i",
+        "agent": "string",
+        "priority": "i"
+      },
+      "ty_counts": {
+        "created": "i",
+        "rejected": "i",
+        "messages": "i"
+      }
+    },
+    "inputs": {
+      "zi_ticket": "ty_ticket[]",
+      "ls_ticket": "ty_ticket",
+      "request_id": "string"
+    },
+    "output": "ty_counts",
+    "solution": "MODIFY ENTITIES OF zi_ticket\n  ENTITY Ticket\n    CREATE FIELDS ( TicketId Agent Priority )\n    WITH VALUE #( ( %cid     = request_id\n                    TicketId = ls_ticket-ticketid\n                    Agent    = ls_ticket-agent\n                    Priority = ls_ticket-priority ) )\n  MAPPED DATA(ls_mapped)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nresult = VALUE #( created  = lines( ls_mapped-ticket )\n                  rejected = lines( ls_failed-ticket )\n                  messages = lines( ls_reported-ticket ) ).",
+    "cases": [
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 42,
+              "agent": "Rao",
+              "priority": 2
+            },
+            {
+              "ticketid": 7,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 18,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 19,
+            "agent": "Fritz",
+            "priority": 3
+          },
+          "request_id": "REQ17"
+        },
+        "out": {
+          "created": 1,
+          "rejected": 0,
+          "messages": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [],
+          "ls_ticket": {
+            "ticketid": 11,
+            "agent": "",
+            "priority": 1
+          },
+          "request_id": "REQ18"
+        },
+        "out": {
+          "created": 1,
+          "rejected": 0,
+          "messages": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 5,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 5,
+            "agent": "Lars",
+            "priority": 2
+          },
+          "request_id": "REQ19"
+        },
+        "out": {
+          "created": 0,
+          "rejected": 1,
+          "messages": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 1,
+              "agent": "Patel",
+              "priority": 3
+            },
+            {
+              "ticketid": 2,
+              "agent": "Li",
+              "priority": 0
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 90,
+            "agent": "Wei",
+            "priority": 0
+          },
+          "request_id": "REQ20"
+        },
+        "out": {
+          "created": 1,
+          "rejected": 0,
+          "messages": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 8,
+              "agent": "",
+              "priority": 0
+            },
+            {
+              "ticketid": 120,
+              "agent": "Ahn",
+              "priority": 2
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 120,
+            "agent": "Nye",
+            "priority": 3
+          },
+          "request_id": "REQ21"
+        },
+        "out": {
+          "created": 0,
+          "rejected": 1,
+          "messages": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 9,
+              "agent": "Wong",
+              "priority": 1
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 10,
+            "agent": "Lee",
+            "priority": 2
+          },
+          "request_id": "REQ22"
+        },
+        "out": {
+          "created": 1,
+          "rejected": 0,
+          "messages": 0
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 13,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 12,
+              "agent": "Fern",
+              "priority": 1
+            },
+            {
+              "ticketid": 3,
+              "agent": "Kim",
+              "priority": 2
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 12,
+            "agent": "Foo",
+            "priority": 0
+          },
+          "request_id": "REQ23"
+        },
+        "out": {
+          "created": 0,
+          "rejected": 1,
+          "messages": 1
+        }
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 6,
+              "agent": "Berg",
+              "priority": 3
+            },
+            {
+              "ticketid": 19,
+              "agent": "",
+              "priority": 1
+            },
+            {
+              "ticketid": 35,
+              "agent": "Ray",
+              "priority": 1
+            }
+          ],
+          "ls_ticket": {
+            "ticketid": 36,
+            "agent": "Berg",
+            "priority": 4
+          },
+          "request_id": "REQ24"
+        },
+        "out": {
+          "created": 1,
+          "rejected": 0,
+          "messages": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EMLX-06",
+    "group": "eml",
+    "level": "advanced",
+    "minutes": 9,
+    "related": [
+      "RAP-07",
+      "RAP-18",
+      "SRAP-05"
+    ],
+    "en": {
+      "title": "List unsuccessful ticket deletions",
+      "task": "The keys in lt_keys are already unique. Request deletion of all of them in one MODIFY ENTITIES statement for zi_ticket, alias Ticket. Only missing keys fail. Capture FAILED and REPORTED. Return the failed TicketId rows in result, sorted by TicketId ascending.",
+      "hint": "DELETE FROM takes a table of keys. Use CORRESPONDING for the request and for the failed Ticket rows, then sort result.",
+      "why": "A delete needs identity without an update field list. FAILED carries the rejected keys. Sorting explicitly avoids relying on the order of the response.",
+      "probe": "What should the transaction owner decide after a partial deletion?"
+    },
+    "ru": {
+      "title": "Неудачные удаления заявок",
+      "task": "Ключи в lt_keys уже уникальны. Одним MODIFY ENTITIES для zi_ticket, псевдоним Ticket, запросите удаление всех заявок по этим ключам. Ошибка возникает только для отсутствующих ключей. Получите FAILED и REPORTED. Верните в result строки с отклонёнными TicketId по возрастанию TicketId.",
+      "hint": "DELETE FROM принимает таблицу ключей. Примените CORRESPONDING к запросу и к строкам Ticket из FAILED, затем отсортируйте result.",
+      "why": "Для удаления достаточно идентификатора. FAILED содержит отклонённые ключи. Явная сортировка делает результат независимым от порядка строк ответа.",
+      "probe": "Какое решение предстоит принять владельцу транзакции при частичном удалении?"
+    },
+    "types": {
+      "ty_ticket": {
+        "ticketid": "i",
+        "agent": "string",
+        "priority": "i"
+      },
+      "ty_key": {
+        "ticketid": "i"
+      }
+    },
+    "inputs": {
+      "zi_ticket": "ty_ticket[]",
+      "lt_keys": "ty_key[]"
+    },
+    "output": "ty_key[]",
+    "solution": "MODIFY ENTITIES OF zi_ticket\n  ENTITY Ticket\n    DELETE FROM CORRESPONDING #( lt_keys )\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nresult = CORRESPONDING #( ls_failed-ticket ).\nSORT result BY ticketid.",
+    "cases": [
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 42,
+              "agent": "Rao",
+              "priority": 2
+            },
+            {
+              "ticketid": 7,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 18,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 42
+            },
+            {
+              "ticketid": 99
+            },
+            {
+              "ticketid": 7
+            },
+            {
+              "ticketid": 5
+            }
+          ]
+        },
+        "out": [
+          {
+            "ticketid": 5
+          },
+          {
+            "ticketid": 99
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [],
+          "lt_keys": [
+            {
+              "ticketid": 20
+            },
+            {
+              "ticketid": 8
+            }
+          ]
+        },
+        "out": [
+          {
+            "ticketid": 8
+          },
+          {
+            "ticketid": 20
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 5,
+              "agent": "Sol",
+              "priority": 1
+            }
+          ],
+          "lt_keys": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 1,
+              "agent": "Patel",
+              "priority": 3
+            },
+            {
+              "ticketid": 2,
+              "agent": "Li",
+              "priority": 0
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 2
+            },
+            {
+              "ticketid": 1
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 8,
+              "agent": "",
+              "priority": 0
+            },
+            {
+              "ticketid": 120,
+              "agent": "Ahn",
+              "priority": 2
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 120
+            },
+            {
+              "ticketid": 7
+            }
+          ]
+        },
+        "out": [
+          {
+            "ticketid": 7
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 9,
+              "agent": "Wong",
+              "priority": 1
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 3
+            },
+            {
+              "ticketid": 5
+            },
+            {
+              "ticketid": 11
+            }
+          ]
+        },
+        "out": [
+          {
+            "ticketid": 3
+          },
+          {
+            "ticketid": 5
+          },
+          {
+            "ticketid": 11
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 13,
+              "agent": "Kim",
+              "priority": 4
+            },
+            {
+              "ticketid": 12,
+              "agent": "Fern",
+              "priority": 1
+            },
+            {
+              "ticketid": 3,
+              "agent": "Kim",
+              "priority": 2
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 13
+            },
+            {
+              "ticketid": 12
+            },
+            {
+              "ticketid": 3
+            },
+            {
+              "ticketid": 50
+            }
+          ]
+        },
+        "out": [
+          {
+            "ticketid": 50
+          }
+        ]
+      },
+      {
+        "in": {
+          "zi_ticket": [
+            {
+              "ticketid": 6,
+              "agent": "Berg",
+              "priority": 3
+            },
+            {
+              "ticketid": 19,
+              "agent": "",
+              "priority": 1
+            },
+            {
+              "ticketid": 35,
+              "agent": "Ray",
+              "priority": 1
+            }
+          ],
+          "lt_keys": [
+            {
+              "ticketid": 6
+            },
+            {
+              "ticketid": 4
+            },
+            {
+              "ticketid": 3
+            },
+            {
+              "ticketid": 10
+            },
+            {
+              "ticketid": 19
+            }
+          ]
+        },
+        "out": [
+          {
+            "ticketid": 3
+          },
+          {
+            "ticketid": 4
+          },
+          {
+            "ticketid": 10
+          }
+        ]
+      }
+    ]
+  }
+]

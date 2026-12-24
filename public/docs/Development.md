@@ -7,14 +7,14 @@ The web build uses Python's standard library. Use Python 3.12 and Node.js 22.13 
 ```sh
 python -m venv .venv
 # Activate the virtual environment in your shell.
-python -m pip install --only-binary=:all: -r scripts/requirements-publishing.txt
+python -m pip install --only-binary=:all: -r scripts/requirements-checks.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 ```
 
 Use `npm.cmd` and `npx.cmd` on Windows if script execution policy blocks PowerShell launchers. Set `CHROME_PATH` to an installed Chrome executable for local diagnostics.
 
-The full requirements include the offline publishing toolchain. For the same Python checks as CI, install only `scripts/requirements-checks.txt` in a fresh environment. That set reads the existing PDF files. The [security guide](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/.github/SECURITY.md) documents the separate publishing environment.
+The checks use the same PDF reader as CI. To rebuild printable files or app icons, install `scripts/requirements-publishing.txt` in a separate environment for these tools. The [security guide](https://github.com/Rykhard/ABAP-Interview-Studio/blob/main/.github/SECURITY.md) explains the dependency review and trusted input requirements.
 
 ## Folders and outputs
 
@@ -30,6 +30,8 @@ Local checks and Pages use `dist/`. This ignored build includes the runtime work
 - For runtime matching, review [Job preparation](Job_Preparation.md). Use synthetic requirements for tests. Keep service bindings, private samples and browser exports out of Git.
 
 ## Build and preview
+
+To regenerate the SVG, ICO and touch icon from the open-book design, use `python scripts/build_icon.py`.
 
 Run `python scripts/build.py` after editing teaching material or illustrations. This refreshes the committed guides, diagrams, Anki decks, PDF files and HTML pages. The review date in `scripts/study_catalog.py` controls the default PDF metadata. The web build below also refreshes both README files without the PDF toolchain.
 

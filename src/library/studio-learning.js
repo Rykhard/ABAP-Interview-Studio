@@ -19,9 +19,10 @@ function learningLevel(q){return curriculum.questions[q.id].level;}
 function learningBadge(q){const level=learningLevels.get(learningLevel(q));return `<span class="learning-badge" title="${esc(learningText(level,'description'))}">${esc(learningText(level,'title'))}</span>`;}
 function saveLearningSettings(){saveOptional('abap-studio-learning-v1',JSON.stringify(learningSettings));}
 function markQuestionVisited(id){visitedQuestions.add(id);saveOptional('abap-studio-visited-v1',JSON.stringify([...visitedQuestions]));}
+const compareStudyIds=new Intl.Collator('en',{numeric:true}).compare;
 function orderedLearningQuestions(questions){
- return [...questions].sort((a,b)=>learningSettings.sort==='id'?a.id.localeCompare(b.id,undefined,{numeric:true}):
-  (learningPathRanks.get(a.id)??999)-(learningPathRanks.get(b.id)??999)||learningLevelOrder.indexOf(learningLevel(a))-learningLevelOrder.indexOf(learningLevel(b))||a.id.localeCompare(b.id,undefined,{numeric:true}));
+ return [...questions].sort((a,b)=>learningSettings.sort==='id'?compareStudyIds(a.id,b.id):
+  (learningPathRanks.get(a.id)??999)-(learningPathRanks.get(b.id)??999)||learningLevelOrder.indexOf(learningLevel(a))-learningLevelOrder.indexOf(learningLevel(b))||compareStudyIds(a.id,b.id));
 }
 function pathQuestionLink(id,path){return `<a href="#q-${id}&path=${path.topic}" data-open-question="${id}" data-learning-path="${path.topic}">${esc(byId.get(id).question)}</a>`;}
 function topicStartingPath(topic){
@@ -45,16 +46,18 @@ function catalogLevelStatus(){
  return level?`<div class="catalog-level-state"><span>Learning level: <strong>${esc(learningText(level,'title'))}</strong></span><button data-clear-catalog-level>Show all levels</button></div>`:'';
 }
 function activePathFor(q){const path=learningPaths.get(activeLearningPath);return path?.questionIds.includes(q.id)?path:null;}
+// Direct links use the same section order as the full topic. A saved list,
+// path or filtered view supplies its own order when it is the entry point.
+function topicSequence(topicId){
+ return topicById.get(topicId).sections.flatMap(section=>
+  orderedLearningQuestions(section.questionIds.map(id=>byId.get(id))).map(item=>item.id));
+}
 function questionSequence(q){
  if(learningCollection?.questionIds.includes(q.id))return jobCollections.sequence(learningCollection);
  const path=activePathFor(q);if(path)return path.questionIds;
  const selection=questionReturn?.ids?.filter(id=>byId.has(id));
  if(selection?.includes(q.id))return selection;
- const section=topicById.get(q.topic).sections.find(item=>item.id===q.section);
- // Preserve the return selection, including level, when browsing a filtered list.
- const scope=questionReturn?.prefs?.scope||'all';
- const questions=section.questionIds.map(id=>byId.get(id)).filter(item=>scope==='all'||learningLevel(item)===scope||item.id===q.id);
- return orderedLearningQuestions(questions).map(item=>item.id);
+ return topicSequence(q.topic);
 }
 function learningContext(q){
  const path=activePathFor(q),home=learningPaths.get(q.topic);

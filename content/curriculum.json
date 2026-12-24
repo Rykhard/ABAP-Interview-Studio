@@ -24,31 +24,74 @@
   ],
   "questions": {
     "ABAP-01": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "internal table",
+        "internal tables",
+        "стандартная таблица",
+        "сортированная таблица",
+        "хешированная таблица",
+        "хеш таблица"
+      ]
     },
     "ABAP-02": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "Ключ таблицы",
+        "Ключ внутренней таблицы",
+        "table key",
+        "secondary key",
+        "вторичный ключ"
+      ]
     },
     "ABAP-03": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "BINARY SEARCH",
+        "бинарный поиск",
+        "чтение внутренней таблицы",
+        "как читать таблицу",
+        "табличные выражения",
+        "табличное выражение"
+      ]
     },
     "ABAP-04": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "field symbol",
+        "филд символ"
+      ]
     },
     "ABAP-05": {
       "level": "Core"
     },
     "ABAP-06": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "внешний ключ",
+        "внешние ключи",
+        "foreign key"
+      ]
     },
     "ABAP-07": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "единица работы",
+        "SAP LUW"
+      ]
     },
     "ABAP-08": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "COMMIT WORK"
+      ]
     },
     "ABAP-09": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "enqueue",
+        "SAP lock"
+      ]
     },
     "ABAP-10": {
       "level": "Applied"
@@ -63,7 +106,11 @@
       "level": "Advanced"
     },
     "ABAP-14": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "отладчик",
+        "debugger"
+      ]
     },
     "OO-01": {
       "level": "Core",
@@ -75,10 +122,19 @@
       ]
     },
     "OO-02": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "интерфейсы",
+        "ABAP interface"
+      ]
     },
     "OO-03": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "классы",
+        "класс",
+        "ABAP class"
+      ]
     },
     "OO-04": {
       "level": "Core"
@@ -96,7 +152,12 @@
       "level": "Applied"
     },
     "OO-09": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "Factory",
+        "Factory pattern",
+        "Фабрика"
+      ]
     },
     "OO-10": {
       "level": "Core"
@@ -123,16 +184,42 @@
       "level": "Applied"
     },
     "SQL-01": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "Open SQL",
+        "ABAP Open SQL"
+      ]
     },
     "SQL-02": {
       "level": "Applied"
     },
     "SQL-03": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "JOIN",
+        "SELECT JOIN",
+        "ABAP SQL JOIN",
+        "JOIN vs FAE",
+        "JOIN или FOR ALL ENTRIES",
+        "ABAP SELECT JOIN",
+        "SQL JOIN vs FAE"
+      ]
     },
     "SQL-04": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "LEFT JOIN",
+        "INNER JOIN",
+        "LEFT OUTER JOIN",
+        "INNER vs LEFT JOIN",
+        "LEFT vs INNER JOIN",
+        "LEFT OUTER JOIN vs INNER JOIN",
+        "левое соединение",
+        "левый JOIN",
+        "внешнее соединение",
+        "INNER JOIN vs LEFT JOIN",
+        "LEFT JOIN vs INNER JOIN"
+      ]
     },
     "SQL-05": {
       "level": "Core"
@@ -144,7 +231,11 @@
       "level": "Applied"
     },
     "SQL-08": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "SELECT",
+        "SELECT SINGLE"
+      ]
     },
     "SQL-09": {
       "level": "Applied"
@@ -170,16 +261,27 @@
       "level": "Core"
     },
     "SQL-14": {
-      "level": "Advanced"
+      "level": "Advanced",
+      "keywords": [
+        "AMDP"
+      ]
     },
     "SQL-15": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "CDS table function",
+        "табличная функция"
+      ]
     },
     "CDS-01": {
       "level": "Core"
     },
     "CDS-02": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "CDS view",
+        "CDS view entity"
+      ]
     },
     "CDS-03": {
       "level": "Applied"
@@ -224,16 +326,32 @@
       "level": "Applied"
     },
     "RAP-03": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "transactional buffer",
+        "транзакционный буфер"
+      ]
     },
     "RAP-04": {
       "level": "Applied"
     },
     "RAP-05": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "save sequence",
+        "последовательность сохранения"
+      ]
     },
     "RAP-06": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "validation",
+        "determination",
+        "RAP validation",
+        "RAP determination",
+        "RAP action",
+        "RAP precheck"
+      ]
     },
     "RAP-07": {
       "level": "Applied"
@@ -243,14 +361,30 @@
       "keywords": [
         "EML",
         "READ ENTITIES",
-        "MODIFY ENTITIES"
+        "MODIFY ENTITIES",
+        "EML vs SQL",
+        "SQL vs EML",
+        "EML READ",
+        "EML MODIFY",
+        "READ ENTITY",
+        "MODIFY ENTITY",
+        "EML READ MODIFY ENTITY",
+        "EML READ MODIFY ENTITIES"
       ]
     },
     "RAP-09": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "LOCAL MODE",
+        "IN LOCAL MODE",
+        "локал мод"
+      ]
     },
     "RAP-10": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "%is_draft"
+      ]
     },
     "RAP-11": {
       "level": "Applied"
@@ -328,7 +462,11 @@
       "level": "Core"
     },
     "ODATA-04": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "$count",
+        "$inlinecount"
+      ]
     },
     "ODATA-05": {
       "level": "Core"
@@ -416,7 +554,11 @@
       "level": "Advanced"
     },
     "BTP-01": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "SAP BTP",
+        "BTP"
+      ]
     },
     "BTP-02": {
       "level": "Core"
@@ -456,10 +598,17 @@
       "level": "Applied"
     },
     "RICEFW-03": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "user exit"
+      ]
     },
     "RICEFW-04": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "enhancement",
+        "enhancements"
+      ]
     },
     "RICEFW-05": {
       "level": "Advanced"
@@ -520,7 +669,10 @@
       "keywords": [
         "test doubles",
         "тестовые двойники",
-        "двойники"
+        "двойники",
+        "ABAP Unit test doubles",
+        "CDS test doubles",
+        "SQL test doubles"
       ]
     },
     "TEST-05": {
@@ -600,7 +752,9 @@
       "keywords": [
         "BAPI",
         "RFC BAPI",
-        "BAPI RFC"
+        "BAPI RFC",
+        "API vs BAPI",
+        "BAPI vs API"
       ]
     },
     "RFC-04": {
@@ -742,7 +896,11 @@
       "level": "Advanced"
     },
     "SRAP-05": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "EML update",
+        "массовое обновление"
+      ]
     },
     "SRAP-06": {
       "level": "Applied"
@@ -988,7 +1146,13 @@
       "level": "Applied"
     },
     "BASE-09": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "LOOP AT",
+        "цикл",
+        "циклы",
+        "LOOP"
+      ]
     },
     "BASE-10": {
       "level": "Applied"
@@ -1098,7 +1262,13 @@
       ]
     },
     "RAP-18": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "UPDATE",
+        "RAP UPDATE",
+        "CRUD",
+        "изменение сущности"
+      ]
     },
     "RAP-19": {
       "level": "Core"
@@ -1168,7 +1338,12 @@
       "level": "Core"
     },
     "FIORI-09": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "Fiori binding",
+        "SAPUI5 binding",
+        "data binding"
+      ]
     },
     "FIORI-10": {
       "level": "Advanced"
@@ -1302,7 +1477,12 @@
       "level": "Applied"
     },
     "AI-01": {
-      "level": "Core"
+      "level": "Core",
+      "keywords": [
+        "AI-assisted development",
+        "AI for ABAP",
+        "разработка с ИИ"
+      ]
     },
     "AI-02": {
       "level": "Core"
@@ -1354,7 +1534,12 @@
       "level": "Applied"
     },
     "LEAD-05": {
-      "level": "Applied"
+      "level": "Applied",
+      "keywords": [
+        "bulk read",
+        "массовое чтение",
+        "пакетное чтение"
+      ]
     },
     "LEAD-06": {
       "level": "Applied",
@@ -1384,7 +1569,9 @@
         "печатные формы",
         "формы Adobe",
         "формы",
-        "SFP"
+        "SFP",
+        "Adobe формы",
+        "Adobe"
       ]
     },
     "FORM-02": {
@@ -2202,111 +2389,81 @@
   ],
   "skills": [
     {
-      "id": "abap-rap",
-      "title": "ABAP & RAP",
-      "titleRu": "ABAP и RAP",
+      "id": "development",
+      "title": "ABAP development",
+      "titleRu": "Разработка на ABAP",
       "icon": "abap",
       "topics": [
         "abap",
-        "rap"
+        "extensions",
+        "quality"
       ],
-      "summary": "ABAP OO, DDIC, BOPF, drafts and EML",
-      "summaryRu": "ООП, DDIC, BOPF, черновики и EML"
+      "summary": "Tables, classes, BAdIs and tests",
+      "summaryRu": "Таблицы, классы, BAdI и тесты"
     },
     {
-      "id": "cds-api",
-      "title": "CDS & APIs",
-      "titleRu": "CDS и API",
-      "icon": "cds",
+      "id": "data",
+      "title": "CDS, SQL & HANA",
+      "titleRu": "CDS, SQL и HANA",
+      "icon": "performance",
       "topics": [
         "cds",
-        "odata"
+        "sql"
       ],
-      "summary": "Views, DCL, annotations and OData V2/V4",
-      "summaryRu": "Представления, DCL, аннотации и OData V2/V4"
+      "summary": "Data models, queries and tuning",
+      "summaryRu": "Модели данных, запросы и оптимизация"
     },
     {
-      "id": "s4",
-      "title": "S/4HANA & extensibility",
-      "titleRu": "S/4HANA и расширения",
+      "id": "applications",
+      "title": "RAP & Fiori",
+      "titleRu": "RAP и Fiori",
+      "icon": "rap",
+      "topics": [
+        "rap",
+        "odata",
+        "fiori"
+      ],
+      "summary": "From the business object to the UI",
+      "summaryRu": "От бизнес-объекта до интерфейса"
+    },
+    {
+      "id": "platform",
+      "title": "Cloud & access",
+      "titleRu": "Облако и доступ",
       "icon": "cloud",
       "topics": [
         "cloud",
         "clean-core",
-        "extensions"
+        "iam"
       ],
-      "summary": "Released APIs, BAdIs and extension options",
-      "summaryRu": "Доступные API, BAdI и варианты расширений"
+      "summary": "S/4HANA, released APIs and roles",
+      "summaryRu": "S/4HANA, доступные API и роли"
     },
     {
-      "id": "ui",
-      "title": "UI & forms",
-      "titleRu": "Интерфейсы и формы",
-      "icon": "fiori",
-      "topics": [
-        "fiori",
-        "forms"
-      ],
-      "summary": "Fiori elements, data binding and PDF output",
-      "summaryRu": "Fiori elements, привязка данных и печать PDF"
-    },
-    {
-      "id": "connect",
-      "title": "Integration",
-      "titleRu": "Интеграция",
+      "id": "interfaces",
+      "title": "Integration & output",
+      "titleRu": "Интеграция и вывод",
       "icon": "integration",
       "topics": [
         "integration",
-        "cpi"
+        "cpi",
+        "forms"
       ],
-      "summary": "RFC, IDoc, BTP, iFlows and Groovy",
-      "summaryRu": "RFC, IDoc, BTP, iFlow и Groovy"
+      "summary": "RFC, IDoc, iFlows and print forms",
+      "summaryRu": "RFC, IDoc, iFlow и печатные формы"
     },
     {
-      "id": "access",
-      "title": "IAM & security",
-      "titleRu": "IAM и безопасность",
-      "icon": "iam",
-      "topics": [
-        "iam"
-      ],
-      "summary": "Roles, authorization objects and app variants",
-      "summaryRu": "Роли, объекты полномочий и варианты доступа"
-    },
-    {
-      "id": "testing",
-      "title": "Testing & performance",
-      "titleRu": "Тестирование и производительность",
-      "icon": "quality",
-      "topics": [
-        "quality",
-        "sql"
-      ],
-      "summary": "ABAP Unit, ATC, SQL traces and PlanViz",
-      "summaryRu": "ABAP Unit, ATC, трассировки SQL и PlanViz"
-    },
-    {
-      "id": "ai-tools",
-      "title": "AI-assisted development",
-      "titleRu": "Разработка с ИИ",
-      "icon": "ai",
-      "topics": [
-        "ai"
-      ],
-      "summary": "Prompts, MCP, agent skills and code review",
-      "summaryRu": "Промпты, MCP, навыки агентов и проверка кода"
-    },
-    {
-      "id": "leadership",
+      "id": "design",
       "title": "Architecture & delivery",
-      "titleRu": "Архитектура и руководство",
+      "titleRu": "Архитектура и проект",
       "icon": "architect",
       "topics": [
         "architect",
-        "delivery"
+        "delivery",
+        "ai"
       ],
-      "summary": "Solution design, estimates and mentoring",
-      "summaryRu": "Проектирование, оценка и наставничество"
+      "summary": "Design, teamwork and automation",
+      "summaryRu": "Решения, работа в команде и ИИ"
     }
   ]
 }

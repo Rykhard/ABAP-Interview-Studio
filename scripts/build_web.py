@@ -10,6 +10,7 @@ from code_examples import load_examples, write_example_guide
 from diagram_assets import build_diagram_assets, diagram_theme_css, pack_diagrams
 from guided_lessons import load_lessons, write_lesson_guide
 from job_catalog import write_catalog
+from reading_index import reading_index
 from localization import localized_payloads, read_json, translate_app
 from study_catalog import ordered_modules, catalog
 from study_topics import topic_catalog
@@ -30,19 +31,27 @@ def library_script(root, translations):
     app = source('studio.js')
     for feature in ('reading', 'search', 'quiz', 'library', 'code', 'motion', 'calm', 'learning'):
         app = app.replace(f'__{feature.upper()}_APP__', source(f'studio-{feature}.js'))
-    lessons = source('studio-lessons.js') + '\n' + source('studio-scenes.js')
+    lessons = source('studio-lessons.js')
     app = app.replace('__LESSON_APP__', lessons) + '\n' + source('studio-language.js')
 
     # These components already select text at runtime. Add them after compiling
     # the reviewed Russian replacements to keep their identifiers unchanged.
     collections = source('studio-collections.js')
-    job = source('studio-job.js')
+    job = """prepareJobAssistant({$,esc,byId,topics,learningLevelOrder,learningLevel,learningLevels,
+        learningText,jobCollections,hasSession:()=>!!activeSession,
+        startJobPractice(selected,title) {
+          storeFilters();mode='train';savedOnly=false;lessonLibrary=false;restoreFilters();
+          beginPractice(selected,'recall',title,'job');
+        }});"""
 
     def complete(branch):
         return branch.replace('__COLLECTION_APP__', collections) + '\n' + job
 
     bootstrap = '\n'.join((
         source('studio-data.js'),
+        source('studio-job.js'),
+        source('studio-horizon.js'),
+        source('studio-scenes.js'),
         source('studio-locale-bootstrap.js'),
         (root / 'src/shared/search-terms.js').read_text(encoding='utf-8'),
     ))
@@ -58,9 +67,15 @@ def library_styles(root):
 
     return {
         '__LANGUAGE_CSS__': sheets('language'),
+        '__HORIZON_CSS__': '\n'.join((
+            (root / 'src/shared/typography.css').read_text(encoding='utf-8'),
+            (root / 'src/shared/theme.css').read_text(encoding='utf-8'),
+            sheets('horizon'),
+        )),
         '__MOTION_CSS__': sheets('motion'),
         '__CODE_CSS__': sheets('code-examples'),
         '__USABILITY_CSS__': sheets('usability'),
+        '__BASE_CSS__': sheets('base'),
         '__PRACTICE_CSS__': sheets('practice'),
         '__CALM_CSS__': sheets('calm', 'learning', 'job-preparation'),
         '__LIBRARY_CSS__': sheets('library'),
@@ -92,6 +107,7 @@ def write_studio(root, modules, visual_metadata, quiz_items):
         '__TOPICS__': payload(topics),
         '__TRACKS__': payload(catalog(modules)),
         '__LEARNING_DATA__': payload(learning),
+        '__READING_DATA__': payload(reading_index(root, modules, topics, learning)),
         '__RU_DATA__': payload(russian),
         '__UI_RU_DATA__': payload(translations),
         '__VISUALS__': payload(visual_metadata),
@@ -119,10 +135,10 @@ def write_topic_map(root, modules, topics, learning):
     questions = {q['id']: (m, q) for m in modules for q in m['questions']}
     lines = [
         '# Study topic map', '',
-        'Choose a skill, then a topic or question. The learning levels describe the task. '
+        'Choose a subject, then a topic or question. The learning levels describe the task. '
         'Core covers the basics, Applied asks you to use them and Advanced covers complex scenarios. '
         'The interview rubric is separate.', '',
-        '| Skill | Jump to a topic |', '| --- | --- |',
+        '| Subject | Jump to a topic |', '| --- | --- |',
     ]
     by_id = {topic['id']: topic for topic in topics}
     ordered = []

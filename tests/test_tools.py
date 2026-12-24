@@ -96,7 +96,7 @@ class ToolPublicationTests(unittest.TestCase):
             publication_files(self.root)
 
     def test_instructions_are_embedded_as_data_even_when_they_contain_markup(self):
-        for name in ('tools-template.html', 'tools-common.css', 'tools-common.js', 'search-terms.js',
+        for name in ('tools-template.html', 'tools-common.css', 'tools-common.js', 'search-terms.js', 'typography.css', 'theme.css',
                      'live-coding.css', 'live-coding.js'):
             folder = 'src/coding' if name.startswith('live-coding') else 'src/shared'
             (self.root / folder / name).write_bytes((ROOT / folder / name).read_bytes())

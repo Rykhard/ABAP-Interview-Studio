@@ -13,6 +13,7 @@ def write_readme(root, topics, questions, visuals, quizzes, lessons, examples):
     sections = sum(len(topic['sections']) for topic in topics)
     skills = json.loads((root / 'content/curriculum.json').read_text(encoding='utf-8'))['skills']
     tasks = records(root / 'content/coding')
+    matrices = json.loads((root / 'content/reading.json').read_text(encoding='utf-8'))['comparisons']
     checks = sum(len(task['cases']) for task in tasks)
     rapid = records(root / 'content/interview')
     site = 'https://abap-interview-studio.pages.dev'
@@ -29,17 +30,22 @@ def write_readme(root, topics, questions, visuals, quizzes, lessons, examples):
 
 [![Quality]({repo}/actions/workflows/quality.yml/badge.svg?branch=main)]({repo}/actions/workflows/quality.yml)
 
-An English and Russian study library for SAP developers and technical interviewers. Browse **{len(questions)} questions in {len(topics)} topics** grouped by {len(skills)} skills, read the short answer, then open a worked example, a common pitfall or the source documentation.
+An English and Russian study library for SAP developers and technical interviewers. Browse **{len(questions)} questions in {len(topics)} topics** across {len(skills)} subject areas, read the short answer, then open a worked example, a common pitfall or the source documentation.
 
 **[Open in English]({site}/?lang=en) · [Open in Russian]({site}/?lang=ru) · [Live coding]({site}/coding) · [Interviewer]({site}/interview)**
 
-[![The study library with skill groups, topic counts and bilingual search](public/assets/preview/library.png)]({site}/)
+[![The study library with subject areas, topic counts and bilingual search](public/assets/preview/library.png)]({site}/)
 
 ## Find a question
 
-Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC]({site}/#q-ODATA-13), [MCP]({site}/#q-AI-04) or [a CDS annotation]({site}/#q-FIORI-03). Sort topics by skill, title or question count. Save a shortlist and return to it in the same browser.
+Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC]({site}/#q-ODATA-13), [MCP]({site}/#q-AI-04) or [a CDS annotation]({site}/#q-FIORI-03). Sort topics by subject, title or question count. Save a shortlist and return to it in the same browser.
 
-| Skill | Open a topic |
+- **Quick view** reveals the answer and a pitfall inside search results.
+- **Focus** opens a question with its list alongside it. Use the left and right arrow keys to move through the list. **Zen** hides navigation while you read.
+- **Related questions** connect ideas such as [EML]({site}/#q-RAP-08), the transactional buffer and the save sequence.
+- **Compare** offers {len(matrices)} prepared comparisons or a side-by-side view of any two questions.
+
+| Subject | Open a topic |
 | --- | --- |
 {skill_table}
 
@@ -47,8 +53,8 @@ The [study plan](public/study/Study_Plan.md) helps navigate {sections} sections.
 
 ## Practice and interviews
 
-- **[Live coding]({site}/coding)** includes {len(tasks)} original tasks with {checks} test cases. Write a method body, inspect each result and compare it with an explained solution. The browser runs a limited ABAP interpreter. Verify production code on the target SAP release.
-- **[Interviewer]({site}/interview)** builds an editable plan for Junior, Middle, Senior or Architect roles. Add a coding task or a round of 10, 15 or 20 prompts from a bank of {len(rapid)} yes/no questions. Each includes a reason and a follow-up.
+- **[Live coding]({site}/coding)** opens with three short paths for internal tables, [SQL joins]({site}/coding#DBQ-03) and [RAP EML]({site}/coding#EMLX-01). All {len(tasks)} exercises and {checks:,} test cases remain available. Try a solution and inspect each result. The browser runs a limited ABAP interpreter. Verify production code on the target SAP release.
+- **[Interviewer]({site}/interview)** builds an editable plan for Junior, Middle, Senior or Architect roles. Add a coding task or a round of 10, 15 or 20 prompts from a bank of {len(rapid)} yes/no questions. Use Core ABAP, RAP, both or the interview plan. Select and save your own question order locally. Each prompt includes a reason and a follow-up.
 - The [tool guide](public/docs/Interview_Tools.md) explains what stays in memory and how to share a question without showing the answer. The optional [job assistant](public/docs/Job_Preparation.md) uses a separate hosted service.
 
 ## Take it offline
@@ -67,8 +73,8 @@ Choose one full Anki edition. For illustrated cards, copy the PNG files from `pu
 
 | Folder | Contents |
 | --- | --- |
-| [`content/`](content/) | Questions, lessons, quizzes, [reading paths](content/curriculum.json), exercises and rapid prompts in English and Russian |
-| [`src/`](src/) | [Product brief](src/PRODUCT.md), library, coding editor, interviewer and shared search |
+| [`content/`](content/) | Questions, lessons, quizzes, [reading paths](content/curriculum.json), [comparisons](content/reading.json), exercises and rapid prompts in English and Russian |
+| [`src/`](src/) | [Product brief](src/PRODUCT.md), [design notes](src/DESIGN.md), library, coding editor, interviewer and shared search |
 | [`public/`](public/) | Offline entry pages, study guides, print editions, diagrams and [references](public/review/Sources.md) |
 | [`scripts/`](scripts/) | Content builders, illustrations and publication checks |
 | [`functions/`](functions/) and [`server/`](server/) | Optional Pages API, matching logic and D1 schema |

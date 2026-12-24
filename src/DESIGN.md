@@ -1,0 +1,29 @@
+# Studio Horizon
+
+The interface follows the Horizon concept for the shell and colors. The study flow combines a subject directory, a continuous reading list and a focused answer with a question list beside it. It is an independent study site. The interface uses portable HTML, CSS and JavaScript with no UI5 runtime dependency.
+
+## Reading flow
+
+Start with six areas and a single level selection. Show a short description of each area and an accessible count for each topic. Keep level and topic order visible on return. A compact link to the last question is the only personalized content on the home screen.
+
+Use the short-answer list for scanning a topic. Keep examples, errors, sources and code one action away. Opening a full question retains the order of the previous filter, path or collection. A direct link uses the whole topic, grouped by section. Related links appear after the answer. Preserve modified link clicks and browser navigation.
+
+Keep the query when a reader opens Quick view. Give the preview its own action to open the full answer. Compare shows short decision criteria for curated pairs and the original question text, short answer and pitfall for two custom choices. Keep column labels visible while scrolling on a phone.
+
+Zen hides navigation and keeps its exit in the header. Interview planning, rapid rounds and coding remain separate destinations. Start with a short series of relevant exercises and keep the full library one click away.
+
+## Visual system
+
+For portable copies opened directly from disk, use system fonts. The hosted version can request the supplied font subsets from its own origin. Both variants use the same sizes and line spacing.
+
+The shared palette lives in [theme.css](shared/theme.css). Both light and dark themes use one action color and a distinct neutral surface for reading. The starting palette uses white, a #F4F6FA canvas, #142D44 text and #0064D9 for primary actions. A filled button indicates a choice or primary action. An inset line and a pale background mark the active navigation item. Reserve green for positive states and warm colors for pitfalls.
+
+Use the system Segoe family where available. Host the fallback Latin and Cyrillic text and monospaced fonts with their licenses. Maintain a readable column at each text size. Preserve whitespace and horizontal scrolling inside code. A narrow screen gets a lower navigation bar, full-width lists and an optional drawer. At larger widths a dedicated question list replaces the topic index during focused reading.
+
+## Interaction checks
+
+- Keep search reachable from the header or phone bar and through Ctrl/Cmd + K. Restore focus after Escape, including inside the comparison picker.
+- Support keyboard, mouse and touch. Leave arrow keys available to form controls, examples, code and modal dialogs.
+- Respect reduced motion. Use short transitions for active selections and disclosure only.
+- Exercise both locales, opposite color schemes, 320-pixel widths, saved lists, long topics and offline entry pages.
+- Preserve the existing storage keys and canonical question IDs. Treat browser storage as optional.

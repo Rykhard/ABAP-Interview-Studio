@@ -1,10 +1,10 @@
-# Study library review, 23 December 2026
+# Study library review, 24 December 2026
 
 This revision compares the study bank with commit `4d11fe65`. The library is for developers refreshing a topic before a technical conversation. Reading, looking up a specific question and inspecting code are the primary activities.
 
-## Published skill catalogue
+## Published subject catalogue
 
-The [topic map](../study/Topic_Map.md) now groups 425 questions into 17 topics and 67 sections under nine skills. The English and Russian editions use the same IDs and source URLs. The 346 retained questions from the original edition all have revised short answers. The redesign adds 79 new questions. The seven retired personal interview prompts are absent from the active catalogue.
+The [topic map](../study/Topic_Map.md) now groups 425 questions into 17 topics and 67 sections under six subject areas. The English and Russian editions use the same IDs and source URLs. The 346 retained questions from the original edition all have revised short answers. The redesign adds 79 new questions. The seven retired personal interview prompts are absent from the active catalogue.
 
 | Current check | English | Russian |
 | --- | ---: | ---: |
@@ -13,11 +13,19 @@ The [topic map](../study/Topic_Map.md) now groups 425 questions into 17 topics a
 | Longest short answer in words | 45 | 41 |
 | Reference notes across 411 question source URLs | 654 | 654 |
 | Multiple-choice scenarios with individual explanations | 148 | 148 |
-| Yes/no prompts with reasoning and follow-ups | 200 | 200 |
+| Yes/no prompts with reasoning and follow-ups | 248 | 248 |
+| Prepared comparisons | 12 | 12 |
+| Live coding exercises | 119 | 119 |
 
 [The source register](Sources.md) also covers lessons, examples and module reading. Each question appears once in the topic tree. Every topic offers optional practice and a reading path. Checks compare ID coverage, levels, answer keys, paired sources and repeated text. A similar pair of security questions became a protocol comparison and a concrete [Gateway save failure](https://abap-interview-studio.pages.dev/#q-ODATA-09). The [SAP Gateway documentation](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) describes the token exchange.
 
 The follow-up builds on `751de22`, which retired the stories section and left 369 questions. The six new modules cover IAM, Adobe Forms, Cloud Integration, AI-assisted development, technical leadership and ABAP tooling. OData has its own topic. Search and interviewer tests cover the new vocabulary and existing question IDs.
+
+## Horizon edition
+
+The starting point is `492681b`. All 425 study IDs stay in the catalogue. The new directory puts ABAP SQL and performance next to CDS. Security and IAM are the main entry for access topics. DCL stays alongside CDS, and the RAP material still covers behavior authorization. Adobe Forms sits with integration and output.
+
+All 425 questions have editorial links to related material. There are 240 groups of two to four questions. Learning prerequisites and close matches from the same section fill the remaining places. The 12 comparison tables use aligned rows in both languages. A custom comparison reads the original answers directly. The new coding paths include five SQL and six EML exercises with 88 synthetic examples. The earlier coding bank remains accessible. The additional 48 rapid prompts cover Core ABAP and RAP equally.
 
 ## Initial review at `e17d89e`
 
@@ -50,7 +58,7 @@ The final pass covered all 376 question pairs, all 528 multiple-choice options, 
 
 Each language has 565 reading notes across 337 distinct URLs. Each note identifies a point to check in its source. Tests guard against repeated guidance under one question. The review replaced generic landing pages and indirect references with focused lessons where possible, including [Clean Core levels and ATC priorities](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) and [save options in managed RAP](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects). External documentation can move or require sign-in.
 
-The [optional interview tools](../docs/Interview_Tools.md) add 108 coding tasks and 140 yes/no prompts. The rapid prompts split evenly between yes and no. Each points to a source question and includes an explanation and a follow-up. Coding checks compare the result for 975 input sets. We also exercised the fixed reference solutions using a local ABAP transpiler. Neither checker provides SAP runtime validation.
+At that initial review, the [optional interview tools](../docs/Interview_Tools.md) contained 108 coding tasks and 140 yes/no prompts. The rapid prompts split evenly between yes and no. Each points to a source question and includes an explanation and a follow-up. That version checked 975 input sets. We also exercised the fixed reference solutions using a local ABAP transpiler. Neither checker provides SAP runtime validation.
 
 ## Verification and limits
 

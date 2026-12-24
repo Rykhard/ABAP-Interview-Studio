@@ -25,8 +25,27 @@ function questionReferences(q){
  return `<div class="question-sources">${link(first)}<details class="source-more"><summary>${q.references.length>1?'All sources & notes':'Source notes'}</summary><ul>${q.references.map(r=>`<li>${link(r)}<p>${esc(r.note||'Verify the contract for your target release.')}</p></li>`).join('')}</ul><p>Sources explain the contracts; worked examples are original study material.</p></details></div>`;
 }
 function interviewRubric(q){return q.followups?.length&&q.signals?.length&&q.evidence?`<div class="rubric"><div class="label">Interview follow-up questions</div><ul>${q.followups.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="label">What a strong answer covers</div><ul>${q.signals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="label">How to verify it</div><p>${esc(q.evidence)}</p></div>`:'';}
+// Render the catalogue and answer text before the last block of embedded illustrations.
+// Replace just the figures that are still on screen when the parser finishes.
+let diagramsReady = document.readyState !== 'loading';
+document.addEventListener('DOMContentLoaded', () => {
+ if (!$('diagram-data')) return;
+ diagramsReady = true;
+ for (const placeholder of $('view').querySelectorAll('[data-pending-visual]')) {
+  const id = placeholder.dataset.pendingVisual;
+  placeholder.outerHTML = diagramPanel(byId.get(id), visualsByQuestion.get(id));
+ }
+}, {once:true});
+
 function diagramPanel(q,related){
  const visual=related.find(v=>v.id===visualChoices.get(q.id))||related[0];
+ if (!diagramsReady) {
+  const loading = studioLocale==='ru'?'Загрузка схемы…':'Loading diagram…';
+  return `<figure class="diagram-preview" data-pending-visual="${q.id}" aria-busy="true">
+   <h3 class="diagram-title">${esc(visual.title)}</h3>
+   <div class="diagram-canvas">${loading}</div><figcaption>${esc(visual.caption)}</figcaption>
+  </figure>`;
+ }
  return `<figure class="diagram-preview">${related.length>1?`<select class="diagram-picker" data-diagram-select data-question="${q.id}" aria-label="Choose a diagram">${related.map(v=>`<option value="${v.id}" ${v.id===visual.id?'selected':''}>${esc(v.title)}</option>`).join('')}</select>`:`<h3 class="diagram-title">${esc(visual.title)}</h3>`}<div class="diagram-canvas">${diagramMarkup(visual)}<button class="diagram-enlarge" data-open-visual="${visual.id}" aria-haspopup="dialog" aria-label="Open readable diagram: ${esc(visual.title)}"><span aria-hidden="true">&#x2922;</span></button></div><figcaption>${esc(visual.caption)}</figcaption>${diagramDescription(visual)}</figure>`;
 }
 function visualPanel(q,preferCode=false){
@@ -35,12 +54,17 @@ function visualPanel(q,preferCode=false){
  if(code&&!examples.length||!code&&!related.length)return '';
  return `<div class="visual-panel ${code?'code-panel':'diagram-panel'}" data-visual-panel="${q.id}">${code?codePanel(q,examples):diagramPanel(q,related)}</div>`;
 }
+function technicalText(text){
+ // Emphasize only recognizable technical tokens. Escape all authored and code fragments.
+ const token=/(@[A-Za-z]+(?:\.\w+)+|[%$][a-zA-Z_]\w*|\b(?:READ ENTITIES|MODIFY ENTITIES|COMMIT ENTITIES|ROLLBACK ENTITIES|SELECT SINGLE|FOR ALL ENTRIES|IN LOCAL MODE|LEFT OUTER JOIN|INNER JOIN|ORDER BY|GROUP BY|AUTHORITY-CHECK|sy-subrc|sy-tabix)\b)/gi;
+ return text.split(token).map((part,i)=>i%2?`<code class="term">${esc(part)}</code>`:esc(part)).join('');
+}
 function readingParagraphs(text){
  let output='',steps=[];
  const flush=()=>{if(steps.length){output+=`<ol class="explanation-steps">${steps.map(step=>`<li value="${Number(step[1])}"><strong>${esc(step[2])}</strong><p>${esc(step[3])}</p></li>`).join('')}</ol>`;steps=[];}};
  for(const part of text.split(/\n\s*\n/).map(part=>part.trim()).filter(Boolean)){
   const step=part.match(/^(\d+)\. ([A-Z][A-Z0-9_]+) - ([\s\S]+)$/);
-  if(step)steps.push(step);else{flush();output+=`<p>${esc(part)}</p>`;}
+  if(step)steps.push(step);else{flush();output+=`<p>${technicalText(part)}</p>`;}
  }
  flush();return output;
 }

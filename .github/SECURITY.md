@@ -10,7 +10,7 @@ If a credential may have been published, revoke or rotate it at the provider, re
 
 - Reading, search and ordinary practice work locally. Saved lists, preferences and progress belong to the browser. People who share a browser profile may see them. Treat progress exports as private.
 - Live coding uses a bounded parser and interpreter. On the hosted site the browser runs it in a dedicated Web Worker. Portable files use the embedded interpreter. Stay within the published subset and use synthetic examples.
-- The interviewer matches keywords locally. Notes and source drafts live in page memory. Presentation mode hides guidance for screen sharing. The solution bank remains public.
+- The interviewer matches keywords locally. Notes, responses and source drafts live in page memory. A saved quick round retains only its name and ordered prompt IDs in browser storage. Use a neutral name without candidate or employer information. Presentation mode hides guidance for screen sharing. The solution bank remains public.
 - The optional job assistant sends text to a Pages Function and Workers AI after submission. Use anonymous requirements. The [service guide](../public/docs/Job_Preparation.md) describes the request, provider boundary, pseudonymous rate limits, logging and retention.
 
 ## Before publishing

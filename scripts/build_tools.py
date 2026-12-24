@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-GROUPS = ('tables', 'records', 'strings', 'rules', 'aggregates', 'joins')
+GROUPS = ('tables', 'records', 'strings', 'rules', 'aggregates', 'joins', 'sql', 'eml')
 SCALARS = ('string', 'i', 'abap_bool')
 EXERCISE_TEXT = {'title', 'task', 'hint', 'why', 'probe'}
 IDENTIFIER = re.compile(r'[a-z][a-z0-9_]{0,29}')
@@ -95,11 +95,11 @@ def exercises(root, questions):
 
 def page(root, name, title, source_name, data, programs):
     def source(filename):
-        folder = 'shared' if filename.startswith('tools-') or filename == 'search-terms.js' else name
+        folder = 'shared' if filename.startswith('tools-') or filename in ('search-terms.js', 'typography.css', 'theme.css') else name
         return (root / 'src' / folder / filename).read_text(encoding='utf-8-sig')
 
     script = '\n'.join(source(file) for file in ('search-terms.js', 'tools-common.js', *programs))
-    css = source('tools-common.css') + '\n' + source(source_name + '.css')
+    css = '\n'.join(source(file) for file in ('typography.css', 'theme.css', 'tools-common.css', source_name + '.css'))
     require('</script' not in script.lower() and '</style' not in css.lower(), name + ' unsafe embed')
     payload = json.dumps({'page': name, **data}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = (source('tools-template.html')
@@ -135,7 +135,7 @@ def interview_data(root, topics, russian, en, ru, learning, tasks):
 
     rapid = []
     used = set()
-    for source in ('foundations', 'platform', 'product', 'interfaces', 'forms', 'cpi', 'iam', 'ai', 'delivery'):
+    for source in ('foundations', 'platform', 'product', 'interfaces', 'forms', 'cpi', 'iam', 'ai', 'delivery', 'core-rap'):
         for item in read(root / 'content/interview' / f'{source}.json'):
             key = item['questionId']
             require(key in membership and key not in used and en[key].get('references'), key + ' rapid source')

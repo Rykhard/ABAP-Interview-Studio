@@ -9,22 +9,39 @@ const searchSubjects=new Map(Object.entries({
  performance:'SQL',trace:'SQL',testing:'TEST',forms:'FORM',adobe:'FORM',planviz:'HANA',
  iflow:'CPI',groovy:'CPI',processdirect:'CPI',mcp:'AI',mentoring:'LEAD',sdd:'LEAD'
 }));
-const alternateSearchQuestions=new Map((studioLocale==='ru'?englishStudyModules:otherLocalePayloads['study-data']).flatMap(module=>module.questions.map(q=>[q.id,q])));
-let searchIndex,previousSearch;
+let searchIndex,previousSearch,indexBuilder;
 const searchVocabulary=new Map();
 function makeSearchField(label,text,weight,substantive=true,codeExample=''){
- const words=searchTokens(text),keys=new Set(words);
+ const words=text?searchTokens(text):[],keys=new Set(words);
  for(const key of keys)searchVocabulary.set(key,(searchVocabulary.get(key)||0)+1);
  return {label,text:String(text||''),weight,substantive,codeExample,keys,phrase:' '+words.join(' ')+' '};
 }
-function getSearchIndex(){
- if(searchIndex)return searchIndex;
- const codeFields=new Map();
+// Build incrementally during idle time. An immediate search can finish
+// the same iterator synchronously, including in file:// and older browsers.
+function* indexedQuestions(){
+ const alternateContent=alternateSearchData();
+ const alternateSearchQuestions=new Map(alternateContent['study-data'].flatMap(module=>module.questions.map(q=>[q.id,q])));
+ yield;
+ // Many cards share the same topic, source or code example.
+ const codeFields=new Map(), sharedFields=new Map();
+ function indexedField(label, text, weight, substantive=true){
+  if(substantive && text)return makeSearchField(label,text,weight);
+  const key=label+'|'+weight+'|'+text;
+  const cached=sharedFields.get(key);
+  if(!cached){
+   const field=makeSearchField(label,text,weight,substantive);
+   sharedFields.set(key,field);
+   return field;
+  }
+  for(const term of cached.keys)searchVocabulary.set(term,searchVocabulary.get(term)+1);
+  return cached;
+ }
  const skillLabels=new Map(topicFamilies.flatMap(skill=>skill.topics.map(id=>[id,skill.title+' '+skill.titleRu])));
- const alternateTopics=studioLocale==='ru'?englishTopicData:otherLocalePayloads['topic-data'];
+ const alternateTopics=alternateContent['topic-data'];
  const alternatePlacement=new Map((alternateTopics||[]).flatMap(topic=>topic.sections.flatMap(section=>
   section.questionIds.map(id=>[id,topic.title+' '+section.title]))));
- return searchIndex=all.map(q=>{
+ const index=[];
+ for(const q of all){
   const alternate=alternateSearchQuestions.get(q.id)||{};
   const subject=q.id.split('-')[0];
   const labels=StudyTerms.concepts(curriculum.questions[q.id]?.keywords);
@@ -41,15 +58,44 @@ function getSearchIndex(){
    ['EN / RU',(alternate.references||[]).map(r=>r.title+' '+r.note).join(' '),10,false],
    ['Guided lesson',(lessonsByQuestion.get(q.id)||[]).map(lesson=>[lesson.title,lesson.scenario,lesson.goal,...lesson.steps.map(step=>step.title+' '+step.explanation)].join(' ')).join(' '),80],
    ['Diagram',(visualsByQuestion.get(q.id)||[]).map(v=>v.title+' '+v.caption).join(' '),64]
-  ].map(args=>makeSearchField(...args));
+  ].map(args=>indexedField(...args));
   for(const sample of typeof examplesByQuestion==='undefined'?[]:examplesByQuestion.get(q.id)||[]){
    if(!codeFields.has(sample.id))codeFields.set(sample.id,makeSearchField('Code',sample.code,101,true,sample.id));
    fields.push(codeFields.get(sample.id));
   }
   const keywords=labels.length?makeSearchField('Topic',labels.join(' '),15,false):null;
   if(keywords)fields.push(keywords);
-  return {q,fields,labels,keywords,keys:new Set(fields.flatMap(field=>[...field.keys]))};
- });
+  const keys=new Set();
+  for(const field of fields)for(const key of field.keys)keys.add(key);
+  index.push({q,fields,labels,keywords,keys});
+  yield;
+ }
+ searchIndex=index;
+}
+function getSearchIndex(deadline){
+ if(searchIndex)return searchIndex;
+ indexBuilder??=indexedQuestions();
+ do{
+  if(indexBuilder.next().done)break;
+ }while(!deadline||deadline.timeRemaining()>3);
+ return searchIndex;
+}
+let searchSliceQueued = false;
+function warmSearch() {
+ if (searchIndex || document.hidden || searchSliceQueued) return;
+ searchSliceQueued = true;
+ const resume = deadline => {
+  searchSliceQueued = false;
+  if (searchIndex || document.hidden) return;
+  // Yield between slices so a pending scroll or keystroke takes priority.
+  const end = performance.now() + 9;
+  getSearchIndex({timeRemaining: () => Math.min(
+   deadline ? deadline.timeRemaining() : Infinity, end - performance.now() + 3
+  )});
+  if (!searchIndex) warmSearch();
+ };
+ if (typeof requestIdleCallback === 'function') requestIdleCallback(resume, {timeout: 300});
+ else setTimeout(resume, 16);
 }
 function globalMatches(query){
  const input=String(query).slice(0,160);
@@ -66,19 +112,28 @@ function globalMatches(query){
   if(all.some(q=>q.id.startsWith(prefix)))return [];
  }
  const index=getSearchIndex();
- const variants=StudyTerms.terms(words).map(term=>StudyTerms.searchVariants(term,searchVocabulary));
+ const requested=StudyTerms.terms(words);
+ // A role alone asks for the architect bank. Preserve specific qualifiers such as
+ // migration or integration when the user is looking for a narrower scenario.
+ const role=requested.includes('architect')&&requested.every(term=>['architect','sap','solution','решений','abap'].includes(term));
+ const variants=(role?['architect']:requested).map(term=>StudyTerms.searchVariants(term,searchVocabulary));
  const terms=variants.map(item=>item.word),corrected=variants.filter(item=>item.corrected).map(item=>item.word);
  const covers=(keys,item)=>item.keys.some(key=>keys.has(key));
  const phrase=' '+terms.join(' ')+' ';
  const concept=terms.join(' ');
+ const labelQuery=symbols.length?input.trim().toLowerCase():concept;
  const skill=topicFamilies.find(group=>StudyTerms.concepts([group.title,group.titleRu]).includes(concept));
  const subjects=terms.map(term=>searchSubjects.get(term)||term.toUpperCase());
  const matches=[];
  for(const entry of index){
   if(!variants.every(item=>covers(entry.keys,item)))continue;
+  // A typed OData option or RAP component is significant. The normalized
+  // keyword SELECT must not turn a $select query into a list of SQL examples.
+  if(symbols.length&&!symbols.every(token=>entry.fields.some(field=>field.text.toLowerCase().includes(token))))continue;
   let best,score=0,tier=3;
   for(const field of entry.fields){
-   const count=variants.filter(item=>covers(field.keys,item)).length;
+   let count=0;
+   for(const item of variants)if(covers(field.keys,item))count++;
    if(!count)continue;
    const together=count===terms.length,exact=together&&field.phrase.includes(phrase);
    const level=field.substantive?(exact?0:together?1:2):2;
@@ -115,12 +170,12 @@ function globalMatches(query){
   // A named skill is a shortcut to its reading topics. Specific queries
   // still rank the original title, answer, examples and code independently.
   if(skill?.topics.includes(entry.q.topic)){tier=0;score+=180;best=entry.fields[1];}
-  if(entry.labels.includes(concept)){tier=0;score=900;best=entry.fields[1];}
+  if(entry.labels.includes(labelQuery)){tier=0;score=900;best=entry.fields[1];}
   if(best===entry.keywords)best=entry.fields[1];
   if(best===entry.fields[0]||best===entry.fields[4])best=entry.fields[1];
   matches.push({q:entry.q,match:best,score,tier,terms,corrected});
  }
- matches.sort((a,b)=>a.tier-b.tier||b.score-a.score||a.q.id.localeCompare(b.q.id,'en',{numeric:true}));
+ matches.sort((a,b)=>a.tier-b.tier||b.score-a.score||compareStudyIds(a.q.id,b.q.id));
  previousSearch={key,matches};
  return matches;
 }
@@ -142,7 +197,7 @@ function searchHighlight(text,terms){
 function renderGlobalSearch(){
  const matches=globalMatches(searchQuery),strong=matches.filter(item=>item.tier<2),broader=matches.filter(item=>item.tier===2);
  const pool=strong.length&&!searchShowBroader?strong:matches,shown=pool.slice(0,searchLimit);
- const resultList=items=>`<ol class="search-results">${items.map(({q,match,terms})=>`<li><button class="search-result" data-search-result="${q.id}"${match.codeExample?` data-search-code="${esc(match.codeExample)}"`:''}><span class="search-result-meta">${q.id} &middot; ${esc(q.topicTitle)} / ${esc(q.sectionTitle)}</span><strong>${searchHighlight(q.question,terms)}</strong><span class="search-snippet"><span class="match-label">${esc(match.label)}</span> ${searchHighlight(searchExcerpt(match.text,terms),terms)}</span></button></li>`).join('')}</ol>`;
+ const resultList=items=>`<ol class="search-results">${items.map(({q,match,terms})=>`<li><button class="search-result" data-search-result="${q.id}"${match.codeExample?` data-search-code="${esc(match.codeExample)}"`:''}><span class="search-result-meta">${q.id} &middot; ${esc(q.topicTitle)} / ${esc(q.sectionTitle)}</span><strong>${searchHighlight(q.question,terms)}</strong><span class="search-snippet"><span class="match-label">${esc(match.label)}</span> ${searchHighlight(searchExcerpt(match.text,terms),terms)}</span></button>${reader.quickButton(q.id)}</li>`).join('')}</ol>`;
  $('clearGlobalSearch').hidden=!searchQuery;
  $('globalSearchCount').textContent=searchQuery.trim()?`${matches.length} ${matches.length===1?'question':'questions'} found across all ${topics.length} topics`:`Search all ${all.length} questions, answers, guided lessons, examples and references.`;
  if(matches[0]?.corrected?.length)$('globalSearchCount').textContent+=' · '+'Spelling suggestion'+' — '+matches[0].corrected.join(', ');
@@ -156,7 +211,7 @@ function renderGlobalSearch(){
 }
 function updateGlobalSearch(){$('searchDialog').scrollTop=0;searchQuery=$('globalSearchInput').value;searchLimit=20;searchShowBroader=false;renderGlobalSearch();}
 function openGlobalSearch(opener=document.activeElement){
- if($('visualDialog').open||$('codeDialog').open||$('readingDialog').open)return;
+ if(document.querySelector('dialog[open]:not(#searchDialog)'))return;
  searchOpener=opener;searchDestination=null;$('globalSearchInput').value=searchQuery;renderGlobalSearch();
  if(!$('searchDialog').open)$('searchDialog').showModal();$('globalSearchInput').focus();
 }
@@ -168,10 +223,18 @@ $('globalSearchInput').addEventListener('input',updateGlobalSearch);
 $('clearGlobalSearch').onclick=()=>{$('globalSearchInput').value='';updateGlobalSearch();$('globalSearchInput').focus();};
 $('moreSearchResults').onclick=()=>{const firstNew=searchLimit;searchLimit+=20;renderGlobalSearch();document.querySelectorAll('[data-search-result]')[firstNew]?.focus();};
 $('searchDialog').addEventListener('keydown',e=>{
- if(e.key==='Escape'){e.preventDefault();$('searchDialog').close();return;}
+ if(e.key==='Escape'){
+  e.preventDefault();
+  const shown=e.target.closest('li')?.querySelector('[data-preview][aria-expanded=true]') || $('globalResults').querySelector('[data-preview][aria-expanded=true]');
+  if(shown){shown.click();shown.focus();return;}
+  $('searchDialog').close();return;
+ }
  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const buttons=[...document.querySelectorAll('[data-search-result]')];if(!buttons.length)return;
  if(e.target===$('globalSearchInput')&&e.key==='ArrowDown'){e.preventDefault();buttons[0].focus();return;}
  const index=buttons.indexOf(e.target);if(index<0)return;e.preventDefault();const next=index+(e.key==='ArrowDown'?1:-1);if(next<0)$('globalSearchInput').focus();else buttons[Math.min(next,buttons.length-1)].focus();
 });
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey){e.preventDefault();openGlobalSearch();}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey){if(document.querySelector('dialog[open]:not(#searchDialog)'))return;e.preventDefault();openGlobalSearch();}});
 $('resumePractice').onclick=()=>setMode('train',true);
+
+window.addEventListener('load',warmSearch,{once:true});
+document.addEventListener('visibilitychange',warmSearch);

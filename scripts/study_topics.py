@@ -10,7 +10,7 @@ def topic_catalog(modules):
     def numbered(prefix, count):
         return ' '.join(f'{prefix}-{n:02}' for n in range(1, count + 1))
     result = [
-        topic('cloud', 'ABAP Cloud architecture', 'cloud', 'Language versions, released APIs, components and identity', [
+        topic('cloud', 'ABAP Cloud', 'cloud', 'Language versions, released APIs, components and identity', [
             section('cloud-placement', 'Placement & business boundaries', 'CLOUD-01 CLOUD-02 CLOUD-07 CLOUD-09 CLOUD-12 CLOUD-14'),
             section('cloud-apis', 'API selection & contracts', 'CLOUD-03 CLOUD-05 CLOUD-10 CLOUD-11 CLOUD-13 CLOUD-17'),
             section('cloud-lifecycle', 'Components & lifecycle', 'CLOUD-04 CLOUD-06 CLOUD-15 CLOUD-18'),
@@ -28,7 +28,7 @@ def topic_catalog(modules):
             section('core-choices', 'Extension choices & API gaps', 'CORE-09 CORE-10 CORE-11 CORE-15 GOV-05 GOV-07 GOV-08 GOV-14'),
             section('core-exceptions', 'Exceptions & delivery governance', 'CORE-16 GOV-04 GOV-11 GOV-12 GOV-15'),
             section('core-modernization', 'Modernization & upgrade planning', 'CORE-18 GOV-06 GOV-13 GOV-17')]),
-        topic('cds', 'CDS modeling & security', 'cds', 'View entities, associations, DCL and analytics', [
+        topic('cds', 'CDS data models', 'cds', 'View entities, associations, DCL and analytics', [
             section('cds-model', 'Entities, keys & relationships', 'CDS-01 CDS-02 CDS-03 CDS-04 CDS-05 CDS-11 MODEL-06 MODEL-10'),
             section('cds-projections', 'Projections, annotations & evolution', 'CDS-08 CDS-12 MODEL-08 MODEL-17'),
             section('cds-security', 'DCL & authorization boundaries', 'CDS-07 MODEL-01 MODEL-02 MODEL-11 MODEL-12 MODEL-13 MODEL-14 MODEL-15 MODEL-16'),
@@ -45,7 +45,7 @@ def topic_catalog(modules):
             section('abap-oo', 'OO contracts', 'OO-01 OO-02 OO-03 OO-04 OO-05 OO-06 OO-07 OO-08 OO-13 OO-14 OO-17 '+numbered('OODEEP',12)),
             section('abap-patterns', 'Patterns', 'OO-09 OO-10 OO-11 OO-12 OO-15 OO-16 '+numbered('PAT',12)),
             section('abap-bopf', 'BOPF business objects', 'BOPF-01 BOPF-02')]),
-        topic('sql', 'SQL & HANA performance', 'performance', 'ABAP SQL, AMDP, ST05, PlanViz and SQL Analyzer', [
+        topic('sql', 'ABAP SQL & performance', 'performance', 'ABAP SQL, AMDP, ST05, PlanViz and SQL Analyzer', [
             section('sql-queries', 'Selection, joins & result semantics', 'SQL-02 SQL-03 SQL-04 SQL-05 SQL-06 SQL-07 SQL-08 SQL-16 DEVCORE-03'),
             section('sql-performance', 'Measurement, buffering & data design', 'SQL-09 SQL-10 SQL-11 SQL-12 SQL-13 SQL-17'),
             section('sql-pushdown', 'CDS, AMDP & pushdown', 'SQL-01 SQL-14 SQL-15 SQLX-01 SQLX-02'),
@@ -57,11 +57,11 @@ def topic_catalog(modules):
             section('integration-btp', 'BTP services & connectivity', numbered('BTP',10))]),
         topic('quality', 'ABAP Unit & ATC', 'quality', 'Test doubles, custom checks, transports and diagnostics', [
             section('quality-tests', 'Test design & doubles', 'TEST-01 TEST-02 TEST-03 TEST-04 TEST-10 OPS-01 OPS-02 OPS-03 OPS-04 OPS-15 OPS-18 DEVCORE-04'),
-            section('quality-boundaries', 'Security & concurrency tests', 'TEST-06 TEST-07 OPS-05 DEVCORE-01'),
+            section('quality-boundaries', 'Access and concurrency tests', 'TEST-06 TEST-07 OPS-05 DEVCORE-01'),
             section('quality-operations', 'Diagnosis, performance & recovery', 'TEST-09 OPS-06 OPS-07 OPS-08 OPS-11 OPS-12 OPS-13 OPS-17 DEVCORE-05'),
             section('quality-delivery', 'Delivery, compatibility & release evidence', 'TEST-05 TEST-08 OPS-09 OPS-10 OPS-14 OPS-16 DELIV-01'),
             section('quality-atc', 'ATC variants and custom checks', 'ATC-01 ATC-02')]),
-        topic('extensions', 'Enhancements & workflow', 'extension', 'BAdIs, user exits, forms and approvals', [
+        topic('extensions', 'BAdIs & workflow', 'extension', 'Enhancement points, user exits, workflows and approvals', [
             section('extensions-scope', 'Scoping, interfaces & migration', 'RICEFW-01 RICEFW-02 RICEFW-05 RICEFW-06 RICEFW-07 RICEFW-15'),
             section('extensions-hooks', 'Enhancements & forms', 'RICEFW-03 RICEFW-04 RICEFW-08'),
             section('extensions-workflow', 'Workflow & approval lifecycle', 'RICEFW-09 RICEFW-10 RICEFW-11 RICEFW-12 RICEFW-13 RICEFW-14')]),
@@ -77,7 +77,7 @@ def topic_catalog(modules):
             section('cpi-iflow', 'Integration flows and adapters', 'CPI-01 CPI-02 CPI-03'),
             section('cpi-mapping', 'Mapping, messages and Groovy', 'CPI-04 CPI-05 CPI-06'),
             section('cpi-delivery', 'ProcessDirect, JMS and delivery guarantees', 'CPI-07 CPI-08 CPI-09 CPI-10')]),
-        topic('iam', 'Roles & authorizations', 'iam', 'Catalogs, spaces, permissions and App Authorization Variants', [
+        topic('iam', 'Security & IAM', 'iam', 'Roles, authorization objects, catalogs and app variants', [
             section('iam-roles', 'Business roles and application access', 'IAM-01 IAM-02 IAM-03'),
             section('iam-objects', 'Objects, fields and tracing', 'IAM-04 IAM-05 IAM-06'),
             section('iam-apps', 'IAM apps and effective permissions', 'IAM-07 IAM-08 IAM-09 IAM-10')]),
@@ -85,7 +85,7 @@ def topic_catalog(modules):
             section('ai-context', 'Prompts, skills and context', 'AI-01 AI-02 AI-03'),
             section('ai-mcp', 'MCP tools and data access', 'AI-04 AI-05 AI-06'),
             section('ai-review', 'Implementation, testing and review', 'AI-07 AI-08 AI-09 AI-10')]),
-        topic('delivery', 'Technical leadership', 'delivery', 'Design documents, planning, reviews and cross-team releases', [
+        topic('delivery', 'Technical leadership & delivery', 'delivery', 'Design documents, planning, reviews and cross-team releases', [
             section('delivery-design', 'SDD, acceptance and estimates', 'LEAD-01 LEAD-02 LEAD-03'),
             section('delivery-review', 'Code review and mentoring', 'LEAD-04 LEAD-05 LEAD-06'),
             section('delivery-decisions', 'Decisions, dependencies and handover', 'LEAD-07 LEAD-08 LEAD-09 LEAD-10')]),

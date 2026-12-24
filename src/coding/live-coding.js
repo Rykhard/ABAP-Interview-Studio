@@ -13,14 +13,49 @@
   } catch { /* Corrupt or unavailable optional local state cannot block study. */ }
   let active, state, editor, worker, watchdog, running = false, expanded = false;
   const selection = {group:'',level:'',term:'',todo:false};
-  const groupName = id => ({
-    tables:t('Internal tables','Внутренние таблицы'),
-    records:t('Structures & records','Структуры и записи'),
-    strings:t('String processing','Строки'),
-    rules:t('Business rules','Бизнес-правила'),
-    aggregates:t('Grouping & totals','Группировка и итоги'),
-    joins:t('Matching datasets','Сопоставление данных')
-  })[id];
+  const groupLabels = {
+    tables:['Internal tables','Внутренние таблицы'],
+    records:['Structures & records','Структуры и записи'],
+    strings:['String processing','Строки'],
+    rules:['Business rules','Бизнес-правила'],
+    aggregates:['Grouping & totals','Группировка и итоги'],
+    joins:['Matching datasets','Сопоставление данных'],
+    sql:['ABAP SQL & joins','ABAP SQL и JOIN'],
+    eml:['RAP business objects','Бизнес-объекты RAP']
+  };
+  const groupName = id => t(...groupLabels[id]);
+  // Use both locales even when an exercise has a business-oriented title.
+  // Reserve JOIN for exercises actually joining tables in SQL. Older JOIN-xx
+  // tasks match records in memory and remain directly accessible by ID.
+  const searchableTasks = tasks.map(task => {
+    const keywords = task.group === 'sql' ? ['ABAP SQL','SELECT'] : [...groupLabels[task.group]];
+    if (task.group === 'tables') keywords.push('internal table','таблицы');
+    if (task.group === 'eml') keywords.push('RAP','RAP EML');
+    if (/\bINNER JOIN\b/i.test(task.solution)) keywords.push('JOIN','INNER JOIN','SELECT JOIN');
+    if (/\bLEFT (?:OUTER )?JOIN\b/i.test(task.solution)) keywords.push('JOIN','LEFT JOIN','SELECT JOIN','левый JOIN','левое соединение');
+    if (/\bHASHED TABLE\b/i.test(task.solution)) keywords.push('хешированная таблица','хеш таблица');
+    if (/\bSORTED TABLE\b/i.test(task.solution)) keywords.push('сортированная таблица');
+    return {...task,keywords};
+  });
+  // A short working set is the default. Every legacy hash remains a valid destination.
+  const paths = {
+    tables:['TAB-01','ROW-01','ROW-02','TAB-05','ROW-05','AGG-09','JOIN-09'],
+    sql:tasks.filter(q=>q.group==='sql').map(q=>q.id),
+    eml:tasks.filter(q=>q.group==='eml').map(q=>q.id)
+  };
+  const pathNames=()=>({tables:t('Internal tables','Таблицы'),sql:'SELECT & JOIN',eml:'RAP · EML'});
+  const recent=new Map();
+  const pathById = new Map(Object.entries(paths).flatMap(([key, ids]) => ids.map(id => [id, key])));
+  const currentPath = () => pathById.get(active.id);
+  // Paging through extra exercises must not jump to a different sequence halfway through.
+  const order = () => paths[currentPath()] || tasks.filter(q =>
+    q.group === active.group && !pathById.has(q.id)
+  ).map(q => q.id);
+  function pathTabs(){
+    return `<div class="code-paths" role="group" aria-label="${t('Everyday ABAP','Практика ABAP')}">${
+      Object.entries(pathNames()).map(([name,label])=>`<button data-code-path="${name}" aria-pressed="${currentPath()===name}">${esc(label)}</button>`).join('')
+    }</div>`;
+  }
   const solved = id => ['pass','reviewed'].includes(progress.get(id));
   function mark(kind) {
     if (presenting) return;
@@ -31,8 +66,8 @@
   }
   function updateCount() {
     if (presenting) return;
-    const count = tasks.filter(task => solved(task.id)).length;
-    $('progressCount').textContent = t('Solved','Решено')+' '+count+' / '+tasks.length;
+    const ids=order();
+    $('progressCount').textContent = t('Solved','Решено')+' '+ids.filter(solved).length+' / '+ids.length;
   }
   const pretty = value => {
     if (typeof value === 'boolean') return value ? 'abap_true' : 'abap_false';
@@ -41,8 +76,16 @@
     if (Array.isArray(value)) return value.length ? '[ '+value.map(pretty).join(typeof value[0] === 'object' ? ',\n  ' : ', ')+' ]' : '[ ]';
     return '{ '+Object.entries(value).map(([k,v]) => k+' = '+pretty(v)).join(', ')+' }';
   };
+  function fixtureTable(rows) {
+    const cols=Object.keys(rows[0]);
+    return `<div class="fixture" tabindex="0"><table><thead><tr>${cols.map(name=>`<th scope="col">${esc(name)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(row=>`<tr>${cols.map(key=>`<td>${esc(pretty(row[key]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  const mockSource=name=>['eml','sql'].includes(active.group)&&name.startsWith('z');
   const displayValues = obj => Object.entries(obj).map(([name,value]) =>
-    `<div class="value-pair"><dt>${esc(name)}</dt><dd>${esc(pretty(value))}</dd></div>`).join('');
+    Array.isArray(value)&&value.length&&typeof value[0]==='object'
+      ? `<div class="fixture-pair"><dt>${esc(name)}${mockSource(name)?` <small>${t('Sample data','Учебные данные')}</small>`:''}</dt><dd>${fixtureTable(value)}</dd></div>`
+      : `<div class="value-pair"><dt>${esc(name)}</dt><dd>${esc(pretty(value))}</dd></div>`).join('');
   const inputView = test => `<dl class="values">${displayValues(test.in)}</dl>`;
   const outputView = value => `<dl class="values expected">${displayValues({result:value})}</dl>`;
   const typeLabel = type => type.endsWith('[]') ? 'STANDARD TABLE OF '+type.slice(0,-2)+' WITH EMPTY KEY' : type;
@@ -51,8 +94,10 @@
       'TYPES: BEGIN OF '+name+',', ...Object.entries(fields).map(([field,type]) => '         '+field+' TYPE '+type+','),
       '       END OF '+name+'.'
     ].join('\n'));
-    const lines = Object.entries({...active.inputs,result:active.output}).map(([name,type]) => 'DATA '+name+' TYPE '+typeLabel(type)+'.');
-    return [...types,...lines].join('\n');
+    const sources = Object.entries(active.inputs).filter(([name])=>mockSource(name)).map(([name,type]) =>
+      '" '+(active.group==='sql'?t('Mock table','Учебная таблица'):t('Mock RAP buffer','Учебный буфер RAP'))+' '+name+' · '+type.slice(0,-2));
+    const lines = Object.entries({...active.inputs,result:active.output}).filter(([name])=>!mockSource(name)).map(([name,type]) => 'DATA '+name+' TYPE '+typeLabel(type)+'.');
+    return [...sources,...types,...lines].join('\n');
   }
   function viewProblem(q) {
     const example = active.cases[0];
@@ -61,6 +106,9 @@
       <span>${icon('clock')}${active.minutes} ${t('min','мин')}</span></div>
       <h1 id="taskTitle" tabindex="-1">${esc(q.title)}</h1>
       <p class="statement">${esc(q.task)}</p>
+      ${['sql','eml'].includes(active.group)?`<p class="mock-info">${icon('info')}${active.group==='sql'
+        ?t('Sample tables in memory. No database connection.','Учебные таблицы в памяти. Без подключения к БД.')
+        :t('Simulated RAP buffer. No save to SAP.','Учебный буфер RAP. Без сохранения в SAP.')}</p>`:''}
       <div class="example">
         <h2>${t('Input example','Пример входных данных')}</h2>${inputView(example)}
         <h2>${t('Expected result','Ожидаемый результат')}</h2>${outputView(example.out)}
@@ -98,17 +146,18 @@
   }
   function render(focus = false) {
     stopWorker();
-    const at = byId.get(active.id);
+    const series=order(),at=series.indexOf(active.id);
+    if(currentPath())recent.set(currentPath(),active.id);
     state = drafts.get(active.id) || {source:'',attempt:null,reference:false,case:0,seen:progress.get(active.id)==='seen'};
     drafts.set(active.id,state);
     const q = active[Tool.lang];
     document.title = q.title+' · Live coding · ABAP Interview Studio';
     $('workspace').innerHTML = `<div class="task-nav flex spread">
-      ${presenting ? `<span class="badge">${t('Interview task','Задача на интервью')}</span>` : `<div class="flex"><button id="browseTasks">${icon('list')}${t('All tasks','Все задачи')} <span>${tasks.length}</span></button>
+      ${presenting ? `<span class="badge">${t('Interview task','Задача на интервью')}</span>` : `${pathTabs()}<div class="flex task-browse"><button id="browseTasks">${icon('list')}${t('All tasks','Все задачи')} <span>${tasks.length}</span></button>
         <span class="muted" id="progressCount"></span></div>
       <div class="flex pager">${label('previousTask',t('Previous task','Предыдущая задача'),'left',at===0?'disabled':'')}
-        <span class="muted">${at+1} / ${tasks.length}</span>
-        ${label('nextTask',t('Next task','Следующая задача'),'right',at===tasks.length-1?'disabled':'')}</div>`}</div>
+        <span class="muted">${at+1} / ${series.length}</span>
+        ${label('nextTask',t('Next task','Следующая задача'),'right',at===series.length-1?'disabled':'')}</div>`}</div>
       <p class="muted" hidden id="progressNote">${t('Progress lasts for this visit only.','Прогресс сохранится только до закрытия страницы.')}</p>
       <div class="lab-grid">${viewProblem(q)}<div class="lab-column">${viewEditor()}
         <p class="lab-notice">${t('Your draft stays on this page. The simulator checks a subset of ABAP without connecting to SAP.','Черновик остаётся на этой странице. Симулятор проверяет подмножество ABAP без подключения к SAP.')}</p></div></div>`;
@@ -117,8 +166,12 @@
     editor.placeholder = '" '+t('Set result here','Ответ в result');
     if (!presenting) {
       bindDialog($('browseTasks'),taskPicker);
-      $('previousTask').onclick = () => navigate(tasks[at-1].id);
-      $('nextTask').onclick = () => navigate(tasks[at+1].id);
+      document.querySelectorAll('[data-code-path]').forEach(button=>button.onclick=()=>{
+        const key=button.dataset.codePath;
+        navigate(recent.get(key)||paths[key].find(id=>!solved(id))||paths[key][0]);
+      });
+      $('previousTask').onclick = () => navigate(series[at-1]);
+      $('nextTask').onclick = () => navigate(series[at+1]);
     }
     bindDialog($('syntax'),syntax);
     if (!presenting) $('taskHint').ontoggle = event => { if (event.target.isConnected) state.hint = event.target.open; };
@@ -175,6 +228,7 @@
     'ascending descending adjacent duplicates comparing all fields transporting modify clear free exit continue check return '+
     'add subtract multiply divide condense split concatenate replace occurrences occurrence first translate no-gaps upper lower '+
     'and or not is between div mod eq ne lt gt le ge cs ns ca na co cn cp np index separated collect reduce init for in next cond '+
+    'select distinct as inner outer join on order null entities entity failed reported mapped create update '+
     'corresponding conv switch xsdbool shift left right stable binary search i string abap_bool').split(' '));
   function colorize(source) {
     // Every segment, including quoted strings and comments, is escaped before it reaches the DOM.
@@ -235,8 +289,8 @@
   function run(example) {
     if (running || example && presenting) return;
     const source = example ? active.solution : editor.value;
-    const {inputs,output,types,cases} = active;
-    const task = {inputs,output,types,cases};
+    const {id,group,inputs,output,types,cases} = active;
+    const task = {id,group,inputs,output,types,cases};
     running = true;
     $('checkCode').disabled = true;
     if ($('checkExample')) $('checkExample').disabled = true;
@@ -274,7 +328,7 @@
   }
   function errorText(error) {
     const messages = {
-      unstable:t('Tied rows can change order. Use STABLE or add an explicit tie-breaker.','При равных ключах порядок не гарантирован. Добавьте STABLE или укажите дополнительное поле сортировки.'),
+      unstable:t('Row order can change. Add a tie-breaker or sort the response by key.','Порядок может измениться. Уточните ключ сортировки или отсортируйте ответ по ключу.'),
       empty:t('Write a solution before running the checks.','Сначала напишите решение.'),
       size:t('The code, a string or a table exceeds the simulator limit.','Превышено ограничение на размер кода, строки или таблицы.'),
       budget:t('Execution stopped. Check loop exits and growing values.','Выполнение остановлено. Проверьте выход из цикла и рост значений.'),
@@ -385,7 +439,7 @@
   }
 
   function taskPicker() {
-    const groups = [...new Set(tasks.map(item => item.group))];
+    const groups = [...new Set(['tables','sql','eml',...tasks.map(item => item.group)])];
     const modal = dialog('picker', t('Choose a task','Выбор задачи'),`<div class="picker-body">
       <div class="picker-filters">
         <input id="taskSearch" type="search" maxlength="120" placeholder="${t('Task, technique or ID','Задача, приём или ID')}" aria-label="${t('Find a task','Найти задачу')}">
@@ -400,7 +454,7 @@
     $('taskSearch').value = selection.term; $('taskGroup').value = selection.group;
     $('taskLevel').value = selection.level; $('todo').checked = selection.todo;
     function list() {
-      const tasksShown = StudyTerms.search(tasks,selection.term).filter(task =>
+      const tasksShown = StudyTerms.search(searchableTasks,selection.term).filter(task =>
         (!selection.group || task.group===selection.group) && (!selection.level || task.level===selection.level) &&
         (!selection.todo || !solved(task.id)));
       $('taskCount').textContent = t('Showing ','Найдено ')+tasksShown.length+' / '+tasks.length;
@@ -426,8 +480,13 @@
   function syntax() {
     dialog('help',t('Writing a solution','Как написать решение'),`<div class="dialog-copy">
       <p>${t('Write the method body only. Use the supplied inputs, put your answer in result and finish each statement with a period. Open the declarations under the example to see every type.','Напишите только тело метода. Используйте готовые входные переменные, ответ запишите в result. Ставьте точку после каждой инструкции. Типы перечислены под примером.')}</p>
-      <h3>${t('Example with a different input','Пример для других входных данных')}</h3>
-      <pre class="signature" tabindex="0"><code>${colorize('LOOP AT lt_values INTO DATA(number).\n  IF number > 0.\n    result += number.\n  ENDIF.\nENDLOOP.')}</code></pre>
+      ${active.group==='sql'?`<h3>ABAP SQL</h3>
+        <p>${t('Use one ordered SELECT on the sample tables. The simulator accepts one INNER or LEFT OUTER JOIN on equal columns, field lists, aliases, AND, IS NULL and @host variables.','Используйте один SELECT с ORDER BY на учебных таблицах. Поддерживаются один INNER или LEFT OUTER JOIN по равенству полей, списки полей, псевдонимы, AND, IS NULL и переменные с @.')}</p>
+        <pre class="signature" tabindex="0"><code>${colorize('SELECT FROM zproducts AS p\n  FIELDS p~id, p~price\n  WHERE p~price >= @minimum\n  ORDER BY p~id\n  INTO TABLE @result.')}</code></pre>`:
+        active.group==='eml'?`<h3>RAP · EML</h3>
+        <p>${t('The simulated non-draft BO zi_ticket has alias Ticket and fields TicketId (key), Agent and Priority. Use READ ENTITIES or MODIFY ENTITIES with the operation named in the task. Collect FAILED and REPORTED with inline DATA. A create also returns MAPPED. Each case resets the buffer. No COMMIT, IN LOCAL MODE or authorization checks.','Учебный объект zi_ticket без черновиков имеет псевдоним Ticket и поля TicketId (ключ), Agent и Priority. Используйте READ ENTITIES или MODIFY ENTITIES с операцией из задания. Соберите FAILED и REPORTED через DATA. Для создания нужен и MAPPED. Каждый пример запускается с новым буфером. COMMIT, IN LOCAL MODE и проверки полномочий не моделируются.')}</p>
+        <pre class="signature" tabindex="0"><code>${colorize('READ ENTITIES OF zi_order\n  ENTITY Order ALL FIELDS\n  WITH CORRESPONDING #( lt_keys )\n  RESULT DATA(lt_orders)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).')}</code></pre>`:`<h3>${t('Example with a different input','Пример для других входных данных')}</h3>
+      <pre class="signature" tabindex="0"><code>${colorize('LOOP AT lt_values INTO DATA(number).\n  IF number > 0.\n    result += number.\n  ENDIF.\nENDLOOP.')}</code></pre>`}
       <h3>${t('Supported in the exercises','Что поддерживается в задачах')}</h3>
       <ul>
         <li>${t('Integers, strings, booleans, structures with scalar fields and local tables.','Целые числа, строки, логические значения, структуры со скалярными полями и локальные таблицы.')} <code>i, string, abap_bool</code></li>

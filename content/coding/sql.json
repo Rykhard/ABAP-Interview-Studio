@@ -1,0 +1,1890 @@
+[
+  {
+    "id": "DBQ-01",
+    "group": "sql",
+    "level": "core",
+    "minutes": 4,
+    "related": [
+      "SQL-01",
+      "SQL-09"
+    ],
+    "en": {
+      "title": "Customer directory",
+      "task": "Use one SELECT on zcustomers. Put customer_id and customer_name in result, ordered by customer_id ascending. Keep customers with identical names.",
+      "hint": "Start with SELECT FROM zcustomers FIELDS and end with INTO TABLE @result.",
+      "why": "Selecting two columns keeps city out of the result. ORDER BY makes the directory reproducible even when the source rows arrive in a different order.",
+      "probe": "What ordering could you rely on if you removed ORDER BY?"
+    },
+    "ru": {
+      "title": "Справочник клиентов",
+      "task": "Одним SELECT из zcustomers запишите в result поля customer_id и customer_name по возрастанию customer_id. Сохраните всех клиентов с одинаковыми именами.",
+      "hint": "Начните с SELECT FROM zcustomers FIELDS и завершите запрос конструкцией INTO TABLE @result.",
+      "why": "Два выбранных столбца оставляют city за пределами результата. ORDER BY задаёт порядок независимо от того, как расположены исходные строки.",
+      "probe": "На какой порядок строк можно рассчитывать без ORDER BY?"
+    },
+    "types": {
+      "ty_customer": {
+        "customer_id": "i",
+        "customer_name": "string",
+        "city": "string"
+      },
+      "ty_directory": {
+        "customer_id": "i",
+        "customer_name": "string"
+      }
+    },
+    "inputs": {
+      "zcustomers": "ty_customer[]"
+    },
+    "output": "ty_directory[]",
+    "solution": "SELECT FROM zcustomers\n  FIELDS customer_id, customer_name\n  ORDER BY customer_id\n  INTO TABLE @result.",
+    "cases": [
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 42,
+              "customer_name": "Atlas",
+              "city": "Riga"
+            },
+            {
+              "customer_id": 7,
+              "customer_name": "Quarry",
+              "city": "Oslo"
+            },
+            {
+              "customer_id": 18,
+              "customer_name": "Atlas",
+              "city": "Bern"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 7,
+            "customer_name": "Quarry"
+          },
+          {
+            "customer_id": 18,
+            "customer_name": "Atlas"
+          },
+          {
+            "customer_id": 42,
+            "customer_name": "Atlas"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 5,
+              "customer_name": "Sol",
+              "city": "Lima"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 5,
+            "customer_name": "Sol"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 2,
+              "customer_name": "",
+              "city": "Paris"
+            },
+            {
+              "customer_id": 1,
+              "customer_name": "Oaks",
+              "city": "Lyon"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 1,
+            "customer_name": "Oaks"
+          },
+          {
+            "customer_id": 2,
+            "customer_name": ""
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 102,
+              "customer_name": "West",
+              "city": "London"
+            },
+            {
+              "customer_id": 9,
+              "customer_name": "North",
+              "city": "York"
+            },
+            {
+              "customer_id": 33,
+              "customer_name": "Apex",
+              "city": "Leeds"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 9,
+            "customer_name": "North"
+          },
+          {
+            "customer_id": 33,
+            "customer_name": "Apex"
+          },
+          {
+            "customer_id": 102,
+            "customer_name": "West"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 3,
+              "customer_name": "West",
+              "city": "Vienna"
+            },
+            {
+              "customer_id": 8,
+              "customer_name": "Green",
+              "city": "Vienna"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 3,
+            "customer_name": "West"
+          },
+          {
+            "customer_id": 8,
+            "customer_name": "Green"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 1,
+              "customer_name": "North",
+              "city": "Helsinki"
+            },
+            {
+              "customer_id": 12,
+              "customer_name": "Peak",
+              "city": "Berlin"
+            },
+            {
+              "customer_id": 5,
+              "customer_name": "West",
+              "city": "Rome"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 1,
+            "customer_name": "North"
+          },
+          {
+            "customer_id": 5,
+            "customer_name": "West"
+          },
+          {
+            "customer_id": 12,
+            "customer_name": "Peak"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 2,
+              "customer_name": "Oaks",
+              "city": "Lyon"
+            },
+            {
+              "customer_id": 10,
+              "customer_name": "River",
+              "city": "Tokyo"
+            },
+            {
+              "customer_id": 1,
+              "customer_name": "Amber",
+              "city": "Riga"
+            }
+          ]
+        },
+        "out": [
+          {
+            "customer_id": 1,
+            "customer_name": "Amber"
+          },
+          {
+            "customer_id": 2,
+            "customer_name": "Oaks"
+          },
+          {
+            "customer_id": 10,
+            "customer_name": "River"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DBQ-02",
+    "group": "sql",
+    "level": "core",
+    "minutes": 6,
+    "related": [
+      "SQL-08",
+      "SQL-09"
+    ],
+    "en": {
+      "title": "Prioritize orders for dispatch",
+      "task": "Select order_id and qty from zorders into result for status = wanted_status and qty at least min_qty. Use ORDER BY to show the largest quantity first, then the lowest order_id.",
+      "hint": "Prefix both ABAP inputs with @. Give each sort column its own direction.",
+      "why": "The inclusive quantity threshold keeps orders exactly at the minimum. The order number breaks ties between equal quantities.",
+      "probe": "How could an incomplete sort key affect the first page of a worklist?"
+    },
+    "ru": {
+      "title": "Очередь заказов на отгрузку",
+      "task": "Выберите из zorders поля order_id и qty в result для строк со статусом wanted_status и количеством не менее min_qty. В ORDER BY задайте убывание qty, а при равенстве — возрастание order_id.",
+      "hint": "Перед обеими переменными ABAP поставьте @. Задайте направление для каждого поля сортировки.",
+      "why": "Включительная граница сохраняет заказы ровно на минимальное количество. Номер заказа задаёт порядок строк с одинаковым количеством.",
+      "probe": "Как неполный ключ сортировки повлияет на первую страницу рабочего списка?"
+    },
+    "types": {
+      "ty_order": {
+        "order_id": "i",
+        "customer_id": "i",
+        "status": "string",
+        "qty": "i"
+      },
+      "ty_dispatch": {
+        "order_id": "i",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "zorders": "ty_order[]",
+      "wanted_status": "string",
+      "min_qty": "i"
+    },
+    "output": "ty_dispatch[]",
+    "solution": "SELECT FROM zorders\n  FIELDS order_id, qty\n  WHERE status = @wanted_status\n    AND qty >= @min_qty\n  ORDER BY qty DESCENDING, order_id\n  INTO TABLE @result.",
+    "cases": [
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 60,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 12,
+              "customer_id": 18,
+              "status": "HELD",
+              "qty": 14
+            },
+            {
+              "order_id": 45,
+              "customer_id": 99,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 34,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 5
+            }
+          ],
+          "wanted_status": "OPEN",
+          "min_qty": 5
+        },
+        "out": [
+          {
+            "order_id": 45,
+            "qty": 8
+          },
+          {
+            "order_id": 60,
+            "qty": 8
+          },
+          {
+            "order_id": 34,
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 19,
+              "customer_id": 3,
+              "status": "HELD",
+              "qty": 3
+            }
+          ],
+          "wanted_status": "HELD",
+          "min_qty": 4
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zorders": [],
+          "wanted_status": "OPEN",
+          "min_qty": 0
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 25,
+              "customer_id": 2,
+              "status": "OPEN",
+              "qty": 1
+            },
+            {
+              "order_id": 13,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 0
+            },
+            {
+              "order_id": 4,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 4
+            }
+          ],
+          "wanted_status": "HELD",
+          "min_qty": 0
+        },
+        "out": [
+          {
+            "order_id": 4,
+            "qty": 4
+          },
+          {
+            "order_id": 13,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 8,
+              "customer_id": 33,
+              "status": "OPEN",
+              "qty": 2
+            },
+            {
+              "order_id": 11,
+              "customer_id": 9,
+              "status": "OPEN",
+              "qty": 4
+            },
+            {
+              "order_id": 2,
+              "customer_id": 9,
+              "status": "HELD",
+              "qty": 2
+            },
+            {
+              "order_id": 6,
+              "customer_id": 102,
+              "status": "SENT",
+              "qty": 40
+            }
+          ],
+          "wanted_status": "OPEN",
+          "min_qty": 3
+        },
+        "out": [
+          {
+            "order_id": 11,
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 20,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 0
+            },
+            {
+              "order_id": 2,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 2
+            },
+            {
+              "order_id": 5,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 1
+            }
+          ],
+          "wanted_status": "SENT",
+          "min_qty": 0
+        },
+        "out": [
+          {
+            "order_id": 2,
+            "qty": 2
+          },
+          {
+            "order_id": 5,
+            "qty": 1
+          },
+          {
+            "order_id": 20,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 11,
+              "customer_id": 12,
+              "status": "HELD",
+              "qty": 1
+            },
+            {
+              "order_id": 9,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            },
+            {
+              "order_id": 20,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 3
+            },
+            {
+              "order_id": 22,
+              "customer_id": 14,
+              "status": "HELD",
+              "qty": 3
+            },
+            {
+              "order_id": 30,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            }
+          ],
+          "wanted_status": "HELD",
+          "min_qty": 1
+        },
+        "out": [
+          {
+            "order_id": 20,
+            "qty": 3
+          },
+          {
+            "order_id": 22,
+            "qty": 3
+          },
+          {
+            "order_id": 11,
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 6,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 9
+            },
+            {
+              "order_id": 10,
+              "customer_id": 10,
+              "status": "SENT",
+              "qty": 4
+            },
+            {
+              "order_id": 11,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 3
+            },
+            {
+              "order_id": 2,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 7
+            }
+          ],
+          "wanted_status": "SENT",
+          "min_qty": 6
+        },
+        "out": [
+          {
+            "order_id": 6,
+            "qty": 9
+          },
+          {
+            "order_id": 2,
+            "qty": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DBQ-03",
+    "group": "sql",
+    "level": "applied",
+    "minutes": 7,
+    "related": [
+      "SQL-03",
+      "SQL-07"
+    ],
+    "en": {
+      "title": "Attach a customer to each order",
+      "task": "Join zorders to zcustomers on customer_id in one SELECT. Return order_id and customer_name in result only for matched orders. Use ORDER BY order_id ascending.",
+      "hint": "Give the tables aliases with AS. Qualify the shared column on both sides of ON using ~.",
+      "why": "Each order contributes a row when its customer exists. An inner join drops unmatched orders while retaining every order for a repeat customer.",
+      "probe": "What would happen if customer_id appeared twice in the customer table?"
+    },
+    "ru": {
+      "title": "Имя клиента в заказе",
+      "task": "Одним SELECT соедините zorders и zcustomers по customer_id. Запишите в result поля order_id и customer_name только для заказов с найденным клиентом. В ORDER BY укажите order_id по возрастанию.",
+      "hint": "Задайте псевдонимы таблиц через AS. По обе стороны условия ON укажите псевдоним и общий столбец через ~.",
+      "why": "Внутреннее соединение исключает заказы без клиента. Если у клиента несколько заказов, в результат попадёт каждый из них.",
+      "probe": "Что произойдёт, если в таблице клиентов дважды встретится один customer_id?"
+    },
+    "types": {
+      "ty_order": {
+        "order_id": "i",
+        "customer_id": "i",
+        "status": "string",
+        "qty": "i"
+      },
+      "ty_customer": {
+        "customer_id": "i",
+        "customer_name": "string",
+        "city": "string"
+      },
+      "ty_match": {
+        "order_id": "i",
+        "customer_name": "string"
+      }
+    },
+    "inputs": {
+      "zorders": "ty_order[]",
+      "zcustomers": "ty_customer[]"
+    },
+    "output": "ty_match[]",
+    "solution": "SELECT FROM zorders AS o\n  INNER JOIN zcustomers AS c ON c~customer_id = o~customer_id\n  FIELDS o~order_id, c~customer_name\n  ORDER BY o~order_id\n  INTO TABLE @result.",
+    "cases": [
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 60,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 12,
+              "customer_id": 18,
+              "status": "HELD",
+              "qty": 14
+            },
+            {
+              "order_id": 45,
+              "customer_id": 99,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 34,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 5
+            }
+          ],
+          "zcustomers": [
+            {
+              "customer_id": 42,
+              "customer_name": "Atlas",
+              "city": "Riga"
+            },
+            {
+              "customer_id": 7,
+              "customer_name": "Quarry",
+              "city": "Oslo"
+            },
+            {
+              "customer_id": 18,
+              "customer_name": "Atlas",
+              "city": "Bern"
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 12,
+            "customer_name": "Atlas"
+          },
+          {
+            "order_id": 34,
+            "customer_name": "Quarry"
+          },
+          {
+            "order_id": 60,
+            "customer_name": "Quarry"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 19,
+              "customer_id": 3,
+              "status": "HELD",
+              "qty": 3
+            }
+          ],
+          "zcustomers": []
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zorders": [],
+          "zcustomers": [
+            {
+              "customer_id": 5,
+              "customer_name": "Sol",
+              "city": "Lima"
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 25,
+              "customer_id": 2,
+              "status": "OPEN",
+              "qty": 1
+            },
+            {
+              "order_id": 13,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 0
+            },
+            {
+              "order_id": 4,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 4
+            }
+          ],
+          "zcustomers": [
+            {
+              "customer_id": 2,
+              "customer_name": "",
+              "city": "Paris"
+            },
+            {
+              "customer_id": 1,
+              "customer_name": "Oaks",
+              "city": "Lyon"
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 4,
+            "customer_name": "Oaks"
+          },
+          {
+            "order_id": 13,
+            "customer_name": "Oaks"
+          },
+          {
+            "order_id": 25,
+            "customer_name": ""
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 8,
+              "customer_id": 33,
+              "status": "OPEN",
+              "qty": 2
+            },
+            {
+              "order_id": 11,
+              "customer_id": 9,
+              "status": "OPEN",
+              "qty": 4
+            },
+            {
+              "order_id": 2,
+              "customer_id": 9,
+              "status": "HELD",
+              "qty": 2
+            },
+            {
+              "order_id": 6,
+              "customer_id": 102,
+              "status": "SENT",
+              "qty": 40
+            }
+          ],
+          "zcustomers": [
+            {
+              "customer_id": 102,
+              "customer_name": "West",
+              "city": "London"
+            },
+            {
+              "customer_id": 9,
+              "customer_name": "North",
+              "city": "York"
+            },
+            {
+              "customer_id": 33,
+              "customer_name": "Apex",
+              "city": "Leeds"
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 2,
+            "customer_name": "North"
+          },
+          {
+            "order_id": 6,
+            "customer_name": "West"
+          },
+          {
+            "order_id": 8,
+            "customer_name": "Apex"
+          },
+          {
+            "order_id": 11,
+            "customer_name": "North"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 20,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 0
+            },
+            {
+              "order_id": 2,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 2
+            },
+            {
+              "order_id": 5,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 1
+            }
+          ],
+          "zcustomers": [
+            {
+              "customer_id": 3,
+              "customer_name": "West",
+              "city": "Vienna"
+            },
+            {
+              "customer_id": 8,
+              "customer_name": "Green",
+              "city": "Vienna"
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 11,
+              "customer_id": 12,
+              "status": "HELD",
+              "qty": 1
+            },
+            {
+              "order_id": 9,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            },
+            {
+              "order_id": 20,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 3
+            },
+            {
+              "order_id": 30,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            }
+          ],
+          "zcustomers": [
+            {
+              "customer_id": 1,
+              "customer_name": "North",
+              "city": "Helsinki"
+            },
+            {
+              "customer_id": 12,
+              "customer_name": "Peak",
+              "city": "Berlin"
+            },
+            {
+              "customer_id": 5,
+              "customer_name": "West",
+              "city": "Rome"
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 9,
+            "customer_name": "West"
+          },
+          {
+            "order_id": 11,
+            "customer_name": "Peak"
+          },
+          {
+            "order_id": 20,
+            "customer_name": "North"
+          },
+          {
+            "order_id": 30,
+            "customer_name": "West"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 6,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 9
+            },
+            {
+              "order_id": 10,
+              "customer_id": 10,
+              "status": "SENT",
+              "qty": 4
+            },
+            {
+              "order_id": 11,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 3
+            },
+            {
+              "order_id": 2,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 7
+            }
+          ],
+          "zcustomers": [
+            {
+              "customer_id": 2,
+              "customer_name": "Oaks",
+              "city": "Lyon"
+            },
+            {
+              "customer_id": 10,
+              "customer_name": "River",
+              "city": "Tokyo"
+            },
+            {
+              "customer_id": 1,
+              "customer_name": "Amber",
+              "city": "Riga"
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 2,
+            "customer_name": "Oaks"
+          },
+          {
+            "order_id": 6,
+            "customer_name": "Oaks"
+          },
+          {
+            "order_id": 10,
+            "customer_name": "River"
+          },
+          {
+            "order_id": 11,
+            "customer_name": "Amber"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DBQ-04",
+    "group": "sql",
+    "level": "applied",
+    "minutes": 8,
+    "related": [
+      "SQL-04",
+      "SQL-05",
+      "SQL-07"
+    ],
+    "en": {
+      "title": "Show orders still awaiting items",
+      "task": "Join zorders to zitems by order_id in one SELECT. Put order_id, item_no and the item qty in result. Keep one row per item and one row with zeros for each order without items. Order by order_id, then item_no, both ascending.",
+      "hint": "Keep zorders on the left. Both tables have qty, so qualify the item quantity.",
+      "why": "A left outer join retains every order. The unmatched item columns are SQL NULL until transfer into the integer fields of result, where they become zero.",
+      "probe": "How would you distinguish a missing item from a real item whose quantity is zero?"
+    },
+    "ru": {
+      "title": "Заказы без позиций в общем списке",
+      "task": "Одним SELECT соедините zorders с zitems по order_id. Запишите в result поля order_id, item_no и qty позиции. Для каждой позиции нужна отдельная строка, для заказа без позиций — строка с нулями в полях позиции. Сортируйте по возрастанию order_id, затем item_no.",
+      "hint": "Поставьте zorders слева. Поле qty есть в обеих таблицах, поэтому укажите источник количества.",
+      "why": "Левое внешнее соединение сохраняет все заказы. При отсутствии позиции её поля содержат SQL NULL. При переносе в целочисленные поля result они получают ноль.",
+      "probe": "Как отличить отсутствие позиции от существующей позиции с нулевым количеством?"
+    },
+    "types": {
+      "ty_order": {
+        "order_id": "i",
+        "customer_id": "i",
+        "status": "string",
+        "qty": "i"
+      },
+      "ty_item": {
+        "order_id": "i",
+        "item_no": "i",
+        "qty": "i"
+      }
+    },
+    "inputs": {
+      "zorders": "ty_order[]",
+      "zitems": "ty_item[]"
+    },
+    "output": "ty_item[]",
+    "solution": "SELECT FROM zorders AS o\n  LEFT OUTER JOIN zitems AS i ON i~order_id = o~order_id\n  FIELDS o~order_id, i~item_no, i~qty\n  ORDER BY o~order_id, i~item_no\n  INTO TABLE @result.",
+    "cases": [
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 60,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 12,
+              "customer_id": 18,
+              "status": "HELD",
+              "qty": 14
+            },
+            {
+              "order_id": 45,
+              "customer_id": 99,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 34,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 5
+            }
+          ],
+          "zitems": [
+            {
+              "order_id": 60,
+              "item_no": 20,
+              "qty": 1
+            },
+            {
+              "order_id": 12,
+              "item_no": 10,
+              "qty": 14
+            },
+            {
+              "order_id": 60,
+              "item_no": 10,
+              "qty": 7
+            },
+            {
+              "order_id": 99,
+              "item_no": 10,
+              "qty": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 12,
+            "item_no": 10,
+            "qty": 14
+          },
+          {
+            "order_id": 34,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 45,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 60,
+            "item_no": 10,
+            "qty": 7
+          },
+          {
+            "order_id": 60,
+            "item_no": 20,
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 19,
+              "customer_id": 3,
+              "status": "HELD",
+              "qty": 3
+            }
+          ],
+          "zitems": []
+        },
+        "out": [
+          {
+            "order_id": 19,
+            "item_no": 0,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [],
+          "zitems": [
+            {
+              "order_id": 90,
+              "item_no": 10,
+              "qty": 2
+            }
+          ]
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 25,
+              "customer_id": 2,
+              "status": "OPEN",
+              "qty": 1
+            },
+            {
+              "order_id": 13,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 0
+            },
+            {
+              "order_id": 4,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 4
+            }
+          ],
+          "zitems": [
+            {
+              "order_id": 25,
+              "item_no": 10,
+              "qty": 1
+            },
+            {
+              "order_id": 13,
+              "item_no": 10,
+              "qty": 0
+            },
+            {
+              "order_id": 4,
+              "item_no": 10,
+              "qty": 4
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 4,
+            "item_no": 10,
+            "qty": 4
+          },
+          {
+            "order_id": 13,
+            "item_no": 10,
+            "qty": 0
+          },
+          {
+            "order_id": 25,
+            "item_no": 10,
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 8,
+              "customer_id": 33,
+              "status": "OPEN",
+              "qty": 2
+            },
+            {
+              "order_id": 11,
+              "customer_id": 9,
+              "status": "OPEN",
+              "qty": 4
+            },
+            {
+              "order_id": 2,
+              "customer_id": 9,
+              "status": "HELD",
+              "qty": 2
+            },
+            {
+              "order_id": 6,
+              "customer_id": 102,
+              "status": "SENT",
+              "qty": 40
+            }
+          ],
+          "zitems": [
+            {
+              "order_id": 8,
+              "item_no": 30,
+              "qty": 1
+            },
+            {
+              "order_id": 8,
+              "item_no": 10,
+              "qty": 0
+            },
+            {
+              "order_id": 8,
+              "item_no": 20,
+              "qty": 1
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 2,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 6,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 8,
+            "item_no": 10,
+            "qty": 0
+          },
+          {
+            "order_id": 8,
+            "item_no": 20,
+            "qty": 1
+          },
+          {
+            "order_id": 8,
+            "item_no": 30,
+            "qty": 1
+          },
+          {
+            "order_id": 11,
+            "item_no": 0,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 20,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 0
+            },
+            {
+              "order_id": 2,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 2
+            },
+            {
+              "order_id": 5,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 1
+            }
+          ],
+          "zitems": [
+            {
+              "order_id": 1,
+              "item_no": 10,
+              "qty": 9
+            },
+            {
+              "order_id": 10,
+              "item_no": 10,
+              "qty": 2
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 2,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 5,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 20,
+            "item_no": 0,
+            "qty": 0
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 11,
+              "customer_id": 12,
+              "status": "HELD",
+              "qty": 1
+            },
+            {
+              "order_id": 9,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            },
+            {
+              "order_id": 20,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 3
+            },
+            {
+              "order_id": 30,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            }
+          ],
+          "zitems": [
+            {
+              "order_id": 9,
+              "item_no": 10,
+              "qty": 2
+            },
+            {
+              "order_id": 30,
+              "item_no": 10,
+              "qty": 7
+            },
+            {
+              "order_id": 9,
+              "item_no": 20,
+              "qty": 5
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 9,
+            "item_no": 10,
+            "qty": 2
+          },
+          {
+            "order_id": 9,
+            "item_no": 20,
+            "qty": 5
+          },
+          {
+            "order_id": 11,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 20,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 30,
+            "item_no": 10,
+            "qty": 7
+          }
+        ]
+      },
+      {
+        "in": {
+          "zorders": [
+            {
+              "order_id": 6,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 9
+            },
+            {
+              "order_id": 10,
+              "customer_id": 10,
+              "status": "SENT",
+              "qty": 4
+            },
+            {
+              "order_id": 11,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 3
+            },
+            {
+              "order_id": 2,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 7
+            }
+          ],
+          "zitems": [
+            {
+              "order_id": 2,
+              "item_no": 10,
+              "qty": 4
+            },
+            {
+              "order_id": 6,
+              "item_no": 10,
+              "qty": 9
+            },
+            {
+              "order_id": 2,
+              "item_no": 20,
+              "qty": 3
+            },
+            {
+              "order_id": 11,
+              "item_no": 10,
+              "qty": 3
+            }
+          ]
+        },
+        "out": [
+          {
+            "order_id": 2,
+            "item_no": 10,
+            "qty": 4
+          },
+          {
+            "order_id": 2,
+            "item_no": 20,
+            "qty": 3
+          },
+          {
+            "order_id": 6,
+            "item_no": 10,
+            "qty": 9
+          },
+          {
+            "order_id": 10,
+            "item_no": 0,
+            "qty": 0
+          },
+          {
+            "order_id": 11,
+            "item_no": 10,
+            "qty": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DBQ-05",
+    "group": "sql",
+    "level": "advanced",
+    "minutes": 10,
+    "related": [
+      "SQL-04",
+      "SQL-05"
+    ],
+    "en": {
+      "title": "Find customers without a matching order",
+      "task": "Use one left join from zcustomers to zorders. Return customer_id and customer_name in result for customers with no order in wanted_status, including those with no orders at all. Order by customer_id ascending.",
+      "hint": "Define a matching order in ON, including its status. In WHERE test a right-hand key for SQL NULL.",
+      "why": "Filtering the right side in ON preserves customers with only other statuses. A missing right-hand order_id identifies a customer with no qualifying order.",
+      "probe": "If you join only on customer_id and then filter with WHERE status <> @wanted_status, which customers disappear and which are wrongly included?"
+    },
+    "ru": {
+      "title": "Клиенты без заказа в заданном статусе",
+      "task": "Левым соединением zcustomers и zorders найдите клиентов без заказа в статусе wanted_status. Включите клиентов без заказов. Запишите в result поля customer_id и customer_name по возрастанию customer_id.",
+      "hint": "В ON задайте все условия совпадения, включая статус заказа. В WHERE проверьте ключ правой таблицы на SQL NULL.",
+      "why": "Условие статуса в ON сохраняет клиентов, у которых есть заказы только в других статусах. Значение NULL в правом поле order_id показывает, что подходящего заказа нет.",
+      "probe": "Если соединить таблицы только по customer_id, а затем применить WHERE status <> @wanted_status, какие клиенты исчезнут и какие попадут в результат по ошибке?"
+    },
+    "types": {
+      "ty_customer": {
+        "customer_id": "i",
+        "customer_name": "string",
+        "city": "string"
+      },
+      "ty_order": {
+        "order_id": "i",
+        "customer_id": "i",
+        "status": "string",
+        "qty": "i"
+      },
+      "ty_directory": {
+        "customer_id": "i",
+        "customer_name": "string"
+      }
+    },
+    "inputs": {
+      "zcustomers": "ty_customer[]",
+      "zorders": "ty_order[]",
+      "wanted_status": "string"
+    },
+    "output": "ty_directory[]",
+    "solution": "SELECT FROM zcustomers AS c\n  LEFT OUTER JOIN zorders AS o ON o~customer_id = c~customer_id\n                              AND o~status = @wanted_status\n  FIELDS c~customer_id, c~customer_name\n  WHERE o~order_id IS NULL\n  ORDER BY c~customer_id\n  INTO TABLE @result.",
+    "cases": [
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 42,
+              "customer_name": "Atlas",
+              "city": "Riga"
+            },
+            {
+              "customer_id": 7,
+              "customer_name": "Quarry",
+              "city": "Oslo"
+            },
+            {
+              "customer_id": 18,
+              "customer_name": "Atlas",
+              "city": "Bern"
+            }
+          ],
+          "zorders": [
+            {
+              "order_id": 60,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 12,
+              "customer_id": 18,
+              "status": "HELD",
+              "qty": 14
+            },
+            {
+              "order_id": 45,
+              "customer_id": 99,
+              "status": "OPEN",
+              "qty": 8
+            },
+            {
+              "order_id": 34,
+              "customer_id": 7,
+              "status": "OPEN",
+              "qty": 5
+            }
+          ],
+          "wanted_status": "OPEN"
+        },
+        "out": [
+          {
+            "customer_id": 18,
+            "customer_name": "Atlas"
+          },
+          {
+            "customer_id": 42,
+            "customer_name": "Atlas"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [],
+          "zorders": [
+            {
+              "order_id": 19,
+              "customer_id": 3,
+              "status": "HELD",
+              "qty": 3
+            }
+          ],
+          "wanted_status": "HELD"
+        },
+        "out": []
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 5,
+              "customer_name": "Sol",
+              "city": "Lima"
+            }
+          ],
+          "zorders": [],
+          "wanted_status": "OPEN"
+        },
+        "out": [
+          {
+            "customer_id": 5,
+            "customer_name": "Sol"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 2,
+              "customer_name": "",
+              "city": "Paris"
+            },
+            {
+              "customer_id": 1,
+              "customer_name": "Oaks",
+              "city": "Lyon"
+            }
+          ],
+          "zorders": [
+            {
+              "order_id": 25,
+              "customer_id": 2,
+              "status": "OPEN",
+              "qty": 1
+            },
+            {
+              "order_id": 13,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 0
+            },
+            {
+              "order_id": 4,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 4
+            }
+          ],
+          "wanted_status": "HELD"
+        },
+        "out": [
+          {
+            "customer_id": 2,
+            "customer_name": ""
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 102,
+              "customer_name": "West",
+              "city": "London"
+            },
+            {
+              "customer_id": 9,
+              "customer_name": "North",
+              "city": "York"
+            },
+            {
+              "customer_id": 33,
+              "customer_name": "Apex",
+              "city": "Leeds"
+            }
+          ],
+          "zorders": [
+            {
+              "order_id": 8,
+              "customer_id": 33,
+              "status": "OPEN",
+              "qty": 2
+            },
+            {
+              "order_id": 11,
+              "customer_id": 9,
+              "status": "OPEN",
+              "qty": 4
+            },
+            {
+              "order_id": 2,
+              "customer_id": 9,
+              "status": "HELD",
+              "qty": 2
+            },
+            {
+              "order_id": 6,
+              "customer_id": 102,
+              "status": "SENT",
+              "qty": 40
+            }
+          ],
+          "wanted_status": "OPEN"
+        },
+        "out": [
+          {
+            "customer_id": 102,
+            "customer_name": "West"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 3,
+              "customer_name": "West",
+              "city": "Vienna"
+            },
+            {
+              "customer_id": 8,
+              "customer_name": "Green",
+              "city": "Vienna"
+            }
+          ],
+          "zorders": [
+            {
+              "order_id": 20,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 0
+            },
+            {
+              "order_id": 2,
+              "customer_id": 6,
+              "status": "SENT",
+              "qty": 2
+            },
+            {
+              "order_id": 5,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 1
+            }
+          ],
+          "wanted_status": "SENT"
+        },
+        "out": [
+          {
+            "customer_id": 3,
+            "customer_name": "West"
+          },
+          {
+            "customer_id": 8,
+            "customer_name": "Green"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 1,
+              "customer_name": "North",
+              "city": "Helsinki"
+            },
+            {
+              "customer_id": 12,
+              "customer_name": "Peak",
+              "city": "Berlin"
+            },
+            {
+              "customer_id": 5,
+              "customer_name": "West",
+              "city": "Rome"
+            }
+          ],
+          "zorders": [
+            {
+              "order_id": 11,
+              "customer_id": 12,
+              "status": "HELD",
+              "qty": 1
+            },
+            {
+              "order_id": 9,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            },
+            {
+              "order_id": 20,
+              "customer_id": 1,
+              "status": "HELD",
+              "qty": 3
+            },
+            {
+              "order_id": 30,
+              "customer_id": 5,
+              "status": "OPEN",
+              "qty": 7
+            }
+          ],
+          "wanted_status": "HELD"
+        },
+        "out": [
+          {
+            "customer_id": 5,
+            "customer_name": "West"
+          }
+        ]
+      },
+      {
+        "in": {
+          "zcustomers": [
+            {
+              "customer_id": 2,
+              "customer_name": "Oaks",
+              "city": "Lyon"
+            },
+            {
+              "customer_id": 10,
+              "customer_name": "River",
+              "city": "Tokyo"
+            },
+            {
+              "customer_id": 1,
+              "customer_name": "Amber",
+              "city": "Riga"
+            }
+          ],
+          "zorders": [
+            {
+              "order_id": 6,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 9
+            },
+            {
+              "order_id": 10,
+              "customer_id": 10,
+              "status": "SENT",
+              "qty": 4
+            },
+            {
+              "order_id": 11,
+              "customer_id": 1,
+              "status": "SENT",
+              "qty": 3
+            },
+            {
+              "order_id": 2,
+              "customer_id": 2,
+              "status": "SENT",
+              "qty": 7
+            }
+          ],
+          "wanted_status": "SENT"
+        },
+        "out": []
+      }
+    ]
+  }
+]

@@ -31,7 +31,7 @@ function filtered(includeSelection=true){
  return candidates.filter(q=>(mode!=='learn'||!learningCollection||learningCollection.questionIds.includes(q.id))&&(mode!=='learn'||!savedOnly||savedQuestions.has(q.id))&&(!topic||topic===q.topic)&&(!section||section===q.section)&&(scope==='all'||scope===learningLevel(q))&&(mode==='learn'||!includeSelection||selection==='all'||questionStatus(q)===selection));
 }
 function focusDestination(id){
- const target=id?document.querySelector('#q-'+id+' :is(h2,h3), #q-'+id+' .question-row-link'):$('heading');
+ const target=id?document.querySelector('#answer-'+id+' > h2, #q-'+id+' :is(h2,h3), #q-'+id+' .question-row-link'):$('heading');
  if(!target)return;
  if(!target.matches('a,button'))target.tabIndex=-1;
  target.focus({preventScroll:true});
@@ -49,6 +49,12 @@ function openQuestion(id,fromSearch=false){if(!byId.has(id))return;if(fromSearch
 __LIBRARY_APP__
 // Original topic glyphs: one 24px grid, consistent strokes and recognizable SAP/ABAP concepts.
 const iconPaths={
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5',
+ compare:'M4 5h16M8 3 4 5l4 2 M20 19H4m12 2 4-2-4-2 M4 10v4h5v-4z M15 10v4h5v-4z',
+ zen:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5 M8 12h8',
+ focus:'M3 4h18v16H3z M9 4v16 M12 9h6 M12 13h4',
+ eye:'M2 12q10-16 20 0-10 16-20 0z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+
  odata:'M4 5h16v14H4Z M4 9h16 M10 12l-2 2 2 2 M14 12l2 2-2 2',
  forms:'M5 3h10l4 4v14H5Z M14 3v5h5 M8 12h8 M8 16h6',
  cpi:'M3 4h6v6H3Z M15 14h6v6h-6Z M9 7h8v4 M15 17H7v-4',
@@ -76,7 +82,14 @@ const iconPaths={
  extension:'M9 7H3v14h18v-2h-2a3 3 0 0 1 0-6h2V7h-6 M9 7V5a3 3 0 0 1 6 0v2',
  interview:'M4 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8l-5 4V4a1 1 0 0 1 1-1Z M8 17h8l5 4V9 M7 7h6 M7 10h3'
 };
-function icon(key){return `<span class="topic-icon" data-topic-icon="${key}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${(iconPaths[key]||iconPaths.abap).split(/ (?=M)/).map(part=>`<path d="${part}"/>`).join('')}</svg></span>`;}
+const iconMarkup = new Map();
+function icon(key){
+ if (!iconMarkup.has(key)) {
+  const paths = (iconPaths[key] || iconPaths.abap).split(/ (?=M)/).map(part=>`<path d="${part}"/>`).join('');
+  iconMarkup.set(key, `<span class="topic-icon" data-topic-icon="${key}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${paths}</svg></span>`);
+ }
+ return iconMarkup.get(key);
+}
 __CODE_APP__
 __LESSON_APP__
 __READING_APP__
@@ -94,6 +107,7 @@ function nav(animate=true){
  // Topic changes reveal their sections; manual collapse survives unrelated renders.
  if(selected!==lastNavTopic){lastNavTopic=selected;expandSelectedTopic(selected);}
  let output=`<div class="nav-library"><button class="nav-home ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'active':''}" data-topic="" ${!selected&&!savedOnly&&!lessonLibrary&&!learningCollection?'aria-current="page"':''}>${icon("library")}<span>All topics</span></button><button id="savedQuestionsNav" class="nav-saved ${savedOnly?'active':''}" ${savedOnly?'aria-current="page"':''}>${icon("saved")}<span>Saved questions</span><span class="nav-count">${savedQuestions.size}</span></button><button id="guidedLessonsNav" class="nav-saved ${lessonLibrary?'active':''}" ${lessonLibrary?'aria-current="page"':''}>${icon("lessons")}<span>Guided lessons</span><span class="nav-count">${lessons.length}</span></button><button id="jobCollectionsNav" class="nav-saved ${learningCollection?'active':''}" aria-haspopup="dialog">${icon("folder")}<span>${studioLocale==='ru'?'Мои подборки':'My collections'}</span></button>
+  ${reader.compareButton('',true)}
   <a class="nav-tool" href="coding${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('code')}<span>Live coding</span>${icon('arrow')}</a>
   <a class="nav-tool" href="interview${location.protocol==='file:'?'.html':''}?lang=${studioLocale}">${icon('interview')}<span>${studioLocale==='ru'?'Интервьюер':'Interviewer'}</span>${icon('arrow')}</a></div>`;
  const level=learningLevels.get(scope);
@@ -149,7 +163,7 @@ function learn(){
  const visibleGroups=groups.map(group=>{const questions=group.questions.slice(0,remaining);remaining=Math.max(0,remaining-questions.length);return {...group,totalQuestions:group.questions.length,questions};}).filter(group=>group.questions.length);
  const moreAnswers=answerDefault==='answers'&&qs.length>limit;
 
- $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
+ $('view').innerHTML=(qs.length&&topic&&!$('section').value&&!$('search').value.trim()&&!savedOnly?topicStartingPath(topic):'')+`<div class="answer-toolbar"><div class="answer-toggle" role="group" aria-label="Question display"><button id="collapseAll" aria-pressed="false">Questions only</button><button id="quickReview" aria-pressed="false">Short answers</button><button id="expandAll" aria-pressed="false">Full answers</button></div><span class="list-count">${qs.length} ${qs.length===1?'question':'questions'}</span></div>`+(qs.length?visibleGroups.map(g=>`<section class="question-group"><div class="section-heading"><h3>${topic?'':esc(g.topic.title)+' / '}${esc(g.section.title)}</h3><p class="small subtle">${g.totalQuestions} questions</p></div>${g.questions.map(q=>answerDefault!=='answers'?questionListRow(q):`<article class="card" id="q-${q.id}"><div class="meta"><a class="question-id" href="#q-${q.id}" data-open-question="${q.id}">${q.id} &nearr;</a>${learningBadge(q)}${questionActions(q)}</div><h3 tabindex="-1"><a href="#q-${q.id}" data-open-question="${q.id}">${esc(q.question)}</a></h3>${answer(q)}${reader.relatedLinks(q)}${questionReferences(q)}</article>`).join('')}</section>`).join(''):'<div class="card empty"><h3>No questions in this view</h3><p>Clear the text filter, choose another topic, or use the global search above to search every topic.</p></div>');
  if(moreAnswers){
   $('view').insertAdjacentHTML('beforeend',`<div class="answer-pagination controls"><span><span>Answers shown</span> ${limit} / ${qs.length}</span><button id="moreAnswers">Load more answers</button></div>`);
   $('moreAnswers').onclick=()=>{const nextId=listedQuestionIds[limit];answerWindows.set(windowKey,limit+20);render();const next=document.querySelector(`#q-${nextId} [data-open-question]`);next?.focus({preventScroll:true});next?.scrollIntoView({block:'start'});};
@@ -174,18 +188,24 @@ for(const key of ['search','topic','section','scope','selection'])$(key).addEven
 $('learningSort').value=learningSettings.sort;$('learningSort').onchange=()=>{learningSettings.sort=$('learningSort').value;saveLearningSettings();render();};
 $('clearFilters').onclick=()=>{learningCollection=null;learningSettings.level='all';learningSettings.sort='recommended';$('learningSort').value='recommended';saveLearningSettings();prefs[mode]={search:'',topic:'',section:'',scope:'all',selection:'all'};restoreFilters();if(mode==='train')activeSession=null;questionFromSearch=false;libraryList=false;savedOnly=false;lessonLibrary=false;$('advancedSettings').open=false;render();routeSelection();};
 document.querySelector('.skip-link').onclick=e=>{e.preventDefault();$('mainContent').focus({preventScroll:true});window.scrollTo(0,0);};
-$('menuToggle').onclick=()=>{const open=document.querySelector('aside').classList.toggle('nav-open');$('menuToggle').setAttribute('aria-expanded',String(open));};
+
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY|A/.test(e.target.tagName)||mode!=='train'||!activeSession||activeSession.done)return;if(e.key===' '&&activeSession.kind==='recall'&&!activeSession.revealed){e.preventDefault();$('revealPractice')?.click();}});
 __SEARCH_APP__
 __QUIZ_APP__
 __MOTION_APP__
+const {resetInteractiveScene, interactiveLesson, interactiveLessonOverview} = createInteractiveScenes({
+ $, esc, byId, lessonById, lessonsByQuestion, reducedMotion, playMotion
+});
 __CALM_APP__
 __COLLECTION_APP__
+const reader=createHorizon({$,esc,icon,all,byId,openTopic,openQuestion,openSavedQuestions,
+ questionSequence,globalMatches,readingParagraphs,applyReading,readingPreference});
 restoreFilters();
 function loadRoute(focus=false){
  restoringRoute=true;
  try{
   if($('searchDialog').open){searchRouteClosing=true;$('searchDialog').close();}
+  reader.closeComparison();
   const hash=location.hash;const collectionParams=new URLSearchParams(hash.startsWith('#q-')?hash.slice(3).split('&').slice(1).join('&'):hash.slice(1));if(learningCollection||collectionParams.has('collection'))questionReturn=null;learningCollection=jobCollections.find(collectionParams.get('collection'));if(hash.startsWith('#q-')){try{const [ident,...options]=hash.slice(3).split('&');activeLearningPath=new URLSearchParams(options.join('&')).get('path')||'';const id=decodeURIComponent(ident);if(byId.has(id)){openQuestion(id);return;}}catch{/* Fall back to a usable view for malformed external fragments. */}}
   const params=new URLSearchParams(hash.slice(1));if(!hash||['topic','mode','search','scope','view','collection'].some(key=>params.has(key))){
    // Older bookmarks grouped all OData questions under Integration.

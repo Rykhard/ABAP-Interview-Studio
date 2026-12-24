@@ -4,20 +4,20 @@ from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parents[1] / 'public'
 scale = 8
-background = '#122b3e'
-# Broad pages and a single bookmark remain recognizable at browser-tab size.
+background = '#0064d9'
+radius = 17
+# Match the open book in src/shared/theme.css, including the center gutter.
 shapes = [
-    ([(11, 16), (22, 16), (29, 20), (29, 49), (22, 45), (11, 45)], '#eef6f6'),
-    ([(35, 20), (42, 16), (53, 16), (53, 45), (42, 45), (35, 49)], '#afd5cb'),
-    ([(44, 16), (50, 16), (50, 30), (47, 27), (44, 30)], '#eda975'),
+    ([(11, 14), (26, 16), (30, 19), (30, 49), (11, 46)], '#ffffff'),
+    ([(34, 19), (38, 16), (53, 14), (53, 46), (34, 49)], '#cde7ff'),
 ]
 svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">',
-    f'  <rect width="64" height="64" rx="14" fill="{background}"/>',
+    f'  <rect width="64" height="64" rx="{radius}" fill="{background}"/>',
 ]
 image = Image.new('RGBA', (64 * scale, 64 * scale))
 draw = ImageDraw.Draw(image)
-draw.rounded_rectangle((0, 0, 64 * scale - 1, 64 * scale - 1), radius=14 * scale, fill=background)
+draw.rounded_rectangle((0, 0, 64 * scale - 1, 64 * scale - 1), radius=radius * scale, fill=background)
 for points, color in shapes:
     coordinates = ' '.join(f'{x},{y}' for x, y in points)
     svg.append(f'  <polygon points="{coordinates}" fill="{color}"/>')

@@ -14,7 +14,7 @@ const AbapSimulator = (() => {
   const errorOf = e => ({code: e.code || 'unsupported', line: e.line || 1, info: e.info || ''});
   const omitted = Object.freeze({kind: 'end', text: '', id: ''});
 
-  function lex(source, fragment = false, firstLine = 1) {
+  function lex(source, fragment = false, firstLine = 1, group = '') {
     if (typeof source !== 'string' || source.length > LIMIT.source) fail('size');
     const tokens = [];
     let line = firstLine, i = 0;
@@ -49,7 +49,8 @@ const AbapSimulator = (() => {
         if (!closed) fail('quote', line);
         if (kind === 'template' && fragment) fail('unsupported', line, '|');
       } else {
-        const word = /^(?:<[a-z_][a-z0-9_]*>|[a-z_][a-z0-9_]*)(?:-[a-z_][a-z0-9_]*)*/i.exec(source.slice(i));
+        const word = (group === 'eml' && /^%(?:cid|(?:key|tky)-ticketid)\b/i.exec(source.slice(i))) ||
+          /^(?:<[a-z_][a-z0-9_]*>|[a-z_][a-z0-9_]*)(?:-[a-z_][a-z0-9_]*)*/i.exec(source.slice(i));
         if (word) {
           text = word[0]; i += text.length; kind = 'name';
         } else if (/[0-9]/.test(ch)) {
@@ -61,7 +62,7 @@ const AbapSimulator = (() => {
           text = '&&='; i += 3;
         } else if (operations.has(source.slice(i, i + 2))) {
           text = source.slice(i, i + 2); i += 2;
-        } else if (separators.has(ch) || ch === '.') {
+        } else if (separators.has(ch) || ch === '.' || (group === 'sql' && (ch === '@' || ch === '~'))) {
           text = ch; i++;
         } else fail('symbol', line, ch);
       }
@@ -460,10 +461,151 @@ const AbapSimulator = (() => {
     }
   }
 
-  function compile(source) {
+  // The SQL and EML grammars are enabled only for exercises with mock sources.
+  // A database identifier cannot be used to address a local ABAP variable.
+  class SqlReader extends Reader {
+    identifier() {
+      const name = this.name();
+      if (!/^[a-z][a-z0-9_]{0,29}$/.test(name)) this.error('name',name);
+      return name;
+    }
+    column() {
+      const first = this.identifier();
+      return this.take('~') ? {alias:first,field:this.identifier()} : {field:first};
+    }
+    source() {
+      const table = this.identifier();
+      return {table,alias:this.take('as') ? this.identifier() : table};
+    }
+    columns() {
+      const list = [];
+      do {
+        const col = this.column();
+        col.named = this.take('as');
+        col.label = col.named ? this.identifier() : col.field;
+        if (list.some(item => item.label === col.label)) this.error('duplicate',col.label);
+        list.push(col);
+      } while (this.take(','));
+      return list;
+    }
+    conditions() {
+      const predicates = [];
+      do {
+        const left = this.column();
+        if (this.take('is')) {
+          const not = this.take('not');
+          this.want('null');
+          predicates.push({left,op:not ? 'not null' : 'null'});
+          continue;
+        }
+        const op = aliases.get(this.id()) || this.id();
+        if (!['=','<>','<=','>=','<','>'].includes(op)) this.error('expected','comparison');
+        this.next();
+        let right;
+        if (this.take('@')) right = {host:this.ref()};
+        else if (['integer','char'].includes(this.token().kind)) right = {host:this.atom()};
+        else {
+          right = this.column();
+          if (!right.alias) this.error('expected','@host or alias~'+right.field);
+        }
+        predicates.push({left,op,right});
+      } while (this.take('and'));
+      return predicates;
+    }
+    stmt() {
+      if (!this.take('select')) return super.stmt();
+      const node = {kind:'select',sources:[],where:[],order:[]};
+      if (this.id() !== 'from') node.columns = this.columns();
+      this.want('from');
+      node.sources.push(this.source());
+      if (['left','inner','join'].includes(this.id())) {
+        node.left = this.take('left');
+        if (node.left) this.take('outer');
+        else this.take('inner');
+        this.want('join');
+        node.sources.push(this.source());
+        this.want('on');
+        node.on = this.conditions();
+      }
+      if (!node.columns) { this.want('fields'); node.columns = this.columns(); }
+      if (this.take('where')) node.where = this.conditions();
+      if (this.take('order')) {
+        this.want('by');
+        do {
+          const col = this.column();
+          col.direction = this.take('descending') ? -1 : 1;
+          if (col.direction === 1) this.take('ascending');
+          node.order.push(col);
+        } while (this.take(','));
+      }
+      this.want('into');
+      if (this.take('corresponding')) {
+        this.want('fields'); this.want('of'); node.corresponding = true;
+      }
+      this.want('table'); this.want('@');
+      node.target = this.target();
+      if (node.target.kind !== 'name' || node.target.mode === 'field-symbol' || node.target.path.length ||
+          (node.corresponding && node.target.mode)) this.error('expected','@result');
+      return node;
+    }
+  }
+
+  class EmlReader extends Reader {
+    // The sample BO has a single external key, no draft and no late numbering.
+    bindings() {
+      const fields = super.bindings();
+      for (const pair of fields) {
+        if (pair.name === '%key-ticketid' || pair.name === '%tky-ticketid') pair.name = 'ticketid';
+      }
+      if (new Set(fields.map(pair => pair.name)).size !== fields.length) this.error('duplicate','TicketId');
+      return fields;
+    }
+    stmt() {
+      if (!['read','modify'].includes(this.id()) || this.id(1) !== 'entities') return super.stmt();
+      const read = this.next().id === 'read';
+      this.want('entities'); this.want('of'); this.want('zi_ticket');
+      this.want('entity'); this.want('ticket');
+      const op = read ? 'read' : this.name();
+      if (!read && !['update','create','delete'].includes(op)) this.error('unsupported',op);
+      const node = {kind:'eml',op,fields:[],targets:[],responses:new Map()};
+      if (op === 'delete') this.want('from');
+      else {
+        const all = read && this.take('all');
+        this.want('fields');
+        if (all) node.fields = ['ticketid','agent','priority'];
+        else {
+          this.want('(');
+          do {
+            const field = this.name();
+            if (!['ticketid','agent','priority'].includes(field)) this.error('field',field);
+            if (node.fields.includes(field)) this.error('duplicate',field);
+            if (op === 'update' && field === 'ticketid') this.error('constant','TicketId');
+            node.fields.push(field);
+          } while (!this.take(')'));
+        }
+        this.want('with');
+      }
+      if (!['value','corresponding'].includes(this.id()) || this.id(1) !== '#') this.error('expected','VALUE # / CORRESPONDING #');
+      node.request = this.constructorExpr();
+      if (read && this.id() !== 'result') this.error('expected','RESULT');
+      while (!this.atEnd()) {
+        const name = this.name();
+        if (!['failed','reported',read ? 'result' : 'mapped'].includes(name)) this.error('unexpected',name);
+        if (node.responses.has(name)) this.error('duplicate',name);
+        const target = this.target();
+        if (!['data','final'].includes(target.mode) || target.name.startsWith('%')) this.error('expected','DATA(...)');
+        node.responses.set(name,target);
+        node.targets.push(target);
+      }
+      return node;
+    }
+  }
+
+  function compile(source,group) {
     const flat = [], declared = new Set();
+    const Parser = group === 'sql' ? SqlReader : group === 'eml' ? EmlReader : Reader;
     function parse(tokens) {
-      const reader = new Reader(tokens);
+      const reader = new Parser(tokens);
       const node = reader.stmt();
       reader.finish();
       node.line = tokens[0].line;
@@ -476,7 +618,7 @@ const AbapSimulator = (() => {
       flat.push(node);
     }
     let current = [], head;
-    for (const token of lex(source)) {
+    for (const token of lex(source,false,1,group)) {
       if (token.id === ':') {
         if (head || current.length!==1 || !['data','constants','field-symbols','clear','free'].includes(current[0].id))
           fail('unsupported',token.line,':');
@@ -1447,18 +1589,293 @@ const AbapSimulator = (() => {
     }
   }
 
+  class SourceMachine extends Machine {
+    constructor(task,input,reverseTies) {
+      const entries = Object.entries(task.inputs);
+      const locals = entries.filter(([name]) => !name.startsWith('z'));
+      super({...task,inputs:Object.fromEntries(locals),types:{...task.types}},input,reverseTies);
+      this.derivedRows = new WeakMap();
+      this.sources = new Map();
+      for (const [name,type] of entries) {
+        if (!name.startsWith('z')) continue;
+        const fields = this.types[rowType(type)];
+        if (!isTable(type) || !fields) this.fail('type',name);
+        this.sources.set(name,{fields,rows:this.cast(input[name],type)});
+      }
+    }
+    cast(value,type) {
+      // Plain assignment transfers compatible structured rows by position.
+      // CORRESPONDING creates fresh rows by name before this conversion runs.
+      const source = this.derivedRows?.get(value);
+      const target = rowType(type) || type;
+      if (source && source !== target) {
+        const from = Object.keys(this.types[source]);
+        const to = Object.keys(this.types[target] || {});
+        if (Array.isArray(value) !== isTable(type) || from.length !== to.length ||
+            from.some((field,i) => this.types[source][field] !== this.types[target][to[i]])) {
+          this.fail('type','row components');
+        }
+        if (!isTable(type)) value = Object.fromEntries(to.map((field,i)=>[field,value[from[i]]]));
+      }
+      const result = super.cast(value,type);
+      // Keep the derived layout on both the table (including empty results)
+      // and its rows, without adding mock metadata to the learner's data.
+      if (target === '%selection' || target === '%ticket') this.derivedRows.set(result,target);
+      return result;
+    }
+  }
+
+  class SqlMachine extends SourceMachine {
+    execute(node) {
+      if (node.kind !== 'select') return super.execute(node);
+      if (this.selected) this.fail('unexpected','SELECT');
+      this.selected = true;
+      const sources = node.sources.map(({table,alias}) => {
+        if (!this.sources.has(table)) this.fail('variable',table);
+        return {...this.sources.get(table),alias};
+      });
+      if (sources.length === 2 && sources[0].alias === sources[1].alias) this.fail('duplicate',sources[0].alias);
+      if (new Set(node.sources.map(s=>s.table)).size !== this.sources.size) this.fail('expected','JOIN');
+      if (!node.order.length) this.fail('expected','ORDER BY');
+
+      // Bind against the schema even on empty fixtures. A null-extended join row
+      // remains NULL in ON and WHERE, becoming initial only on transfer to ABAP.
+      const bind = ({alias,field,host}) => {
+        this.tick();
+        if (host) {
+          const value = this.value(host);
+          if (typeof value === 'object') this.fail('type','scalar');
+          return {type:this.guess(value),get:()=>value};
+        }
+        const matches = sources.filter(s => (!alias || s.alias === alias) && has(s.fields,field));
+        if (matches.length !== 1) this.fail('field',alias ? alias+'~'+field : field);
+        const source = sources.indexOf(matches[0]);
+        return {source,field,type:matches[0].fields[field],get:row=>row[source]?.[field] ?? null};
+      };
+      const predicate = ({left,op,right}) => {
+        const a = bind(left);
+        if (!right) return {test:row=>(a.get(row) === null) === (op === 'null')};
+        const b = bind(right);
+        if (a.type !== b.type) this.fail('type',left.field);
+        const test = row => {
+          const x = a.get(row), y = b.get(row);
+          return x !== null && y !== null && this.calculate(op,x,y);
+        };
+        const key = op === '=' && b.source !== undefined && a.source !== b.source;
+        return {test,keys:key ? (a.source === 0 ? [a.field,b.field] : [b.field,a.field]) : null};
+      };
+      const columns = node.columns.map(col=>({...bind(col),label:col.label}));
+      const order = node.order.map(col => {
+        const projected = !col.alias && node.columns.find(c => c.named && c.label === col.field);
+        return {...bind(projected || col),direction:col.direction};
+      });
+      const on = (node.on || []).map(predicate), where = node.where.map(predicate);
+      const matches = (tests,row) => tests.every(p=>{ this.tick(); return p.test(row); });
+      const rows = [];
+      const append = row => {
+        if (!matches(where,row)) return;
+        if (rows.length >= LIMIT.rows) this.fail('size');
+        rows.push(row);
+      };
+      if (sources.length === 1) {
+        for (const row of sources[0].rows) { this.tick(); append([row]); }
+      } else {
+        const key = on.find(p=>p.keys)?.keys;
+        if (!key) this.fail('expected','ON a~key = b~key');
+        const right = new Map();
+        for (const row of sources[1].rows) {
+          this.tick();
+          const value = row[key[1]];
+          if (!right.has(value)) right.set(value,[]);
+          right.get(value).push(row);
+        }
+        for (const left of sources[0].rows) {
+          this.tick();
+          let found = false;
+          for (const candidate of right.get(left[key[0]]) || []) {
+            const pair = [left,candidate];
+            if (!matches(on,pair)) continue;
+            found = true;
+            append(pair);
+          }
+          if (node.left && !found) append([left,null]);
+        }
+      }
+      if (rows.length > 1) this.hasUnstableSort = true;
+      if (this.reverseTies) rows.reverse();
+      rows.sort((a,b) => {
+        for (const key of order) {
+          this.tick();
+          const x = key.get(a), y = key.get(b);
+          const cmp = x === y ? 0 : x === null ? -1 : y === null ? 1 : compare(x,y);
+          if (cmp) return key.direction * cmp;
+        }
+        return 0;
+      });
+
+      if (node.target.mode) this.types['%selection'] = Object.fromEntries(columns.map(c=>[c.label,c.type]));
+      const type = node.target.mode ? '%selection[]' : this.table(node.target,true).type;
+      const target = this.types[rowType(type)];
+      if (!target) this.fail('type','structured table');
+      const names = Object.keys(target);
+      if (!node.corresponding && names.length !== columns.length) this.fail('type','column count');
+      const mapping = columns.map((col,i) => ({...col,name:node.corresponding ? col.label : names[i]}));
+      for (const col of mapping) {
+        if (!has(target,col.name)) this.fail('field',col.name);
+        if (target[col.name] !== col.type) this.fail('type',col.name);
+      }
+      const output = rows.map(row => {
+        const projected = this.zero(rowType(type));
+        for (const col of mapping) {
+          this.tick();
+          projected[col.name] = col.get(row) ?? this.zero(col.type);
+        }
+        return projected;
+      });
+      this.set(node.target,output,type);
+      this.sys('sy-subrc',rows.length ? 0 : 4);
+    }
+    run(program) {
+      const result = super.run(program);
+      if (!this.selected) this.fail('expected','SELECT');
+      return result;
+    }
+  }
+
+  // The exercise contract specifies the observable requests as well as result.
+  // Counting successful requests alone would accept writes to the wrong field.
+  const ticketOperations = new Map([
+    ['EMLX-01',[{op:'read',fields:['agent']}]],
+    ['EMLX-02',[{op:'read'}]],
+    ['EMLX-03',[{op:'update',fields:['priority']},{op:'read',fields:['agent','priority']}]],
+    ['EMLX-04',[{op:'update',fields:['agent']}]],
+    ['EMLX-05',[{op:'create',fields:['ticketid','agent','priority']}]],
+    ['EMLX-06',[{op:'delete'}]]
+  ]);
+  class EmlMachine extends SourceMachine {
+    constructor(task,input,reverseTies) {
+      super(task,input,reverseTies);
+      this.operations = ticketOperations.get(task.id);
+      if (!this.operations || !this.sources.has('zi_ticket')) this.fail('unsupported','zi_ticket');
+      this.phase = 0;
+      this.buffer = new Map();
+      const {fields,rows} = this.sources.get('zi_ticket');
+      for (const ticket of rows) {
+        this.tick();
+        if (this.buffer.has(ticket.ticketid)) this.fail('duplicate','TicketId');
+        this.buffer.set(ticket.ticketid,ticket);
+      }
+      this.types['%ticket'] = fields;
+      this.types['%key'] = {ticketid:'i'};
+      this.types['%creation'] = {...fields,'%cid':'string'};
+      this.types['%mapping'] = {ticketid:'i','%cid':'string'};
+      this.types['%mapped'] = {ticket:'%mapping[]'};
+      this.types['%failed'] = {ticket:this.operations[0].op === 'create' ? '%mapping[]' : '%key[]'};
+      this.types['%reported'] = {ticket:'%key[]'};
+      this.expected = input.lt_keys || input.lt_changes ||
+        (input.ls_ticket ? [{...input.ls_ticket,'%cid':input.request_id}] : [{ticketid:input.ticket_no,priority:input.new_priority}]);
+    }
+    verifyRequest(node,requests) {
+      const {op,fields,responses} = node;
+      const expected = this.operations[this.phase];
+      if (op !== expected?.op) this.fail(expected ? 'expected' : 'unexpected',(expected?.op || op).toUpperCase());
+      for (const response of ['failed','reported',...(op === 'create' ? ['mapped'] : [])]) {
+        if (!responses.has(response)) this.fail('expected',response.toUpperCase());
+      }
+      const write = op === 'create' || op === 'update';
+      const mask = expected.fields || [];
+      if ((write && fields.length !== mask.length) || mask.some(f=>!fields.includes(f))) {
+        this.fail('expected','FIELDS ( '+mask.join(' ')+' )');
+      }
+      if (requests.length !== this.expected.length) this.fail('expected','TicketId × '+this.expected.length);
+      const pending = new Map(this.expected.map(row=>[row.ticketid,row]));
+      for (const request of requests) {
+        this.tick();
+        const row = pending.get(request.ticketid);
+        if (!row) this.fail('unexpected','TicketId '+request.ticketid);
+        pending.delete(request.ticketid);
+        if (op === 'create' && (!request['%cid'] || request['%cid'] !== row['%cid'])) this.fail('expected','%cid = request_id');
+        if (write) for (const field of fields) {
+          if (request[field] !== row[field]) this.fail('unexpected',field+' / TicketId '+request.ticketid);
+        }
+      }
+    }
+    execute(node) {
+      if (node.kind !== 'eml') return super.execute(node);
+      const {op,fields} = node;
+      const requestType = op === 'update' ? '%ticket[]' : op === 'create' ? '%creation[]' : '%key[]';
+      const requests = this.value(node.request,requestType);
+      this.verifyRequest(node,requests);
+      this.phase++;
+      const result = [], mapped = [], failed = [], reported = [];
+      for (const request of requests) {
+        this.tick();
+        const {ticketid} = request;
+        const current = this.buffer.get(ticketid);
+        if (op === 'create') {
+          const key = {ticketid,'%cid':request['%cid']};
+          if (current) {
+            failed.push(key);
+            // This BO reports one transition message for each duplicate create.
+            reported.push({ticketid});
+          } else {
+            if (this.buffer.size >= LIMIT.rows) this.fail('size');
+            this.buffer.set(ticketid,this.cast(request,'%ticket'));
+            mapped.push(key);
+            // An unassigned ticket is accepted with a warning.
+            if (!request.agent) reported.push({ticketid});
+          }
+        } else if (!current) {
+          failed.push({ticketid});
+        } else if (op === 'read') {
+          const row = {...this.zero('%ticket'),ticketid};
+          for (const field of fields) row[field] = current[field];
+          result.push(row);
+        } else if (op === 'update') {
+          const changePriority = fields.includes('priority');
+          if (changePriority && (request.priority < 0 || request.priority > 4)) {
+            failed.push({ticketid});
+            reported.push({ticketid});
+          } else {
+            for (const field of fields) current[field] = request[field];
+            if (changePriority && !current.agent) reported.push({ticketid});
+          }
+        } else this.buffer.delete(ticketid);
+      }
+      // The order of RAP responses is not a correlation guarantee.
+      if (requests.length > 1) {
+        this.hasUnstableSort = true;
+        if (this.reverseTies) for (const rows of [result,mapped,failed,reported]) rows.reverse();
+      }
+      const values = {result,mapped:{ticket:mapped},failed:{ticket:failed},reported:{ticket:reported}};
+      this.updateRejected = op === 'update' && failed.length === requests.length;
+      for (const [name,target] of node.responses) {
+        this.set(target,values[name],name === 'result' ? '%ticket[]' : '%'+name);
+      }
+    }
+    run(program) {
+      const result = super.run(program);
+      const emptyBatch = !this.expected.length && this.phase === 0;
+      if (this.phase !== this.operations.length && !this.updateRejected && !emptyBatch) {
+        this.fail('expected',this.operations[this.phase].op === 'read' ? 'READ ENTITIES' : 'MODIFY ENTITIES');
+      }
+      return result;
+    }
+  }
+
   function check(task,source) {
     let program;
-    try { program = compile(source); }
+    try { program = compile(source,task.group); }
     catch (e) { return {error:errorOf(e),passed:0,total:task.cases.length,cases:[]}; }
+    const Runner = task.group === 'sql' ? SqlMachine : task.group === 'eml' ? EmlMachine : Machine;
     const cases = [];
     for (const test of task.cases) {
       try {
-        const machine = new Machine(task,test.in);
+        const machine = new Runner(task,test.in);
         const actual = machine.run(program);
         const ok = equal(actual,test.out);
         if (ok && machine.hasUnstableSort) {
-          const second = new Machine(task,test.in,true).run(program);
+          const second = new Runner(task,test.in,true).run(program);
           if (!equal(second,test.out)) {
             cases.push({ok:false,actual:second,error:{code:'unstable'}});
             continue;

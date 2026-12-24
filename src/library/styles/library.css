@@ -1,42 +1,11 @@
-/* Topic index and reading modes. Both palettes retain the study book's ink and teal. */
-:root {
-  --paper: #f7f9fa;
-  --surface: #fff;
-  --ink: #142c3c;
-  --muted: #506575;
-  --line: #dce5e8;
-  --soft: #e2f2ef;
-  --soft-blue: #eaf2fa;
-  --green: #08695d;
-  --link: #11659a;
-  --action: #10665c;
-  --on-action: #fff;
-  --focus: #007ca3;
-  --hover: #eff6f6;
-  --nav-width: 276px;
-  --sidebar-width: var(--nav-width);
-  --gutter: clamp(24px, 3.6vw, 64px);
-  --accent-ink: #7d5391;
-  --accent-soft: #f3ecf8;
-  --scroll: #b6c8cf;
-}
-:root[data-theme=dark] {
-  --paper: #101a21;
-  --surface: #18262f;
-  --ink: #e9f1f3;
-  --muted: #afc1cb;
-  --line: #324550;
-  --soft: #193e3c;
-  --soft-blue: #20394c;
-  --green: #8cddc7;
-  --link: #9acff8;
-  --action: #99dfcf;
-  --on-action: #102925;
-  --focus: #80d5f4;
-  --hover: #20333c;
-  --accent-ink: #d1b3e8;
-  --accent-soft: #382d44;
-  --scroll: #47606b;
+/* The shared theme supplies both palettes. Keep the original reading variables for existing controls. */
+:root, :root[data-theme=dark] {
+  --paper: var(--canvas);
+  --soft-blue: var(--soft);
+  --green: var(--action);
+  --link: var(--action);
+  --accent-ink: var(--deep);
+  --accent-soft: var(--soft);
 }
 html { scrollbar-color: var(--scroll) var(--paper); scroll-padding-top: 84px }
 body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55 }
@@ -432,7 +401,8 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--corner);
+  box-shadow: var(--panel-shadow);
 }
 .subject-group h3 {
   display: flex;
@@ -455,14 +425,6 @@ main.single-question .question-routebar button { padding: 6px 0; font-size: 14px
   color: var(--green);
   background: var(--soft);
   border-radius: 9px;
-}
-.subject-group:is([data-skill=abap-rap],[data-skill=cds-api],[data-skill=s4]) h3 .topic-icon {
-  color: var(--link);
-  background: var(--soft-blue);
-}
-.subject-group:is([data-skill=testing],[data-skill=ai-tools],[data-skill=leadership]) h3 .topic-icon {
-  color: var(--accent-ink);
-  background: var(--accent-soft);
 }
 .subject-group .skill-summary {
   margin: 0;

@@ -1,4 +1,6 @@
 // Each scene is a deterministic teaching model. It never sends a business request.
+// The EN and DE sample records are literal input values in both interfaces.
+function createInteractiveScenes({$, esc, byId, lessonById, lessonsByQuestion, reducedMotion, playMotion}){
 const sceneCopy=readStudioData('interactive-data')[studioLocale];
 const interactiveSceneStates=new Map();
 const interactiveSceneKinds={
@@ -225,4 +227,6 @@ $('view').addEventListener('change',event=>{
 function interactiveLessonOverview(lesson){
  const copy=sceneCopy[interactiveSceneKinds[lesson.id]];
  return copy?{...lesson,title:copy.title,scenario:copy.intro,steps:copy.steps}:lesson;
+}
+return {resetInteractiveScene, interactiveLesson, interactiveLessonOverview};
 }

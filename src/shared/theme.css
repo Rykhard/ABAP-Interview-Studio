@@ -1,0 +1,69 @@
+/* Horizon palette shared by the library, exercise editor and interview planner. */
+:root {
+  --canvas: #f4f6fa;
+  --surface: #fff;
+  --ink: #142d44;
+  --muted: #49617a;
+  --line: #dce4ec;
+  --control-line: #c8d6e5;
+  --control-bg: #f6f8fb;
+  --soft: #ecf4ff;
+  --hover: #f1f7ff;
+  --action: #0064d9;
+  --on-action: #fff;
+  --deep: #064ea8;
+  --focus: #0064d9;
+  --scroll: #b0c1d0;
+  --positive: #146c43;
+  --positive-bg: #e6f5ee;
+  --panel-shadow: 0 2px 4px #18385606, 0 6px 16px #18385604;
+  --shell-shadow: 0 2px 6px #173a5808;
+  --corner: 16px;
+  --shell-height: 66px;
+}
+:root[data-theme=dark] {
+  --canvas: #121b25;
+  --surface: #1d2b3a;
+  --ink: #edf4fc;
+  --muted: #b8cbe1;
+  --line: #374b61;
+  --control-line: #536e88;
+  --control-bg: #152231;
+  --soft: #203f63;
+  --hover: #253952;
+  --action: #8ec5ff;
+  --on-action: #092746;
+  --deep: #c3e1ff;
+  --focus: #a7d4ff;
+  --scroll: #536b84;
+  --positive: #98e3be;
+  --positive-bg: #183e38;
+  --panel-shadow: 0 3px 14px #06111b22;
+  --shell-shadow: 0 2px 6px #05142324;
+}
+.brand-mark {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 27%;
+  background: #0064d9;
+}
+.brand-mark::before, .brand-mark::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  left: 18%;
+  width: 29%;
+  height: 49%;
+  background: white;
+  border-radius: 8% 30% 0 8%;
+  transform: skewY(10deg);
+}
+.brand-mark::after {
+  left: 53%;
+  background: #cde7ff;
+  border-radius: 30% 8% 8% 0;
+  transform: skewY(-10deg);
+}

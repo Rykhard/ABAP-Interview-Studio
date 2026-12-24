@@ -8,9 +8,9 @@ const bank=JSON.parse(html.match(/<script id="toolData" type="application\/json"
 const byId=new Map(bank.questions.map(q=>[q.id,q]));
 
 test('interview prompts use canonical IDs, reasons, probes and bilingual answer keys',()=>{
-  assert.equal(bank.rapid.length,200);
-  assert.equal(new Set(bank.rapid.map(item=>item.questionId)).size,200);
-  assert.equal(bank.rapid.filter(item=>item.correct).length,100);
+  assert.equal(bank.rapid.length,248);
+  assert.equal(new Set(bank.rapid.map(item=>item.questionId)).size,bank.rapid.length);
+  assert.equal(bank.rapid.filter(item=>item.correct).length,bank.rapid.length/2);
   for (const item of bank.rapid) {
     assert.ok(byId.has(item.questionId));
     for (const lang of ['en','ru']) {
@@ -94,6 +94,23 @@ test('job vocabulary in both languages promotes precise skills and recognizes ex
     assert.ok(!rows.some(q=>q.section==='integration-rfc' || q.id==='ODATA-13'));
     assert.ok(!JSON.stringify(plan).includes('Develop RAP apps'));
   }
+});
+
+test('an architect shortlist covers migration, cutover, recovery and BTP as distinct requirements',()=>{
+  const vacancy='SAP Solution Architect. Миграция S/4HANA, выбор расширений Clean Core, интеграции SAP BTP. Восстановление RTO и RPO, cutover.';
+  for (const seed of [0,1,18,42,657,719,1015,51504]) {
+    const plan=planner.build(bank,{vacancy,role:'architect',count:8,seed});
+    const ids=plan.questions.map(q=>q.id);
+    for(const id of ['ARCH-10','ARCH-11','ARCH-12']) assert.ok(ids.includes(id),ids.join(', '));
+    assert.ok(ids.some(id=>id.startsWith('BTP-')),ids.join(', '));
+    assert.ok(plan.questions.some(q=>q.topic==='clean-core'));
+    assert.equal(new Set(ids).size,8);
+  }
+  const plan=planner.build(bank,{role:'architect',count:8,vacancy:'S/4HANA migration. No recovery. No cutover.'});
+  assert.ok(plan.questions.some(q=>q.id==='ARCH-10'));
+  assert.ok(plan.questions.every(q=>!['ARCH-11','ARCH-12'].includes(q.id)));
+  assert.deepEqual(planner.detect('РАП, ЭМЛ, СДС, о дата, сапуи5. Без драфта.').selected.map(s=>s.name),
+    ['RAP','EML','CDS','OData','SAPUI5']);
 });
 
 test('manual scopes stay strict and do not invent missing rapid questions',()=>{

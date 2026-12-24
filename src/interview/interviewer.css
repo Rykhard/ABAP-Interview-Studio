@@ -28,6 +28,54 @@
 #clearScope { padding: 3px 8px; min-height: 36px }
 #build,#startRapid { min-height: 44px }
 .brief { gap: 14px }
+.rapid-focus { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.rapid-focus button { padding-inline: 5px }
+#pickRapid { margin-top: -7px; padding-inline: 3px }
+#picker[open]:has(.rapid-picker) { display: flex; flex-direction: column; max-height: 92dvh }
+#picker:has(.rapid-picker) .dialog-head,.rapid-picker > :not(.picker-list) { flex-shrink: 0 }
+.rapid-picker { --inset: 20px; max-height: none }
+.rapid-picker .picker-filters { padding: 14px var(--inset) 7px }
+.rapid-picker .picker-filters input { flex: 1 1 230px }
+.rapid-saved { display: flex; align-items: center; gap: 9px }
+.rapid-saved > :first-child { flex: 1; width: 0 }
+#savedTools { padding: 14px var(--inset) 0 }
+#deleteRapid { color: var(--warning) }
+.rapid-count { padding: 0 var(--inset) 7px; gap: 6px }
+.rapid-count button { min-height: 36px; font-size: .85rem; padding: 6px 9px }
+#rapidOnly { margin-left: auto }
+#rapidOnly[aria-pressed=true] { border-color: var(--accent); background: var(--tint) }
+.rapid-picker .picker-list label { display: flex; gap: 13px; padding: 12px var(--inset); cursor: pointer; font-size: .945rem }
+.rapid-picker .picker-list label:hover { background: var(--pale) }
+.rapid-picker .picker-list label:has(:checked) { background: var(--tint) }
+.rapid-picker .picker-list input { margin-top: 3px }
+.rapid-picker .picker-list small { display: block; font-size: .8rem; margin-bottom: 4px }
+.rapid-footer { padding: 13px var(--inset) 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; grid-template-columns: minmax(0,1fr) }
+.rapid-footer label { cursor: pointer; font-size: .89rem }
+.rapid-mode p { flex: 1 1 260px }
+.rapid-mode button { padding-inline: 6px }
+@media (max-width: 810px) {
+  .rapid-picker { --inset: 12px }
+  .rapid-picker .picker-filters { padding-block: 10px 5px }
+  #savedTools { padding-top: 10px }
+  .rapid-footer { padding-block: 10px; gap: 6px }
+  .rapid-footer label,.rapid-footer button { font-size: .84rem; gap: 6px }
+  .rapid-footer button { padding-inline: 9px }
+  .rapid-count { gap: 3px; padding-inline: 9px }
+  .rapid-count button { padding-inline: 6px }
+  .rapid-count .muted,.rapid-count button,#rapidStatus { font-size: .8rem }
+}
+@media (max-height: 540px) {
+  #picker[open]:has(.rapid-picker) { display: block }
+  .rapid-picker .picker-list { max-height: 60dvh }
+}
+@media (max-width: 520px) and (max-height: 680px) {
+  .rapid-picker .picker-filters { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 5px }
+  .rapid-picker .picker-filters > * { padding-inline: 8px; width: 100% }
+  .rapid-picker .picker-list label { padding-block: 9px; gap: 9px; font-size: .9rem }
+  .rapid-picker .picker-list small { font-size: .74rem }
+  .rapid-picker { --inset: 10px }
+  .rapid-footer { padding-block: 7px }
+}
 .plan { grid-area: 1/2/3/3; overflow: clip }
 .plan-head { padding: 23px 26px 21px }
 .profile-summary { margin-top: 6px }

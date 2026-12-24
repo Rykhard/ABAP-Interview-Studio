@@ -1,10 +1,17 @@
-// The interview belongs to this tab. Never persist vacancies, notes or responses.
+// Only explicitly saved round names and prompt IDs persist. The interview stays in this tab.
 (() => {
   const {data,$,esc,t,icon,label,link,header,bindDialog,dialog,confirmAction,level}=Tool;
   const planner=InterviewPlanner;
   const byId=new Map(data.questions.map(q=>[q.id,q]));
   const topics=new Map(data.topics.map(topic=>[topic.id,topic]));
   const rapidById=new Map(data.rapid.map(item=>[item.questionId,item]));
+  const rapidRows=data.rapid.map(item=>{
+    const {id,topic,section,level,keywords}=byId.get(item.questionId);
+    return {id,topic,section,level,keywords,en:item.en,ru:item.ru};
+  }).sort((a,b)=>Number(!['abap','rap'].includes(a.topic))-Number(!['abap','rap'].includes(b.topic)));
+  const readRounds=()=>planner.savedRounds(data,Tool.read('rapid-sets','[]'));
+  const pickerLabel=count=>icon('list')+(count?t('My rounds','Мои блицы')+' · '+count:
+    t('Pick & save questions','Выбрать и сохранить вопросы'));
   const topicTitle=id=>topics.get(id)[Tool.lang];
   const text=q=>q[Tool.lang];
   const roleName=role=>({junior:'Junior',middle:'Middle',senior:'Senior',architect:t('Architect','Архитектор')})[role];
@@ -33,6 +40,9 @@
   let applied,plan,dirty=false,edited=false,configOpen=false;
   let mode='build',current=0,answer=false,probe=false,notesOpen=false;
   let answers=[],round=[],roundSize=10,timed=false,ticker=null,remaining=20,paused=false;
+  let rapidFocus='plan',customRound=false;
+  const selectedIds=new Set();
+  let selectedName='';
   let questionsOnly=false;
   const revisit=new Set(),notes=new Map();
   const focus=id=>{ window.scrollTo(0,0); $(id)?.focus({preventScroll:true}); };
@@ -68,18 +78,186 @@
       <p class="muted" id="pending" role="status" hidden></p>
     </section>`;
   }
+  function rapidCapacity() {
+    const scope=planner.rapidTopics[rapidFocus];
+    return scope?rapidRows.filter(row=>scope.includes(row.topic)).length:plan.rapidCount;
+  }
+  function roundLength() {
+    const cap=rapidCapacity();
+    if (!cap) return `<p class="muted">${t('No matching prompts. Try another topic or pick questions below.','Нет подходящих вопросов. Смените тему или выберите вопросы вручную.')}</p>`;
+    const lengths=cap<10?[cap]:[10,15,20].filter(n=>n<=cap);
+    if (!lengths.includes(roundSize)) roundSize=lengths.find(n=>n>=roundSize) || lengths.at(-1);
+    return `<div class="flex spread quantity"><span>${t('Questions','Вопросов')}</span>
+      ${counts(t('Round length','Длина блица'),'round',lengths,roundSize)}</div>`;
+  }
   function brief() {
-    const cap=plan.rapidCount;
-    if (roundSize>cap) roundSize=[20,15,10].find(n=>n<=cap)||10;
+    const focuses={plan:t('By plan','По плану'),abap:'Core ABAP',rap:'RAP',mixed:'ABAP + RAP'};
     return `<section class="panel brief" aria-labelledby="quickHeading">
       <div class="flex spread"><h2 tabindex="-1" id="quickHeading">${t('Quick round','Блиц')}</h2><span class="badge">${t('Yes / No','Да / Нет')}</span></div>
-      <p class="muted">${t('Use the same profile. Ask for the reasoning after each answer.','По тому же профилю. После каждого ответа попросите объяснить решение.')}</p>
-      ${cap>=10?`<div class="flex spread quantity"><span>${t('Questions','Вопросов')}</span>
-        ${counts(t('Round length','Длина блица'),'round',[10,15,20].filter(n=>n<=cap),roundSize)}</div>
+      <div id="roundLength">${roundLength()}</div>
+      <div class="select-group rapid-focus" role="group" aria-label="${t('Round topics','Темы блица')}">
+        ${Object.entries(focuses).map(([id,name])=>`<button data-rapid-focus="${id}" aria-pressed="${rapidFocus===id}">${name}</button>`).join('')}
+      </div>
       <label for="timed" class="flex"><input type="checkbox" id="timed" ${timed?'checked':''}>${t('20-second guide per question','Ориентир на вопрос — 20 секунд')}</label>
-      <button id="startRapid">${icon('clock')}${t('Start quick round','Начать блиц')}</button>`:
-        `<p>${t('Select a broader topic range for at least 10 yes/no prompts.','Расширьте выбор тем, чтобы набралось хотя бы 10 коротких вопросов.')}</p>`}
+      <button id="startRapid">${icon('play')}${t('Start quick round','Начать блиц')}</button>
+      <button id="pickRapid" class="ghost">${pickerLabel(readRounds().length)}</button>
     </section>`;
+  }
+  function rapidPicker() {
+    let saved=readRounds(), selectedOnly=false;
+    const modal=dialog('picker',t('My quick rounds','Мои блицы'),`<div class="picker-body rapid-picker">
+      <div class="rapid-saved" id="savedTools">
+        <select id="savedRapid" aria-label="${t('Saved rounds','Сохранённые блицы')}"></select>
+        <button id="deleteRapid" class="ghost">${t('Delete','Удалить')}</button>
+      </div>
+      <div class="picker-filters">
+        <input id="findRapid" type="search" maxlength="160" autocomplete="off" placeholder="${t('Text or ID','Текст или ID')}" aria-label="${t('Search questions','Поиск вопросов')}">
+        <select id="rapidTopic" aria-label="${t('Topic','Тема')}">
+          ${option('',t('All topics','Все темы'))}${option('abap','Core ABAP')}${option('rap','RAP')}
+          ${data.topics.filter(topic=>!['abap','rap'].includes(topic.id)).map(topic=>option(topic.id,topicTitle(topic.id))).join('')}
+        </select>
+      </div>
+      <div class="rapid-count actions spread">
+        <span class="muted" id="rapidFound" role="status"></span>
+        <button class="ghost" id="rapidOnly" aria-pressed="false" aria-live="polite"></button>
+        <button class="ghost" id="clearRapid">${t('Clear','Сбросить')}</button>
+      </div>
+      <ul class="picker-list" id="rapidOptions"></ul>
+      <div class="rapid-footer">
+        <div class="rapid-saved">
+          <input id="rapidName" type="text" maxlength="60" autocomplete="off" spellcheck="false"
+            placeholder="${t('Round name','Название блица')}" aria-label="${t('Round name','Название блица')}">
+          <button id="saveRapid">${t('Save','Сохранить')}</button>
+        </div>
+        <p id="rapidStatus" class="muted" role="status"></p>
+        <div class="actions spread">
+          <label class="flex"><input type="checkbox" id="rapidTimer" ${timed?'checked':''}>${t('20 s per question','20 с на вопрос')}</label>
+          <button id="startSelected" class="primary">${icon('play')}${t('Start','Начать')} <span id="rapidCount"></span></button>
+        </div>
+      </div>
+    </div>`);
+    const status=(message,warning=false)=>{
+      $('rapidStatus').textContent=message || t('Only the name and question IDs are saved in this browser.',
+        'В этом браузере сохраняются только название и ID вопросов.');
+      $('rapidStatus').classList.toggle('warn',warning);
+    };
+    function syncSaved(index) {
+      $('savedTools').hidden=!saved.length;
+      $('savedRapid').innerHTML=option('',t('Saved rounds','Сохранённые блицы')+' · '+saved.length)+
+        saved.map(({name,ids},i)=>option(i,name+' · '+ids.length,i===index)).join('');
+      $('deleteRapid').disabled=$('savedRapid').value==='';
+    }
+    function syncSelection() {
+      const count=selectedIds.size;
+      $('rapidOnly').textContent=t('Selected','Выбрано')+' · '+count;
+      $('rapidOnly').setAttribute('aria-pressed',String(selectedOnly));
+      $('rapidCount').textContent='· '+count;
+      $('clearRapid').disabled=$('rapidOnly').disabled=$('startSelected').disabled=$('saveRapid').disabled=!count;
+    }
+    function show() {
+      if (!selectedIds.size) selectedOnly=false;
+      if (selectedOnly) $('findRapid').value=$('rapidTopic').value='';
+      const rows=selectedOnly?planner.selectedPrompts(data,selectedIds).map(item=>byId.get(item.questionId)):
+        planner.search(rapidRows,$('findRapid').value,$('rapidTopic').value);
+      $('rapidFound').textContent=selectedOnly?t('Pick order','По порядку'):t('Found','Найдено')+' · '+rows.length;
+      $('rapidOptions').innerHTML=rows.map(({id,topic,level:depth})=>`<li><label>
+        <input type="checkbox" data-rapid-id="${id}" ${selectedIds.has(id)?'checked':''}>
+        <span><small>${id} · ${esc(topicTitle(topic))} · ${level(depth)}</small>${esc(text(rapidById.get(id)).question)}</span>
+      </label></li>`).join('') || `<li class="empty">${t('No results. Try a different topic or a shorter query.','Ничего не найдено. Измените тему или сократите запрос.')}</li>`;
+      $('rapidOptions').scrollTop=0;
+      syncSelection();
+    }
+    function showAll() { selectedOnly=false;show(); }
+    function clear() {
+      selectedIds.clear();
+      selectedName=$('rapidName').value='';
+      syncSaved();
+      showAll();
+      status();
+    }
+    function store(next) {
+      if (!Tool.save('rapid-sets',JSON.stringify(next))) {
+        status(t('Storage unavailable. You can still start this round.',
+          'Хранилище недоступно. Блиц всё равно можно начать.'),true);
+        return false;
+      }
+      saved=next;
+      $('pickRapid').innerHTML=pickerLabel(saved.length);
+      return true;
+    }
+    $('findRapid').oninput=showAll;
+    $('rapidTopic').onchange=showAll;
+    $('rapidOnly').onclick=()=>{selectedOnly=!selectedOnly;show();};
+    $('clearRapid').onclick=clear;
+    $('rapidTimer').onchange=e=>{timed=$('timed').checked=e.target.checked;};
+    $('rapidName').value=selectedName;
+    $('rapidName').oninput=e=>{selectedName=e.target.value;status();};
+    $('rapidOptions').onchange=e=>{
+      const id=e.target.dataset.rapidId;
+      if (e.target.checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      if (selectedOnly) {
+        const index=Array.from($('rapidOptions').children).indexOf(e.target.closest('li'));
+        show();
+        const boxes=$('rapidOptions').querySelectorAll('input');
+        (selectedOnly?boxes[Math.min(index,boxes.length-1)]:$('findRapid')).focus();
+      } else syncSelection();
+      status();
+    };
+    $('savedRapid').onchange=e=>{
+      if (!e.target.value) {clear();return;}
+      const item=saved[Number(e.target.value)];
+      selectedIds.clear();
+      item.ids.forEach(id=>selectedIds.add(id));
+      selectedName=$('rapidName').value=item.name;
+      $('deleteRapid').disabled=false;
+      selectedOnly=true;
+      show();status();
+    };
+    $('deleteRapid').onclick=()=>{
+      const item=saved[Number($('savedRapid').value)];
+      confirmAction(t('Delete saved round?','Удалить сохранённый блиц?'),
+        t('This removes the round from this browser.','Блиц будет удалён из этого браузера.'),
+        t('Delete','Удалить'),()=>{
+          if (!store(readRounds().filter(row=>row.name!==item.name))) return;
+          clear();
+          status(t('Round deleted.','Блиц удалён.'));
+          $('findRapid').focus();
+        },$('deleteRapid'));
+    };
+    $('saveRapid').onclick=()=>{
+      const name=planner.roundName(selectedName);
+      if (!name) {
+        status(t('Use a name of 1–60 characters without angle brackets or control characters.',
+          'Введите название от 1 до 60 символов без угловых скобок и управляющих символов.'),true);
+        $('rapidName').focus();
+        return;
+      }
+      const next=readRounds(), index=next.findIndex(item=>item.name.toLowerCase()===name.toLowerCase());
+      const save=()=>{
+        const item={name,ids:[...selectedIds]};
+        if (index<0) next.push(item);
+        else next[index]=item;
+        if (!store(next)) return;
+        selectedName=$('rapidName').value=name;
+        syncSaved(index<0?next.length-1:index);
+        status(t('Round saved in this browser.','Блиц сохранён в этом браузере.'));
+      };
+      if (index<0) save();
+      else confirmAction(t('Replace saved round?','Заменить сохранённый блиц?'),
+        t('This name is in use. Replace its question list?','Это название уже занято. Заменить список вопросов?'),
+        t('Replace','Заменить'),save,$('saveRapid'));
+    };
+    $('startSelected').onclick=()=>{
+      if (!selectedIds.size) return;
+      modal.close();
+      modal.replaceChildren();
+      startQuick(true);
+    };
+    // A closed picker should leave no private round titles in the presentation DOM.
+    modal.addEventListener('close',()=>{if (!modal.open) modal.replaceChildren();},{once:true});
+    syncSaved(saved.findIndex(item=>item.name===selectedName));
+    status();show();$('findRapid').focus();
   }
   function dirtyNotice() {
     dirty=['role','profile','count','vacancy'].some(key=>input[key]!==applied[key]) ||
@@ -96,7 +274,8 @@
       if (!groups.length) groups.push(t('No matching keywords. Using the position and topics.','Знакомых терминов нет. Подбор по вакансии и темам.'));
     }
     $('skills').textContent=groups.join('\n');
-    for (const id of ['startInterview','startRapid','copyPlan']) if ($(id)) $(id).disabled=dirty;
+    for (const id of ['startInterview','copyPlan']) if ($(id)) $(id).disabled=dirty;
+    $('startRapid').disabled=dirty || !rapidCapacity();
     const slot=$('taskSlot');
     $('jumpCoding').hidden=!plan.exercise;
     if (slot.dataset.pending!==String(dirty)) {
@@ -110,7 +289,7 @@
     const buttons=document.querySelectorAll('[data-'+name+']');
     for (const button of buttons) button.onclick=()=>{
       for (const item of buttons) item.setAttribute('aria-pressed',String(item===button));
-      fn(button.dataset[name]);
+      fn(button.getAttribute('data-'+name));
     };
   }
   function buildView() {
@@ -129,7 +308,14 @@
     $('profile').onchange=e=>{input.profile=e.target.value;dirtyNotice();};
     bindSelection('role',value=>{input.role=value;dirtyNotice();});
     bindSelection('size',value=>{input.count=Number(value);dirtyNotice();});
-    bindSelection('round',value=>{roundSize=Number(value);});
+    const chooseLength=()=>bindSelection('round',value=>{roundSize=Number(value);});
+    chooseLength();
+    bindSelection('rapid-focus',value=>{
+      rapidFocus=value;
+      $('roundLength').innerHTML=roundLength();
+      chooseLength();
+      $('startRapid').disabled=dirty || !rapidCapacity();
+    });
     $('vacancy').oninput=e=>{ input.vacancy=e.target.value;dirtyNotice(); };
     $('scope').ontoggle=e=>{if(e.target.isConnected) configOpen=e.target.open;};
     $('clearScope').onclick=()=>{
@@ -141,8 +327,9 @@
       input.topics=Array.from(document.querySelectorAll('[data-scope]:checked'),el=>el.dataset.scope);
       dirtyNotice();
     });
-    if ($('timed')) $('timed').onchange=e=>{ timed=e.target.checked; };
-    if ($('startRapid')) $('startRapid').onclick=startQuick;
+    $('timed').onchange=e=>{ timed=e.target.checked; };
+    $('startRapid').onclick=()=>startQuick(false);
+    bindDialog($('pickRapid'),rapidPicker);
     bindDialog($('guide'),guide);
     function jump(id) {
       $(id).focus({preventScroll:true}); $(id).scrollIntoView({block:'center'});
@@ -340,7 +527,7 @@
   function frame(size) {
     return `<div class="session-bar flex spread">
       <button class="ghost" id="backPlan">${icon('back')}${t('Back to plan','К плану')}</button>
-      <span class="muted">${roleName(applied.role)} · ${current+1} / ${size}</span>
+      <span class="muted">${mode==='quick' && customRound?t('Quick round','Блиц'):roleName(applied.role)} · ${current+1} / ${size}</span>
     </div><progress aria-label="${t('Question','Вопрос')}" value="${current+1}" max="${size}"></progress>`;
   }
   function showQuestion() {
@@ -461,10 +648,13 @@
       if (!remaining) stopClock();
     },200);
   }
-  function startQuick() {
-    if (dirty || plan.rapidCount<roundSize) return;
+  function startQuick(custom) {
+    if (!custom && dirty) return;
+    const prompts=custom ? planner.selectedPrompts(data,selectedIds) :
+      planner.quick(data,{...applied,focus:rapidFocus,count:roundSize,seed:newSeed()});
+    if (!prompts.length) return;
+    round=prompts;customRound=custom;questionsOnly=false;
     answers=[];current=0;mode='quick';
-    round=planner.quick(data,{...applied,count:roundSize,seed:newSeed()});
     nextPrompt();
   }
   function nextPrompt() {
@@ -488,7 +678,13 @@
         <h1 id="sessionTitle" tabindex="-1">${esc(v.question)}</h1>
         ${!answered?`<div class="actions responses">
           <button id="yes">${t('Yes','Да')}</button><button id="no">${t('No','Нет')}</button>
-        </div><p class="muted">${t('Ask for the reasoning before revealing the answer.','Попросите объяснить выбор до разбора ответа.')}</p>`:
+        </div><div class="actions spread rapid-mode">
+          <p class="muted">${questionsOnly?t('Feedback stays hidden until you return to interviewer view.','Разбор скрыт до возврата в режим интервьюера.'):
+            t('Ask for the reasoning before revealing the answer.','Попросите объяснить выбор до разбора ответа.')}</p>
+          <button id="rapidPresent" class="ghost" aria-pressed="${questionsOnly}">
+            ${icon(questionsOnly?'shrink':'expand')}${questionsOnly?t('Interviewer view','Режим интервьюера'):t('Questions only','Только вопросы')}
+          </button>
+        </div>`:
         `<div class="discussion" id="feedback" role="status" tabindex="-1">
           <h2 class="${ok?'good':'warn'}">${icon(ok?'check':'close')}${ok?t('Correct','Верно'):t('Incorrect','Неверно')}</h2>
           <p>${t('Answer','Ответ')} · <strong>${item.correct?t('Yes','Да'):t('No','Нет')}</strong></p>
@@ -500,17 +696,32 @@
       </section>
     </div>`;
     $('backPlan').onclick=()=>{
-      if (!answers.length) backToPlan();
-      else confirmAction(t('Leave quick round?','Выйти из блица?'),t('This round’s answers will be cleared.','Ответы этого раунда будут удалены.'),t('Leave','Выйти'),()=>{answers=[];round=[];backToPlan();},$('backPlan'));
+      if (!answers.length && !questionsOnly) backToPlan();
+      else confirmAction(t('Leave quick round?','Выйти из блица?'),questionsOnly?
+        t('Stop screen sharing first. The plan will be visible and responses will be cleared.','Сначала остановите показ экрана. План станет виден, ответы будут удалены.'):
+        t('This round’s answers will be cleared.','Ответы этого раунда будут удалены.'),t('Leave','Выйти'),backToPlan,$('backPlan'));
     };
-    if (answered) $('nextRapid').onclick=()=>{
-      if (last) { quickResult();return; }
+    const advance=()=>{
+      if (last) { if (questionsOnly) quickFinish(); else quickResult();return; }
       current++;nextPrompt();
     };
+    if (answered) $('nextRapid').onclick=advance;
     else {
+      $('rapidPresent').onclick=()=>{
+        const toggle=()=>{
+          questionsOnly=!questionsOnly;
+          quickView();$('rapidPresent').focus({preventScroll:true});
+        };
+        if (!questionsOnly) toggle();
+        else confirmAction(t('Show feedback again?','Снова показывать разбор?'),
+          t('Stop screen sharing before showing answers.','Остановите показ экрана перед разбором ответов.'),
+          t('Interviewer view','Режим интервьюера'),toggle,$('rapidPresent'));
+      };
       const respond=value=>{
         if (typeof answers[current]==='boolean') return;
-        answers[current]=value;quickView();$('feedback').focus();
+        answers[current]=value;
+        if (questionsOnly) { advance();return; }
+        quickView();$('feedback').focus();
       };
       $('yes').onclick=()=>respond(true);
       $('no').onclick=()=>respond(false);
@@ -519,6 +730,16 @@
         clock();
       }
     }
+  }
+  function quickFinish() {
+    mode='quickFinish';stopClock();
+    $('workspace').innerHTML=`<div class="session panel stage">
+      <h1 id="done" tabindex="-1">${t('Questions complete','Вопросы закончились')}</h1>
+      <p class="muted">${t('Stop screen sharing before reviewing the answers.','Перед разбором ответов остановите показ экрана.')}</p>
+      <div class="actions"><button id="returnHost">${t('Return to interviewer view','Вернуться в режим интервьюера')}</button></div>
+    </div>`;
+    $('returnHost').onclick=()=>{questionsOnly=false;quickResult();};
+    focus('done');
   }
   function quickResult() {
     mode='result';stopClock();
@@ -530,14 +751,14 @@
         <h1 tabindex="-1" id="done">${passed} / ${round.length} · ${t('correct','верно')}</h1>
         <p>${t('Use the explanations to choose the next discussion. This score alone cannot establish seniority.','Выберите, что обсудить подробнее. По одному результату блица нельзя определить уровень кандидата.')}</p>
         <div class="actions"><button id="backPlan">${t('Back to plan','К плану')}</button>
-          <button class="primary" id="again">${icon('swap')}${t('New round','Новый блиц')}</button></div>
+          <button class="primary" id="again">${icon('swap')}${customRound?t('Repeat round','Повторить блиц'):t('New round','Новый блиц')}</button></div>
         <div class="breakdown">${rows.sort((a,b)=>a.ok-b.ok).map(({item,ok,i})=>`<details>
           <summary class="${ok?'good':'warn'}"><span>${icon(ok?'check':'close')}${i+1}. ${esc(text(item).question)}</span></summary>
           <p>${t('Answer','Ответ')} · <strong>${item.correct?t('Yes','Да'):t('No','Нет')}</strong>. ${esc(text(item).why)}</p>
           <p>${esc(text(item).probe)}</p><p>${libraryLink(byId.get(item.questionId))}</p>
         </details>`).join('')}</div>
       </section></div>`;
-    $('again').onclick=startQuick;$('backPlan').onclick=backToPlan;
+    $('again').onclick=()=>startQuick(customRound);$('backPlan').onclick=backToPlan;
     focus('done');
   }
   function guide() {
@@ -549,7 +770,8 @@
       <h3>${t('Screen sharing','Демонстрация экрана')}</h3>
       <p>${t('Choose Questions only to hide notes and answers. The coding task opens separately. These are presentation controls. A browser cannot prevent outside help or AI. Change one condition and ask the candidate to explain the impact.','Включите «Только вопросы», чтобы скрыть заметки и ответы. Задача открывается отдельно. Это настройки показа. Браузер не исключает помощь извне или использование ИИ. Измените одно условие и попросите объяснить последствия.')}</p>
       <h3>${t('Quick round','Блиц')}</h3>
-      <p>${t('10, 15 or 20 prompts from a separate bank of','10, 15 или 20 вопросов из отдельного банка. Всего в нём')} ${data.rapid.length}. ${t('The optional timer is a guide. It does not submit answers or affect scoring. Available lengths depend on the topic selection.','Таймер помогает следить за темпом. Он не отправляет ответы и не влияет на результат. Длина блица зависит от выбранных тем.')}</p>
+      <p>${t('Choose By plan to use your job requirements and topics. Core ABAP, RAP and the mixed round use their own topics at the selected seniority. The timer never submits an answer.','Вариант «По плану» учитывает требования вакансии и темы. Core ABAP, RAP и смешанный блиц используют свои темы и выбранный уровень. Таймер не отправляет ответ.')}</p>
+      <p>${t('Pick from','Выберите из')} ${data.rapid.length} ${t('prompts. Your selections run in the order you pick them. Save a name and question IDs in this browser to reuse a round. Avoid personal details.','вопросов. Они идут в порядке выбора. Для повторного запуска сохраните название и ID вопросов в этом браузере. Не указывайте личные данные.')}</p>
       <p class="muted">${t('Your vacancy, notes and responses are processed in this tab only. Reloading clears them.','Текст вакансии, заметки и ответы обрабатываются в текущей вкладке. При перезагрузке они исчезнут.')}</p>
     </div>`);
   }
@@ -559,6 +781,7 @@
     if (mode==='finish') { runView(); $('next').click(); }
     if (mode==='summary') summary();
     if (mode==='quick') quickView();
+    if (mode==='quickFinish') quickFinish();
     if (mode==='result') quickResult();
   }
   window.addEventListener('pagehide',stopClock);

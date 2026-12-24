@@ -14,20 +14,20 @@ const InterviewPlanner = (() => {
   // requirements take precedence over a platform name in the same vacancy.
   const skills = [
     ['RAP', 'rap|рап|restful application programming', 'rap'],
-    ['EML', 'eml|read entities|modify entities', 'RAP-07 RAP-08 RAP-10 RAP-21 RAP-22 SRAP-05 SRAP-06 SRAP-07'],
-    ['Draft', 'draft|drafts|черновик*', 'RAP-12 RAP-23 ADV-01 ADV-02 ADV-03 SRAP-09 SRAP-10 SRAP-19'],
-    ['CDS', 'cds|цдс|core data services|view entity|view entities', 'cds'],
+    ['EML', 'eml|эмл|емл|read entities|modify entities', 'RAP-07 RAP-08 RAP-10 RAP-21 RAP-22 SRAP-05 SRAP-06 SRAP-07'],
+    ['Draft', 'draft|drafts|черновик*|драфт*', 'RAP-12 RAP-23 ADV-01 ADV-02 ADV-03 SRAP-09 SRAP-10 SRAP-19'],
+    ['CDS', 'cds|цдс|сдс|core data services|view entity|view entities', 'cds'],
     ['DCL', 'dcl|access control', 'cds-security CDS-07'],
     ['ABAP Cloud', 'abap cloud|steampunk|абап клауд', 'cloud CORE-09 CORE-12'],
     ['Clean Core', 'clean core|чист* яд*', 'clean-core'],
     ['Released APIs', 'released api*|release contract*|стабильн* api', 'core-contracts cloud-apis'],
-    ['BTP', 'btp|бтп|business technology platform', 'integration-btp cloud-placement'],
-    ['S/4HANA', 's 4hana|s 4|s4hana|s4|migration|conversion|brownfield|greenfield|миграц*|переход на s*', 'core-modernization architect-change RICEFW-15 ARCH-10'],
-    ['Fiori', 'fiori|фиори', 'fiori'],
+    ['BTP', 'btp|бтп|business technology platform', 'integration-btp'],
+    ['S/4HANA', 's 4hana|s 4|s4hana|s4|migration|conversion|brownfield|greenfield|миграц*|переход на s*', 'RICEFW-15 ARCH-10'],
+    ['Fiori', 'fiori|фиори|фьори', 'fiori'],
     ['Fiori elements', 'fiori elements|list report|object page|фиори элемент*', 'fiori-pages fiori-behavior'],
-    ['SAPUI5', 'ui5|sapui5|sap ui5|openui5|freestyle|уи5', 'fiori-ui5 FIORI-01 FIORI-02'],
+    ['SAPUI5', 'ui5|sapui5|sap ui5|sap ui 5|ui 5|openui5|freestyle|уи5|сапуи5|юай5', 'fiori-ui5 FIORI-01 FIORI-02'],
     ['Launchpad', 'launchpad|flp|лаунчпад', 'fiori-launchpad'],
-    ['OData', 'odata|odata4|odatav4|odata2|odatav2|o data|одата|оdata|gateway|segw', 'odata FIORI-10'],
+    ['OData', 'odata|odata4|odatav4|odata2|odatav2|o data|о дата|одата|оdata|gateway|segw', 'odata FIORI-10'],
     ['HTTP', 'http|rest|restful api*|json|xml|csrf', 'integration-http'],
     ['RFC', 'rfc|рфс|рфц|qrfc|trfc|bgrfc|arfc', 'integration-rfc ODATA-13'],
     ['BAPI', 'bapi*|бапи', 'RFC-03 RFC-04 RAP-15 SRAP-15'],
@@ -66,7 +66,9 @@ const InterviewPlanner = (() => {
     ['Technical leadership', 'technical leadership|tech lead|team lead|техлид*|тимлид*|ментор*|наставнич*|mentoring|code review*|ревью кода', 'delivery'],
     ['SDD', 'sdd|solution design document*|оценк* трудозатрат', 'delivery-design'],
     ['Architecture', 'architect*|архитект*|solution design|adr', 'architect'],
-    ['Recovery', 'rto|rpo|recovery|cutover|восстановлен*', 'architect-change ARCH-12'],
+    // Distinct decisions in the same section must not satisfy one another.
+    ['Recovery', 'rto|rpo|recovery|восстановлен*', 'ARCH-12'],
+    ['Cutover', 'cutover|go live|окно перехода', 'ARCH-11'],
     ['ABAP', 'abap|абап', 'abap']
   ];
   const fold = value => String(value).normalize('NFKC').toLowerCase().replace(/ё/g,'е')
@@ -169,7 +171,11 @@ const InterviewPlanner = (() => {
       // Variation within equivalent candidates. Planners can reproduce an
       // identical round with the same seed. No candidate data is part of it.
       score+=rng()*(rapidMap?31:24);
-      return {q,score,related,rapidItem};
+      // Cover each named requirement directly once. Later slots can explore
+      // adjacent areas without letting a platform name dominate the plan.
+      const direct=related.filter(skill=>skill.name.toLowerCase()===q.topic ||
+        (role==='architect' && q.topic==='architect' && skill.targets.includes(q.id)));
+      return {q,score,related,direct,rapidItem};
     });
     const quota=role==='architect' ? Math.min(Math.ceil(count*.38),
       rows.filter(r=>r.q.topic==='architect').length) : 0;
@@ -194,8 +200,10 @@ const InterviewPlanner = (() => {
         if (related.length) {
           score+=Math.max(...related.map(skill=>total(skill.name)===0?skill.weight*75:0));
           score+=related.filter(skill=>total(skill.name)===0).length*24;
+          if (row.direct.some(skill=>!total(skill.name))) score+=60;
         }
         if (rapidMap) {
+          if (ctx.mixed && seen>=Math.ceil(count/2)) score-=1500;
           const polarityFull=rapidItem.correct?yes>=desiredYes:chosen.length-yes>=count-desiredYes;
           if (polarityFull) score-=1200;
           if (chosen.length>=2 && chosen.slice(-2).every(prev=>prev.rapidItem.correct===rapidItem.correct)) score-=22;
@@ -234,11 +242,18 @@ const InterviewPlanner = (() => {
       integration:['joins','strings'],modernization:['joins','rules'],general:['tables','aggregates']
     };
     const topics=new Set(questions.map(q=>q.topic));
-    const groups=topics.has('sql')?['joins','aggregates']:profileGroups[opts.profile]||[];
+    const groups=topics.has('sql')?['sql','joins','aggregates']:profileGroups[opts.profile]||[];
+    const matches=skill=>opts.selected.some(item=>item.name===skill);
+    const preferred=new Set();
+    if (topics.has('sql') && (topics.size===1 || matches('SQL'))) preferred.add('sql');
+    if (topics.has('rap') && (topics.size===1 || matches('EML') || matches('RAP'))) preferred.add('eml');
+    const excluded=new Set(opts.excluded.map(item=>item.name.toLowerCase()));
+    if (excluded.has('rap')) excluded.add('eml');
     const ids=new Set(questions.map(q=>q.id));
     const rng=random((opts.seed||0)+4321);
-    return bank.exercises.filter(task=>task.level===level).map(task=>({
-      task,score:rng()*14+(groups.includes(task.group)?6:0)+task.related.filter(id=>ids.has(id)).length*12
+    return bank.exercises.filter(task=>task.level===level && !excluded.has(task.group)).map(task=>({
+      task,score:rng()*14+(groups.includes(task.group)?6:0)+(preferred.has(task.group)?48:0)+
+        task.related.filter(id=>ids.has(id)).length*12
     })).sort((a,b)=>b.score-a.score)[0]?.task;
   }
 
@@ -251,13 +266,44 @@ const InterviewPlanner = (() => {
       matched:ctx.selected.map(item=>item.name),skipped:ctx.excluded.map(item=>item.name),
       rapidCount:bank.rapid.filter(item=>pool.has(item.questionId)).length};
   }
+  const rapidTopics={abap:['abap'],rap:['rap'],mixed:['abap','rap']};
   function quick(bank,opts={}) {
-    return pick(context(bank,opts),[10,15,20].includes(opts.count)?opts.count:10,bank.rapid);
+    // Explicit topic rounds use the chosen seniority but have their own scope.
+    const scope=Object.hasOwn(rapidTopics,opts.focus)?rapidTopics[opts.focus]:null;
+    const ctx=context(bank,scope?{...opts,topics:scope,vacancy:''}:opts);
+    ctx.mixed=opts.focus==='mixed';
+    return pick(ctx,[10,15,20].includes(opts.count)?opts.count:10,bank.rapid);
+  }
+  function selectedPrompts(bank,ids) {
+    const available=new Map(bank.rapid.map(item=>[item.questionId,item]));
+    return [...new Set(ids)].map(id=>available.get(id)).filter(Boolean);
+  }
+  function roundName(value) {
+    if (typeof value!=='string' || /[<>\p{Cc}\p{Cf}]/u.test(value)) return '';
+    const name=value.normalize('NFC').trim().replace(/\s+/gu,' ');
+    return name.length<=60 ? name : '';
+  }
+  function savedRounds(bank,raw) {
+    let rows;
+    try { rows=JSON.parse(raw); } catch { return []; }
+    if (!Array.isArray(rows)) return [];
+    const available=new Set(bank.rapid.map(item=>item.questionId));
+    const names=new Set(), result=[];
+    for (const row of rows) {
+      const name=roundName(row?.name);
+      if (!name || names.has(name.toLowerCase()) || !Array.isArray(row.ids)) continue;
+      // Only restore complete rounds. Never silently substitute missing prompts.
+      if (!row.ids.length || row.ids.length>available.size || new Set(row.ids).size!==row.ids.length ||
+          !row.ids.every(id=>available.has(id))) continue;
+      names.add(name.toLowerCase());
+      result.push({name,ids:row.ids});
+    }
+    return result;
   }
   const searchTerms=typeof StudyTerms==='undefined' ? require('../shared/search-terms.js') : StudyTerms;
   function search(questions,query,topic) {
     return searchTerms.search(questions,query).filter(q=>!topic || q.topic===topic);
   }
-  return {build,quick,search,detect,roles,profiles};
+  return {build,quick,rapidTopics,selectedPrompts,roundName,savedRounds,search,detect,roles,profiles};
 })();
 if (typeof module!=='undefined' && module.exports) module.exports=InterviewPlanner;

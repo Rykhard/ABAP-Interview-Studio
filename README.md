@@ -2,34 +2,36 @@
 
 [![Quality](https://github.com/Rykhard/ABAP-Interview-Studio/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Rykhard/ABAP-Interview-Studio/actions/workflows/quality.yml)
 
-An English and Russian study library for SAP developers and technical interviewers. Browse **425 questions in 17 topics** grouped by 9 skills, read the short answer, then open a worked example, a common pitfall or the source documentation.
+An English and Russian study library for SAP developers and technical interviewers. Browse **425 questions in 17 topics** across 6 subject areas, read the short answer, then open a worked example, a common pitfall or the source documentation.
 
 **[Open in English](https://abap-interview-studio.pages.dev/?lang=en) · [Open in Russian](https://abap-interview-studio.pages.dev/?lang=ru) · [Live coding](https://abap-interview-studio.pages.dev/coding) · [Interviewer](https://abap-interview-studio.pages.dev/interview)**
 
-[![The study library with skill groups, topic counts and bilingual search](public/assets/preview/library.png)](https://abap-interview-studio.pages.dev/)
+[![The study library with subject areas, topic counts and bilingual search](public/assets/preview/library.png)](https://abap-interview-studio.pages.dev/)
 
 ## Find a question
 
-Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13), [MCP](https://abap-interview-studio.pages.dev/#q-AI-04) or [a CDS annotation](https://abap-interview-studio.pages.dev/#q-FIORI-03). Sort topics by skill, title or question count. Save a shortlist and return to it in the same browser.
+Start with the [topic map](public/study/Topic_Map.md) or press `Ctrl/Cmd + K` in the app. Search by question ID, a bilingual technical term or an ABAP fragment. Try [OData vs RFC](https://abap-interview-studio.pages.dev/#q-ODATA-13), [MCP](https://abap-interview-studio.pages.dev/#q-AI-04) or [a CDS annotation](https://abap-interview-studio.pages.dev/#q-FIORI-03). Sort topics by subject, title or question count. Save a shortlist and return to it in the same browser.
 
-| Skill | Open a topic |
+- **Quick view** reveals the answer and a pitfall inside search results.
+- **Focus** opens a question with its list alongside it. Use the left and right arrow keys to move through the list. **Zen** hides navigation while you read.
+- **Related questions** connect ideas such as [EML](https://abap-interview-studio.pages.dev/#q-RAP-08), the transactional buffer and the save sequence.
+- **Compare** offers 12 prepared comparisons or a side-by-side view of any two questions.
+
+| Subject | Open a topic |
 | --- | --- |
-| ABAP & RAP | [ABAP, OO & patterns](https://abap-interview-studio.pages.dev/#topic=abap) · [RAP business objects](https://abap-interview-studio.pages.dev/#topic=rap) |
-| CDS & APIs | [CDS modeling & security](https://abap-interview-studio.pages.dev/#topic=cds) · [OData & SAP Gateway](https://abap-interview-studio.pages.dev/#topic=odata) |
-| S/4HANA & extensibility | [ABAP Cloud architecture](https://abap-interview-studio.pages.dev/#topic=cloud) · [Clean Core & extensibility](https://abap-interview-studio.pages.dev/#topic=clean-core) · [Enhancements & workflow](https://abap-interview-studio.pages.dev/#topic=extensions) |
-| UI & forms | [SAP Fiori & SAPUI5](https://abap-interview-studio.pages.dev/#topic=fiori) · [Adobe Forms](https://abap-interview-studio.pages.dev/#topic=forms) |
-| Integration | [SAP interfaces & BTP](https://abap-interview-studio.pages.dev/#topic=integration) · [SAP Integration Suite](https://abap-interview-studio.pages.dev/#topic=cpi) |
-| IAM & security | [Roles & authorizations](https://abap-interview-studio.pages.dev/#topic=iam) |
-| Testing & performance | [ABAP Unit & ATC](https://abap-interview-studio.pages.dev/#topic=quality) · [SQL & HANA performance](https://abap-interview-studio.pages.dev/#topic=sql) |
-| AI-assisted development | [AI tools for ABAP](https://abap-interview-studio.pages.dev/#topic=ai) |
-| Architecture & delivery | [SAP solution architecture](https://abap-interview-studio.pages.dev/#topic=architect) · [Technical leadership](https://abap-interview-studio.pages.dev/#topic=delivery) |
+| ABAP development | [ABAP, OO & patterns](https://abap-interview-studio.pages.dev/#topic=abap) · [BAdIs & workflow](https://abap-interview-studio.pages.dev/#topic=extensions) · [ABAP Unit & ATC](https://abap-interview-studio.pages.dev/#topic=quality) |
+| CDS, SQL & HANA | [CDS data models](https://abap-interview-studio.pages.dev/#topic=cds) · [ABAP SQL & performance](https://abap-interview-studio.pages.dev/#topic=sql) |
+| RAP & Fiori | [RAP business objects](https://abap-interview-studio.pages.dev/#topic=rap) · [OData & SAP Gateway](https://abap-interview-studio.pages.dev/#topic=odata) · [SAP Fiori & SAPUI5](https://abap-interview-studio.pages.dev/#topic=fiori) |
+| Cloud & access | [ABAP Cloud](https://abap-interview-studio.pages.dev/#topic=cloud) · [Clean Core & extensibility](https://abap-interview-studio.pages.dev/#topic=clean-core) · [Security & IAM](https://abap-interview-studio.pages.dev/#topic=iam) |
+| Integration & output | [SAP interfaces & BTP](https://abap-interview-studio.pages.dev/#topic=integration) · [SAP Integration Suite](https://abap-interview-studio.pages.dev/#topic=cpi) · [Adobe Forms](https://abap-interview-studio.pages.dev/#topic=forms) |
+| Architecture & delivery | [SAP solution architecture](https://abap-interview-studio.pages.dev/#topic=architect) · [Technical leadership & delivery](https://abap-interview-studio.pages.dev/#topic=delivery) · [AI tools for ABAP](https://abap-interview-studio.pages.dev/#topic=ai) |
 
 The [study plan](public/study/Study_Plan.md) helps navigate 67 sections. Explore 111 [code walkthroughs](public/study/Code_Examples.md), 28 [guided lessons](public/study/Guided_Lessons.md), 70 [visuals](public/visuals/README.md) and 148 optional multiple-choice scenarios. Find [sources by topic](public/review/Sources.md) or see the [bilingual review](public/review/Study_Review_2026_12.md) for checks and limitations. Study content reviewed 23 December 2026.
 
 ## Practice and interviews
 
-- **[Live coding](https://abap-interview-studio.pages.dev/coding)** includes 108 original tasks with 975 test cases. Write a method body, inspect each result and compare it with an explained solution. The browser runs a limited ABAP interpreter. Verify production code on the target SAP release.
-- **[Interviewer](https://abap-interview-studio.pages.dev/interview)** builds an editable plan for Junior, Middle, Senior or Architect roles. Add a coding task or a round of 10, 15 or 20 prompts from a bank of 200 yes/no questions. Each includes a reason and a follow-up.
+- **[Live coding](https://abap-interview-studio.pages.dev/coding)** opens with three short paths for internal tables, [SQL joins](https://abap-interview-studio.pages.dev/coding#DBQ-03) and [RAP EML](https://abap-interview-studio.pages.dev/coding#EMLX-01). All 119 exercises and 1,063 test cases remain available. Try a solution and inspect each result. The browser runs a limited ABAP interpreter. Verify production code on the target SAP release.
+- **[Interviewer](https://abap-interview-studio.pages.dev/interview)** builds an editable plan for Junior, Middle, Senior or Architect roles. Add a coding task or a round of 10, 15 or 20 prompts from a bank of 248 yes/no questions. Use Core ABAP, RAP, both or the interview plan. Select and save your own question order locally. Each prompt includes a reason and a follow-up.
 - The [tool guide](public/docs/Interview_Tools.md) explains what stays in memory and how to share a question without showing the answer. The optional [job assistant](public/docs/Job_Preparation.md) uses a separate hosted service.
 
 ## Take it offline
@@ -48,8 +50,8 @@ Choose one full Anki edition. For illustrated cards, copy the PNG files from `pu
 
 | Folder | Contents |
 | --- | --- |
-| [`content/`](content/) | Questions, lessons, quizzes, [reading paths](content/curriculum.json), exercises and rapid prompts in English and Russian |
-| [`src/`](src/) | [Product brief](src/PRODUCT.md), library, coding editor, interviewer and shared search |
+| [`content/`](content/) | Questions, lessons, quizzes, [reading paths](content/curriculum.json), [comparisons](content/reading.json), exercises and rapid prompts in English and Russian |
+| [`src/`](src/) | [Product brief](src/PRODUCT.md), [design notes](src/DESIGN.md), library, coding editor, interviewer and shared search |
 | [`public/`](public/) | Offline entry pages, study guides, print editions, diagrams and [references](public/review/Sources.md) |
 | [`scripts/`](scripts/) | Content builders, illustrations and publication checks |
 | [`functions/`](functions/) and [`server/`](server/) | Optional Pages API, matching logic and D1 schema |

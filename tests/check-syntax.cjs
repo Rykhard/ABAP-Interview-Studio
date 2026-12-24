@@ -9,7 +9,7 @@ for (const source of sources) {
   if (result.status !== 0) process.exit(1);
 }
 // Check both compiled locale branches, including source-expression translations.
-for (const filename of ['START_HERE.html', 'coding.html', 'interview.html']) {
+for (const filename of ['START_HERE.html', 'coding.html', 'interview.html', '404.html']) {
   const html = fs.readFileSync('public/' + filename, 'utf8');
   for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (!match[1].includes('application/json')) new vm.Script(match[2], {filename});

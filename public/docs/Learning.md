@@ -5,7 +5,7 @@ interview answer. Its learning levels and recommended paths describe the first.
 Interview follow-ups, strong-answer signals and evidence prompts support the
 second. Do not collapse both into a single label such as Senior.
 
-The home screen groups topics by skill. Each section starts with a short answer a reader
+The home screen groups topics into six subject areas. Each section starts with a short answer a reader
 can scan before opening an example. Question-only and complete-answer views,
 reading paths, code walkthroughs and quizzes are optional. The SAP architect
 topic uses cross-system decisions, explicit constraints and verifiable outcomes.
@@ -15,12 +15,13 @@ The SAP Fiori topic connects UI behavior to metadata, SAPUI5 and backend access.
 
 - `content/en/questions/` contains the English questions, short answers, details, pitfalls and sources.
 - `content/ru/` mirrors the English records and adds translated visual and interface text.
-- `content/curriculum.json` holds bilingual skill groups, optional search keywords, learning levels, prerequisites and one reading path per topic.
+- `content/curriculum.json` holds bilingual subject groups, optional search keywords, learning levels, prerequisites and one reading path per topic.
 - `scripts/study_topics.py` assigns questions to topics and subtopics.
+- `content/reading.json` holds related question groups and matching English and Russian comparison tables. Use stable IDs. Put the closest neighbors first. Each table needs a distinct anchor, a row of headers and at least three short criteria. `scripts/reading_index.py` adds prerequisite links and fills empty slots from the same section using shared terms and reference URLs.
 - Each language has `examples/`, `lessons/` and `quiz/` folders under `content/`. The `public/visuals/` directory holds illustrations and descriptions.
 - `content/coding/` and `content/interview/` contain the bilingual exercise and rapid question banks. See the [tool guide](Interview_Tools.md).
 
-Each topic belongs to one skill group. Maintain the English and Russian group
+Each topic belongs to one subject group. Maintain the English and Russian group
 titles and summaries together. Use a short keyword phrase only when it points
 to a useful starting question for that concept. Keep longer queries searchable
 across the answer, examples, code and supporting material.

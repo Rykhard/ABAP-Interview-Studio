@@ -1,7 +1,7 @@
 [
   {
     "id": "cloud",
-    "title": "Архитектура ABAP Cloud",
+    "title": "ABAP Cloud",
     "icon": "cloud",
     "description": "Версии языка, доступные API, компоненты и идентификация",
     "sections": [
@@ -232,7 +232,7 @@
   },
   {
     "id": "cds",
-    "title": "Моделирование CDS и безопасность",
+    "title": "Модели данных CDS",
     "icon": "cds",
     "description": "Сущности, ассоциации, DCL и аналитика",
     "sections": [
@@ -454,7 +454,7 @@
   },
   {
     "id": "sql",
-    "title": "Оптимизация SQL и HANA",
+    "title": "ABAP SQL и оптимизация",
     "icon": "performance",
     "description": "ABAP SQL, AMDP, ST05, PlanViz и SQL Analyzer",
     "sections": [
@@ -612,7 +612,7 @@
       },
       {
         "id": "quality-boundaries",
-        "title": "Проверки безопасности и параллельных изменений",
+        "title": "Тесты доступа и параллельных изменений",
         "questionIds": [
           "TEST-06",
           "DEVCORE-01",
@@ -660,9 +660,9 @@
   },
   {
     "id": "extensions",
-    "title": "Расширения и бизнес-процессы",
+    "title": "BAdI и workflow",
     "icon": "extension",
-    "description": "BAdI, user exit, формы и согласования",
+    "description": "Точки расширения, user exit, процессы согласования",
     "sections": [
       {
         "id": "extensions-scope",
@@ -812,9 +812,9 @@
   },
   {
     "id": "iam",
-    "title": "Роли и полномочия",
+    "title": "Безопасность и IAM",
     "icon": "iam",
-    "description": "Каталоги, пространства, права и App Authorization Variants",
+    "description": "Роли, объекты полномочий, каталоги и варианты доступа",
     "sections": [
       {
         "id": "iam-roles",
@@ -884,7 +884,7 @@
   },
   {
     "id": "delivery",
-    "title": "Техническое руководство",
+    "title": "Техническое руководство проектом",
     "icon": "delivery",
     "description": "Документы решений, планирование, ревью и координация команд",
     "sections": [

@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from public_safety import reject_credentials
 
 PUBLIC_DIRECTORIES = {
-    'assets': {'.svg', '.png', '.ico'},
+    'assets': {'.svg', '.png', '.ico', '.woff2'},
     'visuals': {'.svg', '.png', '.json', '.md'},
     'pdf': {'.pdf'}, 'flashcards': {'.tsv', '.png'},
     'study': {'.md'}, 'topics': {'.md'}, 'review': {'.md'}, 'docs': {'.md'},
@@ -77,6 +77,12 @@ def publication_files(root):
         for path in (public / directory).rglob('*'):
             if path.is_file() and path.suffix.lower() in extensions:
                 files[path.relative_to(public).as_posix()] = path
+
+    # Keep licensing next to the fonts without exposing arbitrary text files.
+    for family in ('golos', 'jetbrains'):
+        name = f'assets/fonts/{family}-OFL.txt'
+        if (public / name).is_file():
+            files[name] = public / name
 
     # Only the interpreter is served from outside the portable edition.
     if 'coding.html' in files:

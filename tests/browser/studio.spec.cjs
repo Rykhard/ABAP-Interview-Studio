@@ -57,7 +57,7 @@ test('offline file works without network and reduced motion disables navigation 
   await context.setOffline(true);
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto(pathToFileURL(path.resolve('public/START_HERE.html')).href + '?lang=ru#q-ADV-02');
-  const summary = page.locator('#q-ADV-02 .answer-summary');
+  const summary = page.locator('#answer-ADV-02 .answer-summary');
   await expect(summary).toContainText('Глобальная проверка');
   await expect(summary).toContainText('DCL');
   await page.locator('[data-study-view=developer]').click();

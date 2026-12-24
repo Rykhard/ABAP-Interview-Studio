@@ -4,6 +4,12 @@ const StudyTerms = (() => {
   // separate from BAPI. Treat common spellings of a product as one token.
   const searchAliases=new Map(Object.entries({
    'абап':'abap','рап':'rap','сдс':'cds','цдс':'cds','емл':'eml','эмл':'eml',
+   'сдc':'cds','вью':'view','энтити':'entity','ентити':'entity','энти':'entity','енти':'entity',
+   'энтитис':'entities','ентитис':'entities','рид':'read','ред':'read','модифай':'modify','апдейт':'update','коммит':'commit',
+   'клауд':'cloud','гейтвей':'gateway','в2':'v2','в4':'v4','биндинг':'binding','сиквел':'sql',
+   'интернал':'internal','тейбл':'table','иннер':'inner','лефт':'left','аутер':'outer',
+   'локал':'local','экст':'ext','филд':'field','юзер':'user','экзит':'exit',
+   'centre':'center','centres':'center','centers':'center',
    'одата':'odata','одатa':'odata','оdata':'odata','рфс':'rfc','рфц':'rfc','эрэфси':'rfc',
    'ии':'ai','мсп':'mcp','эмсипи':'mcp','бопф':'bopf','планвиз':'planviz','адоб':'adobe','адобе':'adobe','атс':'atc','иам':'iam',
    'iflows':'iflow','айфлоу':'iflow','груви':'groovy','агенты':'агент','agents':'agent',
@@ -19,12 +25,19 @@ const StudyTerms = (() => {
    'тестирование':'testing','тестирования':'testing','tracing':'trace','traces':'trace',
    'tuning':'optimization','optimisation':'optimization','queries':'query'
   }));
-  const searchWord=word=>{
+  const normalizeWord=word=>{
    const known=searchAliases.get(word);
    if(known)return known;
    if(/^[а-я]+$/.test(word)){
     // Inflections of frequent interview terms, without conflating unrelated short words.
-    if(/^внутренн(яя|юю|ей|их|им|ими|ие|его|ему|ий|ее|ем)$/.test(word))return 'внутренний';
+    if(/^(?:джо[ий]н|селект)(?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return word.startsWith('дж')?'join':'select';
+    if(/^энхансмент(?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return 'enhancement';
+    if(/^экш[еэ]н(?:а|у|е|ом|ы|ов|ам|ами|ах)?$/.test(word))return 'action';
+    if(/^валидаци(?:я|ю|и|ей|й|ям|ями|ях)$/.test(word))return 'validation';
+    if(/^детерминаци(?:я|ю|и|ей|й|ям|ями|ях)$/.test(word))return 'determination';
+    if(/^транзакционн(?:ый|ого|ому|ом|ым)$/.test(word))return 'транзакционный';
+    if(/^буфер(?:а|у|е|ом)$/.test(word))return 'буфер';
+    if(/^внутренн?(яя|юю|ей|их|им|ими|ие|его|ему|ий|ее|ем)$/.test(word))return 'внутренний';
     if(/^таблиц(а|ы|у|е|ей|ами|ам|ах)?$/.test(word))return 'таблица';
     if(/^(черновик|драфт)(а|у|ом|е|и|ов|ам|ами|ах)$/.test(word))return 'draft';
     if(/^блокиров(к[ауие]|ок|кой|ках|ками|кам)$/.test(word))return 'lock';
@@ -39,15 +52,39 @@ const StudyTerms = (() => {
    }
    return word;
   };
-  const searchTokens=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е')
-   .replace(/\bs\s*\/?\s*4\s*hana\b/g,'s4hana').replace(/\b(?:sap\s*)?ui\s*5\b/g,'ui5')
-   .replace(/(?<!\p{L})(?:сап\s*)?(?:уи|юай)\s*5(?![\p{L}\d])/gu,'ui5')
-   .replace(/(?<!\p{L})о[\s-]+дата(?!\p{L})/gu,'odata')
-   .replace(/(?<!\p{L})(?:фь?и?ори|fiori)\s+(?:элементы|элементс)(?!\p{L})/gu,'fiori elements')
-   .replace(/(?<!\p{L})(?:чи[сc]т(?:ое|ого|ом|ому)\s+ядр[оаеу]|клин\s+кор)(?!\p{L})/gu,'clean core')
-   .replace(/\bo[\s-]+data\b/g,'odata').replace(/\bfae\b/g,'for all entries')
-   .match(/[\p{L}\p{N}]+/gu)?.map(searchWord)||[];
-  const searchFillers=new Set('разница различие отличия отличие сравнение сравнить отличается отличаются чем в во между от с и или как что такое по про для на вопрос вопросы vs versus difference differences between and or compare with what is the question questions'.split(' '));
+  // The same domain terms occur in thousands of field values. Keep a bounded
+  // cache of canonical tokens, never the input sentences or full queries.
+  const wordCache=new Map();
+  function searchWord(word){
+    if(wordCache.has(word))return wordCache.get(word);
+    const canonical=normalizeWord(word);
+    if(word.length<=48&&wordCache.size<20000)wordCache.set(word,canonical);
+    return canonical;
+  }
+  function searchTokens(value){
+   let text=String(value??'').normalize('NFKC').toLowerCase();
+   // Full technical phrases occur in a small subset of source fields.
+   // Keep the common English and single-token paths free of Unicode lookbehinds.
+   if(/[а-яё]/.test(text)){
+    text=text.replace(/ё/g,'е');
+    if(text.includes('5'))text=text.replace(/(?<!\p{L})(?:сап\s*)?(?:уи|юай)\s*5(?![\p{L}\d])/gu,'ui5');
+    if(text.includes('затрат'))text=text.replace(/(?<!\p{L})(?:центр(?:а|у|е|ом|ы|ов|ам|ами|ах)?|мест(?:о|а|у|е|ом|ам|ами|ах)?\s+возникновения)\s+затрат(?!\p{L})/gu,'мвз');
+    if(text.includes('мвз'))text=text.replace(/(?<!\p{L})мвз(?!\p{L})/gu,'cost center');
+    if(text.includes('фае')||text.includes('энтри'))text=text.replace(/(?<!\p{L})(?:фае|фор\s+олл?\s+энтри[сз])(?!\p{L})/gu,'fae');
+    if(text.includes('хэш'))text=text.replace(/хэш/g,'хеш');
+    if(text.includes('дата'))text=text.replace(/(?<!\p{L})о[\s-]+дата(?!\p{L})/gu,'odata');
+    if(text.includes('элемент'))text=text.replace(/(?<!\p{L})(?:фь?и?ори|fiori)\s+(?:элементы|элементс)(?!\p{L})/gu,'fiori elements');
+    if(text.includes('ядр')||text.includes('клин'))text=text.replace(/(?<!\p{L})(?:чи[сc]т(?:ое|ого|ом|ому)\s+ядр[оаеу]|клин\s+кор)(?!\p{L})/gu,'clean core');
+   }
+   if(text.includes('cost')||text.includes('kostl'))text=text.replace(/\b(?:costcent(?:er|re)s?|kostl)\b/g,'cost center');
+   if(text.includes('hana'))text=text.replace(/\bs\s*\/?\s*4\s*hana\b/g,'s4hana');
+   if(text.includes('5'))text=text.replace(/\b(?:sap\s*)?ui\s*5\b/g,'ui5');
+   if(text.includes('data'))text=text.replace(/\bo[\s-]+data\b/g,'odata');
+   if(text.includes('fae'))text=text.replace(/\bfae\b/g,'for all entries');
+   const words=text.match(/[\p{L}\p{N}]+/gu);
+   return words?words.map(searchWord):[];
+  }
+  const searchFillers=new Set('разница различие против отличия отличие сравнение сравнить отличается отличаются чем в во между от с и или как что такое по про для на вопрос вопросы vs versus difference differences between and or compare with what is the question questions'.split(' '));
   // One insertion, deletion, substitution or adjacent transposition. Only suggest
   // known longer words if no exact spelling or prefix exists in the catalogue.
   function searchNear(a,b){
@@ -86,7 +123,9 @@ const StudyTerms = (() => {
   // with separate labels and content so a title always outranks a body hit.
   const indexes=new WeakMap();
   const conceptKey=words=>terms(words).join(' ');
-  const concepts=labels=>(labels||[]).map(label=>conceptKey(searchTokens(label)));
+  // A symbol label is distinct from a plain term. For example, %is_draft
+  // describes a technical key while draft refers to the general RAP concept.
+  const concepts=labels=>(labels||[]).map(label=>/^[%$]/.test(label)?label.toLowerCase():conceptKey(searchTokens(label)));
   function search(list,query) {
     const words=searchTokens(String(query || '').slice(0,160));
     if (!words.length) return list.slice();

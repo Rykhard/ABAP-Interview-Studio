@@ -1,8 +1,10 @@
 # Preserve exact bytes across operating systems, including portable exports.
-* -text
+# Check trailing spaces and blank lines on both LF and CRLF files.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 *.pdf binary
 *.png binary
 *.ico binary
+*.woff2 binary
 
 # Review the sources by default. Generated files remain in downloadable checkouts.
 public/START_HERE.html linguist-generated=true

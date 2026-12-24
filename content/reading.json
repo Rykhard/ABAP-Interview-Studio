@@ -1,0 +1,476 @@
+{
+  "links": [
+    "RAP-08 RAP-03 RAP-05 RAP-21",
+    "RAP-03 RAP-04 RAP-05",
+    "RAP-01 RAP-02 RAP-18 RAP-19",
+    "RAP-05 RAP-04 RAP-15 RAP-17",
+    "RAP-06 RAP-13 RAP-24 ARCH-02",
+    "RAP-07 RAP-10 RAP-11 SRAP-07",
+    "RAP-08 RAP-22 RAP-07 SRAP-05",
+    "RAP-09 MODEL-13 MODEL-12 ADV-02",
+    "RAP-12 RAP-23 ADV-01 ODATA-06",
+    "RAP-14 RAP-18 RAP-22",
+    "RAP-16 ODATA-07 ADV-04",
+    "RAP-19 CDS-04 RAP-21",
+    "RAP-20 ODATA-02 ODATA-05",
+    "CDS-01 SQL-01 SQL-14 CDS-02",
+    "CDS-03 SQL-07 SQL-04 CDS-04",
+    "CDS-07 ADV-02 IAM-04 MODEL-01",
+    "IAM-01 FIORI-04 IAM-02 IAM-08",
+    "IAM-03 MODEL-03 FIORI-06",
+    "IAM-04 IAM-05 IAM-06 TEST-06",
+    "IAM-07 IAM-10 IAM-08",
+    "MODEL-14 TEST-04 TEST-06",
+    "ABAP-01 ABAP-02 ABAP-03 ABAP-11",
+    "ABAP-04 ABAP-11 ABAP-13",
+    "ABAP-05 ABAP-06 CDS-02",
+    "ABAP-14 TEST-09 SQL-10",
+    "OO-01 OO-02 OO-03 OO-06",
+    "SQL-02 SQL-03 SQL-04",
+    "SQL-09 SQL-10 HANA-02 HANA-01",
+    "SQL-12 SQL-09 SQL-11",
+    "ODATA-13 RFC-02 ODATA-01 HTTP-01",
+    "ODATA-02 ODATA-03 ODATA-04",
+    "ODATA-09 IAM-06 TEST-06",
+    "RFC-03 RFC-04 RAP-15",
+    "RICEFW-03 RICEFW-04 CORE-10",
+    "RICEFW-08 FORM-01 FORM-04 FORM-06",
+    "FIORI-01 FIORI-02 FIORI-03",
+    "FIORI-04 FIORI-05 IAM-01",
+    "FIORI-10 ODATA-07 RAP-16",
+    "CPI-01 CPI-02 CPI-07 HTTP-02",
+    "CLOUD-02 BTP-01 CORE-09",
+    "CORE-01 CORE-02 CORE-03 ATC-01",
+    "CORE-08 GOV-03 CLOUD-03",
+    "ARCH-01 ARCH-03 LEAD-01",
+    "ARCH-07 IAM-04 MODEL-15",
+    "ATC-01 ATC-02 TEST-01",
+    "ABAP-10 OODEEP-09 BASE-13",
+    "ABAP-12 BASE-06 BASE-07",
+    "ABAP-07 ABAP-08 ABAP-09 RAP-04",
+    "BASE-04 ABAP-04 ABAP-13 BASE-05",
+    "BASE-14 BASE-01 OODEEP-01",
+    "BASE-02 BASE-01 OODEEP-10",
+    "BASE-12 ABAP-13 BASE-16",
+    "BASE-03 ABAP-01 SQL-17",
+    "BASE-08 BASE-02 ABAP-11",
+    "BASE-09 BASE-11 ABAP-11 SQL-06",
+    "BASE-10 ABAP-02 ABAP-11",
+    "BASE-15 ABAP-02 BASE-05",
+    "BASE-16 IAM-04 CDS-07",
+    "OO-04 OO-03 OO-02 OODEEP-04",
+    "OO-05 OO-17 OO-11",
+    "OO-07 OODEEP-07 PAT-10 OO-14",
+    "OO-13 OO-14 LEAD-04",
+    "OO-08 OODEEP-02 OODEEP-11 PAT-11",
+    "OODEEP-04 OODEEP-02 OODEEP-01",
+    "OODEEP-05 OO-14 TEST-01",
+    "OODEEP-03 OO-06 OODEEP-11",
+    "OODEEP-06 BASE-13 BASE-02",
+    "OODEEP-08 PAT-09 OO-11 DEVCORE-02",
+    "OODEEP-12 OO-14 TEST-04",
+    "OO-15 PAT-06 OO-12",
+    "OO-16 OO-09 OO-10 OO-11",
+    "OO-09 PAT-01 PAT-12 PAT-02",
+    "PAT-03 OO-10 PAT-04",
+    "PAT-05 PAT-01 PAT-12",
+    "PAT-07 HTTP-04 PAT-04",
+    "PAT-08 RAP-03 RAP-08 SQL-09",
+    "BOPF-01 BOPF-02 RAP-01",
+    "ADV-09 RAP-20 ODATA-01",
+    "ADV-10 CDS-06 MODEL-04 MODEL-05",
+    "ADV-12 SRAP-22 CORE-10",
+    "SRAP-01 RAP-02 SRAP-08 RAP-15",
+    "SRAP-16 ADV-12 SRAP-22",
+    "SRAP-02 ADV-06 RAP-05",
+    "SRAP-03 RAP-05 RAP-13 RAP-11",
+    "SRAP-04 RAP-15 RAP-17 ARCH-02",
+    "SRAP-15 RAP-15 RAP-17 ABAP-08",
+    "SRAP-17 RAP-03 RAP-05 RAP-02",
+    "SRAP-20 SRAP-05 RAP-07 ODATA-07",
+    "SRAP-06 RAP-22 RAP-14",
+    "SRAP-08 RAP-11 RAP-10",
+    "ADV-05 SRAP-13 ADV-04 ADV-15",
+    "ADV-06 SRAP-14 RAP-06",
+    "ADV-14 ADV-04 ADV-05",
+    "SRAP-11 RAP-13 RAP-06",
+    "SRAP-19 SRAP-09 RAP-24 RAP-23",
+    "ADV-03 ADV-02 MODEL-16",
+    "ADV-13 RAP-20 MODEL-13",
+    "SRAP-09 RAP-12 RAP-23 SRAP-10",
+    "SRAP-10 ADV-01 ODATA-06",
+    "SRAP-12 MODEL-02 ADV-02",
+    "SRAP-23 HTTP-04 SRAP-04",
+    "FIORI-07 ADV-07 SRAP-21",
+    "ADV-08 SRAP-24 RAP-07",
+    "ADV-11 SRAP-18 OO-12 PAT-06",
+    "CDS-05 CDS-02 RAP-20",
+    "CDS-11 MODEL-10 SQL-07",
+    "MODEL-06 SQLX-02 CDS-03 SQL-07",
+    "CDS-08 FIORI-03 MODEL-11",
+    "CDS-12 RAP-01 RAP-06",
+    "MODEL-08 CDS-09 MODEL-09",
+    "MODEL-17 CDS-05 CDS-07 MODEL-01",
+    "MODEL-11 MODEL-03 IAM-03",
+    "MODEL-12 MODEL-15 ARCH-07",
+    "MODEL-16 ADV-02 RAP-20",
+    "MODEL-05 DEVCORE-03 ODATA-03",
+    "CDS-10 MODEL-07 MODEL-18",
+    "MODEL-07 ABAP-12 BASE-07",
+    "SQL-08 DEVCORE-03 SQL-16",
+    "SQL-05 SQL-04 SQL-07",
+    "SQL-11 SQL-09 HANA-01",
+    "SQL-15 SQL-14 SQLX-01",
+    "SQLX-01 CDS-07 MODEL-01",
+    "SQLX-02 SQL-06 SQL-14",
+    "HTTP-03 HTTP-04 HTTP-14 HTTP-05",
+    "HTTP-06 HTTP-07 HTTP-08 HTTP-09",
+    "HTTP-10 HTTP-13 BTP-06",
+    "HTTP-11 ODATA-09 TEST-06",
+    "HTTP-12 HTTP-05 HTTP-06",
+    "RFC-01 RFC-02 RFC-03",
+    "RFC-10 RFC-11 OPS-17",
+    "RFC-05 ABAP-07 BTP-07 RFC-04",
+    "RFC-06 RFC-07 RFC-08",
+    "RFC-08 ABAP-07 ABAP-08",
+    "RFC-09 RFC-07 RFC-12 HTTP-04",
+    "INTF-01 INTF-02 INTF-03",
+    "INTF-04 INTF-05 INTF-06",
+    "INTF-07 INTF-08 INTF-09",
+    "INTF-11 INTF-01 INTF-07 ODATA-13",
+    "INTF-10 INTF-06 INTF-09",
+    "INTF-12 INTF-09 INTF-04 HTTP-12",
+    "BTP-02 BTP-03 BTP-05",
+    "BTP-04 BTP-06 BTP-10",
+    "BTP-09 BTP-01 BTP-02",
+    "BTP-08 ADV-11 SRAP-18",
+    "BTP-10 IAM-07 ARCH-07",
+    "TEST-02 OO-07 TEST-04",
+    "TEST-10 OPS-18 OPS-15",
+    "DEVCORE-04 OPS-04 OODEEP-08",
+    "TEST-03 OPS-01 OPS-03",
+    "OPS-02 TEST-04 MODEL-14",
+    "OPS-03 SRAP-05 RAP-07",
+    "OPS-15 OPS-14 TEST-03",
+    "DEVCORE-01 IAM-04 IAM-06",
+    "TEST-07 OPS-05 ADV-01",
+    "DEVCORE-05 TEST-09 SQL-10",
+    "OPS-06 SRAP-21 ADV-07 FIORI-07",
+    "OPS-07 ODATA-03 SQL-10 SQL-09",
+    "OPS-08 ADV-10 SQL-09",
+    "OPS-11 CPI-09 SRAP-23",
+    "OPS-12 DEVCORE-05 RAP-05",
+    "OPS-13 TEST-09 TEST-08",
+    "OPS-17 SQL-17 DEVCORE-03",
+    "TEST-05 ATC-01 OPS-14",
+    "TEST-08 OPS-09 DELIV-01",
+    "OPS-10 ODATA-12 ADV-05",
+    "OPS-16 CORE-01 ATC-01",
+    "ODATA-08 ADV-09 ODATA-02",
+    "ODATA-10 HTTP-07 HTTP-05",
+    "ODATA-11 OPS-07 HTTP-10 DEVCORE-05",
+    "CPI-03 HTTP-01 HTTP-08",
+    "CPI-04 CPI-05 CPI-06",
+    "CPI-08 CPI-07 BTP-08",
+    "CPI-09 HTTP-04 CPI-10",
+    "CLOUD-01 CORE-10 ARCH-03",
+    "CLOUD-07 RAP-19 BTP-07",
+    "CLOUD-09 CORE-10 CLOUD-14",
+    "CLOUD-12 CORE-18 GOV-13",
+    "CLOUD-05 CORE-12 BTP-07",
+    "CLOUD-10 ADV-09 ODATA-12",
+    "CLOUD-11 CORE-12 CDS-05",
+    "CLOUD-13 GOV-09 ODATA-12",
+    "CLOUD-17 OPS-16 GOV-10",
+    "CLOUD-04 CLOUD-06 OPS-09",
+    "CLOUD-15 OO-10 OO-07",
+    "CLOUD-18 OPS-14 CORE-16",
+    "CLOUD-08 CLOUD-16 BTP-10",
+    "CLOUD-16 ARCH-07 IAM-07",
+    "CORE-06 CORE-05 CORE-04 CORE-02",
+    "CORE-07 CORE-02 GOV-01",
+    "CORE-17 OO-13 CORE-01",
+    "CORE-14 GOV-16 GOV-01",
+    "GOV-18 CORE-03 ATC-01",
+    "CORE-12 GOV-02 CORE-02",
+    "CORE-13 CORE-04 GOV-14",
+    "GOV-03 GOV-10 GOV-12",
+    "CORE-15 GOV-07 GOV-14",
+    "CORE-11 BTP-10 CORE-10",
+    "GOV-05 CORE-09 CORE-04",
+    "GOV-08 CLOUD-09 ARCH-10",
+    "CORE-16 GOV-04 GOV-11",
+    "GOV-12 CORE-05 OPS-16",
+    "GOV-15 GOV-04 GOV-07",
+    "CORE-18 GOV-06 GOV-13",
+    "GOV-17 GOV-13 BTP-10",
+    "FIORI-08 FIORI-09 OO-15",
+    "FIORI-09 FIORI-10 ODATA-07",
+    "RICEFW-01 LEAD-01 RICEFW-02",
+    "RICEFW-02 RICEFW-07 INTF-11",
+    "RICEFW-06 INTF-05 INTF-06",
+    "RICEFW-05 HTTP-04 INTF-12",
+    "RICEFW-15 ARCH-10 CORE-18",
+    "RICEFW-09 RICEFW-10 RICEFW-13",
+    "RICEFW-11 SRAP-18 ADV-11 RICEFW-12",
+    "RICEFW-14 RICEFW-13 RICEFW-12",
+    "FORM-02 FORM-03 FORM-01",
+    "FORM-05 FORM-04 FORM-06",
+    "FORM-07 FORM-08 FORM-09",
+    "FORM-10 FORM-09 FORM-08",
+    "IAM-09 IAM-01 IAM-08",
+    "AI-01 AI-03 AI-06",
+    "AI-02 AI-10 AI-09",
+    "AI-04 AI-05 AI-06",
+    "AI-07 CLOUD-03 CORE-12",
+    "AI-08 TEST-01 OODEEP-12",
+    "LEAD-02 SRAP-20 OPS-03",
+    "LEAD-03 RICEFW-05 LEAD-01",
+    "LEAD-05 LEAD-06 LEAD-04",
+    "LEAD-07 LEAD-01 ARCH-03",
+    "LEAD-08 LEAD-02 LEAD-03",
+    "LEAD-09 OPS-10 ODATA-12",
+    "LEAD-10 OPS-14 OPS-13",
+    "ARCH-04 CLOUD-07 CLOUD-05",
+    "ARCH-05 CLOUD-10 DEVCORE-03",
+    "ARCH-06 BTP-08 SRAP-18",
+    "ARCH-08 CPI-08 ARCH-01",
+    "ARCH-09 CPI-10 DEVCORE-05",
+    "ARCH-10 ARCH-11 RICEFW-07",
+    "ARCH-12 ARCH-11 OPS-13",
+    "SQL-13 SQL-07 CDS-03",
+    "FIORI-06 CDS-08 MODEL-11"
+  ],
+  "comparisons": [
+    {
+      "ids": [
+        "ODATA-13",
+        "RFC-02",
+        "ODATA-02"
+      ],
+      "en": [
+        ["Option", "OData", "RFC"],
+        ["Contract", "An HTTP service exposes an entity model and operations via $metadata.", "A remote-enabled function module defines parameters and exceptions."],
+        ["Typical call", "Read a set of orders with $filter and $select, or invoke an action.", "Call a function through an RFC destination or a compatible connector."],
+        ["When to choose", "A web or Fiori client needs a supported service API.", "A connected system already has a supported RFC contract for the task."],
+        ["Check first", "Service version, permissions, pagination and write preconditions.", "Destination, authorizations, transaction boundaries and retry semantics."]
+      ],
+      "ru": [
+        ["Вариант", "OData", "RFC"],
+        ["Контракт", "HTTP-сервис публикует модель сущностей и операции в $metadata.", "У удалённого функционального модуля есть параметры и исключения."],
+        ["Вызов", "Прочитать заказы с $filter и $select или вызвать действие.", "Вызвать функцию через RFC-соединение или совместимый коннектор."],
+        ["Когда выбирать", "Клиенту Fiori или веб-приложению нужен поддерживаемый сервисный API.", "Для задачи уже есть поддерживаемый RFC-интерфейс и подключение к нему."],
+        ["Что проверить", "Версию сервиса, права, постраничное чтение и условия изменения.", "Соединение, полномочия, границы транзакции и повторы."]
+      ]
+    },
+    {
+      "ids": [
+        "RAP-02",
+        "RAP-03",
+        "RAP-05"
+      ],
+      "en": [
+        ["Implementation", "Managed RAP", "Unmanaged RAP"],
+        ["Interaction", "The framework supplies standard transactional behavior for declared operations.", "Your behavior implementation handles the supported operations and buffer."],
+        ["Save", "Default persistence is provided. Managed interaction can also use unmanaged save.", "The application implements persistence within the RAP save sequence."],
+        ["When to choose", "A new business object uses standard lifecycle and persistence patterns.", "Existing business logic must own interaction and buffering."]
+      ],
+      "ru": [
+        ["Реализация", "Managed RAP", "Unmanaged RAP"],
+        ["Изменения", "Фреймворк реализует стандартное поведение для объявленных операций.", "Вы реализуете операции и ведёте транзакционный буфер."],
+        ["Сохранение", "По умолчанию сохраняет фреймворк. Можно заменить только сохранение через unmanaged save.", "Приложение само записывает данные в рамках последовательности сохранения RAP."],
+        ["Когда выбирать", "Для нового объекта подходит стандартный жизненный цикл.", "Существующая бизнес-логика должна управлять операциями и буфером."]
+      ]
+    },
+    {
+      "ids": [
+        "ABAP-01",
+        "ABAP-02",
+        "ABAP-03"
+      ],
+      "en": [
+        ["Primary key", "SORTED TABLE", "HASHED TABLE"],
+        ["Lookup", "Binary search by the full key or its left-aligned prefix.", "Hash lookup requires the complete key."],
+        ["Duplicates", "The primary key may be unique or non-unique.", "The primary key is always unique."],
+        ["Use case", "Read all items of an order by the first key component.", "Retrieve one material by its complete identifier."]
+      ],
+      "ru": [
+        ["Первичный ключ", "SORTED TABLE", "HASHED TABLE"],
+        ["Поиск", "Двоичный поиск по полному ключу или его начальным компонентам.", "Для поиска по хешу нужен полный ключ."],
+        ["Дубликаты", "Первичный ключ может быть уникальным или неуникальным.", "Первичный ключ всегда уникальный."],
+        ["Пример", "Выбрать все позиции заказа по первому полю ключа.", "Найти материал по полному идентификатору."]
+      ]
+    },
+    {
+      "ids": [
+        "SQL-03",
+        "SQL-02",
+        "SQL-04"
+      ],
+      "en": [
+        ["Approach", "JOIN", "FOR ALL ENTRIES"],
+        ["Input", "Combine matching rows in a single relational expression.", "Use rows of an ABAP internal table as selection criteria."],
+        ["Duplicates", "A one-to-many match can repeat the left row.", "Identical projected rows are removed from the result."],
+        ["Check first", "Verify cardinality and placement of filters on an outer join.", "Guard against an empty driver table. Otherwise the entire WHERE condition is ignored."]
+      ],
+      "ru": [
+        ["Способ", "JOIN", "FOR ALL ENTRIES"],
+        ["Вход", "Объединить подходящие строки в одном SQL-выражении.", "Использовать строки внутренней таблицы ABAP как условия отбора."],
+        ["Дубликаты", "При связи один ко многим левая строка может повториться.", "Одинаковые строки результата объединяются."],
+        ["Что проверить", "Проверить кратность связей и место фильтра во внешнем соединении.", "Проверить, что таблица отбора заполнена. При пустой таблице игнорируется весь WHERE."]
+      ]
+    },
+    {
+      "ids": [
+        "RAP-08",
+        "RAP-21",
+        "RAP-22"
+      ],
+      "en": [
+        ["Access", "EML", "ABAP SQL"],
+        ["Target", "A RAP business object and its behavior contract.", "Database tables and views, including CDS entities."],
+        ["Read", "A transactional read can see unsaved changes in the RAP buffer.", "A database query does not read the RAP interaction buffer."],
+        ["Changes", "Use MODIFY ENTITIES to invoke supported business operations.", "Direct writes bypass BO behavior. Do not update RAP persistence this way."]
+      ],
+      "ru": [
+        ["Доступ", "EML", "ABAP SQL"],
+        ["Объект", "Бизнес-объект RAP и его поведение.", "Таблицы и представления базы данных, включая сущности CDS."],
+        ["Чтение", "Транзакционное чтение видит несохранённые изменения в буфере RAP.", "Запрос к базе не читает транзакционный буфер RAP."],
+        ["Изменения", "MODIFY ENTITIES вызывает поддерживаемые операции объекта.", "Прямая запись обходит поведение объекта. Так нельзя менять данные под управлением RAP."]
+      ]
+    },
+    {
+      "ids": [
+        "RAP-06",
+        "RAP-13",
+        "RAP-24"
+      ],
+      "en": [
+        ["Rule", "Determination", "Validation"],
+        ["Purpose", "Derive or adjust data when a trigger fires.", "Check whether the current data satisfies a rule."],
+        ["Effect", "Can modify the transactional state within the applicable phase.", "Report failed instances and messages without changing the state."],
+        ["Example", "Recalculate a line amount after a quantity change.", "Reject a negative quantity on save."]
+      ],
+      "ru": [
+        ["Правило", "Determination", "Validation"],
+        ["Задача", "Рассчитать или изменить данные при срабатывании условия.", "Проверить текущие данные на соответствие правилу."],
+        ["Результат", "Может менять данные в буфере, если фаза это допускает.", "Возвращает ошибки по экземплярам и сообщения, не изменяя данные."],
+        ["Пример", "Пересчитать сумму позиции после изменения количества.", "Отклонить отрицательное количество при сохранении."]
+      ]
+    },
+    {
+      "ids": [
+        "SQL-04",
+        "SQL-05",
+        "SQL-07"
+      ],
+      "en": [
+        ["Join", "INNER JOIN", "LEFT OUTER JOIN"],
+        ["Unmatched left row", "Absent from the result.", "Kept, with SQL NULL in the right-hand columns."],
+        ["Filter", "For a simple inner join, the same right-side predicate in ON or WHERE gives the same rows.", "Place the right-side match condition in ON if left rows must survive a missing match."],
+        ["Example", "Orders with an existing delivery.", "All orders, including those without a delivery."]
+      ],
+      "ru": [
+        ["Соединение", "INNER JOIN", "LEFT OUTER JOIN"],
+        ["Строка без пары", "В результат не попадает.", "Остаётся в результате. В полях справа будет SQL NULL."],
+        ["Фильтр", "В простом внутреннем соединении одинаковое условие на правую таблицу в ON и WHERE даёт те же строки.", "Перенесите условие подбора правой строки в ON, если нужно сохранить левые строки без пары."],
+        ["Пример", "Заказы, у которых есть поставка.", "Все заказы, включая заказы без поставки."]
+      ]
+    },
+    {
+      "ids": [
+        "ADV-01",
+        "ODATA-06",
+        "RAP-12"
+      ],
+      "en": [
+        ["Concurrency", "Lock", "ETag"],
+        ["Strategy", "Reserve access to avoid concurrent changes during the lock lifetime.", "Detect that the resource changed after it was read."],
+        ["Conflict", "Another writer cannot obtain the conflicting lock.", "A stale If-Match precondition typically fails with HTTP 412."],
+        ["Response", "Try again when the lock is released.", "Reload, reconcile the changes and submit with the new version."]
+      ],
+      "ru": [
+        ["Конкурентность", "Блокировка", "ETag"],
+        ["Подход", "На время блокировки защитить объект от конкурирующих изменений.", "Обнаружить, что с момента чтения версия ресурса изменилась."],
+        ["Конфликт", "Другой пользователь не может получить несовместимую блокировку.", "При устаревшем If-Match клиент обычно получает HTTP 412."],
+        ["Действие", "Повторить попытку после освобождения объекта.", "Загрузить свежую версию, согласовать изменения и отправить их снова."]
+      ]
+    },
+    {
+      "ids": [
+        "FIORI-02",
+        "FIORI-01",
+        "FIORI-03"
+      ],
+      "en": [
+        ["UI approach", "Fiori elements", "Freestyle SAPUI5"],
+        ["Structure", "Templates interpret service metadata and annotations.", "The team assembles views, controls, navigation and handlers."],
+        ["Best fit", "A standard list, object page or analytical scenario.", "A specialized interaction outside the available floorplans."],
+        ["Trade-off", "Verify supported extensions and OData version before customizing.", "More control also means more UI behavior to implement and test."]
+      ],
+      "ru": [
+        ["Подход", "Fiori elements", "Freestyle SAPUI5"],
+        ["Структура", "Шаблоны строят страницы по метаданным и аннотациям сервиса.", "Команда сама собирает представления, контролы, навигацию и обработчики."],
+        ["Когда подходит", "Типовой список, страница объекта или аналитический сценарий.", "Специфический сценарий, который не укладывается в готовые шаблоны."],
+        ["Ограничение", "До доработки проверьте доступные расширения и версию OData.", "Больше свободы, но больше поведения интерфейса нужно реализовать и протестировать."]
+      ]
+    },
+    {
+      "ids": [
+        "ADV-02",
+        "CDS-07",
+        "IAM-04"
+      ],
+      "en": [
+        ["Protection", "CDS DCL", "RAP authorization"],
+        ["Scope", "Restrict rows read through a protected CDS entity.", "Decide whether an operation such as update or an action is allowed."],
+        ["Example", "A user can read documents of an assigned plant.", "A user may approve only open documents within their area."],
+        ["Check first", "Verify access control on the entity actually consumed.", "Check the operation, instance state and any required checks of incoming values."]
+      ],
+      "ru": [
+        ["Защита", "CDS DCL", "Полномочия RAP"],
+        ["Область", "Ограничить строки, доступные при чтении защищённой сущности CDS.", "Проверить, разрешено ли изменение или действие над объектом."],
+        ["Пример", "Пользователь видит документы своего завода.", "Пользователь может утверждать только открытые документы своей области."],
+        ["Что проверить", "Действует ли DCL на той сущности, которую читает потребитель.", "Какую операцию вызывают, каково текущее состояние и как проверяются новые значения."]
+      ]
+    },
+    {
+      "ids": [
+        "CDS-03",
+        "CDS-04",
+        "SQL-07"
+      ],
+      "en": [
+        ["Relationship", "Association", "JOIN"],
+        ["Definition", "Name a reusable relationship to a target entity.", "Combine rows directly in the current query."],
+        ["Execution", "Using target fields through a path typically instantiates a join.", "The join and its ON condition are explicit in the query."],
+        ["Check first", "Declare cardinality matching the actual relationship.", "Check row counts when either side can match multiple records."]
+      ],
+      "ru": [
+        ["Связь", "Ассоциация", "JOIN"],
+        ["Определение", "Описать именованную связь с целевой сущностью для повторного использования.", "Объединить строки непосредственно в текущем запросе."],
+        ["Выполнение", "При обращении к полям цели через путь обычно формируется соединение.", "Соединение и условие ON указаны прямо в запросе."],
+        ["Что проверить", "Кардинальность должна соответствовать реальной связи.", "Проверить количество строк, если с каждой стороны возможны несколько совпадений."]
+      ]
+    },
+    {
+      "ids": [
+        "CORE-10",
+        "CLOUD-01",
+        "ARCH-03"
+      ],
+      "en": [
+        ["Extension", "On-stack", "Side-by-side"],
+        ["Location", "Runs in the same system as the business object.", "Runs in a separate application, for example on SAP BTP."],
+        ["Good fit", "Validation through a supported extension point in the original transaction.", "A portal with its own data, lifecycle and scaling needs."],
+        ["Check first", "Availability and release status of the local extension point.", "Remote contracts, identity propagation, retries and consistency across systems."]
+      ],
+      "ru": [
+        ["Расширение", "On-stack", "Side-by-side"],
+        ["Размещение", "В той же системе, что и бизнес-объект.", "В отдельном приложении, например на SAP BTP."],
+        ["Пример", "Проверка через поддерживаемую точку расширения внутри исходной транзакции.", "Портал со своими данными, циклом выпуска и требованиями к масштабированию."],
+        ["Что проверить", "Есть ли локальная точка расширения и разрешено ли её использовать.", "Контракты API, передачу идентичности, повторы и согласованность данных между системами."]
+      ]
+    }
+  ]
+}

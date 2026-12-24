@@ -1,14 +1,18 @@
 # Choose a learning route
 
-The library has 425 questions in 17 topics across nine skill groups, 28 guided lessons and 148 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
+The library has 425 questions in 17 topics in six subject areas, 28 guided lessons and 148 optional multiple-choice scenarios. Start with a question or a decision you expect to discuss. Every topic is open.
 
 ## Find a question
 
-- Choose a skill group and pick a topic to scan short answers. Sort by title or question count to scan the entire list. Select a question for an example, a common mistake and sources. Use **Code** where available to inspect the implementation.
+- Pick a topic within a subject area to scan short answers. Sort by title or question count to scan the entire list. Select a question for an example, a common mistake and sources. Use **Code** where available to inspect the implementation.
 
 - Use **Ctrl+K** or **Cmd+K** across the whole library. Try `OData vs RFC`, `RAP 5`, `@UI.lineItem` or `SELECT SINGLE`. Search understands English and Russian. A spelling suggestion appears when a close word is used.
 
 - Use **Filters** within a topic or saved list to keep that scope. Choose the recommended order for the reading path or sort by ID to find a familiar question.
+
+- **Quick view** keeps your place in the results. **Compare** opens a prepared comparison or lets you choose any pair. Try the OData and RFC table before reading each full answer.
+
+- Open a question in **Focus**. Use **Zen** to hide navigation or the left and right arrow keys to step through the list. Related questions after each answer connect the subject to its prerequisites and neighboring decisions.
 
 - Bookmark difficult questions. Your browser keeps bookmarks and reading preferences locally when storage is available.
 

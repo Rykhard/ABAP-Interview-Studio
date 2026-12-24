@@ -10,7 +10,7 @@ module.exports = async function serve() {
     .split(/\r?\n/).filter(line => /^\s+[\w-]+:/.test(line))
     .map(line => [line.slice(0, line.indexOf(':')).trim(), line.slice(line.indexOf(':') + 1).trim()]));
   const types = {'.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.js': 'text/javascript; charset=utf-8',
-    '.ico': 'image/x-icon', '.png': 'image/png', '.json': 'application/json'};
+    '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.png': 'image/png', '.json': 'application/json'};
   const server = http.createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);

@@ -1,4 +1,6 @@
 const {test, expect} = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 const modules = require('../../content/curriculum.json');
 
 const listen = page => {
@@ -121,25 +123,72 @@ for (const locale of ['en', 'ru']) {
     expect(issues).toEqual([]);
   });
 
-  test(locale + ' all published question summaries are visible and match their sources', async ({page}) => {
+  test(locale + ' all published answers, explanations and sources match the authoring files', async ({page}) => {
     const issues = listen(page);
+    const dir = path.join(__dirname, '../../content', locale, 'questions');
+    const questions = fs.readdirSync(dir).filter(file => file.endsWith('.json'))
+      .flatMap(file => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')).questions);
+    expect(questions.length).toBe(Object.keys(modules.questions).length);
+    await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto('/?lang=' + locale + '#view=list');
     await expect(page.locator('.quick-row').first()).toBeVisible();
-    const counts = await page.evaluate(() => {
-      const expected = new Map(readStudioData('study-data').flatMap(m => m.questions.map(q => [q.id, q.answer])));
-      const rows = [...document.querySelectorAll('.quick-row')];
-      const clean = value => String(value).trim().replace(/\s+/g,' ');
-      const incorrect = [];
-      for (const row of rows) {
-        const node = row.querySelector('.row-summary').cloneNode(true);
-        node.querySelector('.row-code')?.remove();
-        const key = row.id.slice(2);
-        if (!expected.has(key) || clean(node.textContent) !== clean(expected.get(key))) incorrect.push(key);
-        expected.delete(key);
+
+    const result = await page.evaluate(async questions => {
+      const expected = new Map(questions.map(q => [q.id, q]));
+      const seen = new Set(), incorrect = [];
+      const clean = text => String(text).trim().replace(/\s+/g,' ');
+      // Numbered stages become semantic list items. Reconstruct the authored
+      // paragraph before comparison, excluding UI labels and code buttons.
+      function paragraphs(block) {
+        const parts = [];
+        for (const child of block.children) {
+          if (child.matches('p:not(.brief-pitfall)')) parts.push(child.textContent);
+          if (child.matches('ol.explanation-steps')) {
+            for (const item of child.children) {
+              parts.push(item.value + '. ' + item.querySelector('strong').textContent +
+                ' - ' + item.querySelector('p').textContent);
+            }
+          }
+        }
+        return parts.join(' ');
       }
-      return {incorrect, missing: [...expected.keys()]};
-    });
-    expect(counts).toEqual({incorrect:[], missing:[]});
+
+      for (const row of document.querySelectorAll('.quick-row')) {
+        const id = row.id.slice(2), q = expected.get(id);
+        if (!q || seen.has(id)) { incorrect.push([id, 'unexpected question']); continue; }
+        seen.add(id);
+        const compare = (name, value, original) => {
+          if (clean(value) !== clean(original)) incorrect.push([id, name]);
+        };
+        compare('title', row.querySelector('.question-row-link > span:nth-child(2)').textContent, q.question);
+        compare('answer', paragraphs(row.querySelector('.row-summary')), q.answer);
+        const expand = row.querySelector('[data-explain]');
+        expand.click();
+        await Promise.resolve();
+        compare('expanded', expand.getAttribute('aria-expanded'), 'true');
+        const notes = row.querySelector('.brief-notes');
+        compare('detail', paragraphs(notes), q.detail);
+        const pitfall = notes.querySelector('.brief-pitfall').cloneNode(true);
+        pitfall.querySelector('strong').remove();
+        compare('pitfall', pitfall.textContent, q.pitfall);
+        const sources = [...notes.querySelectorAll('.source-more li')];
+        compare('sources', sources.length, q.references.length);
+        sources.forEach((source, i) => {
+          compare('URL', source.querySelector('a').getAttribute('href'), q.references[i]?.url);
+          compare('note', source.querySelector('p').textContent, q.references[i]?.note);
+        });
+        const links = [...notes.querySelectorAll('[data-related]')];
+        const targets = new Set(links.map(a => a.dataset.related));
+        if (!links.length || links.length > 3 || targets.size !== links.length || targets.has(id) ||
+            links.some(a => !expected.has(a.dataset.related) || a.hash !== '#q-' + a.dataset.related)) {
+          incorrect.push([id, 'related questions']);
+        }
+        expand.click();
+        compare('collapsed', expand.getAttribute('aria-expanded'), 'false');
+      }
+      return {incorrect, missing: [...expected.keys()].filter(id => !seen.has(id))};
+    }, questions);
+    expect(result).toEqual({incorrect:[], missing:[]});
     expect(issues).toEqual([]);
   });
 }

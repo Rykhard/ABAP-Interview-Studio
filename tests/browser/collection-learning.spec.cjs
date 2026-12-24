@@ -11,7 +11,7 @@ for(const locale of ['en','ru'])test(`${locale}: collection learning shows all q
  await page.reload();await expect(page.locator('.question-row')).toHaveCount(3);
  await page.locator('#expandAll').click();await expect(page.locator('#view .card')).toHaveCount(3);await page.locator('#collapseAll').click();
  const link=page.locator('.question-row-link').first();expect(await link.getAttribute('href')).toContain('collection=study-example');await link.click();await expect(page.locator('.route-position')).toHaveText('1 / 3');
- await page.locator('#nextQuestion').click();await expect(page.locator('.focused-card')).toHaveAttribute('id','q-'+order[1]);await page.reload();await expect(page.locator('.route-position')).toHaveText('2 / 3');
+ await page.locator('#nextQuestion').click();await expect(page.locator('.focused-card')).toHaveAttribute('id','answer-'+order[1]);await page.reload();await expect(page.locator('.route-position')).toHaveText('2 / 3');
  await page.locator(`[data-language=${locale==='en'?'ru':'en'}]`).click();await expect(page.locator('.route-position')).toHaveText('2 / 3');await page.locator('#questionTopic').click();await expect(page.locator('.question-row')).toHaveCount(3);await expect(page.locator('#heading')).toHaveText('My role');
  await page.locator('#practiceSelection').click();await expect(page.locator('.session-bar')).toContainText('My role');await expect(page.locator('.session-progress')).toBeVisible();
  await page.locator('#revealPractice').click();await page.locator('[data-score="0"]').click();await page.locator('#finishPractice').click();await page.locator('#retrySession').click();

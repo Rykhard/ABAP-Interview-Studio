@@ -13,6 +13,7 @@ const Tool = (() => {
     catch { return false; }
   }
   const url = new URL(location.href);
+  if (url.protocol === 'https:' || url.protocol === 'http:') document.documentElement.dataset.webFonts = '';
   let locale = (url.searchParams.get('lang') || read('language','en')) === 'ru' ? 'ru' : 'en';
   const t = (en,ru) => locale === 'ru' ? ru : en;
   const data = JSON.parse($('toolData').textContent);
@@ -46,6 +47,7 @@ const Tool = (() => {
     const root = document.documentElement;
     const dark = choice === 'dark' || choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--surface').trim();
     const button = $('toolTheme');
     if (!button) return;
     button.innerHTML = icon(dark ? 'sun' : 'moon');
@@ -57,7 +59,7 @@ const Tool = (() => {
     document.documentElement.lang = locale;
     document.title = pageName(data.page) + ' · ABAP Interview Studio';
     $('siteHeader').innerHTML = `<div class="topbar">
-      <a class="brand" href="${link('library')}"><img alt="" src="assets/favicon.svg">ABAP Interview Studio</a>
+      <a class="brand" href="${link('library')}"><i class="brand-mark" aria-hidden="true"></i>ABAP Interview Studio</a>
       <nav aria-label="${t('Sections','Разделы')}">${['library','coding','interview'].map(name =>
         data.page === name
           ? `<span aria-current="page">${icon(name)}${pageName(name)}</span>`

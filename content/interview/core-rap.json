@@ -1,0 +1,674 @@
+[
+  {
+    "questionId": "ABAP-01",
+    "correct": false,
+    "en": {
+      "question": "Can you read row 5 of a hashed table using its primary index?",
+      "why": "A hashed table has no primary index. Positional access needs a sorted secondary key or a different table category.",
+      "probe": "What key would you use to find one invoice by company code and number?"
+    },
+    "ru": {
+      "question": "Можно ли прочитать пятую строку хешированной таблицы по первичному индексу?",
+      "why": "У хешированной таблицы нет первичного индекса. Для доступа по позиции нужен сортированный вторичный ключ или другой тип таблицы.",
+      "probe": "Какой ключ вы выберете для поиска одного счёта по балансовой единице и номеру?"
+    }
+  },
+  {
+    "questionId": "ABAP-02",
+    "correct": true,
+    "en": {
+      "question": "Can a standard table have a non-unique sorted secondary key on customer ID?",
+      "why": "A sorted secondary key can group several orders for the same customer while the primary index keeps its original order.",
+      "probe": "How would you tell LOOP AT to use that secondary key?"
+    },
+    "ru": {
+      "question": "Можно ли задать для стандартной таблицы неуникальный сортированный вторичный ключ по коду клиента?",
+      "why": "Такой ключ группирует несколько заказов одного клиента. Порядок строк в первичном индексе при этом сохраняется.",
+      "probe": "Как указать в LOOP AT, что нужен именно этот вторичный ключ?"
+    }
+  },
+  {
+    "questionId": "ABAP-05",
+    "correct": false,
+    "en": {
+      "question": "Two fields share a DDIC domain. Must they display identical field labels?",
+      "why": "Different data elements can reuse the same domain while supplying their own labels and business meaning.",
+      "probe": "What technical properties would you keep in the shared domain?"
+    },
+    "ru": {
+      "question": "Два поля используют один домен DDIC. Обязаны ли их подписи совпадать?",
+      "why": "Разные элементы данных могут использовать один домен. У каждого элемента свои подписи и деловой смысл.",
+      "probe": "Какие технические свойства вы зададите в общем домене?"
+    }
+  },
+  {
+    "questionId": "ABAP-07",
+    "correct": true,
+    "en": {
+      "question": "Can one SAP LUW span several database transactions in classic dialog processing?",
+      "why": "Each dialog step can end a database transaction while the logical business change still spans multiple steps.",
+      "probe": "How would you defer the actual writes until the user chooses Save?"
+    },
+    "ru": {
+      "question": "Может ли одна SAP LUW в классическом диалоге охватывать несколько транзакций базы данных?",
+      "why": "Шаг диалога может завершить транзакцию базы данных. При этом единое бизнес-изменение может занять несколько шагов.",
+      "probe": "Как отложить запись изменений до нажатия кнопки «Сохранить»?"
+    }
+  },
+  {
+    "questionId": "ABAP-09",
+    "correct": false,
+    "en": {
+      "question": "A dialog step ended with a database commit. Does its database row lock still protect the order on the next screen?",
+      "why": "The commit releases the transaction’s row lock. An SAP enqueue lock can cover multiple dialog steps if all writers respect it.",
+      "probe": "Which order fields would you include in the lock key?"
+    },
+    "ru": {
+      "question": "Шаг диалога завершился фиксацией транзакции БД. Защищает ли блокировка строки в БД заказ на следующем экране?",
+      "why": "После фиксации блокировка строки в БД снимается. Блокировка SAP Enqueue может охватывать несколько шагов, если её учитывают все программы записи.",
+      "probe": "Какие поля заказа вы включите в ключ блокировки?"
+    }
+  },
+  {
+    "questionId": "ABAP-10",
+    "correct": true,
+    "en": {
+      "question": "Can a service raise a business exception and still preserve the caught technical exception in PREVIOUS?",
+      "why": "An exception chain lets the service add business context while retaining the original cause for diagnostics.",
+      "probe": "At which boundary would you turn the exception into a message for the user?"
+    },
+    "ru": {
+      "question": "Может ли сервис при создании бизнес-исключения сохранить перехваченное техническое исключение в PREVIOUS?",
+      "why": "Цепочка исключений позволяет добавить бизнес-контекст и сохранить исходную причину для диагностики.",
+      "probe": "На каком уровне вы преобразуете исключение в сообщение для пользователя?"
+    }
+  },
+  {
+    "questionId": "ABAP-11",
+    "correct": false,
+    "en": {
+      "question": "In a COND expression, do the result expressions of later branches run after the first matching WHEN?",
+      "why": "COND evaluates the result of the first matching branch. Later branches are skipped, even if they contain method calls.",
+      "probe": "What value should the ELSE branch supply when no condition matches?"
+    },
+    "ru": {
+      "question": "Вычисляет ли COND выражения результата остальных ветвей после первого подходящего WHEN?",
+      "why": "COND вычисляет результат первой подходящей ветви. Остальные ветви пропускаются, даже если в них есть вызовы методов.",
+      "probe": "Какое значение должна вернуть ветвь ELSE, если ни одно условие не выполнено?"
+    }
+  },
+  {
+    "questionId": "ABAP-12",
+    "correct": false,
+    "en": {
+      "question": "Is a DATS value alone enough to identify the exact instant an invoice was posted worldwide?",
+      "why": "A date identifies a calendar day. Recording an instant requires time information and a known time reference, such as a UTC timestamp.",
+      "probe": "Which time zone would you apply to show the posting instant to a user?"
+    },
+    "ru": {
+      "question": "Достаточно ли одного значения DATS, чтобы точно определить момент проводки счёта в любой точке мира?",
+      "why": "Дата указывает календарный день. Для точного момента нужны время и система отсчёта, например временная метка UTC.",
+      "probe": "Какой часовой пояс вы выберете для отображения времени проводки пользователю?"
+    }
+  },
+  {
+    "questionId": "ABAP-13",
+    "correct": true,
+    "en": {
+      "question": "Can RTTI tell a generic exporter which components an existing ABAP structure has at runtime?",
+      "why": "RTTI exposes the type of the supplied data object. Its structure descriptor lists the components and their types.",
+      "probe": "When would you need RTTC in the same exporter?"
+    },
+    "ru": {
+      "question": "Может ли универсальный модуль экспорта с помощью RTTI узнать состав существующей структуры во время выполнения?",
+      "why": "RTTI позволяет узнать тип переданного объекта данных. Дескриптор структуры содержит список компонентов и их типы.",
+      "probe": "В каком случае для этого же экспорта понадобится RTTC?"
+    }
+  },
+  {
+    "questionId": "ABAP-14",
+    "correct": true,
+    "en": {
+      "question": "Can a short dump in ST22 help locate a failing statement before you rerun a classic ABAP report?",
+      "why": "The dump identifies the runtime error and records the termination point and call stack. These narrow the search before a controlled reproduction.",
+      "probe": "How would you distinguish the right dump from other failures at the same time?"
+    },
+    "ru": {
+      "question": "Можно ли по дампу в ST22 найти место сбоя до повторного запуска классического ABAP-отчёта?",
+      "why": "Дамп показывает ошибку времени выполнения, место прерывания программы и стек вызовов. Это сужает поиск перед воспроизведением сбоя.",
+      "probe": "Как вы отличите нужный дамп от других сбоев, произошедших в то же время?"
+    }
+  },
+  {
+    "questionId": "BASE-01",
+    "correct": false,
+    "en": {
+      "question": "A method changes a CHANGING VALUE integer and exits by raising an exception. Is the changed integer copied back?",
+      "why": "The method works on a local copy. An exception that leaves the method prevents the normal transfer of that copy to the caller.",
+      "probe": "How would the outcome differ if the integer were passed by reference?"
+    },
+    "ru": {
+      "question": "Метод изменил целое число в параметре CHANGING VALUE и завершился с исключением. Получит ли вызывающий код изменённое число?",
+      "why": "Метод работает с локальной копией. Если исключение выходит за пределы метода, копия не переносится обратно в фактический параметр.",
+      "probe": "Что изменилось бы при передаче числа по ссылке?"
+    }
+  },
+  {
+    "questionId": "BASE-03",
+    "correct": true,
+    "en": {
+      "question": "Does FREE release even the initial memory allocation of an internal table without a header line?",
+      "why": "FREE removes the rows and releases the initial allocation too. CLEAR keeps that initial allocation available for reuse.",
+      "probe": "Which operation would you consider for a small table refilled on every iteration?"
+    },
+    "ru": {
+      "question": "Освобождает ли FREE даже начальный объём памяти внутренней таблицы без строки заголовка?",
+      "why": "FREE удаляет строки и освобождает также начальный объём памяти. CLEAR сохраняет его для повторного использования.",
+      "probe": "Какую операцию вы выберете для небольшой таблицы, которую заново заполняют на каждой итерации?"
+    }
+  },
+  {
+    "questionId": "BASE-04",
+    "correct": true,
+    "en": {
+      "question": "A dynamic ASSIGN without ELSE UNASSIGN returns sy-subrc = 4. Can the field symbol still point to the previous target?",
+      "why": "A failed lookup can leave the old binding intact. Check the return code before writing through the symbol.",
+      "probe": "What could go wrong if the next statement checked only IS ASSIGNED?"
+    },
+    "ru": {
+      "question": "Динамический ASSIGN без ELSE UNASSIGN вернул sy-subrc = 4. Может ли полевой символ по-прежнему указывать на прежнее поле?",
+      "why": "При неудачном поиске прежняя привязка может сохраниться. Перед записью через полевой символ проверьте код возврата.",
+      "probe": "Что может произойти, если дальше проверить только IS ASSIGNED?"
+    }
+  },
+  {
+    "questionId": "BASE-05",
+    "correct": false,
+    "en": {
+      "question": "A failed READ TABLE is followed by a successful second READ TABLE. Does sy-subrc still describe the first read?",
+      "why": "The second read sets its own return code. Check or capture the first result before another statement overwrites it.",
+      "probe": "How would you express the first check if you only needed to know whether a row exists?"
+    },
+    "ru": {
+      "question": "Первый READ TABLE не нашёл строку, а следующий нашёл. Показывает ли sy-subrc по-прежнему результат первого чтения?",
+      "why": "Второе чтение устанавливает свой код возврата. Результат первого нужно проверить или сохранить до его перезаписи.",
+      "probe": "Как записать первую проверку, если важно только наличие строки?"
+    }
+  },
+  {
+    "questionId": "BASE-06",
+    "correct": true,
+    "en": {
+      "question": "Can EXACT reject conversion of 1.25 to an integer because it would require rounding?",
+      "why": "An exact conversion must preserve the value. Losing the fractional part raises an exception that the importer can handle.",
+      "probe": "How should the importer report the offending input row?"
+    },
+    "ru": {
+      "question": "Может ли EXACT отклонить преобразование 1,25 в целое число из-за необходимости округления?",
+      "why": "Точное преобразование должно сохранять значение. При потере дробной части возникает исключение, которое может обработать программа импорта.",
+      "probe": "Как показать пользователю, в какой строке входных данных возникла ошибка?"
+    }
+  },
+  {
+    "questionId": "BASE-07",
+    "correct": false,
+    "en": {
+      "question": "Does rounding each invoice line to cents always give the same total as rounding once after summing?",
+      "why": "Two amounts of 0.004 each round to zero cents individually. Their sum of 0.008 rounds to one cent when rounded to the nearest cent.",
+      "probe": "Which document rule tells you when to round a tax amount?"
+    },
+    "ru": {
+      "question": "Всегда ли сумма округлённых до центов позиций счёта совпадает с итогом, округлённым после сложения?",
+      "why": "При округлении до ближайшего цента две суммы по 0,004 по отдельности дают ноль. Их сумма 0,008 округляется до одного цента.",
+      "probe": "Какое правило документа определяет момент округления налога?"
+    }
+  },
+  {
+    "questionId": "BASE-09",
+    "correct": true,
+    "en": {
+      "question": "In an unsorted table the customer IDs are A, B, A. Will LOOP AT ... GROUP BY customer put both A rows in one group?",
+      "why": "Grouping uses equality of the group key. Matching rows can be far apart in the input table.",
+      "probe": "How would you visit every order belonging to the current customer group?"
+    },
+    "ru": {
+      "question": "В несортированной таблице клиенты идут в порядке A, B, A. Объединит ли LOOP AT ... GROUP BY по клиенту обе строки A в одну группу?",
+      "why": "Группировка сравнивает значения ключа группы. Строки с одинаковым ключом могут находиться далеко друг от друга.",
+      "probe": "Как обойти все заказы текущей группы клиентов?"
+    }
+  },
+  {
+    "questionId": "BASE-11",
+    "correct": false,
+    "en": {
+      "question": "A REDUCE starts at zero and keeps the larger of the accumulator and each input. Will it find the maximum of −8 and −3?",
+      "why": "Zero is greater than both inputs, so the accumulator stays at zero. The actual maximum is −3.",
+      "probe": "How would you initialize this calculation and handle an empty input table?"
+    },
+    "ru": {
+      "question": "REDUCE начинает с нуля и на каждом шаге оставляет большее из накопленного и очередного значений. Найдёт ли он максимум чисел −8 и −3?",
+      "why": "Ноль больше обоих входных значений и остаётся в аккумуляторе. Настоящий максимум равен −3.",
+      "probe": "Как задать начальное значение и обработать пустую входную таблицу?"
+    }
+  },
+  {
+    "questionId": "BASE-15",
+    "correct": false,
+    "en": {
+      "question": "Does a single-row INSERT INTO TABLE replace an existing row when the unique primary key already exists?",
+      "why": "The insertion fails with sy-subrc = 4. The row stored under that primary key keeps its original values.",
+      "probe": "How should your import handle a duplicate if quantities must be added together?"
+    },
+    "ru": {
+      "question": "Заменяет ли одиночный INSERT INTO TABLE существующую строку при совпадении уникального первичного ключа?",
+      "why": "Вставка завершается с sy-subrc = 4. Строка с этим первичным ключом сохраняет исходные значения.",
+      "probe": "Как обработать дубликат при импорте, если количества нужно суммировать?"
+    }
+  },
+  {
+    "questionId": "OO-01",
+    "correct": true,
+    "en": {
+      "question": "Can the same call through an interface reference run different implementations depending on the assigned object?",
+      "why": "The reference exposes the interface contract. At runtime the object determines which implementation of the method runs.",
+      "probe": "How would you substitute a test sender without changing the caller’s send logic?"
+    },
+    "ru": {
+      "question": "Может ли один вызов через интерфейсную ссылку выполнять разные реализации в зависимости от присвоенного объекта?",
+      "why": "Ссылка задаёт доступный контракт интерфейса. Во время выполнения объект определяет, какая реализация метода будет вызвана.",
+      "probe": "Как подставить тестовый отправитель без изменения логики отправки у вызывающего кода?"
+    }
+  },
+  {
+    "questionId": "OO-02",
+    "correct": true,
+    "en": {
+      "question": "Can one ABAP class implement both a reader interface and a writer interface?",
+      "why": "A class can implement multiple interfaces. A caller that only needs to read can depend on the reader interface alone.",
+      "probe": "Which operations would be visible through a reference typed to the reader interface?"
+    },
+    "ru": {
+      "question": "Может ли один ABAP-класс реализовать и интерфейс чтения, и интерфейс записи?",
+      "why": "Класс может реализовать несколько интерфейсов. Для кода, который только читает данные, достаточно зависимости от интерфейса чтения.",
+      "probe": "Какие операции будут видны через ссылку с типом интерфейса чтения?"
+    }
+  },
+  {
+    "questionId": "OO-03",
+    "correct": false,
+    "en": {
+      "question": "Can a subclass redefine a FINAL method of an otherwise extensible ABAP class?",
+      "why": "FINAL on the method prevents further redefinition. Other eligible methods of the class can still be redefined.",
+      "probe": "What would change if FINAL were applied to the entire class?"
+    },
+    "ru": {
+      "question": "Может ли подкласс переопределить метод FINAL, если наследование самого класса разрешено?",
+      "why": "FINAL у метода запрещает его дальнейшее переопределение. Для остальных подходящих методов класса такая возможность сохраняется.",
+      "probe": "Что изменится, если указать FINAL для всего класса?"
+    }
+  },
+  {
+    "questionId": "OO-05",
+    "correct": false,
+    "en": {
+      "question": "Does an ABAP static method have an implicit ME reference to the most recently created instance?",
+      "why": "A static method has no current instance. It needs an explicit object reference to access instance state.",
+      "probe": "How would you pass a specific order object to a static formatter?"
+    },
+    "ru": {
+      "question": "Есть ли у статического метода ABAP неявная ссылка ME на последний созданный экземпляр?",
+      "why": "У статического метода нет текущего экземпляра. Для доступа к состоянию экземпляра потребуется явная ссылка на объект.",
+      "probe": "Как передать конкретный объект заказа статическому методу форматирования?"
+    }
+  },
+  {
+    "questionId": "OO-17",
+    "correct": true,
+    "en": {
+      "question": "Two successful NEW calls create objects of the same class in one internal session. Can CLASS_CONSTRUCTOR run just once while CONSTRUCTOR runs twice?",
+      "why": "The static constructor initializes the class once per internal session. Each new object runs its own instance constructor.",
+      "probe": "What runs first when the first NEW also triggers class initialization?"
+    },
+    "ru": {
+      "question": "Два вызова NEW создали объекты одного класса в одной внутренней сессии. Может ли CLASS_CONSTRUCTOR выполниться один раз, а CONSTRUCTOR дважды?",
+      "why": "Статический конструктор инициализирует класс один раз за внутреннюю сессию. Для каждого нового объекта выполняется конструктор экземпляра.",
+      "probe": "Что выполнится первым, если первый NEW запускает и инициализацию класса?"
+    }
+  },
+  {
+    "questionId": "RAP-01",
+    "correct": false,
+    "en": {
+      "question": "Does the RAP behavior definition contain the ABAP statements that calculate a discount in a custom action?",
+      "why": "The behavior definition declares the action. Its handler in the behavior pool implements the discount calculation.",
+      "probe": "Where would you declare the action’s input parameter?"
+    },
+    "ru": {
+      "question": "Содержит ли определение поведения RAP операторы ABAP, которые рассчитывают скидку в пользовательском действии?",
+      "why": "В определении поведения объявляют действие. Скидку рассчитывает обработчик в пуле поведения.",
+      "probe": "Где вы объявите входной параметр действия?"
+    }
+  },
+  {
+    "questionId": "RAP-02",
+    "correct": true,
+    "en": {
+      "question": "Can managed RAP keep its standard interaction buffer while you implement persistence with unmanaged save?",
+      "why": "Managed interaction and a custom save can coexist. The saver takes responsibility for persisting the affected entity.",
+      "probe": "When would additional save be a better fit for an audit record?"
+    },
+    "ru": {
+      "question": "Можно ли в managed RAP сохранить стандартный транзакционный буфер, а запись данных реализовать через unmanaged save?",
+      "why": "Стандартная обработка изменений совместима с собственным сохранением. За запись затронутой сущности отвечает реализация saver.",
+      "probe": "Когда для записи в журнал аудита лучше подойдёт additional save?"
+    }
+  },
+  {
+    "questionId": "RAP-05",
+    "correct": false,
+    "en": {
+      "question": "Should an ordinary check for a negative quantity wait until the RAP saver’s SAVE method?",
+      "why": "An expected business rejection belongs before the point of no return. A validation or early save check lets the caller correct the quantity.",
+      "probe": "Which step marks the end of the early save phase for the participating objects?"
+    },
+    "ru": {
+      "question": "Стоит ли откладывать обычную проверку отрицательного количества до метода SAVE в RAP?",
+      "why": "Ожидаемую бизнес-ошибку нужно выявить до точки невозврата. Валидация или ранняя проверка при сохранении позволит исправить количество.",
+      "probe": "Какой шаг завершает раннюю фазу сохранения для участвующих объектов?"
+    }
+  },
+  {
+    "questionId": "RAP-06",
+    "correct": false,
+    "en": {
+      "question": "Can a RAP determination reject an order by filling its own FAILED response?",
+      "why": "A determination has no FAILED parameter. A validation can reject an inconsistent order and report a message for the user.",
+      "probe": "Which rule would you use to calculate the order total automatically?"
+    },
+    "ru": {
+      "question": "Может ли determination в RAP отклонить заказ через собственный параметр FAILED?",
+      "why": "У determination нет параметра FAILED. Отклонить некорректный заказ и вернуть сообщение пользователю можно в валидации.",
+      "probe": "Какое правило вы используете для автоматического расчёта суммы заказа?"
+    }
+  },
+  {
+    "questionId": "RAP-08",
+    "correct": true,
+    "en": {
+      "question": "Can a single MODIFY ENTITIES update request carry new quantities for several order items?",
+      "why": "EML accepts a table of instances. Each row identifies its item and supplies the intended update values.",
+      "probe": "How would you find out which items the business object rejected?"
+    },
+    "ru": {
+      "question": "Можно ли одним запросом MODIFY ENTITIES передать новые количества для нескольких позиций заказа?",
+      "why": "EML принимает таблицу экземпляров. Каждая строка определяет позицию и содержит новые значения для изменения.",
+      "probe": "Как узнать, какие позиции отклонил бизнес-объект?"
+    }
+  },
+  {
+    "questionId": "RAP-09",
+    "correct": false,
+    "en": {
+      "question": "Can an external report use IN LOCAL MODE to bypass a RAP business object’s authorization checks?",
+      "why": "Local mode is reserved for permitted operations within the object’s own behavior pool. External consumers use the exposed operation contract.",
+      "probe": "Which checks might an internal EML update bypass in local mode?"
+    },
+    "ru": {
+      "question": "Может ли внешний отчёт использовать IN LOCAL MODE для обхода проверок полномочий бизнес-объекта RAP?",
+      "why": "Локальный режим доступен для разрешённых операций в собственном пуле поведения объекта. Внешний потребитель работает по опубликованному контракту операций.",
+      "probe": "Какие проверки может пропустить внутренний EML-запрос на изменение в локальном режиме?"
+    }
+  },
+  {
+    "questionId": "RAP-10",
+    "correct": true,
+    "en": {
+      "question": "Can %tky distinguish a draft order from its active counterpart when both share the same business key?",
+      "why": "For a draft-enabled entity, the transactional key carries the draft indicator as well as the identifying key fields.",
+      "probe": "What might happen if a validation rebuilt the key using only the order number?"
+    },
+    "ru": {
+      "question": "Может ли %tky отличить черновик заказа от активной версии с тем же бизнес-ключом?",
+      "why": "Для сущности с поддержкой черновиков транзакционный ключ включает признак черновика и поля ключа экземпляра.",
+      "probe": "Что может произойти, если валидация соберёт ключ только из номера заказа?"
+    }
+  },
+  {
+    "questionId": "RAP-11",
+    "correct": true,
+    "en": {
+      "question": "With late numbering, can the final order key be assigned in ADJUST_NUMBERS during save?",
+      "why": "Late numbering keeps a preliminary identity during interaction. ADJUST_NUMBERS maps it to the final key in the save sequence.",
+      "probe": "Which identifier would you retain while the final order number is unknown?"
+    },
+    "ru": {
+      "question": "При поздней нумерации можно ли присвоить окончательный ключ заказа в ADJUST_NUMBERS во время сохранения?",
+      "why": "До сохранения используется предварительный идентификатор. В ходе сохранения ADJUST_NUMBERS сопоставляет его с окончательным ключом.",
+      "probe": "Какой идентификатор вы сохраните, пока окончательный номер заказа неизвестен?"
+    }
+  },
+  {
+    "questionId": "RAP-12",
+    "correct": true,
+    "en": {
+      "question": "Can a user leave an incomplete order in draft and resume it later while the active order stays unchanged?",
+      "why": "Draft storage keeps unfinished edits across requests. The active data changes only after activation and a successful save.",
+      "probe": "What should happen if the order still fails validation at activation?"
+    },
+    "ru": {
+      "question": "Может ли пользователь оставить незавершённый заказ в черновике и вернуться позже, сохранив активный заказ без изменений?",
+      "why": "Хранилище черновиков сохраняет правки между запросами. Активные данные меняются только после активации и успешного сохранения.",
+      "probe": "Что должно произойти, если при активации заказ всё ещё не проходит валидацию?"
+    }
+  },
+  {
+    "questionId": "RAP-14",
+    "correct": true,
+    "en": {
+      "question": "Can a managed RAP field named OrderId map to a differently named persistence column such as order_id?",
+      "why": "The behavior definition can map entity elements to their corresponding database columns when the names differ.",
+      "probe": "Where would you implement a calculation needed before that value is stored?"
+    },
+    "ru": {
+      "question": "Можно ли в managed RAP сопоставить поле OrderId со столбцом таблицы order_id, если имена различаются?",
+      "why": "В определении поведения можно задать соответствие между элементами сущности и столбцами таблицы с другими именами.",
+      "probe": "Где вы реализуете расчёт, который нужно выполнить перед записью значения?"
+    }
+  },
+  {
+    "questionId": "SRAP-04",
+    "correct": false,
+    "en": {
+      "question": "A remote payment has already succeeded over HTTP. Will a rollback of the local RAP transaction reverse it automatically?",
+      "why": "The payment service controls its own transaction. A local rollback leaves the remote outcome unchanged and may require reconciliation.",
+      "probe": "How would you recognize a retry of the same payment after a timeout?"
+    },
+    "ru": {
+      "question": "Внешний платёж по HTTP уже прошёл. Отменит ли его автоматически откат локальной транзакции RAP?",
+      "why": "Платёжный сервис управляет своей транзакцией. Локальный откат сохраняет результат внешней операции, поэтому может потребоваться сверка.",
+      "probe": "Как отличить повторную попытку того же платежа после тайм-аута?"
+    }
+  },
+  {
+    "questionId": "RAP-18",
+    "correct": false,
+    "en": {
+      "question": "Does choosing managed RAP automatically allow DELETE for every entity in the base behavior definition?",
+      "why": "Declare DELETE explicitly for each entity that allows deletion. Managed RAP provides the implementation.",
+      "probe": "How would you expose update while withholding delete in a service projection?"
+    },
+    "ru": {
+      "question": "Разрешает ли выбор managed RAP автоматически операцию DELETE для всех сущностей базового определения поведения?",
+      "why": "Явно объявите DELETE для каждой сущности, у которой разрешено удаление. Реализацию предоставляет фреймворк managed RAP.",
+      "probe": "Как открыть изменение и исключить удаление в проекции сервиса?"
+    }
+  },
+  {
+    "questionId": "RAP-19",
+    "correct": true,
+    "en": {
+      "question": "Can a managed RAP order create a new item through a composition association enabled for create?",
+      "why": "Create by association links the new child to its parent within the order’s business object.",
+      "probe": "What lock dependency would you expect for the new item?"
+    },
+    "ru": {
+      "question": "Можно ли в managed RAP создать позицию заказа через ассоциацию композиции, для которой разрешено создание?",
+      "why": "Создание по ассоциации связывает новую дочернюю позицию с родительским заказом в одном бизнес-объекте.",
+      "probe": "Какую зависимость блокировки вы ожидаете у новой позиции?"
+    }
+  },
+  {
+    "questionId": "RAP-21",
+    "correct": true,
+    "en": {
+      "question": "When reading items for several orders by association, can LINK tell you which order each item belongs to?",
+      "why": "LINK pairs the source and target keys. RESULT supplies the requested item data, so you can match the rows by key.",
+      "probe": "How would you distinguish an order with no items from a failed read?"
+    },
+    "ru": {
+      "question": "При чтении позиций нескольких заказов по ассоциации можно ли по LINK определить заказ каждой позиции?",
+      "why": "LINK содержит пары ключей исходного и целевого экземпляров. В RESULT приходят запрошенные данные позиций, которые можно сопоставить по ключу.",
+      "probe": "Как отличить заказ без позиций от ошибки чтения?"
+    }
+  },
+  {
+    "questionId": "RAP-23",
+    "correct": false,
+    "en": {
+      "question": "Should an application update a managed RAP draft table directly with ABAP SQL to change a comment?",
+      "why": "The draft framework maintains draft state and administrative data. Use the supported RAP update operation on the draft instance.",
+      "probe": "Which part of the transactional key identifies the draft version?"
+    },
+    "ru": {
+      "question": "Стоит ли приложению менять комментарий напрямую через ABAP SQL в таблице черновиков managed RAP?",
+      "why": "Состояние черновика и его служебные данные ведёт фреймворк. Используйте поддерживаемую операцию RAP для изменения экземпляра черновика.",
+      "probe": "Какая часть транзакционного ключа обозначает версию черновика?"
+    }
+  },
+  {
+    "questionId": "ADV-02",
+    "correct": false,
+    "en": {
+      "question": "A user can read an invoice through CDS access control. Does that alone grant permission to approve it in RAP?",
+      "why": "CDS access control limits reads. Approval requires a separate operation authorization decision in the business object.",
+      "probe": "When should the approval check depend on the specific invoice?"
+    },
+    "ru": {
+      "question": "Пользователь видит счёт с учётом контроля доступа CDS. Достаточно ли этого для получения права утвердить счёт в RAP?",
+      "why": "Контроль доступа CDS ограничивает чтение. Полномочие на утверждение проверяется отдельно на уровне операции бизнес-объекта.",
+      "probe": "Когда проверка права на утверждение должна зависеть от конкретного счёта?"
+    }
+  },
+  {
+    "questionId": "ADV-04",
+    "correct": false,
+    "en": {
+      "question": "Must a caller supply the key of an existing order to invoke a static RAP action?",
+      "why": "A static action is independent of an existing instance. Its contract can still require input parameters.",
+      "probe": "How would calling an instance action on an existing order differ?"
+    },
+    "ru": {
+      "question": "Обязан ли вызывающий код передать ключ существующего заказа для вызова статического действия RAP?",
+      "why": "Статическое действие не привязано к существующему экземпляру. Контракт действия при этом может требовать входные параметры.",
+      "probe": "Чем отличается вызов действия экземпляра для существующего заказа?"
+    }
+  },
+  {
+    "questionId": "ADV-05",
+    "correct": true,
+    "en": {
+      "question": "Can a CDS abstract entity define the structured input for a RAP action that accepts a reason and a date?",
+      "why": "The action declaration can reference an abstract entity as its parameter type. The handler receives the supplied fields for each call.",
+      "probe": "Where would you declare the result type and cardinality of this action?"
+    },
+    "ru": {
+      "question": "Может ли абстрактная сущность CDS описать структуру входных данных действия RAP с причиной и датой?",
+      "why": "В объявлении действия можно указать абстрактную сущность как тип параметра. Обработчик получает переданные поля для каждого вызова.",
+      "probe": "Где вы объявите тип и кратность результата такого действия?"
+    }
+  },
+  {
+    "questionId": "ADV-10",
+    "correct": false,
+    "en": {
+      "question": "A custom RAP query matches 70 authorized rows and returns a page of 10. Should the requested total count be 10?",
+      "why": "The total count covers all authorized rows matching the filter before paging. This request has 70 matches.",
+      "probe": "How would you handle the same request if the client asked only for the count?"
+    },
+    "ru": {
+      "question": "Фильтру запроса RAP с собственной реализацией соответствуют 70 доступных строк. На странице выдано 10. Нужно ли вернуть 10 в качестве общего количества?",
+      "why": "Общее количество включает все разрешённые строки, прошедшие фильтр до разбивки на страницы. В данном случае их 70.",
+      "probe": "Как вы обработаете тот же запрос, если клиенту нужно только количество?"
+    }
+  },
+  {
+    "questionId": "ADV-13",
+    "correct": true,
+    "en": {
+      "question": "Can dynamic instance feature control enable Approve on an open document and disable it on a closed one?",
+      "why": "Instance features evaluate availability per document using its current state. Authorization checks still apply separately.",
+      "probe": "How would you handle a selection containing both open and closed documents?"
+    },
+    "ru": {
+      "question": "Можно ли через instance feature control в RAP включить действие «Утвердить» для открытого документа и отключить его для закрытого?",
+      "why": "Доступность операции можно вычислять для каждого экземпляра по состоянию документа. Полномочия по-прежнему проверяют отдельно.",
+      "probe": "Как вы обработаете выборку, где есть и открытые, и закрытые документы?"
+    }
+  },
+  {
+    "questionId": "SRAP-05",
+    "correct": true,
+    "en": {
+      "question": "Can one EML update request accept some orders into the buffer and return other order keys in FAILED?",
+      "why": "RAP reports failed instances individually. The caller must inspect the responses and decide how to handle the successful changes before saving.",
+      "probe": "How would you enforce an all-or-nothing policy for this batch as an external consumer?"
+    },
+    "ru": {
+      "question": "Может ли один запрос EML на изменение поместить часть заказов в буфер, а ключи других вернуть в FAILED?",
+      "why": "RAP сообщает о сбоях по отдельным экземплярам. До сохранения вызывающий код должен проверить ответы и решить, что делать с успешными изменениями.",
+      "probe": "Как внешний потребитель обеспечит обработку всего пакета по принципу «всё или ничего»?"
+    }
+  },
+  {
+    "questionId": "SRAP-10",
+    "correct": true,
+    "en": {
+      "question": "After a draft lock expires, can the root’s total ETag help detect an active item change when editing resumes?",
+      "why": "The total ETag reflects changes across the active business object, including its items. Resume compares versions to detect a stale draft.",
+      "probe": "How does an entity ETag protect a single update request?"
+    },
+    "ru": {
+      "question": "После истечения блокировки черновика может ли общий ETag корня выявить изменение активной позиции при возобновлении редактирования?",
+      "why": "Общий ETag отражает изменения всего активного бизнес-объекта, включая позиции. При возобновлении работы сравнение версий помогает обнаружить устаревший черновик.",
+      "probe": "Как ETag отдельной сущности защищает один запрос на изменение?"
+    }
+  },
+  {
+    "questionId": "SRAP-22",
+    "correct": false,
+    "en": {
+      "question": "In ABAP Cloud, does seeing an SAP base business object in ADT make every action on it a released API?",
+      "why": "Visibility in the editor does not establish a release contract. Check which actions the released business object interface exposes for your use.",
+      "probe": "What would you do if the released interface omitted a required action?"
+    },
+    "ru": {
+      "question": "Если в ADT виден базовый бизнес-объект SAP, доступны ли все его действия как выпущенный API для ABAP Cloud?",
+      "why": "Видимость в редакторе не подтверждает наличие контракта использования. Проверьте, какие действия разрешает выпущенный интерфейс бизнес-объекта.",
+      "probe": "Что вы сделаете, если в выпущенном интерфейсе нет нужного действия?"
+    }
+  },
+  {
+    "questionId": "SRAP-24",
+    "correct": false,
+    "en": {
+      "question": "An order has three items with a Quantity field. Does marking %element-Quantity alone identify which item failed validation?",
+      "why": "The field marker identifies the affected element. The message also needs the correct item identity and, where required, the path to its parent.",
+      "probe": "Which key would you use to bind the error to the second draft item?"
+    },
+    "ru": {
+      "question": "У трёх позиций заказа есть поле Quantity. Достаточно ли одной отметки %element-Quantity, чтобы определить позицию с ошибкой валидации?",
+      "why": "Отметка указывает на поле. Для сообщения также нужен идентификатор нужной позиции и при необходимости путь к родительскому экземпляру.",
+      "probe": "Какой ключ вы используете для привязки ошибки ко второй позиции черновика?"
+    }
+  }
+]

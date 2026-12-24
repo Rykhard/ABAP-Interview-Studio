@@ -1,5 +1,6 @@
 // Optional, memory-only job matching. Ordinary practice never depends on this service.
-(() => {
+function prepareJobAssistant({$,esc,byId,topics,learningLevelOrder,learningLevel,learningLevels,
+                              learningText,jobCollections,hasSession,startJobPractice}) {
  const ru=studioLocale==='ru';
  const t=ru?{
   entry:'Подготовиться к вакансии',close:'Закрыть',intro:'Составьте план подготовки под вакансию: от основ к практическим сценариям.',
@@ -105,7 +106,7 @@
    card.append(label,reason,quote);list.append(card);
   });
   $('jobCollectionName').value=t.session+' · '+new Intl.DateTimeFormat(ru?'ru':'en',{dateStyle:'short'}).format(new Date());
-  replace.hidden=!activeSession;preview.hidden=false;notify('');updateSelection();
+  replace.hidden=!hasSession();preview.hidden=false;notify('');updateSelection();
   const heading=$('jobPreviewTitle');
   heading.focus({preventScroll:true});
   heading.scrollIntoView({block:'start'});
@@ -149,7 +150,7 @@
   apply.onclick=()=>{
    const selected=[...list.querySelectorAll('input:checked')].map(input=>input.value).filter(id=>matches.some(match=>match.id===id));
    if(!selected.length)return;
-   dialog.close();storeFilters();mode='train';savedOnly=false;lessonLibrary=false;restoreFilters();beginPractice(selected,'recall',t.session,'job');
+   dialog.close();startJobPractice(selected,t.session);
   };
  }
  entry.onclick=sessionEntry.onclick=async event=>{
@@ -161,4 +162,4 @@
   const result=await request('GET');
   if(result){available=result.available===true||result.enabled===true;find.disabled=!available;notify(available?'':t.disabled,!available);}
  };
-})();
+}

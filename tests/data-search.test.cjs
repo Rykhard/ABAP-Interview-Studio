@@ -17,23 +17,60 @@ test('data cache reuses parsed records and selects locale without rewriting the 
   assert.equal(reads, 1);
 });
 
-test('search stays lazy, ranks related answers first and respects acronym boundaries', () => {
+function searchContext() {
   const question = (id, title, answer, detail = '') => ({id, question: title, answer, detail, pitfall: '', moduleTitle: '', references: []});
   const context = vm.createContext({
     all: [question('RAP-05', 'RAP save sequence', 'Finish and persist'),
       question('A-02', 'AIF mapping', 'A sequence of checks', 'Save a remote message'),
       question('A-03', 'Wrap a BAPI', 'Legacy call'), question('A-04', 'Choose an API', 'Released interface')],
     topicFamilies: [], curriculum: {questions: {}},
-    studioLocale: 'en', englishStudyModules: [], otherLocalePayloads: {'study-data': []},
+    studioLocale: 'en', alternateSearchData: () => ({'study-data': []}), compareStudyIds: new Intl.Collator('en',{numeric:true}).compare,
     lessonsByQuestion: new Map(), visualsByQuestion: new Map(),
   });
   vm.runInContext(fs.readFileSync('src/shared/search-terms.js', 'utf8'), context);
   vm.runInContext(fs.readFileSync('src/library/studio-search.js', 'utf8').split('function searchExcerpt')[0], context);
+  return context;
+}
+
+test('search stays lazy, ranks related answers first and respects acronym boundaries', () => {
+  const context = searchContext();
   assert.equal(vm.runInContext('searchIndex', context), undefined);
   assert.equal(vm.runInContext("globalMatches('save sequence')[0].q.id", context), 'RAP-05');
   assert.equal(vm.runInContext("globalMatches('save sequence').find(x=>x.q.id==='A-02').tier", context), 2);
   assert.equal(vm.runInContext("globalMatches('API').some(x=>x.q.id==='A-03')", context), false);
   assert.equal(vm.runInContext("globalMatches('rap05').length", context), 1);
+});
+
+test('indexing yields, pauses in hidden tabs and reuses work when an early query arrives', () => {
+  for (const nativeIdle of [false, true]) {
+    const context = searchContext();
+    const tasks = [];
+    let clock = 0;
+    context.document = {hidden: false};
+    context.performance = {now: () => clock += 10};
+    if (nativeIdle) context.requestIdleCallback = callback => tasks.push(() => callback({timeRemaining: () => 10}));
+    else context.setTimeout = callback => tasks.push(callback);
+    const run = script => vm.runInContext(script, context);
+
+    run('warmSearch(); warmSearch()');
+    assert.equal(tasks.length, 1);
+    tasks.shift()();
+    assert.equal(run('searchIndex'), undefined);
+    assert.equal(tasks.length, 1);
+    context.document.hidden = true;
+    tasks.shift()();
+    assert.equal(tasks.length, 0);
+    context.document.hidden = false;
+    run('warmSearch()');
+    tasks.shift()();
+    assert.equal(run("globalMatches('save sequence')[0].q.id"), 'RAP-05');
+    const complete = run('searchIndex');
+    assert.equal(complete.length, 4);
+    tasks.shift()();
+    run('warmSearch()');
+    assert.equal(tasks.length, 0);
+    assert.equal(run('searchIndex'), complete);
+  }
 });
 
 test('the offline reader reconstructs every illustration with independent per-language caching',()=>{

@@ -8,26 +8,26 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 
 | Section | Sources |
 | --- | ---: |
-| [ABAP Cloud architecture](#abap-cloud-architecture) | 9 |
+| [ABAP Cloud](#abap-cloud) | 9 |
 | [RAP business objects](#rap-business-objects) | 102 |
 | [Clean Core & extensibility](#clean-core--extensibility) | 17 |
-| [CDS modeling & security](#cds-modeling--security) | 32 |
+| [CDS data models](#cds-data-models) | 32 |
 | [SAP Fiori & SAPUI5](#sap-fiori--sapui5) | 16 |
 | [ABAP, OO & patterns](#abap-oo--patterns) | 93 |
-| [SQL & HANA performance](#sql--hana-performance) | 31 |
+| [ABAP SQL & performance](#abap-sql--performance) | 31 |
 | [SAP interfaces & BTP](#sap-interfaces--btp) | 67 |
 | [ABAP Unit & ATC](#abap-unit--atc) | 45 |
-| [Enhancements & workflow](#enhancements--workflow) | 16 |
+| [BAdIs & workflow](#badis--workflow) | 16 |
 | [OData & SAP Gateway](#odata--sap-gateway) | 20 |
 | [Adobe Forms](#adobe-forms) | 17 |
 | [SAP Integration Suite](#sap-integration-suite) | 18 |
-| [Roles & authorizations](#roles--authorizations) | 15 |
+| [Security & IAM](#security--iam) | 15 |
 | [AI tools for ABAP](#ai-tools-for-abap) | 9 |
-| [Technical leadership](#technical-leadership) | 10 |
+| [Technical leadership & delivery](#technical-leadership--delivery) | 10 |
 | [SAP solution architecture](#sap-solution-architecture) | 20 |
 | [Further reading](#further-reading) | 2 |
 
-## ABAP Cloud architecture
+## ABAP Cloud
 
 | Source | Used in |
 | --- | --- |
@@ -176,7 +176,7 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 
 [Back to sections](#study-sources-by-topic)
 
-## CDS modeling & security
+## CDS data models
 
 | Source | Used in |
 | --- | --- |
@@ -338,7 +338,7 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 
 [Back to sections](#study-sources-by-topic)
 
-## SQL & HANA performance
+## ABAP SQL & performance
 
 | Source | Used in |
 | --- | --- |
@@ -502,7 +502,7 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 
 [Back to sections](#study-sources-by-topic)
 
-## Enhancements & workflow
+## BAdIs & workflow
 
 | Source | Used in |
 | --- | --- |
@@ -601,7 +601,7 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 
 [Back to sections](#study-sources-by-topic)
 
-## Roles & authorizations
+## Security & IAM
 
 | Source | Used in |
 | --- | --- |
@@ -639,7 +639,7 @@ Check the applicable SAP product, edition and release. A classic ABAP example do
 
 [Back to sections](#study-sources-by-topic)
 
-## Technical leadership
+## Technical leadership & delivery
 
 | Source | Used in |
 | --- | --- |
