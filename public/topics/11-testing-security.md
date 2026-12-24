@@ -172,7 +172,7 @@ I compare results for restricted and administrative roles. I inspect the respons
 
 **Read and verify this answer:**
 
-- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Compare global and instance authorization in RAP. Which denials would you test for each?
+- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Compare global and instance authorization in RAP. Which denials would you test for each?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -358,6 +358,6 @@ Practice a 60-second version first, then expand the mechanism and evidence when 
 ## Official references
 
 - [SAP Clean ABAP testing guidance](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md)
-- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks)
+- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
 - [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap)
 - [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit)

@@ -5,6 +5,7 @@ from html import escape as html_escape
 from pathlib import Path
 from urllib.parse import unquote
 import pymupdf as fitz
+from build_sources import atlas_references
 from study_topics import topic_catalog
 from code_examples import load_examples
 from guided_lessons import load_lessons
@@ -198,6 +199,8 @@ for path in set(publication_files(root).values()) | {root/'README.md',root/'.git
     for target in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf-8')):check_link(path.parent,target)
 for target in re.findall(r'(?:href|src)="([^"{}]+)"',html):
     if '${' not in target:check_link(public,target)
+selections = json.loads((root / 'content/atlas.json').read_text(encoding='utf-8'))
+atlas_sources = atlas_references(catalog, {q['id']: q for q in questions}, selections)
 pdf_results=[]
 for path in sorted((public/'pdf').glob('*.pdf')):
     doc=fitz.open(path)
@@ -209,6 +212,15 @@ for path in sorted((public/'pdf').glob('*.pdf')):
         for word in page.get_text('words'):
             if word[0]<20 or word[1]<10 or word[2]>page.rect.width-18 or word[3]>page.rect.height-8:outside.append(i+1)
     if outside:errors.append(f'Out-of-bounds PDF text: {path.name} pages {sorted(set(outside))}')
+    if path.name == 'ABAP_Visual_Atlas.pdf':
+        if len(doc) != len(catalog) + 1:
+            errors.append('Expected a cover and one page per atlas illustration')
+        else:
+            for index, visual in enumerate(catalog, start=1):
+                expected = [ref['url'] for ref in atlas_sources[visual['id']]]
+                actual = [link['uri'] for link in doc[index].get_links() if 'uri' in link]
+                if actual != expected:
+                    errors.append(f"Incorrect sources for {visual['id']} on atlas page {index + 1}")
     if 'Handbook' in path.name:
         missing=[ident for ident in ids if ident not in text]
         if missing:errors.append('Missing handbook question IDs '+str(missing))

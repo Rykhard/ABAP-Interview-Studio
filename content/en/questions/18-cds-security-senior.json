@@ -23,7 +23,7 @@
       "references": [
         {
           "title": "SAP Learning: authority checks and DCL",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?"
         }
       ]
@@ -278,7 +278,7 @@
       "references": [
         {
           "title": "SAP Learning: authority checks and DCL",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Apply the lesson’s DCL rules to the value-help entity. What can a restricted user read when searching it directly?"
         }
       ]
@@ -476,7 +476,7 @@
     },
     {
       "title": "SAP Learning: authority checks and DCL",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d"
     },
     {
       "title": "SAP EML local and privileged modes",

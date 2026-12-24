@@ -31,7 +31,7 @@ Test counts, value helps and alternative services. A hidden key or count can sti
 
 **Read and verify this answer:**
 
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -541,7 +541,7 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Read and verify this answer:**
 
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Apply the lesson’s DCL rules to the value-help entity. What can a restricted user read when searching it directly?
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Apply the lesson’s DCL rules to the value-help entity. What can a restricted user read when searching it directly?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -920,7 +920,7 @@ Use the requirement to decide where a value must exist before filtering, orderin
 ## Official references
 
 - [SAP RAP authorization control](https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control)
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks)
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
 - [SAP EML local and privileged modes](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml)
 - [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control)
 - [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e)

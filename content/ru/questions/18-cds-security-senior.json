@@ -23,7 +23,7 @@
       "references": [
         {
           "title": "SAP Learning: проверки прав и DCL",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Найдите пример наследования в DCL. Какие условия должна унаследовать сущность сервиса для отбора заказов по сбытовой организации?"
         }
       ]
@@ -278,7 +278,7 @@
       "references": [
         {
           "title": "SAP Learning: проверки прав и DCL",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Примените правила DCL из урока к сущности справки по значениям. Что увидит пользователь с ограниченными правами при прямом поиске?"
         }
       ]
@@ -476,7 +476,7 @@
     },
     {
       "title": "SAP Learning: проверки прав и DCL",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d"
     },
     {
       "title": "SAP EML: local и privileged modes",

@@ -2,6 +2,33 @@
 import re
 
 
+def atlas_references(visuals, questions, selection):
+    """Resolve each illustration's reading list from its own question references."""
+    expected = {visual['id'] for visual in visuals}
+    if set(selection) != expected:
+        raise ValueError(f'Atlas selection differs from the catalogue: {sorted(expected ^ set(selection))}')
+
+    result = {}
+    for visual in visuals:
+        key = visual['id']
+        titles = selection[key]
+        if not isinstance(titles, list) or not 1 <= len(titles) <= 3:
+            raise ValueError(f'{key} needs one to three sources')
+        sources = {}
+        for ident in visual['questions']:
+            for ref in questions[ident]['references']:
+                title, url = ref['title'], ref['url']
+                if title in titles and sources.setdefault(title, url) != url:
+                    raise ValueError(f'{key} has an ambiguous source title: {title}')
+        for title in titles:
+            if title not in sources:
+                raise ValueError(f'{key} has no linked question citing {title}')
+        if len({sources[title] for title in titles}) != len(titles):
+            raise ValueError(f'{key} repeats a source')
+        result[key] = [{'title': title, 'url': sources[title]} for title in titles]
+    return result
+
+
 def heading_anchor(title):
     """Match the GitHub anchors used by the plain-text headings in these guides."""
     return re.sub(r'[^\w -]', '', title).lower().replace(' ', '-')

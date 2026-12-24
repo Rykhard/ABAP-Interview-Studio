@@ -31,7 +31,7 @@ For a local API, check locks, permissions, numbering, buffering, update tasks an
 
 **Read and verify this answer:**
 
-- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects) - Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd) - Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -88,7 +88,7 @@ Technical diagnostics may need to survive a rejected transaction and require a d
 
 **Read and verify this answer:**
 
-- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects) - Compare additional and unmanaged save. Which option preserves standard order persistence and lets you add an audit entry?
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd) - Compare additional and unmanaged save. Which option preserves standard order persistence and lets you add an audit entry?
 - [SAP: integrated BAPI action and late save](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/implementing-rap-action-with-integrated-bapi-business-logic) - Trace the handoff from the action to save_modified and see who commits the transaction in SAP’s example.
 
 <details>
@@ -1341,7 +1341,7 @@ Follow the same child through an error and correction instead of treating a mess
 ## Official references
 
 - [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract)
-- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects)
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd)
 - [SAP: BAPI consumption, late numbering and save sequence](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap)
 - [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml)
 - [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)

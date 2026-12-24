@@ -79,7 +79,7 @@ For a composition, check delete behavior, locks and authorization dependencies. 
 
 **Read and verify this answer:**
 
-- [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services) - Follow the composition from parent to child and the to-parent association back to that parent.
+- [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf) - Follow the composition from parent to child and the to-parent association back to that parent.
 
 <details>
 <summary>Visual: CDS links and ownership</summary>
@@ -153,7 +153,7 @@ Inspect the rules and inherited field mappings on the exposed entity. Repeat the
 
 **Read and verify this answer:**
 
-- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Trace which entity the access rule protects and how a projection inherits conditions explicitly.
+- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Trace which entity the access rule protects and how a projection inherits conditions explicitly.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -291,8 +291,8 @@ Check whether the chosen release and consumer support a default function. Valida
 ## Official references
 
 - [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e)
-- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks)
-- [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services)
+- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
+- [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf)
 - [SAP analytical projection views](https://learning.sap.com/courses/developing-analytical-models-with-cds-based-analytical-projection-views/describing-the-role-of-a-cds-analytical-projection-view)
 - [SAP CDS abstract entities](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-abstract-entities)
 - [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements)

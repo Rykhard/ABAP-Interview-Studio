@@ -5,19 +5,19 @@
   "sources": [
     {
       "title": "SAP Learning on behavior implementation options",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f"
     },
     {
       "title": "SAP Learning on EML and transaction ownership",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5"
     },
     {
       "title": "SAP Learning on numbering and determinations",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444"
     },
     {
       "title": "SAP Learning on draft",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679"
     },
     {
       "title": "SAP RAP BO contract",
@@ -51,7 +51,7 @@
       "references": [
         {
           "title": "SAP Learning on behavior implementation options",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f",
           "note": "Separate the operations declared in the BDEF from the work RAP performs and the code you supply in handlers."
         }
       ]
@@ -66,7 +66,7 @@
       "references": [
         {
           "title": "SAP Learning on behavior implementation options",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f",
           "note": "For each implementation option, identify who maintains the buffer and who writes the database rows."
         }
       ]
@@ -81,7 +81,7 @@
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Follow one change from MODIFY ENTITIES to COMMIT ENTITIES. Where does it live between those calls?"
         }
       ]
@@ -96,7 +96,7 @@
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Find where the external EML caller checks the response before requesting a save."
         },
         {
@@ -157,7 +157,7 @@
       "references": [
         {
           "title": "SAP Learning on numbering and determinations",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444",
           "note": "In determineStatus, identify the trigger and the initial status it supplies for a new trip."
         },
         {
@@ -177,7 +177,7 @@
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?"
         }
       ]
@@ -192,7 +192,7 @@
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Compare READ ENTITIES with the variants of MODIFY ENTITIES. Identify which business operation each call requests."
         }
       ]
@@ -207,7 +207,7 @@
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Distinguish an external EML call from a call inside a behavior pool. Check which context permits IN LOCAL MODE."
         }
       ]
@@ -222,7 +222,7 @@
       "references": [
         {
           "title": "SAP Learning on EML and transaction ownership",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Trace %cid through creation, then look at the extra draft information carried in %tky."
         }
       ]
@@ -237,7 +237,7 @@
       "references": [
         {
           "title": "SAP Learning on numbering and determinations",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444",
           "note": "Compare when the final key becomes available in early and late numbering and who assigns it."
         },
         {
@@ -257,7 +257,7 @@
       "references": [
         {
           "title": "SAP Learning on draft",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679",
           "note": "Follow the draft through editing, activation and discard. Which changes survive a new request?"
         }
       ]
@@ -287,7 +287,7 @@
       "references": [
         {
           "title": "SAP Learning on behavior implementation options",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f",
           "note": "Identify the table that managed RAP writes to, then compare its column names with the CDS elements in your BDEF mapping."
         }
       ]
@@ -397,7 +397,7 @@
       "references": [
         {
           "title": "SAP Learning: enable modifying operations",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps_dbbb2fb4-9b54-4ef4-b005-0fd77df63d30",
           "note": "Compare update in the base behavior with use update in the projection. Which declaration makes the operation available to the service?"
         }
       ]
@@ -412,7 +412,7 @@
       "references": [
         {
           "title": "SAP Learning: composite business objects",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects_c0c2774a-cf71-454d-a9fb-d6aa7f971595",
           "note": "Trace the composition tree from a single root to its child instances and locate each child’s link to its parent."
         }
       ]
@@ -427,7 +427,7 @@
       "references": [
         {
           "title": "SAP Learning: expose behavior in a service",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf",
           "note": "Check how the projection exposes the object hierarchy and which operations the service reuses."
         }
       ]
@@ -442,7 +442,7 @@
       "references": [
         {
           "title": "SAP Learning: read by association and links",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects_afecfad9-0dea-48ab-995b-7cdf5fd8d51c",
           "note": "Compare item data in RESULT with the parent and child key pairs in LINK. When can you omit RESULT?"
         }
       ]
@@ -457,7 +457,7 @@
       "references": [
         {
           "title": "SAP Learning: EML derived types and flags",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5",
           "note": "Inspect the derived update type. How do the flags in %control tell RAP which fields the caller supplied?"
         },
         {
@@ -477,7 +477,7 @@
       "references": [
         {
           "title": "SAP Learning: draft behavior implementation",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-draft-enabled-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-draft-enabled-business-objects_cc0f5748-3254-47bb-95d3-33834ed804e5",
           "note": "Trace the Save and Discard Draft paths in Fiori elements. When do PREPARE and ACTIVATE run?"
         }
       ]
@@ -492,7 +492,7 @@
       "references": [
         {
           "title": "SAP Learning: determine actions",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect_bf4c0c52-03b0-45bc-9fa6-a0bfa112fb7f",
           "note": "Check which rules a determine action can group and why on modify determinations are excluded."
         }
       ]

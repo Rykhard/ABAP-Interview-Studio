@@ -5,7 +5,7 @@
   "sources": [
     {
       "title": "SAP Learning: проверка полномочий",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d"
     },
     {
       "title": "SAP: документация по service binding",
@@ -13,7 +13,7 @@
     },
     {
       "title": "SAP: концепция draft",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679"
     },
     {
       "title": "SAP: документация RAP",
@@ -51,7 +51,7 @@
       "references": [
         {
           "title": "SAP: концепция draft",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679",
           "note": "Сравните ETag сущности и total ETag. Какой из них помогает обнаружить изменения после истечения блокировки черновика?"
         }
       ]
@@ -71,7 +71,7 @@
         },
         {
           "title": "SAP Learning: реализация проверок полномочий",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "DCL ограничивает чтение, полномочия RAP регулируют операции. Проверяйте и существующую запись, и новые значения."
         }
       ]
@@ -86,7 +86,7 @@
       "references": [
         {
           "title": "SAP Learning: проверка полномочий",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Разберите обычные проверки полномочий на операции. Можно ли безопасно пропустить их для этого действия?"
         },
         {

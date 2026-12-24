@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from build_sources import atlas_references, link
 from study_topics import topic_catalog
 
 
@@ -69,6 +70,35 @@ class CurriculumTests(unittest.TestCase):
             for topic in self.topics.values():
                 members = {ident for group in topic['sections'] for ident in group['questionIds']}
                 self.assertTrue(linked & members, (lang, topic['id']))
+
+    def test_atlas_uses_specific_question_sources(self):
+        visuals = json.loads((ROOT / 'public/visuals/catalog.json').read_text(encoding='utf-8'))
+        names = json.loads((ROOT / 'content/atlas.json').read_text(encoding='utf-8'))
+        sources = atlas_references(visuals, self.canonical, names)
+        self.assertEqual(len(sources), len(visuals))
+        paging = sources['query-page-count']
+        self.assertTrue(any('IF_RAP_QUERY_PAGING' in item['title'] for item in paging))
+        self.assertTrue(any('Count' in item['title'] for item in paging))
+        self.assertFalse(any('authorization' in item['title'].lower() for item in paging))
+        gallery = (ROOT / 'public/visuals/README.md').read_text(encoding='utf-8')
+        for visual in visuals:
+            section = gallery.split('\n## ' + visual['title'] + '\n', 1)[1].split('\n## ', 1)[0]
+            for ref in sources[visual['id']]:
+                self.assertIn(link(ref['title'], ref['url']), section)
+
+    def test_atlas_rejects_unrelated_or_ambiguous_sources(self):
+        visuals = [{'id': 'joins', 'questions': ['SQL']}]
+        refs = [{'title': 'SQL guide', 'url': 'https://example.org/sql'}]
+        questions = {
+            'SQL': {'references': refs},
+            'OTHER': {'references': [{'title': 'Drafts', 'url': 'https://example.org/drafts'}]},
+        }
+        for names in ([], ['Drafts'], ['SQL guide', 'SQL guide']):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                atlas_references(visuals, questions, {'joins': names})
+        refs.append({'title': 'SQL guide', 'url': 'https://example.org/other'})
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            atlas_references(visuals, questions, {'joins': ['SQL guide']})
 
     def test_one_bounded_route_per_topic(self):
         paths = self.curriculum['paths']

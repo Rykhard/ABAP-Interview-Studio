@@ -18,7 +18,7 @@ Managed RAP supplies standard create, read, update and delete handling. Check ac
 
 **Read and verify this answer:**
 
-- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options) - Separate the operations declared in the BDEF from the work RAP performs and the code you supply in handlers.
+- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f) - Separate the operations declared in the BDEF from the work RAP performs and the code you supply in handlers.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -47,7 +47,7 @@ Check the API for internal commits, update tasks and locking. Calling it in a se
 
 **Read and verify this answer:**
 
-- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options) - For each implementation option, identify who maintains the buffer and who writes the database rows.
+- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f) - For each implementation option, identify who maintains the buffer and who writes the database rows.
 
 <details>
 <summary>Visual: RAP implementation ownership matrix</summary>
@@ -74,7 +74,7 @@ Trace the same request through three implementation choices and name the owner o
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Follow one change from MODIFY ENTITIES to COMMIT ENTITIES. Where does it live between those calls?
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Follow one change from MODIFY ENTITIES to COMMIT ENTITIES. Where does it live between those calls?
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -116,7 +116,7 @@ Inside a RAP action, make only the permitted changes and return the operation re
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Find where the external EML caller checks the response before requesting a save.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Find where the external EML caller checks the response before requesting a save.
 - [SAP RAP BO contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the contract to distinguish the transaction owner’s responsibilities from those of a behavior implementation.
 
 <details>
@@ -216,7 +216,7 @@ In unmanaged RAP, declared determinations and validations apply to draft instanc
 
 **Read and verify this answer:**
 
-- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations) - In determineStatus, identify the trigger and the initial status it supplies for a new trip.
+- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444) - In determineStatus, identify the trigger and the initial status it supplies for a new trip.
 - [SAP RAP determinations and unmanaged scope](https://help.sap.com/docs/abap-cloud/abap-rap/determinations) - Check when a determination can run and which instances it can handle in unmanaged RAP.
 
 <details>
@@ -246,7 +246,7 @@ For a successful create, use MAPPED to find the new identity by %cid. Only use t
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -288,7 +288,7 @@ Use a suitable list query for filtering, ordering and paging. An EML read normal
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Compare READ ENTITIES with the variants of MODIFY ENTITIES. Identify which business operation each call requests.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Compare READ ENTITIES with the variants of MODIFY ENTITIES. Identify which business operation each call requests.
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -317,7 +317,7 @@ Keep authorization checks on the public operation. For extensions, check which o
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Distinguish an external EML call from a call inside a behavior pool. Check which context permits IN LOCAL MODE.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Distinguish an external EML call from a call inside a behavior pool. Check which context permits IN LOCAL MODE.
 
 ## RAP-10 What do %cid, %cid_ref, %tky and %pid mean?
 
@@ -333,7 +333,7 @@ Keep the supplied %tky in handler responses. Rebuilding it from the document num
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Trace %cid through creation, then look at the extra draft information carried in %tky.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Trace %cid through creation, then look at the extra draft information carried in %tky.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -375,7 +375,7 @@ Use a concurrency-safe number range. If numbers must have no gaps, check how the
 
 **Read and verify this answer:**
 
-- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations) - Compare when the final key becomes available in early and late numbering and who assigns it.
+- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444) - Compare when the final key becomes available in early and late numbering and who assigns it.
 - [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers) - Follow the mapping from the preliminary identity to the final key in ADJUST_NUMBERS.
 
 <details>
@@ -418,7 +418,7 @@ A draft-enabled object also supports operations such as Edit, Resume and Discard
 
 **Read and verify this answer:**
 
-- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Follow the draft through editing, activation and discard. Which changes survive a new request?
+- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679) - Follow the draft through editing, activation and discard. Which changes survive a new request?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -489,7 +489,7 @@ Check the field names in each projection and use the BDEF-derived EML type for t
 
 **Read and verify this answer:**
 
-- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options) - Identify the table that managed RAP writes to, then compare its column names with the CDS elements in your BDEF mapping.
+- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f) - Identify the table that managed RAP writes to, then compare its column names with the CDS elements in your BDEF mapping.
 
 <details>
 <summary>Visual: RAP contract stack</summary>
@@ -619,7 +619,7 @@ The caller checks the separate result of COMMIT ENTITIES and handles failures. A
 
 **Read and verify this answer:**
 
-- [SAP Learning: enable modifying operations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps) - Compare update in the base behavior with use update in the projection. Which declaration makes the operation available to the service?
+- [SAP Learning: enable modifying operations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps_dbbb2fb4-9b54-4ef4-b005-0fd77df63d30) - Compare update in the base behavior with use update in the projection. Which declaration makes the operation available to the service?
 
 ## RAP-19 How do an order and its items form one managed RAP business object?
 
@@ -635,7 +635,7 @@ Check that the composition, association to parent, behavior aliases and dependen
 
 **Read and verify this answer:**
 
-- [SAP Learning: composite business objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects) - Trace the composition tree from a single root to its child instances and locate each child’s link to its parent.
+- [SAP Learning: composite business objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects_c0c2774a-cf71-454d-a9fb-d6aa7f971595) - Trace the composition tree from a single root to its child instances and locate each child’s link to its parent.
 
 ## RAP-20 A business object supports create or an action, but the service omits it. What do you check?
 
@@ -651,7 +651,7 @@ If Submit appears in metadata but is disabled for approved orders, check instanc
 
 **Read and verify this answer:**
 
-- [SAP Learning: expose behavior in a service](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services) - Check how the projection exposes the object hierarchy and which operations the service reuses.
+- [SAP Learning: expose behavior in a service](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf) - Check how the projection exposes the object hierarchy and which operations the service reuses.
 
 ## RAP-21 How do you read an order's items with EML, and what do RESULT and LINK contain?
 
@@ -667,7 +667,7 @@ Read by association follows the declared relationship and can include pending it
 
 **Read and verify this answer:**
 
-- [SAP Learning: read by association and links](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects) - Compare item data in RESULT with the parent and child key pairs in LINK. When can you omit RESULT?
+- [SAP Learning: read by association and links](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects_afecfad9-0dea-48ab-995b-7cdf5fd8d51c) - Compare item data in RESULT with the parent and child key pairs in LINK. When can you omit RESULT?
 
 ## RAP-22 Why does EML need derived types and %control instead of a database-table row?
 
@@ -683,7 +683,7 @@ Use TYPE TABLE FOR UPDATE for input and TYPE TABLE FOR READ RESULT for read resu
 
 **Read and verify this answer:**
 
-- [SAP Learning: EML derived types and flags](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Inspect the derived update type. How do the flags in %control tell RAP which fields the caller supplied?
+- [SAP Learning: EML derived types and flags](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Inspect the derived update type. How do the flags in %control tell RAP which fields the caller supplied?
 - [SAP: RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules) - For each update, mark at least one non-key field in %control.
 
 ## RAP-23 What must change when a managed RAP BO becomes draft-enabled?
@@ -700,7 +700,7 @@ Generate draft tables from the actual entity definitions. Check that Prepare ret
 
 **Read and verify this answer:**
 
-- [SAP Learning: draft behavior implementation](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-draft-enabled-business-objects) - Trace the Save and Discard Draft paths in Fiori elements. When do PREPARE and ACTIVATE run?
+- [SAP Learning: draft behavior implementation](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-draft-enabled-business-objects_cc0f5748-3254-47bb-95d3-33834ed804e5) - Trace the Save and Discard Draft paths in Fiori elements. When do PREPARE and ACTIVATE run?
 
 ## RAP-24 What is a determine action, and how does it differ from a determination or ordinary action?
 
@@ -716,14 +716,14 @@ Check trigger conditions, execution optimizations and any applicable always sett
 
 **Read and verify this answer:**
 
-- [SAP Learning: determine actions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect) - Check which rules a determine action can group and why on modify determinations are excluded.
+- [SAP Learning: determine actions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect_bf4c0c52-03b0-45bc-9fa6-a0bfa112fb7f) - Check which rules a determine action can group and why on modify determinations are excluded.
 
 ## Official references
 
-- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options)
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
-- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations)
-- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept)
+- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f)
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
+- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444)
+- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679)
 - [SAP RAP BO contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract)
 - [SAP RAP determinations and unmanaged scope](https://help.sap.com/docs/abap-cloud/abap-rap/determinations)
 - [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers)

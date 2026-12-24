@@ -14,6 +14,8 @@ Follow one order from total calculation to buffer cleanup. The orange branch sto
 
 **Questions:** RAP-05, SRAP-03
 
+**Read more:** [SAP: Save Sequence Runtime](https://help.sap.com/docs/abap-cloud/abap-rap/save-sequence-runtime) · [SAP: BAPI integration and late numbering](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/bapi-consumption-in-rap-late-numbering-and-save-sequence?locale=en-US&state=PRODUCTION&version=sap_cross_product_abap) · [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract)
+
 [Full-size PNG](rap-save-sequence.png) | [Editable SVG](rap-save-sequence.svg)
 
 ## Save options: who writes the data and which method runs?
@@ -27,6 +29,8 @@ Compare four persistence choices. Both save extensions of managed BOs use save_m
 **Limit:** Conceptual ownership comparison. The complete BDEF, change-image options and saver signatures depend on the scenario and release.
 
 **Questions:** RAP-05, SRAP-02
+
+**Read more:** [SAP: Save options](https://help.sap.com/docs/abap-cloud/abap-rap/save) · [SAP: Implementing Additional Save](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-additional-save) · [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd)
 
 [Full-size PNG](rap-save-methods.png) | [Editable SVG](rap-save-methods.svg)
 
@@ -42,6 +46,8 @@ Read each level as a classification of the actual SAP dependency or extension te
 
 **Questions:** CORE-01, CORE-02, CORE-03, CORE-04, CORE-05, CORE-06, CORE-09, CORE-13, CORE-16, CORE-18, GOV-01, GOV-05, GOV-06, GOV-14, GOV-15, GOV-16, GOV-18
 
+**Read more:** [SAP Learning on the Clean Core level concept](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) · [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad) · [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58)
+
 [Full-size PNG](clean-core-levels.png) | [Editable SVG](clean-core-levels.svg)
 
 ## RAP transaction and workflow boundary
@@ -55,6 +61,8 @@ Separate the local transaction from event delivery and the later workflow callba
 **Limit:** Exact RAP save methods and supported event infrastructure depend on scenario and release.
 
 **Questions:** RAP-04, RAP-15, RICEFW-11, RICEFW-12, RICEFW-14, SRAP-02, SRAP-03, SRAP-15, SRAP-18
+
+**Read more:** [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) · [SAP: RAISE ENTITY EVENT](https://help.sap.com/docs/abap-cloud/abap-keywords/raise-entity-event) · [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html)
 
 [Full-size PNG](rap-transaction.png) | [Editable SVG](rap-transaction.svg)
 
@@ -70,6 +78,8 @@ Start from the business need and transaction boundary before choosing an extensi
 
 **Questions:** CORE-10, CORE-11, CORE-15, CORE-18, BTP-01, CLOUD-01, CLOUD-09, CLOUD-14, GOV-07, GOV-08
 
+**Read more:** [SAP extension architecture guidance](https://help.sap.com/docs/sap-btp-guidance-framework/extension-architecture-guide/getting-started-with-extensibility) · [SAP extensibility options by environment and language version](https://help.sap.com/docs/abap-cloud/abap-cloud/extensibility) · [SAP Clean Core best practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487)
+
 [Full-size PNG](extensibility-decision.png) | [Editable SVG](extensibility-decision.svg)
 
 ## Internal table lookup
@@ -83,6 +93,8 @@ A free-key linear search, an ordered lookup, and a complete hashed-key lookup fi
 **Limit:** A standard table can use secondary keys; a hash lookup requires a suitable complete key. Hash storage and probe order are schematic, not SAP implementation guarantees.
 
 **Questions:** ABAP-01, ABAP-02, ABAP-03
+
+**Read more:** [SAP internal table reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/01_Internal_Tables.md)
 
 [Full-size PNG](classic-internal-table-lookup.png) | [Editable SVG](classic-internal-table-lookup.svg)
 
@@ -98,6 +110,8 @@ A ten-character domain acts like a technical mold; data elements give two fields
 
 **Questions:** ABAP-05, ABAP-06
 
+**Read more:** [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) · [DDIC check tables](https://help.sap.com/docs/ABAP_Cloud/abap-cloud-docs_abap-keyword-documentation_abap-for-cloud-development/ddic-check-table?locale=en-US&state=PRODUCTION&version=latest)
+
 [Full-size PNG](classic-ddic-layers.png) | [Editable SVG](classic-ddic-layers.svg)
 
 ## SAP LUW and database LUW
@@ -111,6 +125,8 @@ Several database transactions can serve a single classic SAP business transactio
 **Limit:** The final save may use update processing in another context. Lock scope and transfer rules vary; the line is conceptual ownership, not a universal enqueue lifetime. Do not apply classic COMMIT WORK patterns inside RAP handlers.
 
 **Questions:** ABAP-07, ABAP-08, ABAP-09
+
+**Read more:** [SAP LUW reference and examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/17_SAP_LUW.md)
 
 [Full-size PNG](classic-sap-database-luw.png) | [Editable SVG](classic-sap-database-luw.svg)
 
@@ -126,6 +142,8 @@ The service depends on a repository contract. Production and test implementation
 
 **Questions:** OO-01, OO-02, OO-07, OO-10, OO-14, CLOUD-15
 
+**Read more:** [SAP interfaces and implementation semantics](https://help.sap.com/saphelp_snc70/helpdata/EN/c3/225b6254f411d194a60000e8353423/content.htm) · [SAP Clean ABAP style guide](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md) · [SAP ABAP object orientation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md)
+
 [Full-size PNG](classic-oo-plug-contract.png) | [Editable SVG](classic-oo-plug-contract.svg)
 
 ## SQL join multiplication
@@ -139,6 +157,8 @@ Joining two order headers to three items repeats order 10's total, inflating a n
 **Limit:** This is an inner-join example. WHERE and ON placement must follow intended semantics; neither DISTINCT nor SUM(DISTINCT amount) repairs every incorrect join or aggregation.
 
 **Questions:** SQL-04, SQL-06, SQL-07, MODEL-06, MODEL-10, MODEL-18
+
+**Read more:** [SAP ABAP SQL examples and semantics](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/03_ABAP_SQL.md) · [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e)
 
 [Full-size PNG](classic-sql-join-grain.png) | [Editable SVG](classic-sql-join-grain.svg)
 
@@ -154,6 +174,8 @@ Inspect database work, ABAP computation, transferred volume, and repeated calls 
 
 **Questions:** SQL-09, SQL-10, SQL-11, SQL-12
 
+**Read more:** [SAP analysis tools overview](https://help.sap.com/docs/SUPPORT_CONTENT/srm/3362937177.html?locale=en-US&q=SLG1&state=PRODUCTION&version=1.0) · [SAP SQL Monitor](https://help.sap.com/docs/SAP_NETWEAVER_740/a24970c68fcf4770a64bf9a78e3719e2/f1be2e59f44d448180703d6a497ec1e2.html) · [SAP Memory Inspector concepts](https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/8884fb5269d34838a1f119b41dcdbc57.html)
+
 [Full-size PNG](classic-performance-instruments.png) | [Editable SVG](classic-performance-instruments.svg)
 
 ## RAP contract stack
@@ -167,6 +189,8 @@ Read from the client down to storage, then explain what each artifact contribute
 **Limit:** Conceptual layers; the exact artifact set depends on the scenario and release.
 
 **Questions:** RAP-01, RAP-14, ADV-09, CDS-05, CDS-08, ODATA-02, CLOUD-10, MODEL-08, MODEL-16, SRAP-16, SRAP-22
+
+**Read more:** [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) · [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f) · [SAP service binding documentation](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding)
 
 [Full-size PNG](rap-contract-stack.png) | [Editable SVG](rap-contract-stack.svg)
 
@@ -182,6 +206,8 @@ Items belong to the order BO; a partner reference crosses to an independently ma
 
 **Questions:** CDS-03, CDS-04, CDS-11, SQL-07, CLOUD-07, MODEL-06, MODEL-10
 
+**Read more:** [SAP Learning on CDS concepts](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e) · [SAP Learning on compositions](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf)
+
 [Full-size PNG](cds-relationships.png) | [Editable SVG](cds-relationships.svg)
 
 ## CDS security boundaries
@@ -195,6 +221,8 @@ Review security where consumers enter the model, rather than assuming that lower
 **Limit:** Authorization behavior depends on the access path and supported DCL inheritance mechanisms.
 
 **Questions:** CDS-07, ADV-02, TEST-06, MODEL-01, MODEL-11, MODEL-14, MODEL-16
+
+**Read more:** [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) · [SAP: Authorization definition and prechecks](https://help.sap.com/docs/abap-cloud/abap-rap/2a26db5640364b46b843dca786c495d1.html?version=s4_hana) · [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control)
 
 [Full-size PNG](cds-security-boundaries.png) | [Editable SVG](cds-security-boundaries.svg)
 
@@ -210,6 +238,8 @@ During modification, the transactional view can show 120 EUR while saved data st
 
 **Questions:** RAP-03, RAP-04, RAP-08, RAP-15, SRAP-01, SRAP-17, SRAP-19
 
+**Read more:** [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) · [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd)
+
 [Full-size PNG](rap-buffer-example.png) | [Editable SVG](rap-buffer-example.svg)
 
 ## RAP hook responsibilities
@@ -223,6 +253,8 @@ Read each card as a separate design question; this is not an execution sequence.
 **Limit:** Check scenario and release support; do not rely on an undocumented ordering of independent hooks.
 
 **Questions:** RAP-06, RAP-13, ADV-04, ADV-05, SRAP-02, SRAP-03, SRAP-11, SRAP-12, SRAP-19
+
+**Read more:** [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444) · [SAP: Validations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/171e26c36cca42699976887b4c8a83bf.html) · [SAP action definitions](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition)
 
 [Full-size PNG](rap-hook-choices.png) | [Editable SVG](rap-hook-choices.svg)
 
@@ -238,6 +270,8 @@ Content IDs connect entries within a request. Transactional and preliminary iden
 
 **Questions:** RAP-07, RAP-10, RAP-11, SRAP-07, SRAP-08, SRAP-13
 
+**Read more:** [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) · [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers)
+
 [Full-size PNG](eml-identity-tags.png) | [Editable SVG](eml-identity-tags.svg)
 
 ## Draft lifecycle
@@ -251,6 +285,8 @@ Follow edit, activate and discard for an existing active object, then explain ho
 **Limit:** Schematic state transitions; draft actions and supported flows depend on the BO and consumer.
 
 **Questions:** RAP-12, ADV-01, ADV-08, RICEFW-11, SRAP-09, SRAP-10, OPS-04
+
+**Read more:** [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679) · [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime) · [SAP on preparing draft instances for activation](https://help.sap.com/docs/abap-cloud/abap-rap/preparing-draft-instances-for-activation)
 
 [Full-size PNG](draft-lifecycle.png) | [Editable SVG](draft-lifecycle.svg)
 
@@ -266,6 +302,8 @@ Treat identity, business permission and contextual availability as separate chec
 
 **Questions:** ADV-02, ADV-03, ADV-13, ODATA-09, TEST-06, MODEL-02, MODEL-11, MODEL-12, MODEL-13, MODEL-16
 
+**Read more:** [SAP: Authorization definition and prechecks](https://help.sap.com/docs/abap-cloud/abap-rap/2a26db5640364b46b843dca786c495d1.html?version=s4_hana) · [SAP on static and instance feature control](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control)
+
 [Full-size PNG](security-three-gates.png) | [Editable SVG](security-three-gates.svg)
 
 ## OData batch envelope and atomic groups
@@ -279,6 +317,8 @@ The outer envelope reduces HTTP packaging overhead; it does not establish one un
 **Limit:** Conceptual grouping, not an exact multipart or JSON batch payload.
 
 **Questions:** ODATA-07, BTP-07, TEST-07, SRAP-20
+
+**Read more:** [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) · [OASIS OData 4.01 JSON Format: Batch Requests](https://docs.oasis-open.org/odata/odata-json-format/v4.01/odata-json-format-v4.01.html)
 
 [Full-size PNG](odata-batch-envelope.png) | [Editable SVG](odata-batch-envelope.svg)
 
@@ -294,6 +334,8 @@ Count and paging answer different questions. Stable ordering matters when the cl
 
 **Questions:** ODATA-03, ODATA-04, ADV-10, ODATA-11, MODEL-03, MODEL-04, MODEL-05, OPS-07
 
+**Read more:** [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) · [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) · [SAP: Interface IF_RAP_QUERY_PAGING](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us)
+
 [Full-size PNG](query-page-count.png) | [Editable SVG](query-page-count.svg)
 
 ## Clean Core wrapper dependency
@@ -307,6 +349,8 @@ Trace dependencies across the wrapper instead of classifying the solution from i
 **Limit:** A governance review must consider technology restrictions, classifications and lifecycle risk.
 
 **Questions:** CORE-04, CORE-05, CORE-07, CORE-08, CORE-11, CORE-14, CORE-15, OO-10, CLOUD-03, GOV-03, GOV-07, GOV-14, GOV-15
+
+**Read more:** [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) · [SAP Clean Core ATC levels and setup](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad)
 
 [Full-size PNG](clean-core-wrapper.png) | [Editable SVG](clean-core-wrapper.svg)
 
@@ -322,6 +366,8 @@ Read the nesting as an organizational example, then distinguish the application,
 
 **Questions:** BTP-01, BTP-02, BTP-04, BTP-05, BTP-09, BTP-10, CLOUD-02, CLOUD-08
 
+**Read more:** [SAP BTP entitlements and quotas](https://help.sap.com/docs/btp/sap-business-technology-platform/configure-entitlements-and-quotas-for-subaccounts) · [Cloud Foundry service bindings](https://docs.cloudfoundry.org/devguide/services/application-binding.html) · [SAP BTP service keys](https://help.sap.com/docs/r/09cc82baadc542a688176dce601398de/Cloud/en-US/6fcac08409db4b0f9ad55a6acd4d31c5.html)
+
 [Full-size PNG](btp-account-runtime.png) | [Editable SVG](btp-account-runtime.svg)
 
 ## Local and remote transaction boundaries
@@ -335,6 +381,8 @@ The remote commit belongs to another system, so local failure needs an explicit 
 **Limit:** This explains distributed consistency, not a particular messaging product guarantee.
 
 **Questions:** BTP-06, BTP-07, BTP-08, RICEFW-05, RAP-15, CLOUD-01, CLOUD-05, SRAP-04, SRAP-15, OPS-11
+
+**Read more:** [SAP LUWs in ABAP](https://help.sap.com/docs/abap-cloud/abap-concepts/luws-in-abap) · [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) · [SAP BTP retry pattern](https://help.sap.com/docs/btp/developing-resilient-apps-on-sap-btp/retry)
 
 [Full-size PNG](remote-transaction-boundary.png) | [Editable SVG](remote-transaction-boundary.svg)
 
@@ -350,6 +398,8 @@ The event identity and current business state decide whether to apply, ignore or
 
 **Questions:** BTP-08, RICEFW-11, RICEFW-12, RICEFW-13, ADV-11, OO-12, SRAP-18, SRAP-23, OPS-11
 
+**Read more:** [SAP flexible workflow scenario and configuration concepts](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/10e7e36908184328aab7d5007d9ecb13.html) · [SAP Event Mesh delivery](https://help.sap.com/docs/integration-suite/isuite-event-mesh/publish-and-consume-events) · [SAP: Develop Business Events](https://help.sap.com/docs/btp/fc4c71aa50014fd1b43721701471913d/e23776500eb8463f957134e682b76fba.html?version=202310.002)
+
 [Full-size PNG](event-idempotency.png) | [Editable SVG](event-idempotency.svg)
 
 ## Testing scope and evidence
@@ -363,6 +413,8 @@ The widening base suggests many focused checks, but there is no mandatory numeri
 **Limit:** Conceptual coverage map, not a count of tests actually run in SAP.
 
 **Questions:** TEST-01, TEST-02, TEST-03, TEST-04, TEST-05, TEST-07, TEST-08, TEST-09, TEST-10, OO-14, CLOUD-18, OPS-01, OPS-02, OPS-09, OPS-14, OPS-15, OPS-16, OPS-18
+
+**Read more:** [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) · [SAP: ABAP Test Cockpit and ABAP Unit](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/ensuring-quality-of-abap-code?locale=en-US&version=sap_btp) · [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools)
 
 [Full-size PNG](test-evidence-pyramid.png) | [Editable SVG](test-evidence-pyramid.svg)
 
@@ -378,6 +430,8 @@ Practice a 60-second version first, then expand the mechanism and evidence when 
 
 **Questions:** TEST-10, OPS-18
 
+**Read more:** [SAP ABAP Unit documentation](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/abap-unit) · [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools)
+
 [Full-size PNG](interview-evidence-story.png) | [Editable SVG](interview-evidence-story.svg)
 
 ## HTTP request and response anatomy
@@ -391,6 +445,8 @@ Read the method, target, status and headers before interpreting the body. The sa
 **Limit:** A teaching example, not a runnable endpoint. HTTP/2 and HTTP/3 use different wire framing.
 
 **Questions:** HTTP-01, HTTP-02, HTTP-05, HTTP-06, HTTP-10, ODATA-02
+
+**Read more:** [HTTP semantics: IETF RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) · [HTTP status reference: MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 
 [Full-size PNG](http-message-anatomy.png) | [Editable SVG](http-message-anatomy.svg)
 
@@ -406,6 +462,8 @@ These are two explicitly designed representations of the same sample values, not
 
 **Questions:** HTTP-03, HTTP-07, HTTP-08, HTTP-09, HTTP-12, ABAP-12
 
+**Read more:** [JSON format: IETF RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) · [XML specification: W3C](https://www.w3.org/TR/xml/)
+
 [Full-size PNG](json-xml-values.png) | [Editable SVG](json-xml-values.svg)
 
 ## RFC modes and guarantee boundaries
@@ -419,6 +477,8 @@ Compare the caller behavior and delivery unit, then name the monitoring and retr
 **Limit:** Classic terminology; API release, runtime availability and transaction rules must be checked for the target.
 
 **Questions:** RFC-01, RFC-02, RFC-03, RFC-04, RFC-05, RFC-08, RFC-12
+
+**Read more:** [SAP RFC variants and their quality-of-service scope](https://help.sap.com/saphelp_em900/helpdata/en/48/99b53cee2b73e7e10000000a42189b/content.htm) · [SAP: CALL FUNCTION IN BACKGROUND TASK](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/8f/53b67ad30be445b0ccc968d69bc6ff/content.htm) · [SAP: CALL FUNCTION IN BACKGROUND UNIT](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapcall_function_background_unit.htm)
 
 [Full-size PNG](rfc-mode-comparison.png) | [Editable SVG](rfc-mode-comparison.svg)
 
@@ -434,6 +494,8 @@ A coordinator schedules bounded independent work and collects explicit outcomes;
 
 **Questions:** RFC-06, RFC-07, RFC-08, RFC-09, RFC-10, RFC-11, RFC-12, OPS-17
 
+**Read more:** [SAP parallel processing, callbacks, and resource groups](https://help.sap.com/docs/ABAP_PLATFORM_NEW/7bfe8cdcfbb040dcb6702dada8c3e2f0/4d909309eba36e73e10000000a15822b.html) · [SAP asynchronous RFC callbacks](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPCALL_FUNCTION_STARTING.html) · [SAP classic background scheduling and monitoring](https://help.sap.com/saphelp_em700_ehp01/helpdata/en/48/baab96ca960611e10000000a42189b/content.htm)
+
 [Full-size PNG](parallel-job-workers.png) | [Editable SVG](parallel-job-workers.svg)
 
 ## IDoc processing and AIF operations
@@ -447,6 +509,8 @@ Follow the message to the business outcome. The AIF band represents supported co
 **Limit:** Do not infer end-to-end business success from a transport hand-off status or assume all interfaces use AIF.
 
 **Questions:** INTF-01, INTF-02, INTF-03, INTF-04, INTF-05, INTF-06, INTF-07, INTF-08, INTF-09, INTF-10, INTF-11, INTF-12, RICEFW-06
+
+**Read more:** [SAP IDoc control record, message type, basic type, and extension](https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/78/2177f051ce11d189570000e829fbbd/content.htm) · [SAP IDoc communication status and application outcome](https://help.sap.com/docs/ERP_HCM/d9cb82c153454334bee3e640fc0b311e/058ce0535e56424de10000000a174cb4.html) · [SAP AIF monitoring and error handling](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/0e8f002ea0894c51bd957168699669c5.html)
 
 [Full-size PNG](idoc-aif-lifecycle.png) | [Editable SVG](idoc-aif-lifecycle.svg)
 
@@ -462,6 +526,8 @@ The first two requests pass the same blank value. With Comment off, another writ
 
 **Questions:** SRAP-06, SRAP-12, HTTP-07, HTTP-09
 
+**Read more:** [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) · [JSON format: IETF RFC 8259](https://www.rfc-editor.org/rfc/rfc8259)
+
 [Full-size PNG](senior-control-presence.png) | [Editable SVG](senior-control-presence.svg)
 
 ## FAILED, REPORTED, and MAPPED in a worked create
@@ -475,6 +541,8 @@ Three input identities produce separate rejection, message, and key-correlation 
 **Limit:** Conceptual response contents, not executable EML. Available fields and correlation depend on the operation and BO; save and atomicity semantics must be tested separately.
 
 **Questions:** SRAP-05, SRAP-07, SRAP-20, OPS-03
+
+**Read more:** [SAP: Entity Manipulation Language](https://help.sap.com/docs/abap-cloud/abap-rap/entity-manipulation-language-eml) · [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools)
 
 [Full-size PNG](senior-response-channels.png) | [Editable SVG](senior-response-channels.svg)
 
@@ -490,6 +558,8 @@ The local application durably records intent before separately owned delivery. T
 
 **Questions:** SRAP-04, SRAP-18, SRAP-23, OPS-11, CLOUD-01
 
+**Read more:** [SAP: General RAP BO implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract) · [SAP: Business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html)
+
 [Full-size PNG](senior-remote-uncertainty.png) | [Editable SVG](senior-remote-uncertainty.svg)
 
 ## Existing and proposed state authorization
@@ -503,6 +573,8 @@ Editing the current A instance and moving it into B are different authorization 
 **Limit:** A policy example, not a universal company-code rule. Implement through the target RAP scenario's supported hooks; prechecks do not replace the complete authorization model.
 
 **Questions:** MODEL-02, MODEL-13, MODEL-16, SRAP-12
+
+**Read more:** [RAP instance authorization](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-instance-authorization) · [SAP RAP operation prechecks](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f6e3880b641649b1b8247486579a1c9b.html)
 
 [Full-size PNG](senior-proposed-state-authorization.png) | [Editable SVG](senior-proposed-state-authorization.svg)
 
@@ -518,6 +590,8 @@ The same authorized logical set contains IDs 2, 4, and 6. Counting it returns th
 
 **Questions:** MODEL-03, MODEL-04, MODEL-05, OPS-07
 
+**Read more:** [SAP: Implementing Filtering in an Unmanaged Query](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-filtering-in-unmanaged-query) · [SAP: Requesting and Setting Data or Count](https://help.sap.com/docs/abap-cloud/abap-rap/requesting-and-setting-data-or-count-in-unmanaged-query) · [SAP: Interface IF_RAP_QUERY_PAGING](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/c9e191cc92e54ca2bfec677037780c03.html?locale=en-us)
+
 [Full-size PNG](senior-query-secure-pipeline.png) | [Editable SVG](senior-query-secure-pipeline.svg)
 
 ## Real behavior under test and dependency doubles
@@ -531,6 +605,8 @@ Two deliberately different inputs exercise the real Submit rule while a separate
 **Limit:** The fixture is conceptual and not an executed ABAP Unit result. Framework double support and persistence setup depend on the target release and test boundary.
 
 **Questions:** OPS-01, OPS-02, OPS-03, OPS-15, MODEL-14
+
+**Read more:** [SAP RAP test frameworks and boundaries](https://help.sap.com/docs/abap-cloud/abap-rap/used-frameworks-and-tools) · [SAP transactional buffer double support](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/transactional-buffer-double-support) · [SAP CDS access-control tests](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/writing-test-for-cds-entity-with-access-control)
 
 [Full-size PNG](senior-real-cut-evidence.png) | [Editable SVG](senior-real-cut-evidence.svg)
 
@@ -546,6 +622,8 @@ The two tables are separate classification axes. C1 identifies a local-use contr
 
 **Questions:** GOV-01, GOV-02, GOV-03, GOV-05, GOV-18, CLOUD-05
 
+**Read more:** [SAP release contracts, visibility, and API lifecycle states](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/released-apis) · [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487)
+
 [Full-size PNG](senior-contracts-versus-levels.png) | [Editable SVG](senior-contracts-versus-levels.svg)
 
 ## Exception governance and review lifecycle
@@ -559,6 +637,8 @@ A concrete exception record limits one dependency, states its evidence and owner
 **Limit:** EX-017 and the class name are fictional teaching identifiers. Actual approvals, gate behavior, and allowed development techniques follow the target environment and organization policy.
 
 **Questions:** GOV-04, GOV-07, GOV-11, GOV-12, GOV-15, GOV-18
+
+**Read more:** [SAP ATC configuration and transport-release governance](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/set-up-add-on-development) · [SAP Clean Core levels, classic APIs, wrappers, and edition boundaries](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) · [SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-eclipse-release-notes/release-notes-of-abap-development-tools-for-eclipse-3-58)
 
 [Full-size PNG](senior-exception-lifecycle.png) | [Editable SVG](senior-exception-lifecycle.svg)
 
@@ -574,6 +654,8 @@ Trace the same request through three implementation choices and name the owner o
 
 **Questions:** RAP-02, SRAP-01, SRAP-02
 
+**Read more:** [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f) · [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd)
+
 [Full-size PNG](rap-save-ownership-matrix.png) | [Editable SVG](rap-save-ownership-matrix.svg)
 
 ## RAP identity and numbering timeline
@@ -587,6 +669,8 @@ Compare when the identity becomes final and when persistence is confirmed.
 **Limit:** Illustrative numbering paths; exact %pid/%pre mapping and conversion syntax are release/scenario-specific.
 
 **Questions:** RAP-10, RAP-11, SRAP-07, SRAP-08
+
+**Read more:** [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444) · [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers) · [SAP ABAP keyword documentation on key conversion](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABAPEMLCOMMIT_ENTITIES_LATE.html)
 
 [Full-size PNG](rap-numbering-timeline.png) | [Editable SVG](rap-numbering-timeline.svg)
 
@@ -602,6 +686,8 @@ Locate the input transformation and persistence supplement on the same conceptua
 
 **Questions:** ADV-06, SRAP-02, SRAP-14
 
+**Read more:** [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation) · [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd)
+
 [Full-size PNG](rap-augmentation-additional-save.png) | [Editable SVG](rap-augmentation-additional-save.svg)
 
 ## Two ETag boundaries
@@ -615,6 +701,8 @@ The left side tests a conditional entity update; the right tests the active-stat
 **Limit:** ETags are opaque. Verify lock expiry, relevant child changes and generated behavior on the actual system.
 
 **Questions:** ADV-01, SRAP-10, OPS-05
+
+**Read more:** [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) · [SAP RAP total ETag](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html)
 
 [Full-size PNG](rap-two-etag-boundaries.png) | [Editable SVG](rap-two-etag-boundaries.svg)
 
@@ -630,6 +718,8 @@ Use the observed backend value to choose the next debugging branch.
 
 **Questions:** ADV-07, SRAP-21, OPS-06
 
+**Read more:** [SAP RAP side effects](https://help.sap.com/docs/abap-cloud/abap-rap/side-effects)
+
 [Full-size PNG](rap-side-effect-diagnosis.png) | [Editable SVG](rap-side-effect-diagnosis.svg)
 
 ## RAP message lifecycle and correction
@@ -643,6 +733,8 @@ Follow the same child through an error and correction instead of treating a mess
 **Limit:** Message lifetime and permitted state-message scenarios depend on active/draft and the supported operation contract.
 
 **Questions:** ADV-08, SRAP-24, RAP-07
+
+**Read more:** [SAP RAP state messages](https://help.sap.com/docs/abap-cloud/abap-rap/state-messages) · [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
 
 [Full-size PNG](rap-message-lifecycle.png) | [Editable SVG](rap-message-lifecycle.svg)
 
@@ -658,6 +750,8 @@ Use the requirement to decide where a value must exist before filtering, orderin
 
 **Questions:** CDS-09, MODEL-07, MODEL-08, MODEL-09, MODEL-18, OPS-08
 
+**Read more:** [SAP RAP: implementing sorting of virtual elements](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-sorting-of-virtual-elements) · [SAP: CDS unit and currency conversion functions](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/cds-ddl-cds-view-entity-unit-and-currency-conversion-functions) · [SAP CDS modeling course](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e)
+
 [Full-size PNG](rap-query-calculation-placement.png) | [Editable SVG](rap-query-calculation-placement.svg)
 
 ## RAP release and consumption gates
@@ -671,6 +765,8 @@ Review eligibility, behavior and delivery as separate evidence gates.
 **Limit:** A teaching checklist; exact release contracts, component visibility and delivery tools depend on the product.
 
 **Questions:** SRAP-16, SRAP-22, CLOUD-06, CLOUD-10, CLOUD-13, CLOUD-17, OPS-09, OPS-10, OPS-14
+
+**Read more:** [SAP: Strict mode implementation requirements](https://help.sap.com/docs/abap-cloud/abap-rap/strict-mode-implementation-requirements) · [SAP: Business object interface](https://help.sap.com/docs/ABAP_Cloud/abap-rap/business-object-interface) · [SAP RAP feature and release overview](https://help.sap.com/docs/abap-cloud/abap-rap/what-s-new)
 
 [Full-size PNG](rap-release-gates.png) | [Editable SVG](rap-release-gates.svg)
 
@@ -686,6 +782,8 @@ Compare the same assignment under two transfer modes. The final caller value is 
 
 **Questions:** BASE-01
 
+**Read more:** [SAP: Pass by value](https://help.sap.com/docs/abap-cloud/abap-keyword/pass-by-value)
+
 [Full-size PNG](deep-parameter-paths.png) | [Editable SVG](deep-parameter-paths.svg)
 
 ## Value components versus a shared referent
@@ -699,6 +797,8 @@ Two structure values own independent string values but lead to the same pricing 
 **Limit:** Conceptual object identity, not physical memory addresses or a particular sharing optimization.
 
 **Questions:** BASE-02, OODEEP-06, OODEEP-10
+
+**Read more:** [SAP: Sharing between dynamic data objects](https://help.sap.com/docs/abap-cloud/abap-keyword/sharing-between-dynamic-data-objects?locale=en-US&state=PRODUCTION&version=latest) · [SAP: Assignment rules for reference variables](https://help.sap.com/docs/abap-cloud/abap-keyword/assignment-rules-for-reference-variables)
 
 [Full-size PNG](deep-alias-snapshot.png) | [Editable SVG](deep-alias-snapshot.svg)
 
@@ -714,6 +814,8 @@ Empty row slots and the initial allocation are deliberately drawn separately. A 
 
 **Questions:** BASE-03, OODEEP-08
 
+**Read more:** [SAP: FREE](https://help.sap.com/docs/abap-cloud/abap-keyword/free) · [SAP: CLEAR](https://help.sap.com/docs/abap-cloud/abap-keyword/clear?locale=en-US&state=PRODUCTION&version=latest) · [SAP: CLASS-METHODS](https://help.sap.com/docs/abap-cloud/abap-keyword/class-methods)
+
 [Full-size PNG](deep-memory-lifetime.png) | [Editable SVG](deep-memory-lifetime.svg)
 
 ## Stale aliases and overwritten return codes
@@ -727,6 +829,8 @@ The first sequence can write to the previous target. The second takes a success 
 **Limit:** Only statements documented to set sy-subrc replace it. Assignment failure behavior depends on the exact form and additions.
 
 **Questions:** BASE-04, BASE-05
+
+**Read more:** [SAP: ASSIGN, ELSE UNASSIGN](https://help.sap.com/docs/abap-cloud/abap-keyword/assign-else-unassign) · [SAP: SY-SUBRC](https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523632.html)
 
 [Full-size PNG](deep-stale-results.png) | [Editable SVG](deep-stale-results.svg)
 
@@ -742,6 +846,8 @@ A lost character, a one-cent difference, and a false maximum reveal three unrela
 
 **Questions:** BASE-06, BASE-07, BASE-11
 
+**Read more:** [SAP: EXACT examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/05_Constructor_Expressions.md#exact) · [SAP: Rounding function ROUND](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDEC_FLOATING_POINT_ROUND.html) · [SAP: Table reductions, structured result](https://help.sap.com/docs/abap-cloud/abap-keyword/itab-table-reductions-structured-result)
+
 [Full-size PNG](deep-numeric-boundaries.png) | [Editable SVG](deep-numeric-boundaries.svg)
 
 ## Three mapping cases and two presence cases
@@ -755,6 +861,8 @@ The matching initial status overwrites BASE just as a populated status does. A s
 **Limit:** Structure mapping example; internal-table BASE preserves rows under different construction semantics.
 
 **Questions:** BASE-08, BASE-14
+
+**Read more:** [SAP: CORRESPONDING and BASE](https://help.sap.com/docs/abap-cloud/abap-keywords/corresponding-basic-form?locale=en-US&state=PRODUCTION&version=latest) · [SAP: IS SUPPLIED](https://help.sap.com/docs/abap-cloud/abap-keyword/rel-exp-is-supplied)
 
 [Full-size PNG](deep-presence-merge.png) | [Editable SVG](deep-presence-merge.svg)
 
@@ -770,6 +878,8 @@ Arrows bring nonadjacent A rows into one group. The grouping total is computed f
 
 **Questions:** BASE-09, BASE-10
 
+**Read more:** [SAP: LOOP AT itab, GROUP BY](https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-group-by?locale=en-US&state=PRODUCTION&version=latest) · [SAP: FILTER, basic form](https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenconstructor_expr_filter_basic.htm)
+
 [Full-size PNG](deep-group-filter.png) | [Editable SVG](deep-group-filter.svg)
 
 ## Duplicate insertion and empty authorization boundaries
@@ -783,6 +893,8 @@ A duplicate unique key preserves the original row for the specified insertion fo
 **Limit:** Single-line INSERT INTO TABLE with a unique primary key; other insertion and key-conflict forms need their own documented handling.
 
 **Questions:** BASE-15, BASE-16
+
+**Read more:** [SAP: INSERT into an internal table](https://help.sap.com/docs/abap-cloud/abap-keyword/insert-itab?locale=en-US&state=PRODUCTION&version=latest) · [SAP: Comparison with selection tables](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENLOGEXP_SELECT_OPTION.html)
 
 [Full-size PNG](deep-duplicates-ranges.png) | [Editable SVG](deep-duplicates-ranges.svg)
 
@@ -798,6 +910,8 @@ The apostrophe is intentionally harmless data on the left. The sort request on t
 
 **Questions:** BASE-12
 
+**Read more:** [SAP: Prevent SQL injection](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/86dbe289f813483abd78de6a52458bff/36e78557e0f6a96be10000000a4450e5.html)
+
 [Full-size PNG](deep-sql-inputs.png) | [Editable SVG](deep-sql-inputs.svg)
 
 ## Exceptional exits and preserved causes
@@ -811,6 +925,8 @@ The table names three exit paths that require separate reasoning. The exception 
 **Limit:** Simplified non-resumable scenarios; exact nesting and handlers determine CLEANUP execution. Resource ownership remains application-specific.
 
 **Questions:** BASE-13, OODEEP-09
+
+**Read more:** [SAP: CLEANUP](https://help.sap.com/docs/abap-cloud/abap-keywords/cleanup?locale=en-US&state=PRODUCTION&version=latest) · [SAP Learning: Working with exception classes](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/working-with-exception-classes_acd9568c-be4e-445a-a454-14c6f2cfcd2e)
 
 [Full-size PNG](deep-cleanup-cause.png) | [Editable SVG](deep-cleanup-cause.svg)
 
@@ -826,6 +942,8 @@ A valid quantity-one call exposes a behavioral violation invisible in matching p
 
 **Questions:** OODEEP-01, OODEEP-02, OODEEP-03, OODEEP-04, OODEEP-11
 
+**Read more:** [SAP Learning: Using interfaces](https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/using-interfaces_e45af9bb-46e5-457b-88ef-d5ad6b0d38d7) · [SAP: Extending a subclass](https://help.sap.com/saphelp_em900/helpdata/en/2f/8bbf7bbb4111d2958600a0c94260a5/content.htm?no_cache=true) · [SAP: Optional interface methods](https://help.sap.com/docs/abap-cloud/abap-keywords/methods-default?version=latest)
+
 [Full-size PNG](deep-substitution-dispatch.png) | [Editable SVG](deep-substitution-dispatch.svg)
 
 ## Construction invariants and meaningful test boundaries
@@ -839,6 +957,8 @@ Invalid dependencies are rejected before use. In the successful test, the input 
 **Limit:** The 10-percent discount is an illustrative fixture, not an application rule. Friendship details and real integration require separate checks.
 
 **Questions:** OODEEP-05, OODEEP-07, OODEEP-12
+
+**Read more:** [SAP: Friendship between classes](https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenfriends.htm?from=20423&from_column=20423) · [SAP Learning: Encapsulation and consistency](https://learning.sap.com/courses/basic-abap-programming/using-encapsulation-to-ensure-consistency_e3780ce0-2ba3-4d03-a09f-15ac109b0c03) · [SAP: Adding test doubles](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/add-test-doubles)
 
 [Full-size PNG](deep-construction-test.png) | [Editable SVG](deep-construction-test.svg)
 
@@ -854,6 +974,8 @@ The same 700 EUR request receives different policy decisions through the same St
 
 **Questions:** PAT-01, PAT-10, PAT-12
 
+**Read more:** [SAP ABAP pattern examples: Strategy](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#strategy) · [SAP ABAP pattern examples: Template Method](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#template-method)
+
 [Full-size PNG](patterns-strategy-template.png) | [Editable SVG](patterns-strategy-template.svg)
 
 ## Three factory choices and a concrete family constraint
@@ -867,6 +989,8 @@ The family boundary prevents an A serializer from being combined accidentally wi
 **Limit:** Provider compatibility is a fictional fixture. Pattern names do not grant API release eligibility, security or transaction guarantees.
 
 **Questions:** PAT-02, PAT-11, PAT-12
+
+**Read more:** [SAP Factory Method pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524416.html) · [SAP ABAP pattern examples: Abstract Factory](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#abstract-factory) · [SAP ABAP pattern examples: object creation alternatives](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#factory-method)
 
 [Full-size PNG](patterns-factory-families.png) | [Editable SVG](patterns-factory-families.svg)
 
@@ -882,6 +1006,8 @@ Mapping, orchestration and added behavior are different responsibilities. The lo
 
 **Questions:** PAT-03, PAT-04
 
+**Read more:** [SAP ABAP pattern examples: Adapter](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#adapter) · [SAP ABAP pattern examples: Facade](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#facade) · [SAP ABAP pattern examples: Decorator](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#decorator)
+
 [Full-size PNG](patterns-adapter-facade-decorator.png) | [Editable SVG](patterns-adapter-facade-decorator.svg)
 
 ## First-match routing and idempotent command execution
@@ -895,6 +1021,8 @@ The 700 EUR request exceeds the team lead’s 500 EUR limit and goes to the mana
 **Limit:** Routing thresholds and command identity are fictional. The actual business transition, persistence and compensation contracts must be designed separately.
 
 **Questions:** PAT-05, PAT-07
+
+**Read more:** [SAP ABAP pattern examples: Chain of Responsibility](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#chain-of-responsibility) · [SAP ABAP pattern examples: Command](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#command)
 
 [Full-size PNG](patterns-chain-command.png) | [Editable SVG](patterns-chain-command.svg)
 
@@ -910,6 +1038,8 @@ A registered local handler can update an ALV, while an external process needs tr
 
 **Questions:** PAT-06, PAT-09
 
+**Read more:** [SAP Observer pattern](https://help.sap.com/docs/SUPPORT_CONTENT/abapobjects/3353524082.html) · [SAP: SET HANDLER](https://help.sap.com/docs/abap-cloud/abap-keyword/set-handler?locale=en-US&state=PRODUCTION&version=latest) · [SAP ABAP pattern examples: Singleton](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#singleton)
+
 [Full-size PNG](patterns-observer-lifetime.png) | [Editable SVG](patterns-observer-lifetime.svg)
 
 ## Repository read semantics and proportional abstraction
@@ -923,6 +1053,8 @@ A direct persistence read returns 100 while the transaction already sees 120. Th
 **Limit:** Conceptual read semantics rather than an SQL isolation guarantee. The specific BO, EML operation, authorization and target release remain authoritative.
 
 **Questions:** PAT-08, PAT-10, PAT-11
+
+**Read more:** [SAP: Consuming RAP business objects with EML](https://help.sap.com/docs/abap-cloud/abap-keywords/abap-eml-consuming-rap-bos) · [SAP ABAP pattern examples: data-access isolation examples](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md#data-access-object-dao) · [SAP Clean ABAP: abstraction level](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md#descend-one-level-of-abstraction)
 
 [Full-size PNG](patterns-repository-contract.png) | [Editable SVG](patterns-repository-contract.svg)
 
@@ -938,6 +1070,8 @@ A two-language text join duplicates both item amounts. Repair the relationship b
 
 **Questions:** SQLX-01, SQLX-02
 
+**Read more:** [SAP Learning: code pushdown with ABAP SQL and CDS](https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/implementing-sql-expressions-in-cds-views_a9962c08-c5df-46a6-ba30-a74acf5c86b2) · [SAP CDS table functions: SQLScript, read-only and client safety](https://help.sap.com/docs/ABAP_PLATFORM_NEW/67e4075c942e43d4a9f6f891a8dafcf4/ed4c5fc6d3fd43ebb355f12aa1e73757.html) · [SAP: Client handling in AMDP](https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/ABENAMDP_CLIENT_HDL_DEF.html)
+
 [Full-size PNG](hana-grain-review.png) | [Editable SVG](hana-grain-review.svg)
 
 ## Source transfer, delivery and verified runtime evidence
@@ -951,6 +1085,8 @@ Four evidence layers answer different questions. A release links the reviewed an
 **Limit:** REV-42, D-17 and TST are fictional identifiers. The table is an evidence checklist, not a mandatory sequence requiring abapGit in every transport landscape.
 
 **Questions:** DELIV-01
+
+**Read more:** [SAP: working with abapGit](https://help.sap.com/docs/btp/sap-business-technology-platform/working-with-abapgit?ai=true) · [SAP BTP ABAP environment: delivery via add-on or gCTS](https://help.sap.com/docs/sap-btp-abap-environment/abap-environment/delivery-via-add-on-or-gcts?locale=en-US)
 
 [Full-size PNG](delivery-source-runtime-evidence.png) | [Editable SVG](delivery-source-runtime-evidence.svg)
 
@@ -966,6 +1102,8 @@ The desk represents the current transactional buffer; the draft cabinet represen
 
 **Questions:** RAP-03, RAP-12, SRAP-09, OPS-04
 
+**Read more:** [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) · [SAP: Draft runtime](https://help.sap.com/docs/abap-cloud/abap-rap/draft-runtime)
+
 [Full-size PNG](draft-storage-illustration.png)
 
 ## Two editors and one version: an illustrated story
@@ -979,5 +1117,7 @@ Alice and Ben read version 7. Alice updates successfully, producing version 8. B
 **Limit:** Version numbers are illustrative. Real ETags are opaque validators; a failed If-Match precondition commonly returns HTTP 412. This is optimistic concurrency, not a pessimistic lock.
 
 **Questions:** ADV-01, ODATA-06, TEST-07, OPS-05, SRAP-10
+
+**Read more:** [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html) · [RAP optimistic concurrency control](https://help.sap.com/docs/abap-cloud/abap-rap/optimistic-concurrency-control) · [SAP RAP total ETag](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/f5e8548c241b43ab82bceec030b5dc9a.html)
 
 [Full-size PNG](etag-story-illustration.png)

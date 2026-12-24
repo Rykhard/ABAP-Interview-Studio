@@ -9,7 +9,7 @@
     },
     {
       "title": "SAP Learning on save options for managed RAP objects",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd"
     },
     {
       "title": "SAP: BAPI consumption, late numbering and save sequence",
@@ -89,7 +89,7 @@
       "references": [
         {
           "title": "SAP Learning on save options for managed RAP objects",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd",
           "note": "Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?"
         }
       ]
@@ -114,7 +114,7 @@
       "references": [
         {
           "title": "SAP Learning on save options for managed RAP objects",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd",
           "note": "Compare additional and unmanaged save. Which option preserves standard order persistence and lets you add an audit entry?"
         },
         {

@@ -5,7 +5,7 @@
   "sources": [
     {
       "title": "SAP Learning on authorization",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d"
     },
     {
       "title": "SAP service binding documentation",
@@ -13,7 +13,7 @@
     },
     {
       "title": "SAP draft concept",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679"
     },
     {
       "title": "SAP RAP documentation",
@@ -51,7 +51,7 @@
       "references": [
         {
           "title": "SAP draft concept",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679",
           "note": "Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?"
         }
       ]
@@ -71,7 +71,7 @@
         },
         {
           "title": "SAP Learning: implementing authority checks",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Use CDS access control for reads and RAP authorization for operations. Instance checks do not replace a check of new input values."
         }
       ]
@@ -86,7 +86,7 @@
       "references": [
         {
           "title": "SAP Learning on authorization",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Review the usual authorization checks for operations before deciding whether an action can safely skip them."
         },
         {

@@ -18,7 +18,7 @@ Test a stale entity update separately from draft Resume. After the draft lock ex
 
 **Read and verify this answer:**
 
-- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?
+- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679) - Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -76,7 +76,7 @@ Test creation and updates with forbidden values through the service. Separately 
 **Read and verify this answer:**
 
 - [SAP: Authorization definition and prechecks](https://help.sap.com/docs/abap-cloud/abap-rap/2a26db5640364b46b843dca786c495d1.html?version=s4_hana) - Global checks are independent of an instance; instance checks use existing instance data; prechecks inspect incoming values.
-- [SAP Learning: implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Use CDS access control for reads and RAP authorization for operations. Instance checks do not replace a check of new input values.
+- [SAP Learning: implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Use CDS access control for reads and RAP authorization for operations. Instance checks do not replace a check of new input values.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -118,7 +118,7 @@ Test as someone who can access the service but cannot approve an order. For stat
 
 **Read and verify this answer:**
 
-- [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Review the usual authorization checks for operations before deciding whether an action can safely skip them.
+- [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Review the usual authorization checks for operations before deciding whether an action can safely skip them.
 - [SAP RAP action authorization](https://help.sap.com/docs/abap-cloud/abap-keyword/ABENBDL_ACTION_NONFACTORY.html) - Check the supported authorization options for instance and static actions.
 
 <details>
@@ -470,9 +470,9 @@ For action parameter defaults with authority-like-read, use a regular EML READ s
 
 ## Official references
 
-- [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks)
+- [SAP Learning on authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
 - [SAP service binding documentation](https://help.sap.com/docs/abap-cloud/abap-rap/service-binding)
-- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept)
+- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679)
 - [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap)
 - [SAP operation augmentation](https://help.sap.com/docs/abap-cloud/abap-rap/operation-augmentation)
 - [SAP action definitions](https://help.sap.com/docs/abap-cloud/abap-rap/action-definition)

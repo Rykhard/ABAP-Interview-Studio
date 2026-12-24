@@ -217,8 +217,8 @@ Keep reusable order rules in a separate class. Test the rules independently, the
 
 **Read and verify this answer:**
 
-- [SAP Gateway reading operations](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations) - Follow the implementation of a collection read in classic SAP Gateway.
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Follow the route from the OData service definition to the implementation used by its provider.
+- [SAP Gateway reading operations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/05fb2651c294256ee10000000a445394.html?locale=en-US) - Follow the implementation of a collection read in classic SAP Gateway.
+- [SAP Learning on OData](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8) - Follow the route from the OData service definition to the implementation used by its provider.
 
 ## ODATA-09 Why can SAP Gateway read an order but return HTTP 403 on save?
 
@@ -235,7 +235,7 @@ If the service denies the change itself, check the operation and the affected or
 **Read and verify this answer:**
 
 - [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html) - Verify token handling for your SAP Gateway version and session setup.
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Identify the service and operation before checking the user's grants and session.
+- [SAP Learning on OData](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8) - Identify the service and operation before checking the user's grants and session.
 
 <details>
 <summary>Visual: Identity, authorization and feature control</summary>
@@ -281,7 +281,7 @@ For classic Gateway errors, check /IWFND/ERROR_LOG and the applicable backend lo
 **Read and verify this answer:**
 
 - [SAP Gateway error logs](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079375.html) - Use the relevant log for your Gateway deployment and backend.
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Reproduce the slow request outside the app with the same OData query options.
+- [SAP Learning on OData](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8) - Reproduce the slow request outside the app with the same OData query options.
 
 <details>
 <summary>Visual: Filtering, paging and total count</summary>
@@ -310,7 +310,7 @@ Run contract tests with old payloads, stored URLs, filters, actions and errors. 
 
 **Read and verify this answer:**
 
-- [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service) - Verify the binding type and the service version used by existing clients.
+- [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-odata-ui-services_fece0c09-c1c1-481c-997b-c23150de47b1) - Verify the binding type and the service version used by existing clients.
 
 ## ODATA-13 How do OData and RFC differ, and when would you choose each?
 
@@ -326,18 +326,18 @@ OData describes the service through $metadata and returns HTTP statuses and serv
 
 **Read and verify this answer:**
 
-- [SAP Gateway and OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-) - Review resource addressing, metadata and query options.
+- [SAP Gateway and OData](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8) - Review resource addressing, metadata and query options.
 - [SAP ABAP RFC services](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/rfc-communication-via-communication-arrangements) - Check the supported RFC client and connection setup in the target system.
 - [SAP BAPI transaction model](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4d/5b102ba1483d8fe10000000a42189e/content.htm) - Check the specific BAPI’s transaction documentation, including any exceptions.
 - [Local RFC destinations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4899b349ee2b73e7e10000000a42189b.html) - An RFC destination can refer to the current system.
 
 ## Official references
 
-- [SAP Learning on OData](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-)
-- [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service)
+- [SAP Learning on OData](https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8)
+- [SAP Learning on UI service bindings](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-odata-ui-services_fece0c09-c1c1-481c-997b-c23150de47b1)
 - [OASIS OData V4 protocol](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part1-protocol/odata-v4.0-errata03-os-part1-protocol-complete.html)
 - [OData V2 query conventions](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/)
-- [SAP Gateway reading operations](https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations)
+- [SAP Gateway reading operations](https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/05fb2651c294256ee10000000a445394.html?locale=en-US)
 - [SAP Gateway CSRF protection](https://help.sap.com/docs/r/68bf513362174d54b58cddec28794093/7.5.23/en-US/b35c22518bc72214e10000000a44176d.html)
 - [SAP Gateway error logs](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079375.html)
 - [SAP ABAP RFC services](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/rfc-communication-via-communication-arrangements)

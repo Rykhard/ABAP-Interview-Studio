@@ -9,11 +9,11 @@
     },
     {
       "title": "SAP Learning on DCL inheritance",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d"
     },
     {
       "title": "SAP Learning on compositions",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf"
     },
     {
       "title": "SAP analytical projection views",
@@ -92,7 +92,7 @@
       "references": [
         {
           "title": "SAP Learning on compositions",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-compositions-in-odata-ui-services_a9693e2f-6d64-4a05-b0c2-003a30e836cf",
           "note": "Follow the composition from parent to child and the to-parent association back to that parent."
         }
       ]
@@ -137,7 +137,7 @@
       "references": [
         {
           "title": "SAP Learning on DCL inheritance",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Trace which entity the access rule protects and how a projection inherits conditions explicitly."
         }
       ]

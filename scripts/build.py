@@ -28,6 +28,7 @@ from illustrations.foundations_deep import build_foundations_deep_visuals
 from illustrations.patterns import build_pattern_visuals
 from illustrations.delivery_hana import build_delivery_hana_visuals
 from illustrations.save_sequence import build_save_sequence_visuals
+from build_sources import atlas_references, link
 from study_catalog import REVIEWED, REVIEW_DATE as DATE, anki_front, ordered_modules, is_cloud, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -229,18 +230,20 @@ def visual_flow(v):
         return img
     return scaled(figures[v['id']])
 
+selections = json.loads((ROOT / 'content/atlas.json').read_text(encoding='utf-8'))
+sources_by_visual = atlas_references(visual_items, lookup, selections)
 atlas=cover('Visual interview atlas','Original illustrations, data examples, comparison plates and concept maps')
 gallery='# Visual interview atlas\n\nUse these original teaching visuals alongside the full answers. Cover the explanation and answer the recall prompt aloud. Illustrations are analogies; diagrams are simplified models with explicit limits. [Download the printable atlas](../pdf/ABAP_Visual_Atlas.pdf).\n\n'
 for v in visual_items:
     atlas.extend([heading(v['title'],v['id']),visual_flow(v),Spacer(1,12),p(v['caption']),p('Explain it: '+v['recall'],'Question'),p('Limit: '+v['limit'],'SmallStudy'),p('Related questions: '+', '.join(v['questions']),'SmallStudy')])
-    refs=[]
-    for m in modules:
-        if any(q['id'] in v['questions'] for q in m['questions']):
-            for s in m['sources'][:1]:
-                if s not in refs:refs.append(s)
-    for s in refs[:3]:atlas.append(rich('<link href="'+escape(s['url'],{'"':'&quot;'})+'" color="#12618a">'+escape(s['title'])+'</link>','SmallStudy'))
+    refs = sources_by_visual[v['id']]
+    for source in refs:
+        href = escape(source['url'], {'"': '&quot;'})
+        label = escape(source['title'])
+        atlas.append(rich(f'<link href="{href}" color="#12618a">{label}</link>', 'SmallStudy'))
     atlas.append(PageBreak())
     gallery+=f"## {v['title']}\n\n![{v['title']}]({v['id']+'.png'})\n\n{v['caption']}\n\n**Explain it:** {v['recall']}\n\n**Limit:** {v['limit']}\n\n**Questions:** "+', '.join(v['questions'])+'\n\n'
+    gallery += '**Read more:** ' + ' · '.join(link(ref['title'], ref['url']) for ref in refs) + '\n\n'
     gallery+=f"[Full-size PNG]({v['id']}.png)"+(f" | [Editable SVG]({v['id']}.svg)" if not v.get('raster') else '')+'\n\n'
 atlas.pop();build_pdf('ABAP_Visual_Atlas.pdf',atlas)
 (PUBLIC/'visuals'/'README.md').write_text(gallery.rstrip()+'\n',encoding='utf-8')

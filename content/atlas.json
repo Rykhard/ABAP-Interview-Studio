@@ -1,0 +1,312 @@
+{
+  "rap-save-sequence": [
+    "SAP: Save Sequence Runtime",
+    "SAP: BAPI integration and late numbering",
+    "SAP: General RAP BO implementation contract"
+  ],
+  "rap-save-methods": [
+    "SAP: Save options",
+    "SAP: Implementing Additional Save",
+    "SAP Learning on save options for managed RAP objects"
+  ],
+  "clean-core-levels": [
+    "SAP Learning on the Clean Core level concept",
+    "SAP Clean Core ATC levels and setup",
+    "SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant"
+  ],
+  "rap-transaction": [
+    "SAP Learning on EML and transaction ownership",
+    "SAP: RAISE ENTITY EVENT",
+    "SAP flexible workflow scenario and configuration concepts"
+  ],
+  "extensibility-decision": [
+    "SAP extension architecture guidance",
+    "SAP extensibility options by environment and language version",
+    "SAP Clean Core best practices"
+  ],
+  "classic-internal-table-lookup": [
+    "SAP internal table reference and examples"
+  ],
+  "classic-ddic-layers": [
+    "SAP ABAP Keyword Documentation",
+    "DDIC check tables"
+  ],
+  "classic-sap-database-luw": [
+    "SAP LUW reference and examples"
+  ],
+  "classic-oo-plug-contract": [
+    "SAP interfaces and implementation semantics",
+    "SAP Clean ABAP style guide",
+    "SAP ABAP object orientation examples"
+  ],
+  "classic-sql-join-grain": [
+    "SAP ABAP SQL examples and semantics",
+    "SAP CDS modeling course"
+  ],
+  "classic-performance-instruments": [
+    "SAP analysis tools overview",
+    "SAP SQL Monitor",
+    "SAP Memory Inspector concepts"
+  ],
+  "rap-contract-stack": [
+    "SAP Learning on CDS concepts",
+    "SAP Learning on behavior implementation options",
+    "SAP service binding documentation"
+  ],
+  "cds-relationships": [
+    "SAP Learning on CDS concepts",
+    "SAP Learning on compositions"
+  ],
+  "cds-security-boundaries": [
+    "SAP Learning on DCL inheritance",
+    "SAP: Authorization definition and prechecks",
+    "SAP CDS access-control tests"
+  ],
+  "rap-buffer-example": [
+    "SAP Learning on EML and transaction ownership",
+    "SAP Learning on save options for managed RAP objects"
+  ],
+  "rap-hook-choices": [
+    "SAP Learning on numbering and determinations",
+    "SAP: Validations",
+    "SAP action definitions"
+  ],
+  "eml-identity-tags": [
+    "SAP: Entity Manipulation Language",
+    "SAP RAP late-numbering mapping"
+  ],
+  "draft-lifecycle": [
+    "SAP Learning on draft",
+    "SAP: Draft runtime",
+    "SAP on preparing draft instances for activation"
+  ],
+  "security-three-gates": [
+    "SAP: Authorization definition and prechecks",
+    "SAP on static and instance feature control"
+  ],
+  "odata-batch-envelope": [
+    "OASIS OData V4 protocol",
+    "OASIS OData 4.01 JSON Format: Batch Requests"
+  ],
+  "query-page-count": [
+    "OASIS OData V4 protocol",
+    "SAP: Requesting and Setting Data or Count",
+    "SAP: Interface IF_RAP_QUERY_PAGING"
+  ],
+  "clean-core-wrapper": [
+    "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
+    "SAP Clean Core ATC levels and setup"
+  ],
+  "btp-account-runtime": [
+    "SAP BTP entitlements and quotas",
+    "Cloud Foundry service bindings",
+    "SAP BTP service keys"
+  ],
+  "remote-transaction-boundary": [
+    "SAP LUWs in ABAP",
+    "SAP: General RAP BO implementation contract",
+    "SAP BTP retry pattern"
+  ],
+  "event-idempotency": [
+    "SAP flexible workflow scenario and configuration concepts",
+    "SAP Event Mesh delivery",
+    "SAP: Develop Business Events"
+  ],
+  "test-evidence-pyramid": [
+    "SAP ABAP Unit documentation",
+    "SAP: ABAP Test Cockpit and ABAP Unit",
+    "SAP RAP test frameworks and boundaries"
+  ],
+  "interview-evidence-story": [
+    "SAP ABAP Unit documentation",
+    "SAP RAP test frameworks and boundaries"
+  ],
+  "http-message-anatomy": [
+    "HTTP semantics: IETF RFC 9110",
+    "HTTP status reference: MDN"
+  ],
+  "json-xml-values": [
+    "JSON format: IETF RFC 8259",
+    "XML specification: W3C"
+  ],
+  "rfc-mode-comparison": [
+    "SAP RFC variants and their quality-of-service scope",
+    "SAP: CALL FUNCTION IN BACKGROUND TASK",
+    "SAP: CALL FUNCTION IN BACKGROUND UNIT"
+  ],
+  "parallel-job-workers": [
+    "SAP parallel processing, callbacks, and resource groups",
+    "SAP asynchronous RFC callbacks",
+    "SAP classic background scheduling and monitoring"
+  ],
+  "idoc-aif-lifecycle": [
+    "SAP IDoc control record, message type, basic type, and extension",
+    "SAP IDoc communication status and application outcome",
+    "SAP AIF monitoring and error handling"
+  ],
+  "senior-control-presence": [
+    "SAP: Entity Manipulation Language",
+    "JSON format: IETF RFC 8259"
+  ],
+  "senior-response-channels": [
+    "SAP: Entity Manipulation Language",
+    "SAP RAP test frameworks and boundaries"
+  ],
+  "senior-remote-uncertainty": [
+    "SAP: General RAP BO implementation contract",
+    "SAP: Business events"
+  ],
+  "senior-proposed-state-authorization": [
+    "RAP instance authorization",
+    "SAP RAP operation prechecks"
+  ],
+  "senior-query-secure-pipeline": [
+    "SAP: Implementing Filtering in an Unmanaged Query",
+    "SAP: Requesting and Setting Data or Count",
+    "SAP: Interface IF_RAP_QUERY_PAGING"
+  ],
+  "senior-real-cut-evidence": [
+    "SAP RAP test frameworks and boundaries",
+    "SAP transactional buffer double support",
+    "SAP CDS access-control tests"
+  ],
+  "senior-contracts-versus-levels": [
+    "SAP release contracts, visibility, and API lifecycle states",
+    "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries"
+  ],
+  "senior-exception-lifecycle": [
+    "SAP ATC configuration and transport-release governance",
+    "SAP Clean Core levels, classic APIs, wrappers, and edition boundaries",
+    "SAP ADT release notes: ABAP_CLEAN_CORE_READINESS check variant"
+  ],
+  "rap-save-ownership-matrix": [
+    "SAP Learning on behavior implementation options",
+    "SAP Learning on save options for managed RAP objects"
+  ],
+  "rap-numbering-timeline": [
+    "SAP Learning on numbering and determinations",
+    "SAP RAP late-numbering mapping",
+    "SAP ABAP keyword documentation on key conversion"
+  ],
+  "rap-augmentation-additional-save": [
+    "SAP operation augmentation",
+    "SAP Learning on save options for managed RAP objects"
+  ],
+  "rap-two-etag-boundaries": [
+    "RAP optimistic concurrency control",
+    "SAP RAP total ETag"
+  ],
+  "rap-side-effect-diagnosis": [
+    "SAP RAP side effects"
+  ],
+  "rap-message-lifecycle": [
+    "SAP RAP state messages",
+    "SAP Learning on EML and transaction ownership"
+  ],
+  "rap-query-calculation-placement": [
+    "SAP RAP: implementing sorting of virtual elements",
+    "SAP: CDS unit and currency conversion functions",
+    "SAP CDS modeling course"
+  ],
+  "rap-release-gates": [
+    "SAP: Strict mode implementation requirements",
+    "SAP: Business object interface",
+    "SAP RAP feature and release overview"
+  ],
+  "deep-parameter-paths": [
+    "SAP: Pass by value"
+  ],
+  "deep-alias-snapshot": [
+    "SAP: Sharing between dynamic data objects",
+    "SAP: Assignment rules for reference variables"
+  ],
+  "deep-memory-lifetime": [
+    "SAP: FREE",
+    "SAP: CLEAR",
+    "SAP: CLASS-METHODS"
+  ],
+  "deep-stale-results": [
+    "SAP: ASSIGN, ELSE UNASSIGN",
+    "SAP: SY-SUBRC"
+  ],
+  "deep-numeric-boundaries": [
+    "SAP: EXACT examples",
+    "SAP: Rounding function ROUND",
+    "SAP: Table reductions, structured result"
+  ],
+  "deep-presence-merge": [
+    "SAP: CORRESPONDING and BASE",
+    "SAP: IS SUPPLIED"
+  ],
+  "deep-group-filter": [
+    "SAP: LOOP AT itab, GROUP BY",
+    "SAP: FILTER, basic form"
+  ],
+  "deep-duplicates-ranges": [
+    "SAP: INSERT into an internal table",
+    "SAP: Comparison with selection tables"
+  ],
+  "deep-sql-inputs": [
+    "SAP: Prevent SQL injection"
+  ],
+  "deep-cleanup-cause": [
+    "SAP: CLEANUP",
+    "SAP Learning: Working with exception classes"
+  ],
+  "deep-substitution-dispatch": [
+    "SAP Learning: Using interfaces",
+    "SAP: Extending a subclass",
+    "SAP: Optional interface methods"
+  ],
+  "deep-construction-test": [
+    "SAP: Friendship between classes",
+    "SAP Learning: Encapsulation and consistency",
+    "SAP: Adding test doubles"
+  ],
+  "patterns-strategy-template": [
+    "SAP ABAP pattern examples: Strategy",
+    "SAP ABAP pattern examples: Template Method"
+  ],
+  "patterns-factory-families": [
+    "SAP Factory Method pattern",
+    "SAP ABAP pattern examples: Abstract Factory",
+    "SAP ABAP pattern examples: object creation alternatives"
+  ],
+  "patterns-adapter-facade-decorator": [
+    "SAP ABAP pattern examples: Adapter",
+    "SAP ABAP pattern examples: Facade",
+    "SAP ABAP pattern examples: Decorator"
+  ],
+  "patterns-chain-command": [
+    "SAP ABAP pattern examples: Chain of Responsibility",
+    "SAP ABAP pattern examples: Command"
+  ],
+  "patterns-observer-lifetime": [
+    "SAP Observer pattern",
+    "SAP: SET HANDLER",
+    "SAP ABAP pattern examples: Singleton"
+  ],
+  "patterns-repository-contract": [
+    "SAP: Consuming RAP business objects with EML",
+    "SAP ABAP pattern examples: data-access isolation examples",
+    "SAP Clean ABAP: abstraction level"
+  ],
+  "hana-grain-review": [
+    "SAP Learning: code pushdown with ABAP SQL and CDS",
+    "SAP CDS table functions: SQLScript, read-only and client safety",
+    "SAP: Client handling in AMDP"
+  ],
+  "delivery-source-runtime-evidence": [
+    "SAP: working with abapGit",
+    "SAP BTP ABAP environment: delivery via add-on or gCTS"
+  ],
+  "draft-storage-illustration": [
+    "SAP Learning on EML and transaction ownership",
+    "SAP: Draft runtime"
+  ],
+  "etag-story-illustration": [
+    "OASIS OData V4 protocol",
+    "RAP optimistic concurrency control",
+    "SAP RAP total ETag"
+  ]
+}

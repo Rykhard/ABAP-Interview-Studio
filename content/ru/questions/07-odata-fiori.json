@@ -5,11 +5,11 @@
   "sources": [
     {
       "title": "SAP Learning: OData",
-      "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-"
+      "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8"
     },
     {
       "title": "SAP Learning: UI service bindings",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-odata-ui-services_fece0c09-c1c1-481c-997b-c23150de47b1"
     },
     {
       "title": "OASIS: протокол OData V4",
@@ -21,7 +21,7 @@
     },
     {
       "title": "SAP Gateway reading operations",
-      "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations"
+      "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/05fb2651c294256ee10000000a445394.html?locale=en-US"
     },
     {
       "title": "SAP Gateway CSRF protection",
@@ -195,12 +195,12 @@
       "references": [
         {
           "title": "SAP Gateway reading operations",
-          "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/implementing-reading-operations",
+          "url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/05fb2651c294256ee10000000a445394.html?locale=en-US",
           "note": "Проследите, как в классическом SAP Gateway реализовано чтение списка."
         },
         {
           "title": "SAP Learning: OData",
-          "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
+          "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8",
           "note": "Проследите связь между описанием сервиса OData и реализацией операций на сервере."
         }
       ]
@@ -220,7 +220,7 @@
         },
         {
           "title": "SAP Learning: OData",
-          "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
+          "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8",
           "note": "Определите сервис и операцию, для которых нужно проверить права пользователя и сеанс."
         }
       ]
@@ -255,7 +255,7 @@
         },
         {
           "title": "SAP Learning: OData",
-          "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
+          "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8",
           "note": "Повторите медленный запрос вне приложения с теми же параметрами OData."
         }
       ]
@@ -270,7 +270,7 @@
       "references": [
         {
           "title": "SAP Learning: UI service bindings",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-odata-ui-services_fece0c09-c1c1-481c-997b-c23150de47b1",
           "note": "Уточните тип привязки и версию сервиса, с которой работают существующие клиенты."
         }
       ]
@@ -285,7 +285,7 @@
       "references": [
         {
           "title": "SAP Gateway and OData",
-          "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-open-data-protocol-odata-",
+          "url": "https://learning.sap.com/courses/learning-the-basics-of-sap-fiori/explaining-data-services_d3477b9d-aa60-43fd-90b3-9ef71ccf75f8",
           "note": "Сверьте адресацию ресурсов, метаданные и параметры запросов."
         },
         {

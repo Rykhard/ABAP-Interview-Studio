@@ -3511,7 +3511,7 @@ authorization master ( global )
 
 **Primary references:**
 
-- [SAP Learning: business objects and behavior](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior)
+- [SAP Learning: business objects and behavior](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior_e4b3e3ab-afc8-4453-b150-8031c41e7736)
 
 ## Create one order, then check the save
 
@@ -3560,7 +3560,7 @@ out->write( ls_mapped-order ).
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
 
 ## Read the value before saving
 
@@ -3605,7 +3605,7 @@ out->write( ls_read_reported ).
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
 
 ## The root owns the item lifecycle
 
@@ -3645,7 +3645,7 @@ authorization dependent by _Order
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects_c0c2774a-cf71-454d-a9fb-d6aa7f971595)
 
 ## Expose only the operations this app needs
 
@@ -3678,7 +3678,7 @@ define behavior for ZC_Order alias Order
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior_e4b3e3ab-afc8-4453-b150-8031c41e7736)
 
 ## Read children and their parent links
 
@@ -3710,7 +3710,7 @@ READ ENTITIES OF zi_order IN LOCAL MODE
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects_afecfad9-0dea-48ab-995b-7cdf5fd8d51c)
 
 ## Clear a field deliberately
 
@@ -3744,7 +3744,7 @@ MODIFY ENTITIES OF zi_order
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)
 - [SAP: RAP implementation rules](https://help.sap.com/docs/abap-cloud/abap-keyword/rap-implementation-rules)
 
 ## Compare three static field rules
@@ -3772,7 +3772,7 @@ field ( mandatory ) DeliveryDate;
 
 **Primary references:**
 
-- [SAP Learning on RAP implementation](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps)
+- [SAP Learning on RAP implementation](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps_dbbb2fb4-9b54-4ef4-b005-0fd77df63d30)
 - [SAP on field control in EML and Fiori](https://help.sap.com/docs/abap-cloud/abap-rap/instance-feature-control)
 
 ## Reuse one validation on request
@@ -3803,7 +3803,7 @@ determine action CheckDate
 
 **Primary references:**
 
-- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect)
+- [SAP Learning: RAP implementation lesson](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect_bf4c0c52-03b0-45bc-9fa6-a0bfa112fb7f)
 
 ## Process every requested action instance
 
@@ -3857,7 +3857,7 @@ result = VALUE #( FOR ls_order IN lt_orders
 
 **Primary references:**
 
-- [SAP Learning: actions and messages](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages)
+- [SAP Learning: actions and messages](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages_aaa68d16-a16d-431f-a0fa-117478204c3b)
 - [SAP: Action implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/implementation-contract-action)
 - [SAP: RAP implementation contract](https://help.sap.com/docs/abap-cloud/abap-rap/general-rap-bo-implementation-contract)
 

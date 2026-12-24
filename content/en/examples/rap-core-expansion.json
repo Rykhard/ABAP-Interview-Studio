@@ -39,7 +39,7 @@
     "references": [
       {
         "title": "SAP Learning: business objects and behavior",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior_e4b3e3ab-afc8-4453-b150-8031c41e7736"
       }
     ]
   },
@@ -92,7 +92,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5"
       }
     ]
   },
@@ -142,7 +142,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5"
       }
     ]
   },
@@ -181,7 +181,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-composite-business-objects_c0c2774a-cf71-454d-a9fb-d6aa7f971595"
       }
     ]
   },
@@ -219,7 +219,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior_e4b3e3ab-afc8-4453-b150-8031c41e7736"
       }
     ]
   },
@@ -264,7 +264,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-the-behavior-of-composite-business-objects_afecfad9-0dea-48ab-995b-7cdf5fd8d51c"
       }
     ]
   },
@@ -302,7 +302,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5"
       },
       {
         "title": "SAP: RAP implementation rules",
@@ -342,7 +342,7 @@
     "references": [
       {
         "title": "SAP Learning on RAP implementation",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-static-field-control-and-value-helps_dbbb2fb4-9b54-4ef4-b005-0fd77df63d30"
       },
       {
         "title": "SAP on field control in EML and Fiori",
@@ -383,7 +383,7 @@
     "references": [
       {
         "title": "SAP Learning: RAP implementation lesson",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-determine-actions-and-side-effect_bf4c0c52-03b0-45bc-9fa6-a0bfa112fb7f"
       }
     ]
   },
@@ -439,7 +439,7 @@
     "references": [
       {
         "title": "SAP Learning: actions and messages",
-        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages"
+        "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-actions-and-messages_aaa68d16-a16d-431f-a0fa-117478204c3b"
       },
       {
         "title": "SAP: Action implementation contract",

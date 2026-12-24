@@ -25,6 +25,7 @@ Local checks and Pages use `dist/`. This ignored build includes the runtime work
 ## Choose a source
 
 - For reading content, edit paired files under `content/en/` and `content/ru/`. See [Learning](Learning.md) and [Localization](Localization.md). Keep IDs, existing Anki first fields, answer keys and code aligned.
+- For the visual atlas, select one to three source titles per diagram in `content/atlas.json`. Use the English reference titles from the questions linked to that diagram. The generator resolves their current URLs for the gallery and printable atlas. The validation script checks the links on every PDF page.
 - For coding tasks and quick rounds, use `content/coding/` and `content/interview/`. Both contain bilingual records. Read the [tool guide](Interview_Tools.md) before changing an expected result or the interpreter.
 - For the interface, start in `src/library/`, `src/coding/` or `src/interview/`. Search normalization and common tool components live in `src/shared/`. Build order is documented in [Architecture](Architecture.md).
 - For runtime matching, review [Job preparation](Job_Preparation.md). Use synthetic requirements for tests. Keep service bindings, private samples and browser exports out of Git.

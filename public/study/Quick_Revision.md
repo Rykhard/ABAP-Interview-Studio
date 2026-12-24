@@ -211,7 +211,7 @@ For a local API, check locks, permissions, numbering, buffering, update tasks an
 
 **Read and verify this answer:**
 
-- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects) - Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?
+- [SAP Learning on save options for managed RAP objects](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-data-access-in-managed-business-objects_e4707eaa-55bd-4e46-9b84-5c1f3946a9fd) - Compare the managed save options. Which lets an API write the data while RAP still manages the buffer?
 
 <details>
 <summary>Visual: RAP buffer with a concrete value change</summary>
@@ -571,7 +571,7 @@ Test counts, value helps and alternative services. A hidden key or count can sti
 
 **Read and verify this answer:**
 
-- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?
+- [SAP Learning: authority checks and DCL](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Find the DCL inheritance example. Which conditions must the exposed entity inherit to filter orders by sales organization?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -1562,7 +1562,7 @@ Inspect the rules and inherited field mappings on the exposed entity. Repeat the
 
 **Read and verify this answer:**
 
-- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Trace which entity the access rule protects and how a projection inherits conditions explicitly.
+- [SAP Learning on DCL inheritance](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Trace which entity the access rule protects and how a projection inherits conditions explicitly.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -1620,7 +1620,7 @@ Check the API for internal commits, update tasks and locking. Calling it in a se
 
 **Read and verify this answer:**
 
-- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options) - For each implementation option, identify who maintains the buffer and who writes the database rows.
+- [SAP Learning on behavior implementation options](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-behavior-implementation-options_a38086e6-cca8-4871-9dca-59b044aa9f0f) - For each implementation option, identify who maintains the buffer and who writes the database rows.
 
 <details>
 <summary>Visual: RAP implementation ownership matrix</summary>
@@ -1649,7 +1649,7 @@ Inside a RAP action, make only the permitted changes and return the operation re
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Find where the external EML caller checks the response before requesting a save.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Find where the external EML caller checks the response before requesting a save.
 - [SAP RAP BO contract](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract) - Use the contract to distinguish the transaction owner’s responsibilities from those of a behavior implementation.
 
 <details>
@@ -1692,7 +1692,7 @@ For a successful create, use MAPPED to find the new identity by %cid. Only use t
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Compare the three EML response structures. Which one links a new instance’s %cid to its assigned key?
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -1734,7 +1734,7 @@ Keep the supplied %tky in handler responses. Rebuilding it from the document num
 
 **Read and verify this answer:**
 
-- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects) - Trace %cid through creation, then look at the extra draft information carried in %tky.
+- [SAP Learning on EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5) - Trace %cid through creation, then look at the extra draft information carried in %tky.
 
 <details>
 <summary>Visual: EML identity tags</summary>
@@ -1776,7 +1776,7 @@ Use a concurrency-safe number range. If numbers must have no gaps, check how the
 
 **Read and verify this answer:**
 
-- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations) - Compare when the final key becomes available in early and late numbering and who assigns it.
+- [SAP Learning on numbering and determinations](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/setting-values-using-numbering-and-determinations_c1ce1bc2-de83-44e6-9579-4644ab239444) - Compare when the final key becomes available in early and late numbering and who assigns it.
 - [SAP RAP late-numbering mapping](https://help.sap.com/docs/abap-cloud/abap-rap/adjust-numbers) - Follow the mapping from the preliminary identity to the final key in ADJUST_NUMBERS.
 
 <details>
@@ -1819,7 +1819,7 @@ A draft-enabled object also supports operations such as Edit, Resume and Discard
 
 **Read and verify this answer:**
 
-- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Follow the draft through editing, activation and discard. Which changes survive a new request?
+- [SAP Learning on draft](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679) - Follow the draft through editing, activation and discard. Which changes survive a new request?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -1861,7 +1861,7 @@ Test a stale entity update separately from draft Resume. After the draft lock ex
 
 **Read and verify this answer:**
 
-- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept) - Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?
+- [SAP draft concept](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept_c4fbd935-63a0-4250-bf14-d1f257ed4679) - Compare the entity ETag with the total ETag. Which one helps detect a change after the draft lock expires?
 
 <details>
 <summary>Visual: Draft lifecycle</summary>
@@ -1919,7 +1919,7 @@ Test creation and updates with forbidden values through the service. Separately 
 **Read and verify this answer:**
 
 - [SAP: Authorization definition and prechecks](https://help.sap.com/docs/abap-cloud/abap-rap/2a26db5640364b46b843dca786c495d1.html?version=s4_hana) - Global checks are independent of an instance; instance checks use existing instance data; prechecks inspect incoming values.
-- [SAP Learning: implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Use CDS access control for reads and RAP authorization for operations. Instance checks do not replace a check of new input values.
+- [SAP Learning: implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Use CDS access control for reads and RAP authorization for operations. Instance checks do not replace a check of new input values.
 
 <details>
 <summary>Visual: CDS security boundaries</summary>
@@ -2441,7 +2441,7 @@ I compare results for restricted and administrative roles. I inspect the respons
 
 **Read and verify this answer:**
 
-- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks) - Compare global and instance authorization in RAP. Which denials would you test for each?
+- [SAP Learning on RAP authorization](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d) - Compare global and instance authorization in RAP. Which denials would you test for each?
 
 <details>
 <summary>Visual: CDS security boundaries</summary>

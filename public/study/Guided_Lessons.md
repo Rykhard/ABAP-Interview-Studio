@@ -1655,7 +1655,7 @@ Check both permitted access and denied cross-organization access.
 
 - [SAP: CDS authorization concept](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept)
 - [SAP: DCL inheritance replacement](https://help.sap.com/docs/abap-cloud/abap-keyword/cds-dcl-define-role-replacing)
-- [SAP: Implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks)
+- [SAP: Implementing authority checks](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d)
 
 ## Inspect what a released wrapper actually depends on
 
@@ -1800,7 +1800,7 @@ Design and test deduplication; do not assume exactly-once delivery.
 **Sources:**
 
 - [SAP: RAP business events](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fc4c71aa50014fd1b43721701471913d/0b925bc556d4491aad395b21ec2566ff.html)
-- [SAP: Raising and handling business events](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/raising-and-handling-business-events)
+- [SAP: Raising and handling business events](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/raising-and-handling-business-events_cf985b96-51d8-4cb5-a89a-c5eb253772b6)
 - [SAP: Expose a RAP business event](https://developers.sap.com/tutorials/abap-environment-expose-rap-business-events)
 
 ## From a suggested discount to a checked action
@@ -1938,4 +1938,4 @@ Do not confuse rollback with deleting an order that was already committed in the
 
 **Sources:**
 
-- [SAP Learning: EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-eml-to-access-business-objects)
+- [SAP Learning: EML and transaction ownership](https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/using-the-entity-manipulation-language-to-access-business-objects_c1029021-7d35-429d-96f9-ee6735fe47d5)

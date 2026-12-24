@@ -9,7 +9,7 @@
     },
     {
       "title": "SAP Learning: полномочия RAP",
-      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks"
+      "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d"
     },
     {
       "title": "SAP: документация RAP",
@@ -131,7 +131,7 @@
       "references": [
         {
           "title": "SAP Learning: полномочия RAP",
-          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks",
+          "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/implementing-authority-checks_dbd02628-5e35-42c0-85bb-17fabfd24b5d",
           "note": "Сравните глобальные проверки полномочий RAP с проверками экземпляра. Как проверить отказ на каждом уровне?"
         }
       ]
