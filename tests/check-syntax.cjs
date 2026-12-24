@@ -5,6 +5,11 @@ const vm = require('node:vm');
 const sources = ['src', 'scripts', 'server', 'functions/api'].flatMap(directory =>
   fs.readdirSync(directory, {recursive: true}).filter(name => /\.[cm]?js$/.test(name)).map(name => `${directory}/${name}`));
 for (const source of sources) {
+  // The managed Pages compiler may predate the project's pinned Wrangler.
+  if (/^(server|functions)\//.test(source) &&
+      /from\s*['"][^'"]+\.json['"]\s+with\s*\{/.test(fs.readFileSync(source, 'utf8'))) {
+    throw Error('Use a data-only CommonJS bridge for JSON imports in the hosted Pages build: ' + source);
+  }
   const result = spawnSync(process.execPath, ['--check', source], {stdio: 'inherit'});
   if (result.status !== 0) process.exit(1);
 }
