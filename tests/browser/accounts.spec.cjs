@@ -182,14 +182,14 @@ test.describe('compiled account worker', () => {
     await site.attach(page);
   });
   test.afterEach(async () => { if (site) await site.stop(); site = null; });
-  // A sign-in crosses the mock provider and the callback before loading a new
-  // document. Assert the real session response separately from the rendered UI.
-  async function expectSessionAfter(page, button) {
+  // Import, sign-in and recovery load a fresh document. Wait for its own session
+  // response so the UI assertion cannot race the previous or guest document.
+  async function expectSessionAfter(page, action) {
     const [response] = await Promise.all([
       page.waitForResponse(item =>
         item.url() === site.origin + '/api/account/session' && item.request().method() === 'POST'
       ),
-      click(page, button)
+      typeof action === 'function' ? action() : click(page, action)
     ]);
     expect(response.status()).toBe(200);
     expect(response.headers()['cache-control']).toContain('no-store');
@@ -216,7 +216,8 @@ test.describe('compiled account worker', () => {
     expect((await site.db.prepare('select count(*) as n from workspace').first()).n).toBe(0);
     await click(page,'accountMenu');
     await click(page,'accountTransfer');
-    await click(page,'confirmImport');
+    await expectSessionAfter(page, 'confirmImport');
+    await saved(page);
     await expect(page.locator('#savedQuestionsNav .nav-count')).toHaveText('1');
     await page.goto(site.origin + '/#q-ABAP-02');
     await page.locator('[data-save-question="ABAP-02"]').click();
@@ -246,7 +247,8 @@ test.describe('compiled account worker', () => {
       await remove.click();
       await expect(remove).toHaveAttribute('aria-pressed', 'false');
       await saved(page);
-      await page.reload();
+      await expectSessionAfter(page, () => page.reload());
+      await saved(page);
       await expect(page.locator('#savedQuestionsNav .nav-count')).toHaveText('2');
       const body = JSON.parse((await site.db.prepare('SELECT data FROM workspace').first()).data);
       expect(body.bookmarks.sort()).toEqual(['ABAP-01', 'ABAP-03']);
