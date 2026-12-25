@@ -1,5 +1,5 @@
 // Library-only controls. Stored study progress and practice sessions stay in their owners.
-function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSavedQuestions,
+function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSavedQuestions, reloadLibrary,
                         questionSequence, globalMatches, readingParagraphs, applyReading, readingPreference}) {
   const ru = studioLocale === 'ru';
   const t = (en, localized) => ru ? localized : en;
@@ -16,6 +16,48 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   const compareLabel = t('Compare','Сравнить');
   let current = null, lastSequence = '', previousSidebarScroll = 0;
   let showQuestions = true;
+
+  // Hash navigation keeps an old document alive across deployments. Check only
+  // on a return to the library or navigation, never on startup or on a timer.
+  const revision = document.documentElement.dataset.libraryRevision;
+  const checkInterval = 10 * 60 * 1000;
+  let lastCheck = Date.now(), updateButton;
+  function placeUpdate() {
+    if (!updateButton) return;
+    if (drawer.matches) sidebar.prepend(updateButton);
+    else $('openSearch').before(updateButton);
+  }
+  async function checkForUpdate() {
+    if (!StudioAccount.hosted || !revision || updateButton || document.hidden || !navigator.onLine ||
+        Date.now() - lastCheck < checkInterval) return;
+    lastCheck = Date.now();
+    try {
+      const response = await fetch('/', {
+        method:'HEAD', credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
+        signal: AbortSignal.timeout(6000)
+      });
+      const latest = response.headers.get('X-Studio-Revision');
+      if (!response.ok || !/^[0-9a-f]{16}$/.test(latest) || latest === revision) return;
+    } catch { return; } // A failed check must never block reading.
+    const label = t('Load the new version','Загрузить новую версию');
+    updateButton = document.createElement('button');
+    updateButton.id = 'libraryUpdate';
+    updateButton.type = 'button';
+    updateButton.setAttribute('aria-label', label);
+    updateButton.innerHTML = icon('refresh') + '<span>' + label + '</span>';
+    updateButton.onclick = async () => {
+      if (updateButton.disabled || !navigator.onLine) return;
+      updateButton.disabled = true;
+      try { await reloadLibrary(); }
+      finally { updateButton.disabled = !navigator.onLine; }
+    };
+    window.addEventListener('offline', () => { updateButton.disabled = true; });
+    window.addEventListener('online', () => { updateButton.disabled = false; });
+    placeUpdate();
+    drawer.addEventListener('change',placeUpdate);
+  }
+  document.addEventListener('visibilitychange',checkForUpdate);
+  window.addEventListener('pageshow',event => { if (event.persisted) checkForUpdate(); });
 
   // The same controls move between the shell and mobile navigation.
   mobile.setAttribute('aria-label',t('Quick access','Быстрый доступ'));
@@ -40,6 +82,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
       bar.prepend($('backToTop'),$('openSearch'));
       bar.before(toggle);
     }
+    placeUpdate();
     closeDrawer();
   }
   phone.addEventListener('change',placeControls);
@@ -100,7 +143,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   function showHint(event) {
     if (event.pointerType === 'touch' || event.target === hint) return;
     const button = event.target.closest('button');
-    if (!button?.matches('#backToTop,#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
+    if (!button?.matches('#libraryUpdate,#backToTop,#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
     if (event.type === 'focusin' && !button.matches(':focus-visible')) return;
     if (event.type === 'pointerover' && button.contains(event.relatedTarget)) return;
     hint.textContent = button.dataset.hint || button.getAttribute('aria-label');
@@ -150,6 +193,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   }
   function sync({question, catalog, saved, reading}) {
     closeDrawer();
+    if (reading) checkForUpdate();
     const previous = current;
     current = question;
     const mobileActive = catalog ? 'mobileTopics' : saved ? 'mobileSaved' : '';

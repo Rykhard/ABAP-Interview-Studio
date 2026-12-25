@@ -1,4 +1,5 @@
 """Assemble the portable pages without rebuilding the printable study material."""
+import hashlib
 import json
 import re
 from html import escape
@@ -166,6 +167,9 @@ def write_studio(root, modules, visual_metadata, quiz_items):
     }
     for token, value in values.items():
         template = template.replace(token, value)
+    # A content revision stays stable across repeated builds and preview promotions.
+    revision = hashlib.sha256(template.encode('utf-8')).hexdigest()[:16]
+    template = template.replace('__LIBRARY_REVISION__', revision, 1)
     if re.search(r'__(?!INSTANCE__)[A-Z][A-Z_]+__', template):
         raise ValueError('Unresolved application template token')
     (public / 'START_HERE.html').write_text(template, encoding='utf-8', newline='\n')

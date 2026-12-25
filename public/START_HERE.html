@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-opening="static">
+<html lang="en" data-opening="static" data-library-revision="04228d13d610955c">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ABAP Interview Studio</title>
@@ -2746,7 +2746,7 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
   display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 1; min-width: 0;
   position: static; flex-wrap: nowrap; padding: 0; border: 0; background: none; margin: 0;
 }
-.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu),
+.shell-head .app-bar :is(#libraryUpdate,#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu),
 .shell-head #menuToggle {
   position: static; flex: none; gap: 7px; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 500; border: 0; color: var(--muted); background: transparent;
@@ -2761,9 +2761,20 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 .shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible),
 .shell-head #menuToggle:is(:hover,:focus-visible) { background: var(--hover); color: var(--action) }
 .shell-head #zenMode[aria-pressed=true] { color: var(--action); background: var(--soft) }
-.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
+.shell-head .app-bar :is(#libraryUpdate,#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
   width: 42px; padding: 0; box-shadow: none;
 }
+.shell-head .app-bar #libraryUpdate, aside #libraryUpdate {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--deep); background: var(--soft);
+}
+#libraryUpdate .topic-icon { width: 20px; height: 20px; color: inherit }
+.shell-head #libraryUpdate > span:last-child { display: none }
+aside #libraryUpdate {
+  width: 100%; min-height: 44px; margin-bottom: 8px; padding: 8px 10px; text-align: left;
+  font-size: 14px; font-weight: 500; border: 0; border-radius: 8px;
+}
+aside #libraryUpdate:hover { background: var(--hover) }
+body:has(main.in-session) :is(.app-bar,aside) #libraryUpdate { display: none }
 .shell-head #openSearch { display: inline-flex }
 .shell-head #openSearch svg { width: 21px; height: 21px; flex: none; color: inherit }
 .shell-head #openSearch .search-mobile-label { display: none }
@@ -3052,7 +3063,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head { padding-inline: 12px; gap: 4px }
   /* A viewport change can reach CSS before the media query listener moves
      these buttons into the phone dock. Keep the header within its new width. */
-  .shell-head #menuToggle, .shell-head #openSearch, .shell-head .app-bar #backToTop { display: none }
+  .shell-head #menuToggle, .shell-head #openSearch, .shell-head .app-bar :is(#backToTop,#libraryUpdate) { display: none }
   .shell-head h1, body.reader-open .shell-head h1 { flex: 0 1 auto; font-size: 15px; width: auto; min-width: 30px }
   .shell-head #brandHome { gap: 7px }
   .shell-head .brand-mark { width: 29px; height: 29px }
@@ -3845,7 +3856,7 @@ function prepareJobAssistant({$,esc,byId,topics,learningLevelOrder,learningLevel
 }
 
 // Library-only controls. Stored study progress and practice sessions stay in their owners.
-function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSavedQuestions,
+function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSavedQuestions, reloadLibrary,
                         questionSequence, globalMatches, readingParagraphs, applyReading, readingPreference}) {
   const ru = studioLocale === 'ru';
   const t = (en, localized) => ru ? localized : en;
@@ -3862,6 +3873,48 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   const compareLabel = t('Compare','Сравнить');
   let current = null, lastSequence = '', previousSidebarScroll = 0;
   let showQuestions = true;
+
+  // Hash navigation keeps an old document alive across deployments. Check only
+  // on a return to the library or navigation, never on startup or on a timer.
+  const revision = document.documentElement.dataset.libraryRevision;
+  const checkInterval = 10 * 60 * 1000;
+  let lastCheck = Date.now(), updateButton;
+  function placeUpdate() {
+    if (!updateButton) return;
+    if (drawer.matches) sidebar.prepend(updateButton);
+    else $('openSearch').before(updateButton);
+  }
+  async function checkForUpdate() {
+    if (!StudioAccount.hosted || !revision || updateButton || document.hidden || !navigator.onLine ||
+        Date.now() - lastCheck < checkInterval) return;
+    lastCheck = Date.now();
+    try {
+      const response = await fetch('/', {
+        method:'HEAD', credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
+        signal: AbortSignal.timeout(6000)
+      });
+      const latest = response.headers.get('X-Studio-Revision');
+      if (!response.ok || !/^[0-9a-f]{16}$/.test(latest) || latest === revision) return;
+    } catch { return; } // A failed check must never block reading.
+    const label = t('Load the new version','Загрузить новую версию');
+    updateButton = document.createElement('button');
+    updateButton.id = 'libraryUpdate';
+    updateButton.type = 'button';
+    updateButton.setAttribute('aria-label', label);
+    updateButton.innerHTML = icon('refresh') + '<span>' + label + '</span>';
+    updateButton.onclick = async () => {
+      if (updateButton.disabled || !navigator.onLine) return;
+      updateButton.disabled = true;
+      try { await reloadLibrary(); }
+      finally { updateButton.disabled = !navigator.onLine; }
+    };
+    window.addEventListener('offline', () => { updateButton.disabled = true; });
+    window.addEventListener('online', () => { updateButton.disabled = false; });
+    placeUpdate();
+    drawer.addEventListener('change',placeUpdate);
+  }
+  document.addEventListener('visibilitychange',checkForUpdate);
+  window.addEventListener('pageshow',event => { if (event.persisted) checkForUpdate(); });
 
   // The same controls move between the shell and mobile navigation.
   mobile.setAttribute('aria-label',t('Quick access','Быстрый доступ'));
@@ -3886,6 +3939,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
       bar.prepend($('backToTop'),$('openSearch'));
       bar.before(toggle);
     }
+    placeUpdate();
     closeDrawer();
   }
   phone.addEventListener('change',placeControls);
@@ -3946,7 +4000,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   function showHint(event) {
     if (event.pointerType === 'touch' || event.target === hint) return;
     const button = event.target.closest('button');
-    if (!button?.matches('#backToTop,#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
+    if (!button?.matches('#libraryUpdate,#backToTop,#openSearch,#zenMode,#readingOptions,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu')) return;
     if (event.type === 'focusin' && !button.matches(':focus-visible')) return;
     if (event.type === 'pointerover' && button.contains(event.relatedTarget)) return;
     hint.textContent = button.dataset.hint || button.getAttribute('aria-label');
@@ -3996,6 +4050,7 @@ function createHorizon({$, esc, icon, all, byId, openTopic, openQuestion, openSa
   }
   function sync({question, catalog, saved, reading}) {
     closeDrawer();
+    if (reading) checkForUpdate();
     const previous = current;
     current = question;
     const mobileActive = catalog ? 'mobileTopics' : saved ? 'mobileSaved' : '';
@@ -6119,6 +6174,7 @@ const iconPaths={
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5',
  compare:'M4 5h16M8 3 4 5l4 2 M20 19H4m12 2 4-2-4-2 M4 10v4h5v-4z M15 10v4h5v-4z',
  zen:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5 M8 12h8',
+ refresh:'M20 5v6h-6 M20 11a8 8 0 1 0-2 6.4',
  focus:'M3 4h18v16H3z M9 4v16 M12 9h6 M12 13h4',
  eye:'M2 12q10-16 20 0-10 16-20 0z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
 
@@ -7701,7 +7757,7 @@ const jobCollections=(()=>{
  return {save,open,find,sequence,study,read,update};
 })();
 
-const reader=createHorizon({$,esc,icon,all,byId,openTopic,openQuestion,openSavedQuestions,
+const reader=createHorizon({$,esc,icon,all,byId,openTopic,openQuestion,openSavedQuestions,reloadLibrary,
  questionSequence,globalMatches,readingParagraphs,applyReading,readingPreference});
 restoreFilters();
 function loadRoute(focus=false){
@@ -7742,27 +7798,39 @@ function loadRoute(focus=false){
 loadRoute(topicChosen);let routeFrame=0;function locationChanged(){cancelAnimationFrame(routeFrame);routeFrame=requestAnimationFrame(()=>loadRoute(true));}
 window.addEventListener('hashchange',locationChanged);window.addEventListener('popstate',locationChanged);
 
-// A language change keeps the same stable content IDs and ongoing session.
+// Both language changes and an explicit update return to the same reading position.
 const languagePicker=document.createElement('div');
 languagePicker.className='language-picker';languagePicker.setAttribute('role','group');languagePicker.setAttribute('aria-label',uiLabel('Language'));
 languagePicker.innerHTML='<button type="button" data-language="en" lang="en" title="English">EN</button><button type="button" data-language="ru" lang="ru" title="Русский">RU</button>';
 $('themeSwitch').after(languagePicker);
 languagePicker.querySelectorAll('button').forEach(button=>{
  button.setAttribute('aria-pressed',String(button.dataset.language===studioLocale));
- button.onclick=async()=>{
-  const next=button.dataset.language;if(next===studioLocale)return;
-  storeFilters();
-  const snapshot={version:1,owner:StudioAccount.user?.id||'',path:location.pathname,hash:location.hash,mode,prefs,libraryList,savedOnly,lessonLibrary,practiceKind,activeSession,questionReturn,questionFromSearch,searchQuery,searchLimit,sessionLength:$('sessionLength').value,scrollY:window.scrollY,
-   state,ratings,quizProgress,bookmarks:[...savedQuestions],answerDefault,expandedBriefs:[...expandedBriefs],answerOverrides:[...answerOverrides],
-   lessons:{lessonOrigin,lessonQuery,lessonTopic},
-   maps:{interactiveSceneStates:[...interactiveSceneStates],answerWindows:[...answerWindows],lessonPositions:[...lessonPositions],lessonChoices:[...lessonChoices],studyViewChoices:[...studyViewChoices],exampleChoices:[...exampleChoices],codeSteps:[...codeSteps],visualChoices:[...visualChoices]}};
-  const url=new URL(location.href);url.searchParams.set('lang',next);
-  try{localStorage.setItem('abap-studio-language-v1',next);}catch{/* The explicit URL also retains the chosen language. */}
-  if(!await StudioAccount.flush()){AccountPanel.home();return;}
-  try{history.replaceState({...history.state,languageSnapshot:snapshot},'',url);location.reload();}
-  catch{$('notice').textContent=uiLabel('Language switching is unavailable in this browser context. Open the hosted app or enable local file navigation.');}
+ button.onclick=()=>{
+  if(button.dataset.language!==studioLocale)return reloadLibrary(button.dataset.language);
  };
 });
+
+async function reloadLibrary(next=studioLocale){
+  const updating=next===studioLocale;
+  const url=new URL(location.href);
+  if((updating&&StudioAccount.locked)||!await StudioAccount.flush()){AccountPanel.home();return;}
+  if(url.href!==location.href||(updating&&!navigator.onLine))return;
+  storeFilters();
+  const snapshot={version:1,owner:StudioAccount.user?.id||'',path:location.pathname,hash:location.hash,mode,prefs,libraryList,savedOnly,lessonLibrary,practiceKind,activeSession,questionReturn,questionFromSearch,searchQuery,searchLimit,sessionLength:$('sessionLength').value,scrollY:window.scrollY,
+   answerDefault,expandedBriefs:[...expandedBriefs],answerOverrides:[...answerOverrides],
+   lessons:{lessonOrigin,lessonQuery,lessonTopic},
+   maps:{interactiveSceneStates:[...interactiveSceneStates],answerWindows:[...answerWindows],lessonPositions:[...lessonPositions],lessonChoices:[...lessonChoices],studyViewChoices:[...studyViewChoices],exampleChoices:[...exampleChoices],codeSteps:[...codeSteps],visualChoices:[...visualChoices]}};
+  // An old tab must not overwrite progress or bookmarks from a newer tab.
+  if(!updating){
+   Object.assign(snapshot,{state,ratings,quizProgress,bookmarks:[...savedQuestions]});
+   url.searchParams.set('lang',next);
+   try{localStorage.setItem('abap-studio-language-v1',next);}catch{/* The explicit URL also retains the chosen language. */}
+  }
+  try{history.replaceState({...history.state,languageSnapshot:snapshot},'',url);location.reload();}
+  catch{$('notice').textContent=updating
+   ? (studioLocale==='ru'?'Не удалось обновить страницу. Обновите её в браузере.':'Could not load the update. Refresh the page in your browser.')
+   : uiLabel('Language switching is unavailable in this browser context. Open the hosted app or enable local file navigation.');}
+}
 const languageSnapshot=history.state?.languageSnapshot;
 if(languageSnapshot?.version===1&&(languageSnapshot.owner||'')===(StudioAccount.user?.id||'')&&languageSnapshot.path===location.pathname&&languageSnapshot.hash===location.hash){
  try{
@@ -7771,8 +7839,10 @@ if(languageSnapshot?.version===1&&(languageSnapshot.owner||'')===(StudioAccount.
    mode=s.mode;Object.assign(prefs,s.prefs);libraryList=!!s.libraryList;savedOnly=!!s.savedOnly;lessonLibrary=!!s.lessonLibrary;
    practiceKind=s.practiceKind==='quiz'?'quiz':'recall';
    if(s.activeSession&&s.activeSession.ids.every(id=>byId.has(id)&&(s.activeSession.kind!=='quiz'||quizByQuestion.has(id)))&&s.activeSession.index>=0&&s.activeSession.index<s.activeSession.ids.length)activeSession=s.activeSession;
-   state=s.state||state;ratings=s.ratings||ratings;quizProgress=validatedQuizProgress(s.quizProgress);
-   savedQuestions.clear();s.bookmarks.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
+   if(Array.isArray(s.bookmarks)){
+    state=s.state||state;ratings=s.ratings||ratings;quizProgress=validatedQuizProgress(s.quizProgress);
+    savedQuestions.clear();s.bookmarks.filter(id=>byId.has(id)).forEach(id=>savedQuestions.add(id));
+   }
    questionReturn=s.questionReturn;questionFromSearch=!!s.questionFromSearch;searchQuery=s.searchQuery||'';searchLimit=s.searchLimit||20;
    expandedBriefs.clear();
    if(Array.isArray(s.expandedBriefs))for(const id of s.expandedBriefs)if(byId.has(id))expandedBriefs.add(id);
@@ -7788,6 +7858,8 @@ if(languageSnapshot?.version===1&&(languageSnapshot.owner||'')===(StudioAccount.
    requestAnimationFrame(()=>window.scrollTo({top:s.scrollY||0,behavior:'instant'}));
   }
  }catch{/* A stale snapshot must not prevent normal study. */}
+}
+if(languageSnapshot){
  const clean={...history.state};delete clean.languageSnapshot;history.replaceState(clean,'');
 }
 

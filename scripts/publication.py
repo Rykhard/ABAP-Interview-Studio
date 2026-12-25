@@ -51,7 +51,13 @@ def static_headers(files):
     assets = InlineAssets()
     for name in ('index.html', '404.html', 'coding.html', 'interview.html', 'privacy.html'):
         if name in files:
-            assets.feed(files[name].read_text(encoding='utf-8'))
+            html = files[name].read_text(encoding='utf-8')
+            assets.feed(html)
+            if name == 'index.html':
+                # Returning tabs can compare the static root with a HEAD request.
+                revision = re.search(r'<html\b[^>]* data-library-revision="([0-9a-f]{16})"(?=\s|>)', html[:512])
+                if revision:
+                    template = template.rstrip() + '\n\n/\n  X-Studio-Revision: ' + revision[1] + '\n'
     assets.close()
     for tag, hashes in assets.hashes.items():
         marker = f'__{tag.upper()}_HASHES__'

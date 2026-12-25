@@ -51,6 +51,7 @@ const iconPaths={
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5',
  compare:'M4 5h16M8 3 4 5l4 2 M20 19H4m12 2 4-2-4-2 M4 10v4h5v-4z M15 10v4h5v-4z',
  zen:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5 M8 12h8',
+ refresh:'M20 5v6h-6 M20 11a8 8 0 1 0-2 6.4',
  focus:'M3 4h18v16H3z M9 4v16 M12 9h6 M12 13h4',
  eye:'M2 12q10-16 20 0-10 16-20 0z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
 
@@ -171,7 +172,7 @@ const {interactiveSceneStates, interactiveLesson, interactiveLessonOverview} = c
 });
 __CALM_APP__
 __COLLECTION_APP__
-const reader=createHorizon({$,esc,icon,all,byId,openTopic,openQuestion,openSavedQuestions,
+const reader=createHorizon({$,esc,icon,all,byId,openTopic,openQuestion,openSavedQuestions,reloadLibrary,
  questionSequence,globalMatches,readingParagraphs,applyReading,readingPreference});
 restoreFilters();
 function loadRoute(focus=false){

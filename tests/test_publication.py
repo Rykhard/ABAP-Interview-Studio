@@ -131,6 +131,18 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn('__', policy)
         self.assertNotIn('unsafe-eval', policy)
 
+    def test_only_the_library_can_set_the_static_root_revision(self):
+        source = self.public / 'START_HERE.html'
+        (self.public / '404.html').write_text('<html data-library-revision="abcd1234abcd1234">')
+        files = publication_files(self.root)
+        for value in ('short', 'A' * 16, '0' * 16 + '",\r\n  X-Other: invalid'):
+            source.write_text(f'<html data-library-revision="{value}">', encoding='utf-8')
+            self.assertNotIn('X-Studio-Revision', static_headers(files).decode())
+        source.write_text('<html lang="en" data-library-revision="1234567890abcdef">')
+        headers = static_headers(files).decode()
+        self.assertIn('\n/\n  X-Studio-Revision: 1234567890abcdef\n', headers)
+        self.assertEqual(headers.count('X-Studio-Revision:'), 1)
+
     def test_unexpected_executable_script_fails_the_build(self):
         (self.public / 'START_HERE.html').write_text('<script src="https://example.org/a.js"></script>', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Unexpected script'):

@@ -5,10 +5,16 @@ const path = require('node:path');
 
 async function startFixture(port, handler) {
   const root = path.resolve('dist');
-  // Production applies the generated catch-all Pages rule to static files.
-  const headers = Object.fromEntries((await fs.readFile(path.join(root, '_headers'), 'utf8'))
-    .split(/\r?\n/).filter(line => /^\s+[\w-]+:/.test(line))
-    .map(line => [line.slice(0, line.indexOf(':')).trim(), line.slice(line.indexOf(':') + 1).trim()]));
+  // Match the static catch-all and the additional revision header on /.
+  const headers = {}, rootHeaders = {};
+  let rule;
+  for (const line of (await fs.readFile(path.join(root, '_headers'), 'utf8')).split(/\r?\n/)) {
+    if (/^\//.test(line)) rule = line.trim();
+    const pair = line.match(/^\s+([\w-]+):\s*(.+)$/);
+    if (pair && (rule === '/*' || rule === '/')) {
+      (rule === '/' ? rootHeaders : headers)[pair[1]] = pair[2].trim();
+    }
+  }
   const types = {'.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.js': 'text/javascript; charset=utf-8',
     '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.png': 'image/png', '.json': 'application/json'};
   const server = http.createServer(async (request, response) => {
@@ -22,7 +28,8 @@ async function startFixture(port, handler) {
         return;
       }
       const data = await fs.readFile(file);
-      response.writeHead(200, {...headers, 'Content-Type': types[path.extname(file)] || 'application/octet-stream'});
+      response.writeHead(200, {...headers, ...(pathname === '/' ? rootHeaders : {}),
+        'Content-Type': types[path.extname(file)] || 'application/octet-stream'});
       response.end(request.method === 'HEAD' ? undefined : data);
     } catch {
       response.writeHead(404).end();

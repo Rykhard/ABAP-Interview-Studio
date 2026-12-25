@@ -42,6 +42,8 @@ Give the directory, topic lists and saved questions the same two gutters inside 
 
 Desktop search, Zen, type, theme, assistant and account actions use the same icon slots and localized hints. Keep the two language codes visible. The phone moves search into its labeled bottom bar. The sign-in dialog retains provider names beside the official marks.
 
+An older hosted tab can offer a newer library revision beside Search or inside the mobile menu. Check the static root with a credential-free HEAD request when the reader returns or navigates, at most once every ten minutes. Skip startup and local files. Keep updates optional, wait for account changes to save and restore the reading position without overwriting newer bookmarks from another tab.
+
 ## Interaction checks
 
 - Keep search reachable from the header or phone bar and through Ctrl/Cmd + K. Restore focus after Escape, including inside the comparison picker.

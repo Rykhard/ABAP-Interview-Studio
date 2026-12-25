@@ -45,7 +45,7 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
   display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 1; min-width: 0;
   position: static; flex-wrap: nowrap; padding: 0; border: 0; background: none; margin: 0;
 }
-.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu),
+.shell-head .app-bar :is(#libraryUpdate,#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu),
 .shell-head #menuToggle {
   position: static; flex: none; gap: 7px; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 500; border: 0; color: var(--muted); background: transparent;
@@ -60,9 +60,20 @@ body :is(code,pre,kbd,.code-window,.code-line,.code-source) { font-family: var(-
 .shell-head #zenMode[aria-pressed=true], .shell-head .app-bar button:is(:hover,:focus-visible),
 .shell-head #menuToggle:is(:hover,:focus-visible) { background: var(--hover); color: var(--action) }
 .shell-head #zenMode[aria-pressed=true] { color: var(--action); background: var(--soft) }
-.shell-head .app-bar :is(#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
+.shell-head .app-bar :is(#libraryUpdate,#backToTop,#openSearch,#readingOptions,#zenMode,#themeSwitch,#prepareJob,#prepareJobSession,#accountMenu) {
   width: 42px; padding: 0; box-shadow: none;
 }
+.shell-head .app-bar #libraryUpdate, aside #libraryUpdate {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--deep); background: var(--soft);
+}
+#libraryUpdate .topic-icon { width: 20px; height: 20px; color: inherit }
+.shell-head #libraryUpdate > span:last-child { display: none }
+aside #libraryUpdate {
+  width: 100%; min-height: 44px; margin-bottom: 8px; padding: 8px 10px; text-align: left;
+  font-size: 14px; font-weight: 500; border: 0; border-radius: 8px;
+}
+aside #libraryUpdate:hover { background: var(--hover) }
+body:has(main.in-session) :is(.app-bar,aside) #libraryUpdate { display: none }
 .shell-head #openSearch { display: inline-flex }
 .shell-head #openSearch svg { width: 21px; height: 21px; flex: none; color: inherit }
 .shell-head #openSearch .search-mobile-label { display: none }
@@ -351,7 +362,7 @@ body:has(#compareDialog[open]) { overflow: hidden }
   .shell-head { padding-inline: 12px; gap: 4px }
   /* A viewport change can reach CSS before the media query listener moves
      these buttons into the phone dock. Keep the header within its new width. */
-  .shell-head #menuToggle, .shell-head #openSearch, .shell-head .app-bar #backToTop { display: none }
+  .shell-head #menuToggle, .shell-head #openSearch, .shell-head .app-bar :is(#backToTop,#libraryUpdate) { display: none }
   .shell-head h1, body.reader-open .shell-head h1 { flex: 0 1 auto; font-size: 15px; width: auto; min-width: 30px }
   .shell-head #brandHome { gap: 7px }
   .shell-head .brand-mark { width: 29px; height: 29px }
